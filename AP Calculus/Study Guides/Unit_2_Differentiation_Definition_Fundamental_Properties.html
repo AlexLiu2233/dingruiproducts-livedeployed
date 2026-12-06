@@ -1053,20 +1053,28 @@ body.lang-zh [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -1095,8 +1103,8 @@ body.lang-zh [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <style id="sg-figure-css">
@@ -1110,7 +1118,7 @@ body.lang-zh [data-lang="en"] { display: none; }
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -1131,7 +1139,7 @@ body.lang-zh [data-lang="en"] { display: none; }
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -1254,12 +1262,12 @@ body.lang-zh [data-lang="en"] { display: none; }
   <div class="formula-box" style="border-top-color: var(--green);">
     <div class="formula-label" style="color: var(--green);" data-lang="en">Average Rate of Change (Difference Quotient)</div>
     <div class="formula-label" style="color: var(--green);" data-lang="zh">平均变化率（差商）</div>
-    $$ \text{AROC} = \frac{f(b) - f(a)}{b - a} $$
+    $$ \mathrm{AROC} = \frac{f(b) - f(a)}{b - a} $$
     <p style="font-size: 0.92rem; color: var(--text-secondary); margin-top: 12px; line-height: 1.6;" data-lang="en">
-      This is the slope of the <strong>secant line</strong> connecting $(a, f(a))$ and $(b, f(b))$. It tells you how much $f$ changes, on average, per unit change in $x$ over the interval $[a, b]$.
+      Here AROC stands for the average rate of change. It is the slope of the <strong>secant line</strong> connecting $(a, f(a))$ and $(b, f(b))$. It tells you how much $f$ changes, on average, per unit change in $x$ over the interval $[a, b]$.
     </p>
     <p style="font-size: 0.92rem; color: var(--text-secondary); margin-top: 12px; line-height: 1.6;" data-lang="zh">
-      这就是连接 $(a, f(a))$ 与 $(b, f(b))$ 两点的<strong>割线（<code>secant line</code>）</strong>的斜率。它表示在区间 $[a, b]$ 上，$x$ 每变化一个单位，$f$ 平均变化多少。
+      这里 AROC 表示平均变化率。它就是连接 $(a, f(a))$ 与 $(b, f(b))$ 两点的<strong>割线（<code>secant line</code>）</strong>的斜率。它表示在区间 $[a, b]$ 上，$x$ 每变化一个单位，$f$ 平均变化多少。
     </p>
   </div>
 
@@ -1338,7 +1346,7 @@ $$v(3) = \lim_{h \to 0} \frac{s(3+h) - s(3)}{h}$$
 $$v(3) = \lim_{h \to 0} \frac{(h^2 + 2h - 3) - (-3)}{h} = \lim_{h \to 0} \frac{h^2 + 2h}{h}$$
 <p data-lang="en"><strong>Step 3: Cancel $h$ and take the limit.</strong></p>
 <p data-lang="zh"><strong>第 3 步：约去 $h$ 后取极限。</strong></p>
-$$v(3) = \lim_{h \to 0} (h + 2) = 2 \;\text{m/s}$$
+$$v(3) = \lim_{h \to 0} (h + 2) = 2 \;\mathrm{m/s}$$
 <p data-lang="en">The positive sign tells you the particle is moving in the positive direction at $t = 3$.</p>
 <p data-lang="zh">正号说明质点在 $t = 3$ 时正沿正方向运动。</p>
 </div>
@@ -1347,7 +1355,8 @@ $$v(3) = \lim_{h \to 0} (h + 2) = 2 \;\text{m/s}$$
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Always carry the units. A rate of change has units of <em>output per input</em>: if $H(t)$ is height in feet and $t$ is time in minutes, then $H'(t)$ is in feet per minute. When a question asks you to interpret a rate, a complete answer names the quantity, the input value, whether the quantity is increasing or decreasing, and the units. A bare number such as $2$ is an incomplete interpretation.</p><p data-lang="zh">始终带上单位。变化率的单位是<em>输出单位除以输入单位</em>：若 $H(t)$ 是以英尺计的高度、$t$ 是以分钟计的时间，则 $H'(t)$ 的单位是英尺每分钟。题目要求解释（<code>interpret</code>）变化率时，完整的回答要说明是什么量、在哪个输入值、该量在增加还是减少，以及单位。只写一个数（如 $2$）是不完整的解释。</p>
+    <p data-lang="en">Always carry the units. A rate of change has units of <em>output per input</em>: if $H(t)$ is height in feet and $t$ is time in minutes, then $H'(t)$ is in feet per minute.</p><p data-lang="zh">始终带上单位。变化率的单位是<em>输出单位除以输入单位</em>：若 $H(t)$ 是以英尺计的高度、$t$ 是以分钟计的时间，则 $H'(t)$ 的单位是英尺每分钟。</p>
+    <p data-lang="en">When a question asks you to interpret a rate, a complete answer names the quantity, the input value, whether the quantity is increasing or decreasing, and the units. A bare number such as $2$ is an incomplete interpretation.</p><p data-lang="zh">题目要求解释（<code>interpret</code>）变化率时，完整的回答要说明是什么量、在哪个输入值、该量在增加还是减少，以及单位。只写一个数（如 $2$）是不完整的解释。</p>
   </div>
 
   <div class="sg-check">
@@ -1410,6 +1419,18 @@ $$v(3) = \lim_{h \to 0} (h + 2) = 2 \;\text{m/s}$$
     <span style="display:block; margin-top:6px;">$y'$：当 $y = f(x)$ 时的简写</span>
     <span style="display:block; margin-top:6px;">$\dfrac{d}{dx}[f(x)]$：算子记号：“$f(x)$ 对 $x$ 求导”</span>
     <span style="display:block; margin-top:10px;">这几种记号都必须熟练读写：教材和考题都会混用。</span>
+  </div>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: two inventors and two notations</span><span data-lang="zh">历史：两位发明者与两种记号</span></div>
+    <p data-lang="en">Isaac Newton began working out his calculus, which he called the method of fluxions, around 1666. He did not publish it in full for decades. Gottfried Wilhelm Leibniz developed his own version from 1674 and published first, in a 1684 paper.</p>
+    <p data-lang="zh">艾萨克·牛顿大约从 1666 年起发展他的微积分，他称之为“流数法”（<code>method of fluxions</code>），但几十年间都没有完整发表。戈特弗里德·威廉·莱布尼茨从 1674 年起发展了自己的版本，并在 1684 年的一篇论文中率先发表。</p>
+    <p data-lang="en">A bitter priority dispute followed. The Royal Society's committee report of 1712 and 1713 sided with Newton, but Newton himself wrote it. Historians now agree that the two men invented calculus independently.</p>
+    <p data-lang="zh">随后爆发了激烈的优先权之争。英国皇家学会委员会在 1712 至 1713 年间的报告支持牛顿，但报告其实出自牛顿本人之手。如今历史学家公认，两人是各自独立发明微积分的。</p>
+    <p data-lang="en">The notation $\frac{dy}{dx}$ is Leibniz's own. The prime notation $f'(x)$ is Lagrange's: he used primes for derivatives in memoirs from about 1770 and in his 1797 book <em>Théorie des fonctions analytiques</em>.</p>
+    <p data-lang="zh">记号 $\frac{dy}{dx}$ 出自莱布尼茨本人。撇号记号 $f'(x)$ 出自拉格朗日：他约从 1770 年起在论文中用撇号表示导数，并在 1797 年的著作<code>Théorie des fonctions analytiques</code>（《解析函数论》）中使用。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Leibniz%E2%80%93Newton_calculus_controversy" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Leibniz–Newton calculus controversy (dates and the 1713 report)</span><span data-lang="zh">维基百科：<code>Leibniz–Newton calculus controversy</code>（年代与 1713 年的报告）</span></a></p>
+    <p><a href="https://en.wikipedia.org/wiki/Notation_for_differentiation" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Notation for differentiation (an overview of how derivatives are written today)</span><span data-lang="zh">维基百科：<code>Notation for differentiation</code>（当今常见导数写法概览）</span></a></p>
   </div>
 
   <div class="concept-box" data-lang="en">
@@ -1494,15 +1515,15 @@ $$L(4.2) = 2 + \tfrac{1}{4}(0.2) = 2.05$$
 
   <div class="concept-box purple" data-lang="en">
     <strong style="color: var(--purple);">Over- or Underestimate? Use Concavity</strong>
-    <span style="display:block; margin-top:8px;">A tangent-line approximation lies <strong>above</strong> the curve where $f$ is concave down ($f^{\prime\prime} < 0$) → overestimate.</span>
-    <span style="display:block; margin-top:4px;">It lies <strong>below</strong> the curve where $f$ is concave up ($f^{\prime\prime} > 0$) → underestimate.</span>
-    <span style="display:block; margin-top:8px;">This concavity argument is the standard justification for an over- or underestimate, and a quick sketch makes it easy to see.</span>
+    <span style="display:block; margin-top:8px;">A tangent-line approximation lies <strong>above</strong> the curve where $f$ is concave down (for example, where $f^{\prime\prime} < 0$) → overestimate.</span>
+    <span style="display:block; margin-top:4px;">It lies <strong>below</strong> the curve where $f$ is concave up (for example, where $f^{\prime\prime} > 0$) → underestimate.</span>
+    <span style="display:block; margin-top:8px;">Cite this concavity argument to justify an over- or underestimate; a quick sketch makes it easy to see.</span>
   </div>
   <div class="concept-box purple" data-lang="zh">
     <strong style="color: var(--purple);">高估还是低估？看凹凸性</strong>
-    <span style="display:block; margin-top:8px;">当 $f$ 下凹（$f^{\prime\prime} < 0$）时，切线近似位于曲线<strong>上方</strong> → 高估。</span>
-    <span style="display:block; margin-top:4px;">当 $f$ 上凹（$f^{\prime\prime} > 0$）时，切线近似位于曲线<strong>下方</strong> → 低估。</span>
-    <span style="display:block; margin-top:8px;">这种凹凸性论证是判断高估或低估的标准依据，随手画个草图就能看清。</span>
+    <span style="display:block; margin-top:8px;">当 $f$ 下凹（例如 $f^{\prime\prime} < 0$ 处）时，切线近似位于曲线<strong>上方</strong> → 高估。</span>
+    <span style="display:block; margin-top:4px;">当 $f$ 上凹（例如 $f^{\prime\prime} > 0$ 处）时，切线近似位于曲线<strong>下方</strong> → 低估。</span>
+    <span style="display:block; margin-top:8px;">判断高估或低估时要引用这种凹凸性论证，随手画个草图就能看清。</span>
   </div>
 
   <div class="sg-examtip">
@@ -1595,8 +1616,8 @@ $$L(4.2) = 2 + \tfrac{1}{4}(0.2) = 2.05$$
 <p data-lang="en">Estimate $f'(3)$ using the table values on either side of $x = 3$ (they are not equally spaced from $3$):</p>
 <p data-lang="zh">用 $x = 3$ 两侧的表值估计 $f'(3)$（两点与 $3$ 的距离不相等）：</p>
 $$f'(3) \approx \frac{f(4) - f(1)}{4 - 1} = \frac{11 - 2}{3} = 3$$
-<p data-lang="en">Or, as a one-sided (forward) difference from $x = 3$ to the nearest table value on its right (less reliable than an estimate that straddles $x = 3$, because it uses only one side):</p>
-<p data-lang="zh">或者用单侧（前向）差商，从 $x = 3$ 到其右侧最近的表值（不如夹住 $x = 3$ 的估计可靠，因为只用了一侧）：</p>
+<p data-lang="en">Or use a one-sided (forward) difference from $x = 3$ to the nearest table value on its right (a narrower interval, but only one side of $x = 3$):</p>
+<p data-lang="zh">或者用单侧（前向）差商，从 $x = 3$ 到其右侧最近的表值（区间更窄，但只用了 $x = 3$ 的一侧）：</p>
 $$f'(3) \approx \frac{f(4) - f(3)}{4 - 3} = \frac{11 - 8}{1} = 3$$
 </div>
     </div>
@@ -1611,19 +1632,21 @@ $$f'(3) \approx \frac{f(4) - f(3)}{4 - 3} = \frac{11 - 8}{1} = 3$$
 <p data-lang="en"><strong>Step 1: Without a symmetric point available, use the one-sided difference quotient between the two points you can actually read off the graph.</strong></p>
 <p data-lang="zh"><strong>第 1 步：由于没有对称点可用，就用图像上实际能读出的两点求单侧差商。</strong></p>
 $$f'(2) \approx \frac{f(2.5) - f(2)}{2.5 - 2} = \frac{4.2 - 3}{0.5} = 2.4$$
-<p data-lang="en"><strong>Step 2: State the estimate with its limitation.</strong> Because this uses a fairly wide interval ($h = 0.5$, not $h \to 0$) and only one side, it's a rougher estimate than a symmetric difference over a small $h$ would give. That is acceptable: the question asks for an estimate, and a correctly written difference quotient between two readable points is a complete estimate even though it differs slightly from the true derivative.</p>
-<p data-lang="zh"><strong>第 2 步：说明估计值及其局限性。</strong>由于这里用的区间较宽（$h = 0.5$，而非 $h \to 0$）且只用了单侧，这比用较小 $h$ 的对称差商得到的估计更粗糙。这没有问题：题目要的是估计值，用两个可读点正确写出的差商就是完整的估计，即使它与真实导数略有差别。</p>
+<p data-lang="en"><strong>Step 2: State the estimate with its limitation.</strong> Because this uses a fairly wide interval ($h = 0.5$, not $h \to 0$) and only one side, it's a rougher estimate than a symmetric difference over a small $h$ would give.</p>
+<p data-lang="zh"><strong>第 2 步：说明估计值及其局限性。</strong>由于这里用的区间较宽（$h = 0.5$，而非 $h \to 0$）且只用了单侧，这比用较小 $h$ 的对称差商得到的估计更粗糙。</p>
+<p data-lang="en">That is acceptable: the question asks for an estimate, and a correctly written difference quotient between two readable points is a complete estimate even though it differs slightly from the true derivative.</p>
+<p data-lang="zh">这没有问题：题目要的是估计值，用两个可读点正确写出的差商就是完整的估计，即使它与真实导数略有差别。</p>
 </div>
     </div>
   </details>
 
   <div class="concept-box purple" data-lang="en">
-    <strong style="color: var(--purple);">Going Deeper: Why Symmetric Points Estimate Better</strong>
-    <span style="display:block; margin-top:8px;">Both estimates above happened to agree, but that's not guaranteed. In general, the <strong>symmetric (central) difference</strong> $\dfrac{f(a+h) - f(a-h)}{2h}$ tends to be a better estimate of $f'(a)$ than a one-sided difference using the same spacing $h$, because the curvature of $f$ on either side partially cancels out rather than compounding in one direction. When a table gives you a choice, prefer the two points that straddle $a$ symmetrically over two points on the same side.</span>
+    <strong style="color: var(--purple);">Why Symmetric Points Usually Estimate Better</strong>
+    <span style="display:block; margin-top:8px;">The two table estimates above (both $3$) happened to agree, but that's not guaranteed. In general, the <strong>symmetric (central) difference</strong> $\dfrac{f(a+h) - f(a-h)}{2h}$ tends to be a better estimate of $f'(a)$ than a one-sided difference using the same spacing $h$, because the curvature of $f$ on either side partially cancels out rather than compounding in one direction. When a table gives you a choice, prefer the two points that straddle $a$ symmetrically over two points on the same side. Unless a question asks for a particular method, any difference quotient built from two nearby table values is a valid estimate.</span>
   </div>
   <div class="concept-box purple" data-lang="zh">
-    <strong style="color: var(--purple);">拓展：为什么对称取点估计更准</strong>
-    <span style="display:block; margin-top:8px;">上面两种估计恰好一致，但这并非总是如此。一般来说，<strong>对称（中心）差商</strong> $\dfrac{f(a+h) - f(a-h)}{2h}$ 通常比使用相同间距 $h$ 的单侧差商更接近 $f'(a)$，因为 $f$ 两侧的弯曲程度会部分抵消，而不是朝同一方向累积。如果表格允许选择，应优先选取以 $a$ 为中心对称分布的两点，而不是同一侧的两点。</span>
+    <strong style="color: var(--purple);">为什么对称取点通常估计更准</strong>
+    <span style="display:block; margin-top:8px;">上面两个表格估计（都是 $3$）恰好一致，但这并非总是如此。一般来说，<strong>对称（中心）差商</strong> $\dfrac{f(a+h) - f(a-h)}{2h}$ 通常比使用相同间距 $h$ 的单侧差商更接近 $f'(a)$，因为 $f$ 两侧的弯曲程度会部分抵消，而不是朝同一方向累积。如果表格允许选择，应优先选取以 $a$ 为中心对称分布的两点，而不是同一侧的两点。除非题目指定方法，用两个邻近表值构成的任何差商都是有效的估计。</span>
   </div>
 
   <div class="quiz" data-answer="1">
@@ -1652,6 +1675,10 @@ $$f'(2) \approx \frac{f(2.5) - f(2)}{2.5 - 2} = \frac{4.2 - 3}{0.5} = 2.4$$
     <details class="sg-q">
       <summary><span data-lang="en">For $f(x) = x^3$ at $a = 1$ with $h = 0.1$, compute the forward difference $\frac{f(1.1) - f(1)}{0.1}$ and the central difference $\frac{f(1.1) - f(0.9)}{0.2}$. Which is closer to $f'(1) = 3$?</span><span data-lang="zh">对 $f(x) = x^3$，取 $a = 1$、$h = 0.1$，计算前向差商 $\frac{f(1.1) - f(1)}{0.1}$ 与中心差商 $\frac{f(1.1) - f(0.9)}{0.2}$。哪一个更接近 $f'(1) = 3$？</span></summary>
       <div class="sg-a"><p data-lang="en">Forward: $\frac{1.331 - 1}{0.1} = 3.31$, an error of $0.31$. Central: $\frac{1.331 - 0.729}{0.2} = \frac{0.602}{0.2} = 3.01$, an error of only $0.01$. The central difference is much closer.</p><p data-lang="zh">前向：$\frac{1.331 - 1}{0.1} = 3.31$，误差为 $0.31$。中心：$\frac{1.331 - 0.729}{0.2} = \frac{0.602}{0.2} = 3.01$，误差仅 $0.01$。中心差商要准确得多。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A graph of $g$ passes through the readable points $(1, 4)$ and $(3, 1)$, and no closer points can be read. Estimate $g'(2)$ and say which kind of difference quotient you used.</span><span data-lang="zh">$g$ 的图像经过两个可读点 $(1, 4)$ 与 $(3, 1)$，更近的点无法读出。估计 $g'(2)$，并说明你用的是哪种差商。</span></summary>
+      <div class="sg-a"><p data-lang="en">$g'(2) \approx \frac{g(3) - g(1)}{3 - 1} = \frac{1 - 4}{2} = -1.5$. The two points sit one unit on either side of $x = 2$, so this is a symmetric (central) difference with $h = 1$. It is still only an estimate, because $h$ is not close to $0$.</p><p data-lang="zh">$g'(2) \approx \frac{g(3) - g(1)}{3 - 1} = \frac{1 - 4}{2} = -1.5$。两点分别位于 $x = 2$ 两侧各一个单位处，所以这是 $h = 1$ 的对称（中心）差商。它仍只是估计，因为 $h$ 并不接近 $0$。</p></div>
     </details>
   </div>
 </section>
@@ -1713,20 +1740,42 @@ $$f'(2) \approx \frac{f(2.5) - f(2)}{2.5 - 2} = \frac{4.2 - 3}{0.5} = 2.4$$
     <span style="display:block; margin-top:8px;">函数在某点可以连续但<strong>不可微</strong>（即“连续但不可微”）。可微性是比连续性更强的条件。</span>
   </div>
 
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: why differentiability implies continuity</span><span data-lang="zh">第一性原理：为什么可微蕴含连续</span></div>
+    <p data-lang="en">Suppose $f'(a)$ exists. Continuity at $a$ means $\lim_{h \to 0} f(a+h) = f(a)$, so study the gap $f(a+h) - f(a)$ and show that it tends to $0$.</p>
+    <p data-lang="zh">设 $f'(a)$ 存在。在 $a$ 处连续的意思是 $\lim_{h \to 0} f(a+h) = f(a)$，所以考察差值 $f(a+h) - f(a)$，证明它趋于 $0$。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>For $h \neq 0$, multiply and divide by $h$: $f(a+h) - f(a) = \frac{f(a+h) - f(a)}{h} \cdot h$.</li>
+      <li>As $h \to 0$, the first factor tends to $f'(a)$, a finite number, and the second factor tends to $0$.</li>
+      <li>By the product law for limits, $\lim_{h \to 0}\left[f(a+h) - f(a)\right] = f'(a) \cdot 0 = 0$. So $\lim_{h \to 0} f(a+h) = f(a)$, and $f$ is continuous at $a$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>当 $h \neq 0$ 时，乘以再除以 $h$：$f(a+h) - f(a) = \frac{f(a+h) - f(a)}{h} \cdot h$。</li>
+      <li>当 $h \to 0$ 时，第一个因子趋于 $f'(a)$（一个有限数），第二个因子趋于 $0$。</li>
+      <li>由极限的乘积法则，$\lim_{h \to 0}\left[f(a+h) - f(a)\right] = f'(a) \cdot 0 = 0$。所以 $\lim_{h \to 0} f(a+h) = f(a)$，即 $f$ 在 $a$ 处连续。</li>
+    </ol>
+    <p data-lang="en">The argument cannot run backwards. For $f(x) = |x|$ at $0$ the gap $|h|$ does tend to $0$, but the quotient $\frac{|h|}{h}$ equals $-1$ for $h &lt; 0$ and $1$ for $h &gt; 0$, so it has no limit.</p>
+    <p data-lang="zh">这个论证不能反过来用。对 $f(x) = |x|$ 在 $0$ 处，差值 $|h|$ 确实趋于 $0$，但商 $\frac{|h|}{h}$ 在 $h &lt; 0$ 时为 $-1$、在 $h &gt; 0$ 时为 $1$，因此没有极限。</p>
+    <p data-lang="en">The proof also starts from the value $f(a)$. A derivative at $a$ needs $f(a)$ to exist, so a point that is not in the domain of $f$ is never in the domain of $f'$.</p>
+    <p data-lang="zh">证明还从函数值 $f(a)$ 出发。在 $a$ 处求导需要 $f(a)$ 存在，所以不在 $f$ 定义域内的点，也一定不在 $f'$ 的定义域内。</p>
+  </div>
+
   <div class="qref">
     <div class="qref-title" data-lang="en">Where Does the Derivative Fail to Exist?</div>
     <div class="qref-title" data-lang="zh">导数在哪些情形下不存在？</div>
     <div class="table-wrap">
       <table data-lang="en">
         <tr><th>Type</th><th>What It Looks Like</th><th>Example</th></tr>
-        <tr><td><strong>Corner / Cusp</strong></td><td>Sharp change in direction; left and right derivatives differ</td><td>$f(x) = |x|$ at $x = 0$</td></tr>
-        <tr><td><strong>Vertical Tangent</strong></td><td>Tangent line is vertical (slope → $\pm\infty$)</td><td>$f(x) = \sqrt[3]{x}$ at $x = 0$</td></tr>
+        <tr><td><strong>Corner</strong></td><td>Sharp change in direction; both one-sided derivatives exist but differ</td><td>$f(x) = |x|$ at $x = 0$</td></tr>
+        <tr><td><strong>Cusp</strong></td><td>Slopes tend to $-\infty$ on one side and $+\infty$ on the other</td><td>$f(x) = x^{2/3}$ at $x = 0$</td></tr>
+        <tr><td><strong>Vertical Tangent</strong></td><td>Tangent line is vertical (slope → $+\infty$ from both sides, or $-\infty$ from both sides)</td><td>$f(x) = \sqrt[3]{x}$ at $x = 0$</td></tr>
         <tr><td><strong>Discontinuity</strong></td><td>Jump, removable, or infinite discontinuity</td><td>Piecewise function with a jump</td></tr>
       </table>
       <table data-lang="zh">
         <tr><th>类型</th><th>表现</th><th>例子</th></tr>
-        <tr><td><strong>拐角 / 尖点（<code>corner / cusp</code>）</strong></td><td>方向急剧改变；左、右导数不相等</td><td>$f(x) = |x|$ 在 $x = 0$</td></tr>
-        <tr><td><strong>垂直切线（<code>vertical tangent</code>）</strong></td><td>切线为竖直方向（斜率 → $\pm\infty$）</td><td>$f(x) = \sqrt[3]{x}$ 在 $x = 0$</td></tr>
+        <tr><td><strong>拐角（<code>corner</code>）</strong></td><td>方向急剧改变；两侧导数都存在但不相等</td><td>$f(x) = |x|$ 在 $x = 0$</td></tr>
+        <tr><td><strong>尖点（<code>cusp</code>）</strong></td><td>斜率一侧趋于 $-\infty$，另一侧趋于 $+\infty$</td><td>$f(x) = x^{2/3}$ 在 $x = 0$</td></tr>
+        <tr><td><strong>垂直切线（<code>vertical tangent</code>）</strong></td><td>切线为竖直方向（斜率从两侧都趋于 $+\infty$，或从两侧都趋于 $-\infty$）</td><td>$f(x) = \sqrt[3]{x}$ 在 $x = 0$</td></tr>
         <tr><td><strong>不连续点</strong></td><td>跳跃、可去或无穷不连续点</td><td>含跳跃的分段函数</td></tr>
       </table>
     </div>
@@ -1754,14 +1803,14 @@ $$f'(2) \approx \frac{f(2.5) - f(2)}{2.5 - 2} = \frac{4.2 - 3}{0.5} = 2.4$$
 <p data-lang="en">Is $f$ differentiable at $x = 2$?</p>
 <p data-lang="zh">$f$ 在 $x = 2$ 处是否可微？</p>
 $$f(x) = \begin{cases} x^2, & x \le 2 \\ 4x - 4, & x > 2 \end{cases}$$
-<p data-lang="en"><strong>Step 1: Continuity:</strong></p>
-<p data-lang="zh"><strong>第 1 步：连续性：</strong></p>
+<p data-lang="en"><strong>Step 1: Check continuity.</strong></p>
+<p data-lang="zh"><strong>第 1 步：检验连续性。</strong></p>
 $$\lim_{x \to 2^-} x^2 = 4, \quad \lim_{x \to 2^+}(4x-4) = 4, \quad f(2) = 4 \;\;\checkmark$$
-<p data-lang="en"><strong>Step 2: Derivatives from each side:</strong></p>
-<p data-lang="zh"><strong>第 2 步：两侧的导数：</strong></p>
+<p data-lang="en"><strong>Step 2: Find the derivatives from each side.</strong></p>
+<p data-lang="zh"><strong>第 2 步：求两侧的导数。</strong></p>
 $$\begin{aligned}
-\text{Left: } &\frac{d}{dx}(x^2) = 2x \;\Longrightarrow\; 2(2) = 4 \\[4pt]
-\text{Right: } &\frac{d}{dx}(4x-4) = 4
+x < 2: \;\; &\frac{d}{dx}(x^2) = 2x \;\Longrightarrow\; 2(2) = 4 \\[4pt]
+x > 2: \;\; &\frac{d}{dx}(4x-4) = 4
 \end{aligned}$$
 <p data-lang="en">Left $=$ Right $= 4$, so $f$ is differentiable at $x=2$ and $f'(2) = 4$. ✓</p>
 <p data-lang="zh">左 $=$ 右 $= 4$，因此 $f$ 在 $x=2$ 处可微，$f'(2) = 4$。✓</p>
@@ -1788,8 +1837,8 @@ $$\lim_{x \to 1^-}(x+1) = 2, \quad \lim_{x \to 1^+}\bigl[(x-1)^2+2\bigr] = 2, \q
 <p data-lang="en"><strong>Step 2: Compare one-sided derivatives.</strong></p>
 <p data-lang="zh"><strong>第 2 步：比较两侧导数。</strong></p>
 $$\begin{aligned}
-\text{Left: } &\frac{d}{dx}(x+1) = 1 \\[4pt]
-\text{Right: } &\frac{d}{dx}\bigl[(x-1)^2+2\bigr] = 2(x-1) \;\Longrightarrow\; 2(1-1) = 0
+x < 1: \;\; &\frac{d}{dx}(x+1) = 1 \\[4pt]
+x > 1: \;\; &\frac{d}{dx}\bigl[(x-1)^2+2\bigr] = 2(x-1) \;\Longrightarrow\; 2(1-1) = 0
 \end{aligned}$$
 <p data-lang="en">Left derivative $= 1 \neq 0 =$ right derivative, so $g$ is <strong>not differentiable</strong> at $x = 1$, even though it is perfectly continuous there. Graphically, the two pieces meet smoothly in height but arrive at different slopes, creating a corner.</p>
 <p data-lang="zh">左导数 $= 1 \neq 0 =$ 右导数，所以 $g$ 在 $x = 1$ 处<strong>不可微</strong>，尽管它在该点完全连续。从图像上看，两段曲线在高度上平滑相接，但到达时斜率不同，形成了一个拐角。</p>
@@ -1812,7 +1861,8 @@ $$\begin{aligned}
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">To justify differentiability at the join of a piecewise function, write two checks in order: (1) continuity, with both one-sided limits and the function value; (2) equal one-sided derivatives. Comparing the slopes of the pieces is valid only after continuity holds. For example, $f(x) = x^2$ for $x \le 2$ and $f(x) = 4x$ for $x > 2$ has piece slopes $4$ and $4$ at $x = 2$, yet $f$ jumps from $4$ to $8$ there, so it is not differentiable.</p><p data-lang="zh">论证分段函数在分界点处可微时，按顺序写出两项检验：(1) 连续性，写出两侧极限与函数值；(2) 左右导数相等。只有在连续成立之后，比较各段的斜率才有效。例如，$f(x) = x^2$（$x \le 2$）与 $f(x) = 4x$（$x > 2$）在 $x = 2$ 处两段的斜率分别为 $4$ 和 $4$，但 $f$ 在该点从 $4$ 跳到 $8$，所以不可微。</p>
+    <p data-lang="en">To justify differentiability at the join of a piecewise function, write two checks in order: (1) continuity, with both one-sided limits and the function value; (2) equal one-sided derivatives. Comparing the slopes of the pieces is valid only after continuity holds.</p><p data-lang="zh">论证分段函数在分界点处可微时，按顺序写出两项检验：(1) 连续性，写出两侧极限与函数值；(2) 左右导数相等。只有在连续成立之后，比较各段的斜率才有效。</p>
+    <p data-lang="en">For example, $f(x) = x^2$ for $x \le 2$ and $f(x) = 4x$ for $x > 2$ has piece slopes $4$ and $4$ at $x = 2$, yet $f$ jumps from $4$ to $8$ there, so it is not differentiable.</p><p data-lang="zh">例如，$f(x) = x^2$（$x \le 2$）与 $f(x) = 4x$（$x > 2$）在 $x = 2$ 处两段的斜率分别为 $4$ 和 $4$，但 $f$ 在该点从 $4$ 跳到 $8$，所以不可微。</p>
   </div>
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
@@ -1827,6 +1877,10 @@ $$\begin{aligned}
     <details class="sg-q">
       <summary><span data-lang="en">Find $a$ and $b$ so that $f(x) = x^2$ for $x \le 1$ and $f(x) = ax + b$ for $x > 1$ is differentiable at $x = 1$.</span><span data-lang="zh">求 $a$ 与 $b$，使 $f(x) = x^2$（$x \le 1$）与 $f(x) = ax + b$（$x > 1$）在 $x = 1$ 处可微。</span></summary>
       <div class="sg-a"><p data-lang="en">Continuity: $1^2 = a + b$, so $a + b = 1$. Equal one-sided derivatives: $2(1) = a$, so $a = 2$. Then $b = 1 - 2 = -1$, giving $f(x) = 2x - 1$ for $x > 1$, which is the tangent line to $x^2$ at $x = 1$.</p><p data-lang="zh">连续：$1^2 = a + b$，即 $a + b = 1$。左右导数相等：$2(1) = a$，所以 $a = 2$。于是 $b = 1 - 2 = -1$，即 $x > 1$ 时 $f(x) = 2x - 1$，正是 $x^2$ 在 $x = 1$ 处的切线。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Each function below is not differentiable at $x = 0$. Name the reason for each: $x^{2/3}$; $|x|$; $\sqrt[3]{x}$; and $f(x) = 1$ for $x &lt; 0$, $f(x) = 2$ for $x \ge 0$.</span><span data-lang="zh">下列每个函数在 $x = 0$ 处都不可微。分别说明原因：$x^{2/3}$；$|x|$；$\sqrt[3]{x}$；以及 $x &lt; 0$ 时 $f(x) = 1$、$x \ge 0$ 时 $f(x) = 2$ 的函数。</span></summary>
+      <div class="sg-a"><p data-lang="en">$x^{2/3}$ has a cusp: it is continuous, but $\frac{d}{dx}\left[x^{2/3}\right] = \frac{2}{3x^{1/3}}$ tends to $-\infty$ from the left and $+\infty$ from the right. $|x|$ has a corner: its one-sided derivatives are $-1$ and $1$.</p><p data-lang="zh">$x^{2/3}$ 有尖点（<code>cusp</code>）：它连续，但 $\frac{d}{dx}\left[x^{2/3}\right] = \frac{2}{3x^{1/3}}$ 从左侧趋于 $-\infty$、从右侧趋于 $+\infty$。$|x|$ 有拐角（<code>corner</code>）：两侧导数分别为 $-1$ 与 $1$。</p><p data-lang="en">$\sqrt[3]{x}$ has a vertical tangent: $\frac{d}{dx}\left[\sqrt[3]{x}\right] = \frac{1}{3x^{2/3}}$ tends to $+\infty$ from both sides. The last function has a jump discontinuity at $0$, so it cannot be differentiable there, even though both pieces have slope $0$.</p><p data-lang="zh">$\sqrt[3]{x}$ 有垂直切线：$\frac{d}{dx}\left[\sqrt[3]{x}\right] = \frac{1}{3x^{2/3}}$ 从两侧都趋于 $+\infty$。最后一个函数在 $0$ 处有跳跃间断，所以在该点不可能可微，尽管两段的斜率都是 $0$。</p></div>
     </details>
   </div>
 </section>
@@ -1850,11 +1904,11 @@ $$\begin{aligned}
 
   <div class="concept-box" data-lang="en">
     <strong style="color: var(--accent);">Why This Matters</strong>
-    The power rule is the single most-used differentiation rule. It works for any real exponent and replaces the tedious limit definition for polynomial-type functions.
+    The power rule turns the limit-definition calculation into one step for every power of $x$. It works for any real exponent and replaces the tedious limit definition for polynomial-type functions.
   </div>
   <div class="concept-box" data-lang="zh">
     <strong style="color: var(--accent);">为什么重要</strong>
-    幂法则（<code>power rule</code>）是使用率最高的求导（<code>differentiate</code>）法则。它适用于任意实指数，可以替代对多项式类函数繁琐的极限定义。
+    幂法则（<code>power rule</code>）把用极限定义求导（<code>differentiate</code>）的计算化为一步，适用于 $x$ 的每一个幂。它适用于任意实指数，可以替代对多项式类函数繁琐的极限定义。
   </div>
 
   <div class="formula-box">
@@ -1863,6 +1917,26 @@ $$\begin{aligned}
     $$ \frac{d}{dx}\left[x^n\right] = n \cdot x^{n-1} $$
     <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="en">for any real number $n$</p>
     <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="zh">对任意实数 $n$ 都成立</p>
+  </div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the power rule for positive whole-number exponents</span><span data-lang="zh">第一性原理：正整数指数的幂法则</span></div>
+    <p data-lang="en">Let $n$ be a positive integer and start from the limit definition with $f(x) = x^n$. The binomial expansion does the work.</p>
+    <p data-lang="zh">设 $n$ 为正整数，对 $f(x) = x^n$ 从极限定义出发。二项式展开（<code>binomial expansion</code>）完成主要工作。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>Expand: $(x+h)^n = x^n + nx^{n-1}h + \binom{n}{2}x^{n-2}h^2 + \cdots + h^n$. Every term after the second contains $h^2$ or a higher power of $h$.</li>
+      <li>Subtract $x^n$ and divide by $h \neq 0$: $\frac{(x+h)^n - x^n}{h} = nx^{n-1} + \binom{n}{2}x^{n-2}h + \cdots + h^{n-1}$.</li>
+      <li>Let $h \to 0$. Every term after the first still has a factor of $h$ and tends to $0$, so $\frac{d}{dx}\left[x^n\right] = nx^{n-1}$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>展开：$(x+h)^n = x^n + nx^{n-1}h + \binom{n}{2}x^{n-2}h^2 + \cdots + h^n$。第二项之后的每一项都含有 $h^2$ 或 $h$ 的更高次幂。</li>
+      <li>减去 $x^n$ 并除以 $h \neq 0$：$\frac{(x+h)^n - x^n}{h} = nx^{n-1} + \binom{n}{2}x^{n-2}h + \cdots + h^{n-1}$。</li>
+      <li>令 $h \to 0$。第一项之后的每一项仍含因子 $h$，都趋于 $0$，所以 $\frac{d}{dx}\left[x^n\right] = nx^{n-1}$。</li>
+    </ol>
+    <p data-lang="en">For example, with $n = 3$: $\frac{(x+h)^3 - x^3}{h} = 3x^2 + 3xh + h^2$, which tends to $3x^2$.</p>
+    <p data-lang="zh">例如 $n = 3$ 时：$\frac{(x+h)^3 - x^3}{h} = 3x^2 + 3xh + h^2$，它趋于 $3x^2$。</p>
+    <p data-lang="en">This proof covers positive integers only. Negative whole-number exponents follow from the quotient rule (Topic 2.9). Fractional and other real exponents are proved with later tools, so this unit uses the rule for them without proof.</p>
+    <p data-lang="zh">这个证明只适用于正整数。负整数指数可由商的法则（专题 2.9）得到。分数及其他实数指数要用后面的工具证明，所以本单元对它们直接使用该法则而不加证明。</p>
   </div>
 
   <div class="concept-box orange" data-lang="en">
@@ -1912,8 +1986,8 @@ $$\begin{aligned}
 g'(x) &= \tfrac{5}{2}x^{3/2} - 4\!\left(-\tfrac{3}{2}\right)x^{-5/2} \\[4pt]
 &= \tfrac{5}{2}x^{3/2} + 6x^{-5/2}
 \end{aligned}$$
-<p data-lang="en">The hard part of a problem like this is almost never the differentiation itself; it's converting every radical and fraction into a single power of $x$ <em>before</em> you differentiate. Rushing that step is a very common source of sign and exponent errors.</p>
-<p data-lang="zh">这类题目的难点几乎从不在求导本身，而在于求导<em>之前</em>把每个根式和分式都化为 $x$ 的单一次幂。若在这一步操之过急，正是符号与指数出错的常见原因。</p>
+<p data-lang="en">The hard part of a problem like this is almost never the differentiation itself; it's converting every radical and fraction into a single power of $x$ <em>before</em> you differentiate. Rushing that step leads to sign and exponent errors.</p>
+<p data-lang="zh">这类题目的难点几乎从不在求导本身，而在于求导<em>之前</em>把每个根式和分式都化为 $x$ 的单一次幂。若在这一步操之过急，就容易出现符号与指数错误。</p>
 </div>
     </div>
   </details>
@@ -1967,6 +2041,10 @@ $$y - 4 = \tfrac{1}{3}(x - 8)$$
     <details class="sg-q">
       <summary><span data-lang="en">Find every point where the tangent line to $y = x^3 - 12x$ is horizontal.</span><span data-lang="zh">求 $y = x^3 - 12x$ 的切线为水平的所有点。</span></summary>
       <div class="sg-a"><p data-lang="en">$y' = 3x^2 - 12 = 0$ gives $x^2 = 4$, so $x = 2$ or $x = -2$. Then $y(2) = 8 - 24 = -16$ and $y(-2) = -8 + 24 = 16$. The points are $(2, -16)$ and $(-2, 16)$.</p><p data-lang="zh">$y' = 3x^2 - 12 = 0$ 得 $x^2 = 4$，所以 $x = 2$ 或 $x = -2$。又 $y(2) = 8 - 24 = -16$，$y(-2) = -8 + 24 = 16$。所求点为 $(2, -16)$ 与 $(-2, 16)$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Use the binomial expansion and the limit definition to find $\frac{d}{dx}\left[x^4\right]$.</span><span data-lang="zh">用二项式展开和极限定义求 $\frac{d}{dx}\left[x^4\right]$。</span></summary>
+      <div class="sg-a"><p data-lang="en">$(x+h)^4 - x^4 = 4x^3h + 6x^2h^2 + 4xh^3 + h^4$. Dividing by $h$ gives $4x^3 + 6x^2h + 4xh^2 + h^3$, which tends to $4x^3$ as $h \to 0$. This matches the power rule with $n = 4$.</p><p data-lang="zh">$(x+h)^4 - x^4 = 4x^3h + 6x^2h^2 + 4xh^3 + h^4$。除以 $h$ 得 $4x^3 + 6x^2h + 4xh^2 + h^3$，当 $h \to 0$ 时趋于 $4x^3$。这与 $n = 4$ 时的幂法则一致。</p></div>
     </details>
   </div>
 </section>
@@ -2051,11 +2129,11 @@ $$\frac{dy}{dx} = 9x^2 + 2x + 1$$
   </details>
 
   <div class="concept-box purple" data-lang="en">
-    <strong style="color: var(--purple);">Going Deeper: Why These Rules Work (Linearity)</strong>
+    <strong style="color: var(--purple);">Why These Rules Work: Linearity</strong>
     <span style="display:block; margin-top:8px;">The sum, difference, and constant-multiple rules are really one fact in disguise: <strong>differentiation is linear</strong>. For constants $c_1, c_2$, $\dfrac{d}{dx}\bigl[c_1 f(x) + c_2 g(x)\bigr] = c_1 f'(x) + c_2 g'(x)$. This follows directly from the limit definition, because limits themselves are linear: the limit of a sum is the sum of the limits, and constants pull straight through a limit. It's why you never need a separate rule for, say, "the derivative of a difference of three terms": linearity handles any finite combination at once.</span>
   </div>
   <div class="concept-box purple" data-lang="zh">
-    <strong style="color: var(--purple);">拓展：这些法则为何成立（线性性）</strong>
+    <strong style="color: var(--purple);">这些法则为何成立：线性性</strong>
     <span style="display:block; margin-top:8px;">求和、求差与常数倍法则其实是同一个事实的不同表现：<strong>求导是线性的</strong>。对常数 $c_1, c_2$，有 $\dfrac{d}{dx}\bigl[c_1 f(x) + c_2 g(x)\bigr] = c_1 f'(x) + c_2 g'(x)$。这直接源于极限的定义，因为极限本身就是线性的：和的极限等于极限的和，常数可以直接提到极限外面。这也是为什么你从不需要为"三项之差求导"单独设一条法则：线性性一次性处理了任意有限项的组合。</span>
   </div>
 
@@ -2090,6 +2168,10 @@ $$\frac{dy}{dx} = 9x^2 + 2x + 1$$
       <summary><span data-lang="en">Expand $y = (2x - 1)^2$, find $\frac{dy}{dx}$, and write the tangent line at $x = 1$.</span><span data-lang="zh">展开 $y = (2x - 1)^2$，求 $\frac{dy}{dx}$，并写出 $x = 1$ 处的切线。</span></summary>
       <div class="sg-a"><p data-lang="en">$y = 4x^2 - 4x + 1$, so $\frac{dy}{dx} = 8x - 4$. At $x = 1$: $y = 1$ and the slope is $8 - 4 = 4$. Tangent line: $y - 1 = 4(x - 1)$.</p><p data-lang="zh">$y = 4x^2 - 4x + 1$，所以 $\frac{dy}{dx} = 8x - 4$。在 $x = 1$ 处：$y = 1$，斜率为 $8 - 4 = 4$。切线：$y - 1 = 4(x - 1)$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain, from the limit definition, why $\frac{d}{dx}\left[f(x) + g(x)\right] = f'(x) + g'(x)$ when $f$ and $g$ are differentiable.</span><span data-lang="zh">从极限定义出发，解释当 $f$ 与 $g$ 可微时为什么 $\frac{d}{dx}\left[f(x) + g(x)\right] = f'(x) + g'(x)$。</span></summary>
+      <div class="sg-a"><p data-lang="en">The difference quotient of $f + g$ splits into two quotients: $\frac{f(x+h) - f(x)}{h} + \frac{g(x+h) - g(x)}{h}$. Both have limits, so by the sum law for limits the limit of the sum is $f'(x) + g'(x)$. Differentiation inherits linearity from limits.</p><p data-lang="zh">$f + g$ 的差商可以拆成两个差商：$\frac{f(x+h) - f(x)}{h} + \frac{g(x+h) - g(x)}{h}$。两者的极限都存在，所以由极限的和法则，和的极限为 $f'(x) + g'(x)$。求导的线性性来自极限的线性性。</p></div>
+    </details>
   </div>
 </section>
 
@@ -2115,14 +2197,14 @@ $$\frac{dy}{dx} = 9x^2 + 2x + 1$$
     <div class="qref-title" data-lang="zh">必背的基本导数</div>
     <div class="table-wrap">
       <table data-lang="en">
-        <tr><th>Function $f(x)$</th><th>Derivative $f'(x)$</th></tr>
+        <tr><th>Function</th><th>Derivative</th></tr>
         <tr><td>$\sin x$</td><td>$\cos x$</td></tr>
         <tr><td>$\cos x$</td><td>$-\sin x$</td></tr>
         <tr><td>$e^x$</td><td>$e^x$</td></tr>
         <tr><td>$\ln x$</td><td>$\dfrac{1}{x}$</td></tr>
       </table>
       <table data-lang="zh">
-        <tr><th>函数 $f(x)$</th><th>导数 $f'(x)$</th></tr>
+        <tr><th>函数</th><th>导数</th></tr>
         <tr><td>$\sin x$</td><td>$\cos x$</td></tr>
         <tr><td>$\cos x$</td><td>$-\sin x$</td></tr>
         <tr><td>$e^x$</td><td>$e^x$</td></tr>
@@ -2133,12 +2215,12 @@ $$\frac{dy}{dx} = 9x^2 + 2x + 1$$
 
   <div class="concept-box red" data-lang="en">
     <strong style="color: var(--red);">Watch the Sign!</strong>
-    <span style="display:block; margin-top:8px;">The derivative of $\cos x$ is $\mathbf{-}\sin x$; note the negative sign. Many students forget this.</span>
+    <span style="display:block; margin-top:8px;">The derivative of $\cos x$ is $\mathbf{-}\sin x$; note the negative sign. It is easy to drop.</span>
     <span style="display:block; margin-top:8px;">Memory aid: the "co-" functions (cosine, cotangent, cosecant) all pick up a <strong>negative sign</strong> when differentiated.</span>
   </div>
   <div class="concept-box red" data-lang="zh">
     <strong style="color: var(--red);">小心符号！</strong>
-    <span style="display:block; margin-top:8px;">$\cos x$ 的导数是 $\mathbf{-}\sin x$，注意那个负号。许多同学会忘记。</span>
+    <span style="display:block; margin-top:8px;">$\cos x$ 的导数是 $\mathbf{-}\sin x$，注意那个负号，它很容易被漏掉。</span>
     <span style="display:block; margin-top:8px;">记忆口诀：以“co-”开头的函数（余弦、余切、余割）求导后都会多出一个<strong>负号</strong>。</span>
   </div>
 
@@ -2181,8 +2263,8 @@ $$f'(x) = 2\cos x - 1$$
 <p data-lang="en"><strong>Step 2: Solve $f'(x) = 0$ on the given interval.</strong></p>
 <p data-lang="zh"><strong>第 2 步：在给定区间上求解 $f'(x) = 0$。</strong></p>
 $$2\cos x - 1 = 0 \;\Longrightarrow\; \cos x = \tfrac{1}{2} \;\Longrightarrow\; x = \tfrac{\pi}{3},\ \tfrac{5\pi}{3}$$
-<p data-lang="en">Both values lie in $(0, 2\pi)$, and both are valid solutions of $\cos x = \tfrac{1}{2}$ on that interval. Remember that a trig equation over an interval longer than one period generally has more than one solution, and it's a common error to report only the first one you find.</p>
-<p data-lang="zh">两个值都落在 $(0, 2\pi)$ 内，都是该区间上 $\cos x = \tfrac{1}{2}$ 的有效解。注意在超过一个周期的区间上，三角方程通常不止一个解，只报告找到的第一个解是常见错误。</p>
+<p data-lang="en">Both values lie in $(0, 2\pi)$, and both are valid solutions of $\cos x = \tfrac{1}{2}$ on that interval. Remember that a trig equation over an interval longer than one period generally has more than one solution, so do not stop at the first one you find.</p>
+<p data-lang="zh">两个值都落在 $(0, 2\pi)$ 内，都是该区间上 $\cos x = \tfrac{1}{2}$ 的有效解。注意在超过一个周期的区间上，三角方程通常不止一个解，所以不要只报告找到的第一个解。</p>
 </div>
     </div>
   </details>
@@ -2208,15 +2290,15 @@ $$2\cos x - 1 = 0 \;\Longrightarrow\; \cos x = \tfrac{1}{2} \;\Longrightarrow\; 
     <div class="quiz-explain wrong-exp"><span data-lang="en">✗ Not quite. Recognize this as $f'(2)$ where $f(x) = e^x$. The derivative of $e^x$ is $e^x$, so the answer is $e^2$.</span><span data-lang="zh">✗ 还差一点。把它认作 $f(x) = e^x$ 时的 $f'(2)$。$e^x$ 的导数仍是 $e^x$，因此答案是 $e^2$。</span></div>
   </div>
 
-  <details style="margin-top: 18px;">
-    <summary><strong><span data-lang="en">Derivation: Why $\dfrac{d}{dx}[\sin x] = \cos x$ (from the limit definition)</span><span data-lang="zh">推导：为何 $\dfrac{d}{dx}[\sin x] = \cos x$（从极限定义出发）</span></strong></summary>
-    <div class="detail-body">
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the derivative of sine from the limit definition</span><span data-lang="zh">第一性原理：由极限定义求正弦的导数</span></div>
+    <div>
       <p data-lang="en">This proof uses two limits from <strong>Unit 1</strong> as building blocks:</p>
       <p data-lang="zh">本证明用到<strong>单元 1</strong> 中的两个极限作为基础：</p>
       <div class="formula-box">
-        $$\lim_{h \to 0}\frac{\sin h}{h} = 1 \qquad\text{and}\qquad \lim_{h \to 0}\frac{\cos h - 1}{h} = 0$$
-        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="en">The first comes from the Squeeze Theorem on $\cos h \le \frac{\sin h}{h} \le 1$. The second follows from the first via the identity $\cos h - 1 = -\dfrac{\sin^2 h}{\cos h + 1}$.</p>
-        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="zh">第一个来自夹逼定理 $\cos h \le \frac{\sin h}{h} \le 1$。第二个由第一个借助恒等式 $\cos h - 1 = -\dfrac{\sin^2 h}{\cos h + 1}$ 推出。</p>
+        $$\lim_{h \to 0}\frac{\sin h}{h} = 1, \qquad \lim_{h \to 0}\frac{\cos h - 1}{h} = 0$$
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="en">The first comes from the Squeeze Theorem on $\cos h \le \frac{\sin h}{h} \le 1$ (for small $h \neq 0$). The second follows from the first via the identity $\cos h - 1 = -\dfrac{\sin^2 h}{\cos h + 1}$.</p>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="zh">第一个来自夹逼定理 $\cos h \le \frac{\sin h}{h} \le 1$（对很小的 $h \neq 0$）。第二个由第一个借助恒等式 $\cos h - 1 = -\dfrac{\sin^2 h}{\cos h + 1}$ 推出。</p>
       </div>
 
       <div class="worked-solution">
@@ -2239,13 +2321,13 @@ $$2\cos x - 1 = 0 \;\Longrightarrow\; \cos x = \tfrac{1}{2} \;\Longrightarrow\; 
         <p data-lang="zh"><strong>因此</strong>$\;\dfrac{d}{dx}[\sin x] = \cos x$。$\dfrac{d}{dx}[\cos x] = -\sin x$ 的推导结构完全相同，只需使用 $\cos(x+h) = \cos x\cos h - \sin x \sin h$。</p>
       </div>
     </div>
-  </details>
+  </div>
 
   <details style="margin-top: 14px;">
     <summary><strong><span data-lang="en">Generalization: $\dfrac{d}{dx}[a^x] = a^x \ln a$ for any base $a &gt; 0$</span><span data-lang="zh">推广：对任意底 $a &gt; 0$ 有 $\dfrac{d}{dx}[a^x] = a^x \ln a$</span></strong></summary>
     <div class="detail-body">
-      <p data-lang="en">The exponential rule $\frac{d}{dx}[e^x] = e^x$ generalizes to any base $a > 0$. The trick is to <em>rewrite $a^x$ as a composition involving $e$</em>, then apply the chain rule.</p>
-      <p data-lang="zh">指数函数（<code>exponential</code>）的法则 $\frac{d}{dx}[e^x] = e^x$ 可推广到任意底 $a > 0$。技巧是<em>把 $a^x$ 改写为含 $e$ 的复合函数</em>，再使用链式法则（<code>chain rule</code>）。</p>
+      <p data-lang="en">The exponential rule $\frac{d}{dx}[e^x] = e^x$ generalizes to any base $a > 0$. The trick is to <em>rewrite $a^x$ as a composition involving $e$</em>, then apply the chain rule (Topic 3.1).</p>
+      <p data-lang="zh">指数函数（<code>exponential</code>）的法则 $\frac{d}{dx}[e^x] = e^x$ 可推广到任意底 $a > 0$。技巧是<em>把 $a^x$ 改写为含 $e$ 的复合函数</em>，再使用链式法则（<code>chain rule</code>，专题 3.1）。</p>
       <div class="worked-solution">
         <p data-lang="en"><strong>Step 1: Rewrite using the identity $a = e^{\ln a}$.</strong></p>
         <p data-lang="zh"><strong>第 1 步：利用恒等式 $a = e^{\ln a}$ 进行改写。</strong></p>
@@ -2259,10 +2341,10 @@ $$2\cos x - 1 = 0 \;\Longrightarrow\; \cos x = \tfrac{1}{2} \;\Longrightarrow\; 
         <p data-lang="zh"><strong>第 3 步：换回 $a^x$。</strong>利用第 1 步的 $e^{x \ln a} = a^x$：</p>
         $$\frac{d}{dx}\bigl[a^x\bigr] \;=\; a^x \ln a. \qquad\Box$$
       </div>
-      <div class="concept-box" data-lang="en"><strong>Sanity check at $a = e$.</strong>
+      <div class="concept-box" data-lang="en"><strong>Sanity check with the natural base</strong>
         <p style="margin-top:6px;">Plugging $a = e$ into $a^x \ln a$ gives $e^x \ln e = e^x \cdot 1 = e^x$, matching the rule for $e^x$. The factor $\ln a$ is the price you pay for picking a base other than $e$.</p>
       </div>
-      <div class="concept-box" data-lang="zh"><strong>$a = e$ 时的核对。</strong>
+      <div class="concept-box" data-lang="zh"><strong>用自然底数核对</strong>
         <p style="margin-top:6px;">把 $a = e$ 代入 $a^x \ln a$，得 $e^x \ln e = e^x \cdot 1 = e^x$，正与 $e^x$ 的法则一致。$\ln a$ 这个因子就是“底不取 $e$”所要付出的代价。</p>
       </div>
       <div class="concept-box orange" data-lang="en"><strong>Worked numerical example</strong>
@@ -2292,6 +2374,10 @@ $$2\cos x - 1 = 0 \;\Longrightarrow\; \cos x = \tfrac{1}{2} \;\Longrightarrow\; 
       <summary><span data-lang="en">Write the tangent line to $y = e^x + \ln x$ at $x = 1$.</span><span data-lang="zh">写出 $y = e^x + \ln x$ 在 $x = 1$ 处的切线。</span></summary>
       <div class="sg-a"><p data-lang="en">Point: $y(1) = e + \ln 1 = e$. Slope: $y' = e^x + \frac{1}{x}$, so $y'(1) = e + 1$. Tangent line: $y - e = (e + 1)(x - 1)$.</p><p data-lang="zh">切点：$y(1) = e + \ln 1 = e$。斜率：$y' = e^x + \frac{1}{x}$，故 $y'(1) = e + 1$。切线：$y - e = (e + 1)(x - 1)$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Use the limit definition to show that $\frac{d}{dx}[\cos x] = -\sin x$.</span><span data-lang="zh">用极限定义证明 $\frac{d}{dx}[\cos x] = -\sin x$。</span></summary>
+      <div class="sg-a"><p data-lang="en">With $\cos(x+h) = \cos x\cos h - \sin x\sin h$, the difference quotient is $\cos x \cdot \frac{\cos h - 1}{h} - \sin x \cdot \frac{\sin h}{h}$. The two Unit 1 limits give $\cos x \cdot 0 - \sin x \cdot 1 = -\sin x$.</p><p data-lang="zh">由 $\cos(x+h) = \cos x\cos h - \sin x\sin h$，差商为 $\cos x \cdot \frac{\cos h - 1}{h} - \sin x \cdot \frac{\sin h}{h}$。利用单元 1 的两个极限，得 $\cos x \cdot 0 - \sin x \cdot 1 = -\sin x$。</p></div>
+    </details>
   </div>
 </section>
 
@@ -2320,17 +2406,37 @@ $$2\cos x - 1 = 0 \;\Longrightarrow\; \cos x = \tfrac{1}{2} \;\Longrightarrow\; 
     <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="zh">口诀：“前导后不导加前不导后导”，即第一项的导数乘第二项，加上第一项乘第二项的导数。</p>
   </div>
 
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the product rule from the difference quotient</span><span data-lang="zh">第一性原理：由差商推出乘积法则</span></div>
+    <p data-lang="en">Let $p(x) = f(x)g(x)$, where $f$ and $g$ are differentiable at $x$. The trick is to subtract and add the mixed term $f(x+h)g(x)$ in the numerator.</p>
+    <p data-lang="zh">设 $p(x) = f(x)g(x)$，其中 $f$ 与 $g$ 在 $x$ 处可微。技巧是在分子中减去再加上混合项 $f(x+h)g(x)$。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>$p(x+h) - p(x) = f(x+h)g(x+h) - f(x+h)g(x) + f(x+h)g(x) - f(x)g(x)$.</li>
+      <li>Group in pairs and divide by $h \neq 0$: $\frac{p(x+h) - p(x)}{h} = f(x+h) \cdot \frac{g(x+h) - g(x)}{h} + g(x) \cdot \frac{f(x+h) - f(x)}{h}$.</li>
+      <li>Let $h \to 0$. The first quotient tends to $g'(x)$ and the second to $f'(x)$. Also $f(x+h) \to f(x)$, because a differentiable function is continuous (Topic 2.4).</li>
+      <li>So $p'(x) = f(x)g'(x) + g(x)f'(x)$, which is the product rule.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>$p(x+h) - p(x) = f(x+h)g(x+h) - f(x+h)g(x) + f(x+h)g(x) - f(x)g(x)$。</li>
+      <li>两两分组并除以 $h \neq 0$：$\frac{p(x+h) - p(x)}{h} = f(x+h) \cdot \frac{g(x+h) - g(x)}{h} + g(x) \cdot \frac{f(x+h) - f(x)}{h}$。</li>
+      <li>令 $h \to 0$。第一个商趋于 $g'(x)$，第二个商趋于 $f'(x)$。并且 $f(x+h) \to f(x)$，因为可微函数一定连续（专题 2.4）。</li>
+      <li>所以 $p'(x) = f(x)g'(x) + g(x)f'(x)$，这就是乘积法则。</li>
+    </ol>
+    <p data-lang="en">Each term lets one factor change while the other is held fixed. That is why every term of the product rule has exactly one differentiated factor.</p>
+    <p data-lang="zh">每一项都只让一个因子变化，另一个因子保持不变。这就是乘积法则的每一项恰好含有一个求过导的因子的原因。</p>
+  </div>
+
   <div class="concept-box red" data-lang="en">
     <strong style="color: var(--red);">Common Mistake</strong>
     <span style="display:block; margin-top:8px;">The derivative of a product is <strong>NOT</strong> the product of the derivatives:</span>
     $$ \frac{d}{dx}[f \cdot g] \neq f' \cdot g' $$
-    <span style="display:block; margin-top:8px;">This is one of the most frequent differentiation errors.</span>
+    <span style="display:block; margin-top:8px;">Test it with $f = g = x$: $f' \cdot g' = 1$, but $\frac{d}{dx}[x^2] = 2x$.</span>
   </div>
   <div class="concept-box red" data-lang="zh">
     <strong style="color: var(--red);">常见错误</strong>
     <span style="display:block; margin-top:8px;">乘积的导数<strong>不是</strong>导数的乘积：</span>
     $$ \frac{d}{dx}[f \cdot g] \neq f' \cdot g' $$
-    <span style="display:block; margin-top:8px;">这是求导中最常见的错误之一。</span>
+    <span style="display:block; margin-top:8px;">用 $f = g = x$ 检验：$f' \cdot g' = 1$，但 $\frac{d}{dx}[x^2] = 2x$。</span>
   </div>
 
   <details>
@@ -2365,7 +2471,7 @@ $$\begin{aligned}
   </details>
 
   <details>
-    <summary><span data-lang="en">Going Deeper: Extending the Product Rule to Three Factors</span><span data-lang="zh">拓展：将乘积法则推广到三个因子</span></summary>
+    <summary><span data-lang="en">Worked Example: Extending the Product Rule to Three Factors</span><span data-lang="zh">例题：将乘积法则推广到三个因子</span></summary>
     <div class="detail-body">
 <div class="worked-solution">
 <p data-lang="en">Find $\dfrac{d}{dx}\bigl[x^2 \cdot \sin x \cdot e^x\bigr]$.</p>
@@ -2383,11 +2489,11 @@ $$= 2x\sin x\, e^x + x^2\bigl(\cos x\, e^x + \sin x\, e^x\bigr)$$
 
   <div class="concept-box red" data-lang="en">
     <strong style="color: var(--red);">Common Mistake: Forgetting Which Factor Gets Differentiated</strong>
-    <span style="display:block; margin-top:8px;">A frequent slip is writing $f'(x)\cdot g'(x)$ instead of $f'(x)\cdot g(x) + f(x)\cdot g'(x)$, differentiating <em>both</em> factors in the same term instead of taking turns. A quick self-check: each term in your answer should contain exactly one derivative (a "primed" factor) and one un-differentiated factor. If a term has two primes or zero primes, you've made this error.</span>
+    <span style="display:block; margin-top:8px;">A slip to watch for is writing $f'(x)\cdot g'(x)$ instead of $f'(x)\cdot g(x) + f(x)\cdot g'(x)$, differentiating <em>both</em> factors in the same term instead of taking turns. A quick self-check: each term in your answer should contain exactly one derivative (a "primed" factor) and one un-differentiated factor. If a term has two primes or zero primes, you've made this error.</span>
   </div>
   <div class="concept-box red" data-lang="zh">
     <strong style="color: var(--red);">常见错误：忘记该对哪个因子求导</strong>
-    <span style="display:block; margin-top:8px;">一个常见的失误是把 $f'(x)\cdot g(x) + f(x)\cdot g'(x)$ 写成 $f'(x)\cdot g'(x)$，在同一项中把<em>两个</em>因子都求了导，而不是轮流求导。一个快速的自查方法：答案中的每一项应恰好含有一个求过导的因子（带撇号）和一个未求导的因子。如果某一项带了两个撇号或零个撇号，就说明犯了这个错误。</span>
+    <span style="display:block; margin-top:8px;">一个要当心的失误是把 $f'(x)\cdot g(x) + f(x)\cdot g'(x)$ 写成 $f'(x)\cdot g'(x)$，在同一项中把<em>两个</em>因子都求了导，而不是轮流求导。一个快速的自查方法：答案中的每一项应恰好含有一个求过导的因子（带撇号）和一个未求导的因子。如果某一项带了两个撇号或零个撇号，就说明犯了这个错误。</span>
   </div>
 
   <div class="quiz" data-answer="1">
@@ -2420,6 +2526,10 @@ $$= 2x\sin x\, e^x + x^2\bigl(\cos x\, e^x + \sin x\, e^x\bigr)$$
     <details class="sg-q">
       <summary><span data-lang="en">Given $f(2) = 3$, $f'(2) = -1$, $g(2) = -4$, $g'(2) = 5$ and $h(x) = f(x)g(x)$, write the tangent line to $h$ at $x = 2$.</span><span data-lang="zh">已知 $f(2) = 3$、$f'(2) = -1$、$g(2) = -4$、$g'(2) = 5$，且 $h(x) = f(x)g(x)$，写出 $h$ 在 $x = 2$ 处的切线。</span></summary>
       <div class="sg-a"><p data-lang="en">$h(2) = (3)(-4) = -12$. $h'(2) = f'(2)g(2) + f(2)g'(2) = (-1)(-4) + (3)(5) = 4 + 15 = 19$. Tangent line: $y + 12 = 19(x - 2)$.</p><p data-lang="zh">$h(2) = (3)(-4) = -12$。$h'(2) = f'(2)g(2) + f(2)g'(2) = (-1)(-4) + (3)(5) = 4 + 15 = 19$。切线：$y + 12 = 19(x - 2)$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Find $\frac{d}{dx}\left[x e^x \sin x\right]$ by applying the product rule twice.</span><span data-lang="zh">两次运用乘积法则，求 $\frac{d}{dx}\left[x e^x \sin x\right]$。</span></summary>
+      <div class="sg-a"><p data-lang="en">Each term differentiates exactly one factor: $u'vw + uv'w + uvw'$ with $u = x$, $v = e^x$, $w = \sin x$. The result is $e^x \sin x + x e^x \sin x + x e^x \cos x$.</p><p data-lang="zh">每一项恰好对一个因子求导：$u'vw + uv'w + uvw'$，其中 $u = x$，$v = e^x$，$w = \sin x$。结果为 $e^x \sin x + x e^x \sin x + x e^x \cos x$。</p></div>
     </details>
   </div>
 </section>
@@ -2457,11 +2567,11 @@ $$= 2x\sin x\, e^x + x^2\bigl(\cos x\, e^x + \sin x\, e^x\bigr)$$
   </div>
 
   <div class="concept-box gold" data-lang="en">
-    <strong style="color: var(--gold);">Going Deeper: The Reciprocal Rule as a Special Case</strong>
+    <strong style="color: var(--gold);">The Reciprocal Rule: a Special Case of the Quotient Rule</strong>
     <span style="display:block; margin-top:8px;">Set $f(x) = 1$ in the quotient rule (so $f'(x) = 0$) and it collapses to a simpler "reciprocal rule": $\dfrac{d}{dx}\!\left[\dfrac{1}{g(x)}\right] = \dfrac{0 \cdot g(x) - 1 \cdot g'(x)}{[g(x)]^2} = -\dfrac{g'(x)}{[g(x)]^2}$. You don't need to memorize this separately; it's a useful shortcut to recognize when the numerator is just $1$, since it saves writing out the full quotient-rule bookkeeping for a term that isn't really there.</span>
   </div>
   <div class="concept-box gold" data-lang="zh">
-    <strong style="color: var(--gold);">拓展：倒数法则是其特殊情形</strong>
+    <strong style="color: var(--gold);">倒数法则：商的法则的特殊情形</strong>
     <span style="display:block; margin-top:8px;">在商的法则中令 $f(x) = 1$（故 $f'(x) = 0$），就得到更简单的"倒数法则"：$\dfrac{d}{dx}\!\left[\dfrac{1}{g(x)}\right] = \dfrac{0 \cdot g(x) - 1 \cdot g'(x)}{[g(x)]^2} = -\dfrac{g'(x)}{[g(x)]^2}$。不必单独记住这条公式，但当分子恰好是 $1$ 时，认出这个捷径可以省去为一个实际并不存在的项而写出完整商法则记账过程的麻烦。</span>
   </div>
   <div class="concept-box orange" data-lang="zh">
@@ -2610,7 +2720,7 @@ $$\begin{aligned}
   </div>
   <div class="concept-box green" data-lang="zh">
     <strong style="color: var(--green);">规律</strong>
-    <span style="display:block; margin-top:8px;">注意“co-”规律：每个余函数（cofunction）的导数都带<strong>负号</strong>。</span>
+    <span style="display:block; margin-top:8px;">注意“co-”规律：每个余函数（<code>cofunction</code>）的导数都带<strong>负号</strong>。</span>
     <span style="display:block; margin-top:6px;">$\cos x → -\sin x$ &nbsp;|&nbsp; $\cot x → -\csc^2 x$ &nbsp;|&nbsp; $\csc x → -\csc x \cot x$</span>
     <span style="display:block; margin-top:8px;">另外，“正割族”与“余割族”各自配对得很好：$\sec$ 配 $\sec \cdot \tan$，$\csc$ 配 $\csc \cdot \cot$。</span>
   </div>
@@ -2624,9 +2734,11 @@ $$\begin{aligned}
 $$\begin{aligned}
 \frac{d}{dx}[\tan x] &= \frac{\cos x \cdot \cos x - \sin x \cdot (-\sin x)}{\cos^2 x} \\[4pt]
 &= \frac{\cos^2 x + \sin^2 x}{\cos^2 x} \\[4pt]
-&= \frac{1}{\cos^2 x} \qquad\text{(Pythagorean identity)} \\[4pt]
+&= \frac{1}{\cos^2 x} \\[4pt]
 &= \sec^2 x
 \end{aligned}$$
+<p data-lang="en">The third line uses the Pythagorean identity $\sin^2 x + \cos^2 x = 1$.</p>
+<p data-lang="zh">第三行用到勾股恒等式（<code>Pythagorean identity</code>）$\sin^2 x + \cos^2 x = 1$。</p>
 </div>
     </div>
   </details>
@@ -2694,6 +2806,10 @@ $$y - 1 = 2\left(x - \tfrac{\pi}{4}\right)$$
       <summary><span data-lang="en">Find $\frac{d}{dx}[x \tan x]$ and evaluate it at $x = \frac{\pi}{4}$.</span><span data-lang="zh">求 $\frac{d}{dx}[x \tan x]$，并求它在 $x = \frac{\pi}{4}$ 处的值。</span></summary>
       <div class="sg-a"><p data-lang="en">Product rule: $\tan x + x\sec^2 x$. At $x = \frac{\pi}{4}$: $\tan\frac{\pi}{4} = 1$ and $\sec^2\frac{\pi}{4} = 2$, so the value is $1 + \frac{\pi}{4} \cdot 2 = 1 + \frac{\pi}{2}$.</p><p data-lang="zh">乘积法则：$\tan x + x\sec^2 x$。在 $x = \frac{\pi}{4}$ 处：$\tan\frac{\pi}{4} = 1$，$\sec^2\frac{\pi}{4} = 2$，所以值为 $1 + \frac{\pi}{4} \cdot 2 = 1 + \frac{\pi}{2}$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Derive $\frac{d}{dx}[\cot x]$ with the quotient rule and $\frac{d}{dx}[\csc x]$ with the reciprocal rule.</span><span data-lang="zh">用商的法则推导 $\frac{d}{dx}[\cot x]$，用倒数法则推导 $\frac{d}{dx}[\csc x]$。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\cot x = \frac{\cos x}{\sin x}$, so its derivative is $\frac{(-\sin x)\sin x - \cos x\cos x}{\sin^2 x} = \frac{-1}{\sin^2 x} = -\csc^2 x$. Next, $\csc x = \frac{1}{\sin x}$, so its derivative is $-\frac{\cos x}{\sin^2 x} = -\frac{1}{\sin x} \cdot \frac{\cos x}{\sin x} = -\csc x\cot x$.</p><p data-lang="zh">$\cot x = \frac{\cos x}{\sin x}$，所以其导数为 $\frac{(-\sin x)\sin x - \cos x\cos x}{\sin^2 x} = \frac{-1}{\sin^2 x} = -\csc^2 x$。再由 $\csc x = \frac{1}{\sin x}$，其导数为 $-\frac{\cos x}{\sin^2 x} = -\frac{1}{\sin x} \cdot \frac{\cos x}{\sin x} = -\csc x\cot x$。</p></div>
+    </details>
   </div>
 </section>
 
@@ -2711,7 +2827,7 @@ $$y - 1 = 2\left(x - \tfrac{\pi}{4}\right)$$
   <div class="card" data-lang="en">
     <div class="card-header">
       <div class="card-icon icon-blue">MC</div>
-      <div class="card-title">MCQ: Common Question Styles</div>
+      <div class="card-title">MCQ: Question Styles to Practice</div>
     </div>
     <p style="margin-bottom:6px;"><strong>Compute</strong> derivatives using power, product, quotient rules, or trig/exponential/log formulas.</p>
     <p style="margin-bottom:6px;"><strong>Evaluate</strong> limits that are secretly derivative definitions in disguise.</p>
@@ -2722,7 +2838,7 @@ $$y - 1 = 2\left(x - \tfrac{\pi}{4}\right)$$
   <div class="card" data-lang="zh">
     <div class="card-header">
       <div class="card-icon icon-blue">MC</div>
-      <div class="card-title">选择题：常见题型</div>
+      <div class="card-title">选择题：要练习的题型</div>
     </div>
     <p style="margin-bottom:6px;"><strong>计算</strong>导数，使用幂、乘积、商的法则，或三角/指数/对数函数公式。</p>
     <p style="margin-bottom:6px;"><strong>求极限</strong>，识别出它其实是导数定义的“伪装”。</p>
@@ -2734,7 +2850,7 @@ $$y - 1 = 2\left(x - \tfrac{\pi}{4}\right)$$
   <div class="card" data-lang="en">
     <div class="card-header">
       <div class="card-icon icon-green">FR</div>
-      <div class="card-title">FRQ: Common Question Styles</div>
+      <div class="card-title">FRQ: Question Styles to Practice</div>
     </div>
     <p style="margin-bottom:6px;"><strong>Table problems:</strong> Estimate a derivative using a difference quotient from given data; you must show the setup.</p>
     <p style="margin-bottom:6px;"><strong>Product/Quotient rule with given values:</strong> Given $f(a)$, $f'(a)$, $g(a)$, $g'(a)$, compute $(fg)'(a)$ or $(f/g)'(a)$.</p>
@@ -2744,7 +2860,7 @@ $$y - 1 = 2\left(x - \tfrac{\pi}{4}\right)$$
   <div class="card" data-lang="zh">
     <div class="card-header">
       <div class="card-icon icon-green">FR</div>
-      <div class="card-title">自由作答题：常见题型</div>
+      <div class="card-title">自由作答题：要练习的题型</div>
     </div>
     <p style="margin-bottom:6px;"><strong>表格题：</strong>用已知数据通过差商估计导数，必须写出过程。</p>
     <p style="margin-bottom:6px;"><strong>带数值的乘积/商的法则：</strong>已知 $f(a)$、$f'(a)$、$g(a)$、$g'(a)$，求 $(fg)'(a)$ 或 $(f/g)'(a)$。</p>
@@ -2753,7 +2869,7 @@ $$y - 1 = 2\left(x - \tfrac{\pi}{4}\right)$$
   </div>
 
   <div class="concept-box red" data-lang="en">
-    <strong style="color: var(--red);">Top 5 Common Mistakes</strong>
+    <strong style="color: var(--red);">Five Mistakes to Avoid</strong>
     <span style="display:block; margin-top:8px;">1. Not showing the difference quotient setup when estimating a derivative from a table.</span>
     <span style="display:block; margin-top:4px;">2. Taking the derivative of a product by differentiating each factor separately (must use product rule).</span>
     <span style="display:block; margin-top:4px;">3. Sign errors with $\cos x$ derivatives and the quotient rule's subtraction.</span>
@@ -2761,13 +2877,16 @@ $$y - 1 = 2\left(x - \tfrac{\pi}{4}\right)$$
     <span style="display:block; margin-top:4px;">5. Using incorrect notation, e.g., writing $\frac{dy}{dx}$ when you mean $\frac{d}{dx}[f(x)]$, or dropping primes.</span>
   </div>
   <div class="concept-box red" data-lang="zh">
-    <strong style="color: var(--red);">最常见的 5 个错误</strong>
+    <strong style="color: var(--red);">需要避免的 5 个错误</strong>
     <span style="display:block; margin-top:8px;">1. 用表格估计导数时不写出差商表达式。</span>
     <span style="display:block; margin-top:4px;">2. 对乘积求导时分别对每个因子求导（必须用乘积法则）。</span>
     <span style="display:block; margin-top:4px;">3. $\cos x$ 的导数和商的法则减法处出现符号错误。</span>
     <span style="display:block; margin-top:4px;">4. 商的法则中忘记对分母平方。</span>
     <span style="display:block; margin-top:4px;">5. 记号使用不规范，例如想写 $\frac{d}{dx}[f(x)]$ 却写成 $\frac{dy}{dx}$，或漏掉撇号。</span>
   </div>
+
+  <h3><span data-lang="en">Further Reading</span><span data-lang="zh">延伸阅读</span></h3>
+  <p><span data-lang="en">Two free open textbooks cover this unit with more examples and exercises: <a href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax Calculus Volume 1</a> (Chapter 3, Derivatives) and <a href="https://activecalculus.org/" target="_blank" rel="noopener">Active Calculus</a> (Boelkins et al., Chapters 1 and 2).</span><span data-lang="zh">两本免费的开放教材对本单元有更多例题与练习：<a href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax Calculus Volume 1</a>（第 3 章，导数）与 <a href="https://activecalculus.org/" target="_blank" rel="noopener">Active Calculus</a>（Boelkins 等著，第 1、2 章）。</span></p>
 </section>
 
 <hr class="sep">
@@ -2845,7 +2964,7 @@ $$y - 1 = 2\left(x - \tfrac{\pi}{4}\right)$$
     <div class="flashcard" onclick="this.classList.toggle('flipped')">
       <div class="flashcard-inner">
         <div class="flashcard-front"><span data-lang="en">Differentiable at a point implies…?</span><span data-lang="zh">某点可微 ⇒ ？</span></div>
-        <div class="flashcard-back"><br>$$\text{Differentiable} \Rightarrow \text{Continuous}$$<br><span data-lang="en">(converse fails)</span><span data-lang="zh">（逆命题不成立）</span></div>
+        <div class="flashcard-back"><br><span data-lang="en">Differentiable $\Rightarrow$ continuous</span><span data-lang="zh">可微 $\Rightarrow$ 连续</span><br><span data-lang="en">(converse fails)</span><span data-lang="zh">（逆命题不成立）</span></div>
       </div>
     </div>
   </div>
@@ -3180,7 +3299,7 @@ function checkAllQuizzesDone() {
   if (pct === 100) { msgEn = 'Perfect score! You\'ve mastered Unit 2.'; msgZh = '满分！你已经掌握了单元 2。'; }
   else if (pct >= 80) { msgEn = 'Strong performance! Review the topics you missed and you\'ll be exam-ready.'; msgZh = '表现优秀！复习一下错题，你就可以应考了。'; }
   else if (pct >= 60) { msgEn = 'Good foundation. Focus on the sections where you missed questions.'; msgZh = '基础不错。重点复习答错的小节。'; }
-  else { msgEn = 'Keep studying — revisit the worked examples and flashcards, then try again.'; msgZh = '继续努力——回看例题和闪卡，然后再来一次。'; }
+  else { msgEn = 'Keep studying: revisit the worked examples and flashcards, then try again.'; msgZh = '继续努力：回看例题和闪卡，然后再来一次。'; }
   document.getElementById('resultsMsg').innerHTML = '<span data-lang="en">' + msgEn + '</span><span data-lang="zh">' + msgZh + '</span>';
   bar.classList.add('show');
   

@@ -1416,20 +1416,28 @@ body.lang-zh [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -1456,8 +1464,8 @@ body.lang-zh [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <style id="sg-figure-css">
@@ -1471,7 +1479,7 @@ body.lang-zh [data-lang="en"] { display: none; }
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -1492,7 +1500,7 @@ body.lang-zh [data-lang="en"] { display: none; }
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -1609,8 +1617,8 @@ body.lang-zh [data-lang="en"] { display: none; }
       <ul data-lang="zh"><li>识别复合函数的外函数与内函数。</li><li>用撇号记法和莱布尼茨记法写出链式法则。</li><li>计算复合函数的导数，包括两层或三层嵌套。</li><li>把链式法则与幂法则、乘积法则、商的法则结合使用。</li><li>由给定的 $f'$、$g$、$g'$ 的值计算 $h = f\circ g$ 的 $h'(a)$。</li><li>解释链式法则如何把幂法则推广到有理指数。</li></ul>
     </div>
 
-    <p data-lang="en">The chain rule is the single most important differentiation technique you will learn in this unit (and arguably in the entire course). It allows you to differentiate <strong>composite functions</strong>: functions built by nesting one function inside another.</p>
-    <p data-lang="zh">链式法则是本单元（甚至可以说整门课程）中最重要的一种求导（<code>differentiate</code>）技巧。它让你能够对<strong>复合函数（<code>composite function</code>）</strong>求导：复合函数是把一个函数嵌套在另一个函数里构造而成的。</p>
+    <p data-lang="en">The chain rule is the central technique of this unit: implicit, inverse and inverse trigonometric derivatives are all built on it. It allows you to differentiate <strong>composite functions</strong>: functions built by nesting one function inside another.</p>
+    <p data-lang="zh">链式法则是本单元的核心求导（<code>differentiate</code>）技巧：隐函数、反函数与反三角函数的导数都建立在它之上。它让你能够对<strong>复合函数（<code>composite function</code>）</strong>求导：复合函数是把一个函数嵌套在另一个函数里构造而成的。</p>
 
     <p data-lang="en">If $y = f(g(x))$, then the derivative is found by differentiating the <strong>outer function</strong> evaluated at the inner function, then multiplying by the derivative of the <strong>inner function</strong>:</p>
     <p data-lang="zh">若 $y = f(g(x))$，则其导数（<code>derivative</code>）通过先对<strong>外函数（<code>outer function</code>）</strong>在内函数处求导，再乘以<strong>内函数（<code>inner function</code>）</strong>的导数来得到：</p>
@@ -1630,16 +1638,48 @@ body.lang-zh [data-lang="en"] { display: none; }
       $$\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}$$
     </div>
 
-    <p data-lang="en">A practical mnemonic: every time you apply the chain rule, say to yourself <strong>"times the derivative of what's inside."</strong> This simple habit prevents the most common chain rule error: forgetting to multiply by the inner derivative.</p>
-    <p data-lang="zh">一个实用的口诀：每次使用链式法则时，对自己念一句<strong>"再乘以里面那一层的导数。"</strong>这个小习惯能够防止链式法则中最常见的错误：忘记乘以内函数的导数。</p>
+    <p data-lang="en">A practical mnemonic: every time you apply the chain rule, say to yourself <strong>"times the derivative of what's inside."</strong> This simple habit guards against the chain-rule slip of forgetting to multiply by the inner derivative.</p>
+    <p data-lang="zh">一个实用的口诀：每次使用链式法则时，对自己念一句<strong>"再乘以里面那一层的导数。"</strong>这个小习惯能够防止链式法则中忘记乘以内函数导数的失误。</p>
 
     <div class="concept-box green" data-lang="en">
       <strong>Key Insight</strong>
-      <p>Think of the chain rule as an extension of unit analysis. Just as $\dfrac{\text{psi}}{\text{min}} = \dfrac{\text{psi}}{\text{m}} \cdot \dfrac{\text{m}}{\text{min}}$, the Leibniz notation $\dfrac{dy}{dx} = \dfrac{dy}{du} \cdot \dfrac{du}{dx}$ "cancels" the intermediate variable $u$.</p>
+      <p>Think of the chain rule as an extension of unit analysis. Just as $\dfrac{\mathrm{psi}}{\mathrm{min}} = \dfrac{\mathrm{psi}}{\mathrm{m}} \cdot \dfrac{\mathrm{m}}{\mathrm{min}}$, the Leibniz notation $\dfrac{dy}{dx} = \dfrac{dy}{du} \cdot \dfrac{du}{dx}$ "cancels" the intermediate variable $u$.</p>
     </div>
     <div class="concept-box green" data-lang="zh">
       <strong>关键洞察</strong>
-      <p>可以把链式法则看作单位分析的推广。正如 $\dfrac{\text{psi}}{\text{min}} = \dfrac{\text{psi}}{\text{m}} \cdot \dfrac{\text{m}}{\text{min}}$ 那样，莱布尼茨记法 $\dfrac{dy}{dx} = \dfrac{dy}{du} \cdot \dfrac{du}{dx}$ 把中间变量 $u$ "约掉了"。</p>
+      <p>可以把链式法则看作单位分析的推广。正如 $\dfrac{\mathrm{psi}}{\mathrm{min}} = \dfrac{\mathrm{psi}}{\mathrm{m}} \cdot \dfrac{\mathrm{m}}{\mathrm{min}}$ 那样，莱布尼茨记法 $\dfrac{dy}{dx} = \dfrac{dy}{du} \cdot \dfrac{du}{dx}$ 把中间变量 $u$ "约掉了"。</p>
+    </div>
+
+    <h3 data-lang="en">Why the Chain Rule Works</h3>
+    <h3 data-lang="zh">链式法则为什么成立</h3>
+
+    <div class="sg-fp">
+      <div class="sg-label"><span data-lang="en">First principles: why the chain rule holds</span><span data-lang="zh">第一性原理：链式法则为什么成立</span></div>
+      <p data-lang="en">Let $u = g(x)$ and write $\Delta u = g(x+h) - g(x)$. The difference quotient of $f(g(x))$ is $\frac{f(u + \Delta u) - f(u)}{h}$, and the goal is to show that it tends to $f'(u)\,g'(x)$.</p>
+      <p data-lang="zh">令 $u = g(x)$，并记 $\Delta u = g(x+h) - g(x)$。$f(g(x))$ 的差商是 $\frac{f(u + \Delta u) - f(u)}{h}$，目标是证明它趋于 $f'(u)\,g'(x)$。</p>
+      <ol class="sg-steps" data-lang="en">
+        <li>If $\Delta u \neq 0$, multiply and divide by $\Delta u$: the quotient becomes $\frac{f(u+\Delta u) - f(u)}{\Delta u}\cdot\frac{\Delta u}{h}$. The second factor tends to $g'(x)$.</li>
+        <li>As $h \to 0$, $\Delta u \to 0$, because $g$ is differentiable and therefore continuous (Topic 2.4). So the first factor tends to $f'(u)$, and the product tends to $f'(u)\,g'(x) = f'(g(x))\,g'(x)$.</li>
+      </ol>
+      <ol class="sg-steps" data-lang="zh">
+        <li>若 $\Delta u \neq 0$，乘以再除以 $\Delta u$：差商变为 $\frac{f(u+\Delta u) - f(u)}{\Delta u}\cdot\frac{\Delta u}{h}$。第二个因子趋于 $g'(x)$。</li>
+        <li>当 $h \to 0$ 时，$\Delta u \to 0$，因为 $g$ 可导，因而连续（专题 2.4）。所以第一个因子趋于 $f'(u)$，乘积趋于 $f'(u)\,g'(x) = f'(g(x))\,g'(x)$。</li>
+      </ol>
+      <p data-lang="en">Step 1 has a gap: $\Delta u$ can equal $0$ for values of $h$ arbitrarily close to $0$ (for example, when $g$ is constant near $x$), and then we cannot divide by it.</p>
+      <p data-lang="zh">第 1 步有一个漏洞：对任意接近 $0$ 的 $h$，$\Delta u$ 都可能等于 $0$（例如 $g$ 在 $x$ 附近是常数时），这时就不能除以它。</p>
+      <p data-lang="en">The repair: define $Q(k) = \frac{f(u+k) - f(u)}{k}$ for $k \neq 0$ and $Q(0) = f'(u)$. Then $Q$ is continuous at $0$, and $f(u+k) - f(u) = Q(k)\cdot k$ holds for every $k$, including $k = 0$.</p>
+      <p data-lang="zh">修补方法：对 $k \neq 0$ 定义 $Q(k) = \frac{f(u+k) - f(u)}{k}$，并令 $Q(0) = f'(u)$。于是 $Q$ 在 $0$ 处连续，而且 $f(u+k) - f(u) = Q(k)\cdot k$ 对每一个 $k$（包括 $k = 0$）都成立。</p>
+      <p data-lang="en">With $k = \Delta u$, the difference quotient equals $Q(\Delta u)\cdot\frac{\Delta u}{h}$ for every $h \neq 0$. As $h \to 0$, $Q(\Delta u) \to Q(0) = f'(u)$ and $\frac{\Delta u}{h} \to g'(x)$. This proves the rule with no division by $\Delta u$.</p>
+      <p data-lang="zh">取 $k = \Delta u$，则对每一个 $h \neq 0$，差商都等于 $Q(\Delta u)\cdot\frac{\Delta u}{h}$。当 $h \to 0$ 时，$Q(\Delta u) \to Q(0) = f'(u)$，且 $\frac{\Delta u}{h} \to g'(x)$。这样就证明了链式法则，完全不需要除以 $\Delta u$。</p>
+    </div>
+
+    <div class="sg-hist">
+      <div class="sg-label"><span data-lang="en">History: the chain rule and the notation of Leibniz</span><span data-lang="zh">历史：链式法则与莱布尼茨记号</span></div>
+      <p data-lang="en">Gottfried Wilhelm Leibniz published his $d$ notation in 1684 (see the history box in Unit 2). It is the reason $\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}$ looks like cancelling fractions, although each derivative is a single symbol for a limit, not a fraction.</p>
+      <p data-lang="zh">戈特弗里德·威廉·莱布尼茨在 1684 年发表了他的 $d$ 记号（见第 2 单元的历史栏）。正因如此，$\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}$ 看起来像分数约分，尽管每个导数都是表示一个极限的整体记号，而不是分数。</p>
+      <p data-lang="en">He used the rule before that. According to J. M. Child's 1917 study of Leibniz's manuscripts, a 1676 memoir by Leibniz differentiates $\sqrt{a + bz + cz^2}$ by treating it as the square root of a quadratic.</p>
+      <p data-lang="zh">在此之前他就用过这一法则。据 <code>J. M. Child</code> 1917 年对莱布尼茨手稿的研究，莱布尼茨在 1676 年的一篇手稿中，把 $\sqrt{a + bz + cz^2}$ 看作一个二次式的平方根来求导。</p>
+      <p><a href="https://en.wikipedia.org/wiki/Chain_rule" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Chain rule (History section, citing Child 1917)</span><span data-lang="zh">维基百科：<code>Chain rule</code>（历史一节，引用 <code>J. M. Child</code> 1917 年的研究）</span></a></p>
     </div>
 
     <h3 data-lang="en">Decomposing Composite Functions</h3>
@@ -1648,22 +1688,29 @@ body.lang-zh [data-lang="en"] { display: none; }
 <figure class="dr-fig" id="fig-calc3-composite-decomposition">
 <style>
   #fig-calc3-composite-decomposition img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc3-composite-decomposition .dr-fig-dark { display: none; }
+  #fig-calc3-composite-decomposition .dr-fig-dark, #fig-calc3-composite-decomposition .dr-fig-light-zh, #fig-calc3-composite-decomposition .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc3-composite-decomposition .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc3-composite-decomposition .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc3-composite-decomposition .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc3-composite-decomposition .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc3-composite-decomposition .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc3-composite-decomposition .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc3-composite-decomposition .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-composite-decomposition_light.png" alt="A composite function peeled from the outside in: the outermost layer is the square root, the middle layer is cosine, and the innermost layer is 3x -- the chain rule is applied once per layer, outer to inner. / 复合函数从外向内逐层剥开：最外层是平方根，中间层是余弦，最内层是 3x。每一层用一次链式法则，从外到内。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-composite-decomposition_dark.png" alt="A composite function peeled from the outside in: the outermost layer is the square root, the middle layer is cosine, and the innermost layer is 3x -- the chain rule is applied once per layer, outer to inner. / 复合函数从外向内逐层剥开：最外层是平方根，中间层是余弦，最内层是 3x。每一层用一次链式法则，从外到内。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-composite-decomposition_light_zh.png" alt="A composite function peeled from the outside in: the outermost layer is the square root, the middle layer is cosine, and the innermost layer is 3x -- the chain rule is applied once per layer, outer to inner. / 复合函数从外向内逐层剥开：最外层是平方根，中间层是余弦，最内层是 3x。每一层用一次链式法则，从外到内。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-composite-decomposition_dark_zh.png" alt="A composite function peeled from the outside in: the outermost layer is the square root, the middle layer is cosine, and the innermost layer is 3x -- the chain rule is applied once per layer, outer to inner. / 复合函数从外向内逐层剥开：最外层是平方根，中间层是余弦，最内层是 3x。每一层用一次链式法则，从外到内。">
 <figcaption><span data-lang="en">A composite function peeled from the outside in: the outermost layer is the square root, the middle layer is cosine, and the innermost layer is 3x -- the chain rule is applied once per layer, outer to inner.</span><span data-lang="zh">复合函数从外向内逐层剥开：最外层是平方根，中间层是余弦，最内层是 3x。每一层用一次链式法则，从外到内。</span></figcaption>
 </figure>
 
 
-    <p data-lang="en">Before applying the chain rule, you must identify which function is the <strong>outer</strong> function and which is the <strong>inner</strong> function. Practice decomposing expressions into their component layers:</p>
-    <p data-lang="zh">在使用链式法则之前，必须先识别哪一部分是<strong>外函数</strong>，哪一部分是<strong>内函数</strong>。多练习把一个表达式拆解成它的各个嵌套层：</p>
+    <p data-lang="en">Before applying the chain rule, you must identify which function is the <strong>outer</strong> function and which is the <strong>inner</strong> function. Practice decomposing expressions into their component layers. In the table, each function is written $y = f(u)$ with $u = g(x)$; the columns give the outer function $f(u)$, the inner function $u = g(x)$ and the derivative $\frac{dy}{dx}$:</p>
+    <p data-lang="zh">在使用链式法则之前，必须先识别哪一部分是<strong>外函数</strong>，哪一部分是<strong>内函数</strong>。多练习把一个表达式拆解成它的各个嵌套层。表中每个函数都写成 $y = f(u)$，其中 $u = g(x)$；各列依次给出外函数 $f(u)$、内函数 $u = g(x)$ 与导数 $\frac{dy}{dx}$：</p>
 
     <div class="table-wrapper">
       <table class="styled-table">
-        <thead><tr><th><span data-lang="en">Function $y$</span><span data-lang="zh">函数 $y$</span></th><th><span data-lang="en">Outer $f(u)$</span><span data-lang="zh">外函数 $f(u)$</span></th><th><span data-lang="en">Inner $u = g(x)$</span><span data-lang="zh">内函数 $u = g(x)$</span></th><th>$\frac{dy}{dx}$</th></tr></thead>
+        <thead><tr><th><span data-lang="en">Function</span><span data-lang="zh">函数</span></th><th><span data-lang="en">Outer function</span><span data-lang="zh">外函数</span></th><th><span data-lang="en">Inner function</span><span data-lang="zh">内函数</span></th><th><span data-lang="en">Derivative</span><span data-lang="zh">导数</span></th></tr></thead>
         <tbody>
           <tr><td>$\sin(4x)$</td><td>$\sin(u)$</td><td>$4x$</td><td>$\cos(4x) \cdot 4$</td></tr>
           <tr><td>$(\sin x)^4$</td><td>$u^4$</td><td>$\sin x$</td><td>$4(\sin x)^3 \cdot \cos x$</td></tr>
@@ -1811,8 +1858,8 @@ body.lang-zh [data-lang="en"] { display: none; }
       <p data-lang="zh">在选择题中，由"忘记内导数"这一错误得到的选项可能看起来是对的。作答之前，先确认你乘上了 $g'(x)$：正是这一个因子区分了陷阱答案与正确答案。</p>
     </div>
 
-    <h3 data-lang="en">Going Deeper: Proving the General Power Rule</h3>
-    <h3 data-lang="zh">拓展：证明一般幂法则</h3>
+    <h3 data-lang="en">Why the Power Rule Holds for Rational Exponents</h3>
+    <h3 data-lang="zh">为什么幂法则对有理指数成立</h3>
     <p data-lang="en">Unit 2's power rule, $\frac{d}{dx}[x^n] = nx^{n-1}$, was justified there for integer $n$. The chain rule (combined with implicit differentiation) lets you extend the proof to <em>any</em> rational exponent $n = p/q$.</p>
     <p data-lang="zh">第 2 单元的幂法则 $\frac{d}{dx}[x^n] = nx^{n-1}$，当时只对整数 $n$ 给出了论证。借助链式法则（配合隐函数求导），可以把这个证明推广到<em>任意</em>有理指数 $n = p/q$。</p>
 
@@ -1822,8 +1869,8 @@ body.lang-zh [data-lang="en"] { display: none; }
       <p data-lang="en">Show that $\dfrac{d}{dx}\bigl[x^{p/q}\bigr] = \dfrac{p}{q}x^{(p/q)-1}$ for integers $p, q$ with $q \neq 0$.</p>
       <p data-lang="zh">证明对整数 $p, q$（$q \neq 0$），$\dfrac{d}{dx}\bigl[x^{p/q}\bigr] = \dfrac{p}{q}x^{(p/q)-1}$。</p>
       <div class="worked-solution">
-      <p data-lang="en"><strong>Step 1: Set up an implicit equation.</strong> Let $y = x^{p/q}$. Raise both sides to the $q$ power to clear the fractional exponent:</p>
-      <p data-lang="zh"><strong>第 1 步：建立隐式方程。</strong>令 $y = x^{p/q}$。两边取 $q$ 次幂以消去分数指数：</p>
+      <p data-lang="en"><strong>Step 1: Set up an implicit equation.</strong> Let $y = x^{p/q}$ for $x &gt; 0$ (take $q &gt; 0$, which is always possible), and assume $y$ is differentiable. Raise both sides to the $q$ power to clear the fractional exponent:</p>
+      <p data-lang="zh"><strong>第 1 步：建立隐式方程。</strong>令 $y = x^{p/q}$（$x &gt; 0$，并取 $q &gt; 0$，这总能做到），且假设 $y$ 可导。两边取 $q$ 次幂以消去分数指数：</p>
       $$y^q = x^p$$
       <p data-lang="en"><strong>Step 2: Differentiate implicitly.</strong> The left side needs the chain rule (power rule on $y$, times $\frac{dy}{dx}$); the right side is an ordinary integer power:</p>
       <p data-lang="zh"><strong>第 2 步：隐式求导。</strong>左边需要链式法则（对 $y$ 用幂法则，再乘以 $\frac{dy}{dx}$）；右边是普通的整数次幂：</p>
@@ -1854,6 +1901,18 @@ body.lang-zh [data-lang="en"] { display: none; }
         <summary><span data-lang="en">Find the slope of $y = e^{\sin x}$ at $x = 0$.</span><span data-lang="zh">求 $y = e^{\sin x}$ 在 $x = 0$ 处的斜率。</span></summary>
         <div class="sg-a"><p data-lang="en">$\dfrac{dy}{dx} = e^{\sin x}\cdot\cos x$. At $x = 0$: $e^{0}\cdot\cos 0 = 1\cdot 1 = 1$.</p><p data-lang="zh">$\dfrac{dy}{dx} = e^{\sin x}\cdot\cos x$。在 $x = 0$ 处：$e^{0}\cdot\cos 0 = 1\cdot 1 = 1$。</p></div>
       </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">Explain how the chain rule extends the power rule to the exponent $\frac{2}{3}$, and use it to find $\dfrac{d}{dx}\left[x^{2/3}\right]$ for $x &gt; 0$.</span><span data-lang="zh">解释链式法则如何把幂法则推广到指数 $\frac{2}{3}$，并用它求 $\dfrac{d}{dx}\left[x^{2/3}\right]$（$x &gt; 0$）。</span></summary>
+        <div class="sg-a"><p data-lang="en">Let $y = x^{2/3}$, so $y^3 = x^2$. The left side is a composite (outer $u^3$, inner $y$), so the chain rule gives $3y^2\frac{dy}{dx} = 2x$. Then $\frac{dy}{dx} = \frac{2x}{3y^2} = \frac{2x}{3x^{4/3}} = \frac{2}{3}x^{-1/3}$.</p><p data-lang="zh">令 $y = x^{2/3}$，则 $y^3 = x^2$。左边是复合函数（外层 $u^3$，内层 $y$），所以链式法则给出 $3y^2\frac{dy}{dx} = 2x$。于是 $\frac{dy}{dx} = \frac{2x}{3y^2} = \frac{2x}{3x^{4/3}} = \frac{2}{3}x^{-1/3}$。</p><p data-lang="en">This is $nx^{n-1}$ with $n = \frac{2}{3}$. The chain rule is what turns a fractional power into integer powers that the Unit 2 rule already covers.</p><p data-lang="zh">这正是 $n = \frac{2}{3}$ 时的 $nx^{n-1}$。正是链式法则把分数次幂转化成了第 2 单元的法则已经能处理的整数次幂。</p></div>
+      </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">Let $y = u^3$ with $u = 1 + \sin(x^2)$. State the chain rule in Leibniz notation and in prime notation, then find $\dfrac{dy}{dx}$.</span><span data-lang="zh">设 $y = u^3$，其中 $u = 1 + \sin(x^2)$。分别用莱布尼茨记法和撇号记法写出链式法则，再求 $\dfrac{dy}{dx}$。</span></summary>
+        <div class="sg-a"><p data-lang="en">Leibniz: $\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}$. Prime: $\frac{d}{dx}[f(g(x))] = f'(g(x))\cdot g'(x)$. Here $\frac{dy}{du} = 3u^2$, and $\frac{du}{dx} = \cos(x^2)\cdot 2x$ needs the chain rule again (three layers in all).</p><p data-lang="zh">莱布尼茨记法：$\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}$。撇号记法：$\frac{d}{dx}[f(g(x))] = f'(g(x))\cdot g'(x)$。这里 $\frac{dy}{du} = 3u^2$，而 $\frac{du}{dx} = \cos(x^2)\cdot 2x$ 还要再用一次链式法则（共三层）。</p><p data-lang="en">So $\frac{dy}{dx} = 3\bigl(1 + \sin(x^2)\bigr)^2\cdot 2x\cos(x^2) = 6x\cos(x^2)\bigl(1 + \sin(x^2)\bigr)^2$.</p><p data-lang="zh">所以 $\frac{dy}{dx} = 3\bigl(1 + \sin(x^2)\bigr)^2\cdot 2x\cos(x^2) = 6x\cos(x^2)\bigl(1 + \sin(x^2)\bigr)^2$。</p></div>
+      </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">Differentiate $y = x^2\cos(3x)$ and $y = \dfrac{e^{2x}}{x + 1}$.</span><span data-lang="zh">求 $y = x^2\cos(3x)$ 与 $y = \dfrac{e^{2x}}{x + 1}$ 的导数。</span></summary>
+        <div class="sg-a"><p data-lang="en">Product rule, with the chain rule on $\cos(3x)$: $2x\cos(3x) + x^2\cdot\bigl(-3\sin(3x)\bigr) = 2x\cos(3x) - 3x^2\sin(3x)$.</p><p data-lang="zh">用乘积法则，并对 $\cos(3x)$ 用链式法则：$2x\cos(3x) + x^2\cdot\bigl(-3\sin(3x)\bigr) = 2x\cos(3x) - 3x^2\sin(3x)$。</p><p data-lang="en">Quotient rule, with the chain rule on $e^{2x}$: $\frac{2e^{2x}(x + 1) - e^{2x}\cdot 1}{(x + 1)^2} = \frac{e^{2x}(2x + 1)}{(x + 1)^2}$.</p><p data-lang="zh">用商的法则，并对 $e^{2x}$ 用链式法则：$\frac{2e^{2x}(x + 1) - e^{2x}\cdot 1}{(x + 1)^2} = \frac{e^{2x}(2x + 1)}{(x + 1)^2}$。</p></div>
+      </details>
     </div>
 
   </div>
@@ -1871,8 +1930,8 @@ body.lang-zh [data-lang="en"] { display: none; }
 
     <div class="sg-objectives">
       <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
-      <ul data-lang="en"><li>Explain why every differentiated $y$ term carries a factor of $\frac{dy}{dx}$.</li><li>Calculate $\frac{dy}{dx}$ for an implicitly defined curve, using the product rule where $x$ and $y$ are multiplied.</li><li>Determine the slope and the equation of the tangent line at a given point on the curve.</li><li>Identify points where the tangent is horizontal or vertical.</li><li>Apply logarithmic differentiation to $x^x$ and to long products and quotients.</li></ul>
-      <ul data-lang="zh"><li>解释为什么每一个被求导的 $y$ 项都带有因子 $\frac{dy}{dx}$。</li><li>对隐式定义的曲线计算 $\frac{dy}{dx}$，在 $x$ 与 $y$ 相乘处使用乘积法则。</li><li>求曲线上给定点处切线的斜率与方程。</li><li>找出切线水平或竖直的点。</li><li>用对数求导法处理 $x^x$ 以及冗长的乘积与商。</li></ul>
+      <ul data-lang="en"><li>Explain why every differentiated $y$ term carries a factor of $\frac{dy}{dx}$.</li><li>Calculate $\frac{dy}{dx}$ for an implicitly defined curve, using the product rule where $x$ and $y$ are multiplied.</li><li>Determine the slope and the equation of the tangent line at a given point on the curve.</li><li>Identify points where the tangent is horizontal or vertical.</li></ul>
+      <ul data-lang="zh"><li>解释为什么每一个被求导的 $y$ 项都带有因子 $\frac{dy}{dx}$。</li><li>对隐式定义的曲线计算 $\frac{dy}{dx}$，在 $x$ 与 $y$ 相乘处使用乘积法则。</li><li>求曲线上给定点处切线的斜率与方程。</li><li>找出切线水平或竖直的点。</li></ul>
     </div>
 
     <p data-lang="en">Not every relationship between $x$ and $y$ can be neatly written as $y = f(x)$. When $x$ and $y$ appear together in an equation such as $x^2 + y^2 = 25$, the function is defined <strong>implicitly</strong>. Implicit differentiation lets you find $\frac{dy}{dx}$ without solving for $y$ first.</p>
@@ -1917,14 +1976,14 @@ body.lang-zh [data-lang="en"] { display: none; }
     <!-- ═══════ INTERACTIVE: Implicit Circle Tangent ═══════ -->
     <div class="interactive-container" id="implicitViz">
       <div class="interactive-topbar">
-        <div class="interactive-title" data-lang="en">Interactive: Implicit Tangent Lines on $x^2 + y^2 = r^2$</div>
-        <div class="interactive-title" data-lang="zh">交互：$x^2 + y^2 = r^2$ 上的隐式切线</div>
+        <div class="interactive-title" data-lang="en">Interactive: Implicit Tangent Lines on a Circle</div>
+        <div class="interactive-title" data-lang="zh">交互：圆上的隐式切线</div>
         <div class="interactive-actions">
           <button class="mini-btn" type="button" id="implicitPlayBtn"><span data-lang="en">Animate</span><span data-lang="zh">动画</span></button>
         </div>
       </div>
-      <p class="interactive-caption" data-lang="en">Move a point around the circle and watch the tangent update from the implicit derivative $\dfrac{dy}{dx}=-\dfrac{x}{y}$. The viewing window stays fixed with equal x/y scaling, and the tangent is extended to the graph edges so the geometry is visually accurate.</p>
-      <p class="interactive-caption" data-lang="zh">沿着圆移动一个点，看切线（<code>tangent line</code>）如何根据隐式导数 $\dfrac{dy}{dx}=-\dfrac{x}{y}$ 实时更新。视图窗口保持固定且 $x$、$y$ 等比例缩放，切线延伸至图边缘，几何关系视觉上严格准确。</p>
+      <p class="interactive-caption" data-lang="en">Move a point around the circle $x^2 + y^2 = r^2$ and watch the tangent update from the implicit derivative $\dfrac{dy}{dx}=-\dfrac{x}{y}$. The viewing window stays fixed with equal scaling on the $x$- and $y$-axes, and the tangent is extended to the graph edges so the geometry is visually accurate.</p>
+      <p class="interactive-caption" data-lang="zh">沿着圆 $x^2 + y^2 = r^2$ 移动一个点，看切线（<code>tangent line</code>）如何根据隐式导数 $\dfrac{dy}{dx}=-\dfrac{x}{y}$ 实时更新。视图窗口保持固定且 $x$、$y$ 等比例缩放，切线延伸至图边缘，几何关系视觉上严格准确。</p>
       <div class="interactive-canvas-wrap">
         <canvas id="implicitCanvas" width="700" height="400"></canvas>
       </div>
@@ -2095,8 +2154,10 @@ body.lang-zh [data-lang="en"] { display: none; }
 
     <h3 data-lang="en">Going Deeper: Logarithmic Differentiation</h3>
     <h3 data-lang="zh">拓展：对数求导法</h3>
-    <p data-lang="en">Implicit differentiation has one more powerful use beyond curves like $x^2+y^2=25$: it can differentiate functions that are awkward for the ordinary rules, such as a variable raised to a variable power ($x^x$), or a long product/quotient of several factors. The trick is to take $\ln$ of both sides first, which turns products into sums, quotients into differences, and powers into multiplication, <em>before</em> you differentiate implicitly.</p>
-    <p data-lang="zh">除了像 $x^2+y^2=25$ 这样的曲线之外，隐函数求导还有一个强大的用途：可以对普通法则难以处理的函数求导，例如底和指数都含变量的函数（如 $x^x$），或是含多个因子的冗长乘积/商。技巧是先对两边取 $\ln$，这会把乘积变成求和、商变成求差、幂变成乘法，然后<em>再</em>隐式求导。</p>
+    <p data-lang="en">Implicit differentiation has one more powerful use beyond curves like $x^2+y^2=25$: it can differentiate functions that are awkward for the ordinary rules, such as a variable raised to a variable power ($x^x$), or a long product/quotient of several factors.</p>
+    <p data-lang="zh">除了像 $x^2+y^2=25$ 这样的曲线之外，隐函数求导还有一个强大的用途：可以对普通法则难以处理的函数求导，例如底和指数都含变量的函数（如 $x^x$），或是含多个因子的冗长乘积/商。</p>
+    <p data-lang="en">The trick is to take $\ln$ of both sides first, which turns products into sums, quotients into differences, and powers into multiplication, <em>before</em> you differentiate implicitly.</p>
+    <p data-lang="zh">技巧是先对两边取 $\ln$，这会把乘积变成求和、商变成求差、幂变成乘法，然后<em>再</em>隐式求导。</p>
 
     <details class="sg-we" open><summary><span data-lang="en">Worked Example: Differentiating $x^x$</span><span data-lang="zh">例题：对 $x^x$ 求导</span></summary>
     <div class="worked-example">
@@ -2160,10 +2221,19 @@ body.lang-zh [data-lang="en"] { display: none; }
       <p>两个信号：(1) 同一表达式中底数和指数都是变量；(2) 含三个或更多因子的乘积/商，尤其是幂和根式混杂的情形。这是一种合法的技巧，能把一团多法则的混乱变成简单的逐项求导；可以把它看作建立在链式法则与隐函数求导之上的拓展内容。</p>
     </div>
 
+    <div class="concept-box red" data-lang="en">
+      <strong>Finish by Multiplying Back</strong>
+      <p>After differentiating $\ln y$ implicitly, you get $\frac{1}{y}\frac{dy}{dx}$ equal to some expression in $x$. The final answer needs $\frac{dy}{dx}$ alone, so you must multiply both sides by $y$, and then substitute the <em>original</em> expression for $y$ back in. Leaving a bare $y$ (or worse, stopping at $\frac{1}{y}\frac{dy}{dx} = \ldots$) is an incomplete answer.</p>
+    </div>
+    <div class="concept-box red" data-lang="zh">
+      <strong>最后记得乘回去</strong>
+      <p>对 $\ln y$ 隐式求导后，会得到 $\frac{1}{y}\frac{dy}{dx}$ 等于某个关于 $x$ 的表达式。最终答案需要单独的 $\frac{dy}{dx}$，所以必须两边同乘 $y$，然后把 $y$ 的<em>原始</em>表达式代回去。留下裸露的 $y$（或者更糟，停在 $\frac{1}{y}\frac{dy}{dx} = \ldots$）都是不完整的答案。</p>
+    </div>
+
     <h3 data-lang="en">Preview: Where Implicit Differentiation Goes Next: Related Rates</h3>
     <h3 data-lang="zh">预告：隐函数求导接下来的应用：相关变化率</h3>
-    <p data-lang="en">Implicit differentiation's most common real-world use isn't a bare equation like $x^2+y^2=25$. It is a situation where <strong>both quantities change with time</strong>, and $x$ and $y$ are secretly both functions of a third variable, $t$. Differentiating with respect to $t$ (not $x$) links the two rates of change together.</p>
-    <p data-lang="zh">隐函数求导最常见的实际应用，并不是像 $x^2+y^2=25$ 这样的单独方程，而是<strong>两个量都随时间变化</strong>的情形，此时 $x$ 与 $y$ 实际上都是第三个变量 $t$ 的函数。对 $t$（而不是 $x$）求导，就能把两个变化率联系起来。</p>
+    <p data-lang="en">A major real-world use of implicit differentiation is not a bare equation like $x^2+y^2=25$. It is a situation where <strong>both quantities change with time</strong>, and $x$ and $y$ are secretly both functions of a third variable, $t$. Differentiating with respect to $t$ (not $x$) links the two rates of change together.</p>
+    <p data-lang="zh">隐函数求导的一个重要实际应用，并不是像 $x^2+y^2=25$ 这样的单独方程，而是<strong>两个量都随时间变化</strong>的情形，此时 $x$ 与 $y$ 实际上都是第三个变量 $t$ 的函数。对 $t$（而不是 $x$）求导，就能把两个变化率联系起来。</p>
 
     <details class="sg-we" open><summary><span data-lang="en">Worked Example: A Related Rates Preview</span><span data-lang="zh">例题：相关变化率预告</span></summary>
     <div class="example-box">
@@ -2197,6 +2267,10 @@ body.lang-zh [data-lang="en"] { display: none; }
         <summary><span data-lang="en">Why is $\dfrac{d}{dx}\bigl[y^2\bigr] = 2y\dfrac{dy}{dx}$ and not just $2y$?</span><span data-lang="zh">为什么 $\dfrac{d}{dx}\bigl[y^2\bigr] = 2y\dfrac{dy}{dx}$，而不只是 $2y$？</span></summary>
         <div class="sg-a"><p data-lang="en">Because $y$ is a function of $x$, so $y^2$ is a composite: outer $u^2$, inner $y(x)$. The chain rule multiplies the outer derivative $2y$ by the inner derivative $\frac{dy}{dx}$. Writing $2y$ alone treats $y$ as if it were the variable of differentiation.</p><p data-lang="zh">因为 $y$ 是 $x$ 的函数，所以 $y^2$ 是复合函数：外层为 $u^2$，内层为 $y(x)$。链式法则把外层导数 $2y$ 乘以内层导数 $\frac{dy}{dx}$。只写 $2y$ 就相当于把 $y$ 当成了求导变量。</p></div>
       </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">Write the equation of the tangent line to $x^2 + xy + y^2 = 7$ at $(1, 2)$.</span><span data-lang="zh">写出 $x^2 + xy + y^2 = 7$ 在 $(1, 2)$ 处的切线方程。</span></summary>
+        <div class="sg-a"><p data-lang="en">From the first question in this check, $\frac{dy}{dx} = -\frac{2x + y}{x + 2y}$, which is $-\frac{4}{5}$ at $(1, 2)$. Point-slope form: $y - 2 = -\frac{4}{5}(x - 1)$, or $y = -\frac{4}{5}x + \frac{14}{5}$.</p><p data-lang="zh">由本组自测第一题，$\frac{dy}{dx} = -\frac{2x + y}{x + 2y}$，在 $(1, 2)$ 处为 $-\frac{4}{5}$。点斜式：$y - 2 = -\frac{4}{5}(x - 1)$，即 $y = -\frac{4}{5}x + \frac{14}{5}$。</p></div>
+      </details>
     </div>
 
   </div>
@@ -2221,12 +2295,19 @@ body.lang-zh [data-lang="en"] { display: none; }
 <figure class="dr-fig" id="fig-calc3-inverse-reflection-tangent">
 <style>
   #fig-calc3-inverse-reflection-tangent img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc3-inverse-reflection-tangent .dr-fig-dark { display: none; }
+  #fig-calc3-inverse-reflection-tangent .dr-fig-dark, #fig-calc3-inverse-reflection-tangent .dr-fig-light-zh, #fig-calc3-inverse-reflection-tangent .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc3-inverse-reflection-tangent .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc3-inverse-reflection-tangent .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc3-inverse-reflection-tangent .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc3-inverse-reflection-tangent .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc3-inverse-reflection-tangent .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc3-inverse-reflection-tangent .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc3-inverse-reflection-tangent .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-inverse-reflection-tangent_light.png" alt="The graph of f^-1 is the reflection of f across the line y = x; a tangent line reflects along with it, swapping rise and run so the two slopes are reciprocals -- a horizontal tangent on f reflects to a vertical tangent on f^-1. / f⁻¹ 的图像是 f 关于直线 y = x 的反射；切线也随之反射，升与行互换，所以两条斜率互为倒数。f 上的水平切线反射后成为 f⁻¹ 上的竖直切线。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-inverse-reflection-tangent_dark.png" alt="The graph of f^-1 is the reflection of f across the line y = x; a tangent line reflects along with it, swapping rise and run so the two slopes are reciprocals -- a horizontal tangent on f reflects to a vertical tangent on f^-1. / f⁻¹ 的图像是 f 关于直线 y = x 的反射；切线也随之反射，升与行互换，所以两条斜率互为倒数。f 上的水平切线反射后成为 f⁻¹ 上的竖直切线。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-inverse-reflection-tangent_light_zh.png" alt="The graph of f^-1 is the reflection of f across the line y = x; a tangent line reflects along with it, swapping rise and run so the two slopes are reciprocals -- a horizontal tangent on f reflects to a vertical tangent on f^-1. / f⁻¹ 的图像是 f 关于直线 y = x 的反射；切线也随之反射，升与行互换，所以两条斜率互为倒数。f 上的水平切线反射后成为 f⁻¹ 上的竖直切线。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-inverse-reflection-tangent_dark_zh.png" alt="The graph of f^-1 is the reflection of f across the line y = x; a tangent line reflects along with it, swapping rise and run so the two slopes are reciprocals -- a horizontal tangent on f reflects to a vertical tangent on f^-1. / f⁻¹ 的图像是 f 关于直线 y = x 的反射；切线也随之反射，升与行互换，所以两条斜率互为倒数。f 上的水平切线反射后成为 f⁻¹ 上的竖直切线。">
 <figcaption><span data-lang="en">The graph of f^-1 is the reflection of f across the line y = x; a tangent line reflects along with it, swapping rise and run so the two slopes are reciprocals -- a horizontal tangent on f reflects to a vertical tangent on f^-1.</span><span data-lang="zh">f⁻¹ 的图像是 f 关于直线 y = x 的反射；切线也随之反射，升与行互换，所以两条斜率互为倒数。f 上的水平切线反射后成为 f⁻¹ 上的竖直切线。</span></figcaption>
 </figure>
 
@@ -2236,16 +2317,18 @@ body.lang-zh [data-lang="en"] { display: none; }
 
     <div class="concept-box" data-lang="en">
       <strong>Prerequisite: When Does an Inverse Even Exist?</strong>
-      <p>Every formula in this topic assumes $f$ is <strong>one-to-one</strong> (each output comes from exactly one input) on the interval in question; otherwise "$f^{-1}$" is not a well-defined function. Graphically, this is the <strong>horizontal line test</strong>: no horizontal line crosses the graph more than once. A sufficient (and easy to check with calculus) condition is that $f$ is <strong>strictly monotonic</strong> (always increasing or always decreasing), which happens whenever $f'(x)$ keeps one consistent sign on the interval.</p>
+      <p>Every formula in this topic assumes $f$ is <strong>one-to-one</strong> (each output comes from exactly one input) on the interval in question. Otherwise "$f^{-1}$" is not a well-defined function.</p>
+      <p>Graphically, this is the <strong>horizontal line test</strong>: no horizontal line crosses the graph more than once. A sufficient condition, easy to check with calculus, is that $f$ is <strong>strictly monotonic</strong> (always increasing or always decreasing). That happens whenever $f'(x)$ keeps one consistent sign on the interval.</p>
     </div>
     <div class="concept-box" data-lang="zh">
       <strong>前提条件：反函数何时存在？</strong>
-      <p>本节的每一个公式都假设 $f$ 在所讨论的区间上<strong>一一对应</strong>（每个输出恰好来自一个输入），否则"$f^{-1}$"就不是一个定义良好的函数。从图像上看，这就是<strong>水平线检验</strong>：任何水平线与图像的交点都不超过一个。一个充分条件（也易于用微积分检验）是 $f$ <strong>严格单调</strong>（始终递增或始终递减），只要 $f'(x)$ 在该区间上符号保持一致，就能保证这一点。</p>
+      <p>本节的每一个公式都假设 $f$ 在所讨论的区间上<strong>一一对应</strong>（每个输出恰好来自一个输入），否则"$f^{-1}$"就不是一个定义良好的函数。</p>
+      <p>从图像上看，这就是<strong>水平线检验</strong>：任何水平线与图像的交点都不超过一个。一个充分条件（也易于用微积分检验）是 $f$ <strong>严格单调</strong>（始终递增或始终递减），只要 $f'(x)$ 在该区间上符号保持一致，就能保证这一点。</p>
     </div>
 
     <div class="formula-box">
       <div class="formula-box-label" data-lang="en">Inverse Function Derivative</div>
-      <div class="formula-box-label" data-lang="zh">反函数的导数（<code>derivative of an inverse</code>）</div>
+      <div class="formula-box-label" data-lang="zh">反函数的导数</div>
       $$(f^{-1})'(x) = \frac{1}{f'(f^{-1}(x))}$$
     </div>
 
@@ -2255,12 +2338,14 @@ body.lang-zh [data-lang="en"] { display: none; }
     <div class="formula-box">
       <div class="formula-box-label" data-lang="en">Point-Based Form</div>
       <div class="formula-box-label" data-lang="zh">基于点的形式</div>
-      $$(f^{-1})'(b) = \frac{1}{f'(a)} \quad \text{where } f(a) = b$$
+      $$(f^{-1})'(b) = \frac{1}{f'(a)}$$
     </div>
 
-    <details style="margin: 14px 0;">
-      <summary><strong><span data-lang="en">Derivation: Chain Rule on $f(f^{-1}(x)) = x$</span><span data-lang="zh">推导：对 $f(f^{-1}(x)) = x$ 使用链式法则</span></strong></summary>
-      <div class="detail-body">
+    <h3 data-lang="en">Why the Formula Works</h3>
+    <h3 data-lang="zh">公式为什么成立</h3>
+    <div class="sg-fp">
+      <div class="sg-label"><span data-lang="en">First principles: the derivative of an inverse from the chain rule</span><span data-lang="zh">第一性原理：由链式法则求反函数的导数</span></div>
+      <div>
         <p data-lang="en">Suppose $f$ is differentiable and one-to-one on an open interval, with differentiable inverse $f^{-1}$. By definition of inverse, the identity</p>
         <p data-lang="zh">设 $f$ 在某开区间上可导且一一对应，其反函数 $f^{-1}$ 也可导。由反函数的定义，恒等式</p>
         $$f\!\bigl(f^{-1}(x)\bigr) = x$$
@@ -2277,14 +2362,14 @@ body.lang-zh [data-lang="en"] { display: none; }
           <p data-lang="zh"><strong>第 3 步：具体化到一个点。</strong>若 $f(a) = b$，则 $f^{-1}(b) = a$，代入 $x = b$ 即得基于点的形式：</p>
           $$\bigl(f^{-1}\bigr)'(b) \;=\; \frac{1}{f'(a)}. \qquad\Box$$
         </div>
-        <div class="concept-box orange" data-lang="en"><strong>Where the "$f'(a) \neq 0$" condition comes from</strong>
-          <p>It is the divide-by-zero step. Geometrically, $f'(a) = 0$ means $f$ has a horizontal tangent at $a$; reflecting that horizontal tangent across $y = x$ produces a <em>vertical</em> tangent on $f^{-1}$, where the derivative does not exist.</p>
+        <div class="concept-box orange" data-lang="en"><strong>Where the nonzero-derivative condition comes from</strong>
+          <p>It is the divide-by-zero step, so the formula needs $f'(a) \neq 0$. Geometrically, $f'(a) = 0$ means $f$ has a horizontal tangent at $a$; reflecting that horizontal tangent across $y = x$ produces a <em>vertical</em> tangent on $f^{-1}$, where the derivative does not exist.</p>
         </div>
-        <div class="concept-box orange" data-lang="zh"><strong>"$f'(a) \neq 0$" 这个条件从何而来</strong>
-          <p>它来自避免除以零这一步。从几何上看，$f'(a) = 0$ 意味着 $f$ 在 $a$ 处有水平切线；把这条水平切线沿 $y = x$ 反射，就得到 $f^{-1}$ 上的<em>竖直</em>切线，那里反函数的导数不存在。</p>
+        <div class="concept-box orange" data-lang="zh"><strong>导数不为零这个条件从何而来</strong>
+          <p>它来自避免除以零这一步，所以公式要求 $f'(a) \neq 0$。从几何上看，$f'(a) = 0$ 意味着 $f$ 在 $a$ 处有水平切线；把这条水平切线沿 $y = x$ 反射，就得到 $f^{-1}$ 上的<em>竖直</em>切线，那里反函数的导数不存在。</p>
         </div>
       </div>
-    </details>
+    </div>
 
     <div class="concept-box green" data-lang="en">
       <strong>Graphical Intuition</strong>
@@ -2319,6 +2404,9 @@ body.lang-zh [data-lang="en"] { display: none; }
       </svg>
       <figcaption><span data-lang="en">Figure 2. $f(x) = x^2$ for $x \ge 0$ and its inverse $f^{-1}(x) = \sqrt{x}$, drawn to scale as mirror images in the line $y = x$. The point $(2, 4)$ on $f$ reflects to $(4, 2)$ on $f^{-1}$. Read off the two orange tangent lines: $f'(2) = 4$, so the slope of $f^{-1}$ at $x = 4$ is $\frac{1}{4}$ (check: $\frac{d}{dx}\sqrt{x} = \frac{1}{2\sqrt{x}} = \frac{1}{4}$ at $x = 4$). Reflection swaps rise and run, so the slopes are reciprocals.</span><span data-lang="zh">图 2. $f(x) = x^2$（$x \ge 0$）与其反函数 $f^{-1}(x) = \sqrt{x}$，按比例绘制，二者关于直线 $y = x$ 互为镜像。点 $(2, 4)$（在 $f$ 上）反射到点 $(4, 2)$（在 $f^{-1}$ 上）。从两条橙色切线读出：$f'(2) = 4$，所以 $f^{-1}$ 在 $x = 4$ 处的斜率为 $\frac{1}{4}$（检验：$\frac{d}{dx}\sqrt{x} = \frac{1}{2\sqrt{x}} = \frac{1}{4}$，此处 $x = 4$）。反射把升与行互换，所以两条斜率互为倒数。</span></figcaption>
     </figure>
+
+    <h3 data-lang="en">Using the Formula</h3>
+    <h3 data-lang="zh">使用公式</h3>
 
     <details class="sg-we" open><summary><span data-lang="en">Worked Example: From a Table</span><span data-lang="zh">例题：读取表格</span></summary>
     <div class="example-box">
@@ -2388,6 +2476,29 @@ body.lang-zh [data-lang="en"] { display: none; }
     </div>
     </details>
 
+    <h3 data-lang="en">The Natural Logarithm as an Inverse</h3>
+    <h3 data-lang="zh">作为反函数的自然对数</h3>
+
+    <div class="sg-fp">
+      <div class="sg-label"><span data-lang="en">First principles: the derivative of the natural log from the exponential</span><span data-lang="zh">第一性原理：由指数函数的导数得出自然对数的导数</span></div>
+      <p data-lang="en">Topic 2.7 gives $\frac{d}{dx}[e^x] = e^x$. The natural logarithm is the inverse of $f(x) = e^x$, so the inverse-derivative formula produces $\frac{d}{dx}[\ln x]$ with no new limit.</p>
+      <p data-lang="zh">专题 2.7 给出 $\frac{d}{dx}[e^x] = e^x$。自然对数是 $f(x) = e^x$ 的反函数，所以用反函数求导公式就能得到 $\frac{d}{dx}[\ln x]$，不需要计算新的极限。</p>
+      <ol class="sg-steps" data-lang="en">
+        <li>For $x &gt; 0$, $f^{-1}(x) = \ln x$, and $f'(t) = e^t$ for every real $t$.</li>
+        <li>So $\frac{d}{dx}[\ln x] = \frac{1}{f'(f^{-1}(x))} = \frac{1}{e^{\ln x}}$.</li>
+        <li>Since $e^{\ln x} = x$, this equals $\frac{1}{x}$. The formula's condition holds, because $e^t &gt; 0$ is never $0$.</li>
+      </ol>
+      <ol class="sg-steps" data-lang="zh">
+        <li>当 $x &gt; 0$ 时，$f^{-1}(x) = \ln x$，并且对每一个实数 $t$ 都有 $f'(t) = e^t$。</li>
+        <li>所以 $\frac{d}{dx}[\ln x] = \frac{1}{f'(f^{-1}(x))} = \frac{1}{e^{\ln x}}$。</li>
+        <li>因为 $e^{\ln x} = x$，结果等于 $\frac{1}{x}$。公式的条件成立，因为 $e^t &gt; 0$，永远不等于 $0$。</li>
+      </ol>
+      <p data-lang="en">Implicit differentiation gives the same result. If $y = \ln x$, then $e^y = x$, so $e^y \frac{dy}{dx} = 1$ and $\frac{dy}{dx} = \frac{1}{e^y} = \frac{1}{x}$.</p>
+      <p data-lang="zh">用隐函数求导也得到同样的结果。若 $y = \ln x$，则 $e^y = x$，于是 $e^y \frac{dy}{dx} = 1$，$\frac{dy}{dx} = \frac{1}{e^y} = \frac{1}{x}$。</p>
+      <p data-lang="en">Both arguments assume that $\ln x$ is differentiable. That is true, because the inverse of a differentiable function whose derivative is never $0$ is differentiable; this fact is used here without proof.</p>
+      <p data-lang="zh">两个论证都假设 $\ln x$ 可导。这是成立的，因为导数处处不为 $0$ 的可导函数，其反函数也可导；这里直接使用这一事实，不加证明。</p>
+    </div>
+
     <div class="quiz" data-answer="1">
       <div class="quiz-q"><span data-lang="en">Suppose $f(2) = 5$ and $f'(2) = 3$. What is $(f^{-1})'(5)$?</span><span data-lang="zh">设 $f(2) = 5$ 且 $f'(2) = 3$，$(f^{-1})'(5)$ 等于？</span></div>
       <div class="quiz-options">
@@ -2414,8 +2525,8 @@ body.lang-zh [data-lang="en"] { display: none; }
 
     <div class="sg-examtip">
       <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-      <p data-lang="en">The hardest step is usually not the calculus; it is finding $f^{-1}(x)$, the input that produces the given output. Always solve $f(a) = x$ first, then differentiate. If the problem gives a table, scan the $f(x)$ column for the target value and read off the matching $x$.</p>
-      <p data-lang="zh">最难的一步通常不是微积分本身，而是找到 $f^{-1}(x)$，也就是产生给定输出的那个输入。永远先解 $f(a) = x$，再求导。如果题目给出表格，就在 $f(x)$ 一列里找目标值，读出对应的 $x$。</p>
+      <p data-lang="en">The step that needs the most care is often not the calculus; it is finding $f^{-1}(x)$, the input that produces the given output. Always solve $f(a) = x$ first, then differentiate. If the problem gives a table, scan the $f(x)$ column for the target value and read off the matching $x$.</p>
+      <p data-lang="zh">最需要细心的一步往往不是微积分本身，而是找到 $f^{-1}(x)$，也就是产生给定输出的那个输入。永远先解 $f(a) = x$，再求导。如果题目给出表格，就在 $f(x)$ 一列里找目标值，读出对应的 $x$。</p>
     </div>
 
     <h3 data-lang="en">Going Deeper: Second Derivatives of an Inverse Function</h3>
@@ -2457,6 +2568,14 @@ body.lang-zh [data-lang="en"] { display: none; }
         <summary><span data-lang="en">For $f(x) = x^3$, explain why $(f^{-1})'(0)$ does not exist.</span><span data-lang="zh">对 $f(x) = x^3$，解释为什么 $(f^{-1})'(0)$ 不存在。</span></summary>
         <div class="sg-a"><p data-lang="en">$f^{-1}(0) = 0$ and $f'(0) = 3(0)^2 = 0$, so the formula would need $\frac{1}{0}$. Graphically, $f$ has a horizontal tangent at the origin, which reflects in $y = x$ to a vertical tangent on $f^{-1}(x) = \sqrt[3]{x}$, where the derivative is undefined.</p><p data-lang="zh">$f^{-1}(0) = 0$，而 $f'(0) = 3(0)^2 = 0$，公式会出现 $\frac{1}{0}$。从图像上看，$f$ 在原点有水平切线，关于 $y = x$ 反射后成为 $f^{-1}(x) = \sqrt[3]{x}$ 上的竖直切线，那里导数没有定义。</p></div>
       </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">State the conditions under which $(f^{-1})'(b) = \dfrac{1}{f'(a)}$, with $f(a) = b$, holds.</span><span data-lang="zh">说明在什么条件下 $(f^{-1})'(b) = \dfrac{1}{f'(a)}$（其中 $f(a) = b$）成立。</span></summary>
+        <div class="sg-a"><p data-lang="en">$f$ must be continuous and one-to-one on an open interval around $a$, so that $f^{-1}$ exists there and is continuous; if $f$ is differentiable on the interval and its derivative keeps one sign there, both hold. $f$ must be differentiable at $a$, and $f'(a) \neq 0$. Under these conditions $f^{-1}$ is differentiable at $b$, and the formula holds.</p><p data-lang="zh">$f$ 必须在 $a$ 附近的某个开区间上连续且一一对应，这样 $f^{-1}$ 才在那里存在并且连续；若 $f$ 在该区间上可导且导数保持同一符号，这两点就都满足。$f$ 必须在 $a$ 处可导，并且 $f'(a) \neq 0$。在这些条件下，$f^{-1}$ 在 $b$ 处可导，公式成立。</p></div>
+      </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">Use Figure 2 to explain why the slope of $f^{-1}(x) = \sqrt{x}$ at $(4, 2)$ is the reciprocal of the slope of $f(x) = x^2$ at $(2, 4)$.</span><span data-lang="zh">用图 2 解释为什么 $f^{-1}(x) = \sqrt{x}$ 在 $(4, 2)$ 处的斜率，是 $f(x) = x^2$ 在 $(2, 4)$ 处斜率的倒数。</span></summary>
+        <div class="sg-a"><p data-lang="en">Reflecting in $y = x$ swaps the two coordinates of every point. A step along the tangent at $(2, 4)$ with run $\Delta x$ and rise $\Delta y$ becomes a step along the reflected tangent with run $\Delta y$ and rise $\Delta x$. So the slope $\frac{\Delta y}{\Delta x}$ becomes $\frac{\Delta x}{\Delta y}$: $f'(2) = 4$ turns into $\frac{1}{4}$ at $(4, 2)$.</p><p data-lang="zh">关于 $y = x$ 的反射把每个点的两个坐标互换。沿 $(2, 4)$ 处切线走一步，水平变化为 $\Delta x$、竖直变化为 $\Delta y$；反射后，沿对应切线的这一步水平变化为 $\Delta y$、竖直变化为 $\Delta x$。所以斜率 $\frac{\Delta y}{\Delta x}$ 变成 $\frac{\Delta x}{\Delta y}$：$f'(2) = 4$ 变为 $(4, 2)$ 处的 $\frac{1}{4}$。</p></div>
+      </details>
     </div>
 
   </div>
@@ -2488,37 +2607,44 @@ body.lang-zh [data-lang="en"] { display: none; }
           <tr><td>$\arcsin(x)$</td><td>$\dfrac{1}{\sqrt{1 - x^2}}$</td><td>$-1 &lt; x &lt; 1$</td></tr>
           <tr><td>$\arccos(x)$</td><td>$\dfrac{-1}{\sqrt{1 - x^2}}$</td><td>$-1 &lt; x &lt; 1$</td></tr>
           <tr><td>$\arctan(x)$</td><td>$\dfrac{1}{1 + x^2}$</td><td><span data-lang="en">all real $x$</span><span data-lang="zh">全体实数 $x$</span></td></tr>
-          <tr><td>$\text{arccot}(x)$</td><td>$\dfrac{-1}{1 + x^2}$</td><td><span data-lang="en">all real $x$</span><span data-lang="zh">全体实数 $x$</span></td></tr>
-          <tr><td>$\text{arcsec}(x)$</td><td>$\dfrac{1}{|x|\sqrt{x^2 - 1}}$</td><td>$|x| &gt; 1$</td></tr>
-          <tr><td>$\text{arccsc}(x)$</td><td>$\dfrac{-1}{|x|\sqrt{x^2 - 1}}$</td><td>$|x| &gt; 1$</td></tr>
+          <tr><td>$\operatorname{arccot}(x)$</td><td>$\dfrac{-1}{1 + x^2}$</td><td><span data-lang="en">all real $x$</span><span data-lang="zh">全体实数 $x$</span></td></tr>
+          <tr><td>$\operatorname{arcsec}(x)$</td><td>$\dfrac{1}{|x|\sqrt{x^2 - 1}}$</td><td>$|x| &gt; 1$</td></tr>
+          <tr><td>$\operatorname{arccsc}(x)$</td><td>$\dfrac{-1}{|x|\sqrt{x^2 - 1}}$</td><td>$|x| &gt; 1$</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="concept-box purple" data-lang="en">
       <strong>Pattern to Remember</strong>
-      <p>Notice that the "co-" functions ($\arccos$, $\text{arccot}$, $\text{arccsc}$) each have derivatives that are the <strong>negatives</strong> of their non-"co" counterparts. Memorize three formulas and add a minus sign for the cofunctions.</p>
+      <p>Notice that the "co-" functions ($\arccos$, $\operatorname{arccot}$, $\operatorname{arccsc}$) each have derivatives that are the <strong>negatives</strong> of their non-"co" counterparts. Memorize three formulas and add a minus sign for the cofunctions.</p>
     </div>
     <div class="concept-box purple" data-lang="zh">
       <strong>记忆要点</strong>
-      <p>注意到带 "co-" 前缀的反三角函数（$\arccos$、$\text{arccot}$、$\text{arccsc}$）的导数都是其对应不带 "co-" 函数导数的<strong>相反数</strong>。只需记三条公式，再给余函数加上负号即可。</p>
+      <p>注意到带 "co-" 前缀的反三角函数（$\arccos$、$\operatorname{arccot}$、$\operatorname{arccsc}$）的导数都是其对应不带 "co-" 函数导数的<strong>相反数</strong>。只需记三条公式，再给余函数加上负号即可。</p>
     </div>
 
     <div class="concept-box green" data-lang="en">
-      <strong>Going Deeper: Why the "Co-" Pattern Isn't a Coincidence</strong>
-      <p>Each cofunction identity ($\arcsin x + \arccos x = \tfrac{\pi}{2}$, $\arctan x + \text{arccot}\,x = \tfrac{\pi}{2}$, $\text{arcsec}\,x + \text{arccsc}\,x = \tfrac{\pi}{2}$) differentiates to "derivative of the plain function $+$ derivative of the co-function $= 0$," since $\tfrac{\pi}{2}$ is a constant. That forces the co-function's derivative to be the exact negative of its partner's. The same argument, used for $\arccos$ in the derivation below, generalizes to all three pairs at once, so you only ever need to derive (or memorize) half the table.</p>
+      <strong>Why the "Co-" Pattern Isn't a Coincidence</strong>
+      <p>Each cofunction identity ($\arcsin x + \arccos x = \tfrac{\pi}{2}$, $\arctan x + \operatorname{arccot}\,x = \tfrac{\pi}{2}$, $\operatorname{arcsec}\,x + \operatorname{arccsc}\,x = \tfrac{\pi}{2}$) differentiates to "derivative of the plain function $+$ derivative of the co-function $= 0$," since $\tfrac{\pi}{2}$ is a constant.</p>
+      <p>These identities use the usual principal ranges: $\operatorname{arccot} x$ in $(0, \pi)$, $\operatorname{arcsec} x$ in $[0, \pi]$ except $\tfrac{\pi}{2}$, and $\operatorname{arccsc} x$ in $\left[-\tfrac{\pi}{2}, \tfrac{\pi}{2}\right]$ except $0$. With other range choices some of them fail.</p>
+      <p>That forces the co-function's derivative to be the exact negative of its partner's. The same argument, used for $\arccos$ in the derivation below, generalizes to all three pairs at once, so you only ever need to derive (or memorize) half the table.</p>
     </div>
     <div class="concept-box green" data-lang="zh">
-      <strong>拓展："co-"规律并非巧合</strong>
-      <p>每一对余函数恒等式（$\arcsin x + \arccos x = \tfrac{\pi}{2}$、$\arctan x + \text{arccot}\,x = \tfrac{\pi}{2}$、$\text{arcsec}\,x + \text{arccsc}\,x = \tfrac{\pi}{2}$）求导后都变为"普通函数的导数 $+$ 余函数的导数 $= 0$"，因为 $\tfrac{\pi}{2}$ 是常数。这就迫使余函数的导数恰好是其配对函数导数的相反数。下面推导 $\arccos$ 时用到的这个论证，可以一次性推广到全部三对函数，所以你实际上只需要推导（或记住）表格的一半。</p>
+      <strong>"co-"规律并非巧合</strong>
+      <p>每一对余函数恒等式（$\arcsin x + \arccos x = \tfrac{\pi}{2}$、$\arctan x + \operatorname{arccot}\,x = \tfrac{\pi}{2}$、$\operatorname{arcsec}\,x + \operatorname{arccsc}\,x = \tfrac{\pi}{2}$）求导后都变为"普通函数的导数 $+$ 余函数的导数 $= 0$"，因为 $\tfrac{\pi}{2}$ 是常数。</p>
+      <p>这些恒等式使用通常的主值范围：$\operatorname{arccot} x$ 取值于 $(0, \pi)$，$\operatorname{arcsec} x$ 取值于 $[0, \pi]$ 但不含 $\tfrac{\pi}{2}$，$\operatorname{arccsc} x$ 取值于 $\left[-\tfrac{\pi}{2}, \tfrac{\pi}{2}\right]$ 但不含 $0$。若改用别的取值范围，其中有些恒等式就不成立。</p>
+      <p>这就迫使余函数的导数恰好是其配对函数导数的相反数。下面推导 $\arccos$ 时用到的这个论证，可以一次性推广到全部三对函数，所以你实际上只需要推导（或记住）表格的一半。</p>
     </div>
 
-    <details style="margin: 14px 0;">
-      <summary><strong><span data-lang="en">Derivation: $\dfrac{d}{dx}[\arcsin x]$ via implicit differentiation</span><span data-lang="zh">推导：用隐函数求导求 $\dfrac{d}{dx}[\arcsin x]$</span></strong></summary>
-      <div class="detail-body">
+    <h3 data-lang="en">Where the Formulas Come From</h3>
+    <h3 data-lang="zh">公式从何而来</h3>
+
+    <div class="sg-fp">
+      <div class="sg-label"><span data-lang="en">First principles: the derivatives of arcsine and arctangent</span><span data-lang="zh">第一性原理：反正弦与反正切的导数</span></div>
+      <div>
         <div class="worked-solution">
           <p data-lang="en"><strong>Step 1: Set up.</strong> Let $y = \arcsin(x)$. By definition of the principal branch, $\sin y = x$ with $-\tfrac{\pi}{2} \le y \le \tfrac{\pi}{2}$.</p>
-          <p data-lang="zh"><strong>第 1 步：设定。</strong>令 $y = \arcsin(x)$。按主值支（principal branch）的定义，$\sin y = x$，且 $-\tfrac{\pi}{2} \le y \le \tfrac{\pi}{2}$。</p>
+          <p data-lang="zh"><strong>第 1 步：设定。</strong>令 $y = \arcsin(x)$。按主值支（<code>principal branch</code>）的定义，$\sin y = x$，且 $-\tfrac{\pi}{2} \le y \le \tfrac{\pi}{2}$。</p>
           <p data-lang="en"><strong>Step 2: Differentiate implicitly with respect to $x$.</strong> Chain rule on the left:</p>
           <p data-lang="zh"><strong>第 2 步：两边对 $x$ 隐式求导。</strong>左侧使用链式法则：</p>
           $$\begin{aligned}
@@ -2533,14 +2659,18 @@ body.lang-zh [data-lang="en"] { display: none; }
           <p data-lang="zh"><strong>第 5 步：得出结论。</strong></p>
           $$\frac{d}{dx}[\arcsin x] = \frac{1}{\sqrt{1 - x^2}}, \quad -1 &lt; x &lt; 1.$$
         </div>
-        <div class="concept-box" data-lang="en"><strong>Why the open interval $-1 &lt; x &lt; 1$?</strong>
-          <p style="margin-top:6px;">At $x = \pm 1$, $\cos y = 0$, and the formula divides by zero. Geometrically, $\arcsin$ has a vertical tangent at $\pm 1$, where its derivative is undefined.</p>
+        <div class="concept-box" data-lang="en"><strong>Why the interval is open</strong>
+          <p style="margin-top:6px;">The formula holds only on $-1 &lt; x &lt; 1$, although $\arcsin$ itself is defined on $[-1, 1]$. At $x = \pm 1$, $\cos y = 0$, and the formula divides by zero. Geometrically, $\arcsin$ has a vertical tangent at $\pm 1$, where its derivative is undefined.</p>
         </div>
-        <div class="concept-box" data-lang="zh"><strong>为什么是开区间 $-1 &lt; x &lt; 1$？</strong>
-          <p style="margin-top:6px;">当 $x = \pm 1$ 时，$\cos y = 0$，公式会除以零。从几何上看，$\arcsin$ 在 $\pm 1$ 处有竖直切线，那里的导数没有定义。</p>
+        <div class="concept-box" data-lang="zh"><strong>为什么区间是开的</strong>
+          <p style="margin-top:6px;">公式只在 $-1 &lt; x &lt; 1$ 上成立，尽管 $\arcsin$ 本身在 $[-1, 1]$ 上有定义。当 $x = \pm 1$ 时，$\cos y = 0$，公式会除以零。从几何上看，$\arcsin$ 在 $\pm 1$ 处有竖直切线，那里的导数没有定义。</p>
         </div>
+        <p data-lang="en"><strong>The same method for arctangent.</strong> Let $y = \arctan x$, so $\tan y = x$ with $-\tfrac{\pi}{2} &lt; y &lt; \tfrac{\pi}{2}$. Differentiating implicitly gives $\sec^2 y \cdot \frac{dy}{dx} = 1$, so $\frac{dy}{dx} = \frac{1}{\sec^2 y}$.</p>
+        <p data-lang="zh"><strong>用同样的方法求反正切的导数。</strong>令 $y = \arctan x$，于是 $\tan y = x$，且 $-\tfrac{\pi}{2} &lt; y &lt; \tfrac{\pi}{2}$。隐式求导得 $\sec^2 y \cdot \frac{dy}{dx} = 1$，所以 $\frac{dy}{dx} = \frac{1}{\sec^2 y}$。</p>
+        <p data-lang="en">The identity $\sec^2 y = 1 + \tan^2 y = 1 + x^2$ converts back to $x$ with no square root, so there is no sign to choose: $\frac{d}{dx}[\arctan x] = \frac{1}{1 + x^2}$ for every real $x$.</p>
+        <p data-lang="zh">恒等式 $\sec^2 y = 1 + \tan^2 y = 1 + x^2$ 把结果换回 $x$ 时不出现平方根，所以无需选择符号：$\frac{d}{dx}[\arctan x] = \frac{1}{1 + x^2}$，对每一个实数 $x$ 成立。</p>
       </div>
-    </details>
+    </div>
 
     <details style="margin: 14px 0;">
       <summary><strong><span data-lang="en">Derivation: $\dfrac{d}{dx}[\arccos x]$ via implicit differentiation</span><span data-lang="zh">推导：用隐函数求导求 $\dfrac{d}{dx}[\arccos x]$</span></strong></summary>
@@ -2571,14 +2701,25 @@ body.lang-zh [data-lang="en"] { display: none; }
       </div>
     </details>
 
+    <div class="sg-hist">
+      <div class="sg-label"><span data-lang="en">History: names for the inverse trigonometric functions</span><span data-lang="zh">历史：反三角函数的名称</span></div>
+      <p data-lang="en">Writers tried several symbols before today's forms settled. Florian Cajori's <em>A History of Mathematical Notations</em> (volume 2, 1929) records "A S." for the arcsine in work by Daniel Bernoulli in 1729, and "A sin" in work by Leonhard Euler in 1737.</p>
+      <p data-lang="zh">在今天的写法固定下来之前，人们试过好几种符号。弗洛里安·卡约里（<code>Florian Cajori</code>）的<code>A History of Mathematical Notations</code>（《数学记号史》，第 2 卷，1929 年）记载：丹尼尔·伯努利在 1729 年的著作中用 <code>A S.</code> 表示反正弦，莱昂哈德·欧拉在 1737 年的著作中用 <code>A sin</code>。</p>
+      <p data-lang="en">Cajori credits John Herschel with the exponent form $\sin^{-1} x$, in an 1813 paper in the <em>Philosophical Transactions</em> of the Royal Society. Both forms are still in use, and $\sin^{-1} x$ means exactly $\arcsin x$.</p>
+      <p data-lang="zh">卡约里认为指数写法 $\sin^{-1} x$ 出自约翰·赫歇尔（<code>John Herschel</code>）1813 年发表在英国皇家学会<code>Philosophical Transactions</code>（《哲学汇刊》）上的一篇论文。两种写法今天都在使用，$\sin^{-1} x$ 的意思就是 $\arcsin x$。</p>
+      <p data-lang="en">The $-1$ marks an inverse function, not a power: $\sin^{-1} x = \arcsin x$, while $(\sin x)^{-1} = \frac{1}{\sin x} = \csc x$.</p>
+      <p data-lang="zh">这里的 $-1$ 表示反函数，而不是幂：$\sin^{-1} x = \arcsin x$，而 $(\sin x)^{-1} = \frac{1}{\sin x} = \csc x$。</p>
+      <p><a href="https://en.wikipedia.org/wiki/Inverse_trigonometric_functions" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Inverse trigonometric functions (Notation section, citing Herschel 1813 and Cajori)</span><span data-lang="zh">维基百科：<code>Inverse trigonometric functions</code>（记号一节，引用赫歇尔 1813 年的论文与卡约里的著作）</span></a></p>
+    </div>
+
     <h3 data-lang="en">With the Chain Rule</h3>
     <h3 data-lang="zh">与链式法则结合</h3>
-    <p data-lang="en">In practice these functions usually come with a non-trivial inner function, so apply the chain rule:</p>
-    <p data-lang="zh">实际题目中，这些函数通常带有一个非平凡的内函数，所以要使用链式法则：</p>
+    <p data-lang="en">In practice these functions often come with a non-trivial inner function, so apply the chain rule:</p>
+    <p data-lang="zh">实际题目中，这些函数往往带有一个非平凡的内函数，所以要使用链式法则：</p>
 
     <div class="formula-box">
       <div class="formula-box-label" data-lang="en">Arctan with Chain Rule</div>
-      <div class="formula-box-label" data-lang="zh">反正切（<code>arctan</code>）与链式法则</div>
+      <div class="formula-box-label" data-lang="zh">反正切与链式法则</div>
       $$\frac{d}{dx}\bigl[\arctan(g(x))\bigr] = \frac{g'(x)}{1 + [g(x)]^2}$$
     </div>
 
@@ -2600,8 +2741,8 @@ body.lang-zh [data-lang="en"] { display: none; }
     <!-- ═══════ INTERACTIVE: Arctan Derivative Visualizer ═══════ -->
     <div class="interactive-container" id="arctanViz">
       <div class="interactive-topbar">
-        <div class="interactive-title" data-lang="en">Interactive: $\arctan(ax)$ and Its Derivative</div>
-        <div class="interactive-title" data-lang="zh">交互：$\arctan(ax)$ 及其导数</div>
+        <div class="interactive-title" data-lang="en">Interactive: Scaled Arctangent and Its Derivative</div>
+        <div class="interactive-title" data-lang="zh">交互：带缩放因子的反正切及其导数</div>
         <div class="interactive-actions">
           <button class="mini-btn" type="button" id="arctanPlayBtn"><span data-lang="en">Animate</span><span data-lang="zh">动画</span></button>
         </div>
@@ -2680,6 +2821,18 @@ body.lang-zh [data-lang="en"] { display: none; }
         <summary><span data-lang="en">Write the equation of the tangent line to $y = \arctan x$ at $x = 1$.</span><span data-lang="zh">写出 $y = \arctan x$ 在 $x = 1$ 处的切线方程。</span></summary>
         <div class="sg-a"><p data-lang="en">The point is $(1, \arctan 1) = \left(1, \frac{\pi}{4}\right)$. The slope is $\frac{1}{1 + 1^2} = \frac{1}{2}$. Tangent: $y - \frac{\pi}{4} = \frac{1}{2}(x - 1)$.</p><p data-lang="zh">切点为 $(1, \arctan 1) = \left(1, \frac{\pi}{4}\right)$。斜率为 $\frac{1}{1 + 1^2} = \frac{1}{2}$。切线：$y - \frac{\pi}{4} = \frac{1}{2}(x - 1)$。</p></div>
       </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">State the derivatives of $\operatorname{arccot} x$, $\operatorname{arcsec} x$ and $\operatorname{arccsc} x$, and the interval on which each formula holds.</span><span data-lang="zh">写出 $\operatorname{arccot} x$、$\operatorname{arcsec} x$ 与 $\operatorname{arccsc} x$ 的导数，并说明每个公式成立的区间。</span></summary>
+        <div class="sg-a"><p data-lang="en">$\frac{d}{dx}[\operatorname{arccot} x] = \frac{-1}{1 + x^2}$ for all real $x$. $\frac{d}{dx}[\operatorname{arcsec} x] = \frac{1}{|x|\sqrt{x^2 - 1}}$ and $\frac{d}{dx}[\operatorname{arccsc} x] = \frac{-1}{|x|\sqrt{x^2 - 1}}$, both for $|x| &gt; 1$. Each is the negative of its partner's derivative, as the cofunction identities predict.</p><p data-lang="zh">$\frac{d}{dx}[\operatorname{arccot} x] = \frac{-1}{1 + x^2}$，对全体实数 $x$ 成立。$\frac{d}{dx}[\operatorname{arcsec} x] = \frac{1}{|x|\sqrt{x^2 - 1}}$，$\frac{d}{dx}[\operatorname{arccsc} x] = \frac{-1}{|x|\sqrt{x^2 - 1}}$，两者都在 $|x| &gt; 1$ 上成立。每个余函数的导数都是其配对函数导数的相反数，与余函数恒等式的预测一致。</p></div>
+      </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">Find $\dfrac{d}{dx}\bigl[x\arcsin x\bigr]$ and state where it holds.</span><span data-lang="zh">求 $\dfrac{d}{dx}\bigl[x\arcsin x\bigr]$，并说明它成立的范围。</span></summary>
+        <div class="sg-a"><p data-lang="en">Product rule: $1\cdot\arcsin x + x\cdot\frac{1}{\sqrt{1 - x^2}} = \arcsin x + \frac{x}{\sqrt{1 - x^2}}$, valid for $-1 &lt; x &lt; 1$, where the arcsine derivative exists.</p><p data-lang="zh">乘积法则：$1\cdot\arcsin x + x\cdot\frac{1}{\sqrt{1 - x^2}} = \arcsin x + \frac{x}{\sqrt{1 - x^2}}$，在 $-1 &lt; x &lt; 1$ 上成立，因为反正弦的导数在那里存在。</p></div>
+      </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">In the derivation of $\dfrac{d}{dx}[\arcsin x]$, why is $\cos y = +\sqrt{1 - x^2}$ and not $-\sqrt{1 - x^2}$?</span><span data-lang="zh">在推导 $\dfrac{d}{dx}[\arcsin x]$ 时，为什么 $\cos y = +\sqrt{1 - x^2}$，而不是 $-\sqrt{1 - x^2}$？</span></summary>
+        <div class="sg-a"><p data-lang="en">The value $y = \arcsin x$ lies in $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, where $\cos y \ge 0$. The negative root would also give a negative slope, but $\arcsin$ is an increasing function.</p><p data-lang="zh">$y = \arcsin x$ 的取值在 $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ 中，在那里 $\cos y \ge 0$。取负根还会得到负的斜率，但 $\arcsin$ 是增函数。</p></div>
+      </details>
     </div>
 
   </div>
@@ -2691,7 +2844,7 @@ body.lang-zh [data-lang="en"] { display: none; }
 <section class="section" id="s3-5">
   <div class="content-inner">
     <div class="section-label" data-lang="en">Topic 3.5 · Skill 1.C</div>
-    <div class="section-label" data-lang="zh">小节 3.5 · Skill 1.C</div>
+    <div class="section-label" data-lang="zh">小节 3.5 · 技能 1.C</div>
     <h2 data-lang="en">Selecting Procedures for Calculating Derivatives</h2>
     <h2 data-lang="zh">选择计算导数的方法</h2>
 
@@ -2710,12 +2863,19 @@ body.lang-zh [data-lang="en"] { display: none; }
 <figure class="dr-fig" id="fig-calc3-procedure-selection-flowchart">
 <style>
   #fig-calc3-procedure-selection-flowchart img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc3-procedure-selection-flowchart .dr-fig-dark { display: none; }
+  #fig-calc3-procedure-selection-flowchart .dr-fig-dark, #fig-calc3-procedure-selection-flowchart .dr-fig-light-zh, #fig-calc3-procedure-selection-flowchart .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc3-procedure-selection-flowchart .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc3-procedure-selection-flowchart .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc3-procedure-selection-flowchart .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc3-procedure-selection-flowchart .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc3-procedure-selection-flowchart .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc3-procedure-selection-flowchart .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc3-procedure-selection-flowchart .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-procedure-selection-flowchart_light.png" alt="A decision tree for choosing a differentiation procedure: simplify first, then branch on the expression&#x27;s outermost structure (product, quotient, composition, mixed x/y, or inverse) to the matching rule, combining rules when a branch itself contains another layer. / 选择求导方法的决策树：先化简，再根据表达式最外层的结构（乘积、商、复合、x 与 y 混合、或反函数）走到对应的法则；某一分支内部还有另一层结构时，组合使用多条法则。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-procedure-selection-flowchart_dark.png" alt="A decision tree for choosing a differentiation procedure: simplify first, then branch on the expression&#x27;s outermost structure (product, quotient, composition, mixed x/y, or inverse) to the matching rule, combining rules when a branch itself contains another layer. / 选择求导方法的决策树：先化简，再根据表达式最外层的结构（乘积、商、复合、x 与 y 混合、或反函数）走到对应的法则；某一分支内部还有另一层结构时，组合使用多条法则。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-procedure-selection-flowchart_light_zh.png" alt="A decision tree for choosing a differentiation procedure: simplify first, then branch on the expression&#x27;s outermost structure (product, quotient, composition, mixed x/y, or inverse) to the matching rule, combining rules when a branch itself contains another layer. / 选择求导方法的决策树：先化简，再根据表达式最外层的结构（乘积、商、复合、x 与 y 混合、或反函数）走到对应的法则；某一分支内部还有另一层结构时，组合使用多条法则。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-procedure-selection-flowchart_dark_zh.png" alt="A decision tree for choosing a differentiation procedure: simplify first, then branch on the expression&#x27;s outermost structure (product, quotient, composition, mixed x/y, or inverse) to the matching rule, combining rules when a branch itself contains another layer. / 选择求导方法的决策树：先化简，再根据表达式最外层的结构（乘积、商、复合、x 与 y 混合、或反函数）走到对应的法则；某一分支内部还有另一层结构时，组合使用多条法则。">
 <figcaption><span data-lang="en">A decision tree for choosing a differentiation procedure: simplify first, then branch on the expression's outermost structure (product, quotient, composition, mixed x/y, or inverse) to the matching rule, combining rules when a branch itself contains another layer.</span><span data-lang="zh">选择求导方法的决策树：先化简，再根据表达式最外层的结构（乘积、商、复合、x 与 y 混合、或反函数）走到对应的法则；某一分支内部还有另一层结构时，组合使用多条法则。</span></figcaption>
 </figure>
 
@@ -2887,6 +3047,14 @@ body.lang-zh [data-lang="en"] { display: none; }
         <summary><span data-lang="en">Find $\dfrac{d}{dx}\bigl[\sin^2(x^3)\bigr]$.</span><span data-lang="zh">求 $\dfrac{d}{dx}\bigl[\sin^2(x^3)\bigr]$。</span></summary>
         <div class="sg-a"><p data-lang="en">Three layers: $u^2$, then $\sin$, then $x^3$. $\dfrac{d}{dx} = 2\sin(x^3)\cdot\cos(x^3)\cdot 3x^2 = 6x^2\sin(x^3)\cos(x^3)$.</p><p data-lang="zh">三层：$u^2$，再是 $\sin$，再是 $x^3$。$\dfrac{d}{dx} = 2\sin(x^3)\cdot\cos(x^3)\cdot 3x^2 = 6x^2\sin(x^3)\cos(x^3)$。</p></div>
       </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">Name the outermost structure of each, and the rule it calls for: (a) $x^3 + \sin x$; (b) $x e^x$; (c) $\dfrac{\ln x}{x^2}$; (d) $\cos(x^2)$; (e) $x^2 + xy = 5$; (f) $f^{-1}(x)$ where $f(x) = x^5 + x$.</span><span data-lang="zh">说出下列每一项最外层的结构以及所需的法则：(a) $x^3 + \sin x$；(b) $x e^x$；(c) $\dfrac{\ln x}{x^2}$；(d) $\cos(x^2)$；(e) $x^2 + xy = 5$；(f) $f^{-1}(x)$，其中 $f(x) = x^5 + x$。</span></summary>
+        <div class="sg-a"><p data-lang="en">(a) A sum: differentiate term by term. (b) A product: the product rule. (c) A quotient: the quotient rule. (d) A composition: the chain rule. (e) An implicit relation: implicit differentiation, with the product rule on $xy$. (f) An inverse: the inverse-derivative formula ($f'(x) = 5x^4 + 1 &gt; 0$, so $f$ is one-to-one).</p><p data-lang="zh">(a) 和：逐项求导。(b) 乘积：乘积法则。(c) 商：商的法则。(d) 复合：链式法则。(e) 隐式关系：隐函数求导，并对 $xy$ 用乘积法则。(f) 反函数：反函数求导公式（$f'(x) = 5x^4 + 1 &gt; 0$，所以 $f$ 一一对应）。</p></div>
+      </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">Differentiate $y = \dfrac{\sin(2x)}{x^2}$, naming the rule used in each line.</span><span data-lang="zh">求 $y = \dfrac{\sin(2x)}{x^2}$ 的导数，并在每一行写出所用法则的名称。</span></summary>
+        <div class="sg-a"><p data-lang="en">Quotient rule (the outermost structure): $\frac{dy}{dx} = \frac{x^2\cdot\frac{d}{dx}[\sin(2x)] - \sin(2x)\cdot\frac{d}{dx}[x^2]}{x^4}$. Chain rule: $\frac{d}{dx}[\sin(2x)] = 2\cos(2x)$. Power rule: $\frac{d}{dx}[x^2] = 2x$.</p><p data-lang="zh">商的法则（最外层结构）：$\frac{dy}{dx} = \frac{x^2\cdot\frac{d}{dx}[\sin(2x)] - \sin(2x)\cdot\frac{d}{dx}[x^2]}{x^4}$。链式法则：$\frac{d}{dx}[\sin(2x)] = 2\cos(2x)$。幂法则：$\frac{d}{dx}[x^2] = 2x$。</p><p data-lang="en">Simplify by dividing out $x$: $\frac{dy}{dx} = \frac{2x^2\cos(2x) - 2x\sin(2x)}{x^4} = \frac{2x\cos(2x) - 2\sin(2x)}{x^3}$ for $x \neq 0$.</p><p data-lang="zh">约去 $x$ 化简：$\frac{dy}{dx} = \frac{2x^2\cos(2x) - 2x\sin(2x)}{x^4} = \frac{2x\cos(2x) - 2\sin(2x)}{x^3}$（$x \neq 0$）。</p></div>
+      </details>
     </div>
 
   </div>
@@ -2955,8 +3123,8 @@ body.lang-zh [data-lang="en"] { display: none; }
     <!-- ═══════ INTERACTIVE: Higher-Order Derivative Visualizer ═══════ -->
     <div class="interactive-container" id="higherOrderViz">
       <div class="interactive-topbar">
-        <div class="interactive-title" data-lang="en">Interactive: Successive Derivatives of $\sin(ax)$</div>
-        <div class="interactive-title" data-lang="zh">交互：$\sin(ax)$ 的连续高阶导数</div>
+        <div class="interactive-title" data-lang="en">Interactive: Successive Derivatives of a Scaled Sine</div>
+        <div class="interactive-title" data-lang="zh">交互：缩放正弦函数的逐阶导数</div>
         <div class="interactive-actions">
           <button class="mini-btn" type="button" id="higherPlayBtn"><span data-lang="en">Animate</span><span data-lang="zh">动画</span></button>
         </div>
@@ -2987,13 +3155,20 @@ body.lang-zh [data-lang="en"] { display: none; }
 <figure class="dr-fig" id="fig-calc3-higher-order-physical-meaning">
 <style>
   #fig-calc3-higher-order-physical-meaning img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc3-higher-order-physical-meaning .dr-fig-dark { display: none; }
+  #fig-calc3-higher-order-physical-meaning .dr-fig-dark, #fig-calc3-higher-order-physical-meaning .dr-fig-light-zh, #fig-calc3-higher-order-physical-meaning .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc3-higher-order-physical-meaning .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc3-higher-order-physical-meaning .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc3-higher-order-physical-meaning .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc3-higher-order-physical-meaning .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc3-higher-order-physical-meaning .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc3-higher-order-physical-meaning .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc3-higher-order-physical-meaning .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-higher-order-physical-meaning_light.png" alt="Position, velocity, and acceleration graphs stacked on a shared time axis: each graph&#x27;s slope is the next graph&#x27;s height, and how fast the acceleration itself changes is the jerk. / 位置、速度与加速度图像叠放在同一条时间轴上：每个图像的斜率就是下一个图像的高度；加速度图像本身变化的快慢就是加加速度（jerk）。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-higher-order-physical-meaning_dark.png" alt="Position, velocity, and acceleration graphs stacked on a shared time axis: each graph&#x27;s slope is the next graph&#x27;s height, and how fast the acceleration itself changes is the jerk. / 位置、速度与加速度图像叠放在同一条时间轴上：每个图像的斜率就是下一个图像的高度；加速度图像本身变化的快慢就是加加速度（jerk）。">
-<figcaption><span data-lang="en">Position, velocity, and acceleration graphs stacked on a shared time axis: each graph's slope is the next graph's height, and how fast the acceleration itself changes is the jerk.</span><span data-lang="zh">位置、速度与加速度图像叠放在同一条时间轴上：每个图像的斜率就是下一个图像的高度；加速度图像本身变化的快慢就是加加速度（jerk）。</span></figcaption>
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-higher-order-physical-meaning_light_zh.png" alt="Position, velocity, and acceleration graphs stacked on a shared time axis: each graph&#x27;s slope is the next graph&#x27;s height, and how fast the acceleration itself changes is the jerk. / 位置、速度与加速度图像叠放在同一条时间轴上：每个图像的斜率就是下一个图像的高度；加速度图像本身变化的快慢就是加加速度（jerk）。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_3_Composite_Implicit_and_Inverse_Functions/calc3-higher-order-physical-meaning_dark_zh.png" alt="Position, velocity, and acceleration graphs stacked on a shared time axis: each graph&#x27;s slope is the next graph&#x27;s height, and how fast the acceleration itself changes is the jerk. / 位置、速度与加速度图像叠放在同一条时间轴上：每个图像的斜率就是下一个图像的高度；加速度图像本身变化的快慢就是加加速度（jerk）。">
+<figcaption><span data-lang="en">Position, velocity, and acceleration graphs stacked on a shared time axis: each graph's slope is the next graph's height, and how fast the acceleration itself changes is the jerk.</span><span data-lang="zh">位置、速度与加速度图像叠放在同一条时间轴上：每个图像的斜率就是下一个图像的高度；加速度图像本身变化的快慢就是加加速度（<code>jerk</code>）。</span></figcaption>
 </figure>
 
     <p data-lang="en">To find $\frac{d^2 y}{dx^2}$ implicitly, differentiate $\frac{dy}{dx}$ (which itself contains $y$ and possibly $\frac{dy}{dx}$) with respect to $x$. Then substitute your expression for $\frac{dy}{dx}$ back in to express the result in terms of $x$ and $y$ only.</p>
@@ -3019,14 +3194,14 @@ body.lang-zh [data-lang="en"] { display: none; }
       <p data-lang="en"><strong>Step 2: Differentiate again, using the quotient rule (and the chain rule on the $y$ in the denominator).</strong></p>
       <p data-lang="zh"><strong>第 2 步：再求一次导，使用商的法则（分母中的 $y$ 还要用链式法则）。</strong></p>
       $$\frac{d^2y}{dx^2} = \frac{d}{dx}\left(-\frac{x}{y}\right) = -\frac{(1)(y) - x\left(\frac{dy}{dx}\right)}{y^2}$$
-      <p data-lang="en"><strong>Step 3: Substitute $\frac{dy}{dx} = -\frac{x}{y}$ back in and simplify.</strong> This is the step students most often skip: leaving $\frac{dy}{dx}$ in the answer is an incomplete simplification.</p>
-      <p data-lang="zh"><strong>第 3 步：把 $\frac{dy}{dx} = -\frac{x}{y}$ 代回并化简。</strong>这一步是学生最容易漏掉的：答案中留着 $\frac{dy}{dx}$ 属于化简不完整。</p>
+      <p data-lang="en"><strong>Step 3: Substitute $\frac{dy}{dx} = -\frac{x}{y}$ back in and simplify.</strong> Leaving $\frac{dy}{dx}$ in the answer is an incomplete simplification.</p>
+      <p data-lang="zh"><strong>第 3 步：把 $\frac{dy}{dx} = -\frac{x}{y}$ 代回并化简。</strong>答案中留着 $\frac{dy}{dx}$ 属于化简不完整。</p>
       $$\frac{d^2y}{dx^2} = -\frac{y - x\left(-\frac{x}{y}\right)}{y^2} = -\frac{y + \frac{x^2}{y}}{y^2} = -\frac{y^2 + x^2}{y^3}$$
       <p data-lang="en"><strong>Step 4: Use the original equation to simplify further.</strong> Since $x^2 + y^2 = 25$:</p>
       <p data-lang="zh"><strong>第 4 步：用原方程进一步化简。</strong>因为 $x^2 + y^2 = 25$：</p>
       $$\frac{d^2y}{dx^2} = -\frac{25}{y^3}$$
-      <p data-lang="en">This final substitution (recognizing that the constraint equation itself can simplify the answer) is the hallmark of a fully worked implicit second derivative. On the circle, $\frac{d^2y}{dx^2} = -\frac{25}{y^3}$ is negative wherever $y &gt; 0$, so the upper semicircle is concave down, as its shape shows.</p>
-      <p data-lang="zh">这最后一步代入（认识到约束方程本身也能用来化简答案）正是完整解答隐函数二阶导数的标志。在这个圆上，只要 $y &gt; 0$，$\frac{d^2y}{dx^2} = -\frac{25}{y^3}$ 就是负的，所以上半圆是下凹（<code>concave down</code>）的，与它的形状一致。</p>
+      <p data-lang="en">This final substitution (recognizing that the constraint equation itself can simplify the answer) completes the implicit second derivative. On the circle, $\frac{d^2y}{dx^2} = -\frac{25}{y^3}$ is negative wherever $y &gt; 0$, so the upper semicircle is concave down, as its shape shows.</p>
+      <p data-lang="zh">这最后一步代入（认识到约束方程本身也能用来化简答案）使隐函数二阶导数的解答完整。在这个圆上，只要 $y &gt; 0$，$\frac{d^2y}{dx^2} = -\frac{25}{y^3}$ 就是负的，所以上半圆是下凹（<code>concave down</code>）的，与它的形状一致。</p>
       </div>
     </div>
     </details>
@@ -3038,12 +3213,16 @@ body.lang-zh [data-lang="en"] { display: none; }
     </div>
 
     <div class="concept-box gold" data-lang="en">
-      <strong>Going Deeper: What Higher-Order Derivatives Mean Physically</strong>
-      <p>If $s(t)$ is position, $s'(t) = v(t)$ is velocity, and $s''(t) = a(t)$ is acceleration: a physical meaning for a second derivative you already know from Unit 2's rate-of-change work. The third derivative, $s'''(t)$, is called <strong>jerk</strong>: the rate at which acceleration itself changes. A smooth car ride has low jerk (acceleration changes gradually) even if the acceleration itself is nonzero; a jarring ride has high jerk. This gives every order of derivative a concrete interpretation, not just an abstract "derivative of a derivative."</p>
+      <strong>What Higher-Order Derivatives Mean Physically</strong>
+      <p>If $s(t)$ is position, $s'(t) = v(t)$ is velocity, and $s''(t) = a(t)$ is acceleration: a physical meaning for a second derivative you already know from Unit 2's rate-of-change work.</p>
+      <p>The third derivative, $s'''(t)$, is called <strong>jerk</strong>: the rate at which acceleration itself changes.</p>
+      <p>A smooth car ride has low jerk (acceleration changes gradually) even if the acceleration itself is nonzero; a jarring ride has high jerk. This gives every order of derivative a concrete interpretation, not just an abstract "derivative of a derivative."</p>
     </div>
     <div class="concept-box gold" data-lang="zh">
-      <strong>拓展：高阶导数的物理意义</strong>
-      <p>若 $s(t)$ 是位置，则 $s'(t) = v(t)$ 是速度，$s''(t) = a(t)$ 是加速度，这是你在第 2 单元变化率内容中已经了解的二阶导数的物理意义。三阶导数 $s'''(t)$ 称为<strong>加加速度（jerk）</strong>：加速度本身变化的速率。乘坐平稳的汽车加加速度很低（加速度变化缓慢），即使加速度本身不为零；颠簸的乘坐体验则加加速度很高。这让每一阶导数都有了具体的解释，而不只是"导数的导数"这样一个抽象说法。</p>
+      <strong>高阶导数的物理意义</strong>
+      <p>若 $s(t)$ 是位置，则 $s'(t) = v(t)$ 是速度，$s''(t) = a(t)$ 是加速度，这是你在第 2 单元变化率内容中已经了解的二阶导数的物理意义。</p>
+      <p>三阶导数 $s'''(t)$ 称为<strong>加加速度</strong>（<code>jerk</code>）：加速度本身变化的速率。</p>
+      <p>乘坐平稳的汽车加加速度很低（加速度变化缓慢），即使加速度本身不为零；颠簸的乘坐体验则加加速度很高。这让每一阶导数都有了具体的解释，而不只是"导数的导数"这样一个抽象说法。</p>
     </div>
 
 
@@ -3060,6 +3239,14 @@ body.lang-zh [data-lang="en"] { display: none; }
       <details class="sg-q">
         <summary><span data-lang="en">A particle has position $s(t) = t^3 - 6t^2 + 9t$. Find its acceleration at $t = 1$ and say whether its velocity is increasing or decreasing then.</span><span data-lang="zh">一个质点的位置为 $s(t) = t^3 - 6t^2 + 9t$。求 $t = 1$ 时的加速度，并判断此时速度是在增大还是减小。</span></summary>
         <div class="sg-a"><p data-lang="en">$v(t) = s'(t) = 3t^2 - 12t + 9$ and $a(t) = s''(t) = 6t - 12$. At $t = 1$: $a(1) = -6$. A negative acceleration means the velocity is decreasing at $t = 1$ (here $v(1) = 0$, so the velocity is passing from positive to negative).</p><p data-lang="zh">$v(t) = s'(t) = 3t^2 - 12t + 9$，$a(t) = s''(t) = 6t - 12$。在 $t = 1$ 处：$a(1) = -6$。加速度为负，说明 $t = 1$ 时速度在减小（此处 $v(1) = 0$，速度正由正变负）。</p></div>
+      </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">For $f(x) = xe^{2x}$, find $f''(x)$.</span><span data-lang="zh">对 $f(x) = xe^{2x}$，求 $f''(x)$。</span></summary>
+        <div class="sg-a"><p data-lang="en">Product and chain rules: $f'(x) = e^{2x} + 2xe^{2x} = e^{2x}(1 + 2x)$. Again: $f''(x) = 2e^{2x}(1 + 2x) + e^{2x}\cdot 2 = e^{2x}(4x + 4) = 4(x + 1)e^{2x}$.</p><p data-lang="zh">用乘积法则与链式法则：$f'(x) = e^{2x} + 2xe^{2x} = e^{2x}(1 + 2x)$。再求一次：$f''(x) = 2e^{2x}(1 + 2x) + e^{2x}\cdot 2 = e^{2x}(4x + 4) = 4(x + 1)e^{2x}$。</p></div>
+      </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">For $y^2 - x^2 = 4$, find $\dfrac{d^2y}{dx^2}$ in terms of $y$ alone, then say whether the upper branch ($y &gt; 0$) is concave up or concave down.</span><span data-lang="zh">对 $y^2 - x^2 = 4$，求只用 $y$ 表示的 $\dfrac{d^2y}{dx^2}$，再判断上支（$y &gt; 0$）是上凹还是下凹。</span></summary>
+        <div class="sg-a"><p data-lang="en">First derivative: $2y\frac{dy}{dx} - 2x = 0$, so $\frac{dy}{dx} = \frac{x}{y}$. Quotient rule: $\frac{d^2y}{dx^2} = \frac{y - x\frac{dy}{dx}}{y^2} = \frac{y - \frac{x^2}{y}}{y^2} = \frac{y^2 - x^2}{y^3}$.</p><p data-lang="zh">一阶导数：$2y\frac{dy}{dx} - 2x = 0$，所以 $\frac{dy}{dx} = \frac{x}{y}$。商的法则：$\frac{d^2y}{dx^2} = \frac{y - x\frac{dy}{dx}}{y^2} = \frac{y - \frac{x^2}{y}}{y^2} = \frac{y^2 - x^2}{y^3}$。</p><p data-lang="en">The original equation says $y^2 - x^2 = 4$, so $\frac{d^2y}{dx^2} = \frac{4}{y^3}$. This is positive wherever $y &gt; 0$, so the upper branch is concave up.</p><p data-lang="zh">由原方程 $y^2 - x^2 = 4$，得 $\frac{d^2y}{dx^2} = \frac{4}{y^3}$。只要 $y &gt; 0$ 它就是正的，所以上支是上凹的。</p></div>
       </details>
     </div>
 
@@ -3083,14 +3270,14 @@ body.lang-zh [data-lang="en"] { display: none; }
       <strong>Exam Tips</strong>
       <p><strong>Read the entire problem first.</strong> Determine which rules are needed before you start differentiating.</p>
       <p><strong>Show every application of the chain rule explicitly.</strong> On free-response questions, a missing inner derivative makes the whole answer wrong, and a written step lets you catch it.</p>
-      <p><strong>Practice with functions named $h$, $k$, $p$, etc.</strong> Problems often use unfamiliar function names, so being comfortable with generic notation is essential.</p>
+      <p><strong>Practice with generic function names.</strong> Problems may name functions $h$, $k$, $p$ and so on, so being comfortable with generic notation is essential.</p>
       <p><strong>Practice with tables and graphs.</strong> Be ready to find derivatives of compositions and inverses from tabulated values, without an explicit formula.</p>
     </div>
     <div class="concept-box" data-lang="zh">
       <strong>考试要点</strong>
       <p><strong>先把整道题读完。</strong>在动笔求导之前先确定要用哪些法则。</p>
       <p><strong>每一次使用链式法则都要明确写出来。</strong>在简答题（<code>free-response</code>）上，漏掉内函数的导数会让整个答案出错，而写出每一步能帮你发现它。</p>
-      <p><strong>多用 $h$、$k$、$p$ 等函数名练习。</strong>题目常用不熟悉的函数名，所以熟悉抽象记号是必不可少的能力。</p>
+      <p><strong>多用陌生的函数名练习。</strong>题目可能用 $h$、$k$、$p$ 等字母给函数命名，所以熟悉抽象记号是必不可少的能力。</p>
       <p><strong>多用表格和图像练习。</strong>要做好准备，用表格中给出的数值（而不是显式公式）来求复合函数和反函数的导数。</p>
     </div>
 
@@ -3105,12 +3292,18 @@ body.lang-zh [data-lang="en"] { display: none; }
 
     <div class="concept-box" data-lang="en">
       <strong>A Capstone Habit: Combine, Don't Just Recall</strong>
-      <p>By the end of this unit you have six named techniques (power, product, quotient, chain, implicit, inverse, plus logarithmic differentiation as a bonus tool). Harder problems seldom need just one of them; the real skill is whether you can read a nested expression, identify <em>every</em> layer, and apply the right tool at each layer in the right order. When you get stuck, don't search for "the one rule"; ask "what's the outermost structure, and what's inside it?" and work inward one layer at a time.</p>
+      <p>By the end of this unit you have six named techniques: the power, product, quotient and chain rules, implicit differentiation and the inverse-function formula. Logarithmic differentiation, in the Going Deeper part of Topic 3.2, is an optional extra.</p>
+      <p>Harder problems seldom need just one technique; the real skill is whether you can read a nested expression, identify <em>every</em> layer, and apply the right tool at each layer in the right order. When you get stuck, don't search for "the one rule"; ask "what's the outermost structure, and what's inside it?" and work inward one layer at a time.</p>
     </div>
     <div class="concept-box" data-lang="zh">
       <strong>压轴习惯：组合运用，而非单纯回忆</strong>
-      <p>学完本单元后，你已经掌握了六种命名法则（幂、乘积、商、链式、隐函数、反函数，外加对数求导法这个额外工具）。较难的题目很少只用到其中一条法则；真正的能力是你能否读懂一个嵌套表达式、识别出<em>每一层</em>结构，并按正确顺序在每一层使用恰当的工具。卡壳时，不要去找"唯一那一条法则"，而要问"最外层结构是什么？里面又是什么？"，然后一层一层向内处理。</p>
+      <p>学完本单元后，你已经掌握了六种命名技巧：幂法则、乘积法则、商的法则、链式法则、隐函数求导与反函数公式。对数求导法（见专题 3.2 的拓展部分）是可选的额外工具。</p>
+      <p>较难的题目很少只用到其中一种技巧；真正的能力是你能否读懂一个嵌套表达式、识别出<em>每一层</em>结构，并按正确顺序在每一层使用恰当的工具。卡壳时，不要去找"唯一那一条法则"，而要问"最外层结构是什么？里面又是什么？"，然后一层一层向内处理。</p>
     </div>
+
+
+    <h3><span data-lang="en">Further Reading</span><span data-lang="zh">延伸阅读</span></h3>
+    <p><span data-lang="en">Two free open textbooks cover this unit with more examples and exercises: <a href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax Calculus Volume 1</a> (Chapter 3, Derivatives: the chain rule, inverse functions and implicit differentiation) and <a href="https://activecalculus.org/" target="_blank" rel="noopener">Active Calculus</a> (Boelkins et al., Chapter 2, Computing Derivatives).</span><span data-lang="zh">两本免费的开放教材对本单元有更多例题与练习：<a href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax Calculus Volume 1</a>（第 3 章，导数：链式法则、反函数与隐函数求导）与 <a href="https://activecalculus.org/" target="_blank" rel="noopener">Active Calculus</a>（Boelkins 等著，第 2 章，计算导数）。</span></p>
 
   </div>
 </section>
@@ -3127,29 +3320,29 @@ body.lang-zh [data-lang="en"] { display: none; }
 
     <div class="concept-box red" data-lang="en">
       <strong>Mistake #1: Forgetting the Inner Derivative</strong>
-      <p>The most frequent error: writing $\frac{d}{dx}[\sin(3x)] = \cos(3x)$ instead of $3\cos(3x)$. Always multiply by $g'(x)$.</p>
+      <p>The slip to watch for: writing $\frac{d}{dx}[\sin(3x)] = \cos(3x)$ instead of $3\cos(3x)$. Always multiply by $g'(x)$.</p>
     </div>
     <div class="concept-box red" data-lang="zh">
       <strong>错误 #1：忘记乘内函数的导数</strong>
-      <p>最常见的错误：写成 $\frac{d}{dx}[\sin(3x)] = \cos(3x)$，而不是 $3\cos(3x)$。永远要乘以 $g'(x)$。</p>
+      <p>要当心的错误：写成 $\frac{d}{dx}[\sin(3x)] = \cos(3x)$，而不是 $3\cos(3x)$。永远要乘以 $g'(x)$。</p>
     </div>
 
     <div class="concept-box red" data-lang="en">
-      <strong>Mistake #2: Missing the Chain Rule for $y$</strong>
+      <strong>Mistake #2: Missing the Chain Rule in Implicit Terms</strong>
       <p>In implicit differentiation, every differentiated $y$ term must carry a $\frac{dy}{dx}$ factor. Writing $\frac{d}{dx}[y^3] = 3y^2$ instead of $3y^2 \frac{dy}{dx}$ is incorrect.</p>
     </div>
     <div class="concept-box red" data-lang="zh">
-      <strong>错误 #2：对 $y$ 忘记用链式法则</strong>
+      <strong>错误 #2：隐式项中忘记用链式法则</strong>
       <p>在隐函数求导中，每一个被求导的 $y$ 项都必须带上一个因子 $\frac{dy}{dx}$。写成 $\frac{d}{dx}[y^3] = 3y^2$ 而不是 $3y^2 \frac{dy}{dx}$ 是错的。</p>
     </div>
 
     <div class="concept-box red" data-lang="en">
-      <strong>Mistake #3: Confusing $(\sin x)^n$ and $\sin(x^n)$</strong>
-      <p>These have different outer/inner structures. $(\sin x)^4$ has outer $u^4$ and inner $\sin x$. But $\sin(x^4)$ has outer $\sin u$ and inner $x^4$. Misidentifying gives a wrong answer.</p>
+      <strong>Mistake #3: Confusing a Power of Sine with Sine of a Power</strong>
+      <p>$(\sin x)^n$ and $\sin(x^n)$ have different outer/inner structures. $(\sin x)^4$ has outer $u^4$ and inner $\sin x$. But $\sin(x^4)$ has outer $\sin u$ and inner $x^4$. Misidentifying gives a wrong answer.</p>
     </div>
     <div class="concept-box red" data-lang="zh">
-      <strong>错误 #3：把 $(\sin x)^n$ 与 $\sin(x^n)$ 搞混</strong>
-      <p>这两种写法的外/内函数结构不同。$(\sin x)^4$ 的外函数是 $u^4$，内函数是 $\sin x$；而 $\sin(x^4)$ 的外函数是 $\sin u$，内函数是 $x^4$。识别错误就会得到错误答案。</p>
+      <strong>错误 #3：把正弦的幂与幂的正弦搞混</strong>
+      <p>$(\sin x)^n$ 与 $\sin(x^n)$ 这两种写法的外/内函数结构不同。$(\sin x)^4$ 的外函数是 $u^4$，内函数是 $\sin x$；而 $\sin(x^4)$ 的外函数是 $\sin u$，内函数是 $x^4$。识别错误就会得到错误答案。</p>
     </div>
 
     <div class="concept-box red" data-lang="en">
@@ -3162,21 +3355,12 @@ body.lang-zh [data-lang="en"] { display: none; }
     </div>
 
     <div class="concept-box red" data-lang="en">
-      <strong>Mistake #5: Stopping Too Early with $e^x$ or Trig</strong>
+      <strong>Mistake #5: Stopping Too Early with Exponentials or Trig</strong>
       <p>Students sometimes apply the chain rule to the outermost layer but forget that $e^{g(x)}$ still needs $g'(x)$, or that $\cos(g(x))$ needs $g'(x)$. Carry the chain through every layer.</p>
     </div>
     <div class="concept-box red" data-lang="zh">
-      <strong>错误 #5：遇到 $e^x$ 或三角函数过早停手</strong>
+      <strong>错误 #5：遇到指数函数或三角函数过早停手</strong>
       <p>学生有时只对最外层用了链式法则，却忘了 $e^{g(x)}$ 还要乘 $g'(x)$，或 $\cos(g(x))$ 也要乘 $g'(x)$。要把链式贯穿到每一层。</p>
-    </div>
-
-    <div class="concept-box red" data-lang="en">
-      <strong>Mistake #6: Forgetting to Multiply Back by y in Logarithmic Differentiation</strong>
-      <p>After differentiating $\ln y$ implicitly, you get $\frac{1}{y}\frac{dy}{dx}$ equal to some expression in $x$. The final answer needs $\frac{dy}{dx}$ alone, so you must multiply both sides by $y$, and then substitute the <em>original</em> expression for $y$ back in. Leaving a bare $y$ (or worse, stopping at $\frac{1}{y}\frac{dy}{dx} = \ldots$) is an incomplete answer.</p>
-    </div>
-    <div class="concept-box red" data-lang="zh">
-      <strong>错误 #6：对数求导法中忘记乘回 y</strong>
-      <p>对 $\ln y$ 隐式求导后，会得到 $\frac{1}{y}\frac{dy}{dx}$ 等于某个关于 $x$ 的表达式。最终答案需要单独的 $\frac{dy}{dx}$，所以必须两边同乘 $y$，然后把 $y$ 的<em>原始</em>表达式代回去。留下裸露的 $y$（或者更糟，停在 $\frac{1}{y}\frac{dy}{dx} = \ldots$）都是不完整的答案。</p>
     </div>
 
   </div>
@@ -3431,7 +3615,7 @@ body.lang-zh [data-lang="en"] { display: none; }
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Compute higher-order derivatives $f''$, $f'''$, $f^{(n)}$</span><span data-lang="zh">计算高阶导数 $f''$、$f'''$、$f^{(n)}$</span></li>
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Find $d^2y/dx^2$ implicitly in terms of $x$ and $y$</span><span data-lang="zh">用隐函数法求 $d^2y/dx^2$，结果用 $x$ 和 $y$ 表示</span></li>
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Select the correct differentiation procedure for a given expression</span><span data-lang="zh">为给定表达式选择正确的求导方法</span></li>
-      <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Recognize when logarithmic differentiation simplifies the work</span><span data-lang="zh">识别何时使用对数求导法（<code>logarithmic differentiation</code>）能简化运算</span></li>
+      <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Explain why the inverse-derivative formula needs $f'(a) \neq 0$</span><span data-lang="zh">解释为什么反函数导数公式要求 $f'(a) \neq 0$</span></li>
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Simplify derivative expressions and factor out common terms</span><span data-lang="zh">化简导数表达式并提取公因子</span></li>
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Use the Chain Rule in Leibniz form $dy/dx = (dy/du)(du/dx)$</span><span data-lang="zh">用莱布尼茨形式的链式法则 $dy/dx = (dy/du)(du/dx)$</span></li>
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Interpret $f''$ qualitatively (concavity, acceleration)</span><span data-lang="zh">从定性角度解读 $f''$（凹凸性、加速度）</span></li>
@@ -3507,7 +3691,7 @@ body.lang-zh [data-lang="en"] { display: none; }
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-col">
-        <h4>DingRui Scholars</h4>
+        <h4>Dingrui Scholars</h4>
         <p><a href="mailto:Dingruischolars@gmail.com">Dingruischolars@gmail.com</a></p>
         <p>778-885-6368</p>
       </div>

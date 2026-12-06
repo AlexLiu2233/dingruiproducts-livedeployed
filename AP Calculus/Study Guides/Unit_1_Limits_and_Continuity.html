@@ -971,20 +971,28 @@ body.lang-zh [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -1013,8 +1021,8 @@ body.lang-zh [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <style id="sg-figure-css">
@@ -1028,7 +1036,7 @@ body.lang-zh [data-lang="en"] { display: none; }
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -1049,7 +1057,7 @@ body.lang-zh [data-lang="en"] { display: none; }
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -1179,15 +1187,15 @@ body.lang-zh [data-lang="en"] { display: none; }
 
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Average Rate of Change</span><span data-lang="zh">平均变化率</span></div>
-    $$ \text{AROC} = \frac{f(b) - f(a)}{b - a} $$
+    $$ \mathrm{AROC} = \frac{f(b) - f(a)}{b - a} $$
   </div>
 
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Instantaneous Rate of Change (Preview)</span><span data-lang="zh">瞬时变化率（预览）</span></div>
-    $$ \text{IROC at } x = a = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h} $$
+    $$ \mathrm{IROC}(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h} $$
   </div>
 
-  <p><span data-lang="en">The average rate of change is the slope of a secant line. As $b \to a$, the secant line approaches the tangent line, and the AROC approaches the IROC.</span><span data-lang="zh">平均变化率是割线（<code>secant line</code>）的斜率。当 $b \to a$ 时，割线趋近于切线（<code>tangent line</code>），平均变化率也就趋近于瞬时变化率。</span></p>
+  <p><span data-lang="en">Here AROC is the average rate of change on $[a, b]$ and $\mathrm{IROC}(a)$ is the instantaneous rate of change at $x = a$. The average rate of change is the slope of a secant line. As $b \to a$, the secant line approaches the tangent line, and the AROC approaches the IROC.</span><span data-lang="zh">这里 AROC 表示 $[a, b]$ 上的平均变化率，$\mathrm{IROC}(a)$ 表示 $x = a$ 处的瞬时变化率。平均变化率是割线（<code>secant line</code>）的斜率。当 $b \to a$ 时，割线趋近于切线（<code>tangent line</code>），平均变化率也就趋近于瞬时变化率。</span></p>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
@@ -1260,6 +1268,10 @@ $$\frac{(3+h)^2 - 9}{h} = \frac{6h + h^2}{h} = 6 + h \qquad (h \neq 0)$$
       <summary><span data-lang="en">For the same $s(t)$, simplify the average velocity on $[1, 1+h]$ and use it to find the instantaneous velocity at $t = 1$.</span><span data-lang="zh">对同一个 $s(t)$，化简 $[1, 1+h]$ 上的平均速度，并据此求 $t = 1$ 时的瞬时速度。</span></summary>
       <div class="sg-a"><p data-lang="en">$s(1+h) = (1+h)^2 + 2(1+h) = 3 + 4h + h^2$, so the average velocity is $\frac{(3 + 4h + h^2) - 3}{h} = 4 + h$. As $h \to 0$ this approaches $4$, so the instantaneous velocity is $4$ m/s.</p><p data-lang="zh">$s(1+h) = (1+h)^2 + 2(1+h) = 3 + 4h + h^2$，所以平均速度为 $\frac{(3 + 4h + h^2) - 3}{h} = 4 + h$。当 $h \to 0$ 时它趋于 $4$，所以瞬时速度为 $4$ 米/秒。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">For $s(t) = t^2 + 2t$, what does the slope of the secant line through $t = 1$ and $t = 3$ represent, and what does the slope of the tangent line at $t = 1$ represent? Give both values.</span><span data-lang="zh">对 $s(t) = t^2 + 2t$，过 $t = 1$ 与 $t = 3$ 的割线斜率表示什么？$t = 1$ 处切线的斜率表示什么？写出两个数值。</span></summary>
+      <div class="sg-a"><p data-lang="en">The secant slope is the average velocity on $[1, 3]$: $6$ m/s. The tangent slope is the instantaneous velocity at $t = 1$, the limit of secant slopes over $[1, 1+h]$ as $h \to 0$: $4$ m/s.</p><p data-lang="zh">割线斜率是 $[1, 3]$ 上的平均速度：$6$ 米/秒。切线斜率是 $t = 1$ 时的瞬时速度，即 $[1, 1+h]$ 上割线斜率在 $h \to 0$ 时的极限：$4$ 米/秒。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1296,7 +1308,7 @@ $$\frac{(3+h)^2 - 9}{h} = \frac{6h + h^2}{h} = 6 + h \qquad (h \neq 0)$$
 
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Key Relationship</span><span data-lang="zh">关键关系</span></div>
-    $$ \lim_{x \to c} f(x) = L \iff \lim_{x \to c^-} f(x) = L \text{ and } \lim_{x \to c^+} f(x) = L $$
+    $$ \lim_{x \to c} f(x) = L \iff \lim_{x \to c^-} f(x) = \lim_{x \to c^+} f(x) = L $$
   </div>
 
   <div class="concept-box red">
@@ -1304,6 +1316,37 @@ $$\frac{(3+h)^2 - 9}{h} = \frac{6h + h^2}{h} = 6 + h \qquad (h \neq 0)$$
     <span data-lang="en">Students confuse $f(c)$ with $\lim_{x \to c} f(x)$. The limit depends only on function values <em>near</em> $c$, not at $c$ itself. A function can have a limit at a point where it is undefined.</span>
     <span data-lang="zh">学生常把 $f(c)$ 与 $\lim_{x \to c} f(x)$ 混为一谈。极限只取决于 $c$ <em>附近</em>的函数值，而与 $c$ 处本身的取值无关。在函数无定义的点处，极限仍可能存在。</span>
   </div>
+  <h3><span data-lang="en">Going Deeper: What Arbitrarily Close Means</span><span data-lang="zh">延伸：“任意接近”的含义</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles (going deeper): what arbitrarily close means</span><span data-lang="zh">第一性原理（延伸）：“任意接近”的精确含义</span></div>
+    <p data-lang="en">The words “arbitrarily close” can be made precise as a challenge and a response. A challenger names any output tolerance $\varepsilon &gt; 0$. You must answer with an input distance $\delta &gt; 0$.</p>
+    <p data-lang="zh">“任意接近”可以精确地表述为一场“挑战与回应”。挑战者任意给出一个输出误差 $\varepsilon &gt; 0$，你必须回应一个输入距离 $\delta &gt; 0$。</p>
+    <p data-lang="en">$\lim_{x \to c} f(x) = L$ means you can always answer: for every $\varepsilon &gt; 0$ there is a $\delta &gt; 0$ such that $0 &lt; |x - c| &lt; \delta$ guarantees $|f(x) - L| &lt; \varepsilon$.</p>
+    <p data-lang="zh">$\lim_{x \to c} f(x) = L$ 的意思是你总能回应：对每个 $\varepsilon &gt; 0$，都存在 $\delta &gt; 0$，使得只要 $0 &lt; |x - c| &lt; \delta$，就有 $|f(x) - L| &lt; \varepsilon$。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>Take $f(x) = 3x + 1$, $c = 2$ and $L = 7$. Then $|f(x) - 7| = |3x - 6| = 3|x - 2|$.</li>
+      <li>To make $3|x - 2| &lt; \varepsilon$ it is enough that $|x - 2| &lt; \frac{\varepsilon}{3}$, so answer with $\delta = \frac{\varepsilon}{3}$.</li>
+      <li>One round: the challenge $\varepsilon = 0.03$ gets $\delta = 0.01$. Every $x$ with $0 &lt; |x - 2| &lt; 0.01$ gives $|f(x) - 7| &lt; 0.03$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>取 $f(x) = 3x + 1$，$c = 2$，$L = 7$。则 $|f(x) - 7| = |3x - 6| = 3|x - 2|$。</li>
+      <li>要使 $3|x - 2| &lt; \varepsilon$，只需 $|x - 2| &lt; \frac{\varepsilon}{3}$，所以回应 $\delta = \frac{\varepsilon}{3}$。</li>
+      <li>举一轮为例：挑战 $\varepsilon = 0.03$，回应 $\delta = 0.01$。凡满足 $0 &lt; |x - 2| &lt; 0.01$ 的 $x$，都有 $|f(x) - 7| &lt; 0.03$。</li>
+    </ol>
+    <p data-lang="en">The condition $0 &lt; |x - c|$ leaves out $x = c$ itself. That is the precise reason the value $f(c)$ never affects the limit. Calculus courses usually state limits in words; the inequalities are the exact version behind those words.</p>
+    <p data-lang="zh">条件 $0 &lt; |x - c|$ 把 $x = c$ 本身排除在外。这正是函数值 $f(c)$ 永远不影响极限的精确原因。微积分课程通常用文字表述极限；这些不等式是文字背后的精确版本。</p>
+  </div>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: from words to inequalities</span><span data-lang="zh">历史：从文字到不等式</span></div>
+    <p data-lang="en">Newton and Leibniz built calculus in the late 1600s without a precise definition of a limit. In his textbook <em>Cours d'analyse</em> (1821), Augustin-Louis Cauchy defined limits and continuity in words, using quantities that become “infinitely small”.</p>
+    <p data-lang="zh">牛顿与莱布尼茨在 17 世纪后期创立微积分时，并没有极限的精确定义。奥古斯丁-路易·柯西在 1821 年的教科书<code>Cours d'analyse</code>（《分析教程》）中，借助“无穷小”的量，用文字定义了极限与连续。</p>
+    <p data-lang="en">The challenge-and-response form in the box above is usually credited to Karl Weierstrass, who was teaching it in his Berlin lectures by the early 1860s; it spread largely through his students. Earlier, in 1817, Bernard Bolzano had published a proof of the Intermediate Value Theorem (Topic 1.16) that did not rely on pictures.</p>
+    <p data-lang="zh">上框中的“挑战与回应”形式通常归功于卡尔·魏尔斯特拉斯：最晚到 19 世纪 60 年代初，他已在柏林的讲课中讲授这一形式，主要经由他的学生传播开来。更早在 1817 年，伯纳德·波尔查诺发表了一个不依赖图像的介值定理（专题 1.16）证明。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Augustin-Louis_Cauchy" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Augustin-Louis Cauchy (life and the 1821 Cours d'analyse)</span><span data-lang="zh">维基百科：<code>Augustin-Louis Cauchy</code>（生平与 1821 年的《分析教程》）</span></a></p>
+    <p><a href="https://en.wikipedia.org/wiki/Intermediate_value_theorem" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Intermediate value theorem (history section: Bolzano 1817, Cauchy 1821)</span><span data-lang="zh">维基百科：<code>Intermediate value theorem</code>（历史部分：波尔查诺 1817 年、柯西 1821 年）</span></a></p>
+  </div>
+
   <details open>
     <summary><span data-lang="en">Worked Example: Translating Words into Limit Notation</span><span data-lang="zh">例题：把文字描述写成极限记号</span></summary>
     <div class="detail-body">
@@ -1376,6 +1419,8 @@ $$\lim_{x \to 0^-} h(x) = -1 \qquad \lim_{x \to 0^+} h(x) = 1$$
 
 
   <p><span data-lang="en">Reading limits from a graph requires careful attention to what the $y$-values approach, not just where the point is plotted.</span><span data-lang="zh">从图像读取极限时，要仔细观察 $y$ 值趋向何处，而不仅仅是图上画出的点的位置。</span></p>
+
+  <p><span data-lang="en"><strong>Issues of scale.</strong> A graph shows one window, and that window can hide behaviour. A hole (a single missing point) is usually invisible on a calculator screen. A function such as $\sin\!\left(\frac{1}{x}\right)$ oscillates too fast near $0$ for any window to show. Zoom in near $x = c$, and confirm a graphical estimate with a table or with algebra.</span><span data-lang="zh"><strong>尺度问题（<code>issues of scale</code>）。</strong>一幅图只显示一个窗口，而窗口可能隐藏函数的行为。一个“洞”（单独缺失的一个点）在计算器屏幕上通常看不见。像 $\sin\!\left(\frac{1}{x}\right)$ 这样的函数在 $0$ 附近振荡太快，任何窗口都显示不出来。要在 $x = c$ 附近放大（<code>zoom in</code>），并用表格或代数方法确认由图像得到的估计。</span></p>
 
   <div class="concept-box">
     <strong style="color: var(--accent);"><span data-lang="en">Key Skills</span><span data-lang="zh">关键技能</span></strong>
@@ -1570,6 +1615,10 @@ $$\lim_{x \to 0^-} f(x) \approx -2 \qquad \lim_{x \to 0^+} f(x) \approx 3$$
       <summary><span data-lang="en">Let $g(x) = \sin\!\left(\frac{\pi}{x}\right)$. A table shows $g(0.1) = g(0.01) = g(0.001) = 0$. Does this prove $\lim_{x \to 0^+} g(x) = 0$?</span><span data-lang="zh">设 $g(x) = \sin\!\left(\frac{\pi}{x}\right)$。表格显示 $g(0.1) = g(0.01) = g(0.001) = 0$。这能证明 $\lim_{x \to 0^+} g(x) = 0$ 吗？</span></summary>
       <div class="sg-a"><p data-lang="en">No. Those inputs give $\sin(10\pi)$, $\sin(100\pi)$ and $\sin(1000\pi)$, which are all $0$, but at $x = \frac{2}{5}, \frac{2}{9}, \frac{2}{13}, \ldots$ the value is $1$. The function oscillates between $-1$ and $1$, so the limit does not exist.</p><p data-lang="zh">不能。这些输入给出 $\sin(10\pi)$、$\sin(100\pi)$ 与 $\sin(1000\pi)$，都等于 $0$；但在 $x = \frac{2}{5}, \frac{2}{9}, \frac{2}{13}, \ldots$ 处函数值为 $1$。函数在 $-1$ 与 $1$ 之间振荡，所以极限不存在。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">You will estimate $\lim_{x \to 3} f(x)$ from a calculator table. Which inputs should you choose, and why are $f(2.5)$ and $f(3.5)$ not enough?</span><span data-lang="zh">你要用计算器列表估计 $\lim_{x \to 3} f(x)$。应选择哪些输入？为什么只用 $f(2.5)$ 与 $f(3.5)$ 不够？</span></summary>
+      <div class="sg-a"><p data-lang="en">Choose inputs on both sides that close in on $3$, such as $2.99$, $2.999$, $3.001$ and $3.01$ (down to about $c \pm 0.001$). The values at $2.5$ and $3.5$ are far from $3$, so they can miss what $f$ does near $3$, and two samples cannot show a trend on each side.</p><p data-lang="zh">在两侧选取逐渐逼近 $3$ 的输入，例如 $2.99$、$2.999$、$3.001$ 与 $3.01$（一直逼近到约 $c \pm 0.001$）。$2.5$ 与 $3.5$ 离 $3$ 太远，可能漏掉 $f$ 在 $3$ 附近的行为；而且两侧各一个样本看不出趋势。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1590,6 +1639,8 @@ $$\lim_{x \to 0^-} f(x) \approx -2 \qquad \lim_{x \to 0^+} f(x) \approx 3$$
     $$ \lim_{x \to c}[f(x) \pm g(x)] = L \pm M $$
     $$ \lim_{x \to c}[f(x) \cdot g(x)] = L \cdot M \qquad \lim_{x \to c}\frac{f(x)}{g(x)} = \frac{L}{M}, \; M \neq 0 $$
     $$ \lim_{x \to c}[kf(x)] = kL \qquad \lim_{x \to c}[f(x)]^n = L^n $$
+    <p data-lang="en">Here $L = \lim_{x \to c} f(x)$ and $M = \lim_{x \to c} g(x)$, and both limits must exist. <strong>Composite law:</strong> if $\lim_{x \to c} g(x) = M$ and $u$ is continuous at $M$, then $\lim_{x \to c} u(g(x)) = u(M)$. For example, $\lim_{x \to 2} \sqrt{x^2 + 5} = \sqrt{9} = 3$.</p>
+    <p data-lang="zh">这里 $L = \lim_{x \to c} f(x)$，$M = \lim_{x \to c} g(x)$，且两个极限都必须存在。<strong>复合函数法则：</strong>若 $\lim_{x \to c} g(x) = M$ 且 $u$ 在 $M$ 处连续，则 $\lim_{x \to c} u(g(x)) = u(M)$。例如 $\lim_{x \to 2} \sqrt{x^2 + 5} = \sqrt{9} = 3$。</p>
   </div>
 
   <div class="concept-box green">
@@ -1636,10 +1687,10 @@ $$\begin{aligned}
 <div class="worked-solution">
 <p><span data-lang="en">Find $\displaystyle\lim_{x \to 4} \frac{\sqrt{x} + 3}{x - 1}$ using the limit laws, naming each law you use.</span><span data-lang="zh">利用极限法则求 $\displaystyle\lim_{x \to 4} \frac{\sqrt{x} + 3}{x - 1}$，并指出每一步所用的法则。</span></p>
 <p><span data-lang="en"><strong>Step 1: Check the denominator.</strong> At $x = 4$, the denominator is $4 - 1 = 3 \neq 0$, so the quotient law applies (no indeterminate form).</span><span data-lang="zh"><strong>第 1 步：检查分母。</strong>当 $x = 4$ 时，分母为 $4 - 1 = 3 \neq 0$，故可用商法则（无不定式）。</span></p>
-<p><span data-lang="en"><strong>Step 2: Evaluate numerator and denominator separately.</strong></span><span data-lang="zh"><strong>第 2 步：分别求分子与分母的极限。</strong></span></p>
+<p><span data-lang="en"><strong>Step 2: Evaluate numerator and denominator separately.</strong> The numerator uses the sum and root laws; the denominator uses the difference law.</span><span data-lang="zh"><strong>第 2 步：分别求分子与分母的极限。</strong>分子用和法则与根式法则；分母用差法则。</span></p>
 $$\begin{aligned}
-\lim_{x \to 4}(\sqrt{x} + 3) &= \sqrt{4} + 3 = 5 \qquad \text{(sum and root laws)} \\[4pt]
-\lim_{x \to 4}(x - 1) &= 4 - 1 = 3 \qquad \text{(difference law)}
+\lim_{x \to 4}(\sqrt{x} + 3) &= \sqrt{4} + 3 = 5 \\[4pt]
+\lim_{x \to 4}(x - 1) &= 4 - 1 = 3
 \end{aligned}$$
 <p><span data-lang="en"><strong>Step 3: Apply the quotient law.</strong></span><span data-lang="zh"><strong>第 3 步：应用商法则。</strong></span></p>
 $$\lim_{x \to 4} \frac{\sqrt{x} + 3}{x - 1} = \frac{5}{3}$$
@@ -1669,6 +1720,10 @@ $$\lim_{x \to 4} \frac{\sqrt{x} + 3}{x - 1} = \frac{5}{3}$$
     <details class="sg-q">
       <summary><span data-lang="en">Can you use the quotient law directly on $\lim_{x \to 1} \dfrac{x^2 - 1}{x - 1}$? If not, find the limit another way.</span><span data-lang="zh">能否直接对 $\lim_{x \to 1} \dfrac{x^2 - 1}{x - 1}$ 使用商法则？若不能，用其他方法求出极限。</span></summary>
       <div class="sg-a"><p data-lang="en">No: the denominator's limit is $0$. Factor instead: $\dfrac{(x-1)(x+1)}{x-1} = x + 1$ for $x \neq 1$, so the limit is $1 + 1 = 2$.</p><p data-lang="zh">不能：分母的极限为 $0$。改用因式分解：当 $x \neq 1$ 时 $\dfrac{(x-1)(x+1)}{x-1} = x + 1$，所以极限为 $1 + 1 = 2$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the sum, difference, constant-multiple, product, quotient and power laws in words. Then use them to find $\lim_{x \to 1} \dfrac{x^2 + 3}{x + 1}$.</span><span data-lang="zh">用文字写出和、差、常数倍、积、商与幂法则，再用它们求 $\lim_{x \to 1} \dfrac{x^2 + 3}{x + 1}$。</span></summary>
+      <div class="sg-a"><p data-lang="en">When both limits exist: the limit of a sum or difference is the sum or difference of the limits; a constant multiple passes through the limit; the limit of a product is the product of the limits.</p><p data-lang="zh">在两个极限都存在时：和或差的极限等于极限的和或差；常数倍可以提到极限外面；积的极限等于极限的积。</p><p data-lang="en">The limit of a quotient is the quotient of the limits, provided the denominator's limit is not $0$; the limit of a power is the power of the limit.</p><p data-lang="zh">商的极限等于极限的商，前提是分母的极限不为 $0$；幂的极限等于极限的幂。</p><p data-lang="en">Here the denominator's limit is $1 + 1 = 2 \neq 0$, so the limit is $\dfrac{1 + 3}{2} = 2$.</p><p data-lang="zh">这里分母的极限为 $1 + 1 = 2 \neq 0$，所以极限为 $\dfrac{1 + 3}{2} = 2$。</p></div>
     </details>
   </div>
 </section>
@@ -1701,7 +1756,7 @@ $$\lim_{x \to 4} \frac{\sqrt{x} + 3}{x - 1} = \frac{5}{3}$$
 <p><span data-lang="en">Direct substitution gives $\frac{9-9}{3-3} = \frac{0}{0}$: indeterminate. Factor the numerator:</span><span data-lang="zh">直接代入得到 $\frac{9-9}{3-3} = \frac{0}{0}$，为不定式。对分子做因式分解：</span></p>
 $$\begin{aligned}
 &= \lim_{x \to 3} \frac{(x-3)(x+3)}{x-3} \\[4pt]
-&= \lim_{x \to 3} (x+3) \qquad\text{(cancel } x-3\text{)} \\[4pt]
+&= \lim_{x \to 3} (x+3) \qquad (x \neq 3) \\[4pt]
 &= 3 + 3 = 6
 \end{aligned}$$
 </div>
@@ -1783,6 +1838,10 @@ $$\lim_{x \to 0} \frac{-1}{3(x+3)} = \frac{-1}{3(3)} = -\frac{1}{9}$$
       <summary><span data-lang="en">Find $\lim_{h \to 0} \dfrac{(2+h)^2 - 4}{h}$ and say what it measures.</span><span data-lang="zh">求 $\lim_{h \to 0} \dfrac{(2+h)^2 - 4}{h}$，并说明它表示什么。</span></summary>
       <div class="sg-a"><p data-lang="en">$(2+h)^2 - 4 = 4h + h^2$, so the quotient is $4 + h$ for $h \neq 0$ and the limit is $4$. It is the instantaneous rate of change of $x^2$ at $x = 2$.</p><p data-lang="zh">$(2+h)^2 - 4 = 4h + h^2$，所以当 $h \neq 0$ 时商为 $4 + h$，极限为 $4$。它是 $x^2$ 在 $x = 2$ 处的瞬时变化率。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">When you find $\lim_{x \to 3} \dfrac{(x-3)(x+3)}{x-3}$, why is it valid to cancel $x - 3$, even though substitution gives $\frac{0}{0}$?</span><span data-lang="zh">求 $\lim_{x \to 3} \dfrac{(x-3)(x+3)}{x-3}$ 时，虽然代入得 $\frac{0}{0}$，为什么约去 $x - 3$ 是合理的？</span></summary>
+      <div class="sg-a"><p data-lang="en">The limit uses only inputs with $x \neq 3$. For those inputs $x - 3 \neq 0$, so cancelling is legal and the expression equals $x + 3$. Two functions that agree near $3$ (except at $3$) have the same limit there, so the limit is $3 + 3 = 6$.</p><p data-lang="zh">极限只用到 $x \neq 3$ 的输入。对这些输入 $x - 3 \neq 0$，所以约分合法，表达式等于 $x + 3$。两个在 $3$ 附近（$3$ 除外）相等的函数在该处极限相同，所以极限为 $3 + 3 = 6$。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1821,13 +1880,33 @@ $$\lim_{x \to 0} \frac{-1}{3(x+3)} = \frac{-1}{3(3)} = -\frac{1}{9}$$
   <div class="concept-box purple">
     <strong style="color: var(--purple);"><span data-lang="en">Decision Flowchart</span><span data-lang="zh">决策流程图</span></strong>
     <span data-lang="en"><strong>Step 1:</strong> Try direct substitution. If you get a number, you're done.<br>
-    <strong>Step 2:</strong> If you get $\frac{0}{0}$, try: factoring → conjugate → trig identities → L'Hôpital's (if learned).<br>
+    <strong>Step 2:</strong> If you get $\frac{0}{0}$, try: factoring → conjugate → trig identities. (L'Hôpital's Rule, a Unit 4 topic, is another route once learned.)<br>
     <strong>Step 3:</strong> If you get $\frac{k}{0}$ (where $k \neq 0$), the limit is $\pm \infty$ or DNE: check one-sided limits.<br>
     <strong>Step 4:</strong> If the form is $\frac{\infty}{\infty}$, divide by the highest power of $x$ in the denominator.</span>
     <span data-lang="zh"><strong>第 1 步：</strong>先尝试直接代入。若得到一个数，即可结束。<br>
-    <strong>第 2 步：</strong>若得到 $\frac{0}{0}$，依次尝试：因式分解 → 共轭相乘 → 三角恒等式 → 洛必达法则（<code>L'Hôpital</code>，若已学）。<br>
+    <strong>第 2 步：</strong>若得到 $\frac{0}{0}$，依次尝试：因式分解 → 共轭相乘 → 三角恒等式。（洛必达法则（<code>L'Hôpital's Rule</code>）属于第 4 单元，学过之后也可使用。）<br>
     <strong>第 3 步：</strong>若得到 $\frac{k}{0}$（$k \neq 0$），极限为 $\pm \infty$ 或不存在：需检查单侧极限。<br>
     <strong>第 4 步：</strong>若为 $\frac{\infty}{\infty}$ 型，可同时除以分母中 $x$ 的最高次幂。</span>
+  </div>
+
+  <p><span data-lang="en"><strong>Form to method.</strong> The table below summarises the flowchart: the form that direct substitution gives tells you which procedure to select.</span><span data-lang="zh"><strong>由形式选方法。</strong>下表总结了上面的流程图：直接代入所得的形式决定你应选择哪种方法。</span></p>
+  <div class="table-wrap" data-lang="en">
+    <table>
+      <tr><th>Form after substitution</th><th>What it tells you</th><th>Procedure to select</th></tr>
+      <tr><td>a real number</td><td>the function is defined there; for a polynomial, or a rational function with nonzero denominator, that number is the limit</td><td>stop: direct substitution is the answer</td></tr>
+      <tr><td>$\frac{0}{0}$</td><td>indeterminate: no conclusion yet</td><td>factor, multiply by a conjugate, use a trig identity, or use a special trig limit</td></tr>
+      <tr><td>$\frac{k}{0}$ with $k \neq 0$</td><td>the quotient grows without bound near $c$</td><td>one-sided sign analysis: $+\infty$, $-\infty$ or DNE</td></tr>
+      <tr><td>$\frac{\infty}{\infty}$ as $x \to \pm\infty$</td><td>numerator and denominator both grow</td><td>divide by the highest power of $x$ in the denominator</td></tr>
+    </table>
+  </div>
+  <div class="table-wrap" data-lang="zh">
+    <table>
+      <tr><th>代入后的形式</th><th>它说明什么</th><th>应选择的方法</th></tr>
+      <tr><td>一个实数</td><td>函数在该点有定义；对多项式或分母非零的有理函数，这个数就是极限</td><td>结束：直接代入即为答案</td></tr>
+      <tr><td>$\frac{0}{0}$</td><td>不定式：尚无结论</td><td>因式分解、乘以共轭式、使用三角恒等式或特殊三角极限</td></tr>
+      <tr><td>$\frac{k}{0}$，$k \neq 0$</td><td>在 $c$ 附近商无界增大</td><td>单侧符号分析：$+\infty$、$-\infty$ 或不存在</td></tr>
+      <tr><td>$\frac{\infty}{\infty}$（$x \to \pm\infty$ 时）</td><td>分子与分母都增大</td><td>同除以分母中 $x$ 的最高次幂</td></tr>
+    </table>
   </div>
 
   <div class="sg-examtip">
@@ -1890,6 +1969,14 @@ $$\lim_{x \to 9} \frac{(x - 9)(\sqrt{x} + 3)}{(\sqrt{x} - 3)(\sqrt{x} + 3)} = \l
       <summary><span data-lang="en">Evaluate $\lim_{x \to 1} \dfrac{\sqrt{x + 3} - 2}{x - 1}$.</span><span data-lang="zh">求 $\lim_{x \to 1} \dfrac{\sqrt{x + 3} - 2}{x - 1}$。</span></summary>
       <div class="sg-a"><p data-lang="en">Substitution gives $\frac{0}{0}$. Multiply by $\sqrt{x + 3} + 2$: the numerator becomes $(x + 3) - 4 = x - 1$, leaving $\dfrac{1}{\sqrt{x + 3} + 2}$. At $x = 1$ this is $\dfrac{1}{2 + 2} = \dfrac{1}{4}$.</p><p data-lang="zh">代入得 $\frac{0}{0}$。乘以 $\sqrt{x + 3} + 2$：分子变为 $(x + 3) - 4 = x - 1$，剩下 $\dfrac{1}{\sqrt{x + 3} + 2}$。在 $x = 1$ 处为 $\dfrac{1}{2 + 2} = \dfrac{1}{4}$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Which method fits $\lim_{x \to 0} \dfrac{\sin(2x)}{\sin x}$, and what is the limit?</span><span data-lang="zh">$\lim_{x \to 0} \dfrac{\sin(2x)}{\sin x}$ 适合用什么方法？极限是多少？</span></summary>
+      <div class="sg-a"><p data-lang="en">Substitution gives $\frac{0}{0}$. Use the identity $\sin(2x) = 2\sin x\cos x$: for $\sin x \neq 0$ the quotient is $2\cos x$, so the limit is $2\cos 0 = 2$.</p><p data-lang="zh">代入得 $\frac{0}{0}$。利用恒等式 $\sin(2x) = 2\sin x\cos x$：当 $\sin x \neq 0$ 时商为 $2\cos x$，所以极限为 $2\cos 0 = 2$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Which method fits $\lim_{x \to \infty} \dfrac{3x^2 + 1}{x^2 - 4}$, and what is the limit?</span><span data-lang="zh">$\lim_{x \to \infty} \dfrac{3x^2 + 1}{x^2 - 4}$ 适合用什么方法？极限是多少？</span></summary>
+      <div class="sg-a"><p data-lang="en">It is a limit at infinity, so divide every term by $x^2$, the highest power in the denominator: $\dfrac{3 + \frac{1}{x^2}}{1 - \frac{4}{x^2}} \to \dfrac{3}{1} = 3$.</p><p data-lang="zh">这是无穷处的极限，所以每一项都除以分母中的最高次幂 $x^2$：$\dfrac{3 + \frac{1}{x^2}}{1 - \frac{4}{x^2}} \to \dfrac{3}{1} = 3$。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1927,7 +2014,8 @@ $$\lim_{x \to 9} \frac{(x - 9)(\sqrt{x} + 3)}{(\sqrt{x} - 3)(\sqrt{x} + 3)} = \l
 
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">The Squeeze Theorem</span><span data-lang="zh">夹逼定理</span></div>
-    $$ \text{If } g(x) \leq f(x) \leq h(x) \text{ near } c, \text{ and } \lim_{x \to c} g(x) = \lim_{x \to c} h(x) = L, \text{ then } \lim_{x \to c} f(x) = L $$
+    <p data-lang="en">If $g(x) \le f(x) \le h(x)$ for every $x \neq c$ in an open interval containing $c$, and $\lim_{x \to c} g(x) = \lim_{x \to c} h(x) = L$, then $\lim_{x \to c} f(x) = L$. The inequality is needed near $c$, not at $c$.</p>
+    <p data-lang="zh">若在某个包含 $c$ 的开区间内，对每个 $x \neq c$ 都有 $g(x) \le f(x) \le h(x)$，且 $\lim_{x \to c} g(x) = \lim_{x \to c} h(x) = L$，则 $\lim_{x \to c} f(x) = L$。不等式只需在 $c$ 附近成立，不要求在 $c$ 处成立。</p>
   </div>
 
   <div class="concept-box green">
@@ -1936,6 +2024,34 @@ $$\lim_{x \to 9} \frac{(x - 9)(\sqrt{x} + 3)}{(\sqrt{x} - 3)(\sqrt{x} + 3)} = \l
     $\displaystyle\lim_{x \to 0} \frac{\sin x}{x} = 1$ &emsp; &emsp; $\displaystyle\lim_{x \to 0} \frac{1 - \cos x}{x} = 0$</span>
     <span data-lang="zh">下面两个极限可由夹逼定理（<code>squeeze theorem</code>）证明，在整门课程中反复使用：<br><br>
     $\displaystyle\lim_{x \to 0} \frac{\sin x}{x} = 1$ &emsp; &emsp; $\displaystyle\lim_{x \to 0} \frac{1 - \cos x}{x} = 0$</span>
+  </div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the unit-circle squeeze for the sine limit</span><span data-lang="zh">第一性原理：用单位圆夹逼正弦极限</span></div>
+    <p data-lang="en">Take $0 &lt; x &lt; \frac{\pi}{2}$ in radians and draw the unit circle with centre $O$. Let $A = (1, 0)$, $P = (\cos x, \sin x)$ and $T = (1, \tan x)$. Three regions share the side $OA$, and each one fits inside the next.</p>
+    <p data-lang="zh">取 $0 &lt; x &lt; \frac{\pi}{2}$（弧度），画出圆心为 $O$ 的单位圆。令 $A = (1, 0)$，$P = (\cos x, \sin x)$，$T = (1, \tan x)$。三个区域共用边 $OA$，且每一个都包含在下一个之内。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>Triangle $OAP$ has base $1$ and height $\sin x$, so its area is $\frac{1}{2}\sin x$.</li>
+      <li>Sector $OAP$ has angle $x$ in a circle of radius $1$, so its area is $\frac{1}{2}x$.</li>
+      <li>Triangle $OAT$ has base $1$ and height $\tan x$, so its area is $\frac{1}{2}\tan x$.</li>
+      <li>Nesting gives $\frac{1}{2}\sin x &lt; \frac{1}{2}x &lt; \frac{1}{2}\tan x$. Divide by $\frac{1}{2}\sin x &gt; 0$: $1 &lt; \frac{x}{\sin x} &lt; \frac{1}{\cos x}$.</li>
+      <li>All three quantities are positive, so taking reciprocals reverses the inequalities: $\cos x &lt; \frac{\sin x}{x} &lt; 1$.</li>
+      <li>As $x \to 0^+$, $\cos x \to 1$ and the constant $1$ stays $1$. By the Squeeze Theorem, $\lim_{x \to 0^+} \frac{\sin x}{x} = 1$.</li>
+      <li>$\frac{\sin(-x)}{-x} = \frac{\sin x}{x}$, so the function is even and the left-hand limit is also $1$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>三角形 $OAP$ 的底为 $1$，高为 $\sin x$，面积为 $\frac{1}{2}\sin x$。</li>
+      <li>扇形 $OAP$ 在半径为 $1$ 的圆中圆心角为 $x$，面积为 $\frac{1}{2}x$。</li>
+      <li>三角形 $OAT$ 的底为 $1$，高为 $\tan x$，面积为 $\frac{1}{2}\tan x$。</li>
+      <li>由包含关系得 $\frac{1}{2}\sin x &lt; \frac{1}{2}x &lt; \frac{1}{2}\tan x$。同除以 $\frac{1}{2}\sin x &gt; 0$：$1 &lt; \frac{x}{\sin x} &lt; \frac{1}{\cos x}$。</li>
+      <li>三个量都为正，取倒数后不等号反向：$\cos x &lt; \frac{\sin x}{x} &lt; 1$。</li>
+      <li>当 $x \to 0^+$ 时，$\cos x \to 1$，常数 $1$ 保持为 $1$。由夹逼定理，$\lim_{x \to 0^+} \frac{\sin x}{x} = 1$。</li>
+      <li>$\frac{\sin(-x)}{-x} = \frac{\sin x}{x}$，所以该函数是偶函数，左极限同样为 $1$。</li>
+    </ol>
+    <p data-lang="en">The inequality holds for $x$ near $0$ but not at $x = 0$, where $\frac{\sin x}{x}$ is undefined. That is all the Squeeze Theorem needs.</p>
+    <p data-lang="zh">这个不等式对 $0$ 附近的 $x$ 成立，但在 $x = 0$ 处不成立，因为那里 $\frac{\sin x}{x}$ 无定义。夹逼定理只需要这一点。</p>
+    <p data-lang="en">The second special limit follows from the first: $\frac{1 - \cos x}{x} = \frac{1 - \cos^2 x}{x(1 + \cos x)} = \frac{\sin x}{x} \cdot \frac{\sin x}{1 + \cos x}$. As $x \to 0$ this tends to $1 \cdot \frac{0}{2} = 0$.</p>
+    <p data-lang="zh">第二个特殊极限可由第一个推出：$\frac{1 - \cos x}{x} = \frac{1 - \cos^2 x}{x(1 + \cos x)} = \frac{\sin x}{x} \cdot \frac{\sin x}{1 + \cos x}$。当 $x \to 0$ 时它趋于 $1 \cdot \frac{0}{2} = 0$。</p>
   </div>
 
   <div class="formula-box">
@@ -2021,7 +2137,7 @@ $$\lim_{x \to 0} x\cos\!\left(\frac{1}{x^2}\right) = 0$$
   </div>
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en"><strong>Write the whole squeeze argument.</strong> A complete squeeze argument has three parts: the inequality chain, the limit of each outer function, and the name of the theorem. Make sure the bounds hold for every $x$ near $c$ (other than $c$). Multiplying $-1 \le \sin\!\left(\frac{1}{x}\right) \le 1$ by $x$ keeps the inequality only for $x &gt; 0$, which is why bounds such as $x^2$ or $|x|$ are used.</p><p data-lang="zh"><strong>写出完整的夹逼论证。</strong>完整的夹逼论证包括三部分：不等式链、两个外侧函数各自的极限、定理名称。要确认这些界对 $c$ 附近（$c$ 除外）的每个 $x$ 都成立。把 $-1 \le \sin\!\left(\frac{1}{x}\right) \le 1$ 乘以 $x$，只在 $x &gt; 0$ 时保持不等式方向，所以常用 $x^2$ 或 $|x|$ 这样的界。</p>
+    <p data-lang="en"><strong>Write the whole squeeze argument.</strong> A complete squeeze argument has three parts: the inequality chain, the limit of each outer function, and the name of the theorem.</p><p data-lang="zh"><strong>写出完整的夹逼论证。</strong>完整的夹逼论证包括三部分：不等式链、两个外侧函数各自的极限、定理名称。</p><p data-lang="en">Make sure the bounds hold for every $x$ near $c$ (other than $c$). Multiplying $-1 \le \sin\!\left(\frac{1}{x}\right) \le 1$ by $x$ keeps the inequality only for $x &gt; 0$, which is why bounds such as $x^2$ or $|x|$ are used.</p><p data-lang="zh">要确认这些界对 $c$ 附近（$c$ 除外）的每个 $x$ 都成立。把 $-1 \le \sin\!\left(\frac{1}{x}\right) \le 1$ 乘以 $x$，只在 $x &gt; 0$ 时保持不等式方向，所以常用 $x^2$ 或 $|x|$ 这样的界。</p>
   </div>
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
@@ -2036,6 +2152,14 @@ $$\lim_{x \to 0} x\cos\!\left(\frac{1}{x^2}\right) = 0$$
     <details class="sg-q">
       <summary><span data-lang="en">Why can you not use the product law on $\lim_{x \to 0} x^2 \sin\!\left(\frac{1}{x}\right)$?</span><span data-lang="zh">为什么不能对 $\lim_{x \to 0} x^2 \sin\!\left(\frac{1}{x}\right)$ 使用乘积法则？</span></summary>
       <div class="sg-a"><p data-lang="en">The product law needs both factor limits to exist, and $\lim_{x \to 0} \sin\!\left(\frac{1}{x}\right)$ does not exist. The Squeeze Theorem avoids that limit by using only the bound $|\sin| \le 1$.</p><p data-lang="zh">乘积法则要求两个因子的极限都存在，而 $\lim_{x \to 0} \sin\!\left(\frac{1}{x}\right)$ 不存在。夹逼定理只用到界 $|\sin| \le 1$，从而绕开了这个极限。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the hypotheses of the Squeeze Theorem. Why can you not squeeze $\sin\!\left(\frac{1}{x}\right)$ between $-1$ and $1$ to find its limit at $0$?</span><span data-lang="zh">写出夹逼定理的前提。为什么不能把 $\sin\!\left(\frac{1}{x}\right)$ 夹在 $-1$ 与 $1$ 之间来求它在 $0$ 处的极限？</span></summary>
+      <div class="sg-a"><p data-lang="en">The hypotheses: $g(x) \le f(x) \le h(x)$ on an open interval containing $c$, for every $x \neq c$ there, and $\lim_{x \to c} g(x) = \lim_{x \to c} h(x) = L$, the same $L$ for both bounds. The bounds $-1$ and $1$ have different limits, so the second hypothesis fails and the theorem makes no promise. (This limit in fact does not exist.)</p><p data-lang="zh">前提：$g(x) \le f(x) \le h(x)$ 在某个包含 $c$ 的开区间内对每个 $x \neq c$ 成立；并且 $\lim_{x \to c} g(x) = \lim_{x \to c} h(x) = L$，两个界的极限是同一个 $L$。界 $-1$ 与 $1$ 的极限不同，第二个前提不成立，定理不作任何保证。（事实上这个极限不存在。）</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Find $\lim_{x \to 0} \dfrac{\sin x + 1 - \cos x}{x}$.</span><span data-lang="zh">求 $\lim_{x \to 0} \dfrac{\sin x + 1 - \cos x}{x}$。</span></summary>
+      <div class="sg-a"><p data-lang="en">Split it into $\dfrac{\sin x}{x} + \dfrac{1 - \cos x}{x}$. Both special limits exist, so the sum law gives $1 + 0 = 1$.</p><p data-lang="zh">拆成 $\dfrac{\sin x}{x} + \dfrac{1 - \cos x}{x}$。两个特殊极限都存在，由和法则得 $1 + 0 = 1$。</p></div>
     </details>
   </div>
 </section>
@@ -2162,6 +2286,24 @@ $$\frac{(\sqrt{x + 1} - 1)(\sqrt{x + 1} + 1)}{x(\sqrt{x + 1} + 1)} = \frac{x}{x(
     <strong>无穷间断点（垂直渐近线）：</strong>至少一个单侧极限为 $\pm\infty$。</span>
   </div>
 
+  <p><span data-lang="en"><strong>The three types side by side.</strong> Each type is decided by the one-sided limits at $x = c$.</span><span data-lang="zh"><strong>三种类型对照。</strong>每种类型都由 $x = c$ 处的单侧极限决定。</span></p>
+  <div class="table-wrap" data-lang="en">
+    <table>
+      <tr><th>Type</th><th>One-sided limits</th><th>Two-sided limit</th><th>Removable by redefining one value?</th></tr>
+      <tr><td>removable (hole)</td><td>both exist and are equal</td><td>exists</td><td>yes: set $f(c)$ equal to the limit</td></tr>
+      <tr><td>jump</td><td>both finite but unequal</td><td>does not exist</td><td>no: no single value matches both sides</td></tr>
+      <tr><td>infinite (vertical asymptote)</td><td>at least one is $+\infty$ or $-\infty$</td><td>does not exist as a real number</td><td>no: there is no finite limit to match</td></tr>
+    </table>
+  </div>
+  <div class="table-wrap" data-lang="zh">
+    <table>
+      <tr><th>类型</th><th>单侧极限</th><th>双侧极限</th><th>能否通过重新定义一个值去除？</th></tr>
+      <tr><td>可去（洞）</td><td>都存在且相等</td><td>存在</td><td>能：令 $f(c)$ 等于该极限</td></tr>
+      <tr><td>跳跃</td><td>都有限但不相等</td><td>不存在</td><td>不能：没有一个值能同时匹配两侧</td></tr>
+      <tr><td>无穷（垂直渐近线）</td><td>至少一个为 $+\infty$ 或 $-\infty$</td><td>作为实数不存在</td><td>不能：没有有限的极限可供匹配</td></tr>
+    </table>
+  </div>
+
   <div class="concept-box red">
     <strong style="color: var(--red);"><span data-lang="en">Common Exam Trap</span><span data-lang="zh">考试常见陷阱</span></strong>
     <span data-lang="en">Don't confuse the <em>type</em> of discontinuity with whether a limit exists. At a removable discontinuity, the limit <em>does</em> exist. At a jump discontinuity, the two-sided limit <em>does not</em> exist.</span>
@@ -2225,6 +2367,14 @@ $$\lim_{x \to 1^-} 2x = 2 \qquad \lim_{x \to 1^+} (x + 3) = 4$$
       <summary><span data-lang="en">Classify the discontinuity of $f(x) = \dfrac{|x - 2|}{x - 2}$ at $x = 2$.</span><span data-lang="zh">判断 $f(x) = \dfrac{|x - 2|}{x - 2}$ 在 $x = 2$ 处间断点的类型。</span></summary>
       <div class="sg-a"><p data-lang="en">For $x &lt; 2$, $f(x) = -1$; for $x &gt; 2$, $f(x) = 1$. The one-sided limits $-1$ and $1$ are finite but different, so it is a jump discontinuity.</p><p data-lang="zh">当 $x &lt; 2$ 时 $f(x) = -1$；当 $x &gt; 2$ 时 $f(x) = 1$。单侧极限 $-1$ 与 $1$ 都有限但不相等，所以是跳跃间断。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Define the three types of discontinuity. Then sketch one graph with a removable discontinuity at $x = -1$, a jump at $x = 1$ and an infinite discontinuity at $x = 3$: what must each feature show?</span><span data-lang="zh">给出三类间断点的定义。再画一个图像草图：在 $x = -1$ 处可去间断，在 $x = 1$ 处跳跃间断，在 $x = 3$ 处无穷间断。每处必须画出什么？</span></summary>
+      <div class="sg-a"><p data-lang="en">Removable: the limit exists but $f(c)$ is undefined or different. Jump: the one-sided limits are finite but unequal. Infinite: at least one one-sided limit is $+\infty$ or $-\infty$.</p><p data-lang="zh">可去间断：极限存在，但 $f(c)$ 无定义或与极限不等。跳跃间断：单侧极限都有限但不相等。无穷间断：至少一个单侧极限为 $+\infty$ 或 $-\infty$。</p><p data-lang="en">On the sketch, at $x = -1$ both sides approach one height at an open circle, with no point or a filled dot at another height. At $x = 1$ the left and right pieces end at different finite heights.</p><p data-lang="zh">草图中，在 $x = -1$ 处两侧趋向同一高度的空心圆，该处没有点或在另一高度有实心点。在 $x = 1$ 处左右两段止于不同的有限高度。</p><p data-lang="en">At $x = 3$ draw a dashed vertical asymptote with a branch rising or falling without bound. Figure 1.1 in Topic 1.3 shows the same three features at $x = 1$, $3$ and $5$.</p><p data-lang="zh">在 $x = 3$ 处画一条虚线垂直渐近线，并有一支无界上升或下降。专题 1.3 的图 1.1 在 $x = 1$、$3$ 与 $5$ 处展示了同样的三种特征。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">At which type of discontinuity does the two-sided limit still exist?</span><span data-lang="zh">在哪一类间断点处，双侧极限仍然存在？</span></summary>
+      <div class="sg-a"><p data-lang="en">Only at a removable discontinuity. At a jump the one-sided limits differ, and at an infinite discontinuity the function is unbounded, so in both cases the two-sided limit does not exist as a real number.</p><p data-lang="zh">只有可去间断点。在跳跃间断点处两个单侧极限不相等；在无穷间断点处函数无界；这两种情形下双侧极限作为实数都不存在。</p></div>
+    </details>
   </div>
 </section>
 
@@ -2241,8 +2391,9 @@ $$\lim_{x \to 1^-} 2x = 2 \qquad \lim_{x \to 1^+} (x + 3) = 4$$
   </div>
 
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Three Conditions for Continuity at $x = c$</span><span data-lang="zh">$x = c$ 处连续的三个条件</span></div>
-    $$ \text{1. } f(c) \text{ is defined} \qquad \text{2. } \lim_{x \to c} f(x) \text{ exists} \qquad \text{3. } \lim_{x \to c} f(x) = f(c) $$
+    <div class="formula-label"><span data-lang="en">Three Conditions for Continuity</span><span data-lang="zh">连续的三个条件</span></div>
+    <ol class="sg-steps" data-lang="en"><li>$f(c)$ is defined.</li><li>$\lim_{x \to c} f(x)$ exists.</li><li>$\lim_{x \to c} f(x) = f(c)$.</li></ol>
+    <ol class="sg-steps" data-lang="zh"><li>$f(c)$ 有定义。</li><li>$\lim_{x \to c} f(x)$ 存在。</li><li>$\lim_{x \to c} f(x) = f(c)$。</li></ol>
   </div>
 
   <p><span data-lang="en">All three conditions must hold. If any one fails, $f$ is discontinuous at $c$.</span><span data-lang="zh">三个条件必须同时满足。任意一个不成立，$f$ 在 $c$ 处就不连续。</span></p>
@@ -2261,8 +2412,8 @@ $$f(x) = \begin{cases} x^2 - 1, & x < 2 \\ 5, & x = 2 \\ 2x + 1, & x > 2 \end{ca
 <p><span data-lang="en"><strong>Condition 1:</strong> $f(2) = 5$ ✓ (defined)</span><span data-lang="zh"><strong>条件 1：</strong>$f(2) = 5$ ✓（有定义）</span></p>
 <p><span data-lang="en"><strong>Condition 2:</strong> Check the limit:</span><span data-lang="zh"><strong>条件 2：</strong>检查极限：</span></p>
 $$\begin{aligned}
-\text{Left: } &\lim_{x \to 2^-}(x^2 - 1) = 4 - 1 = 3 \\[4pt]
-\text{Right: } &\lim_{x \to 2^+}(2x + 1) = 4 + 1 = 5
+&\lim_{x \to 2^-}(x^2 - 1) = 4 - 1 = 3 \\[4pt]
+&\lim_{x \to 2^+}(2x + 1) = 4 + 1 = 5
 \end{aligned}$$
 <p><span data-lang="en">Left $\neq$ Right, so the limit does not exist. Condition 2 fails: $f$ is <strong>discontinuous</strong> at $x = 2$ (jump discontinuity).</span><span data-lang="zh">左 $\neq$ 右，所以极限不存在。条件 2 不满足：$f$ 在 $x = 2$ 处<strong>不连续</strong>（跳跃间断点）。</span></p>
 </div>
@@ -2319,6 +2470,10 @@ $$\lim_{x \to 3} \frac{x^2 - 9}{x - 3} = \lim_{x \to 3} \frac{(x-3)(x+3)}{x-3} =
     <details class="sg-q">
       <summary><span data-lang="en">Find $a$ and $b$ so that $f$ is continuous at $x = 2$, where $f(x) = ax + 1$ for $x &lt; 2$, $f(2) = 7$, and $f(x) = x^2 + b$ for $x &gt; 2$.</span><span data-lang="zh">求 $a$ 与 $b$，使 $f$ 在 $x = 2$ 处连续，其中当 $x &lt; 2$ 时 $f(x) = ax + 1$，$f(2) = 7$，当 $x &gt; 2$ 时 $f(x) = x^2 + b$。</span></summary>
       <div class="sg-a"><p data-lang="en">Both one-sided limits must equal $f(2) = 7$. Left: $2a + 1 = 7$, so $a = 3$. Right: $4 + b = 7$, so $b = 3$.</p><p data-lang="zh">两个单侧极限都必须等于 $f(2) = 7$。左侧：$2a + 1 = 7$，所以 $a = 3$。右侧：$4 + b = 7$，所以 $b = 3$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the three conditions for $f$ to be continuous at $x = c$.</span><span data-lang="zh">写出 $f$ 在 $x = c$ 处连续的三个条件。</span></summary>
+      <div class="sg-a"><p data-lang="en">$f(c)$ is defined; $\lim_{x \to c} f(x)$ exists; and $\lim_{x \to c} f(x) = f(c)$. All three must hold.</p><p data-lang="zh">$f(c)$ 有定义；$\lim_{x \to c} f(x)$ 存在；并且 $\lim_{x \to c} f(x) = f(c)$。三个条件必须同时成立。</p></div>
     </details>
   </div>
 </section>
@@ -2400,6 +2555,10 @@ $$(-\infty, 2) \cup (2, 3) \cup (3, \infty)$$
       <summary><span data-lang="en">Let $f(x) = x^2$ for $x \le 1$ and $f(x) = 2x - 1$ for $x &gt; 1$. Is $f$ continuous on $(-\infty, \infty)$?</span><span data-lang="zh">设当 $x \le 1$ 时 $f(x) = x^2$，当 $x &gt; 1$ 时 $f(x) = 2x - 1$。$f$ 在 $(-\infty, \infty)$ 上连续吗？</span></summary>
       <div class="sg-a"><p data-lang="en">Each piece is a polynomial, so only $x = 1$ needs checking. $f(1) = 1$, $\lim_{x \to 1^-} x^2 = 1$ and $\lim_{x \to 1^+} (2x - 1) = 1$. All three agree, so $f$ is continuous everywhere.</p><p data-lang="zh">每一段都是多项式，只需检查 $x = 1$。$f(1) = 1$，$\lim_{x \to 1^-} x^2 = 1$，$\lim_{x \to 1^+} (2x - 1) = 1$。三者相等，所以 $f$ 处处连续。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">What does continuity on $(a, b)$ require, and what more does continuity on $[a, b]$ require? List the function families that are continuous at every point of their domains.</span><span data-lang="zh">在 $(a, b)$ 上连续需要什么条件？在 $[a, b]$ 上连续还额外需要什么？列出在定义域内每一点都连续的函数类型。</span></summary>
+      <div class="sg-a"><p data-lang="en">On $(a, b)$: $f$ is continuous at every point of the interval. On $[a, b]$, also $\lim_{x \to a^+} f(x) = f(a)$ and $\lim_{x \to b^-} f(x) = f(b)$. Polynomial, rational, power, exponential, logarithmic and trigonometric functions are continuous at every point of their domains.</p><p data-lang="zh">在 $(a, b)$ 上：$f$ 在区间内每一点都连续。在 $[a, b]$ 上还要求 $\lim_{x \to a^+} f(x) = f(a)$ 且 $\lim_{x \to b^-} f(x) = f(b)$。多项式函数、有理函数、幂函数、指数函数、对数函数与三角函数在各自定义域内每一点都连续。</p></div>
+    </details>
   </div>
 </section>
 
@@ -2429,8 +2588,8 @@ $$(-\infty, 2) \cup (2, 3) \cup (3, \infty)$$
 $$f(x) = \begin{cases} kx + 1, & x \le 2 \\ x^2 - 1, & x > 2 \end{cases}$$
 <p><span data-lang="en">For continuity, the left and right limits must equal $f(2)$:</span><span data-lang="zh">连续要求左极限与右极限都等于 $f(2)$：</span></p>
 $$\begin{aligned}
-\text{Left: } &\lim_{x \to 2^-}(kx+1) = 2k + 1 \\[4pt]
-\text{Right: } &\lim_{x \to 2^+}(x^2 - 1) = 3
+&\lim_{x \to 2^-}(kx+1) = 2k + 1 \\[4pt]
+&\lim_{x \to 2^+}(x^2 - 1) = 3
 \end{aligned}$$
 <p><span data-lang="en">Set equal and solve:</span><span data-lang="zh">令两者相等并求解：</span></p>
 $$2k + 1 = 3 \;\;\Longrightarrow\;\; 2k = 2 \;\;\Longrightarrow\;\; k = 1$$
@@ -2501,6 +2660,10 @@ $$G(x) = \begin{cases} \dfrac{x^2 - 2x - 8}{x - 4}, & x \neq 4 \\ 6, & x = 4 \en
       <summary><span data-lang="en">Find $k$ so that $f(x) = \dfrac{\sqrt{x} - 2}{x - 4}$ for $x \neq 4$ and $f(4) = k$ is continuous at $x = 4$.</span><span data-lang="zh">求 $k$，使当 $x \neq 4$ 时 $f(x) = \dfrac{\sqrt{x} - 2}{x - 4}$、且 $f(4) = k$ 的函数在 $x = 4$ 处连续。</span></summary>
       <div class="sg-a"><p data-lang="en">For $x \ge 0$, $x - 4 = (\sqrt{x} - 2)(\sqrt{x} + 2)$, so $f(x) = \dfrac{1}{\sqrt{x} + 2}$ for $x \neq 4$ and the limit is $\dfrac{1}{2 + 2} = \dfrac{1}{4}$. So $k = \dfrac{1}{4}$.</p><p data-lang="zh">当 $x \ge 0$ 时 $x - 4 = (\sqrt{x} - 2)(\sqrt{x} + 2)$，所以当 $x \neq 4$ 时 $f(x) = \dfrac{1}{\sqrt{x} + 2}$，极限为 $\dfrac{1}{2 + 2} = \dfrac{1}{4}$。所以 $k = \dfrac{1}{4}$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">In Figure 1.1 (Topic 1.3), which of the discontinuities at $x = 1$, $x = 3$ and $x = 5$ can be removed by redefining one value, and how?</span><span data-lang="zh">在图 1.1（专题 1.3）中，$x = 1$、$x = 3$ 与 $x = 5$ 处的间断点中，哪些能通过重新定义一个值去除？如何去除？</span></summary>
+      <div class="sg-a"><p data-lang="en">Only the one at $x = 1$: the two-sided limit there is $2$, so redefining $f(1) = 2$ removes it. At $x = 3$ the one-sided limits $4$ and $1.5$ differ (a jump), so no single value of $f(3)$ matches both. At $x = 5$ the one-sided limits are infinite, so there is no finite limit to match.</p><p data-lang="zh">只有 $x = 1$ 处的间断：该处双侧极限为 $2$，令 $f(1) = 2$ 即可去除。在 $x = 3$ 处单侧极限 $4$ 与 $1.5$ 不相等（跳跃），没有一个 $f(3)$ 的值能同时匹配两侧。在 $x = 5$ 处单侧极限为无穷，没有有限的极限可供匹配。</p></div>
+    </details>
   </div>
 </section>
 
@@ -2535,6 +2698,8 @@ $$G(x) = \begin{cases} \dfrac{x^2 - 2x - 8}{x - 4}, & x \neq 4 \\ 6, & x = 4 \en
     <span data-lang="zh">若 $\lim_{x \to c^+} f(x) = \pm\infty$ 或 $\lim_{x \to c^-} f(x) = \pm\infty$，则 $x = c$ 是<strong>垂直渐近线</strong>。当分母趋于 $0$ 而分子趋于非零值时即出现这种情形。</span>
   </div>
 
+  <p><span data-lang="en"><strong>Infinite limit.</strong> $\lim_{x \to c} f(x) = \infty$ means $f(x)$ can be made larger than any number you choose by taking $x$ close enough to $c$ (with $x \neq c$). The limit still does not exist as a real number: the symbol $\infty$ records how it fails to exist. $-\infty$ and one-sided versions are defined the same way.</span><span data-lang="zh"><strong>无穷极限（<code>infinite limit</code>）。</strong>$\lim_{x \to c} f(x) = \infty$ 的意思是：只要 $x$ 足够接近 $c$（且 $x \neq c$），$f(x)$ 就能大于你选定的任何数。这个极限作为实数仍然不存在：符号 $\infty$ 记录的是它不存在的方式。$-\infty$ 以及单侧的情形同样定义。</span></p>
+
   <div class="concept-box purple">
     <strong style="color: var(--purple);"><span data-lang="en">Sign Analysis Technique</span><span data-lang="zh">符号分析法</span></strong>
     <span data-lang="en">To determine whether the limit is $+\infty$ or $-\infty$, analyze the sign of the function on each side of $c$. Check: is the numerator positive or negative? Is the denominator approaching $0^+$ or $0^-$? Combine the signs.</span>
@@ -2550,7 +2715,7 @@ $$G(x) = \begin{cases} \dfrac{x^2 - 2x - 8}{x - 4}, & x \neq 4 \\ 6, & x = 4 \en
       <div class="quiz-opt" data-idx="0">$+\infty$</div>
       <div class="quiz-opt" data-idx="1">$-\infty$</div>
       <div class="quiz-opt" data-idx="2">$0$</div>
-      <div class="quiz-opt" data-idx="3">DNE</div>
+      <div class="quiz-opt" data-idx="3">$1$</div>
     </div>
     <div class="quiz-explain correct-exp"><span data-lang="en">Correct! As $x \to 0^+$, both the numerator (1) and denominator ($x$) are positive. Positive divided by a small positive number gives a large positive number, so the limit is $+\infty$.</span><span data-lang="zh">正确！当 $x \to 0^+$ 时，分子（1）与分母（$x$）都为正。正数除以一个小正数得到一个大的正数，故极限为 $+\infty$。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">As $x \to 0^+$, $x$ is small and positive, so $1/x$ is large and positive. The limit is $+\infty$.</span><span data-lang="zh">当 $x \to 0^+$ 时，$x$ 为很小的正数，所以 $1/x$ 为很大的正数。极限为 $+\infty$。</span></div>
@@ -2608,6 +2773,10 @@ $$\lim_{x \to -1^-} f(x) = -\infty \qquad \lim_{x \to -1^+} f(x) = +\infty$$
       <summary><span data-lang="en">Find $\lim_{x \to 0} \dfrac{x + 1}{x^2(x - 1)}$.</span><span data-lang="zh">求 $\lim_{x \to 0} \dfrac{x + 1}{x^2(x - 1)}$。</span></summary>
       <div class="sg-a"><p data-lang="en">Near $0$: $x + 1 \to 1$, $x - 1 \to -1$, and $x^2 \to 0^+$ from both sides. So the quotient behaves like $\frac{1}{(0^+)(-1)}$, which tends to $-\infty$ on both sides, and $\lim_{x \to 0} f(x) = -\infty$.</p><p data-lang="zh">在 $0$ 附近：$x + 1 \to 1$，$x - 1 \to -1$，$x^2 \to 0^+$（两侧都如此）。所以商的行为类似 $\frac{1}{(0^+)(-1)}$，两侧都趋于 $-\infty$，故 $\lim_{x \to 0} f(x) = -\infty$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Define $\lim_{x \to c^+} f(x) = -\infty$ in words. Does this limit exist?</span><span data-lang="zh">用文字定义 $\lim_{x \to c^+} f(x) = -\infty$。这个极限存在吗？</span></summary>
+      <div class="sg-a"><p data-lang="en">As $x$ approaches $c$ from the right, $f(x)$ decreases without bound: it becomes less than any number you choose. The limit does not exist as a real number; $-\infty$ describes how it fails to exist, and $x = c$ is a vertical asymptote.</p><p data-lang="zh">当 $x$ 从右侧趋于 $c$ 时，$f(x)$ 无界地减小：它会小于你选定的任何数。该极限作为实数不存在；$-\infty$ 描述的是它不存在的方式，并且 $x = c$ 是一条垂直渐近线。</p></div>
+    </details>
   </div>
 </section>
 
@@ -2622,6 +2791,8 @@ $$\lim_{x \to -1^-} f(x) = -\infty \qquad \lim_{x \to -1^+} f(x) = +\infty$$
     <ul data-lang="en"><li>Define a limit at infinity and a horizontal asymptote.</li><li>Determine the end behaviour of a rational function by comparing degrees.</li><li>Calculate a limit at infinity by dividing by the highest power of $x$ in the denominator.</li><li>Handle square roots at $-\infty$, where $\sqrt{x^2} = -x$.</li><li>Explain that a graph may cross its horizontal asymptote.</li></ul>
     <ul data-lang="zh"><li>给出无穷处的极限与水平渐近线的定义。</li><li>通过比较次数判断有理函数的末端行为。</li><li>通过除以分母中 $x$ 的最高次幂计算无穷处的极限。</li><li>处理 $-\infty$ 处的根式，此时 $\sqrt{x^2} = -x$。</li><li>解释图像可以与其水平渐近线相交。</li></ul>
   </div>
+
+  <p><span data-lang="en"><strong>Limit at infinity.</strong> $\lim_{x \to \infty} f(x) = L$ means $f(x)$ can be made as close to $L$ as you like by taking $x$ large enough; $x \to -\infty$ is defined the same way. If either limit equals $L$, the line $y = L$ is a horizontal asymptote, and the limits describe the end behavior of $f$.</span><span data-lang="zh"><strong>无穷处的极限（<code>limit at infinity</code>）。</strong>$\lim_{x \to \infty} f(x) = L$ 的意思是：只要 $x$ 足够大，$f(x)$ 就能任意接近 $L$；$x \to -\infty$ 的情形同样定义。若其中任一极限等于 $L$，直线 $y = L$ 就是水平渐近线，这些极限刻画了 $f$ 的末端行为（<code>end behavior</code>）。</span></p>
 
   <div class="concept-box">
     <strong style="color: var(--accent);"><span data-lang="en">Horizontal Asymptote Rules for Rational Functions</span><span data-lang="zh">有理函数的水平渐近线（<code>horizontal asymptote</code>）规则</span></strong>
@@ -2731,6 +2902,14 @@ $$\lim_{x \to \infty} \frac{\sqrt{9 + \frac{1}{x^2}}}{1 + \frac{4}{x}} = \frac{\
       <summary><span data-lang="en">Can a graph cross its horizontal asymptote? Give an example.</span><span data-lang="zh">图像能否与它的水平渐近线相交？举例说明。</span></summary>
       <div class="sg-a"><p data-lang="en">Yes. $f(x) = \dfrac{x}{x^2 + 1}$ has horizontal asymptote $y = 0$ (degree $1 &lt; 2$), yet $f(0) = 0$, so the graph crosses $y = 0$ at the origin. A horizontal asymptote describes behaviour only as $x \to \pm\infty$.</p><p data-lang="zh">可以。$f(x) = \dfrac{x}{x^2 + 1}$ 的水平渐近线为 $y = 0$（次数 $1 &lt; 2$），但 $f(0) = 0$，所以图像在原点穿过 $y = 0$。水平渐近线只描述 $x \to \pm\infty$ 时的行为。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">What does $\lim_{x \to \infty} f(x) = 5$ tell you about the graph of $f$?</span><span data-lang="zh">$\lim_{x \to \infty} f(x) = 5$ 说明了 $f$ 的图像的什么性质？</span></summary>
+      <div class="sg-a"><p data-lang="en">For large enough $x$ the values $f(x)$ stay as close to $5$ as you like, so $y = 5$ is a horizontal asymptote as $x \to \infty$. It says nothing about $f$ for small $x$; the graph may even cross $y = 5$.</p><p data-lang="zh">当 $x$ 足够大时，$f(x)$ 可以任意接近 $5$，所以 $y = 5$ 是 $x \to \infty$ 方向的水平渐近线。它不涉及 $f$ 在 $x$ 较小时的取值；图像甚至可能穿过 $y = 5$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Find $\lim_{x \to -\infty} \dfrac{\sqrt{4x^2 + 3}}{2x - 1}$.</span><span data-lang="zh">求 $\lim_{x \to -\infty} \dfrac{\sqrt{4x^2 + 3}}{2x - 1}$。</span></summary>
+      <div class="sg-a"><p data-lang="en">Divide the top and bottom by $x$. For $x &lt; 0$, $x = -\sqrt{x^2}$, so $\dfrac{\sqrt{4x^2 + 3}}{x} = -\sqrt{4 + \frac{3}{x^2}}$. The quotient becomes $\dfrac{-\sqrt{4 + \frac{3}{x^2}}}{2 - \frac{1}{x}} \to \dfrac{-2}{2} = -1$.</p><p data-lang="zh">分子与分母同除以 $x$。当 $x &lt; 0$ 时 $x = -\sqrt{x^2}$，所以 $\dfrac{\sqrt{4x^2 + 3}}{x} = -\sqrt{4 + \frac{3}{x^2}}$。商变为 $\dfrac{-\sqrt{4 + \frac{3}{x^2}}}{2 - \frac{1}{x}} \to \dfrac{-2}{2} = -1$。</p></div>
+    </details>
   </div>
 </section>
 
@@ -2742,7 +2921,7 @@ $$\lim_{x \to \infty} \frac{\sqrt{9 + \frac{1}{x^2}}}{1 + \frac{4}{x}} = \frac{\
   <h2><span data-lang="en">Working with the Intermediate Value Theorem (IVT)</span><span data-lang="zh">介值定理（<code>IVT</code>）的应用</span></h2>
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
-    <ul data-lang="en"><li>State the hypotheses and the conclusion of the Intermediate Value Theorem.</li><li>Verify continuity on a closed interval before applying the IVT.</li><li>Show that a target value lies between $f(a)$ and $f(b)$ by calculating both.</li><li>Write a complete IVT justification in three parts.</li><li>Explain that the IVT guarantees existence, not uniqueness, and fails without continuity.</li></ul>
+    <ul data-lang="en"><li>State the hypotheses and the conclusion of the Intermediate Value Theorem.</li><li>Verify continuity on a closed interval before applying the IVT.</li><li>Show that a target value lies between $f(a)$ and $f(b)$ by calculating both.</li><li>Write a complete IVT justification in three parts.</li><li>Explain that the IVT guarantees existence, not uniqueness, and cannot be applied without continuity.</li></ul>
     <ul data-lang="zh"><li>写出介值定理的前提与结论。</li><li>应用介值定理前先验证函数在闭区间上连续。</li><li>计算 $f(a)$ 与 $f(b)$，说明目标值位于二者之间。</li><li>分三部分写出完整的介值定理论证。</li><li>解释介值定理保证存在性而非唯一性，且没有连续性时不能使用。</li></ul>
   </div>
 <!-- dingrui:fig calc1-ivt-visual -->
@@ -2761,8 +2940,8 @@ $$\lim_{x \to \infty} \frac{\sqrt{9 + \frac{1}{x^2}}}{1 + \frac{4}{x}} = \frac{\
 
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Intermediate Value Theorem</span><span data-lang="zh">介值定理</span></div>
-    $$ \text{If } f \text{ is continuous on } [a, b] \text{ and } d \text{ is between } f(a) \text{ and } f(b), $$
-    $$ \text{then there exists at least one } c \in (a, b) \text{ such that } f(c) = d. $$
+    <p data-lang="en">If $f$ is continuous on the closed interval $[a, b]$ and $d$ is any number between $f(a)$ and $f(b)$, then there is at least one $c$ in $(a, b)$ with $f(c) = d$.</p>
+    <p data-lang="zh">若 $f$ 在闭区间 $[a, b]$ 上连续，且 $d$ 是介于 $f(a)$ 与 $f(b)$ 之间的任意一个数，则至少存在一个 $c$ 位于 $(a, b)$ 内，使 $f(c) = d$。</p>
   </div>
 
   <div class="concept-box green">
@@ -2777,6 +2956,37 @@ $$\lim_{x \to \infty} \frac{\sqrt{9 + \frac{1}{x^2}}}{1 + \frac{4}{x}} = \frac{\
     <span data-lang="zh">完整的介值定理论证须写出：(1) $f$ 在 $[a, b]$ 上连续（说明<em>原因</em>）；(2) $d$ 位于 $f(a)$ 与 $f(b)$ 之间（两端点的值都要算出来）；(3) <em>因此</em>由介值定理，存在 $c \in (a, b)$ 使 $f(c) = d$。缺少任何一条，论证就不完整。</span>
   </div>
 
+  <h3><span data-lang="en">Why the Theorem Needs Continuity</span><span data-lang="zh">为什么定理需要连续性</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: why the theorem needs continuity on the closed interval</span><span data-lang="zh">第一性原理：为什么定理需要闭区间上的连续性</span></div>
+    <p data-lang="en">Suppose $f(a) &lt; d &lt; f(b)$. A halving argument finds the point $c$ and shows exactly where continuity is used. The case $f(a) &gt; d &gt; f(b)$ is the same with every inequality reversed.</p>
+    <p data-lang="zh">设 $f(a) &lt; d &lt; f(b)$。用“对半分”的论证可以找到点 $c$，并准确看出连续性用在哪里。$f(a) &gt; d &gt; f(b)$ 的情形完全相同，只需把每个不等号反向。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>Evaluate $f$ at the midpoint $m$ of $[a, b]$. If $f(m) = d$, stop. If $f(m) &lt; d$, keep $[m, b]$; if $f(m) &gt; d$, keep $[a, m]$.</li>
+      <li>In the kept interval the left endpoint still has $f &lt; d$ and the right endpoint has $f &gt; d$. Repeat the halving.</li>
+      <li>The kept intervals are nested and their lengths $\frac{b - a}{2}, \frac{b - a}{4}, \frac{b - a}{8}, \ldots$ shrink to $0$, so they close in on one point $c$ of $[a, b]$. (The real number line has no gaps for them to fall through.)</li>
+      <li>Continuity at $c$ means $f(x) \to f(c)$ as $x \to c$. The left endpoints approach $c$ with $f &lt; d$, so $f(c) \le d$. The right endpoints approach $c$ with $f &gt; d$, so $f(c) \ge d$. Therefore $f(c) = d$.</li>
+      <li>Because $f(a) \neq d$ and $f(b) \neq d$, the point $c$ is neither endpoint, so $c$ lies in $(a, b)$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>计算 $f$ 在 $[a, b]$ 中点 $m$ 处的值。若 $f(m) = d$，结束。若 $f(m) &lt; d$，保留 $[m, b]$；若 $f(m) &gt; d$，保留 $[a, m]$。</li>
+      <li>在保留的区间中，左端点仍满足 $f &lt; d$，右端点仍满足 $f &gt; d$。重复对半分。</li>
+      <li>保留的区间层层嵌套，长度 $\frac{b - a}{2}, \frac{b - a}{4}, \frac{b - a}{8}, \ldots$ 趋于 $0$，所以它们收缩到 $[a, b]$ 中的一个点 $c$。（实数轴没有“空隙”让它们漏过去。）</li>
+      <li>在 $c$ 处连续意味着当 $x \to c$ 时 $f(x) \to f(c)$。左端点以 $f &lt; d$ 的状态趋于 $c$，所以 $f(c) \le d$；右端点以 $f &gt; d$ 的状态趋于 $c$，所以 $f(c) \ge d$。因此 $f(c) = d$。</li>
+      <li>由于 $f(a) \neq d$ 且 $f(b) \neq d$，点 $c$ 不是端点，所以 $c$ 位于 $(a, b)$ 内。</li>
+    </ol>
+    <p data-lang="en">Step 4 is the only place continuity is used, and $c$ could turn out to be any point of $[a, b]$. So the hypothesis is continuity on the whole closed interval. Without it the theorem makes no promise:</p>
+    <p data-lang="zh">第 4 步是唯一用到连续性的地方，而 $c$ 可能是 $[a, b]$ 中的任意一点。所以前提是在整个闭区间上连续。缺少这一前提，定理就不作任何保证：</p>
+    <ul class="sg-list" data-lang="en">
+      <li><strong>A jump inside.</strong> Let $g(x) = -1$ for $x &lt; 0$ and $g(x) = 1$ for $x \ge 0$. On $[-1, 1]$, $0$ lies between $g(-1) = -1$ and $g(1) = 1$, yet $g$ never equals $0$.</li>
+      <li><strong>A break at an endpoint.</strong> Let $q(0) = -1$ and $q(x) = x + 1$ for $0 &lt; x \le 1$. $q$ is continuous on $(0, 1]$ but not at $0$, because $\lim_{x \to 0^+} q(x) = 1 \neq q(0)$. $0$ lies between $q(0) = -1$ and $q(1) = 2$, yet $q$ never equals $0$.</li>
+    </ul>
+    <ul class="sg-list" data-lang="zh">
+      <li><strong>区间内部有跳跃。</strong>令当 $x &lt; 0$ 时 $g(x) = -1$，当 $x \ge 0$ 时 $g(x) = 1$。在 $[-1, 1]$ 上，$0$ 位于 $g(-1) = -1$ 与 $g(1) = 1$ 之间，但 $g$ 从不等于 $0$。</li>
+      <li><strong>端点处断开。</strong>令 $q(0) = -1$，当 $0 &lt; x \le 1$ 时 $q(x) = x + 1$。$q$ 在 $(0, 1]$ 上连续，但在 $0$ 处不连续，因为 $\lim_{x \to 0^+} q(x) = 1 \neq q(0)$。$0$ 位于 $q(0) = -1$ 与 $q(1) = 2$ 之间，但 $q$ 从不等于 $0$。</li>
+    </ul>
+  </div>
+
   <details>
     <summary><span data-lang="en">Worked Example: IVT to Show a Root Exists</span><span data-lang="zh">例题：用介值定理证明根存在</span></summary>
     <div class="detail-body">
@@ -2785,8 +2995,8 @@ $$\lim_{x \to \infty} \frac{\sqrt{9 + \frac{1}{x^2}}}{1 + \frac{4}{x}} = \frac{\
 <p><span data-lang="en"><strong>Step 1:</strong> $f$ is a polynomial, so it is continuous everywhere, including on $[2, 3]$.</span><span data-lang="zh"><strong>第 1 步：</strong>$f$ 是多项式，所以处处连续，在 $[2, 3]$ 上也连续。</span></p>
 <p><span data-lang="en"><strong>Step 2:</strong> Evaluate the endpoints:</span><span data-lang="zh"><strong>第 2 步：</strong>计算两个端点的值：</span></p>
 $$\begin{aligned}
-f(2) &= 8 - 4 - 5 = -1 \quad (\text{negative}) \\[4pt]
-f(3) &= 27 - 6 - 5 = 16 \quad (\text{positive})
+f(2) &= 8 - 4 - 5 = -1 < 0 \\[4pt]
+f(3) &= 27 - 6 - 5 = 16 > 0
 \end{aligned}$$
 <p><span data-lang="en"><strong>Step 3:</strong> Since $f(2) < 0 < f(3)$ and $f$ is continuous on $[2, 3]$, the IVT guarantees at least one $c \in (2, 3)$ where $f(c) = 0$. ✓</span><span data-lang="zh"><strong>第 3 步：</strong>由于 $f(2) < 0 < f(3)$ 且 $f$ 在 $[2, 3]$ 上连续，由介值定理至少存在一个 $c \in (2, 3)$ 使 $f(c) = 0$。✓</span></p>
 </div>
@@ -2824,7 +3034,7 @@ $$f(0) = 0 \qquad f(2) = 4 + 2 = 6, \qquad 0 < 3 < 6$$
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en"><strong>IVT Guarantees Existence, Not Uniqueness.</strong> The IVT tells you <em>at least one</em> $c$ exists; it never says how many. A wiggly continuous function can hit the target value several times. Also remember the theorem is one-directional: if the hypotheses fail (e.g. $f$ is discontinuous), the conclusion may still happen to hold; you simply cannot use the IVT to justify it.</p><p data-lang="zh"><strong>介值定理保证存在性，而非唯一性。</strong>介值定理只告诉你<em>至少</em>存在一个 $c$，从不说明有几个。一个上下起伏的连续函数可能多次取到目标值。还要记住定理是单向的：若前提不成立（例如 $f$ 不连续），结论也许仍然成立；只是你不能用介值定理来论证它。</p>
+    <p data-lang="en"><strong>IVT Guarantees Existence, Not Uniqueness.</strong> The IVT tells you <em>at least one</em> $c$ exists; it never says how many. A wiggly continuous function can hit the target value several times.</p><p data-lang="zh"><strong>介值定理保证存在性，而非唯一性。</strong>介值定理只告诉你<em>至少</em>存在一个 $c$，从不说明有几个。一个上下起伏的连续函数可能多次取到目标值。</p><p data-lang="en">Also remember the theorem is one-directional: if the hypotheses fail (e.g. $f$ is discontinuous), the conclusion may still happen to hold; you simply cannot use the IVT to justify it.</p><p data-lang="zh">还要记住定理是单向的：若前提不成立（例如 $f$ 不连续），结论也许仍然成立；只是你不能用介值定理来论证它。</p>
   </div>
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
@@ -2839,6 +3049,10 @@ $$f(0) = 0 \qquad f(2) = 4 + 2 = 6, \qquad 0 < 3 < 6$$
     <details class="sg-q">
       <summary><span data-lang="en">Show that $x^3 + x = 5$ has a solution in $[1, 2]$.</span><span data-lang="zh">证明方程 $x^3 + x = 5$ 在 $[1, 2]$ 上有解。</span></summary>
       <div class="sg-a"><p data-lang="en">Let $g(x) = x^3 + x$. It is a polynomial, so it is continuous on $[1, 2]$. $g(1) = 1 + 1 = 2$ and $g(2) = 8 + 2 = 10$, and $2 &lt; 5 &lt; 10$. By the IVT there is a $c \in (1, 2)$ with $g(c) = 5$, so the equation has a solution there.</p><p data-lang="zh">设 $g(x) = x^3 + x$。它是多项式，所以在 $[1, 2]$ 上连续。$g(1) = 1 + 1 = 2$，$g(2) = 8 + 2 = 10$，且 $2 &lt; 5 &lt; 10$。由介值定理，存在 $c \in (1, 2)$ 使 $g(c) = 5$，所以方程在该区间内有解。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the hypotheses and the conclusion of the Intermediate Value Theorem. Does the conclusion tell you how many such points $c$ there are?</span><span data-lang="zh">写出介值定理的前提与结论。结论是否说明这样的点 $c$ 有几个？</span></summary>
+      <div class="sg-a"><p data-lang="en">Hypotheses: $f$ is continuous on the closed interval $[a, b]$, and $d$ is between $f(a)$ and $f(b)$. Conclusion: there is at least one $c$ in $(a, b)$ with $f(c) = d$. It guarantees existence only, not how many: there may be one such $c$ or several.</p><p data-lang="zh">前提：$f$ 在闭区间 $[a, b]$ 上连续，且 $d$ 介于 $f(a)$ 与 $f(b)$ 之间。结论：至少存在一个 $c$ 位于 $(a, b)$ 内，使 $f(c) = d$。它只保证存在性，不说明个数：这样的 $c$ 可能有一个，也可能有多个。</p></div>
     </details>
   </div>
 </section>
@@ -2883,7 +3097,7 @@ $$f(0) = 0 \qquad f(2) = 4 + 2 = 6, \qquad 0 < 3 < 6$$
 
   <h3><span data-lang="en">Common Pitfalls</span><span data-lang="zh">常见陷阱</span></h3>
   <div class="concept-box red">
-    <strong style="color: var(--red);"><span data-lang="en">Top Student Errors</span><span data-lang="zh">学生最易犯的错误</span></strong>
+    <strong style="color: var(--red);"><span data-lang="en">Errors to Avoid</span><span data-lang="zh">需要避免的错误</span></strong>
     <span data-lang="en"><strong>1.</strong> Assuming $\lim_{x \to c} f(x) = f(c)$ without checking continuity.<br>
     <strong>2.</strong> Writing "limit = $\frac{0}{0}$": $\frac{0}{0}$ is <em>not</em> a limit value, it's a signal to do more work.<br>
     <strong>3.</strong> Forgetting to check both one-sided limits when claiming a limit exists.<br>
@@ -2897,6 +3111,9 @@ $$f(0) = 0 \qquad f(2) = 4 + 2 = 6, \qquad 0 < 3 < 6$$
     <strong>5.</strong> 把"极限为 $\infty$"与"极限存在"混为一谈：无穷极限意味着该极限作为实数不存在（DNE）。<br>
     <strong>6.</strong> 对 $\frac{\sin(kx)}{x}$ 化简错误：答案是 $k$，而不是 $1$。</span>
   </div>
+
+  <h3><span data-lang="en">Further Reading</span><span data-lang="zh">延伸阅读</span></h3>
+  <p><span data-lang="en">Two free open textbooks cover this unit with more examples and exercises: <a href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax Calculus Volume 1</a> (Chapter 2, Limits) and <a href="https://activecalculus.org/" target="_blank" rel="noopener">Active Calculus</a> (Boelkins et al.).</span><span data-lang="zh">两本免费的开放教材对本单元有更多例题与练习：<a href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax Calculus Volume 1</a>（第 2 章，极限）与 <a href="https://activecalculus.org/" target="_blank" rel="noopener">Active Calculus</a>（Boelkins 等著）。</span></p>
 </section>
 
 <hr class="sep">
@@ -2942,13 +3159,13 @@ $$f(0) = 0 \qquad f(2) = 4 + 2 = 6, \qquad 0 < 3 < 6$$
     <div class="flashcard" onclick="this.classList.toggle('flipped')">
       <div class="flashcard-inner">
         <div class="flashcard-front"><span data-lang="en">HA when degree of numerator = degree of denominator?</span><span data-lang="zh">分子分母次数相等时的水平渐近线？</span></div>
-        <div class="flashcard-back">$y = \frac{\text{leading coeff of num}}{\text{leading coeff of den}}$</div>
+        <div class="flashcard-back"><span data-lang="en">$y = \frac{a_n}{b_m}$, the ratio of the leading coefficients</span><span data-lang="zh">$y = \frac{a_n}{b_m}$，即首项系数之比</span></div>
       </div>
     </div>
     <div class="flashcard" onclick="this.classList.toggle('flipped')">
       <div class="flashcard-inner">
         <div class="flashcard-front"><span data-lang="en">$\frac{0}{0}$ means…</span><span data-lang="zh">$\frac{0}{0}$ 意味着……</span></div>
-        <div class="flashcard-back">$$\text{Indeterminate} \Rightarrow \text{factor, conjugate, or identity}$$</div>
+        <div class="flashcard-back"><span data-lang="en">Indeterminate: simplify by factoring, a conjugate or an identity</span><span data-lang="zh">不定式：用因式分解、共轭式或恒等式化简</span></div>
       </div>
     </div>
     <div class="flashcard" onclick="this.classList.toggle('flipped')">
@@ -3045,12 +3262,12 @@ $$f(0) = 0 \qquad f(2) = 4 + 2 = 6, \qquad 0 < 3 < 6$$
     </div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0"><span data-lang="en">$f(c)$ is defined</span><span data-lang="zh">$f(c)$ 有定义</span></div>
-      <div class="quiz-opt" data-idx="1"><span data-lang="en">$f'(c)$ exists</span><span data-lang="zh">$f'(c)$ 存在</span></div>
+      <div class="quiz-opt" data-idx="1"><span data-lang="en">The graph of $f$ has no corner at $x = c$</span><span data-lang="zh">$f$ 的图像在 $x = c$ 处没有尖角</span></div>
       <div class="quiz-opt" data-idx="2"><span data-lang="en">$\lim_{x \to c} f(x)$ exists</span><span data-lang="zh">$\lim_{x \to c} f(x)$ 存在</span></div>
       <div class="quiz-opt" data-idx="3">$\lim_{x \to c} f(x) = f(c)$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">Correct! Differentiability ($f'(c)$ exists) implies continuity, but continuity does NOT require differentiability. Example: $f(x) = |x|$ is continuous but not differentiable at $x = 0$.</span><span data-lang="zh">正确！可导（$f'(c)$ 存在）蕴含连续，但连续并不要求可导。例如 $f(x) = |x|$ 在 $x = 0$ 处连续但不可导。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">The three conditions for continuity are: $f(c)$ defined, limit exists, and limit equals $f(c)$. Differentiability is not required.</span><span data-lang="zh">连续性的三个条件是：$f(c)$ 有定义、极限存在、极限等于 $f(c)$。并不要求可导。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Correct! Continuity needs only the three conditions, and a corner breaks none of them. Example: $f(x) = |x|$ has a corner at $x = 0$, yet $f(0) = 0 = \lim_{x \to 0} |x|$, so it is continuous there.</span><span data-lang="zh">正确！连续只需要三个条件，尖角不破坏其中任何一个。例如 $f(x) = |x|$ 在 $x = 0$ 处有尖角，但 $f(0) = 0 = \lim_{x \to 0} |x|$，所以它在该处连续。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">The three conditions for continuity are: $f(c)$ defined, limit exists, and limit equals $f(c)$. A corner is allowed: $|x|$ is continuous at $0$.</span><span data-lang="zh">连续性的三个条件是：$f(c)$ 有定义、极限存在、极限等于 $f(c)$。尖角是允许的：$|x|$ 在 $0$ 处连续。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">↻ Try Again</span><span data-lang="zh">↻ 再试一次</span></button>
   </div>
 
@@ -3305,8 +3522,8 @@ function checkPractice(inputId, correct, feedbackId) {
     practiceScore.correct++;
     updateDashboard();
   } else {
-    fb.innerHTML = '<span data-lang="en">✗ Not quite — try again or the answer is ' + correct + '.</span>' +
-                   '<span data-lang="zh">✗ 不对——再试一次，或答案为 ' + correct + '。</span>';
+    fb.innerHTML = '<span data-lang="en">✗ Not quite: try again, or the answer is ' + correct + '.</span>' +
+                   '<span data-lang="zh">✗ 不对：再试一次，或答案为 ' + correct + '。</span>';
     fb.classList.add('wrong', 'show');
   }
 }
@@ -3443,7 +3660,7 @@ updateDashboard();
       ctx.strokeStyle = c.dot; ctx.lineWidth = 2.5; ctx.stroke();
     }
 
-    // Approach arrows — animated dots converging on the hole
+    // Approach arrows: animated dots converging on the hole
     ctx.fillStyle = c.approach;
     for (let d of [0.15, 0.4, 0.8]) {
       const lx = a - d, rx = a + d;
