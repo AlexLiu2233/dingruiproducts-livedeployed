@@ -943,20 +943,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -985,8 +993,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <style id="sg-figure-css">
@@ -1000,7 +1008,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -1021,7 +1029,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -1112,28 +1120,34 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <hr class="sep">
 
 <section class="section" id="s9-1">
-  <div class="section-label">Topic 9.1</div>
+  <div class="section-label"><span data-lang="en">Topic 9.1 · BC only</span><span data-lang="zh">主题 9.1 · 仅 BC</span></div>
   <h2 data-lang="en">Defining and Differentiating Parametric Equations</h2>
-<!-- dingrui:fig calc9-parametric-tangent -->
-<figure class="dr-fig" id="fig-calc9-parametric-tangent">
-<style>
-  #fig-calc9-parametric-tangent img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc9-parametric-tangent .dr-fig-dark { display: none; }
-  [data-theme="dark"] #fig-calc9-parametric-tangent .dr-fig-light { display: none; }
-  [data-theme="dark"] #fig-calc9-parametric-tangent .dr-fig-dark { display: block; }
-</style>
-<img class="dr-fig-light" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-parametric-tangent_light.png" alt="A parametric curve with its direction of travel and a tangent line at one point, the tangent&#x27;s slope being the ratio (dy/dt)/(dx/dt). / 参数曲线及其行进方向，并在一点处画出切线，其斜率为 (dy/dt)/(dx/dt)。">
-<img class="dr-fig-dark" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-parametric-tangent_dark.png" alt="A parametric curve with its direction of travel and a tangent line at one point, the tangent&#x27;s slope being the ratio (dy/dt)/(dx/dt). / 参数曲线及其行进方向，并在一点处画出切线，其斜率为 (dy/dt)/(dx/dt)。">
-<figcaption><span data-lang="en">A parametric curve with its direction of travel and a tangent line at one point, the tangent's slope being the ratio (dy/dt)/(dx/dt).</span><span data-lang="zh">参数曲线及其行进方向，并在一点处画出切线，其斜率为 (dy/dt)/(dx/dt)。</span></figcaption>
-</figure>
-
   <h2 data-lang="zh">参数方程（<code>parametric equations</code>）的定义与求导</h2>
-
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
     <ul data-lang="en"><li>State what the parameter $t$ represents and plot points of a curve from $x(t)$ and $y(t)$.</li><li>Calculate $\frac{dy}{dx}$ at a point as $\frac{dy/dt}{dx/dt}$.</li><li>Deduce where a parametric curve has horizontal or vertical tangent lines.</li><li>Write an equation of the tangent line at a given value of $t$.</li><li>Explain the direction in which a curve is traced as $t$ increases.</li></ul>
     <ul data-lang="zh"><li>说明参数 $t$ 的含义，并由 $x(t)$、$y(t)$ 描点画出曲线。</li><li>用 $\frac{dy/dt}{dx/dt}$ 计算某点处的 $\frac{dy}{dx}$。</li><li>推断参数曲线在何处有水平切线或垂直切线（<code>horizontal / vertical tangent</code>）。</li><li>写出给定 $t$ 值处的切线方程（<code>tangent line</code>）。</li><li>解释随着 $t$ 增大曲线被描出的方向（<code>direction of motion</code>）。</li></ul>
   </div>
+
+<!-- dingrui:fig calc9-parametric-tangent -->
+<figure class="dr-fig" id="fig-calc9-parametric-tangent">
+<style>
+  #fig-calc9-parametric-tangent img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  #fig-calc9-parametric-tangent .dr-fig-dark, #fig-calc9-parametric-tangent .dr-fig-light-zh, #fig-calc9-parametric-tangent .dr-fig-dark-zh { display: none; }
+  [data-theme="dark"] #fig-calc9-parametric-tangent .dr-fig-light { display: none; }
+  [data-theme="dark"] #fig-calc9-parametric-tangent .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc9-parametric-tangent .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc9-parametric-tangent .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-parametric-tangent .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-parametric-tangent .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-parametric-tangent .dr-fig-dark-zh { display: block; }
+</style>
+<img class="dr-fig-light" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-parametric-tangent_light.png" alt="A parametric curve with its direction of travel and a tangent line at one point, the tangent&#x27;s slope being the ratio (dy/dt)/(dx/dt). / 参数曲线及其行进方向，并在一点处画出切线，其斜率为 (dy/dt)/(dx/dt)。">
+<img class="dr-fig-dark" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-parametric-tangent_dark.png" alt="A parametric curve with its direction of travel and a tangent line at one point, the tangent&#x27;s slope being the ratio (dy/dt)/(dx/dt). / 参数曲线及其行进方向，并在一点处画出切线，其斜率为 (dy/dt)/(dx/dt)。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-parametric-tangent_light_zh.png" alt="A parametric curve with its direction of travel and a tangent line at one point, the tangent&#x27;s slope being the ratio (dy/dt)/(dx/dt). / 参数曲线及其行进方向，并在一点处画出切线，其斜率为 (dy/dt)/(dx/dt)。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-parametric-tangent_dark_zh.png" alt="A parametric curve with its direction of travel and a tangent line at one point, the tangent&#x27;s slope being the ratio (dy/dt)/(dx/dt). / 参数曲线及其行进方向，并在一点处画出切线，其斜率为 (dy/dt)/(dx/dt)。">
+<figcaption><span data-lang="en">A parametric curve with its direction of travel and a tangent line at one point, the tangent's slope being the ratio (dy/dt)/(dx/dt).</span><span data-lang="zh">参数曲线及其行进方向，并在一点处画出切线，其斜率为 (dy/dt)/(dx/dt)。</span></figcaption>
+</figure>
 
   <div class="concept-box">
     <strong style="color: var(--accent);"><span data-lang="en">Parametric Equations</span><span data-lang="zh">参数方程</span></strong>
@@ -1151,10 +1165,31 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="zh">前提是 $\frac{dx}{dt} \neq 0$</p>
   </div>
 
+  <h3><span data-lang="en">Why the Slope Is a Ratio of Rates</span><span data-lang="zh">为什么斜率是两个变化率之比</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the parametric slope</span><span data-lang="zh">第一性原理：参数曲线的斜率</span></div>
+    <p data-lang="en">Start from the slope of a chord, exactly as in Unit 2, and let the chord shrink to the tangent line.</p>
+    <p data-lang="zh">与第 2 单元一样，从割线（弦）的斜率出发，再让弦缩短成切线。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>The points at $t_0$ and $t_0 + h$ are $(x(t_0), y(t_0))$ and $(x(t_0 + h), y(t_0 + h))$. The chord joining them has slope $\frac{y(t_0 + h) - y(t_0)}{x(t_0 + h) - x(t_0)}$.</li>
+      <li>Divide the top and the bottom by $h$: the slope becomes $\frac{\left[y(t_0 + h) - y(t_0)\right]/h}{\left[x(t_0 + h) - x(t_0)\right]/h}$.</li>
+      <li>As $h \to 0$, the top tends to $\frac{dy}{dt}$ and the bottom tends to $\frac{dx}{dt}$, both at $t_0$.</li>
+      <li>If $\frac{dx}{dt} \neq 0$ at $t_0$, the limit of a quotient is the quotient of the limits, so the chord slopes tend to $\frac{dy/dt}{dx/dt}$: that is $\frac{dy}{dx}$ at $t_0$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>$t_0$ 与 $t_0 + h$ 对应的点为 $(x(t_0), y(t_0))$ 与 $(x(t_0 + h), y(t_0 + h))$。连接它们的弦的斜率为 $\frac{y(t_0 + h) - y(t_0)}{x(t_0 + h) - x(t_0)}$。</li>
+      <li>分子分母同除以 $h$：斜率变为 $\frac{\left[y(t_0 + h) - y(t_0)\right]/h}{\left[x(t_0 + h) - x(t_0)\right]/h}$。</li>
+      <li>当 $h \to 0$ 时，分子趋于 $\frac{dy}{dt}$，分母趋于 $\frac{dx}{dt}$（都在 $t_0$ 处取值）。</li>
+      <li>若 $t_0$ 处 $\frac{dx}{dt} \neq 0$，商的极限等于极限的商，所以弦的斜率趋于 $\frac{dy/dt}{dx/dt}$：这就是 $t_0$ 处的 $\frac{dy}{dx}$。</li>
+    </ol>
+    <p data-lang="en">The same result is the chain rule $\frac{dy}{dt} = \frac{dy}{dx}\cdot\frac{dx}{dt}$ solved for $\frac{dy}{dx}$. The condition $\frac{dx}{dt} \neq 0$ is what allows the division: in the first worked example below ($x = t^2 + 1$, $y = t^3 - 3t$), at $t = 2$ the chord slopes tend to $\frac{9}{4}$.</p>
+    <p data-lang="zh">同一结果也可以看成把链式法则 $\frac{dy}{dt} = \frac{dy}{dx}\cdot\frac{dx}{dt}$ 解出 $\frac{dy}{dx}$。条件 $\frac{dx}{dt} \neq 0$ 正是允许做除法的前提：在下面的第一个例题中（$x = t^2 + 1$，$y = t^3 - 3t$），$t = 2$ 处弦的斜率趋于 $\frac{9}{4}$。</p>
+  </div>
+
   <div class="concept-box red">
     <strong style="color: var(--red);"><span data-lang="en">Common Exam Trap</span><span data-lang="zh">常见考试陷阱</span></strong>
-    <span data-lang="en">Students often compute $\frac{dy}{dt}$ or $\frac{dx}{dt}$ alone and forget to divide. The slope of the tangent is the <em>ratio</em> $\frac{dy}{dx}$, not either derivative alone.</span>
-    <span data-lang="zh">学生常常只算出 $\frac{dy}{dt}$ 或 $\frac{dx}{dt}$，却忘了相除。切线斜率是<em>比值</em> $\frac{dy}{dx}$，而不是其中任何一个导数本身。</span>
+    <span data-lang="en">A tempting slip is to compute $\frac{dy}{dt}$ or $\frac{dx}{dt}$ alone and forget to divide. The slope of the tangent is the <em>ratio</em> $\frac{dy}{dx}$, not either derivative alone.</span>
+    <span data-lang="zh">一个容易犯的错误是只算出 $\frac{dy}{dt}$ 或 $\frac{dx}{dt}$，却忘了相除。切线斜率是<em>比值</em> $\frac{dy}{dx}$，而不是其中任何一个导数本身。</span>
   </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example: Slope of a Parametric Curve at a Point</span><span data-lang="zh">例题：参数曲线在某点的斜率</span></summary>
@@ -1202,8 +1237,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
        <span data-lang="en">Check $dy/dt$: at $t=1$ it is $2\ne 0$; at $t=-1$ it is $-2\ne 0$. Both valid.</span><span data-lang="zh">检验 $dy/dt$：$t=1$ 时为 $2\ne 0$；$t=-1$ 时为 $-2\ne 0$。均有效。</span></div>
       <div class="example-step example-result"><span data-lang="en">Horizontal tangent at $t=0$; vertical tangents at $t=1$ and $t=-1$.</span><span data-lang="zh">$t=0$ 处水平切线；$t=1$ 与 $t=-1$ 处垂直切线。</span></div>
     </div>
-    <p class="example-note" data-lang="en">The check step is not optional: if $dy/dt$ and $dx/dt$ were <em>both</em> zero at the same $t$, the curve would have a cusp or a discontinuity there instead of a genuine tangent, and the point must be examined separately (e.g. with a limit of the slope).</p>
-    <p class="example-note" data-lang="zh">检验步骤并非可有可无：若某个 $t$ 处 $dy/dt$ 与 $dx/dt$ <em>同时</em>为零，则曲线在该处可能出现尖点或不连续，而非真正的切线，需要单独分析（例如用斜率的极限）。</p>
+    <p class="example-note" data-lang="en">The check step is not optional: if $dy/dt$ and $dx/dt$ were <em>both</em> zero at the same $t$, the quotient would be $\frac{0}{0}$ and would say nothing. The curve might have a cusp or a corner there, or still a genuine tangent ($x = t^3$, $y = t^6$ is the smooth parabola $y = x^2$, yet both derivatives are $0$ at $t = 0$), so the point must be examined separately (e.g. with a limit of the slope).</p>
+    <p class="example-note" data-lang="zh">检验步骤并非可有可无：若某个 $t$ 处 $dy/dt$ 与 $dx/dt$ <em>同时</em>为零，商式为 $\frac{0}{0}$，什么也说明不了。曲线在该处可能有尖点或拐角，也可能仍有真正的切线（$x = t^3$，$y = t^6$ 就是光滑的抛物线 $y = x^2$，但在 $t = 0$ 处两个导数都为 $0$），所以该点需要单独分析（例如用斜率的极限）。</p>
   </div>
   </details>
 
@@ -1307,13 +1342,21 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">Write an equation of the tangent line to $x = t^3$, $y = t^2 - 4t$ at $t = 1$.</span><span data-lang="zh">写出 $x = t^3$，$y = t^2 - 4t$ 在 $t = 1$ 处的切线方程。</span></summary>
       <div class="sg-a"><p data-lang="en">$\frac{dx}{dt} = 3t^2 = 3$ and $\frac{dy}{dt} = 2t - 4 = -2$ at $t = 1$, so the slope is $-\frac{2}{3}$. The point is $(1, 1 - 4) = (1, -3)$. Tangent line: $y + 3 = -\frac{2}{3}(x - 1)$.</p><p data-lang="zh">$t = 1$ 时 $\frac{dx}{dt} = 3t^2 = 3$，$\frac{dy}{dt} = 2t - 4 = -2$，所以斜率为 $-\frac{2}{3}$。点为 $(1, 1 - 4) = (1, -3)$。切线：$y + 3 = -\frac{2}{3}(x - 1)$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">For $x = t^2 + 1$, $y = t^3 - 3t$, plot the points for $t = -2, -1, 0, 1, 2$. What does the parameter $t$ tell you about these points?</span><span data-lang="zh">对 $x = t^2 + 1$，$y = t^3 - 3t$，描出 $t = -2, -1, 0, 1, 2$ 对应的点。参数 $t$ 告诉了你这些点的什么信息？</span></summary>
+      <div class="sg-a"><p data-lang="en">The points are $(5, -2)$, $(2, 2)$, $(1, 0)$, $(2, -2)$ and $(5, 2)$, in that order. The parameter is not plotted on either axis: it labels each point and fixes the order in which the curve passes through them (Figure 1).</p><p data-lang="zh">这些点依次为 $(5, -2)$、$(2, 2)$、$(1, 0)$、$(2, -2)$、$(5, 2)$。参数不画在任何一条坐标轴上：它给每个点贴上标签，并决定曲线经过这些点的先后顺序（图 1）。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">For the same curve, explain in which direction it is traced as $t$ increases from $-2$ to $2$, using the signs of $\frac{dx}{dt}$ and $\frac{dy}{dt}$.</span><span data-lang="zh">对同一条曲线，利用 $\frac{dx}{dt}$ 与 $\frac{dy}{dt}$ 的符号，解释 $t$ 从 $-2$ 增大到 $2$ 时曲线被描出的方向。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\frac{dx}{dt} = 2t$ is negative for $t &lt; 0$ and positive for $t &gt; 0$, so the point moves left until $t = 0$ (at $x = 1$) and then moves right. $\frac{dy}{dt} = 3t^2 - 3$ is positive for $|t| &gt; 1$ and negative for $|t| &lt; 1$, so the point rises, falls between $t = -1$ and $t = 1$, then rises again. It starts at $(5, -2)$ and ends at $(5, 2)$.</p><p data-lang="zh">$\frac{dx}{dt} = 2t$ 在 $t &lt; 0$ 时为负、在 $t &gt; 0$ 时为正，所以点先向左运动到 $t = 0$（此时 $x = 1$），再向右运动。$\frac{dy}{dt} = 3t^2 - 3$ 在 $|t| &gt; 1$ 时为正、在 $|t| &lt; 1$ 时为负，所以点先上升，在 $t = -1$ 与 $t = 1$ 之间下降，然后再上升。它从 $(5, -2)$ 出发，到 $(5, 2)$ 结束。</p></div>
+    </details>
   </div>
 </section>
 
 <hr class="sep">
 
 <section class="section" id="s9-2">
-  <div class="section-label">Topic 9.2</div>
+  <div class="section-label"><span data-lang="en">Topic 9.2 · BC only</span><span data-lang="zh">主题 9.2 · 仅 BC</span></div>
   <h2 data-lang="en">Second Derivatives of Parametric Equations</h2>
   <h2 data-lang="zh">参数方程的二阶导数（<code>second derivative</code>）</h2>
 
@@ -1332,9 +1375,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </div>
 
   <div class="concept-box red">
-    <strong style="color: var(--red);"><span data-lang="en">Biggest Exam Trap in Unit 9</span><span data-lang="zh">单元 9 最大陷阱</span></strong>
-    <span data-lang="en">Students often compute $\frac{d^2y}{dt^2} \div \frac{d^2x}{dt^2}$. This is <strong>WRONG</strong>. You must first find $\frac{dy}{dx}$ as a function of $t$, differentiate <em>that</em> with respect to $t$, then divide by $\frac{dx}{dt}$.</span>
-    <span data-lang="zh">学生常常去算 $\frac{d^2y}{dt^2} \div \frac{d^2x}{dt^2}$，这是<strong>错误</strong>的。正确做法是先把 $\frac{dy}{dx}$ 写成关于 $t$ 的函数，再对<em>它</em>关于 $t$ 求导，最后除以 $\frac{dx}{dt}$。</span>
+    <strong style="color: var(--red);"><span data-lang="en">Exam Trap: Dividing Second Derivatives</span><span data-lang="zh">考试陷阱：两个二阶导数相除</span></strong>
+    <span data-lang="en">A tempting shortcut is to compute $\frac{d^2y}{dt^2} \div \frac{d^2x}{dt^2}$. This is <strong>WRONG</strong>. You must first find $\frac{dy}{dx}$ as a function of $t$, differentiate <em>that</em> with respect to $t$, then divide by $\frac{dx}{dt}$.</span>
+    <span data-lang="zh">一个诱人的捷径是去算 $\frac{d^2y}{dt^2} \div \frac{d^2x}{dt^2}$，这是<strong>错误</strong>的。正确做法是先把 $\frac{dy}{dx}$ 写成关于 $t$ 的函数，再对<em>它</em>关于 $t$ 求导，最后除以 $\frac{dx}{dt}$。</span>
+  </div>
+
+  <h3><span data-lang="en">Why the Formula Divides by the First Derivative</span><span data-lang="zh">为什么公式除以的是一阶导数</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the parametric second derivative</span><span data-lang="zh">第一性原理：参数曲线的二阶导数</span></div>
+    <ol class="sg-steps" data-lang="en">
+      <li>$\frac{d^2y}{dx^2}$ means the derivative of the slope $\frac{dy}{dx}$ with respect to $x$. On a parametric curve the slope is itself a function of $t$: call it $m(t) = \frac{dy}{dx}$.</li>
+      <li>The chord argument of Topic 9.1 works for any differentiable quantity that depends on $t$, not only for $y$: its rate with respect to $x$ is its rate with respect to $t$ divided by $\frac{dx}{dt}$ (where $\frac{dx}{dt} \neq 0$).</li>
+      <li>Apply that to $m$: $\frac{d^2y}{dx^2} = \frac{dm}{dx} = \frac{dm/dt}{dx/dt} = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{\frac{dx}{dt}}$. The denominator is the first derivative $\frac{dx}{dt}$, because it converts a rate in $t$ into a rate in $x$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>$\frac{d^2y}{dx^2}$ 指斜率 $\frac{dy}{dx}$ 关于 $x$ 的导数。在参数曲线上，斜率本身是 $t$ 的函数：记作 $m(t) = \frac{dy}{dx}$。</li>
+      <li>主题 9.1 的弦斜率论证不只适用于 $y$，对任何依赖于 $t$ 的可导量都成立：它关于 $x$ 的变化率等于它关于 $t$ 的变化率除以 $\frac{dx}{dt}$（要求 $\frac{dx}{dt} \neq 0$）。</li>
+      <li>把这一点用于 $m$：$\frac{d^2y}{dx^2} = \frac{dm}{dx} = \frac{dm/dt}{dx/dt} = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{\frac{dx}{dt}}$。分母是一阶导数 $\frac{dx}{dt}$，因为它把关于 $t$ 的变化率换成关于 $x$ 的变化率。</li>
+    </ol>
+    <p data-lang="en">Test the shortcut $\frac{d^2y}{dt^2} \div \frac{d^2x}{dt^2}$ on $x = t^2$, $y = t^4$. Here $y = x^2$ for every $t$, so the true answer is $\frac{d^2y}{dx^2} = 2$ everywhere.</p>
+    <p data-lang="zh">用 $x = t^2$，$y = t^4$ 检验捷径 $\frac{d^2y}{dt^2} \div \frac{d^2x}{dt^2}$。这里对每个 $t$ 都有 $y = x^2$，所以正确答案处处是 $\frac{d^2y}{dx^2} = 2$。</p>
+    <p data-lang="en">The formula gives it: $m = \frac{4t^3}{2t} = 2t^2$ for $t \neq 0$, then $\frac{dm}{dt} = 4t$, and $\frac{4t}{2t} = 2$. The shortcut gives $\frac{12t^2}{2} = 6t^2$, which is $6$ at $t = 1$: wrong.</p>
+    <p data-lang="zh">公式给出正确结果：当 $t \neq 0$ 时 $m = \frac{4t^3}{2t} = 2t^2$，于是 $\frac{dm}{dt} = 4t$，而 $\frac{4t}{2t} = 2$。捷径给出 $\frac{12t^2}{2} = 6t^2$，在 $t = 1$ 处为 $6$：错误。</p>
   </div>
 
   <h3 data-lang="en">Step-by-Step Process</h3>
@@ -1390,7 +1452,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </details>
 
   <div class="concept-box green">
-    <strong style="color: var(--green);"><span data-lang="en">Reading Concavity from the Sign of d²y/dx²</span><span data-lang="zh">从 d²y/dx² 的符号判断凹凸性</span></strong>
+    <strong style="color: var(--green);"><span data-lang="en">Reading Concavity from the Sign of the Second Derivative</span><span data-lang="zh">从二阶导数的符号判断凹凸性</span></strong>
     <span data-lang="en">Exactly as with ordinary functions, a positive second derivative means the curve is concave up at that value of $t$ (it bends upward, like a cup), and a negative second derivative means concave down (it bends downward, like a frown). The parameter $t$ never appears directly in this interpretation: you're still reading the graph of $y$ against $x$, just computed through an intermediate variable. When a question asks you to justify concavity, give exactly this sign argument, not a description of the curve's shape from a picture.</span>
     <span data-lang="zh">与普通函数完全一样，二阶导数为正说明曲线在该 $t$ 值处凹向上（像杯子一样向上弯曲），为负说明凹向下（像皱眉一样向下弯曲）。参数 $t$ 在这个解读中并不直接出现：你仍然是在读 $y$ 关于 $x$ 的图像，只是通过一个中间变量计算得到。当题目要求说明凹凸性时，给出的应当正是这种符号论证，而不是凭图像描述曲线形状。</span>
   </div>
@@ -1419,22 +1481,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <hr class="sep">
 
 <section class="section" id="s9-3">
-  <div class="section-label">Topic 9.3</div>
+  <div class="section-label"><span data-lang="en">Topic 9.3 · BC only</span><span data-lang="zh">主题 9.3 · 仅 BC</span></div>
   <h2 data-lang="en">Finding Arc Lengths of Parametric Curves</h2>
+  <h2 data-lang="zh">参数曲线的弧长（<code>arc length</code>）</h2>
 <!-- dingrui:fig calc9-parametric-arc-length -->
 <figure class="dr-fig" id="fig-calc9-parametric-arc-length">
 <style>
   #fig-calc9-parametric-arc-length img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc9-parametric-arc-length .dr-fig-dark { display: none; }
+  #fig-calc9-parametric-arc-length .dr-fig-dark, #fig-calc9-parametric-arc-length .dr-fig-light-zh, #fig-calc9-parametric-arc-length .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc9-parametric-arc-length .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc9-parametric-arc-length .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc9-parametric-arc-length .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc9-parametric-arc-length .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-parametric-arc-length .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-parametric-arc-length .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-parametric-arc-length .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-parametric-arc-length_light.png" alt="A parametric curve broken into small chords, each contributing sqrt((dx/dt)^2 + (dy/dt)^2) dt to the arc length. / 参数曲线分成若干小弦段，每段对弧长的贡献为 sqrt((dx/dt)² + (dy/dt)²) dt。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-parametric-arc-length_dark.png" alt="A parametric curve broken into small chords, each contributing sqrt((dx/dt)^2 + (dy/dt)^2) dt to the arc length. / 参数曲线分成若干小弦段，每段对弧长的贡献为 sqrt((dx/dt)² + (dy/dt)²) dt。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-parametric-arc-length_light_zh.png" alt="A parametric curve broken into small chords, each contributing sqrt((dx/dt)^2 + (dy/dt)^2) dt to the arc length. / 参数曲线分成若干小弦段，每段对弧长的贡献为 sqrt((dx/dt)² + (dy/dt)²) dt。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-parametric-arc-length_dark_zh.png" alt="A parametric curve broken into small chords, each contributing sqrt((dx/dt)^2 + (dy/dt)^2) dt to the arc length. / 参数曲线分成若干小弦段，每段对弧长的贡献为 sqrt((dx/dt)² + (dy/dt)²) dt。">
 <figcaption><span data-lang="en">A parametric curve broken into small chords, each contributing sqrt((dx/dt)^2 + (dy/dt)^2) dt to the arc length.</span><span data-lang="zh">参数曲线分成若干小弦段，每段对弧长的贡献为 sqrt((dx/dt)² + (dy/dt)²) dt。</span></figcaption>
 </figure>
-
-  <h2 data-lang="zh">参数曲线的弧长（<code>arc length</code>）</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -1444,13 +1512,33 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Arc Length (Parametric)</span><span data-lang="zh">弧长（参数方程）</span></div>
-    $$ L = \int_{a}^{b} \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2} dt $$
+    $$ L = \int_{a}^{b} \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\, dt $$
   </div>
+
+  <h3><span data-lang="en">Where the Formula Comes From</span><span data-lang="zh">公式从何而来</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: arc length from Pythagoras</span><span data-lang="zh">第一性原理：由勾股定理得到弧长</span></div>
+    <ol class="sg-steps" data-lang="en">
+      <li>Split $[a, b]$ into small steps of size $\Delta t$. Over one step the point moves $\Delta x$ horizontally and $\Delta y$ vertically.</li>
+      <li>By Pythagoras, the straight chord joining the start and end of the step has length $\sqrt{(\Delta x)^2 + (\Delta y)^2}$.</li>
+      <li>For a small step, local linearity gives $\Delta x \approx \frac{dx}{dt}\,\Delta t$ and $\Delta y \approx \frac{dy}{dt}\,\Delta t$, so the chord is about $\sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,\Delta t$.</li>
+      <li>Adding the chords gives a Riemann sum. As $\Delta t \to 0$ the chords hug the curve, and the sum becomes the integral $L$ in the box above.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>把 $[a, b]$ 分成步长为 $\Delta t$ 的小段。在一小段上，点水平移动 $\Delta x$，竖直移动 $\Delta y$。</li>
+      <li>由勾股定理，连接这一小段起点与终点的弦长为 $\sqrt{(\Delta x)^2 + (\Delta y)^2}$。</li>
+      <li>步长很小时，由局部线性近似 $\Delta x \approx \frac{dx}{dt}\,\Delta t$，$\Delta y \approx \frac{dy}{dt}\,\Delta t$，所以弦长约为 $\sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,\Delta t$。</li>
+      <li>把这些弦长相加得到一个黎曼和（<code>Riemann sum</code>）。当 $\Delta t \to 0$ 时，弦紧贴曲线，和式变成上面公式框中的积分 $L$。</li>
+    </ol>
+    <p data-lang="en">The factor in front of $\Delta t$ is distance per unit of $t$: it is the speed of the moving point. That is why the integrand is the speed, and why the integral measures the distance the point travels.</p>
+    <p data-lang="zh">$\Delta t$ 前面的因子是每单位 $t$ 走过的距离：它就是动点的速率（<code>speed</code>）。这就是被积函数为速率的原因，也是这个积分度量动点所走路程的原因。</p>
+  </div>
+
 
   <div class="concept-box">
     <strong style="color: var(--accent);"><span data-lang="en">Key Idea</span><span data-lang="zh">核心思想</span></strong>
-    <span data-lang="en">The integrand $\sqrt{(x'(t))^2 + (y'(t))^2}$ represents the <strong>speed</strong> of the particle at time $t$. Integrating speed over time gives the total distance (arc length).</span>
-    <span data-lang="zh">被积函数 $\sqrt{(x'(t))^2 + (y'(t))^2}$ 表示质点在时间 $t$ 处的<strong>速率</strong>（<code>speed</code>）。对速率沿时间积分，得到的就是总路程（即弧长）。</span>
+    <span data-lang="en">The integrand $\sqrt{(x'(t))^2 + (y'(t))^2}$ represents the <strong>speed</strong> of the particle at time $t$. Integrating speed over time gives the total distance traveled, which is the arc length when no part of the curve is retraced.</span>
+    <span data-lang="zh">被积函数 $\sqrt{(x'(t))^2 + (y'(t))^2}$ 表示质点在时间 $t$ 处的<strong>速率</strong>（<code>speed</code>）。对速率沿时间积分，得到的就是总路程；当曲线没有任何部分被重复经过时，它就是弧长。</span>
   </div>
 
   <div class="concept-box orange">
@@ -1504,10 +1592,31 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         $$L=\int_0^2 2t\sqrt{1+t^2}\,dt=\int_1^5\sqrt{u}\,du=\left[\tfrac23u^{3/2}\right]_1^5=\tfrac23\left(5\sqrt5-1\right)\approx 6.79$$
       </div>
     </div>
-    <p class="example-note" data-lang="en">Unlike the straight-line example above, this integrand does not simplify to a constant. Most arc-length integrals have no elementary antiderivative and are evaluated numerically on a calculator, but recognizing the $u$-substitution here (when it is available) turns a calculator problem into an exact closed form, which is worth checking for before reaching for technology.</p>
-    <p class="example-note" data-lang="zh">与上面的直线例子不同，此被积函数不能化简为常数。大多数弧长积分没有初等原函数，需用计算器数值求值，但若能识别出此处可用的 $u$ 替换，就能把计算器题变为精确的闭式解，值得在诉诸计算器前先检查一下。</p>
+    <p class="example-note" data-lang="en">Unlike the straight-line example above, this integrand does not simplify to a constant. Many arc-length integrals have no elementary antiderivative and are evaluated numerically on a calculator, but recognizing the $u$-substitution here (when it is available) turns a calculator problem into an exact closed form, which is worth checking for before reaching for technology.</p>
+    <p class="example-note" data-lang="zh">与上面的直线例子不同，此被积函数不能化简为常数。许多弧长积分没有初等原函数，需用计算器数值求值，但若能识别出此处可用的 $u$ 替换，就能把计算器题变为精确的闭式解，值得在诉诸计算器前先检查一下。</p>
   </div>
   </details>
+
+  <h3><span data-lang="en">When the Curve Is Traced More Than Once</span><span data-lang="zh">曲线被描不止一次时</span></h3>
+  <p data-lang="en">The integral adds up the distance the moving point travels. It does not know whether the point is visiting new places. If the $t$-interval makes the point go over part of the curve again, that part is counted again.</p>
+  <p data-lang="zh">这个积分累加的是动点走过的路程，它并不知道动点到达的是不是新的位置。若在所取的 $t$ 区间上动点把曲线的某一段又走了一遍，这一段就会被再算一次。</p>
+  <p data-lang="en">Example: for $x = \cos t$, $y = \sin t$ the speed is $\sqrt{\sin^2 t + \cos^2 t} = 1$, so $\int_0^{4\pi} 1\,dt = 4\pi$. The point goes round the unit circle twice, but the circle itself has length $2\pi$.</p>
+  <p data-lang="zh">例：对 $x = \cos t$，$y = \sin t$，速率为 $\sqrt{\sin^2 t + \cos^2 t} = 1$，所以 $\int_0^{4\pi} 1\,dt = 4\pi$。动点绕单位圆走了两圈，而圆本身的长度是 $2\pi$。</p>
+  <p data-lang="en">So for the length of the curve itself, choose a $t$-interval on which the curve is traced exactly once. For the distance a particle travels, keep the whole time interval, repeats included.</p>
+  <p data-lang="zh">所以，求曲线本身的长度时，要选一个曲线恰好被描一次的 $t$ 区间；求质点走过的路程时，则保留整个时间区间，重复的部分也要算进去。</p>
+
+  <h3><span data-lang="en">The First Algebraic Curve to Be Rectified</span><span data-lang="zh">第一条被求出弧长的代数曲线</span></h3>
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: Neile and the semicubical parabola</span><span data-lang="zh">历史：尼尔与半立方抛物线</span></div>
+    <p data-lang="en">The curve in the last worked example, $x = t^2$, $y = \tfrac23 t^3$, satisfies $y^2 = \tfrac49 x^3$. A curve of this kind is called a semicubical parabola, and it has a place in history.</p>
+    <p data-lang="zh">上一个例题中的曲线 $x = t^2$，$y = \tfrac23 t^3$ 满足 $y^2 = \tfrac49 x^3$。这类曲线叫作半立方抛物线（<code>semicubical parabola</code>），它在数学史上有一席之地。</p>
+    <p data-lang="en">According to the MacTutor History of Mathematics archive, in 1657 William Neile, a young student at Wadham College, Oxford, found the rectification of the semicubical parabola (its arc length). MacTutor calls him the first person to find the arc length of an algebraic curve; his work appeared in John Wallis's <em>De Cycloide</em> in 1659.</p>
+    <p data-lang="zh">据 <code>MacTutor</code> 数学史档案，1657 年，牛津大学瓦德姆学院的年轻学生威廉·尼尔（<code>William Neile</code>）求出了半立方抛物线的求长（<code>rectification</code>），即它的弧长。<code>MacTutor</code> 称他是第一个求出代数曲线弧长的人；他的成果于 1659 年发表在约翰·沃利斯（<code>John Wallis</code>）的 <code>De Cycloide</code> 中。</p>
+    <p data-lang="en">MacTutor also reports that at about the same time Hendrick van Heuraet in the Netherlands arrived independently at a general method of rectification, and that in 1659 Fermat rectified both the semicubical parabola and the cycloid.</p>
+    <p data-lang="zh"><code>MacTutor</code> 还记载，大约同一时期，荷兰的亨德里克·范·赫拉特（<code>Hendrick van Heuraet</code>）独立得到了一般的求长方法；1659 年，费马（<code>Fermat</code>）也求出了半立方抛物线与摆线的长度。</p>
+    <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Neile/" target="_blank" rel="noopener"><span data-lang="en">MacTutor: William Neile</span><span data-lang="zh"><code>MacTutor</code>：威廉·尼尔传记</span></a></p>
+  </div>
+
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
     <p data-lang="en">Keep everything in $t$: the integrand uses $\frac{dx}{dt}$ and $\frac{dy}{dt}$, and the limits are $t$-values, not $x$-values. Write the full integral before pressing calculator keys, so a reader can check the setup separately from the number.</p>
@@ -1517,7 +1626,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
       <summary><span data-lang="en">What does the integrand $\sqrt{(x'(t))^2 + (y'(t))^2}$ represent physically?</span><span data-lang="zh">被积函数 $\sqrt{(x'(t))^2 + (y'(t))^2}$ 的物理意义是什么？</span></summary>
-      <div class="sg-a"><p data-lang="en">It is the speed of a particle whose position at time $t$ is $(x(t), y(t))$: the magnitude of the velocity vector. Integrating speed over time gives distance travelled along the path, which is the arc length.</p><p data-lang="zh">它是位置为 $(x(t), y(t))$ 的质点在时间 $t$ 的速率，即速度向量的模。速率对时间积分得到沿路径走过的路程，也就是弧长。</p></div>
+      <div class="sg-a"><p data-lang="en">It is the speed of a particle whose position at time $t$ is $(x(t), y(t))$: the magnitude of the velocity vector. Integrating speed over time gives distance travelled along the path, which is the arc length when no part of the curve is retraced.</p><p data-lang="zh">它是位置为 $(x(t), y(t))$ 的质点在时间 $t$ 的速率，即速度向量的模。速率对时间积分得到沿路径走过的路程；当曲线没有任何部分被重复经过时，它就是弧长。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">Find the exact length of $x = 1 + 3t^2$, $y = 4 + 2t^3$ for $0 \le t \le 1$.</span><span data-lang="zh">求 $x = 1 + 3t^2$，$y = 4 + 2t^3$ 在 $0 \le t \le 1$ 上的精确长度。</span></summary>
@@ -1527,28 +1636,38 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">Set up (do not evaluate by hand) the length of $x = t^2$, $y = \sin t$ for $0 \le t \le \pi$.</span><span data-lang="zh">列出（不必手算）$x = t^2$，$y = \sin t$ 在 $0 \le t \le \pi$ 上的长度。</span></summary>
       <div class="sg-a"><p data-lang="en">$L = \int_0^{\pi} \sqrt{4t^2 + \cos^2 t}\,dt$. This has no elementary antiderivative; a calculator gives $L \approx 10.354$.</p><p data-lang="zh">$L = \int_0^{\pi} \sqrt{4t^2 + \cos^2 t}\,dt$。它没有初等原函数；用计算器得 $L \approx 10.354$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Evaluate $\int_0^{2\pi} \sqrt{(x'(t))^2 + (y'(t))^2}\,dt$ for $x = 3\cos(2t)$, $y = 3\sin(2t)$. Explain why the answer is not the circumference of the circle.</span><span data-lang="zh">对 $x = 3\cos(2t)$，$y = 3\sin(2t)$ 计算 $\int_0^{2\pi} \sqrt{(x'(t))^2 + (y'(t))^2}\,dt$。解释为什么结果不是圆的周长。</span></summary>
+      <div class="sg-a"><p data-lang="en">$x' = -6\sin(2t)$ and $y' = 6\cos(2t)$, so the speed is $6$ and the integral is $6 \cdot 2\pi = 12\pi$. The circle has radius $3$ and circumference $6\pi$, but the point goes round it once for every $\pi$ units of $t$, so on $[0, 2\pi]$ it is traced twice and its length is counted twice. The circle's own length comes from $[0, \pi]$.</p><p data-lang="zh">$x' = -6\sin(2t)$，$y' = 6\cos(2t)$，所以速率为 $6$，积分为 $6 \cdot 2\pi = 12\pi$。这个圆半径为 $3$，周长为 $6\pi$，但 $t$ 每增加 $\pi$ 动点就绕圆一圈，所以在 $[0, 2\pi]$ 上圆被描了两次，长度也被算了两次。圆本身的长度应在 $[0, \pi]$ 上计算。</p></div>
+    </details>
   </div>
 </section>
 
 <hr class="sep">
 
 <section class="section" id="s9-4">
-  <div class="section-label">Topic 9.4</div>
+  <div class="section-label"><span data-lang="en">Topic 9.4 · BC only</span><span data-lang="zh">主题 9.4 · 仅 BC</span></div>
   <h2 data-lang="en">Defining and Differentiating Vector-Valued Functions</h2>
+  <h2 data-lang="zh">向量值函数（<code>vector-valued function</code>）的定义与求导</h2>
 <!-- dingrui:fig calc9-vector-motion-components -->
 <figure class="dr-fig" id="fig-calc9-vector-motion-components">
 <style>
   #fig-calc9-vector-motion-components img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc9-vector-motion-components .dr-fig-dark { display: none; }
+  #fig-calc9-vector-motion-components .dr-fig-dark, #fig-calc9-vector-motion-components .dr-fig-light-zh, #fig-calc9-vector-motion-components .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc9-vector-motion-components .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc9-vector-motion-components .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc9-vector-motion-components .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc9-vector-motion-components .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-vector-motion-components .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-vector-motion-components .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-vector-motion-components .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-vector-motion-components_light.png" alt="A plane trajectory with the position vector r(t) and the velocity vector r&#x27;(t) at one point, the velocity shown with its x- and y-components. / 平面轨迹上某一点的位置向量 r(t) 与速度向量 r&#x27;(t)，并画出速度的 x、y 分量。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-vector-motion-components_dark.png" alt="A plane trajectory with the position vector r(t) and the velocity vector r&#x27;(t) at one point, the velocity shown with its x- and y-components. / 平面轨迹上某一点的位置向量 r(t) 与速度向量 r&#x27;(t)，并画出速度的 x、y 分量。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-vector-motion-components_light_zh.png" alt="A plane trajectory with the position vector r(t) and the velocity vector r&#x27;(t) at one point, the velocity shown with its x- and y-components. / 平面轨迹上某一点的位置向量 r(t) 与速度向量 r&#x27;(t)，并画出速度的 x、y 分量。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-vector-motion-components_dark_zh.png" alt="A plane trajectory with the position vector r(t) and the velocity vector r&#x27;(t) at one point, the velocity shown with its x- and y-components. / 平面轨迹上某一点的位置向量 r(t) 与速度向量 r&#x27;(t)，并画出速度的 x、y 分量。">
 <figcaption><span data-lang="en">A plane trajectory with the position vector r(t) and the velocity vector r'(t) at one point, the velocity shown with its x- and y-components.</span><span data-lang="zh">平面轨迹上某一点的位置向量 r(t) 与速度向量 r'(t)，并画出速度的 x、y 分量。</span></figcaption>
 </figure>
-
-  <h2 data-lang="zh">向量值函数（<code>vector-valued function</code>）的定义与求导</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -1570,8 +1689,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     $$ \mathbf{r}'(t) = \langle x'(t), y'(t) \rangle $$
   </div>
 
-  <p data-lang="en">The derivative $\mathbf{r}'(t)$ gives the <strong>velocity vector</strong> $\mathbf{v}(t)$. Its direction is tangent to the curve at that point.</p>
-  <p data-lang="zh">导数 $\mathbf{r}'(t)$ 即为<strong>速度向量（<code>velocity vector</code>）</strong> $\mathbf{v}(t)$。它的方向（<code>direction</code>）与曲线在该点处的切线相切。</p>
+  <p data-lang="en">The derivative $\mathbf{r}'(t)$ gives the <strong>velocity vector</strong> $\mathbf{v}(t)$. When $\mathbf{v}(t) \neq \mathbf{0}$, it points along the tangent line to the curve at that point, in the direction of motion.</p>
+  <p data-lang="zh">导数 $\mathbf{r}'(t)$ 即为<strong>速度向量（<code>velocity vector</code>）</strong> $\mathbf{v}(t)$。当 $\mathbf{v}(t) \neq \mathbf{0}$ 时，它沿曲线在该点处的切线方向（<code>direction</code>），并指向运动方向。</p>
 
   <div class="concept-box green">
     <strong style="color: var(--green);"><span data-lang="en">Connection</span><span data-lang="zh">联系</span></strong>
@@ -1632,13 +1751,21 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">For $\mathbf r(t) = \langle \sin(2t),\ e^t\rangle$, find $\mathbf v(0)$, $\mathbf a(0)$ and the slope $\frac{dy}{dx}$ of the path at $t = 0$.</span><span data-lang="zh">对 $\mathbf r(t) = \langle \sin(2t),\ e^t\rangle$，求 $\mathbf v(0)$、$\mathbf a(0)$ 以及路径在 $t = 0$ 处的斜率 $\frac{dy}{dx}$。</span></summary>
       <div class="sg-a"><p data-lang="en">$\mathbf v(t) = \langle 2\cos(2t), e^t\rangle$, so $\mathbf v(0) = \langle 2, 1\rangle$. $\mathbf a(t) = \langle -4\sin(2t), e^t\rangle$, so $\mathbf a(0) = \langle 0, 1\rangle$. Slope $= \frac{y'(0)}{x'(0)} = \frac12$.</p><p data-lang="zh">$\mathbf v(t) = \langle 2\cos(2t), e^t\rangle$，所以 $\mathbf v(0) = \langle 2, 1\rangle$。$\mathbf a(t) = \langle -4\sin(2t), e^t\rangle$，所以 $\mathbf a(0) = \langle 0, 1\rangle$。斜率 $= \frac{y'(0)}{x'(0)} = \frac12$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A particle has position vector $\mathbf r(t) = \langle t^2 - 1,\ 2t + 3\rangle$. What does $\mathbf r(2)$ mean, and where is the particle at $t = 2$?</span><span data-lang="zh">质点的位置向量为 $\mathbf r(t) = \langle t^2 - 1,\ 2t + 3\rangle$。$\mathbf r(2)$ 表示什么？$t = 2$ 时质点在哪里？</span></summary>
+      <div class="sg-a"><p data-lang="en">$\mathbf r(2) = \langle 3, 7\rangle$ is the vector from the origin to the particle at time $t = 2$, so the particle is at the point $(3, 7)$. Its components are the coordinates $x(2)$ and $y(2)$.</p><p data-lang="zh">$\mathbf r(2) = \langle 3, 7\rangle$ 是从原点指向 $t = 2$ 时质点所在位置的向量，所以质点位于点 $(3, 7)$。它的两个分量就是坐标 $x(2)$ 与 $y(2)$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why a nonzero velocity vector $\mathbf v(t_0)$ lies along the tangent line and points in the direction of motion.</span><span data-lang="zh">解释为什么非零的速度向量 $\mathbf v(t_0)$ 沿切线方向，并指向运动方向。</span></summary>
+      <div class="sg-a"><p data-lang="en">The vector $\langle x'(t_0), y'(t_0)\rangle$ has slope $\frac{y'(t_0)}{x'(t_0)}$, which is $\frac{dy}{dx}$ at $t_0$ (Topic 9.1), so it is parallel to the tangent line; if $x'(t_0) = 0$, both are vertical.</p><p data-lang="zh">向量 $\langle x'(t_0), y'(t_0)\rangle$ 的斜率为 $\frac{y'(t_0)}{x'(t_0)}$，这正是 $t_0$ 处的 $\frac{dy}{dx}$（主题 9.1），所以它与切线平行；若 $x'(t_0) = 0$，两者都是竖直的。</p><p data-lang="en">For a small $h &gt; 0$, the change in position is $\mathbf r(t_0 + h) - \mathbf r(t_0) \approx h\,\mathbf v(t_0)$, a positive multiple of $\mathbf v(t_0)$, so the particle moves the way $\mathbf v(t_0)$ points.</p><p data-lang="zh">对很小的 $h &gt; 0$，位置的变化为 $\mathbf r(t_0 + h) - \mathbf r(t_0) \approx h\,\mathbf v(t_0)$，是 $\mathbf v(t_0)$ 的正数倍，所以质点朝 $\mathbf v(t_0)$ 所指的方向运动。</p></div>
+    </details>
   </div>
 </section>
 
 <hr class="sep">
 
 <section class="section" id="s9-5">
-  <div class="section-label">Topic 9.5</div>
+  <div class="section-label"><span data-lang="en">Topic 9.5 · BC only</span><span data-lang="zh">主题 9.5 · 仅 BC</span></div>
   <h2 data-lang="en">Integrating Vector-Valued Functions</h2>
   <h2 data-lang="zh">向量值函数的积分（<code>integral</code>）</h2>
 
@@ -1721,7 +1848,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <hr class="sep">
 
 <section class="section" id="s9-6">
-  <div class="section-label">Topic 9.6</div>
+  <div class="section-label"><span data-lang="en">Topic 9.6 · BC only</span><span data-lang="zh">主题 9.6 · 仅 BC</span></div>
   <h2 data-lang="en">Solving Motion Problems: Parametric &amp; Vector-Valued</h2>
   <h2 data-lang="zh">求解运动问题：参数方程与向量值函数</h2>
 
@@ -1741,15 +1868,15 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <tr><td><strong><span data-lang="en">Speed</span><span data-lang="zh">速率</span></strong></td><td>$|\mathbf{v}(t)| = \sqrt{(x'(t))^2 + (y'(t))^2}$</td></tr>
         <tr><td><strong><span data-lang="en">Acceleration</span><span data-lang="zh">加速度</span></strong></td><td>$\mathbf{a}(t) = \langle x''(t), y''(t) \rangle$</td></tr>
         <tr><td><strong><span data-lang="en">Displacement</span><span data-lang="zh">位移</span></strong></td><td>$\int_{a}^{b} \mathbf{v}(t) dt = \left\langle \int_{a}^{b} x'(t) dt, \int_{a}^{b} y'(t) dt \right\rangle$</td></tr>
-        <tr><td><strong><span data-lang="en">Total Distance</span><span data-lang="zh">总路程</span></strong></td><td>$\int_{a}^{b} |\mathbf{v}(t)| dt \quad$ <span data-lang="en">(Arc Length)</span><span data-lang="zh">（即弧长）</span></td></tr>
+        <tr><td><strong><span data-lang="en">Total Distance</span><span data-lang="zh">总路程</span></strong></td><td>$\int_{a}^{b} |\mathbf{v}(t)| dt \quad$ <span data-lang="en">(the arc length, if no part of the path is retraced)</span><span data-lang="zh">（若路径没有被重复经过的部分，即弧长）</span></td></tr>
       </table>
     </div>
   </div>
 
   <div class="concept-box red">
     <strong style="color: var(--red);"><span data-lang="en">Displacement ≠ Distance</span><span data-lang="zh">位移 ≠ 路程</span></strong>
-    <span data-lang="en"><strong>Displacement</strong> = net change in position (a vector). <strong>Distance</strong> = total path length (always a positive scalar). Integrate the velocity vector for displacement; integrate <em>speed</em> (magnitude of velocity) for distance.</span>
-    <span data-lang="zh"><strong>位移</strong>是位置的净变化（一个向量）；<strong>路程</strong>是总路径长度（一个正的标量）。对速度向量积分得到位移；对<em>速率</em>（速度的模，<code>magnitude</code>）积分得到路程。</span>
+    <span data-lang="en"><strong>Displacement</strong> = net change in position (a vector). <strong>Distance</strong> = total path length (a non-negative scalar). Integrate the velocity vector for displacement; integrate <em>speed</em> (magnitude of velocity) for distance.</span>
+    <span data-lang="zh"><strong>位移</strong>是位置的净变化（一个向量）；<strong>路程</strong>是总路径长度（一个非负的标量）。对速度向量积分得到位移；对<em>速率</em>（速度的模，<code>magnitude</code>）积分得到路程。</span>
   </div>
 
   <div class="concept-box">
@@ -1803,7 +1930,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   <details class="sg-we" open><summary><span data-lang="en">Worked Example: Total Distance vs. Displacement</span><span data-lang="zh">例题：总路程与位移</span></summary>
   <div class="example-card">
     <div class="example-steps">
-      <div class="example-step"><strong><span data-lang="en">Given</span><span data-lang="zh">已知</span></strong> <span data-lang="en">A particle has velocity $\mathbf v(t)=\langle 2,\ 3t^2-3\rangle$ for $0\le t\le 2$. Find (a) the displacement in $y$ and (b) the total distance traveled in $y$.</span><span data-lang="zh">质点速度为 $\mathbf v(t)=\langle 2,\ 3t^2-3\rangle$，$0\le t\le 2$。求 (a) $y$ 方向的位移，(b) $y$ 方向的总路程。</span></div>
+      <div class="example-step"><strong><span data-lang="en">Given</span><span data-lang="zh">已知</span></strong> <span data-lang="en">A particle has velocity $\mathbf v(t)=\langle 2,\ 3t^2-3\rangle$ for $0\le t\le 2$. Find (a) the vertical displacement (the net change in $y$) and (b) the vertical distance traveled (the total distance moved in the $y$ direction).</span><span data-lang="zh">质点速度为 $\mathbf v(t)=\langle 2,\ 3t^2-3\rangle$，$0\le t\le 2$。求 (a) 竖直方向的位移（$y$ 的净变化），(b) 竖直方向走过的路程（在 $y$ 方向上移动的总距离）。</span></div>
       <div class="example-step"><strong><span data-lang="en">(a) Displacement</span><span data-lang="zh">(a) 位移</span></strong> <span data-lang="en">Integrate the velocity component directly:</span><span data-lang="zh">直接对速度分量积分：</span>
         $$\int_0^2(3t^2-3)\,dt=\left[t^3-3t\right]_0^2=(8-6)-0=2$$
       </div>
@@ -1813,8 +1940,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <div class="example-step"><strong><span data-lang="en">(b) Distance</span><span data-lang="zh">(b) 路程</span></strong> <span data-lang="en">Split the integral and take the absolute value of each piece:</span><span data-lang="zh">分段积分，每段取绝对值：</span>
         $$\int_0^1|3t^2-3|\,dt+\int_1^2|3t^2-3|\,dt=2+4=6$$
       </div>
-      <div class="example-step example-result"><span data-lang="en">Distance (6) is greater than $|\text{displacement}|$ (2) because the particle reversed direction. This only happens when velocity changes sign.</span><span data-lang="zh">路程（6）大于 $|\text{位移}|$（2），因为质点中途改变了方向。只有速度变号时才会出现这种情况。</span></div>
+      <div class="example-step example-result"><span data-lang="en">The vertical distance ($6$) is greater than the size of the vertical displacement ($2$) because $y'(t)$ changes sign at $t = 1$: the particle moves down, then up. For one coordinate this happens only when that velocity component changes sign.</span><span data-lang="zh">竖直方向的路程（$6$）大于竖直位移的大小（$2$），因为 $y'(t)$ 在 $t = 1$ 处变号：质点先向下、再向上运动。对单个坐标而言，只有当该速度分量变号时才会出现这种情况。</span></div>
     </div>
+    <p class="example-note" data-lang="en">The total distance along the path is a different quantity: one integral of speed, $\int_0^2 \sqrt{4 + (3t^2 - 3)^2}\,dt \approx 7.598$ (calculator). It is not the vertical distance plus the horizontal distance $\int_0^2 2\,dt = 4$.</p>
+    <p class="example-note" data-lang="zh">沿路径的总路程是另一个量：速率的一个积分，$\int_0^2 \sqrt{4 + (3t^2 - 3)^2}\,dt \approx 7.598$（用计算器）。它不等于竖直路程加上水平路程 $\int_0^2 2\,dt = 4$。</p>
   </div>
   </details>
   <div class="sg-examtip">
@@ -1826,7 +1955,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
       <summary><span data-lang="en">What is the difference between displacement and total distance travelled?</span><span data-lang="zh">位移与总路程有什么区别？</span></summary>
-      <div class="sg-a"><p data-lang="en">Displacement $\int_a^b \mathbf v(t)\,dt$ is the net change in position, a vector. Total distance $\int_a^b |\mathbf v(t)|\,dt$ is the length of the path, a non-negative number. They differ whenever the particle doubles back.</p><p data-lang="zh">位移 $\int_a^b \mathbf v(t)\,dt$ 是位置的净变化，是一个向量。总路程 $\int_a^b |\mathbf v(t)|\,dt$ 是路径的长度，是一个非负数。只要质点折返，两者就不同。</p></div>
+      <div class="sg-a"><p data-lang="en">Displacement $\int_a^b \mathbf v(t)\,dt$ is the net change in position, a vector. Total distance $\int_a^b |\mathbf v(t)|\,dt$ is the length of the path, a non-negative number. The magnitude of the displacement equals the distance only when the particle moves along a straight segment without turning back; any curving or doubling back makes the distance larger.</p><p data-lang="zh">位移 $\int_a^b \mathbf v(t)\,dt$ 是位置的净变化，是一个向量。总路程 $\int_a^b |\mathbf v(t)|\,dt$ 是路径的长度，是一个非负数。只有当质点沿一条线段运动且不折返时，位移的大小才等于路程；路径一旦弯曲或折返，路程就更大。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">At $t = 2$ a particle has $\mathbf v(2) = \langle 1,\ -2\rangle$ and $\mathbf a(2) = \langle 3,\ 1\rangle$. Is its speed increasing or decreasing at $t = 2$?</span><span data-lang="zh">$t = 2$ 时质点的 $\mathbf v(2) = \langle 1,\ -2\rangle$，$\mathbf a(2) = \langle 3,\ 1\rangle$。$t = 2$ 时其速率在增加还是减小？</span></summary>
@@ -1836,28 +1965,38 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">A particle has $\mathbf v(t) = \langle 2t,\ t^2 - 1\rangle$ for $0 \le t \le 3$. Find the total distance travelled and the magnitude of the displacement.</span><span data-lang="zh">质点的 $\mathbf v(t) = \langle 2t,\ t^2 - 1\rangle$，$0 \le t \le 3$。求总路程与位移的大小。</span></summary>
       <div class="sg-a"><p data-lang="en">Speed $= \sqrt{4t^2 + (t^2-1)^2} = \sqrt{(t^2+1)^2} = t^2 + 1$, so distance $= \int_0^3 (t^2 + 1)\,dt = 9 + 3 = 12$. Displacement $= \langle \left[t^2\right]_0^3, \left[\tfrac{t^3}{3} - t\right]_0^3 \rangle = \langle 9, 6\rangle$, magnitude $\sqrt{117} \approx 10.817 < 12$.</p><p data-lang="zh">速率 $= \sqrt{4t^2 + (t^2-1)^2} = \sqrt{(t^2+1)^2} = t^2 + 1$，所以路程 $= \int_0^3 (t^2 + 1)\,dt = 9 + 3 = 12$。位移 $= \langle \left[t^2\right]_0^3, \left[\tfrac{t^3}{3} - t\right]_0^3 \rangle = \langle 9, 6\rangle$，大小为 $\sqrt{117} \approx 10.817 < 12$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">For $x(t) = t^2 - 4t$, $y(t) = t^3 - 3t$ (the first worked example above), is the particle moving left or right at $t = 1$, and what is its vertical motion doing there?</span><span data-lang="zh">对 $x(t) = t^2 - 4t$，$y(t) = t^3 - 3t$（上面第一个例题），$t = 1$ 时质点向左还是向右运动？此时它的竖直运动是怎样的？</span></summary>
+      <div class="sg-a"><p data-lang="en">$x'(1) = -2 &lt; 0$, so it is moving left. $y'(t) = 3t^2 - 3$ is $0$ at $t = 1$, negative just before and positive just after: the particle stops moving down and starts moving up at that instant.</p><p data-lang="zh">$x'(1) = -2 &lt; 0$，所以它在向左运动。$y'(t) = 3t^2 - 3$ 在 $t = 1$ 时为 $0$，之前为负、之后为正：质点在这一瞬间由向下运动转为向上运动。</p></div>
+    </details>
   </div>
 </section>
 
 <hr class="sep">
 
 <section class="section" id="s9-7">
-  <div class="section-label">Topic 9.7</div>
+  <div class="section-label"><span data-lang="en">Topic 9.7 · BC only</span><span data-lang="zh">主题 9.7 · 仅 BC</span></div>
   <h2 data-lang="en">Defining Polar Coordinates &amp; Differentiating in Polar Form</h2>
+  <h2 data-lang="zh">极坐标（<code>polar coordinate</code>）的定义与极坐标求导</h2>
 <!-- dingrui:fig calc9-polar-coordinate-frame -->
 <figure class="dr-fig" id="fig-calc9-polar-coordinate-frame">
 <style>
   #fig-calc9-polar-coordinate-frame img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc9-polar-coordinate-frame .dr-fig-dark { display: none; }
+  #fig-calc9-polar-coordinate-frame .dr-fig-dark, #fig-calc9-polar-coordinate-frame .dr-fig-light-zh, #fig-calc9-polar-coordinate-frame .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc9-polar-coordinate-frame .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc9-polar-coordinate-frame .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc9-polar-coordinate-frame .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc9-polar-coordinate-frame .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-polar-coordinate-frame .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-polar-coordinate-frame .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-polar-coordinate-frame .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-polar-coordinate-frame_light.png" alt="A polar grid with a point located by its radius r and angle theta, together with the conversion right triangle giving x = r cos(theta) and y = r sin(theta). / 极坐标网格上用半径 r 与角 theta 定位的点，以及给出 x = r cos(theta)、y = r sin(theta) 的转换直角三角形。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-polar-coordinate-frame_dark.png" alt="A polar grid with a point located by its radius r and angle theta, together with the conversion right triangle giving x = r cos(theta) and y = r sin(theta). / 极坐标网格上用半径 r 与角 theta 定位的点，以及给出 x = r cos(theta)、y = r sin(theta) 的转换直角三角形。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-polar-coordinate-frame_light_zh.png" alt="A polar grid with a point located by its radius r and angle theta, together with the conversion right triangle giving x = r cos(theta) and y = r sin(theta). / 极坐标网格上用半径 r 与角 theta 定位的点，以及给出 x = r cos(theta)、y = r sin(theta) 的转换直角三角形。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-polar-coordinate-frame_dark_zh.png" alt="A polar grid with a point located by its radius r and angle theta, together with the conversion right triangle giving x = r cos(theta) and y = r sin(theta). / 极坐标网格上用半径 r 与角 theta 定位的点，以及给出 x = r cos(theta)、y = r sin(theta) 的转换直角三角形。">
 <figcaption><span data-lang="en">A polar grid with a point located by its radius r and angle theta, together with the conversion right triangle giving x = r cos(theta) and y = r sin(theta).</span><span data-lang="zh">极坐标网格上用半径 r 与角 theta 定位的点，以及给出 x = r cos(theta)、y = r sin(theta) 的转换直角三角形。</span></figcaption>
 </figure>
-
-  <h2 data-lang="zh">极坐标（<code>polar coordinate</code>）的定义与极坐标求导</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -1879,11 +2018,57 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <p style="margin-top: 10px;">$y(\theta) = f(\theta)\sin(\theta)$</p>
   </div>
 
+  <h3><span data-lang="en">Common Polar Curves and Their Symmetry</span><span data-lang="zh">常见极坐标曲线及其对称性</span></h3>
+  <p data-lang="en">To sketch $r = f(\theta)$, make a short table of $\theta$ and $r$, then plot each point by turning to angle $\theta$ and moving a distance $r$ (backwards through the pole when $r &lt; 0$). The curves below appear throughout this unit; take $a &gt; 0$.</p>
+  <p data-lang="zh">画 $r = f(\theta)$ 时，先列一个 $\theta$ 与 $r$ 的小表，再逐点描出：转到角 $\theta$，沿该方向走距离 $r$（$r &lt; 0$ 时穿过极点向反方向走）。下表中的曲线在本单元反复出现；取 $a &gt; 0$。</p>
+  <div class="table-wrap" data-lang="en">
+    <table>
+      <tr><th>Equation</th><th>Shape</th><th>Traced exactly once for</th><th>Symmetric about</th></tr>
+      <tr><td>$r = a$</td><td>Circle of radius $a$ centred at the pole</td><td>$0 \le \theta &lt; 2\pi$</td><td>Both axes and the pole</td></tr>
+      <tr><td>$r = a\cos\theta$</td><td>Circle of diameter $a$ through the pole, centre $\left(\frac a2, 0\right)$</td><td>$0 \le \theta &lt; \pi$</td><td>The $x$-axis</td></tr>
+      <tr><td>$r = a\sin\theta$</td><td>Circle of diameter $a$ through the pole, centre $\left(0, \frac a2\right)$</td><td>$0 \le \theta &lt; \pi$</td><td>The $y$-axis</td></tr>
+      <tr><td>$r = a(1 + \cos\theta)$</td><td>Cardioid, touching the pole at $\theta = \pi$</td><td>$0 \le \theta &lt; 2\pi$</td><td>The $x$-axis</td></tr>
+      <tr><td>$r = a\cos(n\theta)$, $n$ odd</td><td>Rose with $n$ petals</td><td>$0 \le \theta &lt; \pi$</td><td>The $x$-axis</td></tr>
+      <tr><td>$r = a\cos(n\theta)$, $n$ even</td><td>Rose with $2n$ petals</td><td>$0 \le \theta &lt; 2\pi$</td><td>Both axes</td></tr>
+    </table>
+  </div>
+  <div class="table-wrap" data-lang="zh">
+    <table>
+      <tr><th>方程</th><th>形状</th><th>恰好描一次的区间</th><th>对称轴</th></tr>
+      <tr><td>$r = a$</td><td>以极点为圆心、半径为 $a$ 的圆</td><td>$0 \le \theta &lt; 2\pi$</td><td>两条坐标轴及极点</td></tr>
+      <tr><td>$r = a\cos\theta$</td><td>直径为 $a$、过极点的圆，圆心 $\left(\frac a2, 0\right)$</td><td>$0 \le \theta &lt; \pi$</td><td>$x$ 轴</td></tr>
+      <tr><td>$r = a\sin\theta$</td><td>直径为 $a$、过极点的圆，圆心 $\left(0, \frac a2\right)$</td><td>$0 \le \theta &lt; \pi$</td><td>$y$ 轴</td></tr>
+      <tr><td>$r = a(1 + \cos\theta)$</td><td>心脏线（<code>cardioid</code>），在 $\theta = \pi$ 处经过极点</td><td>$0 \le \theta &lt; 2\pi$</td><td>$x$ 轴</td></tr>
+      <tr><td>$r = a\cos(n\theta)$，$n$ 为奇数</td><td>$n$ 瓣玫瑰线（<code>rose</code>）</td><td>$0 \le \theta &lt; \pi$</td><td>$x$ 轴</td></tr>
+      <tr><td>$r = a\cos(n\theta)$，$n$ 为偶数</td><td>$2n$ 瓣玫瑰线</td><td>$0 \le \theta &lt; 2\pi$</td><td>两条坐标轴</td></tr>
+    </table>
+  </div>
+  <p data-lang="en">Symmetry tests: if replacing $\theta$ by $-\theta$ leaves the equation unchanged, the curve is symmetric about the $x$-axis, because $(r, -\theta)$ is the mirror image of $(r, \theta)$ in that axis. If replacing $\theta$ by $\pi - \theta$ leaves it unchanged, the curve is symmetric about the $y$-axis. For example, $\cos(-\theta) = \cos\theta$ and $\sin(\pi - \theta) = \sin\theta$.</p>
+  <p data-lang="zh">对称性检验：若把 $\theta$ 换成 $-\theta$ 后方程不变，曲线关于 $x$ 轴对称，因为 $(r, -\theta)$ 是 $(r, \theta)$ 关于该轴的镜像。若把 $\theta$ 换成 $\pi - \theta$ 后方程不变，曲线关于 $y$ 轴对称。例如 $\cos(-\theta) = \cos\theta$，$\sin(\pi - \theta) = \sin\theta$。</p>
+  <p data-lang="en">These tests are sufficient, not necessary: a curve can be symmetric even when a test changes the equation. Symmetry lets you compute one piece of an area and multiply (Topic 9.8).</p>
+  <p data-lang="zh">这些检验是充分条件而非必要条件：即使某个检验使方程改变，曲线仍可能是对称的。利用对称性，可以先算面积的一部分再乘倍数（主题 9.8）。</p>
+
   <h3 data-lang="en">Derivative in Polar</h3>
   <h3 data-lang="zh">极坐标下的导数</h3>
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Slope of Polar Curve</span><span data-lang="zh">极坐标曲线的斜率</span></div>
     $$ \frac{dy}{dx} = \frac{\frac{dy}{d\theta}}{\frac{dx}{d\theta}} = \frac{f'(\theta)\sin(\theta) + f(\theta)\cos(\theta)}{f'(\theta)\cos(\theta) - f(\theta)\sin(\theta)} $$
+  </div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the polar slope formula</span><span data-lang="zh">第一性原理：极坐标斜率公式</span></div>
+    <ol class="sg-steps" data-lang="en">
+      <li>Treat $\theta$ as the parameter: $x(\theta) = f(\theta)\cos\theta$ and $y(\theta) = f(\theta)\sin\theta$.</li>
+      <li>Each is a product of two functions of $\theta$, so the product rule gives $\frac{dx}{d\theta} = f'(\theta)\cos\theta - f(\theta)\sin\theta$ and $\frac{dy}{d\theta} = f'(\theta)\sin\theta + f(\theta)\cos\theta$.</li>
+      <li>Topic 9.1's slope formula, with $\theta$ in place of $t$, divides these: $\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}$, valid where $\frac{dx}{d\theta} \neq 0$. This is the boxed formula above.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>把 $\theta$ 当作参数：$x(\theta) = f(\theta)\cos\theta$，$y(\theta) = f(\theta)\sin\theta$。</li>
+      <li>两者都是 $\theta$ 的两个函数之积，由乘积法则得 $\frac{dx}{d\theta} = f'(\theta)\cos\theta - f(\theta)\sin\theta$，$\frac{dy}{d\theta} = f'(\theta)\sin\theta + f(\theta)\cos\theta$。</li>
+      <li>用主题 9.1 的斜率公式（以 $\theta$ 代替 $t$）把二者相除：$\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}$，在 $\frac{dx}{d\theta} \neq 0$ 处成立。这就是上面框中的公式。</li>
+    </ol>
+    <p data-lang="en">Check on the circle $r = a$: here $f'(\theta) = 0$, so $\frac{dy}{dx} = \frac{a\cos\theta}{-a\sin\theta} = -\frac{\cos\theta}{\sin\theta}$. The radius to that point has slope $\frac{\sin\theta}{\cos\theta}$, and where both slopes are defined their product is $-1$: the tangent is perpendicular to the radius, as geometry says it must be.</p>
+    <p data-lang="zh">在圆 $r = a$ 上检验：此时 $f'(\theta) = 0$，所以 $\frac{dy}{dx} = \frac{a\cos\theta}{-a\sin\theta} = -\frac{\cos\theta}{\sin\theta}$。指向该点的半径斜率为 $\frac{\sin\theta}{\cos\theta}$，在两斜率都有定义处，其积为 $-1$：切线与半径垂直，与几何结论一致。</p>
   </div>
 
   <div class="concept-box orange">
@@ -1914,8 +2099,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 
   <div class="concept-box red">
     <strong style="color: var(--red);"><span data-lang="en">Tangent Lines at the Pole</span><span data-lang="zh">极点处的切线</span></strong>
-    <span data-lang="en">When a polar curve passes through the pole, $r(\theta_0) = 0$ for some angle $\theta_0$, you do not need to grind through the full product-rule quotient at all. Since $x = r\cos\theta$ and $y = r\sin\theta$ both vanish when $r = 0$, the derivatives collapse to $\frac{dx}{d\theta} = r'(\theta_0)\cos\theta_0$ and $\frac{dy}{d\theta} = r'(\theta_0)\sin\theta_0$, so $r'(\theta_0)$ cancels straight out of the quotient. The tangent line at the pole is simply the ray $\theta = \theta_0$, with slope $\tan(\theta_0)$, provided $r'(\theta_0) \neq 0$ (if $r'(\theta_0)$ is also zero, this shortcut does not apply and the point needs separate treatment).</span>
-    <span data-lang="zh">当极坐标曲线经过极点时，即某个角度 $\theta_0$ 处 $r(\theta_0) = 0$，其实完全不需要硬算完整的乘积法则商式。因为 $r = 0$ 时 $x = r\cos\theta$ 与 $y = r\sin\theta$ 都为零，导数会化简为 $\frac{dx}{d\theta} = r'(\theta_0)\cos\theta_0$ 与 $\frac{dy}{d\theta} = r'(\theta_0)\sin\theta_0$，于是 $r'(\theta_0)$ 直接从商式中约掉。极点处的切线就是射线 $\theta = \theta_0$，斜率为 $\tan(\theta_0)$，前提是 $r'(\theta_0) \neq 0$（如果 $r'(\theta_0)$ 也恰好为零，这个捷径就不适用了，该点需要单独处理）。</span>
+    <span data-lang="en">When a polar curve passes through the pole, $r(\theta_0) = 0$ for some angle $\theta_0$, you do not need to grind through the full product-rule quotient at all. Since $x = r\cos\theta$ and $y = r\sin\theta$ both vanish when $r = 0$, the derivatives collapse to $\frac{dx}{d\theta} = r'(\theta_0)\cos\theta_0$ and $\frac{dy}{d\theta} = r'(\theta_0)\sin\theta_0$, so $r'(\theta_0)$ cancels straight out of the quotient. The tangent line at the pole is simply the line through the pole at angle $\theta_0$, with slope $\tan(\theta_0)$, provided $r'(\theta_0) \neq 0$ (if $r'(\theta_0)$ is also zero, this shortcut does not apply and the point needs separate treatment).</span>
+    <span data-lang="zh">当极坐标曲线经过极点时，即某个角度 $\theta_0$ 处 $r(\theta_0) = 0$，其实完全不需要硬算完整的乘积法则商式。因为 $r = 0$ 时 $x = r\cos\theta$ 与 $y = r\sin\theta$ 都为零，导数会化简为 $\frac{dx}{d\theta} = r'(\theta_0)\cos\theta_0$ 与 $\frac{dy}{d\theta} = r'(\theta_0)\sin\theta_0$，于是 $r'(\theta_0)$ 直接从商式中约掉。极点处的切线就是过极点、倾角为 $\theta_0$ 的直线，斜率为 $\tan(\theta_0)$，前提是 $r'(\theta_0) \neq 0$（如果 $r'(\theta_0)$ 也恰好为零，这个捷径就不适用了，该点需要单独处理）。</span>
   </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example: Tangent Line at the Pole</span><span data-lang="zh">例题：极点处的切线</span></summary>
@@ -1956,28 +2141,46 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">Find $\frac{dy}{dx}$ for $r = 2\cos\theta$ at $\theta = \frac{\pi}{4}$.</span><span data-lang="zh">求 $r = 2\cos\theta$ 在 $\theta = \frac{\pi}{4}$ 处的 $\frac{dy}{dx}$。</span></summary>
       <div class="sg-a"><p data-lang="en">$x = 2\cos^2\theta$ and $y = 2\sin\theta\cos\theta = \sin(2\theta)$. Then $\frac{dx}{d\theta} = -2\sin(2\theta) = -2$ and $\frac{dy}{d\theta} = 2\cos(2\theta) = 0$ at $\theta = \frac{\pi}{4}$, so $\frac{dy}{dx} = 0$: a horizontal tangent at the top $(1, 1)$ of this circle.</p><p data-lang="zh">$x = 2\cos^2\theta$，$y = 2\sin\theta\cos\theta = \sin(2\theta)$。于是 $\theta = \frac{\pi}{4}$ 时 $\frac{dx}{d\theta} = -2\sin(2\theta) = -2$，$\frac{dy}{d\theta} = 2\cos(2\theta) = 0$，所以 $\frac{dy}{dx} = 0$：在这个圆的最高点 $(1, 1)$ 处有水平切线。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Convert the rectangular point $(-1, 1)$ to polar coordinates with $r &gt; 0$.</span><span data-lang="zh">把直角坐标点 $(-1, 1)$ 化为 $r &gt; 0$ 的极坐标。</span></summary>
+      <div class="sg-a"><p data-lang="en">$r = \sqrt{(-1)^2 + 1^2} = \sqrt2$. The point is in the second quadrant, so $\theta = \frac{3\pi}{4}$: $(r, \theta) = \left(\sqrt2, \frac{3\pi}{4}\right)$. Solving $\tan\theta = -1$ alone would also give $-\frac{\pi}{4}$, which points into the fourth quadrant.</p><p data-lang="zh">$r = \sqrt{(-1)^2 + 1^2} = \sqrt2$。该点在第二象限，所以 $\theta = \frac{3\pi}{4}$：$(r, \theta) = \left(\sqrt2, \frac{3\pi}{4}\right)$。只解 $\tan\theta = -1$ 还会得到 $-\frac{\pi}{4}$，但它指向第四象限。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why $r = 1 + \sin\theta$ can be treated as a parametric curve, and write its parametric equations.</span><span data-lang="zh">解释为什么 $r = 1 + \sin\theta$ 可以看作参数曲线，并写出它的参数方程。</span></summary>
+      <div class="sg-a"><p data-lang="en">Each value of $\theta$ gives exactly one point, with rectangular coordinates $x = r\cos\theta$ and $y = r\sin\theta$. So $x = (1 + \sin\theta)\cos\theta$, $y = (1 + \sin\theta)\sin\theta$: $\theta$ plays the role of $t$, and $\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}$ exactly as in Topic 9.1.</p><p data-lang="zh">每个 $\theta$ 值恰好给出一个点，其直角坐标为 $x = r\cos\theta$，$y = r\sin\theta$。所以 $x = (1 + \sin\theta)\cos\theta$，$y = (1 + \sin\theta)\sin\theta$：$\theta$ 扮演 $t$ 的角色，$\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}$ 与主题 9.1 完全相同。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Sketch $r = 3\sin\theta$. On what interval of $\theta$ is it traced exactly once, and about which axis is it symmetric?</span><span data-lang="zh">画出 $r = 3\sin\theta$。它在哪个 $\theta$ 区间上恰好被描一次？关于哪条轴对称？</span></summary>
+      <div class="sg-a"><p data-lang="en">It is a circle of diameter $3$ through the pole, centre $\left(0, \frac32\right)$, traced once for $0 \le \theta &lt; \pi$: $r$ rises from $0$ to $3$ at $\theta = \frac{\pi}{2}$ and returns to $0$. Since $\sin(\pi - \theta) = \sin\theta$, it is symmetric about the $y$-axis.</p><p data-lang="zh">它是直径为 $3$、过极点的圆，圆心为 $\left(0, \frac32\right)$，在 $0 \le \theta &lt; \pi$ 上恰好被描一次：$r$ 从 $0$ 增大到 $\theta = \frac{\pi}{2}$ 时的 $3$，再回到 $0$。由于 $\sin(\pi - \theta) = \sin\theta$，它关于 $y$ 轴对称。</p></div>
+    </details>
   </div>
 </section>
 
 <hr class="sep">
 
 <section class="section" id="s9-8">
-  <div class="section-label">Topic 9.8</div>
+  <div class="section-label"><span data-lang="en">Topic 9.8 · BC only</span><span data-lang="zh">主题 9.8 · 仅 BC</span></div>
   <h2 data-lang="en">Area of a Polar Region: Single Curve</h2>
+  <h2 data-lang="zh">极坐标区域的面积：单曲线</h2>
 <!-- dingrui:fig calc9-polar-sector-element -->
 <figure class="dr-fig" id="fig-calc9-polar-sector-element">
 <style>
   #fig-calc9-polar-sector-element img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc9-polar-sector-element .dr-fig-dark { display: none; }
+  #fig-calc9-polar-sector-element .dr-fig-dark, #fig-calc9-polar-sector-element .dr-fig-light-zh, #fig-calc9-polar-sector-element .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc9-polar-sector-element .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc9-polar-sector-element .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc9-polar-sector-element .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc9-polar-sector-element .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-polar-sector-element .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-polar-sector-element .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-polar-sector-element .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-polar-sector-element_light.png" alt="A polar curve with a thin sector element between theta and theta + dtheta, whose area (1/2) r^2 dtheta the integral accumulates. / 极坐标曲线上介于 theta 与 theta + dtheta 之间的细扇形元素，其面积 (1/2) r² dtheta 由积分累加。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-polar-sector-element_dark.png" alt="A polar curve with a thin sector element between theta and theta + dtheta, whose area (1/2) r^2 dtheta the integral accumulates. / 极坐标曲线上介于 theta 与 theta + dtheta 之间的细扇形元素，其面积 (1/2) r² dtheta 由积分累加。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-polar-sector-element_light_zh.png" alt="A polar curve with a thin sector element between theta and theta + dtheta, whose area (1/2) r^2 dtheta the integral accumulates. / 极坐标曲线上介于 theta 与 theta + dtheta 之间的细扇形元素，其面积 (1/2) r² dtheta 由积分累加。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-polar-sector-element_dark_zh.png" alt="A polar curve with a thin sector element between theta and theta + dtheta, whose area (1/2) r^2 dtheta the integral accumulates. / 极坐标曲线上介于 theta 与 theta + dtheta 之间的细扇形元素，其面积 (1/2) r² dtheta 由积分累加。">
 <figcaption><span data-lang="en">A polar curve with a thin sector element between theta and theta + dtheta, whose area (1/2) r^2 dtheta the integral accumulates.</span><span data-lang="zh">极坐标曲线上介于 theta 与 theta + dtheta 之间的细扇形元素，其面积 (1/2) r² dtheta 由积分累加。</span></figcaption>
 </figure>
-
-  <h2 data-lang="zh">极坐标区域的面积：单曲线</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -1990,11 +2193,23 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     $$ A = \frac{1}{2} \int_{\alpha}^{\beta} [r(\theta)]^2 d\theta $$
   </div>
 
-  <div class="concept-box">
-    <strong style="color: var(--accent);"><span data-lang="en">Where It Comes From</span><span data-lang="zh">公式由来</span></strong>
-    <span data-lang="en">The area of a thin circular sector with radius $r$ and angle $d\theta$ is $\frac{1}{2}r^2 d\theta$. Integrating these sectors from $\theta = \alpha$ to $\theta = \beta$ gives total area.</span>
-    <span data-lang="zh">半径为 $r$、角度为 $d\theta$ 的薄圆扇形的面积是 $\frac{1}{2}r^2 d\theta$。把这些扇形从 $\theta = \alpha$ 到 $\theta = \beta$ 积分，就得到极坐标曲线所围面积。</span>
+  <h3><span data-lang="en">Where It Comes From</span><span data-lang="zh">公式由来</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: polar area from circular sectors</span><span data-lang="zh">第一性原理：由圆扇形得到极坐标面积</span></div>
+    <p data-lang="en">The area of a thin circular sector with radius $r$ and angle $d\theta$ is $\frac{1}{2}r^2 d\theta$. Integrating these sectors from $\theta = \alpha$ to $\theta = \beta$ gives total area.</p>
+    <p data-lang="zh">半径为 $r$、角度为 $d\theta$ 的薄圆扇形的面积是 $\frac{1}{2}r^2 d\theta$。把这些扇形从 $\theta = \alpha$ 到 $\theta = \beta$ 积分，就得到极坐标曲线所围面积。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>Why $\frac12 r^2$: a whole disc of radius $r$ has area $\pi r^2$ and angle $2\pi$. A sector with angle $\Delta\theta$ is the fraction $\frac{\Delta\theta}{2\pi}$ of it, so its area is $\frac{\Delta\theta}{2\pi}\cdot\pi r^2 = \frac12 r^2\,\Delta\theta$.</li>
+      <li>On a polar curve $r$ changes with $\theta$, so a thin slice between $\theta$ and $\theta + \Delta\theta$ is not exactly a sector. If $r \ge 0$ on the slice, its area lies between $\frac12 r_{\min}^2\,\Delta\theta$ and $\frac12 r_{\max}^2\,\Delta\theta$, where $r_{\min}$ and $r_{\max}$ are the smallest and largest values of $r$ on the slice.</li>
+      <li>Adding the slices traps the area between two Riemann sums for $\frac12\int_{\alpha}^{\beta} r^2\,d\theta$. As $\Delta\theta \to 0$, both sums approach that integral, so the area equals it.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>为什么是 $\frac12 r^2$：半径为 $r$ 的整个圆面积为 $\pi r^2$，对应角度 $2\pi$。角度为 $\Delta\theta$ 的扇形占其中的 $\frac{\Delta\theta}{2\pi}$，所以面积为 $\frac{\Delta\theta}{2\pi}\cdot\pi r^2 = \frac12 r^2\,\Delta\theta$。</li>
+      <li>在极坐标曲线上，$r$ 随 $\theta$ 变化，所以 $\theta$ 与 $\theta + \Delta\theta$ 之间的细条并不恰好是扇形。若在该细条上 $r \ge 0$，其面积介于 $\frac12 r_{\min}^2\,\Delta\theta$ 与 $\frac12 r_{\max}^2\,\Delta\theta$ 之间，其中 $r_{\min}$、$r_{\max}$ 是细条上 $r$ 的最小值与最大值。</li>
+      <li>把所有细条相加，面积被夹在 $\frac12\int_{\alpha}^{\beta} r^2\,d\theta$ 的两个黎曼和之间。当 $\Delta\theta \to 0$ 时，两个和都趋于这个积分，所以面积就等于它。</li>
+    </ol>
   </div>
+
 
   <div class="concept-box red">
     <strong style="color: var(--red);"><span data-lang="en">Common Exam Traps</span><span data-lang="zh">常见考试陷阱</span></strong>
@@ -2117,28 +2332,42 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">Find the area of the upper half of the cardioid $r = 1 + \cos\theta$, $0 \le \theta \le \pi$.</span><span data-lang="zh">求心脏线 $r = 1 + \cos\theta$ 上半部分（$0 \le \theta \le \pi$）的面积。</span></summary>
       <div class="sg-a"><p data-lang="en">$A = \frac12\int_0^{\pi}\left(\frac32 + 2\cos\theta + \frac12\cos 2\theta\right)d\theta = \frac12 \cdot \frac{3\pi}{2} = \frac{3\pi}{4} \approx 2.356$, half of the full area $\frac{3\pi}{2}$.</p><p data-lang="zh">$A = \frac12\int_0^{\pi}\left(\frac32 + 2\cos\theta + \frac12\cos 2\theta\right)d\theta = \frac12 \cdot \frac{3\pi}{2} = \frac{3\pi}{4} \approx 2.356$，是全部面积 $\frac{3\pi}{2}$ 的一半。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Find the area of one petal of $r = 2\cos(3\theta)$, then use symmetry to find the total area inside the rose.</span><span data-lang="zh">求 $r = 2\cos(3\theta)$ 一个花瓣的面积，再利用对称性求玫瑰线所围的总面积。</span></summary>
+      <div class="sg-a"><p data-lang="en">The petal on the $x$-axis lies between the consecutive zeros $\theta = -\frac{\pi}{6}$ and $\theta = \frac{\pi}{6}$. Its area is $\frac12\int_{-\pi/6}^{\pi/6} 4\cos^2(3\theta)\,d\theta = \int_{-\pi/6}^{\pi/6}\left(1 + \cos 6\theta\right)d\theta = \frac{\pi}{3}$.</p><p data-lang="zh">位于 $x$ 轴上的花瓣介于相邻零点 $\theta = -\frac{\pi}{6}$ 与 $\theta = \frac{\pi}{6}$ 之间。其面积为 $\frac12\int_{-\pi/6}^{\pi/6} 4\cos^2(3\theta)\,d\theta = \int_{-\pi/6}^{\pi/6}\left(1 + \cos 6\theta\right)d\theta = \frac{\pi}{3}$。</p><p data-lang="en">The rose has $3$ identical petals (rotations of each other), so the total area is $3 \cdot \frac{\pi}{3} = \pi$. Check: $\frac12\int_0^{\pi} 4\cos^2(3\theta)\,d\theta = \pi$ too, since the rose is traced once on $[0, \pi)$.</p><p data-lang="zh">玫瑰线有 $3$ 个全等的花瓣（彼此旋转得到），所以总面积为 $3 \cdot \frac{\pi}{3} = \pi$。检验：玫瑰线在 $[0, \pi)$ 上恰好描一次，而 $\frac12\int_0^{\pi} 4\cos^2(3\theta)\,d\theta = \pi$，结果一致。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Set up the area enclosed by $r = e^{\sin\theta}$, $0 \le \theta \le 2\pi$, and evaluate it with a calculator.</span><span data-lang="zh">列出 $r = e^{\sin\theta}$（$0 \le \theta \le 2\pi$）所围面积的积分，并用计算器求值。</span></summary>
+      <div class="sg-a"><p data-lang="en">Here $r &gt; 0$ for every $\theta$, so the curve is traced once as $\theta$ goes from $0$ to $2\pi$. $A = \frac12\int_0^{2\pi} e^{2\sin\theta}\,d\theta \approx 7.162$. The integrand has no elementary antiderivative, so the calculator does the last step.</p><p data-lang="zh">这里对所有 $\theta$ 都有 $r &gt; 0$，所以 $\theta$ 从 $0$ 到 $2\pi$ 时曲线恰好被描一次。$A = \frac12\int_0^{2\pi} e^{2\sin\theta}\,d\theta \approx 7.162$。被积函数没有初等原函数，所以最后一步交给计算器。</p></div>
+    </details>
   </div>
 </section>
 
 <hr class="sep">
 
 <section class="section" id="s9-9">
-  <div class="section-label">Topic 9.9</div>
+  <div class="section-label"><span data-lang="en">Topic 9.9 · BC only</span><span data-lang="zh">主题 9.9 · 仅 BC</span></div>
   <h2 data-lang="en">Area Between Two Polar Curves</h2>
+  <h2 data-lang="zh">两条极坐标曲线之间的面积</h2>
 <!-- dingrui:fig calc9-polar-area-between-curves -->
 <figure class="dr-fig" id="fig-calc9-polar-area-between-curves">
 <style>
   #fig-calc9-polar-area-between-curves img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc9-polar-area-between-curves .dr-fig-dark { display: none; }
+  #fig-calc9-polar-area-between-curves .dr-fig-dark, #fig-calc9-polar-area-between-curves .dr-fig-light-zh, #fig-calc9-polar-area-between-curves .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc9-polar-area-between-curves .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc9-polar-area-between-curves .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc9-polar-area-between-curves .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc9-polar-area-between-curves .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-polar-area-between-curves .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-polar-area-between-curves .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc9-polar-area-between-curves .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-polar-area-between-curves_light.png" alt="Two polar curves with the rays at their intersection angles, the enclosed region shaded and the outer/inner radii identified on each angular piece. / 两条极坐标曲线及其交点射线，封闭区域填色，并在每段角度区间上标出外半径与内半径。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-polar-area-between-curves_dark.png" alt="Two polar curves with the rays at their intersection angles, the enclosed region shaded and the outer/inner radii identified on each angular piece. / 两条极坐标曲线及其交点射线，封闭区域填色，并在每段角度区间上标出外半径与内半径。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-polar-area-between-curves_light_zh.png" alt="Two polar curves with the rays at their intersection angles, the enclosed region shaded and the outer/inner radii identified on each angular piece. / 两条极坐标曲线及其交点射线，封闭区域填色，并在每段角度区间上标出外半径与内半径。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_9_Parametric_Polar_and_Vectors/calc9-polar-area-between-curves_dark_zh.png" alt="Two polar curves with the rays at their intersection angles, the enclosed region shaded and the outer/inner radii identified on each angular piece. / 两条极坐标曲线及其交点射线，封闭区域填色，并在每段角度区间上标出外半径与内半径。">
 <figcaption><span data-lang="en">Two polar curves with the rays at their intersection angles, the enclosed region shaded and the outer/inner radii identified on each angular piece.</span><span data-lang="zh">两条极坐标曲线及其交点射线，封闭区域填色，并在每段角度区间上标出外半径与内半径。</span></figcaption>
 </figure>
-
-  <h2 data-lang="zh">两条极坐标曲线之间的面积</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -2193,15 +2422,15 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <div class="example-steps">
       <div class="example-step"><strong><span data-lang="en">Given</span><span data-lang="zh">已知</span></strong> <span data-lang="en">Curves $r_1=2\cos\theta$ and $r_2=2\sin\theta$: two circles of radius 1, one centered on the $x$-axis and one on the $y$-axis, both through the origin. Find every intersection point.</span><span data-lang="zh">曲线 $r_1=2\cos\theta$，$r_2=2\sin\theta$：两个半径为 1 的圆，一个圆心在 $x$ 轴上，一个在 $y$ 轴上，都经过原点。求所有交点。</span></div>
       <div class="example-step"><strong><span data-lang="en">Step 1</span><span data-lang="zh">第 1 步</span></strong> <span data-lang="en">Set the expressions equal:</span><span data-lang="zh">令两表达式相等：</span>
-        $$2\cos\theta=2\sin\theta\ \Rightarrow\ \tan\theta=1\ \Rightarrow\ \theta=\frac{\pi}{4}\quad(\text{in }[0,2\pi))$$
-       <span data-lang="en">At $\theta=\pi/4$: $r=2\cos(\pi/4)=\sqrt2$.</span><span data-lang="zh">$\theta=\pi/4$ 时：$r=2\cos(\pi/4)=\sqrt2$。</span></div>
+        $$2\cos\theta=2\sin\theta\ \Rightarrow\ \tan\theta=1\ \Rightarrow\ \theta=\frac{\pi}{4}$$
+       <span data-lang="en">Each circle is traced once for $0 \le \theta &lt; \pi$, and there this is the only solution. ($\theta = \frac{5\pi}{4}$ also solves $\tan\theta = 1$, but there both $r$ values equal $-\sqrt2$: the same point again.) At $\theta=\pi/4$: $r=2\cos(\pi/4)=\sqrt2$.</span><span data-lang="zh">每个圆在 $0 \le \theta &lt; \pi$ 上恰好被描一次，在这个区间上这是唯一的解。（$\theta = \frac{5\pi}{4}$ 也满足 $\tan\theta = 1$，但此时两个 $r$ 值都等于 $-\sqrt2$：还是同一个点。）$\theta=\pi/4$ 时：$r=2\cos(\pi/4)=\sqrt2$。</span></div>
       <div class="example-step"><strong><span data-lang="en">Step 2</span><span data-lang="zh">第 2 步</span></strong> <span data-lang="en">Check the pole separately; do not skip this:</span><span data-lang="zh">单独检查极点，这一步不能省略：</span>
-        $$r_1=2\cos\theta=0\ \text{at}\ \theta=\frac{\pi}{2},\qquad r_2=2\sin\theta=0\ \text{at}\ \theta=0$$
+        $$r_1\left(\tfrac{\pi}{2}\right)=2\cos\tfrac{\pi}{2}=0,\qquad r_2(0)=2\sin 0=0$$
        <span data-lang="en">Both curves reach $r=0$, just at different $\theta$ values, so the pole IS a shared point, even though $\theta=\pi/2$ and $\theta=0$ never solve $r_1=r_2$.</span><span data-lang="zh">两条曲线都能达到 $r=0$，只是 $\theta$ 值不同，所以极点确实是两条曲线的公共点，即使 $\theta=\pi/2$ 与 $\theta=0$ 从未同时满足 $r_1=r_2$。</span></div>
       <div class="example-step example-result"><span data-lang="en">Conclusion: TWO intersection points in total, $\left(\sqrt2,\ \pi/4\right)$ found algebraically, and the pole, found by the separate check.</span><span data-lang="zh">结论：共有两个交点，$\left(\sqrt2,\ \pi/4\right)$ 由代数求出；以及极点，由单独检查求出。</span></div>
     </div>
-    <p class="example-note" data-lang="en">A student who only solves $r_1 = r_2$ finds one of the two intersections and would then set up an area-between-curves integral with the wrong bounds, since the missing pole intersection is often exactly where the "outer" and "inner" curve swap roles.</p>
-    <p class="example-note" data-lang="zh">如果只解 $r_1 = r_2$，就只能找到两个交点中的一个，接下来列出的两曲线间面积积分很可能用错边界，因为遗漏的这个极点交点往往正是"外曲线"与"内曲线"互换角色的位置。</p>
+    <p class="example-note" data-lang="en">A student who only solves $r_1 = r_2$ finds one of the two intersections and would then set up an area-between-curves integral with the wrong bounds, since the missing pole intersection can be exactly where the "outer" and "inner" curve swap roles.</p>
+    <p class="example-note" data-lang="zh">如果只解 $r_1 = r_2$，就只能找到两个交点中的一个，接下来列出的两曲线间面积积分很可能用错边界，因为遗漏的这个极点交点可能正是"外曲线"与"内曲线"互换角色的位置。</p>
   </div>
   </details>
   <div class="sg-examtip">
@@ -2223,6 +2452,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">Find the area inside $r = 2\cos\theta$ and outside $r = 1$.</span><span data-lang="zh">求 $r = 2\cos\theta$ 内部、$r = 1$ 外部的面积。</span></summary>
       <div class="sg-a"><p data-lang="en">$A = \frac12\int_{-\pi/3}^{\pi/3}\left(4\cos^2\theta - 1\right)d\theta = \frac12\int_{-\pi/3}^{\pi/3}\left(1 + 2\cos 2\theta\right)d\theta = \frac12\left[\theta + \sin 2\theta\right]_{-\pi/3}^{\pi/3} = \frac{\pi}{3} + \frac{\sqrt3}{2} \approx 1.913$.</p><p data-lang="zh">$A = \frac12\int_{-\pi/3}^{\pi/3}\left(4\cos^2\theta - 1\right)d\theta = \frac12\int_{-\pi/3}^{\pi/3}\left(1 + 2\cos 2\theta\right)d\theta = \frac12\left[\theta + \sin 2\theta\right]_{-\pi/3}^{\pi/3} = \frac{\pi}{3} + \frac{\sqrt3}{2} \approx 1.913$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">In the first worked example (inside $r = 2$, outside $r = 2 - 2\sin\theta$), test $\theta = \frac{3\pi}{2}$ to decide which curve is outer for $\pi &lt; \theta &lt; 2\pi$. What does this mean for the limits?</span><span data-lang="zh">在第一个例题（$r = 2$ 内部、$r = 2 - 2\sin\theta$ 外部）中，取 $\theta = \frac{3\pi}{2}$ 检验，判断 $\pi &lt; \theta &lt; 2\pi$ 时哪条曲线在外。这对积分限意味着什么？</span></summary>
+      <div class="sg-a"><p data-lang="en">At $\theta = \frac{3\pi}{2}$ the cardioid has $r = 2 - 2(-1) = 4 &gt; 2$, so the cardioid is outer on that interval. No point there is inside the circle and outside the cardioid, so the region lies only in $0 \le \theta \le \pi$, which is why the integral runs from $0$ to $\pi$.</p><p data-lang="zh">在 $\theta = \frac{3\pi}{2}$ 处心脏线的 $r = 2 - 2(-1) = 4 &gt; 2$，所以在该区间上心脏线在外。那里没有既在圆内又在心脏线外的点，所以区域只位于 $0 \le \theta \le \pi$，这就是积分从 $0$ 到 $\pi$ 的原因。</p></div>
+    </details>
   </div>
 </section>
 
@@ -2232,6 +2465,38 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   <div class="section-label">Exam Strategy</div>
   <h2 data-lang="en">Exam Strategy for Unit 9</h2>
   <h2 data-lang="zh">单元 9 考试策略</h2>
+
+  <h3><span data-lang="en">Which Formula Answers Which Question</span><span data-lang="zh">哪个公式回答哪个问题</span></h3>
+  <p data-lang="en">Each question type below is signalled by a key word: slope, concavity, length, velocity, position, speed, distance or area. Match the word to its formula and to the variable you integrate or differentiate in.</p>
+  <p data-lang="zh">下面每类问题都由一个关键词点明：斜率、凹凸性、长度、速度、位置、速率、路程或面积。把关键词对应到公式，以及对应的求导或积分变量。</p>
+  <div class="table-wrap" data-lang="en">
+    <table>
+      <tr><th>Question asked</th><th>Formula</th><th>Topic</th></tr>
+      <tr><td>Slope of a parametric curve</td><td>$\frac{dy}{dx} = \frac{dy/dt}{dx/dt}$, where $\frac{dx}{dt} \neq 0$</td><td>9.1</td></tr>
+      <tr><td>Concavity of a parametric curve</td><td>$\frac{d^2y}{dx^2} = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{dx/dt}$</td><td>9.2</td></tr>
+      <tr><td>Length of a curve traced once on $[a, b]$</td><td>$\int_a^b \sqrt{(x'(t))^2 + (y'(t))^2}\,dt$</td><td>9.3</td></tr>
+      <tr><td>Velocity and acceleration vectors</td><td>$\mathbf v = \langle x', y'\rangle$, $\mathbf a = \langle x'', y''\rangle$</td><td>9.4</td></tr>
+      <tr><td>Position at time $b$</td><td>$\mathbf r(b) = \mathbf r(a) + \int_a^b \mathbf v(t)\,dt$</td><td>9.5</td></tr>
+      <tr><td>Speed, and total distance traveled</td><td>$|\mathbf v(t)|$, and $\int_a^b |\mathbf v(t)|\,dt$</td><td>9.6</td></tr>
+      <tr><td>Slope of a polar curve</td><td>$\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}$ with $x = r\cos\theta$, $y = r\sin\theta$</td><td>9.7</td></tr>
+      <tr><td>Area of one polar region</td><td>$\frac12\int_{\alpha}^{\beta} r^2\,d\theta$</td><td>9.8</td></tr>
+      <tr><td>Area between two polar curves</td><td>$\frac12\int_{\alpha}^{\beta} \left(r_{\text{outer}}^2 - r_{\text{inner}}^2\right)d\theta$</td><td>9.9</td></tr>
+    </table>
+  </div>
+  <div class="table-wrap" data-lang="zh">
+    <table>
+      <tr><th>所问的问题</th><th>公式</th><th>主题</th></tr>
+      <tr><td>参数曲线的斜率</td><td>$\frac{dy}{dx} = \frac{dy/dt}{dx/dt}$，要求 $\frac{dx}{dt} \neq 0$</td><td>9.1</td></tr>
+      <tr><td>参数曲线的凹凸性</td><td>$\frac{d^2y}{dx^2} = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{dx/dt}$</td><td>9.2</td></tr>
+      <tr><td>在 $[a, b]$ 上恰好描一次的曲线的长度</td><td>$\int_a^b \sqrt{(x'(t))^2 + (y'(t))^2}\,dt$</td><td>9.3</td></tr>
+      <tr><td>速度向量与加速度向量</td><td>$\mathbf v = \langle x', y'\rangle$，$\mathbf a = \langle x'', y''\rangle$</td><td>9.4</td></tr>
+      <tr><td>时刻 $b$ 的位置</td><td>$\mathbf r(b) = \mathbf r(a) + \int_a^b \mathbf v(t)\,dt$</td><td>9.5</td></tr>
+      <tr><td>速率与总路程</td><td>$|\mathbf v(t)|$，以及 $\int_a^b |\mathbf v(t)|\,dt$</td><td>9.6</td></tr>
+      <tr><td>极坐标曲线的斜率</td><td>$\frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta}$，其中 $x = r\cos\theta$，$y = r\sin\theta$</td><td>9.7</td></tr>
+      <tr><td>单个极坐标区域的面积</td><td>$\frac12\int_{\alpha}^{\beta} r^2\,d\theta$</td><td>9.8</td></tr>
+      <tr><td>两条极坐标曲线之间的面积</td><td>$\frac12\int_{\alpha}^{\beta} \left(r_{\text{outer}}^2 - r_{\text{inner}}^2\right)d\theta$</td><td>9.9</td></tr>
+    </table>
+  </div>
 
   <div class="card">
     <div class="card-header">
@@ -2260,7 +2525,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </div>
 
   <div class="concept-box red">
-    <strong style="color: var(--red);"><span data-lang="en">Top Mistakes to Avoid</span><span data-lang="zh">最常见的错误</span></strong>
+    <strong style="color: var(--red);"><span data-lang="en">Mistakes to Avoid</span><span data-lang="zh">需要避免的错误</span></strong>
     <span data-lang="en" style="display:block; margin-top:8px;">1. Computing $\frac{d^2y}{dx^2}$ by dividing $\frac{d^2y}{dt^2}$ by $\frac{d^2x}{dt^2}$.</span>
     <span data-lang="zh" style="display:block; margin-top:8px;">1. 用 $\frac{d^2y}{dt^2}$ 除以 $\frac{d^2x}{dt^2}$ 来算 $\frac{d^2y}{dx^2}$。</span>
     <span data-lang="en" style="display:block; margin-top:4px;">2. Forgetting the $\frac{1}{2}$ or the square in polar area integrals.</span>
@@ -2270,6 +2535,18 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <span data-lang="en" style="display:block; margin-top:4px;">4. Forgetting initial conditions $+C$ in vector IVPs.</span>
     <span data-lang="zh" style="display:block; margin-top:4px;">4. 在向量初值问题里忘记加初始条件给出的 $+C$。</span>
   </div>
+
+  <h3><span data-lang="en">Further Reading</span><span data-lang="zh">延伸阅读</span></h3>
+  <ul class="sg-list" data-lang="en">
+    <li><a href="https://openstax.org/details/books/calculus-volume-2" target="_blank" rel="noopener">OpenStax Calculus Volume 2</a>, Chapter 7: <a href="https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves" target="_blank" rel="noopener">Calculus of Parametric Curves</a> (slopes, second derivatives and arc length) and <a href="https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates" target="_blank" rel="noopener">Area and Arc Length in Polar Coordinates</a>.</li>
+    <li>OpenStax Calculus Volume 3: <a href="https://openstax.org/books/calculus-volume-3/pages/3-2-calculus-of-vector-valued-functions" target="_blank" rel="noopener">Calculus of Vector-Valued Functions</a>, for differentiating and integrating component by component.</li>
+    <li>Paul's Online Math Notes (Lamar University): <a href="https://tutorial.math.lamar.edu/Classes/CalcII/PolarTangents.aspx" target="_blank" rel="noopener">Tangents with Polar Coordinates</a> and <a href="https://tutorial.math.lamar.edu/Classes/CalcII/PolarArea.aspx" target="_blank" rel="noopener">Area with Polar Coordinates</a>, with more worked examples.</li>
+  </ul>
+  <ul class="sg-list" data-lang="zh">
+    <li><a href="https://openstax.org/details/books/calculus-volume-2" target="_blank" rel="noopener">OpenStax Calculus Volume 2</a> 第 7 章：<a href="https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves" target="_blank" rel="noopener">Calculus of Parametric Curves</a>（斜率、二阶导数与弧长），以及 <a href="https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates" target="_blank" rel="noopener">Area and Arc Length in Polar Coordinates</a>。</li>
+    <li>OpenStax Calculus Volume 3：<a href="https://openstax.org/books/calculus-volume-3/pages/3-2-calculus-of-vector-valued-functions" target="_blank" rel="noopener">Calculus of Vector-Valued Functions</a>，讲解按分量求导与积分。</li>
+    <li>Paul's Online Math Notes（拉马尔大学）：<a href="https://tutorial.math.lamar.edu/Classes/CalcII/PolarTangents.aspx" target="_blank" rel="noopener">Tangents with Polar Coordinates</a> 与 <a href="https://tutorial.math.lamar.edu/Classes/CalcII/PolarArea.aspx" target="_blank" rel="noopener">Area with Polar Coordinates</a>，有更多例题。</li>
+  </ul>
 </section>
 
 <hr class="sep">
@@ -2378,7 +2655,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <div class="quiz-q"><span data-lang="en">5. At time $t = t_0$ a particle has $\mathbf{v}(t_0) = \langle 2, -3 \rangle$ and $\mathbf{a}(t_0) = \langle 1, 4 \rangle$. At that instant, is its speed increasing or decreasing?</span><span data-lang="zh">5. 在时刻 $t = t_0$，质点的 $\mathbf{v}(t_0) = \langle 2, -3 \rangle$，$\mathbf{a}(t_0) = \langle 1, 4 \rangle$。在该瞬间，其速率在递增还是递减？</span></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0"><span data-lang="en">Increasing, because acceleration is nonzero</span><span data-lang="zh">递增，因为加速度不为零</span></div>
-      <div class="quiz-opt" data-idx="1"><span data-lang="en">Increasing, because $|\mathbf{a}| > 0$</span><span data-lang="zh">递增，因为 $|\mathbf{a}| > 0$</span></div>
+      <div class="quiz-opt" data-idx="1"><span data-lang="en">Increasing, because $\mathbf{v} \cdot \mathbf{a} > 0$</span><span data-lang="zh">递增，因为 $\mathbf{v} \cdot \mathbf{a} > 0$</span></div>
       <div class="quiz-opt" data-idx="2"><span data-lang="en">Decreasing, because $\mathbf{v} \cdot \mathbf{a} < 0$</span><span data-lang="zh">递减，因为 $\mathbf{v} \cdot \mathbf{a} < 0$</span></div>
       <div class="quiz-opt" data-idx="3"><span data-lang="en">Cannot be determined</span><span data-lang="zh">无法判断</span></div>
     </div>

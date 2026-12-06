@@ -1103,20 +1103,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -1145,8 +1153,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <style id="sg-figure-css">
@@ -1160,7 +1168,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -1181,7 +1189,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -1290,19 +1298,48 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <ul data-lang="zh"><li>结合情境解读 \(f'(a)\)：写出输入值、变化方向、变化大小和单位。</li><li>由函数及其输入的单位确定导数的单位。</li><li>区分区间上的平均变化率（<code>average rate of change</code>）与某点的瞬时变化率。</li><li>用差商（<code>difference quotient</code>）从表格估算导数，并解读这个估计值。</li><li>解释导数描述的是原始量如何变化，而不是导数本身如何变化。</li></ul>
     </div>
 
-    <p data-lang="en">At its core, the derivative \(f'(x)\) measures the <strong>instantaneous rate of change</strong> of the output with respect to the input. In pure mathematics, that means the slope of the tangent line. In every applied problem, however, those abstract words acquire concrete meaning: dollars per year, litres per minute, degrees per hour, people per day. The ability to translate between "derivative" and "rate of change in context" is the core skill of every applied problem in this unit.</p>
-    <p data-lang="zh">从本质上讲，导数 \(f'(x)\) 度量的是输出对输入的<strong>瞬时变化率（<code>instantaneous rate of change</code>）</strong>。在纯数学中，这就是切线（<code>tangent line</code>）的斜率（<code>slope</code>）。但在每一道应用题中，这些抽象的字眼都会获得具体含义：每年多少美元、每分钟多少升、每小时多少度、每天多少人。能否在"导数"与"情境中的变化率"之间自如转换，是本单元每一道应用题的核心技能。</p>
+    <p data-lang="en">At its core, the derivative \(f'(x)\) measures the <strong>instantaneous rate of change</strong> of the output with respect to the input. In pure mathematics, that means the slope of the tangent line.</p>
+    <p data-lang="zh">从本质上讲，导数 \(f'(x)\) 度量的是输出对输入的<strong>瞬时变化率（<code>instantaneous rate of change</code>）</strong>。在纯数学中，这就是切线（<code>tangent line</code>）的斜率（<code>slope</code>）。</p>
+    <p data-lang="en">In every applied problem, however, those abstract words acquire concrete meaning: dollars per year, litres per minute, degrees per hour, people per day. The ability to translate between "derivative" and "rate of change in context" is the core skill of every applied problem in this unit.</p>
+    <p data-lang="zh">但在每一道应用题中，这些抽象的字眼都会获得具体含义：每年多少美元、每分钟多少升、每小时多少度、每天多少人。能否在"导数"与"情境中的变化率"之间自如转换，是本单元每一道应用题的核心技能。</p>
 
     <div class="formula-box">
       <div class="formula-label" data-lang="en">Units of the Derivative</div>
       <div class="formula-label" data-lang="zh">导数的单位</div>
-      \[\text{Units of } f'(x) = \frac{\text{units of } f}{\text{units of } x}\]
+      <p data-lang="en">Units of \(f'(x)\) = (units of \(f\)) ÷ (units of \(x\))</p>
+      <p data-lang="zh">\(f'(x)\) 的单位 =（\(f\) 的单位）÷（\(x\) 的单位）</p>
       <div class="formula-sub" data-lang="en">Always a ratio: output units divided by input units.</div>
       <div class="formula-sub" data-lang="zh">始终是一个比值：输出的单位除以输入的单位。</div>
     </div>
 
-    <p data-lang="en">When an exam question says, "Interpret \(f'(3) = -7\) in the context of the problem," it is asking for a complete sentence: <em>At \(x = 3\), the [quantity described by \(f\)] is [decreasing / increasing] at a rate of [|value|] [units of \(f\) per unit of \(x\)].</em> You must include all four pieces: the specific input value, the direction of change, the magnitude, and the units.</p>
-    <p data-lang="zh">当考题写"请在题意背景下解读 \(f'(3) = -7\)"时，它要求的是一句完整的句子：<em>在 \(x = 3\) 时，[由 \(f\) 描述的量] 正以 [|数值|] [\(f\) 的单位 每 \(x\) 的单位] 的速率 [递减 / 递增]。</em>四个要素缺一不可：具体的输入值、变化的方向、变化的大小，以及测量单位（<code>units of measurement</code>）。</p>
+    <h3 data-lang="en">Why the Units Work</h3>
+    <h3 data-lang="zh">单位为什么是这样</h3>
+
+    <div class="sg-fp">
+      <div class="sg-label"><span data-lang="en">First principles: where the units of a derivative come from</span><span data-lang="zh">第一性原理：导数的单位从何而来</span></div>
+      <p data-lang="en">The derivative is the limit of a difference quotient: \(f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}\).</p>
+      <p data-lang="zh">导数是差商的极限：\(f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}\)。</p>
+      <ol class="sg-steps" data-lang="en">
+        <li>The numerator \(f(a+h)-f(a)\) is a change in the output, so it carries the units of \(f\).</li>
+        <li>The denominator \(h\) is a change in the input, so it carries the units of \(x\).</li>
+        <li>Every difference quotient therefore has units of \(f\) per unit of \(x\). Letting \(h\to 0\) changes the number, not the units, so \(f'(a)\) has the same units.</li>
+      </ol>
+      <ol class="sg-steps" data-lang="zh">
+        <li>分子 \(f(a+h)-f(a)\) 是输出的变化量，所以它带有 \(f\) 的单位。</li>
+        <li>分母 \(h\) 是输入的变化量，所以它带有 \(x\) 的单位。</li>
+        <li>因此每一个差商的单位都是"\(f\) 的单位每 \(x\) 的单位"。令 \(h\to 0\) 改变的是数值，而不是单位，所以 \(f'(a)\) 的单位相同。</li>
+      </ol>
+      <p data-lang="en">The same quotient gives the meaning. For a small input change \(\Delta x\), \(f(a+\Delta x)-f(a)\approx f'(a)\,\Delta x\): one more unit of input changes the output by about \(f'(a)\) units of \(f\), as long as the rate stays close to \(f'(a)\).</p>
+      <p data-lang="zh">同一个差商也给出了含义。对很小的输入变化量 \(\Delta x\)，有 \(f(a+\Delta x)-f(a)\approx f'(a)\,\Delta x\)：输入每增加一个单位，输出大约改变 \(f'(a)\) 个 \(f\) 的单位，前提是变化率保持在 \(f'(a)\) 附近。</p>
+    </div>
+
+    <h3 data-lang="en">Interpreting a Derivative in Words</h3>
+    <h3 data-lang="zh">用文字解读导数</h3>
+
+    <p data-lang="en">When an exam question says, "Interpret \(f'(3) = -7\) in the context of the problem," it is asking for a complete sentence: <em>At \(x = 3\), the [quantity described by \(f\)] is [decreasing / increasing] at a rate of [|value|] [units of \(f\) per unit of \(x\)].</em></p>
+    <p data-lang="zh">当考题写"请在题意背景下解读 \(f'(3) = -7\)"时，它要求的是一句完整的句子：<em>在 \(x = 3\) 时，[由 \(f\) 描述的量] 正以 [|数值|] [\(f\) 的单位 每 \(x\) 的单位] 的速率 [递减 / 递增]。</em></p>
+    <p data-lang="en">You must include all four pieces: the specific input value, the direction of change, the magnitude, and the units.</p>
+    <p data-lang="zh">四个要素缺一不可：具体的输入值、变化的方向、变化的大小，以及测量单位（<code>units of measurement</code>）。</p>
 
     <div class="concept-box green" data-lang="en">
       <strong>The Interpretation Template</strong>
@@ -1333,9 +1370,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
             <h4 data-lang="zh">第 1 步：辨明变量与单位</h4>
             <p data-lang="en">\(P(t)\) represents population, measured in <strong>thousands of people</strong>. The input \(t\) is measured in <strong>years since 2010</strong>.</p>
             <p data-lang="zh">\(P(t)\) 表示人口，以<strong>千人</strong>为单位。输入 \(t\) 以<strong>自 2010 年起的年数</strong>为单位。</p>
-            \[
-            \text{Units of }P'(t)=\frac{\text{thousands of people}}{\text{year}}
-            \]
+            <p data-lang="en">Units of \(P'(t)\): thousands of people per year.</p>
+            <p data-lang="zh">\(P'(t)\) 的单位：千人每年。</p>
           </div>
           <div class="solution-step">
             <h4 data-lang="en">Step 2: Evaluate the time in context</h4>
@@ -1421,6 +1457,14 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <summary><span data-lang="en">A room's temperature \(T(t)\) in °F at \(t\) minutes has \(T(0)=72\), \(T(5)=64\), \(T(9)=60\). Estimate \(T'(7)\) and interpret it.</span><span data-lang="zh">房间温度 \(T(t)\)（°F）在 \(t\) 分钟时满足 \(T(0)=72\)，\(T(5)=64\)，\(T(9)=60\)。估算 \(T'(7)\) 并解读。</span></summary>
         <div class="sg-a"><p data-lang="en">Use the smallest interval containing \(t=7\): \(T'(7)\approx\frac{T(9)-T(5)}{9-5}=\frac{60-64}{4}=-1\). At \(t=7\) minutes, the temperature is decreasing at approximately \(1\) °F per minute.</p><p data-lang="zh">用包含 \(t=7\) 的最小区间：\(T'(7)\approx\frac{T(9)-T(5)}{9-5}=\frac{60-64}{4}=-1\)。在 \(t=7\) 分钟时，温度正以约每分钟 \(1\) °F 的速率下降。</p></div>
       </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">Using the tank table \(V(0)=150\), \(V(4)=138\), \(V(10)=111\), find the average rate of change of \(V\) on \([0,10]\). How does its meaning differ from \(V'(7)\)?</span><span data-lang="zh">利用水箱表格 \(V(0)=150\)，\(V(4)=138\)，\(V(10)=111\)，求 \(V\) 在 \([0,10]\) 上的平均变化率。它的含义与 \(V'(7)\) 有何不同？</span></summary>
+        <div class="sg-a"><p data-lang="en">\(\frac{V(10)-V(0)}{10-0}=\frac{111-150}{10}=-3.9\): over the whole \(10\) minutes the volume fell by \(3.9\) litres per minute on average. \(V'(7)\) is the instantaneous rate at the single moment \(t=7\); the table only lets us estimate it (about \(-4.5\) litres per minute).</p><p data-lang="zh">\(\frac{V(10)-V(0)}{10-0}=\frac{111-150}{10}=-3.9\)：在整整 \(10\) 分钟内，水的体积平均每分钟减少 \(3.9\) 升。\(V'(7)\) 是在 \(t=7\) 这一时刻的瞬时变化率；表格只能让我们估计它（约每分钟 \(-4.5\) 升）。</p></div>
+      </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">A student writes: "\(V'(7)\approx -4.5\) means the derivative is decreasing." Explain what is wrong.</span><span data-lang="zh">某学生写道："\(V'(7)\approx -4.5\) 表示导数在减小。"解释错在哪里。</span></summary>
+        <div class="sg-a"><p data-lang="en">\(V'(7)\) is the rate of change of \(V\), the volume, so its negative sign says the volume of water is decreasing, at about \(4.5\) litres per minute. Whether the derivative itself is changing is a question about \(V''\), and this value says nothing about it.</p><p data-lang="zh">\(V'(7)\) 是 \(V\)（体积）的变化率，所以它的负号说明水的体积在减少，速率约为每分钟 \(4.5\) 升。导数本身是否在变化是关于 \(V''\) 的问题，这个数值对此什么也没说。</p></div>
+      </details>
     </div>
 
     <hr>
@@ -1433,21 +1477,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <div class="section-label" data-lang="en">Topic 4.2</div>
     <div class="section-label" data-lang="zh">小节 4.2</div>
     <h2 data-lang="en">Straight-Line Motion: Position, Velocity, &amp; Acceleration</h2>
+    <h2 data-lang="zh">直线运动（<code>straight-line motion</code>）：位置、速度与加速度</h2>
+    <div class="h2-rule"></div>
+
 <!-- dingrui:fig calc4-motion-chain-graphs -->
 <figure class="dr-fig" id="fig-calc4-motion-chain-graphs">
 <style>
   #fig-calc4-motion-chain-graphs img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc4-motion-chain-graphs .dr-fig-dark { display: none; }
+  #fig-calc4-motion-chain-graphs .dr-fig-dark, #fig-calc4-motion-chain-graphs .dr-fig-light-zh, #fig-calc4-motion-chain-graphs .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc4-motion-chain-graphs .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc4-motion-chain-graphs .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc4-motion-chain-graphs .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc4-motion-chain-graphs .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-motion-chain-graphs .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-motion-chain-graphs .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-motion-chain-graphs .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-motion-chain-graphs_light.png" alt="Position, velocity and acceleration graphs of one straight-line motion stacked on a shared time axis: v(t) = s&#x27;(t) crosses zero at s&#x27;s turning points, and a(t) = v&#x27;(t) is positive where v rises. / 同一直线运动的 s(t)、v(t)、a(t) 三图共用时间轴：v(t)=s&#x27;(t) 的零点对应 s 的折返点，a(t)=v&#x27;(t) 的正负对应 v 的升降。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-motion-chain-graphs_dark.png" alt="Position, velocity and acceleration graphs of one straight-line motion stacked on a shared time axis: v(t) = s&#x27;(t) crosses zero at s&#x27;s turning points, and a(t) = v&#x27;(t) is positive where v rises. / 同一直线运动的 s(t)、v(t)、a(t) 三图共用时间轴：v(t)=s&#x27;(t) 的零点对应 s 的折返点，a(t)=v&#x27;(t) 的正负对应 v 的升降。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-motion-chain-graphs_light_zh.png" alt="Position, velocity and acceleration graphs of one straight-line motion stacked on a shared time axis: v(t) = s&#x27;(t) crosses zero at s&#x27;s turning points, and a(t) = v&#x27;(t) is positive where v rises. / 同一直线运动的 s(t)、v(t)、a(t) 三图共用时间轴：v(t)=s&#x27;(t) 的零点对应 s 的折返点，a(t)=v&#x27;(t) 的正负对应 v 的升降。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-motion-chain-graphs_dark_zh.png" alt="Position, velocity and acceleration graphs of one straight-line motion stacked on a shared time axis: v(t) = s&#x27;(t) crosses zero at s&#x27;s turning points, and a(t) = v&#x27;(t) is positive where v rises. / 同一直线运动的 s(t)、v(t)、a(t) 三图共用时间轴：v(t)=s&#x27;(t) 的零点对应 s 的折返点，a(t)=v&#x27;(t) 的正负对应 v 的升降。">
 <figcaption><span data-lang="en">Position, velocity and acceleration graphs of one straight-line motion stacked on a shared time axis: v(t) = s'(t) crosses zero at s's turning points, and a(t) = v'(t) is positive where v rises.</span><span data-lang="zh">同一直线运动的 s(t)、v(t)、a(t) 三图共用时间轴：v(t)=s'(t) 的零点对应 s 的折返点，a(t)=v'(t) 的正负对应 v 的升降。</span></figcaption>
 </figure>
-
-    <h2 data-lang="zh">直线运动（<code>straight-line motion</code>）：位置、速度与加速度</h2>
-    <div class="h2-rule"></div>
 
     <div class="sg-objectives">
       <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -1455,8 +1506,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <ul data-lang="zh"><li>由位置函数计算速度 \(v(t)=s'(t)\) 与加速度 \(a(t)=v'(t)\)。</li><li>判断质点何时静止、何时向左或向右运动、何时改变方向。</li><li>由 \(v\) 与 \(a\) 的符号推断质点在加速还是减速。</li><li>区分速率（<code>speed</code>）\(|v(t)|\) 与速度。</li><li>利用折返点处的位置计算位移（<code>displacement</code>）与总路程（<code>total distance</code>）。</li></ul>
     </div>
 
-    <p data-lang="en">Rectilinear (straight-line) motion is the most iconic application of the derivative. A particle moves along a line, and its position at time \(t\) is \(s(t)\) (or \(x(t)\)). Differentiation links position, velocity, and acceleration in a clean chain:</p>
-    <p data-lang="zh">直线（直线方向）运动是导数最具代表性的应用。质点（<code>particle</code>）沿一条直线运动，时刻 \(t\) 时的位置（<code>position</code>）为 \(s(t)\)（或 \(x(t)\)）。求导（<code>differentiate</code>）把位置、速度（<code>velocity</code>）和加速度（<code>acceleration</code>）串成一条干净的链条：</p>
+    <p data-lang="en">Rectilinear (straight-line) motion is a central application of the derivative. A particle moves along a line, and its position at time \(t\) is \(s(t)\) (or \(x(t)\)). Differentiation links position, velocity, and acceleration in a clean chain:</p>
+    <p data-lang="zh">直线（直线方向）运动是导数的核心应用之一。质点（<code>particle</code>）沿一条直线运动，时刻 \(t\) 时的位置（<code>position</code>）为 \(s(t)\)（或 \(x(t)\)）。求导（<code>differentiate</code>）把位置、速度（<code>velocity</code>）和加速度（<code>acceleration</code>）串成一条干净的链条：</p>
 
     <div class="formula-box">
       <div class="formula-label" data-lang="en">The Motion Chain</div>
@@ -1467,20 +1518,27 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     </div>
 
     <h3 data-lang="en">Key Relationships</h3>
+    <h3 data-lang="zh">关键关系</h3>
+
 <!-- dingrui:fig calc4-speeding-slowing-sign-pairs -->
 <figure class="dr-fig" id="fig-calc4-speeding-slowing-sign-pairs">
 <style>
   #fig-calc4-speeding-slowing-sign-pairs img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc4-speeding-slowing-sign-pairs .dr-fig-dark { display: none; }
+  #fig-calc4-speeding-slowing-sign-pairs .dr-fig-dark, #fig-calc4-speeding-slowing-sign-pairs .dr-fig-light-zh, #fig-calc4-speeding-slowing-sign-pairs .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc4-speeding-slowing-sign-pairs .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc4-speeding-slowing-sign-pairs .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc4-speeding-slowing-sign-pairs .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc4-speeding-slowing-sign-pairs .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-speeding-slowing-sign-pairs .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-speeding-slowing-sign-pairs .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-speeding-slowing-sign-pairs .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-speeding-slowing-sign-pairs_light.png" alt="The four sign combinations of velocity and acceleration drawn on a motion line: same signs speed the particle up, opposite signs slow it down. / 速度与加速度符号的四种组合画在运动直线上：同号时加速，异号时减速。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-speeding-slowing-sign-pairs_dark.png" alt="The four sign combinations of velocity and acceleration drawn on a motion line: same signs speed the particle up, opposite signs slow it down. / 速度与加速度符号的四种组合画在运动直线上：同号时加速，异号时减速。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-speeding-slowing-sign-pairs_light_zh.png" alt="The four sign combinations of velocity and acceleration drawn on a motion line: same signs speed the particle up, opposite signs slow it down. / 速度与加速度符号的四种组合画在运动直线上：同号时加速，异号时减速。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-speeding-slowing-sign-pairs_dark_zh.png" alt="The four sign combinations of velocity and acceleration drawn on a motion line: same signs speed the particle up, opposite signs slow it down. / 速度与加速度符号的四种组合画在运动直线上：同号时加速，异号时减速。">
 <figcaption><span data-lang="en">The four sign combinations of velocity and acceleration drawn on a motion line: same signs speed the particle up, opposite signs slow it down.</span><span data-lang="zh">速度与加速度符号的四种组合画在运动直线上：同号时加速，异号时减速。</span></figcaption>
 </figure>
-
-    <h3 data-lang="zh">关键关系</h3>
 
     <div class="table-wrap" data-lang="en">
       <table>
@@ -1678,6 +1736,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <summary><span data-lang="en">For \(s(t)=t^2-6t\) on \(0\le t\le 5\), find the displacement and the total distance travelled.</span><span data-lang="zh">对于 \(s(t)=t^2-6t\)，在 \(0\le t\le 5\) 上求位移与总路程。</span></summary>
         <div class="sg-a"><p data-lang="en">The particle turns at \(t=3\). \(s(0)=0\), \(s(3)=-9\), \(s(5)=-5\). Displacement \(=s(5)-s(0)=-5\). Total distance \(=|-9-0|+|-5-(-9)|=9+4=13\).</p><p data-lang="zh">质点在 \(t=3\) 处折返。\(s(0)=0\)，\(s(3)=-9\)，\(s(5)=-5\)。位移 \(=s(5)-s(0)=-5\)。总路程 \(=|-9-0|+|-5-(-9)|=9+4=13\)。</p></div>
       </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">In the worked example \(v(2)=-3\). What is the particle's speed at \(t=2\), and what does the sign of \(v(2)\) add?</span><span data-lang="zh">在例题中 \(v(2)=-3\)。质点在 \(t=2\) 时的速率是多少？\(v(2)\) 的符号又补充了什么信息？</span></summary>
+        <div class="sg-a"><p data-lang="en">Speed is \(|v(2)|=3\) units of distance per unit of time; speed is never negative. The sign of \(v(2)\) gives the direction: the particle is moving left.</p><p data-lang="zh">速率为 \(|v(2)|=3\) 个距离单位每单位时间；速率永远不为负。\(v(2)\) 的符号给出方向：质点正在向左运动。</p></div>
+      </details>
     </div>
 
     <hr>
@@ -1702,8 +1764,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <p data-lang="en">The derivative as a rate of change extends far beyond moving particles. Any time a quantity depends on another quantity and you want to know how fast the first is changing with respect to the second, you are looking at a derivative. The underlying mathematical structure is identical to motion problems; only the vocabulary and units change.</p>
     <p data-lang="zh">导数作为变化率的应用范围远远超出运动中的质点。任何时候，只要一个量依赖于另一个量，而你想知道前者关于后者的变化快慢，看到的就是导数。其底层的数学结构与运动问题完全相同，只是用词和单位换了一套。</p>
 
-    <p data-lang="en">Common real-world contexts include population growth, the spread of a disease, the temperature of a cooling object, the rate at which a company's revenue changes with the number of units sold (marginal revenue), the rate water flows into or out of a tank, and the changing concentration of a chemical in a mixture. In every case, the derivative of the quantity function gives the instantaneous rate of change, and its units are always the output units divided by the input units.</p>
-    <p data-lang="zh">常见的现实情境包括：人口增长（指数增长（<code>exponential growth</code>）的典型例子）、疾病传播、冷却物体的温度、公司收入随售出数量的变化（边际收入）、水流入或流出水箱的速率、混合物中化学物质浓度的变化。在所有这些情境中，量函数的导数给出瞬时变化率，单位始终是输出单位除以输入单位。</p>
+    <p data-lang="en">Common real-world contexts include population growth, the spread of a disease, the temperature of a cooling object, the rate at which a company's revenue changes with the number of units sold (marginal revenue), the rate water flows into or out of a tank, and the changing concentration of a chemical in a mixture.</p>
+    <p data-lang="zh">常见的现实情境包括：人口增长、疾病传播、冷却物体的温度、公司收入随售出数量的变化（边际收入）、水流入或流出水箱的速率、混合物中化学物质浓度的变化。</p>
+    <p data-lang="en">In every case, the derivative of the quantity function gives the instantaneous rate of change, and its units are always the output units divided by the input units.</p>
+    <p data-lang="zh">在所有这些情境中，量函数的导数给出瞬时变化率，单位始终是输出单位除以输入单位。</p>
 
     <div class="concept-box" data-lang="en">
       <strong>Structural Similarity</strong>
@@ -1831,6 +1895,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <summary><span data-lang="en">For \(f(x)=x^2\), compute the average rate of change on \([1,3]\) and the instantaneous rate at \(x=1\). Why do they differ?</span><span data-lang="zh">对 \(f(x)=x^2\)，求 \([1,3]\) 上的平均变化率以及 \(x=1\) 处的瞬时变化率。二者为什么不同？</span></summary>
         <div class="sg-a"><p data-lang="en">Average: \(\frac{f(3)-f(1)}{3-1}=\frac{9-1}{2}=4\). Instantaneous: \(f'(x)=2x\), so \(f'(1)=2\). They differ because \(f'\) increases across the interval; the secant slope \(4\) equals the tangent slope at \(x=2\), not at \(x=1\).</p><p data-lang="zh">平均：\(\frac{f(3)-f(1)}{3-1}=\frac{9-1}{2}=4\)。瞬时：\(f'(x)=2x\)，所以 \(f'(1)=2\)。二者不同是因为 \(f'\) 在该区间上递增；割线斜率 \(4\) 等于 \(x=2\) 处而不是 \(x=1\) 处的切线斜率。</p></div>
       </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">A reservoir holds \(W(t)\) million litres after \(t\) days, with \(W(0)=40\), \(W(2)=46\), \(W(5)=52\). Find the average rate of change of \(W\) on \([0,5]\), then estimate \(W'(3.5)\). Why is the second value only an estimate?</span><span data-lang="zh">某水库在 \(t\) 天后蓄水 \(W(t)\) 百万升，且 \(W(0)=40\)，\(W(2)=46\)，\(W(5)=52\)。求 \(W\) 在 \([0,5]\) 上的平均变化率，再估算 \(W'(3.5)\)。为什么第二个值只是估计？</span></summary>
+        <div class="sg-a"><p data-lang="en">Average: \(\frac{W(5)-W(0)}{5-0}=\frac{52-40}{5}=2.4\) million litres per day over the five days. Estimate with the smallest interval containing \(t=3.5\): \(W'(3.5)\approx\frac{W(5)-W(2)}{5-2}=\frac{52-46}{3}=2\) million litres per day. A table gives only average rates between rows, so the instantaneous rate can only be estimated.</p><p data-lang="zh">平均：\(\frac{W(5)-W(0)}{5-0}=\frac{52-40}{5}=2.4\) 百万升每天，这是五天内的平均值。用包含 \(t=3.5\) 的最小区间估算：\(W'(3.5)\approx\frac{W(5)-W(2)}{5-2}=\frac{52-46}{3}=2\) 百万升每天。表格只能给出相邻两行之间的平均变化率，所以瞬时变化率只能估计。</p></div>
+      </details>
     </div>
 
     <hr>
@@ -1852,34 +1920,60 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <ul data-lang="zh"><li>解释为什么关于 \(t\) 求导时要对每个变化的变量使用链式法则。</li><li>在代入任何数值之前，写出联系各变化量的方程。</li><li>把联系方程关于时间做隐式求导（<code>implicit differentiation</code>）。</li><li>由给定瞬时的已知变化率和已知值求出未知变化率。</li><li>结合单位，把所得变化率的符号解读为递增或递减。</li></ul>
     </div>
 
-    <p data-lang="en">In a related-rates problem, two or more quantities are changing with respect to time, and they are connected by an equation. You know the rate of change of one quantity and need to find the rate of change of another. The chain rule is the engine that makes this work: since every variable depends on \(t\) (time), differentiating the connecting equation with respect to \(t\) links the rates.</p>
-    <p data-lang="zh">在相关变化率问题中，两个或多个量都随时间变化，并由一个方程相互联系。已知某个量的变化率，要求另一个量的变化率。能让这一切成立的引擎正是链式法则（<code>chain rule</code>）：由于每个变量都依赖于 \(t\)（时间），将这一联系方程对 \(t\) 求导，便把各个变化率连接了起来。</p>
+    <p data-lang="en">In a related-rates problem, two or more quantities are changing with respect to time, and they are connected by an equation. You know the rate of change of one quantity and need to find the rate of change of another.</p>
+    <p data-lang="zh">在相关变化率问题中，两个或多个量都随时间变化，并由一个方程相互联系。已知某个量的变化率，要求另一个量的变化率。</p>
+    <p data-lang="en">The chain rule is the engine that makes this work: since every variable depends on \(t\) (time), differentiating the connecting equation with respect to \(t\) links the rates.</p>
+    <p data-lang="zh">能让这一切成立的引擎正是链式法则（<code>chain rule</code>）：由于每个变量都依赖于 \(t\)（时间），将这一联系方程对 \(t\) 求导，便把各个变化率连接了起来。</p>
 
     <div class="formula-box">
       <div class="formula-label" data-lang="en">Related Rates: Core Idea</div>
       <div class="formula-label" data-lang="zh">相关变化率：核心思想</div>
-      \[\text{Given an equation relating } x \text{ and } y, \text{ differentiate with respect to } t:\]
-      \[\frac{d}{dt}[\text{equation}] \;\;\Longrightarrow\;\; \text{expression involving } \frac{dx}{dt} \text{ and } \frac{dy}{dt}\]
+      <p data-lang="en">Given an equation relating \(x\) and \(y\), differentiate both sides with respect to \(t\). Every variable picks up its own rate, for example:</p>
+      <p data-lang="zh">给定联系 \(x\) 与 \(y\) 的方程，两边关于 \(t\) 求导。每个变量都会带出自己的变化率，例如：</p>
+      \[\frac{d}{dt}\bigl[x^2\bigr]=2x\,\frac{dx}{dt}, \qquad \frac{d}{dt}\bigl[y^2\bigr]=2y\,\frac{dy}{dt}\]
+      <p data-lang="en">The result is an equation involving \(\frac{dx}{dt}\) and \(\frac{dy}{dt}\).</p>
+      <p data-lang="zh">结果是一个含 \(\frac{dx}{dt}\) 与 \(\frac{dy}{dt}\) 的方程。</p>
     </div>
 
     <h3 data-lang="en">The Five-Step Framework</h3>
+    <h3 data-lang="zh">五步框架</h3>
+
 <!-- dingrui:fig calc4-related-rates-ladder -->
 <figure class="dr-fig" id="fig-calc4-related-rates-ladder">
 <style>
   #fig-calc4-related-rates-ladder img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc4-related-rates-ladder .dr-fig-dark { display: none; }
+  #fig-calc4-related-rates-ladder .dr-fig-dark, #fig-calc4-related-rates-ladder .dr-fig-light-zh, #fig-calc4-related-rates-ladder .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc4-related-rates-ladder .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc4-related-rates-ladder .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc4-related-rates-ladder .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc4-related-rates-ladder .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-related-rates-ladder .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-related-rates-ladder .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-related-rates-ladder .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-related-rates-ladder_light.png" alt="Sliding-ladder geometry for the related-rates template x^2 + y^2 = L^2, with dx/dt and dy/dt on the two changing legs and L fixed. / 滑动梯子的几何图，对应 x^2 + y^2 = L^2 模板：两条变化的直角边分别标注 dx/dt 与 dy/dt，斜边 L 固定。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-related-rates-ladder_dark.png" alt="Sliding-ladder geometry for the related-rates template x^2 + y^2 = L^2, with dx/dt and dy/dt on the two changing legs and L fixed. / 滑动梯子的几何图，对应 x^2 + y^2 = L^2 模板：两条变化的直角边分别标注 dx/dt 与 dy/dt，斜边 L 固定。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-related-rates-ladder_light_zh.png" alt="Sliding-ladder geometry for the related-rates template x^2 + y^2 = L^2, with dx/dt and dy/dt on the two changing legs and L fixed. / 滑动梯子的几何图，对应 x^2 + y^2 = L^2 模板：两条变化的直角边分别标注 dx/dt 与 dy/dt，斜边 L 固定。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-related-rates-ladder_dark_zh.png" alt="Sliding-ladder geometry for the related-rates template x^2 + y^2 = L^2, with dx/dt and dy/dt on the two changing legs and L fixed. / 滑动梯子的几何图，对应 x^2 + y^2 = L^2 模板：两条变化的直角边分别标注 dx/dt 与 dy/dt，斜边 L 固定。">
 <figcaption><span data-lang="en">Sliding-ladder geometry for the related-rates template x^2 + y^2 = L^2, with dx/dt and dy/dt on the two changing legs and L fixed.</span><span data-lang="zh">滑动梯子的几何图，对应 x^2 + y^2 = L^2 模板：两条变化的直角边分别标注 dx/dt 与 dy/dt，斜边 L 固定。</span></figcaption>
 </figure>
 
-    <h3 data-lang="zh">五步框架</h3>
-
-    <p data-lang="en">Related-rates problems follow a consistent procedure. First, <strong>draw a picture</strong> and label all variables (not specific numbers, unless they are constants). Second, <strong>write an equation</strong> that relates the variables. Third, <strong>differentiate both sides</strong> with respect to \(t\), applying the chain rule to every variable. Fourth, <strong>substitute</strong> all known values at the specific instant. Fifth, <strong>solve</strong> for the unknown rate and <strong>interpret</strong> the result with units.</p>
-    <p data-lang="zh">相关变化率问题遵循一套固定流程。第一，<strong>画图</strong>并标出所有变量（不要标具体数值，除非该数值是常量）。第二，<strong>写出方程</strong>把变量联系起来。第三，对两边<strong>关于 \(t\) 求导</strong>，对每一个变量都用链式法则。第四，<strong>代入</strong>在指定瞬时下所有已知值。第五，<strong>解出</strong>未知的变化率，并附上单位<strong>解读</strong>结果。</p>
+    <p data-lang="en">Related-rates problems follow a consistent procedure:</p>
+    <p data-lang="zh">相关变化率问题遵循一套固定流程：</p>
+    <ol class="sg-steps" data-lang="en">
+      <li><strong>Draw a picture</strong> and label all variables (not specific numbers, unless they are constants).</li>
+      <li><strong>Write an equation</strong> that relates the variables.</li>
+      <li><strong>Differentiate both sides</strong> with respect to \(t\), applying the chain rule to every variable.</li>
+      <li><strong>Substitute</strong> all known values at the specific instant.</li>
+      <li><strong>Solve</strong> for the unknown rate and <strong>interpret</strong> the result with units.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li><strong>画图</strong>并标出所有变量（不要标具体数值，除非该数值是常量）。</li>
+      <li><strong>写出方程</strong>把变量联系起来。</li>
+      <li>对两边<strong>关于 \(t\) 求导</strong>，对每一个变量都用链式法则。</li>
+      <li><strong>代入</strong>在指定瞬时下所有已知值。</li>
+      <li><strong>解出</strong>未知的变化率，并附上单位<strong>解读</strong>结果。</li>
+    </ol>
 
     <div class="concept-box red" data-lang="en">
       <strong>Common Mistake: Substituting Too Early</strong>
@@ -1888,6 +1982,29 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <div class="concept-box red" data-lang="zh">
       <strong>常见错误：过早代入</strong>
       千万不要在求导前代入具体数值。必须先对一般形式的方程（保留变量）求导，求完导之后再代入指定瞬时的数值。过早代入会把你需要求导的变量直接抹掉。
+    </div>
+
+    <h3 data-lang="en">Why the Chain Rule Links the Rates</h3>
+    <h3 data-lang="zh">为什么链式法则能把各变化率联系起来</h3>
+
+    <div class="sg-fp">
+      <div class="sg-label"><span data-lang="en">First principles: why differentiating with respect to time links the rates</span><span data-lang="zh">第一性原理：为什么关于时间求导能联系各变化率</span></div>
+      <p data-lang="en">In a related-rates problem every changing quantity is a function of time. So an equation such as \(A=s^2\) really says \(A(t)=\bigl(s(t)\bigr)^2\) at every instant \(t\).</p>
+      <p data-lang="zh">在相关变化率问题中，每一个变化的量都是时间的函数。所以像 \(A=s^2\) 这样的方程，真正的意思是在每一个时刻 \(t\) 都有 \(A(t)=\bigl(s(t)\bigr)^2\)。</p>
+      <ol class="sg-steps" data-lang="en">
+        <li>Two functions that are equal at every \(t\) in an interval have equal derivatives there, so both sides may be differentiated with respect to \(t\).</li>
+        <li>The right side is a composite: the outer function squares and the inner function is \(s(t)\). The chain rule gives \(\frac{d}{dt}\bigl[s(t)^2\bigr]=2s(t)\,s'(t)\), that is, \(\frac{dA}{dt}=2s\,\frac{ds}{dt}\).</li>
+        <li>In the same way every variable picks up its own rate as the inner derivative, while a true constant (a ladder's length, the number \(25\)) has derivative \(0\).</li>
+      </ol>
+      <ol class="sg-steps" data-lang="zh">
+        <li>在某区间内每一个 \(t\) 处都相等的两个函数，在该区间上导数也相等，所以两边都可以关于 \(t\) 求导。</li>
+        <li>右边是复合函数：外函数是平方，内函数是 \(s(t)\)。由链式法则得 \(\frac{d}{dt}\bigl[s(t)^2\bigr]=2s(t)\,s'(t)\)，即 \(\frac{dA}{dt}=2s\,\frac{ds}{dt}\)。</li>
+        <li>同理，每个变量都会以内函数导数的形式带出自己的变化率；而真正的常量（梯子的长度、数 \(25\)）的导数为 \(0\)。</li>
+      </ol>
+      <p data-lang="en">A numerical check: suppose the side of a square passes \(6\) cm while growing at a steady \(4\) cm/s. Then \(\tau\) seconds later \(s=6+4\tau\), so \(A=(6+4\tau)^2\) and \(\frac{dA}{d\tau}=8(6+4\tau)\). At \(\tau=0\) this is \(48\), the same as \(2(6)(4)\).</p>
+      <p data-lang="zh">用数值验证：设正方形的边长在某一时刻经过 \(6\) cm，且以稳定的 \(4\) cm/s 增大。那么 \(\tau\) 秒之后 \(s=6+4\tau\)，于是 \(A=(6+4\tau)^2\)，\(\frac{dA}{d\tau}=8(6+4\tau)\)。在 \(\tau=0\) 时它等于 \(48\)，与 \(2(6)(4)\) 相同。</p>
+      <p data-lang="en">This is also why substituting too early fails. The equation \(A=s^2\) holds at every instant, so it can be differentiated. The statement \(s=6\) holds at one instant only; putting it in before differentiating treats the side as a constant and gives the false rate \(0\).</p>
+      <p data-lang="zh">这也说明了为什么过早代入会出错。方程 \(A=s^2\) 在每一个时刻都成立，所以可以求导。而 \(s=6\) 只在一个时刻成立；在求导之前代入它，就等于把边长当作常量，得到错误的变化率 \(0\)。</p>
     </div>
 
     <div class="concept-box green" data-lang="en">
@@ -1993,6 +2110,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <summary><span data-lang="en">The edge of a cube grows at \(0.5\) cm/s. How fast is the volume increasing when the edge is \(4\) cm?</span><span data-lang="zh">立方体的棱长以 \(0.5\) cm/s 的速率增大。当棱长为 \(4\) cm 时，体积增大的速率是多少？</span></summary>
         <div class="sg-a"><p data-lang="en">\(V=s^3\), so \(\frac{dV}{dt}=3s^2\frac{ds}{dt}=3(16)(0.5)=24\). The volume is increasing at \(24\) cm³/s.</p><p data-lang="zh">\(V=s^3\)，所以 \(\frac{dV}{dt}=3s^2\frac{ds}{dt}=3(16)(0.5)=24\)。体积正以 \(24\) cm³/s 的速率增大。</p></div>
       </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">Explain why \(\frac{d}{dt}\bigl[r^2\bigr]\) is \(2r\,\frac{dr}{dt}\) and not \(2r\).</span><span data-lang="zh">解释为什么 \(\frac{d}{dt}\bigl[r^2\bigr]\) 等于 \(2r\,\frac{dr}{dt}\)，而不是 \(2r\)。</span></summary>
+        <div class="sg-a"><p data-lang="en">\(r\) is a function of \(t\), so \(r^2\) is a composite: the outer function squares the inner function \(r(t)\). The chain rule multiplies the outer derivative \(2r\) by the inner derivative \(\frac{dr}{dt}\). \(2r\) alone is the derivative with respect to \(r\), not \(t\). With \(r=5\) and \(\frac{dr}{dt}=2\), the rate is \(2(5)(2)=20\), not \(10\).</p><p data-lang="zh">\(r\) 是 \(t\) 的函数，所以 \(r^2\) 是复合函数：外函数对内函数 \(r(t)\) 取平方。链式法则把外函数的导数 \(2r\) 乘以内函数的导数 \(\frac{dr}{dt}\)。单独的 \(2r\) 是关于 \(r\) 的导数，而不是关于 \(t\) 的。当 \(r=5\) 且 \(\frac{dr}{dt}=2\) 时，变化率为 \(2(5)(2)=20\)，而不是 \(10\)。</p></div>
+      </details>
     </div>
 
     <hr>
@@ -2005,21 +2126,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <div class="section-label" data-lang="en">Topic 4.5</div>
     <div class="section-label" data-lang="zh">小节 4.5</div>
     <h2 data-lang="en">Solving Related Rates Problems</h2>
+    <h2 data-lang="zh">求解相关变化率问题</h2>
+    <div class="h2-rule"></div>
+
 <!-- dingrui:fig calc4-related-rates-expanding-circle -->
 <figure class="dr-fig" id="fig-calc4-related-rates-expanding-circle">
 <style>
   #fig-calc4-related-rates-expanding-circle img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc4-related-rates-expanding-circle .dr-fig-dark { display: none; }
+  #fig-calc4-related-rates-expanding-circle .dr-fig-dark, #fig-calc4-related-rates-expanding-circle .dr-fig-light-zh, #fig-calc4-related-rates-expanding-circle .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc4-related-rates-expanding-circle .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc4-related-rates-expanding-circle .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc4-related-rates-expanding-circle .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc4-related-rates-expanding-circle .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-related-rates-expanding-circle .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-related-rates-expanding-circle .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-related-rates-expanding-circle .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-related-rates-expanding-circle_light.png" alt="Expanding ripple at r = 10 cm: the area added per second is the thin ring 2*pi*r*dr, giving dA/dt = 2*pi*r*dr/dt = 60*pi cm^2/s. / 半径 r = 10 cm 的扩张涟漪：每秒增加的面积就是宽度为 dr 的细圆环 2πr·dr，故 dA/dt = 2πr·dr/dt = 60π cm²/s。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-related-rates-expanding-circle_dark.png" alt="Expanding ripple at r = 10 cm: the area added per second is the thin ring 2*pi*r*dr, giving dA/dt = 2*pi*r*dr/dt = 60*pi cm^2/s. / 半径 r = 10 cm 的扩张涟漪：每秒增加的面积就是宽度为 dr 的细圆环 2πr·dr，故 dA/dt = 2πr·dr/dt = 60π cm²/s。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-related-rates-expanding-circle_light_zh.png" alt="Expanding ripple at r = 10 cm: the area added per second is the thin ring 2*pi*r*dr, giving dA/dt = 2*pi*r*dr/dt = 60*pi cm^2/s. / 半径 r = 10 cm 的扩张涟漪：每秒增加的面积就是宽度为 dr 的细圆环 2πr·dr，故 dA/dt = 2πr·dr/dt = 60π cm²/s。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-related-rates-expanding-circle_dark_zh.png" alt="Expanding ripple at r = 10 cm: the area added per second is the thin ring 2*pi*r*dr, giving dA/dt = 2*pi*r*dr/dt = 60*pi cm^2/s. / 半径 r = 10 cm 的扩张涟漪：每秒增加的面积就是宽度为 dr 的细圆环 2πr·dr，故 dA/dt = 2πr·dr/dt = 60π cm²/s。">
 <figcaption><span data-lang="en">Expanding ripple at r = 10 cm: the area added per second is the thin ring 2*pi*r*dr, giving dA/dt = 2*pi*r*dr/dt = 60*pi cm^2/s.</span><span data-lang="zh">半径 r = 10 cm 的扩张涟漪：每秒增加的面积就是宽度为 dr 的细圆环 2πr·dr，故 dA/dt = 2πr·dr/dt = 60π cm²/s。</span></figcaption>
 </figure>
-
-    <h2 data-lang="zh">求解相关变化率问题</h2>
-    <div class="h2-rule"></div>
 
     <div class="sg-objectives">
       <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -2027,8 +2155,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <ul data-lang="zh"><li>把文字题翻译成各变化量之间的方程。</li><li>用勾股定理、面积与体积公式以及相似三角形（<code>similar triangles</code>）联系各变量。</li><li>在求导之前用相似三角形消去多余的变量，例如圆锥形水箱问题。</li><li>求出指定瞬时的未知变化率，并写明单位。</li><li>结合题目情境解读答案的符号。</li></ul>
     </div>
 
-    <p data-lang="en">This topic puts the five-step framework from Topic 4.4 into practice. The key challenge is translating a word problem into a mathematical equation and then correctly applying implicit differentiation with respect to time. Let's work through the most common problem types.</p>
-    <p data-lang="zh">本节把小节 4.4 的五步框架付诸实战。关键挑战在于：把文字题翻译成数学方程，然后正确地对时间做隐式求导。下面我们逐一处理最常见的几类题型。</p>
+    <p data-lang="en">This topic puts the five-step framework from Topic 4.4 into practice. The key challenge is translating a word problem into a mathematical equation and then correctly applying implicit differentiation with respect to time. Let's work through the standard problem types.</p>
+    <p data-lang="zh">本节把小节 4.4 的五步框架付诸实战。关键挑战在于：把文字题翻译成数学方程，然后正确地对时间做隐式求导。下面我们逐一处理几类典型题型。</p>
 
     <div class="qref" data-lang="en">
       <div class="qref-title">Related Rates: Common Equation Templates</div>
@@ -2082,7 +2210,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
             <p data-lang="en">When the radius is \(10\) cm, the area is increasing at</p>
             <p data-lang="zh">当半径为 \(10\) cm 时，面积增大的速率为</p>
             \[
-            \frac{dA}{dt}=60\pi\text{ cm}^2/\text{s}\approx 188.5\text{ cm}^2/\text{s}
+            \frac{dA}{dt}=60\pi\ \mathrm{cm^2/s}\approx 188.5\ \mathrm{cm^2/s}
             \]
           </div>
         </div>
@@ -2139,7 +2267,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
             <p data-lang="en">The negative sign means the height is decreasing, so the top of the ladder is sliding <strong>down</strong> at</p>
             <p data-lang="zh">负号表示高度在减小，因此梯顶正在以下列速率<strong>向下</strong>滑动：</p>
             \[
-            \left|\frac{dy}{dt}\right|=\frac{5}{6}\text{ ft/s}
+            \left|\frac{dy}{dt}\right|=\frac{5}{6}\ \mathrm{ft/s}
             \]
           </div>
         </div>
@@ -2271,21 +2399,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <div class="section-label" data-lang="en">Topic 4.6</div>
     <div class="section-label" data-lang="zh">小节 4.6</div>
     <h2 data-lang="en">Approximating Values Using Local Linearity &amp; Linearization</h2>
+    <h2 data-lang="zh">用局部线性与线性近似（<code>linear approximation</code>）估算函数值</h2>
+    <div class="h2-rule"></div>
+
 <!-- dingrui:fig calc4-linearization-tangent -->
 <figure class="dr-fig" id="fig-calc4-linearization-tangent">
 <style>
   #fig-calc4-linearization-tangent img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc4-linearization-tangent .dr-fig-dark { display: none; }
+  #fig-calc4-linearization-tangent .dr-fig-dark, #fig-calc4-linearization-tangent .dr-fig-light-zh, #fig-calc4-linearization-tangent .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc4-linearization-tangent .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc4-linearization-tangent .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc4-linearization-tangent .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc4-linearization-tangent .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-linearization-tangent .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-linearization-tangent .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-linearization-tangent .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-linearization-tangent_light.png" alt="Local linearity: the linearization L(x) = f(a) + f&#x27;(a)(x - a) touches the curve at x = a and stays close near a, with the gap |f(x) - L(x)| growing away from a. / 局部线性：线性近似 L(x) = f(a) + f&#x27;(a)(x − a) 在 x = a 处与曲线相切，附近保持接近，误差 |f(x) − L(x)| 随远离 a 而增大。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-linearization-tangent_dark.png" alt="Local linearity: the linearization L(x) = f(a) + f&#x27;(a)(x - a) touches the curve at x = a and stays close near a, with the gap |f(x) - L(x)| growing away from a. / 局部线性：线性近似 L(x) = f(a) + f&#x27;(a)(x − a) 在 x = a 处与曲线相切，附近保持接近，误差 |f(x) − L(x)| 随远离 a 而增大。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-linearization-tangent_light_zh.png" alt="Local linearity: the linearization L(x) = f(a) + f&#x27;(a)(x - a) touches the curve at x = a and stays close near a, with the gap |f(x) - L(x)| growing away from a. / 局部线性：线性近似 L(x) = f(a) + f&#x27;(a)(x − a) 在 x = a 处与曲线相切，附近保持接近，误差 |f(x) − L(x)| 随远离 a 而增大。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-linearization-tangent_dark_zh.png" alt="Local linearity: the linearization L(x) = f(a) + f&#x27;(a)(x - a) touches the curve at x = a and stays close near a, with the gap |f(x) - L(x)| growing away from a. / 局部线性：线性近似 L(x) = f(a) + f&#x27;(a)(x − a) 在 x = a 处与曲线相切，附近保持接近，误差 |f(x) − L(x)| 随远离 a 而增大。">
 <figcaption><span data-lang="en">Local linearity: the linearization L(x) = f(a) + f'(a)(x - a) touches the curve at x = a and stays close near a, with the gap |f(x) - L(x)| growing away from a.</span><span data-lang="zh">局部线性：线性近似 L(x) = f(a) + f'(a)(x − a) 在 x = a 处与曲线相切，附近保持接近，误差 |f(x) − L(x)| 随远离 a 而增大。</span></figcaption>
 </figure>
-
-    <h2 data-lang="zh">用局部线性与线性近似（<code>linear approximation</code>）估算函数值</h2>
-    <div class="h2-rule"></div>
 
     <div class="sg-objectives">
       <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -2298,41 +2433,73 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 
     <div class="formula-box">
       <div class="formula-label" data-lang="en">Tangent Line Approximation (Linearization)</div>
-      <div class="formula-label" data-lang="zh">切线近似（<code>tangent line approximation</code>）（线性近似）</div>
+      <div class="formula-label" data-lang="zh">切线近似（线性近似）</div>
       \[f(x) \approx L(x) = f(a) + f'(a)(x - a)\]
       <div class="formula-sub" data-lang="en">\(L(x)\) is the linearization of \(f\) at \(x = a\). It is exact at \(x = a\) and a good approximation nearby.</div>
       <div class="formula-sub" data-lang="zh">\(L(x)\) 是 \(f\) 在 \(x = a\) 处的线性近似。在 \(x = a\) 处它精确等于 \(f\)，在附近是良好的近似。</div>
     </div>
 
-    <p data-lang="en">Why would you use an approximation instead of computing \(f(x)\) exactly? In many problems the function is defined only by a differential equation or a table, so no exact formula is available. The tangent line approximation lets you estimate nearby values using only a single known point and the derivative there.</p>
-    <p data-lang="zh">为什么要用近似而不直接精确计算 \(f(x)\)？在许多题目中，函数只由微分方程或表格定义，根本拿不到显式公式。切线近似允许你只用一个已知点和那里的导数值，就估出附近的函数值。</p>
+    <p data-lang="en">Why would you use an approximation instead of computing \(f(x)\) exactly? In some problems the function is defined only by a differential equation or a table, so no exact formula is available. The tangent line approximation lets you estimate nearby values using only a single known point and the derivative there.</p>
+    <p data-lang="zh">为什么要用近似而不直接精确计算 \(f(x)\)？在有些题目中，函数只由微分方程或表格定义，根本拿不到显式公式。切线近似允许你只用一个已知点和那里的导数值，就估出附近的函数值。</p>
 
     <h3 data-lang="en">Over- and Underestimates</h3>
+    <h3 data-lang="zh">高估与低估</h3>
+
 <!-- dingrui:fig calc4-over-underestimate-concavity -->
 <figure class="dr-fig" id="fig-calc4-over-underestimate-concavity">
 <style>
   #fig-calc4-over-underestimate-concavity img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc4-over-underestimate-concavity .dr-fig-dark { display: none; }
+  #fig-calc4-over-underestimate-concavity .dr-fig-dark, #fig-calc4-over-underestimate-concavity .dr-fig-light-zh, #fig-calc4-over-underestimate-concavity .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc4-over-underestimate-concavity .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc4-over-underestimate-concavity .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc4-over-underestimate-concavity .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc4-over-underestimate-concavity .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-over-underestimate-concavity .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-over-underestimate-concavity .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc4-over-underestimate-concavity .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-over-underestimate-concavity_light.png" alt="Over- vs under-estimate: on a concave-up curve the tangent lies below the curve (underestimate), on a concave-down curve it lies above (overestimate). / 高估与低估：凹向上时切线在曲线下方（低估），凹向下时在曲线上方（高估）。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-over-underestimate-concavity_dark.png" alt="Over- vs under-estimate: on a concave-up curve the tangent lies below the curve (underestimate), on a concave-down curve it lies above (overestimate). / 高估与低估：凹向上时切线在曲线下方（低估），凹向下时在曲线上方（高估）。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-over-underestimate-concavity_light_zh.png" alt="Over- vs under-estimate: on a concave-up curve the tangent lies below the curve (underestimate), on a concave-down curve it lies above (overestimate). / 高估与低估：凹向上时切线在曲线下方（低估），凹向下时在曲线上方（高估）。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_4_Contextual_Applications_of_Differentiation/calc4-over-underestimate-concavity_dark_zh.png" alt="Over- vs under-estimate: on a concave-up curve the tangent lies below the curve (underestimate), on a concave-down curve it lies above (overestimate). / 高估与低估：凹向上时切线在曲线下方（低估），凹向下时在曲线上方（高估）。">
 <figcaption><span data-lang="en">Over- vs under-estimate: on a concave-up curve the tangent lies below the curve (underestimate), on a concave-down curve it lies above (overestimate).</span><span data-lang="zh">高估与低估：凹向上时切线在曲线下方（低估），凹向下时在曲线上方（高估）。</span></figcaption>
 </figure>
-
-    <h3 data-lang="zh">高估与低估</h3>
 
     <p data-lang="en">The tangent line approximation is not always on the same side of the curve. Whether it overestimates or underestimates depends on the <strong>concavity</strong> of \(f\) near the point of tangency.</p>
     <p data-lang="zh">切线近似并不总在曲线的同一侧。它是高估还是低估，取决于 \(f\) 在切点附近的<strong>凹凸性（<code>concavity</code>）</strong>。</p>
 
     <div class="concept-box green" data-lang="en">
       <strong>Concavity Determines the Error Direction</strong>
-      If \(f\) is <strong>concave up</strong> (\(f'' > 0\)) near \(a\), the tangent line lies <em>below</em> the curve, so the linearization is an <strong>underestimate</strong>. If \(f\) is <strong>concave down</strong> (\(f'' < 0\)) near \(a\), the tangent line lies <em>above</em> the curve, so the linearization is an <strong>overestimate</strong>. Think: concave up is like a bowl: the tangent line at any point sits beneath the bowl.
+      If \(f'' > 0\) on the interval between \(a\) and \(x\), the graph is <strong>concave up</strong> there and the tangent line lies <em>below</em> the curve, so the linearization is an <strong>underestimate</strong>. If \(f'' < 0\) on that interval, the graph is <strong>concave down</strong>, the tangent line lies <em>above</em> the curve, and the linearization is an <strong>overestimate</strong>. Think: concave up is like a bowl: the tangent line at any point sits beneath the bowl.
     </div>
     <div class="concept-box green" data-lang="zh">
       <strong>凹凸性决定误差方向</strong>
-      若 \(f\) 在 \(a\) 附近<strong>上凹（<code>concave up</code>）</strong>（\(f'' > 0\)），切线位于曲线<em>下方</em>，因此线性近似是<strong>低估</strong>。若 \(f\) 在 \(a\) 附近<strong>下凹（<code>concave down</code>）</strong>（\(f'' < 0\)），切线位于曲线<em>上方</em>，因此线性近似是<strong>高估</strong>。可以这样记忆：上凹像一只碗：任意点处的切线都贴在碗底之下。
+      若在 \(a\) 与 \(x\) 之间的区间上 \(f'' > 0\)，图像在那里<strong>上凹（<code>concave up</code>）</strong>，切线位于曲线<em>下方</em>，因此线性近似是<strong>低估</strong>。若在该区间上 \(f'' < 0\)，图像<strong>下凹（<code>concave down</code>）</strong>，切线位于曲线<em>上方</em>，因此线性近似是<strong>高估</strong>。可以这样记忆：上凹像一只碗：任意点处的切线都贴在碗底之下。
+    </div>
+
+    <div class="table-wrap" data-lang="en">
+      <table>
+        <thead>
+          <tr><th>Second derivative between the two points</th><th>Shape of the graph</th><th>Tangent line</th><th>Estimate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>\(f''&gt;0\) between \(a\) and \(x\)</td><td>Concave up</td><td>Below the graph</td><td>Underestimate</td></tr>
+          <tr><td>\(f''&lt;0\) between \(a\) and \(x\)</td><td>Concave down</td><td>Above the graph</td><td>Overestimate</td></tr>
+          <tr><td>Sign of \(f''\) unknown or changing</td><td>No single concavity</td><td>Can cross the graph</td><td>No conclusion from the tangent line alone</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap" data-lang="zh">
+      <table>
+        <thead>
+          <tr><th>两点之间的二阶导数</th><th>图像形状</th><th>切线位置</th><th>估计</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>\(f''&gt;0\) 在 \(a\) 与 \(x\) 之间成立</td><td>上凹</td><td>在图像下方</td><td>低估</td></tr>
+          <tr><td>\(f''&lt;0\) 在 \(a\) 与 \(x\) 之间成立</td><td>下凹</td><td>在图像上方</td><td>高估</td></tr>
+          <tr><td>\(f''\) 的符号未知或会改变</td><td>没有单一的凹凸性</td><td>可能穿过图像</td><td>仅凭切线无法下结论</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <figure class="sg-fig" role="group">
@@ -2364,6 +2531,33 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       </svg>
       <figcaption><span data-lang="en">Figure 2. f(x) = √x and its tangent line at a = 4, drawn to scale (equal units on both axes). The curve is concave down, so the tangent line lies above it on both sides of x = 4 and every tangent-line estimate is too large. Read the gap at x = 9: L(9) = 3.25 but √9 = 3, an overestimate by 0.25. Near the point of tangency the gap is tiny: at x = 5 it is 2.25 − 2.236 ≈ 0.014, too small to see at this scale.</span><span data-lang="zh">图 2. f(x) = √x 及其在 a = 4 处的切线，按比例绘制（两轴单位长度相同）。曲线下凹，所以在 x = 4 两侧切线都位于曲线上方，切线给出的每个估计值都偏大。在 x = 9 处读出差距：L(9) = 3.25，而 √9 = 3，高估了 0.25。在切点附近差距极小：在 x = 5 处为 2.25 − 2.236 ≈ 0.014，在此比例下几乎看不出。</span></figcaption>
     </figure>
+
+    <h3 data-lang="en">Why Concavity Decides the Error</h3>
+    <h3 data-lang="zh">为什么凹凸性决定误差</h3>
+
+    <div class="sg-fp">
+      <div class="sg-label"><span data-lang="en">First principles: the sign and size of the tangent-line error</span><span data-lang="zh">第一性原理：切线近似误差的符号与大小</span></div>
+      <p data-lang="en">Call the error \(E(x)=f(x)-L(x)\). A positive \(E\) means the graph is above the tangent line, so \(L(x)\) is an underestimate; a negative \(E\) means an overestimate.</p>
+      <p data-lang="zh">把误差记为 \(E(x)=f(x)-L(x)\)。\(E\) 为正表示图像在切线上方，所以 \(L(x)\) 是低估；\(E\) 为负则表示高估。</p>
+      <ol class="sg-steps" data-lang="en">
+        <li>Exact case: for a quadratic \(f(x)=px^2+qx+c\), expanding gives \(E(x)=p(x-a)^2\). Since \(f''(x)=2p\), this is \(E(x)=\frac{f''(a)}{2}(x-a)^2\).</li>
+        <li>General case: near \(a\), a function with a continuous second derivative behaves like a quadratic, so \(E(x)\approx\frac{f''(a)}{2}(x-a)^2\).</li>
+        <li>Sign: \((x-a)^2&gt;0\) on both sides of \(a\), so the error has the sign of \(f''\). That is why concavity, not the sign of \(f'\), decides over or under.</li>
+        <li>Size: making \(x-a\) ten times smaller makes the error about a hundred times smaller. That is why the estimate improves quickly as \(x\) approaches \(a\).</li>
+      </ol>
+      <ol class="sg-steps" data-lang="zh">
+        <li>精确情形：对二次函数 \(f(x)=px^2+qx+c\)，展开得 \(E(x)=p(x-a)^2\)。由于 \(f''(x)=2p\)，这就是 \(E(x)=\frac{f''(a)}{2}(x-a)^2\)。</li>
+        <li>一般情形：在 \(a\) 附近，二阶导数连续的函数表现得像一个二次函数，所以 \(E(x)\approx\frac{f''(a)}{2}(x-a)^2\)。</li>
+        <li>符号：在 \(a\) 的两侧都有 \((x-a)^2&gt;0\)，所以误差与 \(f''\) 同号。这就是为什么决定高估还是低估的是凹凸性，而不是 \(f'\) 的符号。</li>
+        <li>大小：把 \(x-a\) 缩小为原来的十分之一，误差大约缩小为原来的百分之一。这就是为什么 \(x\) 越接近 \(a\)，估计改善得越快。</li>
+      </ol>
+      <p data-lang="en">Check with \(\sqrt{x}\) at \(a=25\): \(f''(25)=-\frac{1}{500}\), so the predicted error at \(x=26\) is \(-\frac{1}{1000}=-0.001\). The actual error is \(\sqrt{26}-5.1\approx -0.00098\).</p>
+      <p data-lang="zh">用 \(\sqrt{x}\) 在 \(a=25\) 处验证：\(f''(25)=-\frac{1}{500}\)，所以 \(x=26\) 处的预测误差为 \(-\frac{1}{1000}=-0.001\)。实际误差为 \(\sqrt{26}-5.1\approx -0.00098\)。</p>
+      <p data-lang="en">The sign also follows without any approximation. We have \(E(a)=0\) and \(E'(x)=f'(x)-f'(a)\), so \(E'(a)=0\), and \(E''=f''\). Suppose \(f''&gt;0\) between \(a\) and \(x\).</p>
+      <p data-lang="zh">不做任何近似也能得到这个符号。有 \(E(a)=0\)，且 \(E'(x)=f'(x)-f'(a)\)，所以 \(E'(a)=0\)，而 \(E''=f''\)。设 \(f''&gt;0\) 在 \(a\) 与 \(x\) 之间成立。</p>
+      <p data-lang="en">Then \(E'\) is increasing there (a positive derivative makes a function increase: Topic 5.3). If \(x&gt;a\), then \(E'&gt;0\) between \(a\) and \(x\), so \(E\) rises from \(E(a)=0\). If \(x&lt;a\), then \(E'&lt;0\) between \(x\) and \(a\), so \(E\) falls to \(0\) at \(a\). Either way \(E(x)&gt;0\): an underestimate.</p>
+      <p data-lang="zh">那么 \(E'\) 在那里递增（导数为正的函数递增：专题 5.3）。若 \(x&gt;a\)，则在 \(a\) 与 \(x\) 之间 \(E'&gt;0\)，所以 \(E\) 从 \(E(a)=0\) 开始上升。若 \(x&lt;a\)，则在 \(x\) 与 \(a\) 之间 \(E'&lt;0\)，所以 \(E\) 一路下降到 \(a\) 处的 \(0\)。无论哪种情形都有 \(E(x)&gt;0\)：即低估。</p>
+    </div>
 
     <details class="sg-we" open>
       <summary><span data-lang="en">Worked Example: Approximating \(\sqrt{26}\)</span><span data-lang="zh">例题：近似 \(\sqrt{26}\)</span></summary>
@@ -2447,10 +2641,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
             <h4 data-lang="en">Step 3: Use concavity to judge the error</h4>
             <h4 data-lang="zh">第 3 步：用凹凸性判断误差</h4>
             \[
-            f''(x)=\frac{1}{2\sqrt{x+3}}>0\quad\text{for } x>-3
+            f''(x)=\frac{1}{2\sqrt{x+3}}
             \]
-            <p data-lang="en">\(f\) is concave up on \([1,1.2]\), so the tangent line lies below the graph: \(f(1.2)\approx 4.4\) is an <strong>underestimate</strong>.</p>
-            <p data-lang="zh">\(f\) 在 \([1,1.2]\) 上上凹，所以切线位于图像下方：\(f(1.2)\approx 4.4\) 是<strong>低估</strong>。</p>
+            <p data-lang="en">This is positive for every \(x>-3\), so \(f\) is concave up on \([1,1.2]\) and the tangent line lies below the graph: \(f(1.2)\approx 4.4\) is an <strong>underestimate</strong>.</p>
+            <p data-lang="zh">它对每个 \(x>-3\) 都为正，所以 \(f\) 在 \([1,1.2]\) 上上凹，切线位于图像下方：\(f(1.2)\approx 4.4\) 是<strong>低估</strong>。</p>
             <div class="solution-check" data-lang="en">Why this works: only \(f(1)\) and the slope \(f'(1)\) are needed to build the tangent line, and the sign of \(f''\) on the interval between \(1\) and \(1.2\) tells which side of the graph that line lies on.</div>
             <div class="solution-check" data-lang="zh">原理：构造切线只需要 \(f(1)\) 和斜率 \(f'(1)\)，而 \(f''\) 在 \(1\) 与 \(1.2\) 之间的符号决定切线位于图像的哪一侧。</div>
           </div>
@@ -2478,6 +2672,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <summary><span data-lang="en">Use the tangent line to \(y=e^x\) at \(x=0\) to approximate \(e^{0.2}\), and explain from Figure 2's idea why the estimate is on the low side.</span><span data-lang="zh">用 \(y=e^x\) 在 \(x=0\) 处的切线估算 \(e^{0.2}\)，并按图 2 的思路解释为什么估计值偏低。</span></summary>
         <div class="sg-a"><p data-lang="en">\(L(x)=1+x\), so \(e^{0.2}\approx 1.2\). Because \(\frac{d^2}{dx^2}e^x=e^x>0\), the graph is concave up and the tangent line lies below it, so \(1.2\) is an underestimate (indeed \(e^{0.2}\approx 1.2214\)).</p><p data-lang="zh">\(L(x)=1+x\)，所以 \(e^{0.2}\approx 1.2\)。因为 \(\frac{d^2}{dx^2}e^x=e^x>0\)，图像上凹，切线位于其下方，所以 \(1.2\) 是低估（事实上 \(e^{0.2}\approx 1.2214\)）。</p></div>
       </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">In Figure 2 the error at \(x=5\) is \(E(5)=f(5)-L(5)\approx -0.014\) (the tangent line is above the curve). Without a calculator, roughly what is \(E(4.1)\), and why?</span><span data-lang="zh">在图 2 中，\(x=5\) 处的误差为 \(E(5)=f(5)-L(5)\approx -0.014\)（切线在曲线上方）。不用计算器，估计 \(E(4.1)\) 大约是多少，并说明理由。</span></summary>
+        <div class="sg-a"><p data-lang="en">\(x-a\) shrinks from \(1\) to \(0.1\), ten times smaller, so the error shrinks about a hundred times and keeps its sign: \(E(4.1)\approx -0.00014\). The formula \(\frac{f''(4)}{2}(0.1)^2=-\frac{1}{64}(0.01)\approx -0.00016\) agrees, and the actual value is \(E(4.1)=\sqrt{4.1}-2.025\approx -0.00015\).</p><p data-lang="zh">\(x-a\) 从 \(1\) 缩小到 \(0.1\)，即缩小为十分之一，所以误差大约缩小为百分之一，且符号不变：\(E(4.1)\approx -0.00014\)。公式 \(\frac{f''(4)}{2}(0.1)^2=-\frac{1}{64}(0.01)\approx -0.00016\) 与之一致，而实际值为 \(E(4.1)=\sqrt{4.1}-2.025\approx -0.00015\)。</p></div>
+      </details>
     </div>
 
     <hr>
@@ -2495,8 +2693,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 
     <div class="sg-objectives">
       <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
-      <ul data-lang="en"><li>Identify the forms \(\frac{0}{0}\) and \(\frac{\infty}{\infty}\) by evaluating the limits of numerator and denominator.</li><li>Apply L'Hôpital's Rule by differentiating the numerator and the denominator separately.</li><li>Apply the rule again when the new limit is still indeterminate.</li><li>Rewrite a \(0 \cdot \infty\) product as a quotient before applying the rule.</li><li>Explain why the rule gives a wrong answer when the form is not indeterminate.</li></ul>
-      <ul data-lang="zh"><li>分别求分子、分母的极限，辨识 \(\frac{0}{0}\) 与 \(\frac{\infty}{\infty}\) 形式。</li><li>分别对分子和分母求导来应用洛必达法则。</li><li>当新的极限仍是不定式时再次应用该法则。</li><li>在应用法则之前把 \(0 \cdot \infty\) 型乘积改写成商。</li><li>解释为什么形式不是不定式时，该法则会给出错误答案。</li></ul>
+      <ul data-lang="en"><li>Identify the forms \(\frac{0}{0}\) and \(\frac{\infty}{\infty}\) by evaluating the limits of numerator and denominator.</li><li>Apply L'Hôpital's Rule by differentiating the numerator and the denominator separately.</li><li>Apply the rule again when the new limit is still indeterminate.</li><li>State the conditions under which the rule applies.</li><li>Explain why the rule can give a wrong answer when the form is not indeterminate.</li></ul>
+      <ul data-lang="zh"><li>分别求分子、分母的极限，辨识 \(\frac{0}{0}\) 与 \(\frac{\infty}{\infty}\) 形式。</li><li>分别对分子和分母求导来应用洛必达法则。</li><li>当新的极限仍是不定式时再次应用该法则。</li><li>说明该法则适用的条件。</li><li>解释为什么形式不是不定式时，该法则可能给出错误答案。</li></ul>
     </div>
 
     <p data-lang="en">Sometimes direct substitution into a limit yields \(\frac{0}{0}\) or \(\frac{\infty}{\infty}\), forms that are called <strong>indeterminate</strong> because they do not have a definite value without further analysis. L'Hôpital's Rule provides an elegant resolution: under these conditions, the limit of the ratio equals the limit of the ratio of the derivatives.</p>
@@ -2505,11 +2703,52 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <div class="formula-box">
       <div class="formula-label" data-lang="en">L'Hôpital's Rule</div>
       <div class="formula-label" data-lang="zh">洛必达法则</div>
-      \[\text{If } \lim_{x \to a}\frac{f(x)}{g(x)} \text{ yields } \frac{0}{0} \text{ or } \frac{\pm\infty}{\pm\infty}, \text{ then:}\]
+      <p data-lang="en">Suppose \(f\) and \(g\) are differentiable near \(a\) (except possibly at \(a\)), \(g'(x)\neq 0\) near \(a\), and \(\lim_{x \to a}\frac{f(x)}{g(x)}\) has the form \(\frac{0}{0}\) or \(\frac{\pm\infty}{\pm\infty}\). Then</p>
+      <p data-lang="zh">设 \(f\) 与 \(g\) 在 \(a\) 附近可导（\(a\) 处可以除外），在 \(a\) 附近 \(g'(x)\neq 0\)，且 \(\lim_{x \to a}\frac{f(x)}{g(x)}\) 的形式为 \(\frac{0}{0}\) 或 \(\frac{\pm\infty}{\pm\infty}\)。那么</p>
       \[\lim_{x \to a}\frac{f(x)}{g(x)} = \lim_{x \to a}\frac{f'(x)}{g'(x)}\]
-      <div class="formula-sub" data-lang="en">…provided the right-hand limit exists (or is \(\pm\infty\)). Can be applied repeatedly if needed.</div>
-      <div class="formula-sub" data-lang="zh">……前提是右侧极限存在（或为 \(\pm\infty\)）。必要时可反复应用。</div>
+      <div class="formula-sub" data-lang="en">provided the limit on the right side of the equation exists (or is \(\pm\infty\)). The rule can be applied again if the new limit is still indeterminate.</div>
+      <div class="formula-sub" data-lang="zh">前提是等号右边的极限存在（或为 \(\pm\infty\)）。若新的极限仍是不定式，可以再次应用该法则。</div>
     </div>
+
+    <h3 data-lang="en">Why the Rule Works</h3>
+    <h3 data-lang="zh">法则为什么成立</h3>
+
+    <div class="sg-fp">
+      <div class="sg-label"><span data-lang="en">First principles: the rule from local linearity</span><span data-lang="zh">第一性原理：由局部线性推出这条法则</span></div>
+      <p data-lang="en">Take the simplest \(\frac{0}{0}\) case: \(f(a)=g(a)=0\), both functions differentiable at \(a\), and \(g'(a)\neq 0\).</p>
+      <p data-lang="zh">先看最简单的 \(\frac{0}{0}\) 情形：\(f(a)=g(a)=0\)，两个函数在 \(a\) 处都可导，且 \(g'(a)\neq 0\)。</p>
+      <ol class="sg-steps" data-lang="en">
+        <li>Local linearity (Topic 4.6): near \(a\), \(f(x)\approx f(a)+f'(a)(x-a)=f'(a)(x-a)\) and \(g(x)\approx g'(a)(x-a)\).</li>
+        <li>In the ratio the common factor \(x-a\) cancels: \(\frac{f(x)}{g(x)}\approx\frac{f'(a)(x-a)}{g'(a)(x-a)}=\frac{f'(a)}{g'(a)}\).</li>
+        <li>To make this exact, divide the top and the bottom by \(x-a\), which is allowed because \(x\neq a\): \(\frac{f(x)}{g(x)}=\frac{\bigl(f(x)-f(a)\bigr)/(x-a)}{\bigl(g(x)-g(a)\bigr)/(x-a)}\). As \(x\to a\) the top tends to \(f'(a)\) and the bottom to \(g'(a)\neq 0\), so the limit is \(\frac{f'(a)}{g'(a)}\).</li>
+      </ol>
+      <ol class="sg-steps" data-lang="zh">
+        <li>局部线性（专题 4.6）：在 \(a\) 附近，\(f(x)\approx f(a)+f'(a)(x-a)=f'(a)(x-a)\)，且 \(g(x)\approx g'(a)(x-a)\)。</li>
+        <li>在比值中，公因子 \(x-a\) 约去：\(\frac{f(x)}{g(x)}\approx\frac{f'(a)(x-a)}{g'(a)(x-a)}=\frac{f'(a)}{g'(a)}\)。</li>
+        <li>要把它变成精确的论证，把分子和分母同除以 \(x-a\)（因为 \(x\neq a\)，所以可以除）：\(\frac{f(x)}{g(x)}=\frac{\bigl(f(x)-f(a)\bigr)/(x-a)}{\bigl(g(x)-g(a)\bigr)/(x-a)}\)。当 \(x\to a\) 时，分子趋于 \(f'(a)\)，分母趋于 \(g'(a)\neq 0\)，所以极限为 \(\frac{f'(a)}{g'(a)}\)。</li>
+      </ol>
+      <p data-lang="en">The full rule is stronger. It uses the limit of \(\frac{f'(x)}{g'(x)}\) rather than its value at \(a\), which is needed when \(f'(a)=g'(a)=0\) (the second worked example below), and it also covers \(\frac{\infty}{\infty}\). Its proof uses Cauchy's mean value theorem, a generalisation of the mean value theorem of Topic 5.1.</p>
+      <p data-lang="zh">完整的法则更强。它用的是 \(\frac{f'(x)}{g'(x)}\) 的极限，而不是它在 \(a\) 处的值；当 \(f'(a)=g'(a)=0\) 时（见下面第二道例题）就需要这一点。它还适用于 \(\frac{\infty}{\infty}\)。其证明要用到柯西中值定理（<code>Cauchy's mean value theorem</code>），它是专题 5.1 中值定理的推广。</p>
+      <p data-lang="en">Its hypotheses: \(f\) and \(g\) are differentiable on an open interval around \(a\) (except possibly at \(a\)), \(g'(x)\neq 0\) there for \(x\neq a\), the limit has the form \(\frac{0}{0}\) or \(\frac{\pm\infty}{\pm\infty}\), and \(\lim_{x\to a}\frac{f'(x)}{g'(x)}\) exists or is \(\pm\infty\).</p>
+      <p data-lang="zh">它的前提条件：\(f\) 与 \(g\) 在包含 \(a\) 的某个开区间上可导（\(a\) 处可以除外），且在该区间上当 \(x\neq a\) 时 \(g'(x)\neq 0\)；极限的形式为 \(\frac{0}{0}\) 或 \(\frac{\pm\infty}{\pm\infty}\)；并且 \(\lim_{x\to a}\frac{f'(x)}{g'(x)}\) 存在或为 \(\pm\infty\)。</p>
+    </div>
+
+    <h3 data-lang="en">A Short History</h3>
+    <h3 data-lang="zh">简短的历史</h3>
+
+    <div class="sg-hist">
+      <div class="sg-label"><span data-lang="en">History: whose rule is it?</span><span data-lang="zh">历史：这条法则是谁的？</span></div>
+      <p data-lang="en">The rule first appeared in print in 1696, in Guillaume de l'Hôpital's <em>Analyse des infiniment petits pour l'intelligence des lignes courbes</em>. The MacTutor History of Mathematics archive describes the book as the first textbook on the differential calculus.</p>
+      <p data-lang="zh">这条法则最早于 1696 年见诸印刷，出现在纪尧姆·德·洛必达（<code>Guillaume de l'Hôpital</code>）的<code>Analyse des infiniment petits pour l'intelligence des lignes courbes</code>（《无穷小分析》）一书中。<code>MacTutor</code> 数学史档案称这本书是第一本微分学教科书。</p>
+      <p data-lang="en">The mathematics came largely from his teacher, Johann Bernoulli. MacTutor quotes a letter of 17 March 1694 in which l'Hôpital offered Bernoulli a retainer of 300 pounds for his discoveries and asked him not to share them with others. Historian Dirk Struik (1963) dates Bernoulli's letter sending the \(\frac{0}{0}\) rule to 22 July 1694.</p>
+      <p data-lang="zh">其中的数学主要来自他的老师约翰·伯努利（<code>Johann Bernoulli</code>）。<code>MacTutor</code> 引用了 1694 年 3 月 17 日的一封信：洛必达提出付给伯努利 300 镑的聘金，换取他的发现，并要求他不要告诉别人。数学史家斯特罗伊克（<code>Dirk Struik</code>，1963）把伯努利寄出 \(\frac{0}{0}\) 法则的那封信定在 1694 年 7 月 22 日。</p>
+      <p data-lang="en">In his preface l'Hôpital thanked the Bernoullis and Leibniz. According to MacTutor, a manuscript copy of Bernoulli's course came to light only in 1921 and showed how closely the book followed it. The name stayed with the book's author.</p>
+      <p data-lang="zh">洛必达在序言中感谢了伯努利兄弟和莱布尼茨。据 <code>MacTutor</code> 记载，伯努利讲授课程的一份手稿抄本直到 1921 年才被发现，它表明这本书与课程讲义有多么接近。法则的名字则一直留给了这本书的作者。</p>
+      <p><a href="https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: L'Hôpital's rule (History section, citing Struik 1963)</span><span data-lang="zh">维基百科：<code>L'Hôpital's rule</code>（历史一节，引用 <code>Struik</code> 1963 年的文章）</span></a></p>
+    </div>
+
+    <h3 data-lang="en">Applying the Rule</h3>
+    <h3 data-lang="zh">应用这条法则</h3>
 
     <div class="concept-box red" data-lang="en">
       <strong>Critical: You Must Verify the Indeterminate Form First</strong>
@@ -2531,11 +2770,11 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 
     <div class="concept-box" data-lang="en">
       <strong>Which Forms the Rule Handles</strong>
-      L'Hôpital's Rule applies directly only to the indeterminate forms \(\frac{0}{0}\) and \(\frac{\infty}{\infty}\). Other indeterminate forms such as \(0 \cdot \infty\), \(\infty - \infty\), \(0^0\), \(1^\infty\), \(\infty^0\) must first be <strong>rewritten</strong> as a quotient of one of those two types. For a product of the form \(0 \cdot \infty\), move one factor into the denominator (e.g., \(x \ln x = \dfrac{\ln x}{1/x}\)). See the worked example below.
+      L'Hôpital's Rule applies directly only to the indeterminate forms \(\frac{0}{0}\) and \(\frac{\infty}{\infty}\). Any other indeterminate form must first be <strong>rewritten</strong> as a quotient of one of those two types; the optional Going Deeper box after the worked examples shows how.
     </div>
     <div class="concept-box" data-lang="zh">
       <strong>法则适用于哪些形式</strong>
-      洛必达法则只能直接用于 \(\frac{0}{0}\) 与 \(\frac{\infty}{\infty}\) 这两类不定式。其他不定式如 \(0 \cdot \infty\)、\(\infty - \infty\)、\(0^0\)、\(1^\infty\)、\(\infty^0\) 必须先<strong>改写</strong>成这两类之一的商。对于 \(0 \cdot \infty\) 形式的乘积，把其中一个因子移到分母（例如 \(x \ln x = \dfrac{\ln x}{1/x}\)）。请见下面的例题。
+      洛必达法则只能直接用于 \(\frac{0}{0}\) 与 \(\frac{\infty}{\infty}\) 这两类不定式。其他任何不定式都必须先<strong>改写</strong>成这两类之一的商；例题之后可选的拓展框展示了做法。
     </div>
 
     <details class="sg-we" open>
@@ -2564,6 +2803,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
             \[
             \lim_{x\to 0}\frac{\cos x}{1}=\frac{\cos 0}{1}=1
             \]
+            <div class="solution-check" data-lang="en">Why this is a check, not a proof: the rule used \(\frac{d}{dx}\sin x=\cos x\), and that derivative was itself found from this very limit. The squeeze theorem (Topic 1.8) is what proves \(\lim_{x\to 0}\frac{\sin x}{x}=1\); L'Hôpital's Rule only confirms it.</div>
+            <div class="solution-check" data-lang="zh">为什么这只是验证而不是证明：这里用到了 \(\frac{d}{dx}\sin x=\cos x\)，而这个导数本身就是由这个极限求出的。真正证明 \(\lim_{x\to 0}\frac{\sin x}{x}=1\) 的是夹逼定理（专题 1.8）；洛必达法则只是对它的确认。</div>
           </div>
         </div>
       </div>
@@ -2611,9 +2852,11 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       </div>
     </details>
 
-    <details class="sg-we" open>
-      <summary><span data-lang="en">Worked Example: Rewriting \(0 \cdot \infty\) for L'Hôpital (\(\displaystyle\lim_{x \to 0^+}\, x \ln x\))</span><span data-lang="zh">例题：把 \(0 \cdot \infty\) 改写后再用洛必达（\(\displaystyle\lim_{x \to 0^+}\, x \ln x\)）</span></summary>
+    <details>
+      <summary><span data-lang="en">Going Deeper (optional): Other Indeterminate Forms, such as \(\displaystyle\lim_{x \to 0^+}\, x \ln x\)</span><span data-lang="zh">拓展（选读）：其他不定式，例如 \(\displaystyle\lim_{x \to 0^+}\, x \ln x\)</span></summary>
       <div class="detail-body">
+        <p data-lang="en">Besides \(\frac{0}{0}\) and \(\frac{\infty}{\infty}\), there are other indeterminate forms: \(0 \cdot \infty\), \(\infty - \infty\), \(0^0\), \(1^\infty\) and \(\infty^0\). Each must be rewritten as a quotient before the rule can be used. Here is the product case.</p>
+        <p data-lang="zh">除了 \(\frac{0}{0}\) 与 \(\frac{\infty}{\infty}\)，还有其他不定式：\(0 \cdot \infty\)、\(\infty - \infty\)、\(0^0\)、\(1^\infty\) 与 \(\infty^0\)。每一种都必须先改写成商，才能使用该法则。下面是乘积的情形。</p>
         <p class="worked-intro" data-lang="en">L'Hôpital does not apply directly to a \(0 \cdot \infty\) form. The strategy is to move one factor to the denominator so the limit becomes \(\frac{0}{0}\) or \(\frac{\infty}{\infty}\), then apply L'Hôpital.</p>
         <p class="worked-intro" data-lang="zh">洛必达法则不能直接用于 \(0 \cdot \infty\) 形式。策略是把其中一个因子移到分母，使极限变成 \(\frac{0}{0}\) 或 \(\frac{\infty}{\infty}\)，再用洛必达。</p>
         <div class="worked-solution">
@@ -2700,6 +2943,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <summary><span data-lang="en">A student writes \(\displaystyle\lim_{x\to 0}\frac{x+1}{x+2}=\lim_{x\to 0}\frac{1}{1}=1\). What is wrong, and what is the correct limit?</span><span data-lang="zh">某学生写出 \(\displaystyle\lim_{x\to 0}\frac{x+1}{x+2}=\lim_{x\to 0}\frac{1}{1}=1\)。错在哪里？正确的极限是多少？</span></summary>
         <div class="sg-a"><p data-lang="en">The form at \(x=0\) is \(\frac{1}{2}\), not indeterminate, so L'Hôpital's Rule does not apply. Direct substitution gives the correct limit \(\frac{1}{2}\).</p><p data-lang="zh">在 \(x=0\) 处形式为 \(\frac{1}{2}\)，不是不定式，所以洛必达法则不适用。直接代入得到正确的极限 \(\frac{1}{2}\)。</p></div>
       </details>
+      <details class="sg-q">
+        <summary><span data-lang="en">State the conditions you must check before writing \(\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}\).</span><span data-lang="zh">在写出 \(\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}\) 之前，必须检查哪些条件？</span></summary>
+        <div class="sg-a"><p data-lang="en">The limit must have the form \(\frac{0}{0}\) or \(\frac{\pm\infty}{\pm\infty}\); \(f\) and \(g\) must be differentiable near \(a\) with \(g'(x)\neq 0\) near \(a\) (except possibly at \(a\)); and the new limit \(\lim_{x\to a}\frac{f'(x)}{g'(x)}\) must exist or be \(\pm\infty\).</p><p data-lang="zh">极限的形式必须是 \(\frac{0}{0}\) 或 \(\frac{\pm\infty}{\pm\infty}\)；\(f\) 与 \(g\) 在 \(a\) 附近必须可导，且在 \(a\) 附近 \(g'(x)\neq 0\)（\(a\) 处可以除外）；新的极限 \(\lim_{x\to a}\frac{f'(x)}{g'(x)}\) 必须存在或为 \(\pm\infty\)。</p></div>
+      </details>
     </div>
 
     <hr>
@@ -2718,11 +2965,11 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <div class="card-grid">
       <div class="card" data-lang="en">
         <h4>Multiple Choice: Contextual Interpretation</h4>
-        <p>A multiple-choice item may list several interpretations of a derivative and ask which one is correct. Look for the answer that includes: (1) a specific time/input, (2) "increasing" or "decreasing", (3) the correct magnitude, and (4) correct units. Wrong options often swap units, confuse total change with rate, or omit "per unit."</p>
+        <p>A multiple-choice item may list several interpretations of a derivative and ask which one is correct. Look for the answer that includes: (1) a specific time/input, (2) "increasing" or "decreasing", (3) the correct magnitude, and (4) correct units. Wrong options may swap units, confuse total change with rate, or omit "per unit."</p>
       </div>
       <div class="card" data-lang="zh">
         <h4>选择题：情境解读</h4>
-        <p>选择题可能列出一个导数的几种解读，问哪一项正确。要找包含以下四个要素的选项：(1) 具体的时刻/输入值，(2) "递增"或"递减"，(3) 正确的数值大小，(4) 正确的单位。错误选项常常会换错单位、把总变化与变化率混淆，或漏掉"每单位"。</p>
+        <p>选择题可能列出一个导数的几种解读，问哪一项正确。要找包含以下四个要素的选项：(1) 具体的时刻/输入值，(2) "递增"或"递减"，(3) 正确的数值大小，(4) 正确的单位。错误选项可能会换错单位、把总变化与变化率混淆，或漏掉"每单位"。</p>
       </div>
       <div class="card" data-lang="en">
         <h4>Free Response: Related Rates</h4>
@@ -2750,6 +2997,19 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       </div>
     </div>
 
+    <h3 data-lang="en">Further Reading</h3>
+    <h3 data-lang="zh">延伸阅读</h3>
+    <ul class="sg-list" data-lang="en">
+      <li><a href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax Calculus Volume 1</a>: Section 3.4 (derivatives as rates of change) and Sections 4.1, 4.2 and 4.8 (related rates, linear approximations, L'Hôpital's rule).</li>
+      <li><a href="https://tutorial.math.lamar.edu/Classes/CalcI/RelatedRates.aspx" target="_blank" rel="noopener">Paul's Online Math Notes: Related Rates</a> and <a href="https://tutorial.math.lamar.edu/Classes/CalcI/LHospitalsRule.aspx" target="_blank" rel="noopener">L'Hospital's Rule and Indeterminate Forms</a> (Lamar University), with many more worked examples.</li>
+      <li><a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/" target="_blank" rel="noopener">MIT OpenCourseWare 18.01SC, Single Variable Calculus</a>: lecture videos, notes and problem sets.</li>
+    </ul>
+    <ul class="sg-list" data-lang="zh">
+      <li><a href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax Calculus Volume 1</a>：第 3.4 节（作为变化率的导数）以及第 4.1、4.2、4.8 节（相关变化率、线性近似、洛必达法则）。</li>
+      <li><a href="https://tutorial.math.lamar.edu/Classes/CalcI/RelatedRates.aspx" target="_blank" rel="noopener">Paul's Online Math Notes: Related Rates</a> 与 <a href="https://tutorial.math.lamar.edu/Classes/CalcI/LHospitalsRule.aspx" target="_blank" rel="noopener">L'Hospital's Rule and Indeterminate Forms</a>（拉马尔大学），有更多例题。</li>
+      <li><a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/" target="_blank" rel="noopener">MIT OpenCourseWare 18.01SC, Single Variable Calculus</a>：讲座视频、讲义与习题。</li>
+    </ul>
+
     <hr>
   </section>
 
@@ -2764,21 +3024,21 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <div class="h2-rule"></div>
 
     <div class="concept-box red" data-lang="en">
-      <strong>The Most Common Unit 4 Errors</strong>
+      <strong>Unit 4 Errors to Avoid</strong>
       <p><strong>1. Missing units in interpretations.</strong> "The population is increasing at 2.4" is incomplete. It must be "2.4 thousand people per year."</p>
       <p><strong>2. Confusing speed with velocity.</strong> Speed \(= |v(t)|\) and is always non-negative. Saying "the speed is \(-5\)" is meaningless.</p>
       <p><strong>3. Substituting before differentiating in related rates.</strong> Plugging in numbers before taking \(\frac{d}{dt}\) kills the problem. Variables first, numbers after.</p>
-      <p><strong>4. Applying L'Hôpital's without verifying the form.</strong> If the limit is not \(\frac{0}{0}\) or \(\frac{\infty}{\infty}\), L'Hôpital's Rule does not apply. Applying it anyway produces a wrong answer.</p>
+      <p><strong>4. Applying L'Hôpital's without verifying the form.</strong> If the limit is not \(\frac{0}{0}\) or \(\frac{\infty}{\infty}\), L'Hôpital's Rule does not apply. Applying it anyway can produce a wrong answer, as with \(\lim_{x\to 0}\frac{x+1}{x+2}\).</p>
       <p><strong>5. Using the quotient rule instead of L'Hôpital's.</strong> L'Hôpital's says differentiate top and bottom <em>separately</em>. It is not the derivative of the fraction.</p>
       <p><strong>6. Forgetting concavity when assessing over/underestimate.</strong> Without knowing whether \(f\) is concave up or down, you cannot say whether a linearization is too high or too low.</p>
       <p><strong>7. Saying "the derivative is changing" instead of "the quantity is changing."</strong> The derivative <em>describes</em> how the original quantity changes. Say "the temperature is decreasing," not "the derivative is decreasing."</p>
     </div>
     <div class="concept-box red" data-lang="zh">
-      <strong>本单元最常见的错误</strong>
+      <strong>本单元要避免的错误</strong>
       <p><strong>1. 解读时漏写单位。</strong>"人口正以 2.4 增长"是不完整的。必须写成"每年 2.4 千人"。</p>
       <p><strong>2. 把速率与速度混为一谈。</strong>速率 \(= |v(t)|\)，始终非负。说"速率为 \(-5\)"毫无意义。</p>
       <p><strong>3. 相关变化率里在求导前就代数。</strong>在 \(\frac{d}{dt}\) 之前代入数值会把问题做坏。先保留变量，后代数。</p>
-      <p><strong>4. 不验证形式就用洛必达。</strong>如果极限不是 \(\frac{0}{0}\) 或 \(\frac{\infty}{\infty}\)，洛必达法则不适用。强行使用会得到错误答案。</p>
+      <p><strong>4. 不验证形式就用洛必达。</strong>如果极限不是 \(\frac{0}{0}\) 或 \(\frac{\infty}{\infty}\)，洛必达法则不适用。强行使用可能得到错误答案，例如 \(\lim_{x\to 0}\frac{x+1}{x+2}\)。</p>
       <p><strong>5. 用商的法则代替洛必达。</strong>洛必达要求分子分母<em>分别</em>求导，不是把整个分式作为商求导。</p>
       <p><strong>6. 判断高估/低估时忘记凹凸性。</strong>不知道 \(f\) 是上凹还是下凹，就无法判断线性近似偏高还是偏低。</p>
       <p><strong>7. 说"导数在变化"而不是"该量在变化"。</strong>导数<em>描述</em>原始量是如何变化的。要说"温度在降低"，而不是"导数在减小"。</p>
@@ -2803,7 +3063,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <div class="flashcard" onclick="this.classList.toggle('flipped')">
         <div class="flashcard-inner">
           <div class="flashcard-front"><span data-lang="en">Units of \(f'(x)\)</span><span data-lang="zh">\(f'(x)\) 的单位</span></div>
-          <div class="flashcard-back">\[\frac{\text{units of }f}{\text{units of }x}\]</div>
+          <div class="flashcard-back"><span data-lang="en">Units of \(f\) divided by units of \(x\)</span><span data-lang="zh">\(f\) 的单位除以 \(x\) 的单位</span></div>
         </div>
       </div>
       <div class="flashcard" onclick="this.classList.toggle('flipped')">
@@ -2879,25 +3139,25 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <div class="quiz-opt" data-idx="0">(A) \(t > 2\)</div>
         <div class="quiz-opt" data-idx="1">(B) \(t > 0\)</div>
         <div class="quiz-opt" data-idx="2">(C) \(t < 0\)</div>
-        <div class="quiz-opt" data-idx="3">(D) \(0 < t < 2\)</div>
+        <div class="quiz-opt" data-idx="3">(D) \(0 \le t < 2\)</div>
       </div>
-      <div class="quiz-explain correct-exp" data-lang="en">\(v(t)=s'(t)=2t-4\). Setting \(v < 0\): \(2t-4 < 0 \Rightarrow t < 2\). For \(t \geq 0\), the particle moves left on \((0,2)\).</div>
-      <div class="quiz-explain correct-exp" data-lang="zh">\(v(t)=s'(t)=2t-4\)。令 \(v < 0\)：\(2t-4 < 0 \Rightarrow t < 2\)。当 \(t \geq 0\) 时，质点在 \((0,2)\) 上向左运动。</div>
-      <div class="quiz-explain wrong-exp" data-lang="en">Find velocity: \(v(t) = 2t - 4\). Moving left means \(v < 0\). Solve \(2t - 4 < 0\) to get \(t < 2\); since \(t \geq 0\), the interval is \(0 < t < 2\).</div>
-      <div class="quiz-explain wrong-exp" data-lang="zh">求速度：\(v(t) = 2t - 4\)。向左意味着 \(v < 0\)。解 \(2t - 4 < 0\) 得 \(t < 2\)；由于 \(t \geq 0\)，所求区间为 \(0 < t < 2\)。</div>
+      <div class="quiz-explain correct-exp" data-lang="en">\(v(t)=s'(t)=2t-4\). Setting \(v < 0\): \(2t-4 < 0 \Rightarrow t < 2\). Since \(t \geq 0\) and \(v(0)=-4<0\), the particle moves left for \(0 \le t < 2\).</div>
+      <div class="quiz-explain correct-exp" data-lang="zh">\(v(t)=s'(t)=2t-4\)。令 \(v < 0\)：\(2t-4 < 0 \Rightarrow t < 2\)。由于 \(t \geq 0\) 且 \(v(0)=-4<0\)，质点在 \(0 \le t < 2\) 时向左运动。</div>
+      <div class="quiz-explain wrong-exp" data-lang="en">Find velocity: \(v(t) = 2t - 4\). Moving left means \(v < 0\). Solve \(2t - 4 < 0\) to get \(t < 2\); since \(t \geq 0\), the interval is \(0 \le t < 2\).</div>
+      <div class="quiz-explain wrong-exp" data-lang="zh">求速度：\(v(t) = 2t - 4\)。向左意味着 \(v < 0\)。解 \(2t - 4 < 0\) 得 \(t < 2\)；由于 \(t \geq 0\)，所求区间为 \(0 \le t < 2\)。</div>
     </div>
 
     <div class="quiz" data-answer="0">
-      <div class="quiz-q" data-lang="en"><strong>Q3.</strong> If \(f(2) = 5\), \(f'(2) = 3\), and \(f''(2) < 0\), is the linearization at \(x = 2\) an overestimate or underestimate of \(f(2.1)\)?</div>
-      <div class="quiz-q" data-lang="zh"><strong>Q3.</strong> 若 \(f(2) = 5\)、\(f'(2) = 3\)、\(f''(2) < 0\)，在 \(x = 2\) 处的线性近似对 \(f(2.1)\) 是高估还是低估？</div>
+      <div class="quiz-q" data-lang="en"><strong>Q3.</strong> If \(f(2) = 5\), \(f'(2) = 3\), and \(f''(x) < 0\) for \(2 \le x \le 2.1\), is the linearization at \(x = 2\) an overestimate or underestimate of \(f(2.1)\)?</div>
+      <div class="quiz-q" data-lang="zh"><strong>Q3.</strong> 若 \(f(2) = 5\)、\(f'(2) = 3\)，且当 \(2 \le x \le 2.1\) 时 \(f''(x) < 0\)，在 \(x = 2\) 处的线性近似对 \(f(2.1)\) 是高估还是低估？</div>
       <div class="quiz-options">
         <div class="quiz-opt" data-idx="0"><span data-lang="en">(A) Overestimate, because \(f\) is concave down</span><span data-lang="zh">(A) 高估，因为 \(f\) 下凹</span></div>
         <div class="quiz-opt" data-idx="1"><span data-lang="en">(B) Underestimate, because \(f\) is concave down</span><span data-lang="zh">(B) 低估，因为 \(f\) 下凹</span></div>
         <div class="quiz-opt" data-idx="2"><span data-lang="en">(C) Overestimate, because \(f'(2) > 0\)</span><span data-lang="zh">(C) 高估，因为 \(f'(2) > 0\)</span></div>
         <div class="quiz-opt" data-idx="3"><span data-lang="en">(D) Cannot be determined</span><span data-lang="zh">(D) 无法判断</span></div>
       </div>
-      <div class="quiz-explain correct-exp" data-lang="en">Since \(f''(2) < 0\), \(f\) is concave down near \(x = 2\). The tangent line lies above the curve, so the linearization overestimates.</div>
-      <div class="quiz-explain correct-exp" data-lang="zh">由于 \(f''(2) < 0\)，\(f\) 在 \(x = 2\) 附近下凹。切线位于曲线之上，因此线性近似高估。</div>
+      <div class="quiz-explain correct-exp" data-lang="en">Since \(f''(x) < 0\) on \([2, 2.1]\), \(f\) is concave down there. The tangent line lies above the curve, so the linearization overestimates.</div>
+      <div class="quiz-explain correct-exp" data-lang="zh">由于在 \([2, 2.1]\) 上 \(f''(x) < 0\)，\(f\) 在那里下凹。切线位于曲线之上，因此线性近似高估。</div>
       <div class="quiz-explain wrong-exp" data-lang="en">Concave down (\(f'' < 0\)) → tangent line above curve → overestimate. The sign of \(f'\) determines whether \(f\) is increasing or decreasing, not the error direction of the approximation.</div>
       <div class="quiz-explain wrong-exp" data-lang="zh">下凹（\(f'' < 0\)）→ 切线在曲线之上 → 高估。\(f'\) 的符号决定 \(f\) 是递增还是递减，而不是近似误差的方向。</div>
     </div>
@@ -2941,7 +3201,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <h2 data-lang="zh">备考清单</h2>
     <p data-lang="en" style="color: var(--text-secondary); margin-bottom: 16px;">Click each item you've mastered. Aim for 100% before exam day.</p>
     <p data-lang="zh" style="color: var(--text-secondary); margin-bottom: 16px;">点击你已掌握的每一项。考试之前争取做到 100%。</p>
-    <div id="checkProgress" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; font-weight: 600;"><span data-lang="en">0 / 14 mastered</span><span data-lang="zh">已掌握 0 / 14</span></div>
+    <div id="checkProgress" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; font-weight: 600;"><span data-lang="en">0 / 13 mastered</span><span data-lang="zh">已掌握 0 / 13</span></div>
 
     <ul class="checklist" id="checklistUl">
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Interpret the derivative as a rate of change in a real-world context</span><span data-lang="zh">在现实情境中把导数解读为变化率</span></li>
@@ -2950,13 +3210,12 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Use units correctly when interpreting derivatives in context</span><span data-lang="zh">在情境中解读导数时正确使用单位</span></li>
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Set up related-rates equations from a geometric relationship</span><span data-lang="zh">由几何关系建立相关变化率方程</span></li>
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Differentiate both sides of an implicit equation with respect to time</span><span data-lang="zh">对隐式方程两边关于时间求导</span></li>
-      <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Solve classic related-rates problems (ladder, cone, shadow, balloon)</span><span data-lang="zh">求解经典相关变化率问题（梯子、圆锥、影子、气球）</span></li>
+      <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Solve classic related-rates problems (ladder, cone, ripple, balloon)</span><span data-lang="zh">求解经典相关变化率问题（梯子、圆锥、涟漪、气球）</span></li>
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Construct a linearization $L(x) = f(a) + f'(a)(x-a)$</span><span data-lang="zh">构造线性近似 $L(x) = f(a) + f'(a)(x-a)$</span></li>
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Use linear approximation to estimate function values near a point</span><span data-lang="zh">用线性近似估算某点附近的函数值</span></li>
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Recognize when approximation over- or underestimates (concavity)</span><span data-lang="zh">识别近似何时高估或低估（凹凸性）</span></li>
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Identify indeterminate forms $0/0$ and $\infty/\infty$</span><span data-lang="zh">辨识不定式 $0/0$ 与 $\infty/\infty$</span></li>
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply L'Hôpital's Rule with correct justification of hypotheses</span><span data-lang="zh">在正确验证前提下应用洛必达法则</span></li>
-      <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Rewrite a $0 \cdot \infty$ form as $\frac{0}{0}$ or $\frac{\infty}{\infty}$ before applying L'Hôpital (e.g., $x \ln x$)</span><span data-lang="zh">在使用洛必达前把 $0 \cdot \infty$ 改写为 $\frac{0}{0}$ 或 $\frac{\infty}{\infty}$（如 $x \ln x$）</span></li>
       <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Select the appropriate tool (derivative rule, related rates, L'Hôpital) per problem</span><span data-lang="zh">针对每道题选择合适的工具（求导法则、相关变化率、洛必达）</span></li>
     </ul>
   </section>

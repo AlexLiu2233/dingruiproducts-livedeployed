@@ -1002,20 +1002,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -1044,8 +1052,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <style id="sg-figure-css">
@@ -1059,7 +1067,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -1080,7 +1088,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -1235,12 +1243,14 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <div class="worked-solution" data-lang="en">
 <p>A tank fills at rate $r(t)$ gallons/hour. The graph of $r(t)$ forms a triangle with base 4 hours and height 6 gal/hr.</p>
 <p>Total water added $=$ area under the rate curve:</p>
-$$\text{Area} = \tfrac{1}{2} \times 4 \times 6 = 12 \text{ gallons}$$
+$$A = \tfrac{1}{2} \times 4 \times 6 = 12$$
+<p>The tank gains $12$ gallons (gallons per hour $\times$ hours).</p>
 </div>
 <div class="worked-solution" data-lang="zh">
 <p>水箱以变化率 $r(t)$ 加仑/小时进水。$r(t)$ 的图像是一个底为 4 小时、高为 6 加仑/小时的三角形。</p>
 <p>累积的总水量 $=$ 变化率曲线下面积：</p>
-$$\text{Area} = \tfrac{1}{2} \times 4 \times 6 = 12 \text{ gallons}$$
+$$A = \tfrac{1}{2} \times 4 \times 6 = 12$$
+<p>水箱增加 $12$ 加仑（加仑/小时 $\times$ 小时）。</p>
 </div>
     </div>
   </details>
@@ -1255,7 +1265,8 @@ $$\text{Area} = \tfrac{1}{2} \times 4 \times 6 = 12 \text{ gallons}$$
 <p>A particle moves along a line with velocity $v(t)=6-2t$ m/s for $0\le t\le 5$ (Figure 6.1). Its position at $t=0$ is $s(0)=2$ m. Find the displacement, the total distance travelled, and $s(5)$.</p>
 <p><strong>Step 1: Find where $v$ changes sign.</strong> $6-2t=0$ gives $t=3$; $v&gt;0$ on $[0,3)$ and $v&lt;0$ on $(3,5]$.</p>
 <p><strong>Step 2: Signed areas.</strong> On $[0,3]$ the triangle has base $3$ s and height $6$ m/s: $\tfrac12(3)(6)=9$ m. On $[3,5]$, $v(5)=-4$, so the triangle below the axis has area $\tfrac12(2)(4)=4$ m and counts as $-4$ m.</p>
-$$\text{displacement}=\int_0^5 v(t)\,dt=9+(-4)=5\text{ m},\qquad \text{distance}=\int_0^5 |v(t)|\,dt=9+4=13\text{ m}$$
+$$\int_0^5 v(t)\,dt=9+(-4)=5,\qquad \int_0^5 |v(t)|\,dt=9+4=13$$
+<p>Displacement $=5$ m; total distance $=13$ m.</p>
 <p><strong>Step 3: Position.</strong> $s(5)=s(0)+\int_0^5 v(t)\,dt=2+5=7$ m. Check with an antiderivative: $\int_0^5(6-2t)\,dt=\bigl[6t-t^2\bigr]_0^5=30-25=5$.</p>
 <p><em>Why this works:</em> the integral of a rate adds area above the axis and subtracts area below it, so it measures net change; distance ignores direction, so every piece counts as positive.</p>
 </div>
@@ -1263,7 +1274,8 @@ $$\text{displacement}=\int_0^5 v(t)\,dt=9+(-4)=5\text{ m},\qquad \text{distance}
 <p>一个质点沿直线运动，速度 $v(t)=6-2t$ 米/秒，$0\le t\le 5$（图 6.1）。$t=0$ 时位置 $s(0)=2$ 米。求位移、总路程和 $s(5)$。</p>
 <p><strong>第一步：找 $v$ 变号的位置。</strong>$6-2t=0$ 得 $t=3$；在 $[0,3)$ 上 $v&gt;0$，在 $(3,5]$ 上 $v&lt;0$。</p>
 <p><strong>第二步：有向面积。</strong>$[0,3]$ 上的三角形底为 $3$ 秒、高为 $6$ 米/秒：$\tfrac12(3)(6)=9$ 米。$[3,5]$ 上 $v(5)=-4$，横轴下方三角形的面积为 $\tfrac12(2)(4)=4$ 米，记作 $-4$ 米。</p>
-$$\text{displacement}=\int_0^5 v(t)\,dt=9+(-4)=5\text{ m},\qquad \text{distance}=\int_0^5 |v(t)|\,dt=9+4=13\text{ m}$$
+$$\int_0^5 v(t)\,dt=9+(-4)=5,\qquad \int_0^5 |v(t)|\,dt=9+4=13$$
+<p>位移 $=5$ 米；总路程 $=13$ 米。</p>
 <p><strong>第三步：位置。</strong>$s(5)=s(0)+\int_0^5 v(t)\,dt=2+5=7$ 米。用原函数检验：$\int_0^5(6-2t)\,dt=\bigl[6t-t^2\bigr]_0^5=30-25=5$。</p>
 <p><em>为什么成立：</em>对变化率积分时，横轴上方的面积加上、下方的面积减去，所以它度量的是净变化（<code>net change</code>）；路程不考虑方向，每一块都按正值计。</p>
 </div>
@@ -1287,6 +1299,14 @@ $$\text{displacement}=\int_0^5 v(t)\,dt=9+(-4)=5\text{ m},\qquad \text{distance}
       <summary><span data-lang="en">With $v(t)=6-2t$ m/s, find the displacement and the total distance on $[0,4]$.</span><span data-lang="zh">已知 $v(t)=6-2t$ 米/秒，求 $[0,4]$ 上的位移和总路程。</span></summary>
       <div class="sg-a"><p data-lang="en">On $[0,3]$ the area is $9$ m. On $[3,4]$, $v(4)=-2$, so the triangle has area $\tfrac12(1)(2)=1$ m below the axis. Displacement $=9-1=8$ m (check: $\bigl[6t-t^2\bigr]_0^4=24-16=8$); distance $=9+1=10$ m.</p><p data-lang="zh">$[0,3]$ 上面积为 $9$ 米。$[3,4]$ 上 $v(4)=-2$，横轴下方三角形面积为 $\tfrac12(1)(2)=1$ 米。位移 $=9-1=8$ 米（检验：$\bigl[6t-t^2\bigr]_0^4=24-16=8$）；路程 $=9+1=10$ 米。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why the area between the graph of a rate $r(t)$ and the $t$-axis gives the accumulated change of the quantity.</span><span data-lang="zh">解释为什么变化率 $r(t)$ 的图像与 $t$ 轴之间的面积给出该量的累积变化。</span></summary>
+      <div class="sg-a"><p data-lang="en">Over a short time $\Delta t$ the rate is nearly constant, so the change is about $r(t)\,\Delta t$: the area of a thin rectangle under the graph. Adding these strips adds the small changes, and as $\Delta t\to 0$ the total becomes the exact area. Strips below the axis have $r(t)&lt;0$, so they subtract.</p><p data-lang="zh">在很短的时间 $\Delta t$ 内变化率几乎不变，所以变化量约为 $r(t)\,\Delta t$：即图像下方一个细长矩形的面积。把这些细条加起来就是把小变化加起来，当 $\Delta t\to 0$ 时总和成为精确面积。横轴下方的细条 $r(t)&lt;0$，所以是减去的。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A pump delivers water at $4$ liters per minute for $0\le t\le 3$; then the rate falls linearly to $2$ liters per minute at $t=5$. Find the total water delivered on $[0,5]$ with a rectangle and a trapezoid.</span><span data-lang="zh">一台水泵在 $0\le t\le 3$ 内以每分钟 $4$ 升的速率供水；之后速率线性下降，到 $t=5$ 时为每分钟 $2$ 升。用一个矩形和一个梯形求 $[0,5]$ 上的总供水量。</span></summary>
+      <div class="sg-a"><p data-lang="en">Rectangle on $[0,3]$: $4\times 3=12$ liters. Trapezoid on $[3,5]$: $\tfrac12(4+2)(2)=6$ liters. Total $12+6=18$ liters (liters per minute $\times$ minutes).</p><p data-lang="zh">$[0,3]$ 上的矩形：$4\times 3=12$ 升。$[3,5]$ 上的梯形：$\tfrac12(4+2)(2)=6$ 升。共 $12+6=18$ 升（升/分钟 $\times$ 分钟）。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1299,20 +1319,27 @@ $$\text{displacement}=\int_0^5 v(t)\,dt=9+(-4)=5\text{ m},\qquad \text{distance}
   <div class="section-label" data-lang="en">Topic 6.2</div>
   <div class="section-label" data-lang="zh">小节 6.2</div>
   <h2 data-lang="en">Approximating Areas with Riemann Sums</h2>
+  <h2 data-lang="zh">用黎曼和近似面积</h2>
 <!-- dingrui:fig calc6-riemann-sum-rectangles -->
 <figure class="dr-fig" id="fig-calc6-riemann-sum-rectangles">
 <style>
   #fig-calc6-riemann-sum-rectangles img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc6-riemann-sum-rectangles .dr-fig-dark { display: none; }
+  #fig-calc6-riemann-sum-rectangles .dr-fig-dark, #fig-calc6-riemann-sum-rectangles .dr-fig-light-zh, #fig-calc6-riemann-sum-rectangles .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc6-riemann-sum-rectangles .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc6-riemann-sum-rectangles .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc6-riemann-sum-rectangles .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc6-riemann-sum-rectangles .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-riemann-sum-rectangles .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-riemann-sum-rectangles .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-riemann-sum-rectangles .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-riemann-sum-rectangles_light.png" alt="A curved region approximated by rectangles under one sampling rule (left, right or midpoint), with the over- or under-shoot visible against the curve. / 用同一种取点规则（左端点、右端点或中点）的矩形近似曲线下的区域，矩形高出或低于曲线的部分清晰可见。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-riemann-sum-rectangles_dark.png" alt="A curved region approximated by rectangles under one sampling rule (left, right or midpoint), with the over- or under-shoot visible against the curve. / 用同一种取点规则（左端点、右端点或中点）的矩形近似曲线下的区域，矩形高出或低于曲线的部分清晰可见。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-riemann-sum-rectangles_light_zh.png" alt="A curved region approximated by rectangles under one sampling rule (left, right or midpoint), with the over- or under-shoot visible against the curve. / 用同一种取点规则（左端点、右端点或中点）的矩形近似曲线下的区域，矩形高出或低于曲线的部分清晰可见。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-riemann-sum-rectangles_dark_zh.png" alt="A curved region approximated by rectangles under one sampling rule (left, right or midpoint), with the over- or under-shoot visible against the curve. / 用同一种取点规则（左端点、右端点或中点）的矩形近似曲线下的区域，矩形高出或低于曲线的部分清晰可见。">
 <figcaption><span data-lang="en">A curved region approximated by rectangles under one sampling rule (left, right or midpoint), with the over- or under-shoot visible against the curve.</span><span data-lang="zh">用同一种取点规则（左端点、右端点或中点）的矩形近似曲线下的区域，矩形高出或低于曲线的部分清晰可见。</span></figcaption>
 </figure>
 
-  <h2 data-lang="zh">用黎曼和近似面积</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -1358,7 +1385,7 @@ $$\text{displacement}=\int_0^5 v(t)\,dt=9+(-4)=5\text{ m},\qquad \text{distance}
         <tr><th>Method</th><th>Height Chosen At</th><th>Over/Under?</th></tr>
         <tr><td><strong>Left Riemann Sum (LRS)</strong></td><td>Left endpoint of each subinterval</td><td>Depends on increasing / decreasing</td></tr>
         <tr><td><strong>Right Riemann Sum (RRS)</strong></td><td>Right endpoint of each subinterval</td><td>Depends on increasing / decreasing</td></tr>
-        <tr><td><strong>Midpoint Riemann Sum (MRS)</strong></td><td>Midpoint of each subinterval</td><td>Usually the most accurate of the three</td></tr>
+        <tr><td><strong>Midpoint Riemann Sum (MRS)</strong></td><td>Midpoint of each subinterval</td><td>Often the closest of the three; over or under depends on concavity</td></tr>
         <tr><td><strong>Trapezoidal Sum</strong></td><td>Average of left &amp; right (trapezoid, not rectangle)</td><td>Depends on concavity</td></tr>
       </table>
     </div>
@@ -1367,7 +1394,7 @@ $$\text{displacement}=\int_0^5 v(t)\,dt=9+(-4)=5\text{ m},\qquad \text{distance}
         <tr><th>方法</th><th>高度取在</th><th>高估/低估？</th></tr>
         <tr><td><strong>左黎曼和（<code>LRS</code>）</strong></td><td>每个子区间的左端点</td><td>取决于递增/递减</td></tr>
         <tr><td><strong>右黎曼和（<code>RRS</code>）</strong></td><td>每个子区间的右端点</td><td>取决于递增/递减</td></tr>
-        <tr><td><strong>中点黎曼和（<code>MRS</code>）</strong></td><td>每个子区间的中点</td><td>三者中通常最准</td></tr>
+        <tr><td><strong>中点黎曼和（<code>MRS</code>）</strong></td><td>每个子区间的中点</td><td>三者中往往最接近；高估或低估取决于凹凸性</td></tr>
         <tr><td><strong>梯形和（<code>trapezoidal sum</code>）</strong></td><td>左右端点的平均（梯形而非矩形）</td><td>取决于凹凸性</td></tr>
       </table>
     </div>
@@ -1388,6 +1415,29 @@ $$\text{displacement}=\int_0^5 v(t)\,dt=9+(-4)=5\text{ m},\qquad \text{distance}
     <span style="display:block; margin-top:4px;">函数<strong>下凹</strong>时：梯形和低估，中点法高估。</span>
   </div>
 
+  <h3 data-lang="en">Why the Left and Right Rules Hold</h3>
+  <h3 data-lang="zh">左和与右和规则为什么成立</h3>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: why a left sum underestimates an increasing function</span><span data-lang="zh">第一性原理：为什么递增函数的左和是低估</span></div>
+    <p data-lang="en">Let $f$ be continuous and increasing on $[a,b]$, cut into subintervals $[x_{i-1},x_i]$ of width $\Delta x$.</p>
+    <p data-lang="zh">设 $f$ 在 $[a,b]$ 上连续且递增，把区间切成宽为 $\Delta x$ 的子区间 $[x_{i-1},x_i]$。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>On one subinterval, every $x$ satisfies $x\ge x_{i-1}$, so $f(x)\ge f(x_{i-1})$ because $f$ is increasing.</li>
+      <li>So the left rectangle, with height $f(x_{i-1})$ and width $\Delta x$, lies under the graph: $f(x_{i-1})\,\Delta x\le\int_{x_{i-1}}^{x_i} f(x)\,dx$.</li>
+      <li>Add over all subintervals: $L_n\le\int_a^b f(x)\,dx$. In the same way, $f(x)\le f(x_i)$ gives $\int_a^b f(x)\,dx\le R_n$.</li>
+      <li>The two sums share every height except the first and the last, so $R_n-L_n=\bigl(f(b)-f(a)\bigr)\Delta x$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>在一个子区间上，每个 $x$ 都满足 $x\ge x_{i-1}$；因为 $f$ 递增，所以 $f(x)\ge f(x_{i-1})$。</li>
+      <li>因此高为 $f(x_{i-1})$、宽为 $\Delta x$ 的左矩形位于图像下方：$f(x_{i-1})\,\Delta x\le\int_{x_{i-1}}^{x_i} f(x)\,dx$。</li>
+      <li>对所有子区间求和：$L_n\le\int_a^b f(x)\,dx$。同理，由 $f(x)\le f(x_i)$ 得 $\int_a^b f(x)\,dx\le R_n$。</li>
+      <li>两个和除了第一个和最后一个高之外共用所有的高，所以 $R_n-L_n=\bigl(f(b)-f(a)\bigr)\Delta x$。</li>
+    </ol>
+    <p data-lang="en">The exact integral is trapped between $L_n$ and $R_n$, and the gap $\bigl(f(b)-f(a)\bigr)\Delta x$ shrinks to $0$ as $n\to\infty$ (so $\Delta x\to 0$). That is why both sums approach the exact area. Check with the worked example below: $R_4-L_4=3.75-1.75=2=(4-0)(0.5)$.</p>
+    <p data-lang="zh">精确积分被夹在 $L_n$ 与 $R_n$ 之间，而差距 $\bigl(f(b)-f(a)\bigr)\Delta x$ 在 $n\to\infty$（即 $\Delta x\to 0$）时缩小到 $0$。这就是两个和都趋近于精确面积的原因。用下面的例题验算：$R_4-L_4=3.75-1.75=2=(4-0)(0.5)$。</p>
+  </div>
+
   <details>
     <summary><span data-lang="en">Worked Example: Left Riemann Sum from a Table</span><span data-lang="zh">例题：由表格求左黎曼和</span></summary>
     <div class="detail-body">
@@ -1399,7 +1449,7 @@ $$\text{displacement}=\int_0^5 v(t)\,dt=9+(-4)=5\text{ m},\qquad \text{distance}
 </table>
 <p><strong>Left Riemann Sum</strong> (3 nonuniform subintervals): $\Delta t_1 = 1,\; \Delta t_2 = 2,\; \Delta t_3 = 3$.</p>
 $$\begin{aligned}
-\text{LRS} &= f(0)\,\Delta t_1 + f(1)\,\Delta t_2 + f(3)\,\Delta t_3 \\[4pt]
+L &= f(0)\,\Delta t_1 + f(1)\,\Delta t_2 + f(3)\,\Delta t_3 \\[4pt]
 &= 2(1) + 5(2) + 4(3) \\[4pt]
 &= 2 + 10 + 12 = 24
 \end{aligned}$$
@@ -1412,7 +1462,7 @@ $$\begin{aligned}
 </table>
 <p><strong>左黎曼和</strong>（3 个非等距子区间）：$\Delta t_1 = 1,\; \Delta t_2 = 2,\; \Delta t_3 = 3$。</p>
 $$\begin{aligned}
-\text{LRS} &= f(0)\,\Delta t_1 + f(1)\,\Delta t_2 + f(3)\,\Delta t_3 \\[4pt]
+L &= f(0)\,\Delta t_1 + f(1)\,\Delta t_2 + f(3)\,\Delta t_3 \\[4pt]
 &= 2(1) + 5(2) + 4(3) \\[4pt]
 &= 2 + 10 + 12 = 24
 \end{aligned}$$
@@ -1482,6 +1532,14 @@ T_4&=\tfrac12(L_4+R_4)=\tfrac12(1.75+3.75)=2.75
       <summary><span data-lang="en">$f$ is decreasing and concave down on $[a,b]$. Order $L$, $R$, $T$ and $\int_a^b f(x)\,dx$ from smallest to largest.</span><span data-lang="zh">$f$ 在 $[a,b]$ 上递减且下凹。把 $L$、$R$、$T$ 和 $\int_a^b f(x)\,dx$ 从小到大排序。</span></summary>
       <div class="sg-a"><p data-lang="en">Decreasing: $L$ overestimates and $R$ underestimates. Concave down: $T$ underestimates. Since $T=\tfrac12(L+R)$ lies between $R$ and $L$: $R&lt;T&lt;\int_a^b f(x)\,dx&lt;L$.</p><p data-lang="zh">递减：$L$ 高估，$R$ 低估。下凹：$T$ 低估。又 $T=\tfrac12(L+R)$ 介于 $R$ 与 $L$ 之间，所以 $R&lt;T&lt;\int_a^b f(x)\,dx&lt;L$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A table gives $f(0)=1$, $f(2)=2$, $f(4)=4$, $f(6)=7$, $f(8)=11$. Compute the midpoint sum for $\int_0^8 f(t)\,dt$ with two subintervals of width $4$. If $f$ is known to be concave up, is it an over- or underestimate?</span><span data-lang="zh">表格给出 $f(0)=1$，$f(2)=2$，$f(4)=4$，$f(6)=7$，$f(8)=11$。用两个宽为 $4$ 的子区间计算 $\int_0^8 f(t)\,dt$ 的中点和。若已知 $f$ 上凹，它是高估还是低估？</span></summary>
+      <div class="sg-a"><p data-lang="en">The midpoints of $[0,4]$ and $[4,8]$ are $2$ and $6$, so $M=4\bigl(f(2)+f(6)\bigr)=4(2+7)=36$. For a concave up function the midpoint sum is an underestimate.</p><p data-lang="zh">$[0,4]$ 与 $[4,8]$ 的中点是 $2$ 和 $6$，所以 $M=4\bigl(f(2)+f(6)\bigr)=4(2+7)=36$。对上凹函数，中点和是低估。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Suppose the $f$ in the previous question is increasing on $[0,8]$. Explain why its left and right sums approach the exact integral as the number $n$ of equal subintervals grows.</span><span data-lang="zh">假设上一题中的 $f$ 在 $[0,8]$ 上递增。解释为什么当等宽子区间的个数 $n$ 增大时，它的左和与右和都趋近于精确积分。</span></summary>
+      <div class="sg-a"><p data-lang="en">For increasing $f$, $L_n\le\int_0^8 f(t)\,dt\le R_n$, and $R_n-L_n=\bigl(f(8)-f(0)\bigr)\frac{8}{n}=\frac{80}{n}$. For example, the gap is $20$ when $n=4$ and $0.8$ when $n=100$. The gap tends to $0$, so both sums are squeezed onto the integral.</p><p data-lang="zh">对递增的 $f$，$L_n\le\int_0^8 f(t)\,dt\le R_n$，且 $R_n-L_n=\bigl(f(8)-f(0)\bigr)\frac{8}{n}=\frac{80}{n}$。例如 $n=4$ 时差距为 $20$，$n=100$ 时为 $0.8$。差距趋于 $0$，所以两个和都被夹逼到积分值上。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1531,6 +1589,29 @@ T_4&=\tfrac12(L_4+R_4)=\tfrac12(1.75+3.75)=2.75
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Equal Subintervals (Right Endpoint)</span><span data-lang="zh">等宽子区间（右端点）</span></div>
     $$ \int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{i=1}^{n} f\!\left(a + i\cdot\frac{b-a}{n}\right) \cdot \frac{b-a}{n} $$
+  </div>
+
+  <h3 data-lang="en">The Definition at Work</h3>
+  <h3 data-lang="zh">用定义直接计算</h3>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: an exact area from the limit of right sums</span><span data-lang="zh">第一性原理：由右和的极限求出精确面积</span></div>
+    <p data-lang="en">Find $\int_0^2 x^2\,dx$ from the definition alone, with no antiderivative. It uses the sum formula $\sum_{i=1}^{n} i^2=\frac{n(n+1)(2n+1)}{6}$, which can be proved by induction.</p>
+    <p data-lang="zh">只用定义、不用原函数，求 $\int_0^2 x^2\,dx$。要用到求和公式 $\sum_{i=1}^{n} i^2=\frac{n(n+1)(2n+1)}{6}$（可用数学归纳法证明）。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>Equal widths: $\Delta x=\frac{2-0}{n}=\frac{2}{n}$, and the right endpoints are $x_i=0+i\,\Delta x=\frac{2i}{n}$.</li>
+      <li>The right sum is $R_n=\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^{2}\frac{2}{n}=\frac{8}{n^3}\sum_{i=1}^{n} i^2$.</li>
+      <li>Use the sum formula: $R_n=\frac{8}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}=\frac{4}{3}\left(1+\frac{1}{n}\right)\left(2+\frac{1}{n}\right)$.</li>
+      <li>Take the limit: $\frac1n\to 0$, so $\int_0^2 x^2\,dx=\lim_{n\to\infty}R_n=\frac43(1)(2)=\frac{8}{3}$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>等宽：$\Delta x=\frac{2-0}{n}=\frac{2}{n}$，右端点为 $x_i=0+i\,\Delta x=\frac{2i}{n}$。</li>
+      <li>右和为 $R_n=\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^{2}\frac{2}{n}=\frac{8}{n^3}\sum_{i=1}^{n} i^2$。</li>
+      <li>代入求和公式：$R_n=\frac{8}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}=\frac{4}{3}\left(1+\frac{1}{n}\right)\left(2+\frac{1}{n}\right)$。</li>
+      <li>取极限：$\frac1n\to 0$，所以 $\int_0^2 x^2\,dx=\lim_{n\to\infty}R_n=\frac43(1)(2)=\frac{8}{3}$。</li>
+    </ol>
+    <p data-lang="en">Check: $n=4$ gives $R_4=\frac43\cdot\frac54\cdot\frac94=3.75$, the right sum found in Topic 6.2, and the limit $\frac83$ is the exact value quoted there.</p>
+    <p data-lang="zh">验算：$n=4$ 时 $R_4=\frac43\cdot\frac54\cdot\frac94=3.75$，正是主题 6.2 中求得的右和；极限 $\frac83$ 就是那里给出的精确值。</p>
   </div>
 
   <div class="concept-box purple" data-lang="en">
@@ -1619,6 +1700,14 @@ $$\int_2^5 (x^2+1)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}\left[\left(2+\frac{3i}{n}
       <summary><span data-lang="en">For $\int_2^7 f(x)\,dx$ with $n$ equal subintervals, state $\Delta x$ and the right endpoint $x_i$.</span><span data-lang="zh">对 $\int_2^7 f(x)\,dx$ 取 $n$ 个等宽子区间，写出 $\Delta x$ 和右端点 $x_i$。</span></summary>
       <div class="sg-a"><p data-lang="en">$\Delta x=\frac{7-2}{n}=\frac{5}{n}$ and $x_i=2+\frac{5i}{n}$, so $x_n=7$.</p><p data-lang="zh">$\Delta x=\frac{7-2}{n}=\frac{5}{n}$，$x_i=2+\frac{5i}{n}$，所以 $x_n=7$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the definition of $\int_a^b f(x)\,dx$ as a limit of right Riemann sums with $n$ equal subintervals.</span><span data-lang="zh">陈述用 $n$ 个等宽子区间的右黎曼和的极限定义的 $\int_a^b f(x)\,dx$。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n} f(x_i)\,\Delta x$, where $\Delta x=\frac{b-a}{n}$ and $x_i=a+i\,\Delta x$.</p><p data-lang="zh">$\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n} f(x_i)\,\Delta x$，其中 $\Delta x=\frac{b-a}{n}$，$x_i=a+i\,\Delta x$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A tank's inflow rate is $r(t)$ liters per hour. Explain what each part of $\int_1^4 r(t)\,dt$ means.</span><span data-lang="zh">水箱的进水速率为每小时 $r(t)$ 升。解释 $\int_1^4 r(t)\,dt$ 每一部分的含义。</span></summary>
+      <div class="sg-a"><p data-lang="en">$1$ and $4$ are the limits: from hour $1$ to hour $4$. $r(t)$ is the integrand, the height of each thin rectangle. $dt$ names the variable and stands for the width $\Delta t$ in the limit.</p><p data-lang="zh">$1$ 和 $4$ 是上下限：从第 $1$ 小时到第 $4$ 小时。$r(t)$ 是被积函数，即每个细矩形的高。$dt$ 标明积分变量，代表取极限时的宽度 $\Delta t$。</p><p data-lang="en">The sign $\int$ is a stretched S for sum. Together the integral is the net amount of water, in liters, that entered between hours $1$ and $4$.</p><p data-lang="zh">积分号 $\int$ 是拉长的 S，表示求和。合起来，这个积分是第 $1$ 至第 $4$ 小时之间流入的净水量（单位：升）。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1631,20 +1720,27 @@ $$\int_2^5 (x^2+1)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}\left[\left(2+\frac{3i}{n}
   <div class="section-label" data-lang="en">Topic 6.4</div>
   <div class="section-label" data-lang="zh">小节 6.4</div>
   <h2 data-lang="en">The Fundamental Theorem of Calculus &amp; Accumulation Functions</h2>
+  <h2 data-lang="zh">微积分基本定理与累积函数</h2>
 <!-- dingrui:fig calc6-ftc-accumulation-area -->
 <figure class="dr-fig" id="fig-calc6-ftc-accumulation-area">
 <style>
   #fig-calc6-ftc-accumulation-area img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc6-ftc-accumulation-area .dr-fig-dark { display: none; }
+  #fig-calc6-ftc-accumulation-area .dr-fig-dark, #fig-calc6-ftc-accumulation-area .dr-fig-light-zh, #fig-calc6-ftc-accumulation-area .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc6-ftc-accumulation-area .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc6-ftc-accumulation-area .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc6-ftc-accumulation-area .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc6-ftc-accumulation-area .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-ftc-accumulation-area .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-ftc-accumulation-area .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-ftc-accumulation-area .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-ftc-accumulation-area_light.png" alt="An accumulation function drawn as the signed area from a fixed start to a moving endpoint, with the area coloured positive or negative as the curve crosses the axis. / 累积函数画成从固定起点到移动端点的有向面积：曲线穿越横轴时，面积的正负用颜色区分。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-ftc-accumulation-area_dark.png" alt="An accumulation function drawn as the signed area from a fixed start to a moving endpoint, with the area coloured positive or negative as the curve crosses the axis. / 累积函数画成从固定起点到移动端点的有向面积：曲线穿越横轴时，面积的正负用颜色区分。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-ftc-accumulation-area_light_zh.png" alt="An accumulation function drawn as the signed area from a fixed start to a moving endpoint, with the area coloured positive or negative as the curve crosses the axis. / 累积函数画成从固定起点到移动端点的有向面积：曲线穿越横轴时，面积的正负用颜色区分。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-ftc-accumulation-area_dark_zh.png" alt="An accumulation function drawn as the signed area from a fixed start to a moving endpoint, with the area coloured positive or negative as the curve crosses the axis. / 累积函数画成从固定起点到移动端点的有向面积：曲线穿越横轴时，面积的正负用颜色区分。">
 <figcaption><span data-lang="en">An accumulation function drawn as the signed area from a fixed start to a moving endpoint, with the area coloured positive or negative as the curve crosses the axis.</span><span data-lang="zh">累积函数画成从固定起点到移动端点的有向面积：曲线穿越横轴时，面积的正负用颜色区分。</span></figcaption>
 </figure>
 
-  <h2 data-lang="zh">微积分基本定理与累积函数</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -1654,11 +1750,11 @@ $$\int_2^5 (x^2+1)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}\left[\left(2+\frac{3i}{n}
 
   <div class="concept-box" data-lang="en">
     <strong style="color: var(--accent);">The Big Connection</strong>
-    The Fundamental Theorem of Calculus (FTC) is the most important result in this unit. It says that differentiation and integration are inverse processes.
+    The Fundamental Theorem of Calculus (FTC) is the central result of this unit. It says that differentiation and integration undo each other: Part 1 differentiates an accumulation function, and Part 2 (Topic 6.7) evaluates a definite integral with an antiderivative.
   </div>
   <div class="concept-box" data-lang="zh">
     <strong style="color: var(--accent);">最关键的联系</strong>
-    微积分基本定理（<code>Fundamental Theorem of Calculus, FTC</code>）是本单元最重要的结论：微分和积分是互为逆运算的过程。
+    微积分基本定理（<code>Fundamental Theorem of Calculus, FTC</code>）是本单元的核心结论：微分与积分互为逆运算。第一部分对累积函数求导，第二部分（主题 6.7）用原函数计算定积分。
   </div>
 
   <div class="formula-box">
@@ -1671,17 +1767,53 @@ $$\int_2^5 (x^2+1)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}\left[\left(2+\frac{3i}{n}
   <p data-lang="en">This tells us: if you accumulate a continuous function from a fixed starting point $a$ up to a variable endpoint $x$, then the <em>rate</em> at which that accumulation changes is just the original function evaluated at $x$.</p>
   <p data-lang="zh">这告诉我们：把一个连续函数从固定起点 $a$ 累积到一个可变的端点 $x$，那么这个累积量变化的<em>速率</em>恰好就是原函数在 $x$ 处的值。</p>
 
+  <h3 data-lang="en">Why Part 1 Is True</h3>
+  <h3 data-lang="zh">第一部分为什么成立</h3>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the derivative of an accumulation function</span><span data-lang="zh">第一性原理：累积函数的导数</span></div>
+    <p data-lang="en">Let $f$ be continuous and $F(x)=\int_a^x f(t)\,dt$. Work straight from the definition of the derivative, using the Extreme Value Theorem (Topic 5.2) and the squeeze theorem (Unit 1).</p>
+    <p data-lang="zh">设 $f$ 连续，$F(x)=\int_a^x f(t)\,dt$。直接从导数的定义出发，并用到极值定理（主题 5.2）和夹逼定理（单元 1）。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>By the adjacent-intervals property (Topic 6.6), $F(x+h)-F(x)=\int_x^{x+h} f(t)\,dt$: the area of a thin strip of width $h$.</li>
+      <li>Take $h&gt;0$. On $[x,x+h]$ the continuous $f$ has a minimum value $m_h$ and a maximum value $M_h$, so the strip's area lies between $m_h\,h$ and $M_h\,h$.</li>
+      <li>Divide by $h$: $m_h\le\dfrac{F(x+h)-F(x)}{h}\le M_h$.</li>
+      <li>$m_h$ and $M_h$ are values of $f$ at points of $[x,x+h]$, so as $h\to 0^+$ both approach $f(x)$, because $f$ is continuous. The squeeze theorem gives the limit $f(x)$. The case $h&lt;0$ works the same way on $[x+h,x]$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>由相邻区间性质（主题 6.6），$F(x+h)-F(x)=\int_x^{x+h} f(t)\,dt$：即宽为 $h$ 的一条细带的面积。</li>
+      <li>取 $h&gt;0$。连续函数 $f$ 在 $[x,x+h]$ 上有最小值 $m_h$ 和最大值 $M_h$，所以细带面积介于 $m_h\,h$ 与 $M_h\,h$ 之间。</li>
+      <li>除以 $h$：$m_h\le\dfrac{F(x+h)-F(x)}{h}\le M_h$。</li>
+      <li>$m_h$ 和 $M_h$ 都是 $f$ 在 $[x,x+h]$ 中某些点处的值；因为 $f$ 连续，当 $h\to 0^+$ 时两者都趋于 $f(x)$。由夹逼定理，极限为 $f(x)$。$h&lt;0$ 的情形在 $[x+h,x]$ 上同理。</li>
+    </ol>
+    <p data-lang="en">So $F'(x)=f(x)$. In words: the strip added when $x$ moves by $h$ is about $f(x)$ tall and $h$ wide, so the accumulated area grows at rate $f(x)$. This is also why the theorem asks for continuity: step 4 needs it.</p>
+    <p data-lang="zh">所以 $F'(x)=f(x)$。用文字说：$x$ 移动 $h$ 时新增的细带高约为 $f(x)$、宽为 $h$，所以累积面积以速率 $f(x)$ 增长。这也说明了定理为什么要求连续：第 4 步需要它。</p>
+  </div>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: from geometry to a definition of the integral</span><span data-lang="zh">历史：从几何到积分的定义</span></div>
+    <p data-lang="en">Wikipedia's history of the theorem credits James Gregory (1638 to 1675) with the first published statement and proof of a rudimentary, strongly geometric form, citing his <em>Geometriae Pars Universalis</em> of 1668. It credits Isaac Barrow (1630 to 1677) with a more general version, citing Child's 1916 edition of Barrow's <em>Geometrical Lectures</em>.</p>
+    <p data-lang="zh">维基百科对该定理历史的介绍认为，詹姆斯·格雷戈里（<code>James Gregory</code>，1638 年至 1675 年）最早发表了这一定理的一个初步的、几何色彩很浓的形式及其证明，并引用了他 1668 年的 <code>Geometriae Pars Universalis</code>。该条目还认为，艾萨克·巴罗（<code>Isaac Barrow</code>，1630 年至 1677 年）证明了更一般的形式，引用的是 <code>Child</code> 于 1916 年出版的巴罗《几何讲义》（<code>Geometrical Lectures</code>）。</p>
+    <p data-lang="en">The same article says Isaac Newton developed the surrounding theory, and Gottfried Leibniz organised it into a calculus and introduced the notation used today.</p>
+    <p data-lang="zh">同一条目说，牛顿（<code>Isaac Newton</code>）发展了相关理论，莱布尼茨（<code>Gottfried Leibniz</code>）把它整理成一套微积分，并引入了今天使用的记号。</p>
+    <p data-lang="en">The modern definition of the integral as a limit of sums came much later. According to the MacTutor History of Mathematics archive, Bernhard Riemann took up the question in his Habilitation dissertation on trigonometric series, completed at Göttingen in 1854.</p>
+    <p data-lang="zh">把积分定义为求和的极限则晚得多。据 <code>MacTutor</code> 数学史档案，黎曼（<code>Bernhard Riemann</code>）在关于三角级数的任教资格论文（<code>Habilitation</code>）中研究了这个问题；他于 1854 年在哥廷根完成任教资格。</p>
+    <p data-lang="en">In MacTutor's words, he "gave the conditions of a function to have an integral, what we now call the condition of Riemann integrability".</p>
+    <p data-lang="zh">按 <code>MacTutor</code> 的说法，他给出了函数可积的条件，即今天所说的黎曼可积（<code>Riemann integrability</code>）条件。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Fundamental theorem of calculus (History section)</span><span data-lang="zh">维基百科：<code>Fundamental theorem of calculus</code>（历史一节）</span></a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Riemann/" target="_blank" rel="noopener"><span data-lang="en">MacTutor: Bernhard Riemann</span><span data-lang="zh"><code>MacTutor</code>：黎曼传记</span></a></p>
+  </div>
+
   <div class="concept-box red" data-lang="en">
-    <strong style="color: var(--red);">Chain Rule Extension: Keep the $g'(x)$ Factor</strong>
+    <strong style="color: var(--red);">Chain Rule Extension: Keep the Inner Derivative</strong>
     <span style="display:block; margin-top:8px;">If the upper limit is a function of $x$:</span>
     $$ \frac{d}{dx} \int_a^{g(x)} f(t)\,dt = f(g(x)) \cdot g'(x) $$
-    <span style="display:block; margin-top:8px;">Don't forget the $g'(x)$ factor! Dropping it is a frequent error.</span>
+    <span style="display:block; margin-top:8px;">Don't forget the $g'(x)$ factor: without it the result is wrong in general.</span>
   </div>
   <div class="concept-box red" data-lang="zh">
-    <strong style="color: var(--red);">链式法则推广：保留 $g'(x)$ 因子</strong>
+    <strong style="color: var(--red);">链式法则推广：保留内层导数</strong>
     <span style="display:block; margin-top:8px;">如果上限是 $x$ 的函数：</span>
     $$ \frac{d}{dx} \int_a^{g(x)} f(t)\,dt = f(g(x)) \cdot g'(x) $$
-    <span style="display:block; margin-top:8px;">不要漏掉 $g'(x)$ 这个因子！漏掉它是很常见的错误。</span>
+    <span style="display:block; margin-top:8px;">不要漏掉 $g'(x)$ 这个因子：漏掉它，结果一般是错的。</span>
   </div>
 
   <details>
@@ -1724,21 +1856,21 @@ F'(x) &= f\bigl(g(x)\bigr)\cdot g'(x) \\[4pt]
     <strong style="color: var(--red);">Lower-Limit Variant: Sign Flip!</strong>
     <span style="display:block; margin-top:8px;">If the <em>lower</em> limit is the function of $x$ (and the upper limit is constant), reverse the bounds first to put the variable back on top. Reversing introduces a leading minus sign:</span>
     $$ \frac{d}{dx} \int_{g(x)}^{a} f(t)\,dt \;=\; -\,f\!\bigl(g(x)\bigr) \cdot g'(x) $$
-    <span style="display:block; margin-top:8px;">Forgetting that minus sign is a frequent error on this topic.</span>
+    <span style="display:block; margin-top:8px;">Forgetting that minus sign gives the opposite of the correct derivative.</span>
   </div>
   <div class="concept-box red" style="margin-top: 22px;" data-lang="zh">
     <strong style="color: var(--red);">下限变量版：变号！</strong>
     <span style="display:block; margin-top:8px;">如果 $x$ 的函数在<em>下限</em>（上限是常数），先把上下限交换，让变量回到上方。交换会带一个负号：</span>
     $$ \frac{d}{dx} \int_{g(x)}^{a} f(t)\,dt \;=\; -\,f\!\bigl(g(x)\bigr) \cdot g'(x) $$
-    <span style="display:block; margin-top:8px;">忘掉这个负号是这部分很常见的错误。</span>
+    <span style="display:block; margin-top:8px;">忘掉这个负号会得到与正确导数相反的结果。</span>
   </div>
 
   <div class="concept-box red ap-trap" data-lang="en">
-    <strong>AP Trap: Both Limits Depend on $x$</strong>
+    <strong>AP Trap: Both Limits Vary</strong>
     <p>If $g(x)=\int_{x}^{x^2}\cos t\,dt$, apply the chain rule to each limit separately: $g'(x)=\cos(x^2)\cdot 2x-\cos(x)\cdot 1$. Writing only $\cos(x^2)\cdot2x$ loses the lower-limit term. Check: $g(x)=\sin(x^2)-\sin x$, and differentiating gives the same answer.</p>
   </div>
   <div class="concept-box red ap-trap" data-lang="zh">
-    <strong>AP 陷阱：上下限都含 $x$</strong>
+    <strong>AP 陷阱：上下限都是变量</strong>
     <p>若 $g(x)=\int_{x}^{x^2}\cos t\,dt$，要对每个上下限分别用链式法则：$g'(x)=\cos(x^2)\cdot 2x-\cos(x)\cdot 1$。只写 $\cos(x^2)\cdot2x$ 会漏掉下限项。检验：$g(x)=\sin(x^2)-\sin x$，求导得到相同结果。</p>
   </div>
 
@@ -1801,6 +1933,14 @@ F'(x) &= f\bigl(g(x)\bigr)\cdot g'(x) \\[4pt]
       <summary><span data-lang="en">Let $F(x)=\int_1^x (t^2-4)\,dt$. Find $F(1)$, $F'(3)$, and where $F$ has a horizontal tangent for $x&gt;0$.</span><span data-lang="zh">设 $F(x)=\int_1^x (t^2-4)\,dt$。求 $F(1)$、$F'(3)$，以及 $x&gt;0$ 时 $F$ 在何处有水平切线。</span></summary>
       <div class="sg-a"><p data-lang="en">$F(1)=\int_1^1(\dots)\,dt=0$. $F'(x)=x^2-4$, so $F'(3)=5$. $F'(x)=0$ at $x=2$.</p><p data-lang="zh">$F(1)=\int_1^1(\dots)\,dt=0$。$F'(x)=x^2-4$，所以 $F'(3)=5$。$F'(x)=0$ 在 $x=2$ 处。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the Fundamental Theorem of Calculus Part 1, including its condition on $f$.</span><span data-lang="zh">陈述微积分基本定理第一部分，包括它对 $f$ 的条件。</span></summary>
+      <div class="sg-a"><p data-lang="en">If $f$ is continuous on an interval containing $a$, then $F(x)=\int_a^x f(t)\,dt$ is differentiable on that interval and $\frac{d}{dx}\int_a^x f(t)\,dt=f(x)$.</p><p data-lang="zh">若 $f$ 在包含 $a$ 的区间上连续，则 $F(x)=\int_a^x f(t)\,dt$ 在该区间上可导，且 $\frac{d}{dx}\int_a^x f(t)\,dt=f(x)$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Let $F(x)=\int_0^x (2-t)\,dt$. Explain $F(2)$ and $F(4)$ as accumulated signed area, and find $F'(3)$.</span><span data-lang="zh">设 $F(x)=\int_0^x (2-t)\,dt$。把 $F(2)$ 和 $F(4)$ 解释为累积的有向面积，并求 $F'(3)$。</span></summary>
+      <div class="sg-a"><p data-lang="en">The line $y=2-t$ is above the axis on $[0,2]$ and below it on $[2,4]$. $F(2)$ is the triangle above, $\tfrac12(2)(2)=2$. On $[2,4]$ a triangle of area $2$ lies below the axis and counts as $-2$, so $F(4)=2-2=0$. By FTC Part 1, $F'(3)=2-3=-1$: $F$ is decreasing there.</p><p data-lang="zh">直线 $y=2-t$ 在 $[0,2]$ 上位于横轴上方，在 $[2,4]$ 上位于下方。$F(2)$ 是上方的三角形，$\tfrac12(2)(2)=2$。$[2,4]$ 上一个面积为 $2$ 的三角形位于横轴下方，记作 $-2$，所以 $F(4)=2-2=0$。由 FTC 第一部分，$F'(3)=2-3=-1$：$F$ 在该处递减。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1813,20 +1953,27 @@ F'(x) &= f\bigl(g(x)\bigr)\cdot g'(x) \\[4pt]
   <div class="section-label" data-lang="en">Topic 6.5</div>
   <div class="section-label" data-lang="zh">小节 6.5</div>
   <h2 data-lang="en">Interpreting the Behavior of Accumulation Functions</h2>
+  <h2 data-lang="zh">解读累积函数的行为</h2>
 <!-- dingrui:fig calc6-accumulation-behavior -->
 <figure class="dr-fig" id="fig-calc6-accumulation-behavior">
 <style>
   #fig-calc6-accumulation-behavior img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc6-accumulation-behavior .dr-fig-dark { display: none; }
+  #fig-calc6-accumulation-behavior .dr-fig-dark, #fig-calc6-accumulation-behavior .dr-fig-light-zh, #fig-calc6-accumulation-behavior .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc6-accumulation-behavior .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc6-accumulation-behavior .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc6-accumulation-behavior .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc6-accumulation-behavior .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-accumulation-behavior .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-accumulation-behavior .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-accumulation-behavior .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-accumulation-behavior_light.png" alt="A rate curve above its accumulation function: where the rate is positive the accumulation rises, its extrema sit where the rate crosses zero, and its inflection points sit under the rate&#x27;s own extrema. / 速率曲线与对应的累积函数上下对齐：速率为正处累积函数上升，速率变号处出现极值，速率的极值处对应累积函数的拐点。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-accumulation-behavior_dark.png" alt="A rate curve above its accumulation function: where the rate is positive the accumulation rises, its extrema sit where the rate crosses zero, and its inflection points sit under the rate&#x27;s own extrema. / 速率曲线与对应的累积函数上下对齐：速率为正处累积函数上升，速率变号处出现极值，速率的极值处对应累积函数的拐点。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-accumulation-behavior_light_zh.png" alt="A rate curve above its accumulation function: where the rate is positive the accumulation rises, its extrema sit where the rate crosses zero, and its inflection points sit under the rate&#x27;s own extrema. / 速率曲线与对应的累积函数上下对齐：速率为正处累积函数上升，速率变号处出现极值，速率的极值处对应累积函数的拐点。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-accumulation-behavior_dark_zh.png" alt="A rate curve above its accumulation function: where the rate is positive the accumulation rises, its extrema sit where the rate crosses zero, and its inflection points sit under the rate&#x27;s own extrema. / 速率曲线与对应的累积函数上下对齐：速率为正处累积函数上升，速率变号处出现极值，速率的极值处对应累积函数的拐点。">
 <figcaption><span data-lang="en">A rate curve above its accumulation function: where the rate is positive the accumulation rises, its extrema sit where the rate crosses zero, and its inflection points sit under the rate's own extrema.</span><span data-lang="zh">速率曲线与对应的累积函数上下对齐：速率为正处累积函数上升，速率变号处出现极值，速率的极值处对应累积函数的拐点。</span></figcaption>
 </figure>
 
-  <h2 data-lang="zh">解读累积函数的行为</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -1856,26 +2003,26 @@ F'(x) &= f\bigl(g(x)\bigr)\cdot g'(x) \\[4pt]
   </div>
 
   <div class="qref" style="margin-top: 28px;">
-    <div class="qref-title" data-lang="en">Connecting f and g</div>
-    <div class="qref-title" data-lang="zh">$f$ 与 $g$ 的对应关系</div>
+    <div class="qref-title" data-lang="en">Connecting the Integrand and Its Accumulation</div>
+    <div class="qref-title" data-lang="zh">被积函数与累积函数的对应关系</div>
     <div class="table-wrap" data-lang="en">
       <table>
-        <tr><th>If $f(t)$ is…</th><th>Then $g(x)$ is…</th><th>Because…</th></tr>
+        <tr><th>Graph of the integrand</th><th>Accumulation function</th><th>Reason</th></tr>
         <tr><td>Positive</td><td>Increasing</td><td>$g' = f > 0$ → accumulation is growing</td></tr>
         <tr><td>Negative</td><td>Decreasing</td><td>$g' = f < 0$ → accumulation is shrinking</td></tr>
         <tr><td>Zero (sign change)</td><td>Relative extremum</td><td>$g' = 0$ and changes sign → first derivative test</td></tr>
-        <tr><td>Increasing</td><td>Concave up</td><td>$g'' = f' > 0$</td></tr>
-        <tr><td>Decreasing</td><td>Concave down</td><td>$g'' = f' < 0$</td></tr>
+        <tr><td>Increasing</td><td>Concave up</td><td>$g' = f$ is increasing</td></tr>
+        <tr><td>Decreasing</td><td>Concave down</td><td>$g' = f$ is decreasing</td></tr>
       </table>
     </div>
     <div class="table-wrap" data-lang="zh">
       <table>
-        <tr><th>若 $f(t)$ 为…</th><th>则 $g(x)$ 为…</th><th>原因…</th></tr>
+        <tr><th>被积函数的图像</th><th>累积函数</th><th>原因</th></tr>
         <tr><td>正</td><td>递增</td><td>$g' = f > 0$ → 累积在增长</td></tr>
         <tr><td>负</td><td>递减</td><td>$g' = f < 0$ → 累积在减少</td></tr>
         <tr><td>零（变号）</td><td>相对极值</td><td>$g' = 0$ 且变号 → 一阶导数判别法</td></tr>
-        <tr><td>递增</td><td>上凹</td><td>$g'' = f' > 0$</td></tr>
-        <tr><td>递减</td><td>下凹</td><td>$g'' = f' < 0$</td></tr>
+        <tr><td>递增</td><td>上凹</td><td>$g' = f$ 递增</td></tr>
+        <tr><td>递减</td><td>下凹</td><td>$g' = f$ 递减</td></tr>
       </table>
     </div>
   </div>
@@ -1890,12 +2037,12 @@ F'(x) &= f\bigl(g(x)\bigr)\cdot g'(x) \\[4pt]
   </div>
 
   <div class="concept-box orange" data-lang="en">
-    <strong style="color: var(--orange);">Finding $g(x)$ Values from a Graph</strong>
+    <strong style="color: var(--orange);">Finding Values of the Accumulation Function from a Graph</strong>
     <span style="display:block; margin-top:8px;">$g(x) = \int_a^x f(t)\,dt$ = <strong>signed area</strong> under $f$ from $a$ to $x$.</span>
     <span style="display:block; margin-top:6px;">Use geometry (triangles, rectangles, semicircles) when the graph of $f$ has straight-line segments or known shapes. Area below the $x$-axis is negative.</span>
   </div>
   <div class="concept-box orange" data-lang="zh">
-    <strong style="color: var(--orange);">从图像读出 $g(x)$ 的值</strong>
+    <strong style="color: var(--orange);">从图像读出累积函数的值</strong>
     <span style="display:block; margin-top:8px;">$g(x) = \int_a^x f(t)\,dt$ = $f$ 在 $a$ 到 $x$ 之间的<strong>有符号面积</strong>。</span>
     <span style="display:block; margin-top:6px;">当 $f$ 的图像由直线段或熟悉的形状组成时，可以用几何方法（三角形、矩形、半圆）。$x$ 轴下方的面积取负值。</span>
   </div>
@@ -1959,6 +2106,10 @@ $$g(2)=4,\quad g(3)=4+1=5,\quad g(4)=5-1=4,\quad g(6)=4-2=2$$
       <summary><span data-lang="en">If instead $h(x)=3+\int_0^x f(t)\,dt$, find $h(6)$ and the absolute maximum of $h$ on $[0,6]$.</span><span data-lang="zh">若改为 $h(x)=3+\int_0^x f(t)\,dt$，求 $h(6)$ 以及 $h$ 在 $[0,6]$ 上的绝对最大值。</span></summary>
       <div class="sg-a"><p data-lang="en">$h=g+3$, so $h(6)=2+3=5$. Adding a constant does not move the extrema: the absolute maximum is $h(3)=5+3=8$ at $x=3$.</p><p data-lang="zh">$h=g+3$，所以 $h(6)=2+3=5$。加常数不改变极值位置：绝对最大值是 $x=3$ 处的 $h(3)=5+3=8$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why $g'(x)=f(x)$ for $g(x)=\int_0^x f(t)\,dt$, without quoting the theorem by name.</span><span data-lang="zh">不直接引用定理名称，解释为什么对 $g(x)=\int_0^x f(t)\,dt$ 有 $g'(x)=f(x)$。</span></summary>
+      <div class="sg-a"><p data-lang="en">When $x$ increases by a small $h$, $g$ gains the area of a thin strip from $x$ to $x+h$. For continuous $f$ that strip is about $f(x)$ tall and $h$ wide, so $g(x+h)-g(x)\approx f(x)\,h$. Dividing by $h$ and letting $h\to 0$ gives $g'(x)=f(x)$: the running total grows at the rate of the current height.</p><p data-lang="zh">当 $x$ 增加一个小量 $h$ 时，$g$ 增加了从 $x$ 到 $x+h$ 的一条细带的面积。对连续的 $f$，这条细带高约为 $f(x)$、宽为 $h$，所以 $g(x+h)-g(x)\approx f(x)\,h$。除以 $h$ 并令 $h\to 0$ 得 $g'(x)=f(x)$：累计总和以当前高度为速率增长。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1975,8 +2126,8 @@ $$g(2)=4,\quad g(3)=4+1=5,\quad g(4)=5-1=4,\quad g(6)=4-2=2$$
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
-    <ul data-lang="en"><li>Apply the constant-multiple and sum/difference properties of definite integrals.</li><li>Apply the reversal property $\int_a^b f(x)\,dx=-\int_b^a f(x)\,dx$.</li><li>Combine or split integrals over adjacent intervals.</li><li>Calculate integrals of piecewise and absolute-value functions by splitting at the break points.</li><li>Deduce an unknown integral from given integral values.</li></ul>
-    <ul data-lang="zh"><li>运用定积分的常数倍与和/差性质。</li><li>运用交换上下限性质 $\int_a^b f(x)\,dx=-\int_b^a f(x)\,dx$。</li><li>合并或拆分相邻区间上的积分。</li><li>在分段点处拆分，计算分段函数和绝对值函数的积分。</li><li>由已知积分值推出未知积分。</li></ul>
+    <ul data-lang="en"><li>Apply the constant-multiple and sum/difference properties of definite integrals.</li><li>Apply the reversal property $\int_a^b f(x)\,dx=-\int_b^a f(x)\,dx$.</li><li>Combine or split integrals over adjacent intervals.</li><li>Calculate integrals of piecewise and absolute-value functions by splitting at the break points.</li><li>Deduce an unknown integral from given integral values.</li><li>Calculate integrals of functions with jump or removable discontinuities by splitting at each discontinuity.</li></ul>
+    <ul data-lang="zh"><li>运用定积分的常数倍与和/差性质。</li><li>运用交换上下限性质 $\int_a^b f(x)\,dx=-\int_b^a f(x)\,dx$。</li><li>合并或拆分相邻区间上的积分。</li><li>在分段点处拆分，计算分段函数和绝对值函数的积分。</li><li>由已知积分值推出未知积分。</li><li>在每个间断点处拆分，计算含跳跃间断或可去间断的函数的积分。</li></ul>
   </div>
 
   <div class="qref">
@@ -2058,6 +2209,38 @@ $$\begin{aligned}
 </div>
     </div>
   </details>
+  <h3 data-lang="en">Jump and Removable Discontinuities</h3>
+  <h3 data-lang="zh">跳跃间断与可去间断</h3>
+
+  <p data-lang="en">A definite integral does not need a continuous integrand. The definite integral extends to a function with finitely many removable or jump discontinuities on $[a,b]$: split the interval at each discontinuity and add the integrals of the pieces.</p>
+  <p data-lang="zh">定积分并不要求被积函数连续。对在 $[a,b]$ 上只有有限个可去间断点或跳跃间断点的函数，定积分同样适用：在每个间断点处把区间拆开，再把各段的积分相加。</p>
+  <p data-lang="en">Why this works: a single point has zero width. Changing $f$ at one point changes at most two terms of a Riemann sum, each at most (a bounded height) $\times\,\Delta x$, and that tends to $0$ as $\Delta x\to 0$. So the value of $f$ at the break point never affects the integral.</p>
+  <p data-lang="zh">为什么成立：单个点的宽度为零。改变 $f$ 在一点处的值，至多改变黎曼和中的两项，每项至多为（有界的高）$\times\,\Delta x$，当 $\Delta x\to 0$ 时趋于 $0$。所以 $f$ 在断点处的取值不影响积分。</p>
+  <p data-lang="en">Do not confuse these with an infinite discontinuity (a vertical asymptote). There the integrand is unbounded, and the integral is an improper integral, which needs limits (Topic 6.13, BC only).</p>
+  <p data-lang="zh">不要把它们与无穷间断（垂直渐近线）混淆。那里被积函数无界，积分是反常积分（<code>improper integral</code>），需要用极限处理（主题 6.13，仅 BC）。</p>
+
+  <details>
+    <summary><span data-lang="en">Worked Example: Integrating Across a Jump Discontinuity</span><span data-lang="zh">例题：跨越跳跃间断点的积分</span></summary>
+    <div class="detail-body">
+<div class="worked-solution" data-lang="en">
+<p>Let $f(x)=2$ for $0\le x&lt;3$ and $f(x)=x+1$ for $3\le x\le 5$. Evaluate $\displaystyle\int_0^5 f(x)\,dx$.</p>
+<p><strong>Step 1: Locate the discontinuity.</strong> Just left of $x=3$ the values are $2$, but $f(3)=4$: a jump discontinuity at $x=3$, and none elsewhere.</p>
+<p><strong>Step 2: Split at the jump and integrate each piece.</strong></p>
+$$\int_0^5 f(x)\,dx=\int_0^3 2\,dx+\int_3^5 (x+1)\,dx=6+\Bigl[\tfrac{x^2}{2}+x\Bigr]_3^5=6+\left(\tfrac{35}{2}-\tfrac{15}{2}\right)=6+10=16$$
+<p><strong>Check with geometry:</strong> a rectangle $3\times 2=6$ and a trapezoid with parallel sides $4$ and $6$ and width $2$: $\tfrac12(4+6)(2)=10$. Total $16$.</p>
+<p><em>Why this works:</em> on each piece $f$ agrees with a continuous function except possibly at an endpoint, and one point does not change an integral.</p>
+</div>
+<div class="worked-solution" data-lang="zh">
+<p>设当 $0\le x&lt;3$ 时 $f(x)=2$，当 $3\le x\le 5$ 时 $f(x)=x+1$。求 $\displaystyle\int_0^5 f(x)\,dx$。</p>
+<p><strong>第一步：找出间断点。</strong>在 $x=3$ 左侧附近函数值为 $2$，而 $f(3)=4$：$x=3$ 处是跳跃间断点，其他地方没有间断。</p>
+<p><strong>第二步：在跳跃处拆开，分别积分。</strong></p>
+$$\int_0^5 f(x)\,dx=\int_0^3 2\,dx+\int_3^5 (x+1)\,dx=6+\Bigl[\tfrac{x^2}{2}+x\Bigr]_3^5=6+\left(\tfrac{35}{2}-\tfrac{15}{2}\right)=6+10=16$$
+<p><strong>用几何检验：</strong>一个 $3\times 2=6$ 的矩形，加上两条平行边为 $4$ 和 $6$、宽为 $2$ 的梯形：$\tfrac12(4+6)(2)=10$。共 $16$。</p>
+<p><em>为什么成立：</em>在每一段上，$f$ 除了可能在端点处之外都与一个连续函数相同，而单个点不改变积分。</p>
+</div>
+    </div>
+  </details>
+
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
     <p data-lang="en">When a problem gives values such as $\int_1^4 f(x)\,dx=7$, rewrite the requested integral using only the given pieces (reverse, split, scale) and write each step. Watch the direction: $\int_6^1 f(x)\,dx=-\int_1^6 f(x)\,dx$. A constant added to the integrand contributes (constant) $\times$ (interval length), not just the constant.</p><p data-lang="zh">题目给出如 $\int_1^4 f(x)\,dx=7$ 这样的值时，只用已知部分（交换、拆分、倍乘）改写所求积分，并写出每一步。注意方向：$\int_6^1 f(x)\,dx=-\int_1^6 f(x)\,dx$。被积函数加上一个常数时，它贡献的是（常数）$\times$（区间长度），而不只是这个常数。</p>
@@ -2075,6 +2258,10 @@ $$\begin{aligned}
     <details class="sg-q">
       <summary><span data-lang="en">Given $\int_0^5 g(x)\,dx=8$ and $\int_3^5 g(x)\,dx=2$, find $\int_0^3 g(x)\,dx$ and $\int_3^0 g(x)\,dx$.</span><span data-lang="zh">已知 $\int_0^5 g(x)\,dx=8$，$\int_3^5 g(x)\,dx=2$，求 $\int_0^3 g(x)\,dx$ 和 $\int_3^0 g(x)\,dx$。</span></summary>
       <div class="sg-a"><p data-lang="en">$\int_0^3 g(x)\,dx=8-2=6$, and reversing gives $\int_3^0 g(x)\,dx=-6$.</p><p data-lang="zh">$\int_0^3 g(x)\,dx=8-2=6$，交换上下限得 $\int_3^0 g(x)\,dx=-6$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Let $h(x)=\dfrac{x^2-4}{x-2}$ for $x\ne 2$ and $h(2)=7$. Evaluate $\int_0^3 h(x)\,dx$.</span><span data-lang="zh">设当 $x\ne 2$ 时 $h(x)=\dfrac{x^2-4}{x-2}$，且 $h(2)=7$。求 $\int_0^3 h(x)\,dx$。</span></summary>
+      <div class="sg-a"><p data-lang="en">For $x\ne 2$, $h(x)=x+2$, so $h$ has a removable discontinuity at $x=2$. One point does not change the integral: $\int_0^3 (x+2)\,dx=\Bigl[\tfrac{x^2}{2}+2x\Bigr]_0^3=\tfrac92+6=\tfrac{21}{2}$.</p><p data-lang="zh">当 $x\ne 2$ 时 $h(x)=x+2$，所以 $h$ 在 $x=2$ 处有可去间断点。单个点不改变积分：$\int_0^3 (x+2)\,dx=\Bigl[\tfrac{x^2}{2}+2x\Bigr]_0^3=\tfrac92+6=\tfrac{21}{2}$。</p></div>
     </details>
   </div>
 </section>
@@ -2099,8 +2286,8 @@ $$\begin{aligned}
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">FTC Part 2 (Evaluation Theorem)</span><span data-lang="zh">微积分基本定理第二部分（求值定理）</span></div>
     $$ \int_a^b f(x)\,dx = F(b) - F(a) $$
-    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="en">where $F$ is any antiderivative of $f$ (i.e., $F'(x) = f(x)$)</p>
-    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="zh">其中 $F$ 是 $f$ 的任一原函数（<code>antiderivative</code>），即满足 $F'(x) = f(x)$</p>
+    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="en">where $f$ is continuous on $[a,b]$ and $F$ is any antiderivative of $f$ (i.e., $F'(x) = f(x)$)</p>
+    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="zh">其中 $f$ 在 $[a,b]$ 上连续，$F$ 是 $f$ 的任一原函数（<code>antiderivative</code>），即满足 $F'(x) = f(x)$</p>
   </div>
 
   <div class="concept-box" data-lang="en">
@@ -2110,6 +2297,29 @@ $$\begin{aligned}
   <div class="concept-box" data-lang="zh">
     <strong style="color: var(--accent);">这意味着什么</strong>
     要算一个定积分，先求一个原函数 $F$，然后算 $F(b) - F(a)$。不需要积分常数 $C$，因为它会消去：$(F(b) + C) - (F(a) + C) = F(b) - F(a)$。
+  </div>
+
+  <h3 data-lang="en">Why Part 2 Follows from Part 1</h3>
+  <h3 data-lang="zh">第二部分为什么由第一部分推出</h3>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: evaluating with any antiderivative</span><span data-lang="zh">第一性原理：用任一原函数求值</span></div>
+    <p data-lang="en">Let $f$ be continuous on $[a,b]$ and let $F$ be any antiderivative of $f$ there.</p>
+    <p data-lang="zh">设 $f$ 在 $[a,b]$ 上连续，$F$ 是 $f$ 在该区间上的任一原函数。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>Define $G(x)=\int_a^x f(t)\,dt$. By FTC Part 1, $G'(x)=f(x)$, so $G$ is also an antiderivative of $f$.</li>
+      <li>Then $(F-G)'(x)=f(x)-f(x)=0$ on the interval.</li>
+      <li>A function with zero derivative on an interval is constant: for any $x_1&lt;x_2$, the Mean Value Theorem (Topic 5.1) gives $(F-G)(x_2)-(F-G)(x_1)=0\cdot(x_2-x_1)=0$. So $F(x)=G(x)+C$ for one constant $C$.</li>
+      <li>Then $F(b)-F(a)=\bigl(G(b)+C\bigr)-\bigl(G(a)+C\bigr)=G(b)-G(a)=\int_a^b f(t)\,dt-0$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>定义 $G(x)=\int_a^x f(t)\,dt$。由 FTC 第一部分，$G'(x)=f(x)$，所以 $G$ 也是 $f$ 的一个原函数。</li>
+      <li>于是在该区间上 $(F-G)'(x)=f(x)-f(x)=0$。</li>
+      <li>在区间上导数为零的函数是常数：对任意 $x_1&lt;x_2$，由中值定理（主题 5.1）得 $(F-G)(x_2)-(F-G)(x_1)=0\cdot(x_2-x_1)=0$。所以存在一个常数 $C$ 使 $F(x)=G(x)+C$。</li>
+      <li>于是 $F(b)-F(a)=\bigl(G(b)+C\bigr)-\bigl(G(a)+C\bigr)=G(b)-G(a)=\int_a^b f(t)\,dt-0$。</li>
+    </ol>
+    <p data-lang="en">Step 4 is the reason the constant of integration never matters in a definite integral: whichever antiderivative you pick, the same $C$ is added and then subtracted.</p>
+    <p data-lang="zh">第 4 步说明了积分常数在定积分中为什么无关紧要：无论选哪个原函数，同一个 $C$ 先加上又被减去。</p>
   </div>
 
   <details>
@@ -2139,14 +2349,14 @@ F(3) - F(1) &= (27 + 9) - (1 + 1) \\[4pt]
 <div class="worked-solution" data-lang="en">
 <p>A particle has velocity $v(t)=3t^2-6t$ m/s and position $x(0)=4$ m. Find $x(2)$.</p>
 <p><strong>Step 1: Net change by FTC Part 2.</strong> An antiderivative of $v$ is $t^3-3t^2$.</p>
-$$\int_0^2 (3t^2-6t)\,dt=\bigl[t^3-3t^2\bigr]_0^2=(8-12)-0=-4\text{ m}$$
+$$\int_0^2 (3t^2-6t)\,dt=\bigl[t^3-3t^2\bigr]_0^2=(8-12)-0=-4\ \mathrm{m}$$
 <p><strong>Step 2: Add the initial value.</strong> $x(2)=x(0)+\int_0^2 v(t)\,dt=4+(-4)=0$ m.</p>
 <p><em>Why this works:</em> FTC Part 2 says the integral of a rate equals the net change of its antiderivative, here the position, so final $=$ initial $+$ change.</p>
 </div>
 <div class="worked-solution" data-lang="zh">
 <p>一个质点的速度为 $v(t)=3t^2-6t$ 米/秒，位置 $x(0)=4$ 米。求 $x(2)$。</p>
 <p><strong>第一步：用 FTC 第二部分求净变化。</strong>$v$ 的一个原函数是 $t^3-3t^2$。</p>
-$$\int_0^2 (3t^2-6t)\,dt=\bigl[t^3-3t^2\bigr]_0^2=(8-12)-0=-4\text{ m}$$
+$$\int_0^2 (3t^2-6t)\,dt=\bigl[t^3-3t^2\bigr]_0^2=(8-12)-0=-4\ \mathrm{m}$$
 <p><strong>第二步：加上初始值。</strong>$x(2)=x(0)+\int_0^2 v(t)\,dt=4+(-4)=0$ 米。</p>
 <p><em>为什么成立：</em>FTC 第二部分说明变化率的积分等于其原函数（这里是位置）的净变化，所以终值 $=$ 初值 $+$ 变化量。</p>
 </div>
@@ -2169,6 +2379,14 @@ $$\int_0^2 (3t^2-6t)\,dt=\bigl[t^3-3t^2\bigr]_0^2=(8-12)-0=-4\text{ m}$$
     <details class="sg-q">
       <summary><span data-lang="en">Evaluate $\int_0^{1} (e^x+2x)\,dx$.</span><span data-lang="zh">求 $\int_0^{1} (e^x+2x)\,dx$。</span></summary>
       <div class="sg-a"><p data-lang="en">$\bigl[e^x+x^2\bigr]_0^1=(e+1)-(1+0)=e$.</p><p data-lang="zh">$\bigl[e^x+x^2\bigr]_0^1=(e+1)-(1+0)=e$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the Fundamental Theorem of Calculus Part 2, including its condition on $f$.</span><span data-lang="zh">陈述微积分基本定理第二部分，包括它对 $f$ 的条件。</span></summary>
+      <div class="sg-a"><p data-lang="en">If $f$ is continuous on $[a,b]$ and $F$ is any antiderivative of $f$ there, then $\int_a^b f(x)\,dx=F(b)-F(a)$.</p><p data-lang="zh">若 $f$ 在 $[a,b]$ 上连续，$F$ 是 $f$ 在该区间上的任一原函数，则 $\int_a^b f(x)\,dx=F(b)-F(a)$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Evaluate $\int_1^3 (3x^2+2x)\,dx$ again with the antiderivative $x^3+x^2+5$, and explain why the answer does not change.</span><span data-lang="zh">改用原函数 $x^3+x^2+5$ 再求一次 $\int_1^3 (3x^2+2x)\,dx$，并解释为什么结果不变。</span></summary>
+      <div class="sg-a"><p data-lang="en">$(27+9+5)-(1+1+5)=41-7=34$, the same value. The constant $5$ appears in both $F(3)$ and $F(1)$, so it cancels in $F(3)-F(1)$; the same happens for any constant $C$.</p><p data-lang="zh">$(27+9+5)-(1+1+5)=41-7=34$，结果相同。常数 $5$ 同时出现在 $F(3)$ 与 $F(1)$ 中，所以在 $F(3)-F(1)$ 中抵消；任何常数 $C$ 都是如此。</p></div>
     </details>
   </div>
 </section>
@@ -2206,7 +2424,7 @@ $$\int_0^2 (3t^2-6t)\,dt=\bigl[t^3-3t^2\bigr]_0^2=(8-12)-0=-4\text{ m}$$
     <div class="qref-title" data-lang="zh">基本原函数公式</div>
     <div class="table-wrap" data-lang="en">
       <table>
-        <tr><th>Function $f(x)$</th><th>Antiderivative $F(x) + C$</th></tr>
+        <tr><th>Function</th><th>General antiderivative</th></tr>
         <tr><td>$x^n$ &nbsp;($n \neq -1$)</td><td>$\dfrac{x^{n+1}}{n+1} + C$</td></tr>
         <tr><td>$\dfrac{1}{x}$</td><td>$\ln|x| + C$</td></tr>
         <tr><td>$e^x$</td><td>$e^x + C$</td></tr>
@@ -2223,7 +2441,7 @@ $$\int_0^2 (3t^2-6t)\,dt=\bigl[t^3-3t^2\bigr]_0^2=(8-12)-0=-4\text{ m}$$
     </div>
     <div class="table-wrap" data-lang="zh">
       <table>
-        <tr><th>函数 $f(x)$</th><th>原函数 $F(x) + C$</th></tr>
+        <tr><th>函数</th><th>一般原函数</th></tr>
         <tr><td>$x^n$ &nbsp;（$n \neq -1$）</td><td>$\dfrac{x^{n+1}}{n+1} + C$</td></tr>
         <tr><td>$\dfrac{1}{x}$</td><td>$\ln|x| + C$</td></tr>
         <tr><td>$e^x$</td><td>$e^x + C$</td></tr>
@@ -2309,6 +2527,10 @@ $$F(x)=3\cdot\frac{x^{3/2}}{3/2}-4\cdot\frac{x^{-2}}{-2}+C=2x^{3/2}+2x^{-2}+C$$
       <summary><span data-lang="en">Find $F$ if $F'(x)=\cos x$ and $F(0)=3$.</span><span data-lang="zh">已知 $F'(x)=\cos x$ 且 $F(0)=3$，求 $F$。</span></summary>
       <div class="sg-a"><p data-lang="en">$F(x)=\sin x+C$ and $F(0)=0+C=3$, so $F(x)=\sin x+3$.</p><p data-lang="zh">$F(x)=\sin x+C$，$F(0)=0+C=3$，所以 $F(x)=\sin x+3$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State an antiderivative of each: $x^5$, $e^x$, $\sec x\tan x$, $\dfrac{1}{\sqrt{1-x^2}}$.</span><span data-lang="zh">写出下列各函数的一个原函数：$x^5$，$e^x$，$\sec x\tan x$，$\dfrac{1}{\sqrt{1-x^2}}$。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\dfrac{x^6}{6}$, $e^x$, $\sec x$ and $\arcsin x$; the general antiderivative adds $+C$ to each. Check each by differentiating.</p><p data-lang="zh">$\dfrac{x^6}{6}$，$e^x$，$\sec x$，$\arcsin x$；一般原函数要各加 $+C$。可逐个求导检验。</p></div>
+    </details>
   </div>
 </section>
 
@@ -2330,34 +2552,63 @@ $$F(x)=3\cdot\frac{x^{3/2}}{3/2}-4\cdot\frac{x^{-2}}{-2}+C=2x^{3/2}+2x^{-2}+C$$
   </div>
 
   <div class="concept-box" data-lang="en">
-    <strong style="color: var(--accent);">When to Use U-Sub</strong>
+    <strong style="color: var(--accent);">When to Use Substitution</strong>
     Use substitution when you recognize the integrand contains a function <em>and its derivative</em>: this is the reverse of the chain rule.
   </div>
   <div class="concept-box" data-lang="zh">
-    <strong style="color: var(--accent);">什么时候用 u 代换</strong>
+    <strong style="color: var(--accent);">什么时候用换元法</strong>
     当你看到被积函数（<code>integrand</code>）中同时出现某个函数<em>和它的导数</em>时，就用换元积分法（<code>integration by substitution</code> / <code>u-substitution</code>），这是链式法则的逆运算。
   </div>
 
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">U-Substitution Pattern</span><span data-lang="zh">u 代换的模式</span></div>
-    $$ \int f(g(x)) \cdot g'(x)\,dx = \int f(u)\,du \quad \text{where } u = g(x) $$
+    <div class="formula-label"><span data-lang="en">Substitution Pattern</span><span data-lang="zh">换元的模式</span></div>
+    $$ \int f(g(x)) \cdot g'(x)\,dx = \int f(u)\,du $$
+    <p data-lang="en">where $u = g(x)$ and $du = g'(x)\,dx$</p>
+    <p data-lang="zh">其中 $u = g(x)$，$du = g'(x)\,dx$</p>
+  </div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: substitution is the chain rule run backwards</span><span data-lang="zh">第一性原理：换元法就是倒过来用链式法则</span></div>
+    <p data-lang="en">Let $g'$ be continuous, let $f$ be continuous on the values of $g$, and let $F$ be an antiderivative of $f$, so $F'=f$.</p>
+    <p data-lang="zh">设 $g'$ 连续，$f$ 在 $g$ 的取值范围上连续，$F$ 是 $f$ 的一个原函数，即 $F'=f$。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>The chain rule gives $\frac{d}{dx}F\bigl(g(x)\bigr)=F'\bigl(g(x)\bigr)\,g'(x)=f\bigl(g(x)\bigr)\,g'(x)$.</li>
+      <li>Read that backwards: $F(g(x))$ is an antiderivative of $f(g(x))\,g'(x)$, so $\int f\bigl(g(x)\bigr)\,g'(x)\,dx=F\bigl(g(x)\bigr)+C$.</li>
+      <li>That is exactly $\int f(u)\,du=F(u)+C$ with $u=g(x)$ put back in. Writing $du=g'(x)\,dx$ is bookkeeping for the factor $g'(x)$.</li>
+      <li>For a definite integral, FTC Part 2 gives $\int_a^b f\bigl(g(x)\bigr)\,g'(x)\,dx=F\bigl(g(b)\bigr)-F\bigl(g(a)\bigr)=\int_{g(a)}^{g(b)} f(u)\,du$. So the new limits are $g(a)$ and $g(b)$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>由链式法则，$\frac{d}{dx}F\bigl(g(x)\bigr)=F'\bigl(g(x)\bigr)\,g'(x)=f\bigl(g(x)\bigr)\,g'(x)$。</li>
+      <li>倒过来读：$F(g(x))$ 是 $f(g(x))\,g'(x)$ 的一个原函数，所以 $\int f\bigl(g(x)\bigr)\,g'(x)\,dx=F\bigl(g(x)\bigr)+C$。</li>
+      <li>这正是把 $u=g(x)$ 代回后的 $\int f(u)\,du=F(u)+C$。写 $du=g'(x)\,dx$ 只是为因子 $g'(x)$ 记账。</li>
+      <li>对定积分，由 FTC 第二部分，$\int_a^b f\bigl(g(x)\bigr)\,g'(x)\,dx=F\bigl(g(b)\bigr)-F\bigl(g(a)\bigr)=\int_{g(a)}^{g(b)} f(u)\,du$。所以新的上下限是 $g(a)$ 和 $g(b)$。</li>
+    </ol>
+    <p data-lang="en">Step 4 also explains the reversed limits in the trap below: when $g$ decreases, $g(b)&lt;g(a)$, and the new integral simply runs from the larger number to the smaller one.</p>
+    <p data-lang="zh">第 4 步也解释了下面陷阱中颠倒的上下限：当 $g$ 递减时 $g(b)&lt;g(a)$，新积分只是从较大的数积到较小的数。</p>
   </div>
 
   <h3 data-lang="en">Step-by-Step Process</h3>
+  <h3 data-lang="zh">分步流程</h3>
 <!-- dingrui:fig calc6-substitution-procedure -->
 <figure class="dr-fig" id="fig-calc6-substitution-procedure">
 <style>
   #fig-calc6-substitution-procedure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc6-substitution-procedure .dr-fig-dark { display: none; }
+  #fig-calc6-substitution-procedure .dr-fig-dark, #fig-calc6-substitution-procedure .dr-fig-light-zh, #fig-calc6-substitution-procedure .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc6-substitution-procedure .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc6-substitution-procedure .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc6-substitution-procedure .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc6-substitution-procedure .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-substitution-procedure .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-substitution-procedure .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-substitution-procedure .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-substitution-procedure_light.png" alt="Flowchart of the u-substitution procedure: choose u, compute du, rewrite the integral entirely in u, integrate, and substitute back. / 换元积分法的流程图：选取 u、求 du、把积分完全改写为 u 的表达式、积分、再代回原变量。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-substitution-procedure_dark.png" alt="Flowchart of the u-substitution procedure: choose u, compute du, rewrite the integral entirely in u, integrate, and substitute back. / 换元积分法的流程图：选取 u、求 du、把积分完全改写为 u 的表达式、积分、再代回原变量。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-substitution-procedure_light_zh.png" alt="Flowchart of the u-substitution procedure: choose u, compute du, rewrite the integral entirely in u, integrate, and substitute back. / 换元积分法的流程图：选取 u、求 du、把积分完全改写为 u 的表达式、积分、再代回原变量。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-substitution-procedure_dark_zh.png" alt="Flowchart of the u-substitution procedure: choose u, compute du, rewrite the integral entirely in u, integrate, and substitute back. / 换元积分法的流程图：选取 u、求 du、把积分完全改写为 u 的表达式、积分、再代回原变量。">
 <figcaption><span data-lang="en">Flowchart of the u-substitution procedure: choose u, compute du, rewrite the integral entirely in u, integrate, and substitute back.</span><span data-lang="zh">换元积分法的流程图：选取 u、求 du、把积分完全改写为 u 的表达式、积分、再代回原变量。</span></figcaption>
 </figure>
 
-  <h3 data-lang="zh">分步流程</h3>
   <div class="card" data-lang="en">
     <p style="margin-bottom: 8px;"><strong>Step 1:</strong> Choose $u = g(x)$ (usually the "inside" function).</p>
     <p style="margin-bottom: 8px;"><strong>Step 2:</strong> Compute $du = g'(x)\,dx$.</p>
@@ -2431,24 +2682,24 @@ $$\begin{aligned}
   </div>
 
   <div class="concept-box red ap-trap" data-lang="en">
-    <strong>AP Trap: Reversed Limits After a Negative $du$</strong>
+    <strong>AP Trap: Reversed Limits After a Negative Differential</strong>
     <p>For $\int_0^1 (1-x)^3\,dx$ with $u=1-x$ we get $du=-dx$ and the limits become $x=0\to u=1$ and $x=1\to u=0$. Writing $-\int_1^0 u^3\,du$ and then dropping the minus sign or forgetting to flip the limits gives $-\tfrac14$. The correct value is $-\int_1^0 u^3\,du=\int_0^1 u^3\,du=\tfrac14$, which must be positive because $(1-x)^3\ge 0$ on $[0,1]$.</p>
   </div>
   <div class="concept-box red ap-trap" data-lang="zh">
-    <strong>AP 陷阱：$du$ 带负号时上下限颠倒</strong>
+    <strong>AP 陷阱：微分带负号时上下限颠倒</strong>
     <p>对 $\int_0^1 (1-x)^3\,dx$ 取 $u=1-x$，则 $du=-dx$，上下限变为 $x=0\to u=1$，$x=1\to u=0$。若写成 $-\int_1^0 u^3\,du$ 后丢掉负号，或忘了交换上下限，会得到 $-\tfrac14$。正确结果是 $-\int_1^0 u^3\,du=\int_0^1 u^3\,du=\tfrac14$，且必须为正，因为在 $[0,1]$ 上 $(1-x)^3\ge 0$。</p>
   </div>
 
   <div class="quiz" data-answer="3">
-    <div class="quiz-q"><span data-lang="en">What is $\int_0^1 \frac{e^{\sqrt{x}}}{\sqrt{x}}\,dx$ after substitution $u = \sqrt{x}$?</span><span data-lang="zh">令 $u = \sqrt{x}$，则 $\int_0^1 \frac{e^{\sqrt{x}}}{\sqrt{x}}\,dx$ 变为？</span></div>
+    <div class="quiz-q"><span data-lang="en">What is $\int_1^4 \frac{e^{\sqrt{x}}}{\sqrt{x}}\,dx$ after substitution $u = \sqrt{x}$?</span><span data-lang="zh">令 $u = \sqrt{x}$，则 $\int_1^4 \frac{e^{\sqrt{x}}}{\sqrt{x}}\,dx$ 变为？</span></div>
     <div class="quiz-options">
-      <div class="quiz-opt" data-idx="0">$\int_0^1 e^u\,du$</div>
-      <div class="quiz-opt" data-idx="1">$\int_0^1 \frac{e^u}{u}\,du$</div>
-      <div class="quiz-opt" data-idx="2">$\frac{1}{2}\int_0^1 e^u\,du$</div>
-      <div class="quiz-opt" data-idx="3">$2\int_0^1 e^u\,du$</div>
+      <div class="quiz-opt" data-idx="0">$2\int_1^4 e^u\,du$</div>
+      <div class="quiz-opt" data-idx="1">$\int_1^2 \frac{e^u}{u}\,du$</div>
+      <div class="quiz-opt" data-idx="2">$\frac{1}{2}\int_1^2 e^u\,du$</div>
+      <div class="quiz-opt" data-idx="3">$2\int_1^2 e^u\,du$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">Correct! If $u = \sqrt{x} = x^{1/2}$, then $du = \frac{1}{2\sqrt{x}}dx$, so $\frac{dx}{\sqrt{x}} = 2\,du$. Limits: $x=0 \to u=0$, $x=1 \to u=1$. Result: $2\int_0^1 e^u\,du$.</span><span data-lang="zh">正确！若 $u = \sqrt{x} = x^{1/2}$，则 $du = \frac{1}{2\sqrt{x}}dx$，所以 $\frac{dx}{\sqrt{x}} = 2\,du$。上下限：$x=0 \to u=0$，$x=1 \to u=1$。结果：$2\int_0^1 e^u\,du$。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">With $u = \sqrt{x}$: $du = \frac{1}{2\sqrt{x}}dx \Rightarrow \frac{dx}{\sqrt{x}} = 2\,du$. Limits stay $0$ to $1$. So the integral becomes $2\int_0^1 e^u\,du$.</span><span data-lang="zh">取 $u = \sqrt{x}$：$du = \frac{1}{2\sqrt{x}}dx \Rightarrow \frac{dx}{\sqrt{x}} = 2\,du$。上下限仍是 $0$ 到 $1$。所以积分变为 $2\int_0^1 e^u\,du$。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Correct! If $u = \sqrt{x} = x^{1/2}$, then $du = \frac{1}{2\sqrt{x}}dx$, so $\frac{dx}{\sqrt{x}} = 2\,du$. Limits: $x=1 \to u=1$, $x=4 \to u=2$. Result: $2\int_1^2 e^u\,du$.</span><span data-lang="zh">正确！若 $u = \sqrt{x} = x^{1/2}$，则 $du = \frac{1}{2\sqrt{x}}dx$，所以 $\frac{dx}{\sqrt{x}} = 2\,du$。上下限：$x=1 \to u=1$，$x=4 \to u=2$。结果：$2\int_1^2 e^u\,du$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">With $u = \sqrt{x}$: $du = \frac{1}{2\sqrt{x}}dx \Rightarrow \frac{dx}{\sqrt{x}} = 2\,du$. New limits: $u=\sqrt{1}=1$ to $u=\sqrt{4}=2$. So the integral becomes $2\int_1^2 e^u\,du$.</span><span data-lang="zh">取 $u = \sqrt{x}$：$du = \frac{1}{2\sqrt{x}}dx \Rightarrow \frac{dx}{\sqrt{x}} = 2\,du$。新的上下限：$u=\sqrt{1}=1$ 到 $u=\sqrt{4}=2$。所以积分变为 $2\int_1^2 e^u\,du$。</span></div>
   </div>
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
@@ -2467,6 +2718,14 @@ $$\begin{aligned}
     <details class="sg-q">
       <summary><span data-lang="en">Find $\int e^{3x}\,dx$.</span><span data-lang="zh">求 $\int e^{3x}\,dx$。</span></summary>
       <div class="sg-a"><p data-lang="en">$u=3x$, $du=3\,dx$: $\tfrac13\int e^u\,du=\tfrac13 e^{3x}+C$.</p><p data-lang="zh">$u=3x$，$du=3\,dx$：$\tfrac13\int e^u\,du=\tfrac13 e^{3x}+C$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Differentiate $\sin(x^2)$, and use the result to explain why $u$-substitution is the chain rule in reverse.</span><span data-lang="zh">对 $\sin(x^2)$ 求导，并用结果解释为什么 $u$ 代换是链式法则的逆运算。</span></summary>
+      <div class="sg-a"><p data-lang="en">By the chain rule, $\frac{d}{dx}\sin(x^2)=\cos(x^2)\cdot 2x$. Reading this backwards, $\int 2x\cos(x^2)\,dx=\sin(x^2)+C$. Substitution with $u=x^2$, $du=2x\,dx$ undoes exactly that chain-rule step: the factor $2x$ is the inner derivative the chain rule produced.</p><p data-lang="zh">由链式法则，$\frac{d}{dx}\sin(x^2)=\cos(x^2)\cdot 2x$。倒过来读，$\int 2x\cos(x^2)\,dx=\sin(x^2)+C$。取 $u=x^2$，$du=2x\,dx$ 的换元正好撤销了这一步链式法则：因子 $2x$ 就是链式法则产生的内层导数。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Evaluate $\int_0^1 x\,e^{-x^2}\,dx$ with $u=-x^2$, keeping track of the negative $du$ and the new limits.</span><span data-lang="zh">取 $u=-x^2$ 求 $\int_0^1 x\,e^{-x^2}\,dx$，注意负的 $du$ 与新的上下限。</span></summary>
+      <div class="sg-a"><p data-lang="en">$du=-2x\,dx$, so $x\,dx=-\tfrac12\,du$. Limits: $x=0\to u=0$ and $x=1\to u=-1$. Then $-\tfrac12\int_0^{-1} e^u\,du=\tfrac12\int_{-1}^{0} e^u\,du=\tfrac12\left(1-e^{-1}\right)\approx 0.316$. It is positive, as it must be, because the integrand is positive on $(0,1]$.</p><p data-lang="zh">$du=-2x\,dx$，所以 $x\,dx=-\tfrac12\,du$。上下限：$x=0\to u=0$，$x=1\to u=-1$。于是 $-\tfrac12\int_0^{-1} e^u\,du=\tfrac12\int_{-1}^{0} e^u\,du=\tfrac12\left(1-e^{-1}\right)\approx 0.316$。结果为正，这是必然的，因为被积函数在 $(0,1]$ 上为正。</p></div>
     </details>
   </div>
 </section>
@@ -2556,7 +2815,7 @@ $$= \frac{1}{3}\arctan\!\left(\frac{x+2}{3}\right) + C$$
   </details>
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">After completing the square, write down $u$ and $a$ explicitly before using $\int\frac{du}{u^2+a^2}=\frac1a\arctan\frac ua+C$; the $\frac1a$ factor is the piece most often dropped. After long division, check the quotient by multiplying back: (divisor) $\times$ (quotient) $+$ (remainder) must give the numerator.</p><p data-lang="zh">配方之后，先明确写出 $u$ 和 $a$，再用 $\int\frac{du}{u^2+a^2}=\frac1a\arctan\frac ua+C$；$\frac1a$ 这个因子最容易漏掉。长除法之后，乘回去检验商：（除式）$\times$（商）$+$（余式）必须等于分子。</p>
+    <p data-lang="en">After completing the square, write down $u$ and $a$ explicitly before using $\int\frac{du}{u^2+a^2}=\frac1a\arctan\frac ua+C$; the $\frac1a$ factor is easy to drop. After long division, check the quotient by multiplying back: (divisor) $\times$ (quotient) $+$ (remainder) must give the numerator.</p><p data-lang="zh">配方之后，先明确写出 $u$ 和 $a$，再用 $\int\frac{du}{u^2+a^2}=\frac1a\arctan\frac ua+C$；$\frac1a$ 这个因子很容易漏掉。长除法之后，乘回去检验商：（除式）$\times$（商）$+$（余式）必须等于分子。</p>
   </div>
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
@@ -2571,6 +2830,10 @@ $$= \frac{1}{3}\arctan\!\left(\frac{x+2}{3}\right) + C$$
     <details class="sg-q">
       <summary><span data-lang="en">Find $\int \dfrac{1}{\sqrt{2x-x^2}}\,dx$.</span><span data-lang="zh">求 $\int \dfrac{1}{\sqrt{2x-x^2}}\,dx$。</span></summary>
       <div class="sg-a"><p data-lang="en">$2x-x^2=1-(x-1)^2$, so with $u=x-1$ this is $\int\frac{du}{\sqrt{1-u^2}}=\arcsin(x-1)+C$.</p><p data-lang="zh">$2x-x^2=1-(x-1)^2$，令 $u=x-1$，得 $\int\frac{du}{\sqrt{1-u^2}}=\arcsin(x-1)+C$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Choose a method for each, then evaluate the second: $\int\dfrac{x^2+2}{x+1}\,dx$ and $\int\dfrac{1}{x^2+6x+10}\,dx$.</span><span data-lang="zh">为下列两题各选一种方法，并求出第二个：$\int\dfrac{x^2+2}{x+1}\,dx$ 与 $\int\dfrac{1}{x^2+6x+10}\,dx$。</span></summary>
+      <div class="sg-a"><p data-lang="en">The first has numerator degree $2\ge 1$, so long division comes first. The second has a constant numerator over a quadratic with no real roots, so complete the square: $x^2+6x+10=(x+3)^2+1$, and with $u=x+3$, $a=1$ the integral is $\arctan(x+3)+C$.</p><p data-lang="zh">第一个的分子次数 $2\ge 1$，所以先做长除法。第二个是常数分子除以没有实根的二次式，所以配方：$x^2+6x+10=(x+3)^2+1$，取 $u=x+3$，$a=1$，积分为 $\arctan(x+3)+C$。</p></div>
     </details>
   </div>
 </section>
@@ -2597,14 +2860,34 @@ $$= \frac{1}{3}\arctan\!\left(\frac{x+2}{3}\right) + C$$
     $$ \int u\,dv = uv - \int v\,du $$
   </div>
 
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: integration by parts from the product rule</span><span data-lang="zh">第一性原理：由乘积法则推出分部积分</span></div>
+    <p data-lang="en">Let $u$ and $v$ be differentiable functions of $x$ with continuous derivatives.</p>
+    <p data-lang="zh">设 $u$ 和 $v$ 是 $x$ 的可导函数，且导数连续。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>The product rule: $\frac{d}{dx}(uv)=u'v+uv'$.</li>
+      <li>Integrate both sides. The left side is a derivative, so its antiderivative is $uv$: $uv=\int v\,u'\,dx+\int u\,v'\,dx$.</li>
+      <li>Write $du=u'\,dx$ and $dv=v'\,dx$: $uv=\int v\,du+\int u\,dv$.</li>
+      <li>Solve for the piece you want: $\int u\,dv=uv-\int v\,du$. On $[a,b]$, FTC Part 2 and the same rearrangement give $\int_a^b u\,dv=\bigl[uv\bigr]_a^b-\int_a^b v\,du$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>乘积法则：$\frac{d}{dx}(uv)=u'v+uv'$。</li>
+      <li>两边积分。左边是一个导数，其原函数就是 $uv$：$uv=\int v\,u'\,dx+\int u\,v'\,dx$。</li>
+      <li>记 $du=u'\,dx$，$dv=v'\,dx$：$uv=\int v\,du+\int u\,dv$。</li>
+      <li>解出需要的一项：$\int u\,dv=uv-\int v\,du$。在 $[a,b]$ 上，由 FTC 第二部分并作同样的移项，得 $\int_a^b u\,dv=\bigl[uv\bigr]_a^b-\int_a^b v\,du$。</li>
+    </ol>
+    <p data-lang="en">The formula trades one integral for another. It helps only when $\int v\,du$ is simpler than $\int u\,dv$, which is what the LIATE order below aims for.</p>
+    <p data-lang="zh">这个公式是用一个积分换另一个积分。只有当 $\int v\,du$ 比 $\int u\,dv$ 更简单时它才有用，下面的 LIATE 顺序正是为此服务。</p>
+  </div>
+
   <div class="concept-box purple" data-lang="en">
-    <strong style="color: var(--purple);">LIATE: Choosing $u$</strong>
+    <strong style="color: var(--purple);">LIATE: Choosing the Part to Differentiate</strong>
     <span style="display:block; margin-top:8px;">Choose $u$ in order of priority (the rest becomes $dv$):</span>
     <span style="display:block; margin-top:4px;"><strong>L</strong>ogarithmic → <strong>I</strong>nverse trig → <strong>A</strong>lgebraic → <strong>T</strong>rig → <strong>E</strong>xponential</span>
     <span style="display:block; margin-top:8px;">The idea: $u$ should be the part that becomes simpler when differentiated.</span>
   </div>
   <div class="concept-box purple" data-lang="zh">
-    <strong style="color: var(--purple);">LIATE：如何选 $u$</strong>
+    <strong style="color: var(--purple);">LIATE：如何选择求导的部分</strong>
     <span style="display:block; margin-top:8px;">按优先级顺序选 $u$（剩下的部分作为 $dv$）：</span>
     <span style="display:block; margin-top:4px;"><strong>L</strong>ogarithmic（对数）→ <strong>I</strong>nverse trig（反三角）→ <strong>A</strong>lgebraic（代数）→ <strong>T</strong>rig（三角）→ <strong>E</strong>xponential（指数）</span>
     <span style="display:block; margin-top:8px;">核心：$u$ 应是求导后会变得更简单的那一部分。</span>
@@ -2650,7 +2933,7 @@ $$\begin{aligned}
 <p>Evaluate $\displaystyle\int x^2 \sin x\,dx$ using the tabular method.</p>
 <p>Differentiate $x^2$ repeatedly down one column; integrate $\sin x$ repeatedly down the other, until the $D$-column reaches $0$:</p>
 $$\begin{array}{c|c|c}
-\text{Sign} & D & I \\ \hline
+\pm & D & I \\ \hline
 + & x^2 & \sin x \\
 - & 2x & -\cos x \\
 + & 2 & -\sin x \\
@@ -2663,7 +2946,7 @@ $$\int x^2\sin x\,dx = -x^2\cos x + 2x\sin x + 2\cos x + C$$
 <p>用表格法求 $\displaystyle\int x^2 \sin x\,dx$。</p>
 <p>一列反复对 $x^2$ 求导，另一列反复对 $\sin x$ 积分，直到 $D$ 列变为 $0$：</p>
 $$\begin{array}{c|c|c}
-\text{符号} & D & I \\ \hline
+\pm & D & I \\ \hline
 + & x^2 & \sin x \\
 - & 2x & -\cos x \\
 + & 2 & -\sin x \\
@@ -2691,6 +2974,10 @@ $$\int x^2\sin x\,dx = -x^2\cos x + 2x\sin x + 2\cos x + C$$
     <details class="sg-q">
       <summary><span data-lang="en">Find $\int x\cos x\,dx$, naming your choice of $u$.</span><span data-lang="zh">求 $\int x\cos x\,dx$，并说明 $u$ 的选择。</span></summary>
       <div class="sg-a"><p data-lang="en">Algebraic before trig: $u=x$, $dv=\cos x\,dx$, $v=\sin x$. Result: $x\sin x-\int\sin x\,dx=x\sin x+\cos x+C$.</p><p data-lang="zh">代数函数优先于三角函数：$u=x$，$dv=\cos x\,dx$，$v=\sin x$。结果：$x\sin x-\int\sin x\,dx=x\sin x+\cos x+C$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain in two lines how the integration by parts formula comes from the product rule.</span><span data-lang="zh">用两行解释分部积分公式如何由乘积法则得到。</span></summary>
+      <div class="sg-a"><p data-lang="en">The product rule says $(uv)'=u'v+uv'$. Integrating both sides gives $uv=\int v\,du+\int u\,dv$, and solving for $\int u\,dv$ gives $\int u\,dv=uv-\int v\,du$.</p><p data-lang="zh">乘积法则给出 $(uv)'=u'v+uv'$。两边积分得 $uv=\int v\,du+\int u\,dv$，解出 $\int u\,dv$ 即得 $\int u\,dv=uv-\int v\,du$。</p></div>
     </details>
   </div>
 </section>
@@ -2736,7 +3023,7 @@ $$\int x^2\sin x\,dx = -x^2\cos x + 2x\sin x + 2\cos x + C$$
     <summary><span data-lang="en">Worked Example: Long Division First, Then Decompose</span><span data-lang="zh">例题：先做长除法，再分解</span></summary>
     <div class="detail-body">
       <div class="worked-solution" data-lang="en">
-        <p>Evaluate $\displaystyle\int \frac{x^2 + 1}{x - 2}\,dx$. Note $\deg(\text{num}) = 2 \ge 1 = \deg(\text{denom})$, so it is improper. Long-divide first.</p>
+        <p>Evaluate $\displaystyle\int \frac{x^2 + 1}{x - 2}\,dx$. The numerator has degree $2$ and the denominator has degree $1$; since $2 \ge 1$, the fraction is not proper. Long-divide first.</p>
         <p><strong>Step 1: Polynomial long division of $x^2 + 1$ by $x - 2$.</strong></p>
         <ul style="margin-left:18px; margin-top:4px;">
           <li>$x^2 \div x = x$. &nbsp;Multiply: $x(x-2) = x^2 - 2x$. &nbsp;Subtract: $(x^2 + 1) - (x^2 - 2x) = 2x + 1$.</li>
@@ -2753,7 +3040,7 @@ $$\int x^2\sin x\,dx = -x^2\cos x + 2x\sin x + 2\cos x + C$$
         \end{aligned}$$
       </div>
       <div class="worked-solution" data-lang="zh">
-        <p>求 $\displaystyle\int \frac{x^2 + 1}{x - 2}\,dx$。注意 $\deg(\text{num}) = 2 \ge 1 = \deg(\text{denom})$，是假分式。先做长除法。</p>
+        <p>求 $\displaystyle\int \frac{x^2 + 1}{x - 2}\,dx$。分子次数为 $2$，分母次数为 $1$；因为 $2 \ge 1$，这不是真分式。先做长除法。</p>
         <p><strong>第一步：用 $x^2 + 1$ 除以 $x - 2$ 做多项式长除法。</strong></p>
         <ul style="margin-left:18px; margin-top:4px;">
           <li>$x^2 \div x = x$。&nbsp;乘回：$x(x-2) = x^2 - 2x$。&nbsp;相减：$(x^2 + 1) - (x^2 - 2x) = 2x + 1$。</li>
@@ -2862,20 +3149,27 @@ $$\begin{aligned}
   </div>
 
   <h3 style="color: var(--purple);" data-lang="en">Case 1: Infinite Limits of Integration</h3>
+  <h3 style="color: var(--purple);" data-lang="zh">情形 1：积分上下限为无穷</h3>
 <!-- dingrui:fig calc6-improper-integral-tail -->
 <figure class="dr-fig" id="fig-calc6-improper-integral-tail">
 <style>
   #fig-calc6-improper-integral-tail img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc6-improper-integral-tail .dr-fig-dark { display: none; }
+  #fig-calc6-improper-integral-tail .dr-fig-dark, #fig-calc6-improper-integral-tail .dr-fig-light-zh, #fig-calc6-improper-integral-tail .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc6-improper-integral-tail .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc6-improper-integral-tail .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc6-improper-integral-tail .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc6-improper-integral-tail .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-improper-integral-tail .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-improper-integral-tail .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-improper-integral-tail .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-improper-integral-tail_light.png" alt="An improper integral defined as a limit: the area from a to a moving cutoff b, with the tail beyond b shown as the part the limit has to control. / 用极限定义的反常积分：从 a 到移动的上限 b 的面积，b 之外的部分正是极限需要控制的部分。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-improper-integral-tail_dark.png" alt="An improper integral defined as a limit: the area from a to a moving cutoff b, with the tail beyond b shown as the part the limit has to control. / 用极限定义的反常积分：从 a 到移动的上限 b 的面积，b 之外的部分正是极限需要控制的部分。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-improper-integral-tail_light_zh.png" alt="An improper integral defined as a limit: the area from a to a moving cutoff b, with the tail beyond b shown as the part the limit has to control. / 用极限定义的反常积分：从 a 到移动的上限 b 的面积，b 之外的部分正是极限需要控制的部分。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-improper-integral-tail_dark_zh.png" alt="An improper integral defined as a limit: the area from a to a moving cutoff b, with the tail beyond b shown as the part the limit has to control. / 用极限定义的反常积分：从 a 到移动的上限 b 的面积，b 之外的部分正是极限需要控制的部分。">
 <figcaption><span data-lang="en">An improper integral defined as a limit: the area from a to a moving cutoff b, with the tail beyond b shown as the part the limit has to control.</span><span data-lang="zh">用极限定义的反常积分：从 a 到移动的上限 b 的面积，b 之外的部分正是极限需要控制的部分。</span></figcaption>
 </figure>
 
-  <h3 style="color: var(--purple);" data-lang="zh">情形 1：积分上下限为无穷</h3>
 
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Improper Integral: Infinite Limit</span><span data-lang="zh">反常积分（<code>improper integral</code>）：无穷上限</span></div>
@@ -2938,24 +3232,44 @@ $$\begin{aligned}
   </details>
 
   <div class="concept-box green" data-lang="en">
-    <strong style="color: var(--green);">p-Series Test for Integrals</strong>
-    $\displaystyle\int_1^{\infty} \frac{1}{x^p}\,dx$ converges if $p > 1$ and diverges if $p \leq 1$.
+    <strong style="color: var(--green);">Which Power Integrals Converge</strong>
+    $\displaystyle\int_1^{\infty} \frac{1}{x^p}\,dx$ converges if $p > 1$ and diverges if $p \leq 1$. This is the $p$-test.
   </div>
   <div class="concept-box green" data-lang="zh">
-    <strong style="color: var(--green);">积分的 p 判别</strong>
-    $\displaystyle\int_1^{\infty} \frac{1}{x^p}\,dx$ 当 $p > 1$ 时收敛，当 $p \leq 1$ 时发散。
+    <strong style="color: var(--green);">哪些幂函数积分收敛</strong>
+    $\displaystyle\int_1^{\infty} \frac{1}{x^p}\,dx$ 当 $p > 1$ 时收敛，当 $p \leq 1$ 时发散。这就是 $p$ 判别法。
+  </div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: which power integrals converge</span><span data-lang="zh">第一性原理：哪些幂函数积分收敛</span></div>
+    <p data-lang="en">Evaluate $\int_1^{\infty}\frac{1}{x^p}\,dx$ as a limit, for each real number $p$.</p>
+    <p data-lang="zh">对每个实数 $p$，把 $\int_1^{\infty}\frac{1}{x^p}\,dx$ 写成极限来计算。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>If $p\ne 1$, the power rule gives $\int_1^{b} x^{-p}\,dx=\dfrac{b^{1-p}-1}{1-p}$.</li>
+      <li>If $p&gt;1$, the exponent $1-p$ is negative, so $b^{1-p}\to 0$ as $b\to\infty$. The limit is $\dfrac{0-1}{1-p}=\dfrac{1}{p-1}$: the integral converges.</li>
+      <li>If $p&lt;1$, the exponent $1-p$ is positive, so $b^{1-p}\to\infty$: the integral diverges.</li>
+      <li>If $p=1$, $\int_1^{b}\frac{1}{x}\,dx=\ln b\to\infty$: the integral diverges.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>若 $p\ne 1$，由幂法则，$\int_1^{b} x^{-p}\,dx=\dfrac{b^{1-p}-1}{1-p}$。</li>
+      <li>若 $p&gt;1$，指数 $1-p$ 为负，所以 $b\to\infty$ 时 $b^{1-p}\to 0$。极限为 $\dfrac{0-1}{1-p}=\dfrac{1}{p-1}$：积分收敛。</li>
+      <li>若 $p&lt;1$，指数 $1-p$ 为正，所以 $b^{1-p}\to\infty$：积分发散。</li>
+      <li>若 $p=1$，$\int_1^{b}\frac{1}{x}\,dx=\ln b\to\infty$：积分发散。</li>
+    </ol>
+    <p data-lang="en">Check with the worked examples above: $p=2$ gives $\frac{1}{2-1}=1$, and $p=1$ diverges.</p>
+    <p data-lang="zh">用上面的例题验算：$p=2$ 时为 $\frac{1}{2-1}=1$；$p=1$ 时发散。</p>
   </div>
 
   <hr style="margin: 28px 0; border: 0; border-top: 1px dashed var(--border-light);">
 
-  <h3 style="color: var(--purple);" data-lang="en">Case 2: Discontinuity Inside the Interval</h3>
-  <h3 style="color: var(--purple);" data-lang="zh">情形 2：区间内部存在间断点</h3>
+  <h3 style="color: var(--purple);" data-lang="en">Case 2: Vertical Asymptote Inside the Interval</h3>
+  <h3 style="color: var(--purple);" data-lang="zh">情形 2：区间内部存在垂直渐近线</h3>
 
   <p data-lang="en">If the integrand has a vertical asymptote at an <em>interior</em> point $c$ with $a \lt c \lt b$, the integral is improper at $c$ and you <strong>must split it</strong> at the discontinuity before evaluating. Each piece becomes a one-sided limit.</p>
   <p data-lang="zh">若被积函数在<em>内部</em>某点 $c$（满足 $a \lt c \lt b$）有垂直渐近线，则该积分在 $c$ 处是反常的，计算前<strong>必须在该间断点处拆开</strong>。每一段都写成一个单侧极限。</p>
 
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Improper Integral: Interior Discontinuity at $x=c$</span><span data-lang="zh">反常积分：$x=c$ 处的内部间断</span></div>
+    <div class="formula-label"><span data-lang="en">Improper Integral: Vertical Asymptote at an Interior Point</span><span data-lang="zh">反常积分：内部点处的垂直渐近线</span></div>
     $$ \int_a^b f(x)\,dx \;=\; \lim_{t \to c^{-}} \int_a^{t} f(x)\,dx \;+\; \lim_{s \to c^{+}} \int_{s}^{b} f(x)\,dx $$
     <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="en">The full integral converges only if <strong>both</strong> one-sided pieces converge. If either piece diverges, the whole integral diverges.</p>
     <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="zh">只有<strong>两段</strong>单侧极限都收敛，整体积分才收敛。任一段发散，整体就发散。</p>
@@ -2975,7 +3289,7 @@ $$\begin{aligned}
     <div class="detail-body">
       <div class="worked-solution" data-lang="en">
         <p><strong>Step 1: Locate the discontinuity.</strong> The integrand $(x-1)^{-1/3}$ blows up as $x \to 1$. Since $0 \lt 1 \lt 2$, this is an <em>interior</em> singularity, so split at $x=1$:</p>
-        $$ \int_0^{2}(x-1)^{-1/3}\,dx \;=\; \underbrace{\lim_{t\to 1^{-}}\int_0^{t}(x-1)^{-1/3}\,dx}_{\text{A}} \;+\; \underbrace{\lim_{s\to 1^{+}}\int_{s}^{2}(x-1)^{-1/3}\,dx}_{\text{B}} $$
+        $$ \int_0^{2}(x-1)^{-1/3}\,dx \;=\; \underbrace{\lim_{t\to 1^{-}}\int_0^{t}(x-1)^{-1/3}\,dx}_{A} \;+\; \underbrace{\lim_{s\to 1^{+}}\int_{s}^{2}(x-1)^{-1/3}\,dx}_{B} $$
         <p><strong>Step 2: Antiderivative.</strong> Using $u = x-1$, $du = dx$:</p>
         $$ \int (x-1)^{-1/3}\,dx \;=\; \tfrac{3}{2}\,(x-1)^{2/3} + C $$
         <p><strong>Step 3: Evaluate Piece A.</strong></p>
@@ -2997,7 +3311,7 @@ $$\begin{aligned}
       </div>
       <div class="worked-solution" data-lang="zh">
         <p><strong>第一步：找到间断点。</strong>被积函数 $(x-1)^{-1/3}$ 在 $x \to 1$ 时趋向无穷。由于 $0 \lt 1 \lt 2$，这是<em>内部</em>奇点，在 $x=1$ 处拆开：</p>
-        $$ \int_0^{2}(x-1)^{-1/3}\,dx \;=\; \underbrace{\lim_{t\to 1^{-}}\int_0^{t}(x-1)^{-1/3}\,dx}_{\text{A}} \;+\; \underbrace{\lim_{s\to 1^{+}}\int_{s}^{2}(x-1)^{-1/3}\,dx}_{\text{B}} $$
+        $$ \int_0^{2}(x-1)^{-1/3}\,dx \;=\; \underbrace{\lim_{t\to 1^{-}}\int_0^{t}(x-1)^{-1/3}\,dx}_{A} \;+\; \underbrace{\lim_{s\to 1^{+}}\int_{s}^{2}(x-1)^{-1/3}\,dx}_{B} $$
         <p><strong>第二步：求原函数。</strong>令 $u = x-1$，$du = dx$：</p>
         $$ \int (x-1)^{-1/3}\,dx \;=\; \tfrac{3}{2}\,(x-1)^{2/3} + C $$
         <p><strong>第三步：算 A 段。</strong></p>
@@ -3057,6 +3371,10 @@ $$\begin{aligned}
       <summary><span data-lang="en">Does $\int_0^{1} \dfrac{1}{x}\,dx$ converge?</span><span data-lang="zh">$\int_0^{1} \dfrac{1}{x}\,dx$ 收敛吗？</span></summary>
       <div class="sg-a"><p data-lang="en">No. $\lim_{t\to 0^+}\bigl[\ln x\bigr]_t^1=\lim_{t\to 0^+}(0-\ln t)=\infty$, so it diverges.</p><p data-lang="zh">不收敛。$\lim_{t\to 0^+}\bigl[\ln x\bigr]_t^1=\lim_{t\to 0^+}(0-\ln t)=\infty$，所以发散。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Use the $p$-test to decide whether $\int_1^{\infty} x^{-3/2}\,dx$ and $\int_1^{\infty} x^{-1/2}\,dx$ converge, and evaluate the one that converges.</span><span data-lang="zh">用 $p$ 判别法判断 $\int_1^{\infty} x^{-3/2}\,dx$ 与 $\int_1^{\infty} x^{-1/2}\,dx$ 是否收敛，并求出收敛者的值。</span></summary>
+      <div class="sg-a"><p data-lang="en">$p=\tfrac32&gt;1$: converges to $\dfrac{1}{p-1}=2$ (check: $\lim_{b\to\infty}\bigl(2-2b^{-1/2}\bigr)=2$). $p=\tfrac12\le 1$: diverges, since $\int_1^b x^{-1/2}\,dx=2\sqrt b-2\to\infty$.</p><p data-lang="zh">$p=\tfrac32&gt;1$：收敛于 $\dfrac{1}{p-1}=2$（检验：$\lim_{b\to\infty}\bigl(2-2b^{-1/2}\bigr)=2$）。$p=\tfrac12\le 1$：发散，因为 $\int_1^b x^{-1/2}\,dx=2\sqrt b-2\to\infty$。</p></div>
+    </details>
   </div>
 </section>
 
@@ -3069,20 +3387,27 @@ $$\begin{aligned}
   <div class="section-label" data-lang="en">Topic 6.14</div>
   <div class="section-label" data-lang="zh">小节 6.14</div>
   <h2 data-lang="en">Selecting Techniques for Antidifferentiation</h2>
+  <h2 data-lang="zh">选择求原函数的方法</h2>
 <!-- dingrui:fig calc6-technique-selection -->
 <figure class="dr-fig" id="fig-calc6-technique-selection">
 <style>
   #fig-calc6-technique-selection img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc6-technique-selection .dr-fig-dark { display: none; }
+  #fig-calc6-technique-selection .dr-fig-dark, #fig-calc6-technique-selection .dr-fig-light-zh, #fig-calc6-technique-selection .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc6-technique-selection .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc6-technique-selection .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc6-technique-selection .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc6-technique-selection .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-technique-selection .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-technique-selection .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc6-technique-selection .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-technique-selection_light.png" alt="Decision flowchart for choosing an antidifferentiation technique, branching on the integrand&#x27;s form (composition, product, rational, quadratic). / 选择求原函数方法的决策流程图，按被积函数的形式（复合、乘积、有理式、二次式）分支。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-technique-selection_dark.png" alt="Decision flowchart for choosing an antidifferentiation technique, branching on the integrand&#x27;s form (composition, product, rational, quadratic). / 选择求原函数方法的决策流程图，按被积函数的形式（复合、乘积、有理式、二次式）分支。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-technique-selection_light_zh.png" alt="Decision flowchart for choosing an antidifferentiation technique, branching on the integrand&#x27;s form (composition, product, rational, quadratic). / 选择求原函数方法的决策流程图，按被积函数的形式（复合、乘积、有理式、二次式）分支。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_6_Integration_Accumulation/calc6-technique-selection_dark_zh.png" alt="Decision flowchart for choosing an antidifferentiation technique, branching on the integrand&#x27;s form (composition, product, rational, quadratic). / 选择求原函数方法的决策流程图，按被积函数的形式（复合、乘积、有理式、二次式）分支。">
 <figcaption><span data-lang="en">Decision flowchart for choosing an antidifferentiation technique, branching on the integrand's form (composition, product, rational, quadratic).</span><span data-lang="zh">选择求原函数方法的决策流程图，按被积函数的形式（复合、乘积、有理式、二次式）分支。</span></figcaption>
 </figure>
 
-  <h2 data-lang="zh">选择求原函数的方法</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -3103,8 +3428,8 @@ $$\begin{aligned}
     <p style="margin-bottom: 8px;"><strong>3. U-substitution?</strong> Do you see a composite function with its derivative present (or nearly present)?</p>
     <p style="margin-bottom: 8px;"><strong>4. Long division?</strong> Is the numerator's degree ≥ the denominator's degree?</p>
     <p style="margin-bottom: 8px;"><strong>5. Completing the square?</strong> Irreducible quadratic in the denominator → $\arctan$ or $\arcsin$?</p>
-    <p style="margin-bottom: 8px;"><strong>6. Integration by parts?</strong> <span style="color: var(--purple);">BC</span> Product of two different "types" (e.g., polynomial × exponential)?</p>
-    <p><strong>7. Partial fractions?</strong> <span style="color: var(--purple);">BC</span> Proper fraction with factorable denominator?</p>
+    <p style="margin-bottom: 8px;"><strong>6. Integration by parts?</strong> <span style="color: var(--purple);">BC only</span> Product of two different "types" (e.g., polynomial × exponential)?</p>
+    <p><strong>7. Partial fractions?</strong> <span style="color: var(--purple);">BC only</span> Proper fraction with factorable denominator?</p>
   </div>
   <div class="card" data-lang="zh">
     <div class="card-header">
@@ -3116,17 +3441,17 @@ $$\begin{aligned}
     <p style="margin-bottom: 8px;"><strong>3. u 代换？</strong>是否看到一个复合函数，并且它的导数也（差不多）出现在被积式里？</p>
     <p style="margin-bottom: 8px;"><strong>4. 多项式长除法？</strong>分子次数是否 ≥ 分母次数？</p>
     <p style="margin-bottom: 8px;"><strong>5. 配方法？</strong>分母是不可分解的二次式 → $\arctan$ 或 $\arcsin$ 形式？</p>
-    <p style="margin-bottom: 8px;"><strong>6. 分部积分？</strong> <span style="color: var(--purple);">BC</span> 两种不同“类型”的乘积（例如多项式 × 指数）？</p>
-    <p><strong>7. 部分分式？</strong> <span style="color: var(--purple);">BC</span> 分母可因式分解的真分式？</p>
+    <p style="margin-bottom: 8px;"><strong>6. 分部积分？</strong> <span style="color: var(--purple);">仅 BC</span> 两种不同“类型”的乘积（例如多项式 × 指数）？</p>
+    <p><strong>7. 部分分式？</strong> <span style="color: var(--purple);">仅 BC</span> 分母可因式分解的真分式？</p>
   </div>
 
   <div class="concept-box red" data-lang="en">
     <strong style="color: var(--red);">Pro Tip</strong>
-    Always try the simplest technique first. Many students jump to u-sub when simple algebra (like splitting a fraction) would make the problem trivial.
+    Try the simplest technique first. It is tempting to reach for u-substitution when simple algebra (like splitting a fraction) would make the problem routine.
   </div>
   <div class="concept-box red" data-lang="zh">
     <strong style="color: var(--red);">实战提示</strong>
-    永远先试最简单的方法。很多同学一上来就冲 u 代换，其实先用一点代数（比如拆分分式）题目就解决了。
+    先试最简单的方法。看到分式很容易直接想到 u 代换，其实先用一点代数（比如拆分分式）题目就解决了。
   </div>
 
   <details>
@@ -3187,6 +3512,10 @@ $$\int \left(1 + \frac{1}{x}\right) dx = x + \ln|x| + C$$
       <summary><span data-lang="en">Find $\int x\sqrt{x-1}\,dx$.</span><span data-lang="zh">求 $\int x\sqrt{x-1}\,dx$。</span></summary>
       <div class="sg-a"><p data-lang="en">$u=x-1$, so $x=u+1$ and $dx=du$: $\int (u+1)u^{1/2}\,du=\tfrac25 u^{5/2}+\tfrac23 u^{3/2}+C=\tfrac25(x-1)^{5/2}+\tfrac23(x-1)^{3/2}+C$.</p><p data-lang="zh">$u=x-1$，于是 $x=u+1$，$dx=du$：$\int (u+1)u^{1/2}\,du=\tfrac25 u^{5/2}+\tfrac23 u^{3/2}+C=\tfrac25(x-1)^{5/2}+\tfrac23(x-1)^{3/2}+C$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Which of these needs a BC-only technique: $\int x\,e^{2x}\,dx$, $\int\dfrac{1}{x^2-4}\,dx$, $\int x\,e^{x^2}\,dx$? Name the technique for each.</span><span data-lang="zh">下列哪些需要仅 BC 的方法：$\int x\,e^{2x}\,dx$，$\int\dfrac{1}{x^2-4}\,dx$，$\int x\,e^{x^2}\,dx$？说出每题的方法。</span></summary>
+      <div class="sg-a"><p data-lang="en">The first is a product of two different types, so it needs integration by parts (BC only). The second has a denominator $(x-2)(x+2)$ with distinct linear factors, so it needs partial fractions (BC only). The third is a $u$-substitution with $u=x^2$, a technique for both courses: $\tfrac12 e^{x^2}+C$.</p><p data-lang="zh">第一个是两种不同类型函数的乘积，需要分部积分（仅 BC）。第二个的分母是 $(x-2)(x+2)$，有互不相同的一次因式，需要部分分式（仅 BC）。第三个用 $u=x^2$ 的 $u$ 代换，两门课程都要求：$\tfrac12 e^{x^2}+C$。</p></div>
+    </details>
   </div>
 </section>
 
@@ -3244,7 +3573,7 @@ $$\int \left(1 + \frac{1}{x}\right) dx = x + \ln|x| + C$$
   </div>
 
   <div class="concept-box red" data-lang="en">
-    <strong style="color: var(--red);">Top Mistakes to Avoid</strong>
+    <strong style="color: var(--red);">Mistakes to Avoid</strong>
     <span style="display:block; margin-top:8px;">1. Forgetting $+C$ on indefinite integrals.</span>
     <span style="display:block; margin-top:4px;">2. Forgetting the chain rule factor when differentiating $\int_a^{g(x)} f(t)\,dt$.</span>
     <span style="display:block; margin-top:4px;">3. Mixing up $x$-limits and $u$-limits during substitution.</span>
@@ -3252,13 +3581,28 @@ $$\int \left(1 + \frac{1}{x}\right) dx = x + \ln|x| + C$$
     <span style="display:block; margin-top:4px;">5. Writing the integral setup without $dx$: an integral without its differential is incomplete notation.</span>
   </div>
   <div class="concept-box red" data-lang="zh">
-    <strong style="color: var(--red);">最常见的几个错误</strong>
+    <strong style="color: var(--red);">要避免的错误</strong>
     <span style="display:block; margin-top:8px;">1. 不定积分忘了 $+C$。</span>
     <span style="display:block; margin-top:4px;">2. 对 $\int_a^{g(x)} f(t)\,dt$ 求导时忘了链式法则的因子。</span>
     <span style="display:block; margin-top:4px;">3. 换元时把 $x$ 上下限和 $u$ 上下限搞混。</span>
     <span style="display:block; margin-top:4px;">4. 累积题没写单位（要写“gallons”，不能只写一个数）。</span>
     <span style="display:block; margin-top:4px;">5. 写积分时漏掉 $dx$：缺少微分的积分记号是不完整的。</span>
   </div>
+
+  <h3 data-lang="en">Further Reading</h3>
+  <h3 data-lang="zh">延伸阅读</h3>
+  <ul class="sg-list" data-lang="en">
+    <li><a href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax Calculus Volume 1</a>: Chapter 5 (Integration), from approximating areas through the Fundamental Theorem of Calculus to substitution. <a href="https://openstax.org/details/books/calculus-volume-2" target="_blank" rel="noopener">OpenStax Calculus Volume 2</a>, Chapter 3 (Techniques of Integration), covers the BC-only topics: integration by parts, partial fractions and improper integrals.</li>
+    <li><a href="https://activecalculus.org/single/" target="_blank" rel="noopener">Active Calculus</a> (Boelkins and others): a free activity-driven text. Chapter 4 (The Definite Integral) and Chapter 5 (Evaluating Integrals) cover this unit; Section 6.5 treats improper integrals.</li>
+    <li>Paul's Online Math Notes (Lamar University): <a href="https://tutorial.math.lamar.edu/Classes/CalcI/DefnOfDefiniteIntegral.aspx" target="_blank" rel="noopener">Definition of the Definite Integral</a>, <a href="https://tutorial.math.lamar.edu/Classes/CalcI/SubstitutionRuleIndefinite.aspx" target="_blank" rel="noopener">Substitution Rule for Indefinite Integrals</a>, and for BC <a href="https://tutorial.math.lamar.edu/Classes/CalcII/IntegrationByParts.aspx" target="_blank" rel="noopener">Integration by Parts</a> and <a href="https://tutorial.math.lamar.edu/Classes/CalcII/ImproperIntegrals.aspx" target="_blank" rel="noopener">Improper Integrals</a>, with more worked examples.</li>
+    <li><a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/" target="_blank" rel="noopener">MIT OpenCourseWare 18.01SC, Single Variable Calculus</a>: lecture videos, notes and problem sets.</li>
+  </ul>
+  <ul class="sg-list" data-lang="zh">
+    <li><a href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax Calculus Volume 1</a>：第 5 章（积分），从近似面积、微积分基本定理一直到换元法。<a href="https://openstax.org/details/books/calculus-volume-2" target="_blank" rel="noopener">OpenStax Calculus Volume 2</a> 第 3 章（积分技巧）涵盖仅 BC 的主题：分部积分、部分分式与反常积分。</li>
+    <li><a href="https://activecalculus.org/single/" target="_blank" rel="noopener">Active Calculus</a>（Boelkins 等）：一本免费的、以活动为主线的教材。第 4 章（The Definite Integral）与第 5 章（Evaluating Integrals）覆盖本单元内容；第 6.5 节讲反常积分。</li>
+    <li>Paul's Online Math Notes（拉马尔大学）：<a href="https://tutorial.math.lamar.edu/Classes/CalcI/DefnOfDefiniteIntegral.aspx" target="_blank" rel="noopener">Definition of the Definite Integral</a>、<a href="https://tutorial.math.lamar.edu/Classes/CalcI/SubstitutionRuleIndefinite.aspx" target="_blank" rel="noopener">Substitution Rule for Indefinite Integrals</a>，以及 BC 内容 <a href="https://tutorial.math.lamar.edu/Classes/CalcII/IntegrationByParts.aspx" target="_blank" rel="noopener">Integration by Parts</a> 与 <a href="https://tutorial.math.lamar.edu/Classes/CalcII/ImproperIntegrals.aspx" target="_blank" rel="noopener">Improper Integrals</a>，有更多例题。</li>
+    <li><a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/" target="_blank" rel="noopener">MIT OpenCourseWare 18.01SC, Single Variable Calculus</a>：讲座视频、讲义与习题。</li>
+  </ul>
 </section>
 
 <hr class="sep">
@@ -3318,7 +3662,7 @@ $$\int \left(1 + \frac{1}{x}\right) dx = x + \ln|x| + C$$
     <div class="flashcard" onclick="this.classList.toggle('flipped')">
       <div class="flashcard-inner">
         <div class="flashcard-front"><span data-lang="en">$\int_1^{\infty} \frac{1}{x^p}\,dx$ converges when…?<br><span style="color: var(--purple); font-size:0.8rem;">BC Only</span></span><span data-lang="zh">$\int_1^{\infty} \frac{1}{x^p}\,dx$ 何时收敛？<br><span style="color: var(--purple); font-size:0.8rem;">仅 BC</span></span></div>
-        <div class="flashcard-back"><br>$$\text{converges} \iff p > 1$$</div>
+        <div class="flashcard-back"><span data-lang="en">Converges exactly when $p &gt; 1$; diverges when $p \le 1$.</span><span data-lang="zh">当且仅当 $p &gt; 1$ 时收敛；$p \le 1$ 时发散。</span></div>
       </div>
     </div>
   </div>
@@ -3372,7 +3716,7 @@ $$\int \left(1 + \frac{1}{x}\right) dx = x + \ln|x| + C$$
   </div>
 
   <div class="quiz" data-answer="3">
-    <div class="quiz-q"><span data-lang="en">4. Which integral is <strong>divergent</strong>? <span style="color: var(--purple); font-size:0.85rem;">BC</span></span><span data-lang="zh">4. 下列哪个积分<strong>发散</strong>？<span style="color: var(--purple); font-size:0.85rem;">BC</span></span></div>
+    <div class="quiz-q"><span data-lang="en">4. Which integral is <strong>divergent</strong>? <span style="color: var(--purple); font-size:0.85rem;">BC only</span></span><span data-lang="zh">4. 下列哪个积分<strong>发散</strong>？<span style="color: var(--purple); font-size:0.85rem;">仅 BC</span></span></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$\int_1^{\infty} \frac{1}{x^2}\,dx$</div>
       <div class="quiz-opt" data-idx="1">$\int_1^{\infty} \frac{1}{x^3}\,dx$</div>
@@ -3391,7 +3735,7 @@ $$\int \left(1 + \frac{1}{x}\right) dx = x + \ln|x| + C$$
       <div class="quiz-opt" data-idx="2"><span data-lang="en">Exact</span><span data-lang="zh">精确值</span></div>
       <div class="quiz-opt" data-idx="3"><span data-lang="en">Cannot be determined</span><span data-lang="zh">无法判定</span></div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">Correct! For an increasing function, each left-endpoint rectangle has a height smaller than the function's maximum on that subinterval, so the sum underestimates the true area.</span><span data-lang="zh">正确！对递增函数，每个左端点矩形的高都小于该子区间上函数的最大值，所以总和会低估真实面积。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Correct! For an increasing function, each left-endpoint rectangle has the smallest height of $f$ on its subinterval, so it lies under the graph and the sum underestimates the true area.</span><span data-lang="zh">正确！对递增函数，每个左端点矩形的高是 $f$ 在该子区间上的最小值，矩形位于图像下方，所以总和会低估真实面积。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">For an increasing function, the left endpoint is always less than or equal to the function on the rest of the subinterval, so LRS gives an underestimate.</span><span data-lang="zh">对递增函数，左端点的值始终小于或等于子区间其余部分上的函数值，因此 LRS 给出低估。</span></div>
   </div>
 </section>
@@ -3727,7 +4071,7 @@ document.querySelectorAll('.quiz').forEach(quiz => {
     sumReadout.querySelector('.exact-val').textContent = exactVal.toFixed(4);
     const errorSpan = document.getElementById('riemannError');
     if (pctError < 0.01) {
-      errorSpan.innerHTML = '<span data-lang="en">Error: ≈ 0 — Converged!</span><span data-lang="zh">误差：≈ 0 —— 已收敛！</span>';
+      errorSpan.innerHTML = '<span data-lang="en">Error: ≈ 0 (converged)</span><span data-lang="zh">误差：≈ 0（已收敛）</span>';
       errorSpan.style.color = 'var(--green)';
     } else {
       errorSpan.innerHTML = '<span data-lang="en">Error: ' + error.toFixed(4) + ' (' + pctError.toFixed(2) + '%)</span><span data-lang="zh">误差：' + error.toFixed(4) + '（' + pctError.toFixed(2) + '%）</span>';

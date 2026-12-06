@@ -419,20 +419,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -459,8 +467,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <style id="sg-figure-css">
@@ -474,7 +482,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -495,7 +503,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -534,7 +542,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   <a href="#s8-10" class="sidebar-link"><span data-lang="en">8.10 Disc Method (Other Axes)</span><span data-lang="zh">8.10 圆盘法（其它旋转轴）</span></a>
   <a href="#s8-11" class="sidebar-link"><span data-lang="en">8.11 Washer Method</span><span data-lang="zh">8.11 圆环法</span></a>
   <a href="#s8-12" class="sidebar-link"><span data-lang="en">8.12 Washer Method (Other Axes)</span><span data-lang="zh">8.12 圆环法（其它旋转轴）</span></a>
-  <a href="#s8-13" class="sidebar-link"><span data-lang="en">8.13 Arc Length (BC)</span><span data-lang="zh">8.13 弧长（BC）</span></a>
+  <a href="#s8-13" class="sidebar-link"><span data-lang="en">8.13 Arc Length (BC only)</span><span data-lang="zh">8.13 弧长（仅 BC）</span></a>
   <a href="#exam-strategy" class="sidebar-link"><span data-lang="en">Exam Strategy</span><span data-lang="zh">考试策略</span></a>
   <a href="#flashcards" class="sidebar-link"><span data-lang="en">Flashcards</span><span data-lang="zh">闪卡</span></a>
   <a href="#unit-quiz" class="sidebar-link"><span data-lang="en">Unit Quiz</span><span data-lang="zh">单元小测</span></a>
@@ -565,10 +573,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <h1 data-lang="en">Unit 8: Applications of Integration</h1>
     <h1 data-lang="zh">单元 8：积分的应用</h1>
     <p class="hero-sub" data-lang="en">
-      This unit turns the definite integral into a problem-solving tool: average values, net change, geometric area, volume from cross sections, solids of revolution, and arc length (BC). The unifying idea is simple: an integral accumulates many tiny pieces into one total quantity.
+      This unit turns the definite integral into a problem-solving tool: average values, net change, geometric area, volume from cross sections, solids of revolution, and arc length (BC only). The unifying idea is simple: an integral accumulates many tiny pieces into one total quantity.
     </p>
     <p class="hero-sub" data-lang="zh">
-      本单元把定积分（<code>definite integral</code>）当作解题工具：平均值、净变化、几何面积、由横截面（<code>cross-section</code>）得到的体积、旋转体（<code>solid of revolution</code>）以及弧长（BC）。统一思想很简单：积分把无数微小片段累加成一个整体量。
+      本单元把定积分（<code>definite integral</code>）当作解题工具：平均值、净变化、几何面积、由横截面（<code>cross-section</code>）得到的体积、旋转体（<code>solid of revolution</code>）以及弧长（仅 BC）。统一思想很简单：积分把无数微小片段累加成一个整体量。
     </p>
     <div class="hero-meta">
       <span class="chip chip-maroon" data-lang="en">AB &amp; BC</span>
@@ -614,6 +622,27 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <div class="concept-box" data-lang="zh"><strong>解释</strong><p>曲线在 <span class="mono">[0,2]</span> 上的平均高度为 $\frac73$。宽 2、高 $\frac73$ 的矩形与 $y=x^2+1$ 在 0 到 2 之间的区域面积相同。</p></div>
       </div>
       </details>
+      <h3 data-lang="en">Why the Formula Divides by the Length</h3>
+      <h3 data-lang="zh">公式为什么要除以区间长度</h3>
+      <div class="sg-fp">
+        <div class="sg-label"><span data-lang="en">First principles: the average of many samples becomes an integral</span><span data-lang="zh">第一性原理：大量样本的平均值变成积分</span></div>
+        <p data-lang="en">Let $f$ be continuous on $[a,b]$. Start from the ordinary average of $n$ numbers and let $n$ grow.</p>
+        <p data-lang="zh">设 $f$ 在 $[a,b]$ 上连续。从 $n$ 个数的普通平均值出发，再让 $n$ 增大。</p>
+        <ol class="sg-steps" data-lang="en">
+          <li>Cut $[a,b]$ into $n$ equal pieces of width $\Delta x=\frac{b-a}{n}$ and take one sample $f(x_i)$ in each piece.</li>
+          <li>The average of the samples is $\frac{1}{n}\sum_{i=1}^{n} f(x_i)$.</li>
+          <li>Since $\Delta x=\frac{b-a}{n}$, we have $\frac1n=\frac{\Delta x}{b-a}$, so the average equals $\frac{1}{b-a}\sum_{i=1}^{n} f(x_i)\,\Delta x$.</li>
+          <li>The sum is a Riemann sum. As $n\to\infty$ it approaches $\int_a^b f(x)\,dx$, so the sample average approaches $\frac{1}{b-a}\int_a^b f(x)\,dx$.</li>
+        </ol>
+        <ol class="sg-steps" data-lang="zh">
+          <li>把 $[a,b]$ 切成 $n$ 个宽为 $\Delta x=\frac{b-a}{n}$ 的等宽小段，每段取一个样本值 $f(x_i)$。</li>
+          <li>这些样本的平均值是 $\frac{1}{n}\sum_{i=1}^{n} f(x_i)$。</li>
+          <li>因为 $\Delta x=\frac{b-a}{n}$，所以 $\frac1n=\frac{\Delta x}{b-a}$，平均值等于 $\frac{1}{b-a}\sum_{i=1}^{n} f(x_i)\,\Delta x$。</li>
+          <li>这个和是黎曼和（<code>Riemann sum</code>）。当 $n\to\infty$ 时它趋于 $\int_a^b f(x)\,dx$，所以样本平均值趋于 $\frac{1}{b-a}\int_a^b f(x)\,dx$。</li>
+        </ol>
+        <p data-lang="en">Check with the worked example above. The midpoints of four equal pieces of $[0,2]$ are $0.25$, $0.75$, $1.25$ and $1.75$. The values of $x^2+1$ there are $\frac{17}{16}$, $\frac{25}{16}$, $\frac{41}{16}$ and $\frac{65}{16}$, whose average is $\frac{37}{16}=2.3125$. The exact average value is $\frac73\approx2.333$.</p>
+        <p data-lang="zh">用上面的例题验算。$[0,2]$ 四等分后各段中点为 $0.25$、$0.75$、$1.25$、$1.75$，$x^2+1$ 在这些点的值为 $\frac{17}{16}$、$\frac{25}{16}$、$\frac{41}{16}$、$\frac{65}{16}$，平均为 $\frac{37}{16}=2.3125$。精确的平均值是 $\frac73\approx2.333$。</p>
+      </div>
       <div class="interactive-card" id="avgInteractive">
         <h3 data-lang="en">Interactive Example: Average Value as an Equal-Area Rectangle</h3>
         <h3 data-lang="zh">交互示例：把函数平均值看作等面积矩形</h3>
@@ -668,24 +697,35 @@ body.lang-zh [data-lang="en"] { display: none !important; }
           <summary><span data-lang="en">For $f(x)=\sin x$ on $[0,\pi]$, calculate the average value and the average rate of change, and explain why they differ.</span><span data-lang="zh">对 $f(x)=\sin x$ 在 $[0,\pi]$ 上，计算平均值与平均变化率，并解释二者为何不同。</span></summary>
           <div class="sg-a"><p data-lang="en">Average value: $\frac{1}{\pi}\int_0^\pi \sin x\,dx=\frac{1}{\pi}\left[-\cos x\right]_0^\pi=\frac{2}{\pi}\approx0.637$. Average rate of change: $\frac{\sin\pi-\sin0}{\pi-0}=0$. The first is a typical height of the graph; the second is the slope of the secant line, which is flat because the endpoints have equal heights.</p><p data-lang="zh">平均值：$\frac{1}{\pi}\int_0^\pi \sin x\,dx=\frac{1}{\pi}\left[-\cos x\right]_0^\pi=\frac{2}{\pi}\approx0.637$。平均变化率：$\frac{\sin\pi-\sin0}{\pi-0}=0$。前者是图像的典型高度；后者是割线斜率，两端点等高，所以割线水平。</p></div>
         </details>
+        <details class="sg-q">
+          <summary><span data-lang="en">A city uses power at a rate of $P(t)$ megawatts, $t$ hours after midnight, and $\int_0^{24} P(t)\,dt=1080$. Find the average value of $P$ on $[0,24]$, interpret it with units, and explain it as the height of a rectangle.</span><span data-lang="zh">某城市用电功率为 $P(t)$ 兆瓦，$t$ 为午夜后的小时数，且 $\int_0^{24} P(t)\,dt=1080$。求 $P$ 在 $[0,24]$ 上的平均值，结合单位解释它，并把它解释为一个矩形的高。</span></summary>
+          <div class="sg-a"><p data-lang="en">$P_{\text{avg}}=\frac{1080}{24}=45$ megawatts: over the whole day the city used power at an average rate of $45$ megawatts. A rectangle of width $24$ hours and height $45$ megawatts has area $1080$ megawatt-hours, the same as the area under the graph of $P$.</p><p data-lang="zh">$P_{\text{avg}}=\frac{1080}{24}=45$ 兆瓦：全天平均下来，该城市以 $45$ 兆瓦的平均功率用电。宽 $24$ 小时、高 $45$ 兆瓦的矩形面积为 $1080$ 兆瓦时，与 $P$ 的图像下方面积相同。</p></div>
+        </details>
       </div>
     </section>
     <hr class="section-divider">
     <section class="topic-section" id="s8-2">
       <div class="topic-header"><span class="overline">Topic 8.2 · CHA-4</span><h2 data-lang="en">Connecting Position, Velocity, and Acceleration Using Integrals</h2>
+<h2 data-lang="zh">用积分串联位置、速度与加速度</h2></div>
 <!-- dingrui:fig calc8-displacement-vs-distance -->
 <figure class="dr-fig" id="fig-calc8-displacement-vs-distance">
 <style>
   #fig-calc8-displacement-vs-distance img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc8-displacement-vs-distance .dr-fig-dark { display: none; }
+  #fig-calc8-displacement-vs-distance .dr-fig-dark, #fig-calc8-displacement-vs-distance .dr-fig-light-zh, #fig-calc8-displacement-vs-distance .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc8-displacement-vs-distance .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc8-displacement-vs-distance .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc8-displacement-vs-distance .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc8-displacement-vs-distance .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-displacement-vs-distance .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-displacement-vs-distance .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-displacement-vs-distance .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-displacement-vs-distance_light.png" alt="A velocity curve with signed areas shaded above and below the axis: the signed sum is displacement, the sum of absolute areas is distance travelled. / 速率曲线及其在横轴上下有向面积的阴影：带符号求和为位移，面积绝对值求和为路程。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-displacement-vs-distance_dark.png" alt="A velocity curve with signed areas shaded above and below the axis: the signed sum is displacement, the sum of absolute areas is distance travelled. / 速率曲线及其在横轴上下有向面积的阴影：带符号求和为位移，面积绝对值求和为路程。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-displacement-vs-distance_light_zh.png" alt="A velocity curve with signed areas shaded above and below the axis: the signed sum is displacement, the sum of absolute areas is distance travelled. / 速率曲线及其在横轴上下有向面积的阴影：带符号求和为位移，面积绝对值求和为路程。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-displacement-vs-distance_dark_zh.png" alt="A velocity curve with signed areas shaded above and below the axis: the signed sum is displacement, the sum of absolute areas is distance travelled. / 速率曲线及其在横轴上下有向面积的阴影：带符号求和为位移，面积绝对值求和为路程。">
 <figcaption><span data-lang="en">A velocity curve with signed areas shaded above and below the axis: the signed sum is displacement, the sum of absolute areas is distance travelled.</span><span data-lang="zh">速率曲线及其在横轴上下有向面积的阴影：带符号求和为位移，面积绝对值求和为路程。</span></figcaption>
 </figure>
-<h2 data-lang="zh">用积分串联位置、速度与加速度</h2></div>
       <div class="sg-objectives">
         <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
         <ul data-lang="en"><li>Calculate displacement on $[a,b]$ as $\int_a^b v(t)\,dt$.</li><li>Calculate total distance as $\int_a^b |v(t)|\,dt$, splitting at every sign change of $v$.</li><li>Determine position from an initial condition: $s(b)=s(a)+\int_a^b v(t)\,dt$.</li><li>Determine velocity from acceleration and an initial velocity.</li><li>Interpret each result with units and the direction of motion.</li></ul>
@@ -693,8 +733,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       </div>
       <p data-lang="en">If velocity is the rate of change of position, then integrating velocity accumulates displacement. If acceleration is the rate of change of velocity, then integrating acceleration accumulates the change in velocity.</p>
       <p data-lang="zh">若速度是位置的变化率（<code>rate of change</code>），则对速度积分就累积出位移。若加速度是速度的变化率，则对加速度积分就累积出速度的变化量。</p>
-      <div class="formula-box">$$s(b)-s(a)=\int_a^b v(t)\,dt \qquad \text{and} \qquad v(b)-v(a)=\int_a^b a(t)\,dt$$</div>
-      <div class="formula-box">$$\text{Total distance traveled}=\int_a^b |v(t)|\,dt$$</div>
+      <div class="formula-box">$$s(b)-s(a)=\int_a^b v(t)\,dt \qquad\qquad v(b)-v(a)=\int_a^b a(t)\,dt$$</div>
+      <div class="formula-box"><p data-lang="en">Total distance traveled $\displaystyle=\int_a^b |v(t)|\,dt$</p><p data-lang="zh">总路程 $\displaystyle=\int_a^b |v(t)|\,dt$</p></div>
       <div class="concept-box orange" data-lang="en"><strong>Displacement vs. distance</strong><p>Displacement keeps track of direction. Distance ignores direction and is always nonnegative. If velocity changes sign, you must account for that before computing distance.</p></div>
       <div class="concept-box orange" data-lang="zh"><strong>位移 vs. 路程</strong><p>位移（<code>displacement</code>）会保留方向信息。路程（<code>distance</code>）忽略方向，且恒为非负。如果速度变号，在计算路程前必须先处理这一点。</p></div>
 
@@ -706,10 +746,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
           <li data-lang="en"><strong>Find where $v(t)$ changes sign.</strong> Factor: $v(t) = (t-1)(t-3)$, so $v(t) = 0$ at $t = 1$ and $t = 3$. Sign chart on $[0, 4]$: $v(0.5) = 1.25 &gt; 0$, $v(2) = -1 &lt; 0$, $v(3.5) = 1.25 &gt; 0$. So $v &gt; 0$ on $(0, 1)$ and $(3, 4)$, and $v &lt; 0$ on $(1, 3)$.</li>
           <li data-lang="zh"><strong>找出 $v(t)$ 的变号点。</strong> 因式分解：$v(t) = (t-1)(t-3)$，所以 $v(t) = 0$ 在 $t = 1$ 与 $t = 3$。在 $[0, 4]$ 上的符号表：$v(0.5) = 1.25 &gt; 0$，$v(2) = -1 &lt; 0$，$v(3.5) = 1.25 &gt; 0$。所以 $v &gt; 0$ 在 $(0, 1)$ 和 $(3, 4)$ 上，$v &lt; 0$ 在 $(1, 3)$ 上。</li>
           <li data-lang="en"><strong>(a) Displacement</strong> keeps direction (the sign of $v$), so integrate $v$ straight through:
-            $$\int_0^{4}(t^{2} - 4t + 3)\,dt \;=\; \Bigl[\tfrac{t^{3}}{3} - 2t^{2} + 3t\Bigr]_0^{4} \;=\; \tfrac{64}{3} - 32 + 12 \;=\; \tfrac{4}{3}\text{ m}.$$
+            $$\int_0^{4}(t^{2} - 4t + 3)\,dt \;=\; \Bigl[\tfrac{t^{3}}{3} - 2t^{2} + 3t\Bigr]_0^{4} \;=\; \tfrac{64}{3} - 32 + 12 \;=\; \tfrac{4}{3}\ \mathrm{m}.$$
           </li>
           <li data-lang="zh"><strong>(a) 位移</strong>保留方向（即 $v$ 的正负），所以直接对 $v$ 在整个区间积分：
-            $$\int_0^{4}(t^{2} - 4t + 3)\,dt \;=\; \Bigl[\tfrac{t^{3}}{3} - 2t^{2} + 3t\Bigr]_0^{4} \;=\; \tfrac{64}{3} - 32 + 12 \;=\; \tfrac{4}{3}\text{ m}.$$
+            $$\int_0^{4}(t^{2} - 4t + 3)\,dt \;=\; \Bigl[\tfrac{t^{3}}{3} - 2t^{2} + 3t\Bigr]_0^{4} \;=\; \tfrac{64}{3} - 32 + 12 \;=\; \tfrac{4}{3}\ \mathrm{m}.$$
           </li>
           <li data-lang="en"><strong>(b) Total distance</strong> uses $|v(t)|$. Split at each sign change so absolute value resolves into a definite sign:
             $$\int_0^{4}|v(t)|\,dt \;=\; \int_0^{1}\!v\,dt \;+\; \int_1^{3}\!(-v)\,dt \;+\; \int_3^{4}\!v\,dt.$$
@@ -763,7 +803,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
           <div class="sg-a"><p data-lang="en">Displacement: $\int_0^5(3-t)\,dt=15-12.5=2.5$ m. $v$ changes sign at $t=3$, so distance $=\int_0^3(3-t)\,dt+\int_3^5(t-3)\,dt=4.5+2=6.5$ m.</p><p data-lang="zh">位移：$\int_0^5(3-t)\,dt=15-12.5=2.5$ m。$v$ 在 $t=3$ 处变号，所以路程 $=\int_0^3(3-t)\,dt+\int_3^5(t-3)\,dt=4.5+2=6.5$ m。</p></div>
         </details>
         <details class="sg-q">
-          <summary><span data-lang="en">$x(0)=4$ and $\int_0^3 v(t)\,dt=-7$. Find $x(3)$.</span><span data-lang="zh">$x(0)=4$ 且 $\int_0^3 v(t)\,dt=-7$。求 $x(3)$。</span></summary>
+          <summary><span data-lang="en">$x(0)=4$ and $\int_0^3 v(t)\,dt=-7$. Find $x(3)$ and interpret the integral, including the direction of motion.</span><span data-lang="zh">$x(0)=4$ 且 $\int_0^3 v(t)\,dt=-7$。求 $x(3)$，并解释这个积分（包括运动方向）。</span></summary>
           <div class="sg-a"><p data-lang="en">$x(3)=4+(-7)=-3$. Over $[0,3]$ the net motion was 7 units in the negative direction.</p><p data-lang="zh">$x(3)=4+(-7)=-3$。在 $[0,3]$ 上净运动为负方向 7 个单位。</p></div>
         </details>
         <details class="sg-q">
@@ -780,11 +820,11 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <ul data-lang="en"><li>Interpret $\int_a^b r(t)\,dt$ as the net change in a quantity whose rate is $r$, with units.</li><li>Calculate an amount as a starting value plus the integral of the net rate (in minus out).</li><li>Determine when an amount is greatest or least by setting the net rate to zero and comparing endpoints.</li><li>Explain the units of an integral as rate units times input units.</li><li>Evaluate and differentiate accumulation functions $F(x)=\int_a^x f(t)\,dt$.</li></ul>
         <ul data-lang="zh"><li>把 $\int_a^b r(t)\,dt$ 解释为变化率为 $r$ 的量的净变化，并写出单位。</li><li>把某个量计算为初始值加上净变化率（流入减流出）的积分。</li><li>令净变化率为零并比较端点，确定某个量何时最大或最小。</li><li>解释积分的单位：变化率的单位乘以自变量的单位。</li><li>计算累积函数 $F(x)=\int_a^x f(t)\,dt$ 的值与导数。</li></ul>
       </div>
-      <p data-lang="en">An accumulation function records how much of a changing quantity has built up from a starting point to a variable endpoint. In AP Calculus, this usually appears in the form $F(x)=\int_a^x f(t)\,dt$.</p>
-      <p data-lang="zh">累积函数（<code>accumulation function</code>）记录某个变化量从起点到可变终点之间累积了多少。在 AP 微积分中，它通常写成 $F(x)=\int_a^x f(t)\,dt$ 的形式。</p>
-      <div class="formula-box">$$\int_a^b r(t)\,dt = Q(b)-Q(a) \quad \text{when} \quad r(t)=Q'(t)$$</div>
-      <p data-lang="en">In words: the integral of a rate gives net change in the underlying quantity. This is why words like <em>accumulation</em>, <em>flows in</em>, <em>net increase</em>, and <em>amount added</em> usually point to integration.</p>
-      <p data-lang="zh">用文字描述：对一个变化率（<code>rate</code>）积分得到的是底层量的净变化（<code>net change</code>）。这就是为什么<em>累积</em>、<em>流入</em>、<em>净增加</em>、<em>新增量</em>这类词通常都指向积分。</p>
+      <p data-lang="en">An accumulation function records how much of a changing quantity has built up from a starting point to a variable endpoint. It is written $F(x)=\int_a^x f(t)\,dt$.</p>
+      <p data-lang="zh">累积函数（<code>accumulation function</code>）记录某个变化量从起点到可变终点之间累积了多少。它写成 $F(x)=\int_a^x f(t)\,dt$ 的形式。</p>
+      <div class="formula-box">$$\int_a^b r(t)\,dt = Q(b)-Q(a)$$<p data-lang="en">when $r(t)=Q'(t)$</p><p data-lang="zh">其中 $r(t)=Q'(t)$</p></div>
+      <p data-lang="en">In words: the integral of a rate gives net change in the underlying quantity. This is why words like <em>accumulation</em>, <em>flows in</em>, <em>net increase</em>, and <em>amount added</em> point to integration.</p>
+      <p data-lang="zh">用文字描述：对一个变化率（<code>rate</code>）积分得到的是底层量的净变化（<code>net change</code>）。这就是为什么<em>累积</em>、<em>流入</em>、<em>净增加</em>、<em>新增量</em>这类词都指向积分。</p>
       <div class="concept-box" data-lang="en"><strong>Context rule</strong><p>If the problem gives a rate and asks for an amount, integrate. If the problem gives an amount and asks how fast it changes, differentiate.</p></div>
       <div class="concept-box" data-lang="zh"><strong>情境判别</strong><p>若题目给出变化率而求总量，则积分。若题目给出总量而问其变化速率，则求导（<code>derivative</code>）。</p></div>
 
@@ -804,10 +844,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
             $$\int_0^{5} R(t)\,dt \;=\; \int_0^{5}(6 + 4t)\,dt.$$
           </li>
           <li data-lang="en"><strong>Evaluate.</strong>
-            $$\int_0^{5}(6 + 4t)\,dt \;=\; \bigl[\,6t + 2t^{2}\,\bigr]_0^{5} \;=\; 30 + 50 \;=\; 80\text{ gal}.$$
+            $$\int_0^{5}(6 + 4t)\,dt \;=\; \bigl[\,6t + 2t^{2}\,\bigr]_0^{5} \;=\; 30 + 50 \;=\; 80\ \mathrm{gal}.$$
           </li>
           <li data-lang="zh"><strong>计算。</strong>
-            $$\int_0^{5}(6 + 4t)\,dt \;=\; \bigl[\,6t + 2t^{2}\,\bigr]_0^{5} \;=\; 30 + 50 \;=\; 80\text{ gal}.$$
+            $$\int_0^{5}(6 + 4t)\,dt \;=\; \bigl[\,6t + 2t^{2}\,\bigr]_0^{5} \;=\; 30 + 50 \;=\; 80\ \mathrm{gal}.$$
           </li>
           <li data-lang="en"><strong>(b) Add to the initial amount.</strong> Net change formula: $W(5) = W(0) + \int_0^{5} R(t)\,dt = 20 + 80 = 100$ gal.</li>
           <li data-lang="zh"><strong>(b) 加上初始量。</strong> 由净变化公式：$W(5) = W(0) + \int_0^{5} R(t)\,dt = 20 + 80 = 100$ gal。</li>
@@ -846,13 +886,13 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       </details>
       <div class="sg-examtip">
         <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-        <p data-lang="en">Track units: if $R$ is in gallons per minute and $t$ in minutes, $\int R(t)\,dt$ is in gallons. An amount reported with a rate unit, or a rate reported with an amount unit, is an incorrect answer. For "when is the amount greatest", justify with the candidates test: list the endpoints and the times where the net rate is zero, then compare the amounts.</p><p data-lang="zh">注意单位：若 $R$ 的单位是加仑每分钟、$t$ 的单位是分钟，则 $\int R(t)\,dt$ 的单位是加仑。用变化率的单位报告总量，或用总量的单位报告变化率，都是错误答案。对“何时总量最大”，用候选值检验（<code>candidates test</code>）说明理由：列出端点与净变化率为零的时刻，再比较对应的总量。</p>
+        <p data-lang="en">Track units: if $R$ is in gallons per minute and $t$ in minutes, $\int R(t)\,dt$ is in gallons. An amount reported with a rate unit, or a rate reported with an amount unit, is an incorrect answer.</p><p data-lang="zh">注意单位：若 $R$ 的单位是加仑每分钟、$t$ 的单位是分钟，则 $\int R(t)\,dt$ 的单位是加仑。用变化率的单位报告总量，或用总量的单位报告变化率，都是错误答案。</p><p data-lang="en">For "when is the amount greatest", justify with the candidates test: list the endpoints and the times where the net rate is zero, then compare the amounts.</p><p data-lang="zh">对“何时总量最大”，用候选值检验（<code>candidates test</code>）说明理由：列出端点与净变化率为零的时刻，再比较对应的总量。</p>
       </div>
       <div class="sg-check">
         <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
         <details class="sg-q">
-          <summary><span data-lang="en">$r(t)$ is the rate, in people per hour, at which people enter a museum. State the units and meaning of $\int_2^5 r(t)\,dt$.</span><span data-lang="zh">$r(t)$ 是进入博物馆的人数速率（人/小时）。写出 $\int_2^5 r(t)\,dt$ 的单位与含义。</span></summary>
-          <div class="sg-a"><p data-lang="en">Units: people. It is the number of people who enter the museum between $t=2$ and $t=5$ hours.</p><p data-lang="zh">单位：人。它表示在 $t=2$ 到 $t=5$ 小时之间进入博物馆的人数。</p></div>
+          <summary><span data-lang="en">$r(t)$ is the rate, in people per hour, at which people enter a museum. State and explain the units of $\int_2^5 r(t)\,dt$, and its meaning.</span><span data-lang="zh">$r(t)$ 是进入博物馆的人数速率（人/小时）。写出并解释 $\int_2^5 r(t)\,dt$ 的单位，并说明其含义。</span></summary>
+          <div class="sg-a"><p data-lang="en">Units: (people per hour) $\times$ (hours) $=$ people. It is the number of people who enter the museum between $t=2$ and $t=5$ hours.</p><p data-lang="zh">单位：（人/小时）$\times$（小时）$=$ 人。它表示在 $t=2$ 到 $t=5$ 小时之间进入博物馆的人数。</p></div>
         </details>
         <details class="sg-q">
           <summary><span data-lang="en">$F(x)=\int_1^x 3t^2\,dt$. Calculate $F(2)$ and $F'(2)$.</span><span data-lang="zh">$F(x)=\int_1^x 3t^2\,dt$。计算 $F(2)$ 与 $F'(2)$。</span></summary>
@@ -874,11 +914,30 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       </div>
       <p data-lang="en">When curves are written as <span class="mono">y = f(x)</span> and <span class="mono">y = g(x)</span>, the area between them is found by integrating the vertical distance between the top and bottom curves.</p>
       <p data-lang="zh">当曲线写成 <span class="mono">y = f(x)</span> 和 <span class="mono">y = g(x)</span> 时，两条曲线之间的面积（<code>area between two curves</code>）就是对上下两条曲线之间的垂直距离作积分。</p>
-      <div class="formula-box">$$A=\int_a^b [\text{top} - \text{bottom}]\,dx$$</div>
+      <div class="formula-box">$$A=\int_a^b \bigl[f(x)-g(x)\bigr]\,dx$$<p data-lang="en">where $y=f(x)$ is the top curve and $y=g(x)$ the bottom curve on $[a,b]$</p><p data-lang="zh">其中在 $[a,b]$ 上 $y=f(x)$ 是上方曲线，$y=g(x)$ 是下方曲线</p></div>
       <figure class="sg-fig" role="group">
         <svg viewBox="0 0 420 320" role="img" aria-label="Region between the parabola y = 4 minus x squared and the line y = x plus 2 from x = -2 to x = 1, with one vertical strip"><line class="ax" x1="35" y1="290" x2="321" y2="290"/><line class="ax" x1="200" y1="312" x2="200" y2="26"/><text class="lbl" x="327" y="294" text-anchor="start">x</text><text class="lbl" x="206" y="30" text-anchor="start">y</text><polygon class="fill1" points="90,290 94.1,273.8 98.2,258.2 102.4,243.3 106.5,228.9 110.6,215.2 114.8,202.1 118.9,189.7 123,177.8 127.1,166.6 131.2,155.9 135.4,145.9 139.5,136.6 143.6,127.8 147.8,119.6 151.9,112.1 156,105.2 160.1,98.9 164.2,93.2 168.4,88.2 172.5,83.8 176.6,79.9 180.8,76.7 184.9,74.2 189,72.2 193.1,70.9 197.2,70.1 201.4,70 205.5,70.5 209.6,71.7 213.8,73.4 217.9,75.8 222,78.8 226.1,82.4 230.2,86.6 234.4,91.5 238.5,97 242.6,103 246.7,109.7 250.9,117.1 255,125 255,125 250.9,129.1 246.8,133.2 242.6,137.4 238.5,141.5 234.4,145.6 230.2,149.8 226.1,153.9 222,158 217.9,162.1 213.8,166.2 209.6,170.4 205.5,174.5 201.4,178.6 197.2,182.8 193.1,186.9 189,191 184.9,195.1 180.8,199.2 176.6,203.4 172.5,207.5 168.4,211.6 164.2,215.8 160.1,219.9 156,224 151.9,228.1 147.8,232.2 143.6,236.4 139.5,240.5 135.4,244.6 131.2,248.8 127.1,252.9 123,257 118.9,261.1 114.8,265.2 110.6,269.4 106.5,273.5 102.4,277.6 98.3,281.8 94.1,285.9 90,290"/><polyline class="c1" points="82.3,321.9 85.1,309.8 88,298.1 90.8,286.7 93.7,275.5 96.5,264.7 99.4,254.1 102.2,243.8 105.1,233.8 107.9,224.2 110.8,214.8 113.6,205.7 116.5,196.9 119.3,188.4 122.1,180.2 125,172.3 127.8,164.7 130.7,157.4 133.5,150.3 136.4,143.6 139.2,137.2 142.1,131 144.9,125.2 147.8,119.6 150.6,114.4 153.5,109.4 156.3,104.7 159.1,100.3 162,96.3 164.8,92.5 167.7,89 170.5,85.8 173.4,82.9 176.2,80.3 179.1,78 181.9,75.9 184.8,74.2 187.6,72.8 190.5,71.7 193.3,70.8 196.1,70.3 199,70 201.8,70.1 204.7,70.4 207.5,71 210.4,72 213.2,73.2 216.1,74.7 218.9,76.5 221.8,78.6 224.6,81 227.5,83.7 230.3,86.7 233.2,90 236,93.6 238.8,97.4 241.7,101.6 244.5,106.1 247.4,110.8 250.2,115.9 253.1,121.2 255.9,126.9 258.8,132.8 261.6,139 264.5,145.5 267.3,152.4 270.2,159.5 273,166.9 275.8,174.6 278.7,182.6 281.5,190.9 284.4,199.5 287.2,208.3 290.1,217.5 292.9,227 295.8,236.8 298.6,246.8 301.5,257.2 304.3,267.8 307.2,278.8 310,290"/><line class="c2" x1="57" y1="323" x2="299" y2="81"/><rect class="fill2" x="169.2" y="83.8" width="6.6" height="123.8"/><rect class="c2 thin" x="169.2" y="83.8" width="6.6" height="123.8"/><line class="ax dash thin" x1="255" y1="290" x2="255" y2="125"/><circle class="dot" cx="90" cy="290" r="3"/><circle class="dot" cx="255" cy="125" r="3"/><text class="mut" x="100" y="308" text-anchor="middle">−2</text><text class="mut" x="255" y="308" text-anchor="middle">1</text><text class="mut" x="172.5" y="308" text-anchor="middle">Δx</text><line class="ax thin dash" x1="172.5" y1="207.5" x2="172.5" y2="294"/><text class="c2t" x="307" y="85" text-anchor="start">y = x + 2</text><text class="c1t" x="285.8" y="189.5" text-anchor="start">y = 4 − x²</text><text class="lbl" data-lang="en" x="16" y="40" text-anchor="start">strip height = top − bottom</text><text class="lbl" data-lang="zh" x="16" y="40" text-anchor="start">竖条高度 = 上 − 下</text><line class="ax thin" x1="110" y1="46" x2="169.2" y2="85.8"/></svg>
         <figcaption><span data-lang="en">Figure 8.1. Region between y = 4 − x² (top) and y = x + 2 (bottom), drawn to scale. The curves meet at x = −2 and x = 1, which are the limits of integration. Each vertical strip has width Δx and height (4 − x²) − (x + 2); adding the strips gives A = 9/2 (worked example below).</span><span data-lang="zh">图 8.1。y = 4 − x²（上）与 y = x + 2（下）之间的区域，按比例绘制。两曲线交于 x = −2 与 x = 1，即积分上下限。每个竖条宽 Δx、高 (4 − x²) − (x + 2)；把竖条累加得到 A = 9/2（见下方例题）。</span></figcaption>
       </figure>
+      <div class="sg-fp">
+        <div class="sg-label"><span data-lang="en">First principles: area between curves as a limit of thin rectangles</span><span data-lang="zh">第一性原理：曲线间面积是细矩形之和的极限</span></div>
+        <p data-lang="en">Let $f$ and $g$ be continuous on $[a,b]$ with $f(x)\ge g(x)$ there, so $y=f(x)$ is the top curve.</p>
+        <p data-lang="zh">设 $f$、$g$ 在 $[a,b]$ 上连续，且在该区间上 $f(x)\ge g(x)$，即 $y=f(x)$ 是上方曲线。</p>
+        <ol class="sg-steps" data-lang="en">
+          <li>Cut $[a,b]$ into $n$ strips of width $\Delta x$ and pick a point $x_i$ in each strip.</li>
+          <li>Replace each strip by a rectangle of height $f(x_i)-g(x_i)$, the vertical gap between the curves. The height is a difference of $y$-values, so it is correct even where both curves lie below the $x$-axis.</li>
+          <li>The rectangles have total area $\sum_{i=1}^{n}\bigl[f(x_i)-g(x_i)\bigr]\Delta x$, a Riemann sum for $f-g$.</li>
+          <li>As $n\to\infty$ the rectangles fill the region, and the sum approaches $A=\int_a^b\bigl[f(x)-g(x)\bigr]dx$.</li>
+        </ol>
+        <ol class="sg-steps" data-lang="zh">
+          <li>把 $[a,b]$ 切成 $n$ 条宽为 $\Delta x$ 的细带，每条细带中取一点 $x_i$。</li>
+          <li>把每条细带换成高为 $f(x_i)-g(x_i)$ 的矩形，即两条曲线之间的竖直间距。这个高是两个 $y$ 值之差，所以即使两条曲线都在 $x$ 轴下方也成立。</li>
+          <li>这些矩形的总面积为 $\sum_{i=1}^{n}\bigl[f(x_i)-g(x_i)\bigr]\Delta x$，是 $f-g$ 的黎曼和（<code>Riemann sum</code>）。</li>
+          <li>当 $n\to\infty$ 时矩形填满整个区域，和式趋于 $A=\int_a^b\bigl[f(x)-g(x)\bigr]dx$。</li>
+        </ol>
+        <p data-lang="en">Figure 8.1 shows one such strip. At $x=-\frac12$ its height is $\left(4-\frac14\right)-\left(-\frac12+2\right)=\frac94$. When the left and right boundaries are simpler to write as $x=h(y)$, the same argument with horizontal strips of height $\Delta y$ and length right minus left gives the $dy$ integral of Topic 8.5.</p>
+        <p data-lang="zh">图 8.1 画出了一条这样的细带。在 $x=-\frac12$ 处它的高为 $\left(4-\frac14\right)-\left(-\frac12+2\right)=\frac94$。若左右边界更容易写成 $x=h(y)$，用高为 $\Delta y$、长为“右减左”的横向细带做同样的论证，就得到主题 8.5 的 $dy$ 积分。</p>
+      </div>
       <details class="sg-we" open><summary><span data-lang="en">Worked Example: Area Between $y=x$ and $y=x^2$</span><span data-lang="zh">例题：$y=x$ 与 $y=x^2$ 之间的面积</span></summary>
       <div class="worked-example">
         <p data-lang="en"><strong>Find the area enclosed by</strong> $y=x$ <strong>and</strong> $y=x^2$ <strong>on</strong> $[0,1]$.</p>
@@ -948,6 +1007,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
           <summary><span data-lang="en">Calculate the area between $y=\cos x$ and $y=\sin x$ on $\left[0,\frac{\pi}{4}\right]$.</span><span data-lang="zh">计算 $y=\cos x$ 与 $y=\sin x$ 在 $\left[0,\frac{\pi}{4}\right]$ 上之间的面积。</span></summary>
           <div class="sg-a"><p data-lang="en">On this interval $\cos x\ge\sin x$. $A=\int_0^{\pi/4}(\cos x-\sin x)\,dx=\left[\sin x+\cos x\right]_0^{\pi/4}=\sqrt2-1\approx0.414$.</p><p data-lang="zh">在该区间上 $\cos x\ge\sin x$。$A=\int_0^{\pi/4}(\cos x-\sin x)\,dx=\left[\sin x+\cos x\right]_0^{\pi/4}=\sqrt2-1\approx0.414$。</p></div>
         </details>
+        <details class="sg-q">
+          <summary><span data-lang="en">The curves $y=\cos x$ and $y=x^2$ meet at two points that are not exact values. Set up the area of the region they enclose and evaluate it with a calculator.</span><span data-lang="zh">曲线 $y=\cos x$ 与 $y=x^2$ 交于两点，其坐标不是精确值。写出两者所围区域的面积积分，并用计算器求值。</span></summary>
+          <div class="sg-a"><p data-lang="en">Solve $\cos x=x^2$ with the calculator: $x=\pm a$ with $a\approx0.824$; store $a$ rather than retyping it. At $x=0$ the cosine gives $1$ and the parabola gives $0$, so cosine is on top. $A=\int_{-a}^{a}(\cos x-x^2)\,dx\approx1.095$.</p><p data-lang="zh">用计算器解 $\cos x=x^2$：$x=\pm a$，$a\approx0.824$；把 $a$ 存起来，不要重新输入近似值。在 $x=0$ 处余弦为 $1$，抛物线为 $0$，所以余弦在上。$A=\int_{-a}^{a}(\cos x-x^2)\,dx\approx1.095$。</p></div>
+        </details>
       </div>
     </section>
     <hr class="section-divider">
@@ -955,12 +1018,12 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <div class="topic-header"><span class="overline">Topic 8.5 · CHA-5</span><h2 data-lang="en">Finding the Area Between Curves Expressed as Functions of y</h2><h2 data-lang="zh">求关于 y 轴的两曲线间面积</h2></div>
       <div class="sg-objectives">
         <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
-        <ul data-lang="en"><li>Recognize regions whose boundaries are simpler to write as $x=g(y)$.</li><li>Rewrite curves in the form $x=g(y)$ and find the intersections as $y$-values.</li><li>Set up $A=\int_c^d [\text{right}-\text{left}]\,dy$ from a representative horizontal strip.</li><li>Compare a $dy$ setup with the equivalent $dx$ setup and choose the one with fewer integrals.</li><li>Calculate the area exactly.</li></ul>
-        <ul data-lang="zh"><li>识别边界更适合写成 $x=g(y)$ 的区域。</li><li>把曲线改写为 $x=g(y)$ 的形式，并以 $y$ 值求交点。</li><li>由代表性横条建立 $A=\int_c^d [\text{right}-\text{left}]\,dy$（右减左）。</li><li>比较 $dy$ 与等价的 $dx$ 建立式，选择积分个数更少的一种。</li><li>精确计算面积。</li></ul>
+        <ul data-lang="en"><li>Recognize regions whose boundaries are simpler to write as $x=g(y)$.</li><li>Rewrite curves in the form $x=g(y)$ and find the intersections as $y$-values.</li><li>Set up $A=\int_c^d [x_R(y)-x_L(y)]\,dy$ (right minus left) from a representative horizontal strip.</li><li>Compare a $dy$ setup with the equivalent $dx$ setup and choose the one with fewer integrals.</li><li>Calculate the area exactly.</li></ul>
+        <ul data-lang="zh"><li>识别边界更适合写成 $x=g(y)$ 的区域。</li><li>把曲线改写为 $x=g(y)$ 的形式，并以 $y$ 值求交点。</li><li>由代表性横条建立 $A=\int_c^d [x_R(y)-x_L(y)]\,dy$（右减左）。</li><li>比较 $dy$ 与等价的 $dx$ 建立式，选择积分个数更少的一种。</li><li>精确计算面积。</li></ul>
       </div>
       <p data-lang="en">When the left and right boundaries are easier to describe than the top and bottom boundaries, integrate with respect to <span class="mono">y</span>.</p>
       <p data-lang="zh">若左右边界比上下边界更容易描述，则关于 <span class="mono">y</span> 积分（<code>area between two curves with respect to y</code>）。</p>
-      <div class="formula-box">$$A=\int_c^d [\text{right} - \text{left}]\,dy$$</div>
+      <div class="formula-box">$$A=\int_c^d \bigl[x_R(y)-x_L(y)\bigr]\,dy$$<p data-lang="en">where $x=x_R(y)$ is the right curve and $x=x_L(y)$ the left curve on $[c,d]$ (right minus left)</p><p data-lang="zh">其中在 $[c,d]$ 上 $x=x_R(y)$ 是右边曲线，$x=x_L(y)$ 是左边曲线（右减左）</p></div>
       <div class="concept-box purple" data-lang="en"><strong>Decision rule</strong><p>Use vertical slices when the region is naturally “top minus bottom.” Use horizontal slices when the region is naturally “right minus left.” Choose the variable that produces one clean integral whenever possible.</p></div>
       <div class="concept-box purple" data-lang="zh"><strong>判别原则</strong><p>当区域自然呈现“上减下”形式时，用垂直切片；当区域自然呈现“右减左”形式时，用水平切片。尽可能选择能写出一个干净积分的变量。</p></div>
 
@@ -1017,7 +1080,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
           <div class="sg-a"><p data-lang="en">In $x$ the lower boundary changes at $x=2$ (from the $x$-axis to the line), so two integrals are needed. In $y$: left $x=y^2$, right $x=y+2$, for $0\le y\le2$. $A=\int_0^2(y+2-y^2)\,dy=2+4-\frac83=\frac{10}{3}$.</p><p data-lang="zh">对 $x$ 积分时，下边界在 $x=2$ 处改变（从 $x$ 轴变为直线），需要两个积分。对 $y$ 积分：左 $x=y^2$，右 $x=y+2$，$0\le y\le2$。$A=\int_0^2(y+2-y^2)\,dy=2+4-\frac83=\frac{10}{3}$。</p></div>
         </details>
         <details class="sg-q">
-          <summary><span data-lang="en">In $\int_c^d [\text{right}-\text{left}]\,dy$, where do $c$ and $d$ come from?</span><span data-lang="zh">在 $\int_c^d [\text{right}-\text{left}]\,dy$ 中，$c$ 与 $d$ 从何而来？</span></summary>
+          <summary><span data-lang="en">In $\int_c^d [x_R(y)-x_L(y)]\,dy$, where do $c$ and $d$ come from?</span><span data-lang="zh">在 $\int_c^d [x_R(y)-x_L(y)]\,dy$ 中，$c$ 与 $d$ 从何而来？</span></summary>
           <div class="sg-a"><p data-lang="en">They are the lowest and highest $y$-values of the region, usually the $y$-coordinates of the intersection points.</p><p data-lang="zh">它们是区域的最低与最高 $y$ 值，通常是交点的 $y$ 坐标。</p></div>
         </details>
       </div>
@@ -1025,19 +1088,26 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <hr class="section-divider">
     <section class="topic-section" id="s8-6">
       <div class="topic-header"><span class="overline">Topic 8.6 · CHA-5</span><h2 data-lang="en">Finding the Area Between Curves That Intersect at More Than Two Points</h2>
+<h2 data-lang="zh">求多次相交的两曲线之间的面积</h2></div>
 <!-- dingrui:fig calc8-area-multiple-intersections -->
 <figure class="dr-fig" id="fig-calc8-area-multiple-intersections">
 <style>
   #fig-calc8-area-multiple-intersections img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc8-area-multiple-intersections .dr-fig-dark { display: none; }
+  #fig-calc8-area-multiple-intersections .dr-fig-dark, #fig-calc8-area-multiple-intersections .dr-fig-light-zh, #fig-calc8-area-multiple-intersections .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc8-area-multiple-intersections .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc8-area-multiple-intersections .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc8-area-multiple-intersections .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc8-area-multiple-intersections .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-area-multiple-intersections .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-area-multiple-intersections .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-area-multiple-intersections .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-area-multiple-intersections_light.png" alt="Two curves crossing at several points, with each enclosed region shaded separately and labelled by which curve is on top. / 两条曲线多次相交，每个封闭区域分别填色，并标出该区域内哪条曲线在上方。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-area-multiple-intersections_dark.png" alt="Two curves crossing at several points, with each enclosed region shaded separately and labelled by which curve is on top. / 两条曲线多次相交，每个封闭区域分别填色，并标出该区域内哪条曲线在上方。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-area-multiple-intersections_light_zh.png" alt="Two curves crossing at several points, with each enclosed region shaded separately and labelled by which curve is on top. / 两条曲线多次相交，每个封闭区域分别填色，并标出该区域内哪条曲线在上方。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-area-multiple-intersections_dark_zh.png" alt="Two curves crossing at several points, with each enclosed region shaded separately and labelled by which curve is on top. / 两条曲线多次相交，每个封闭区域分别填色，并标出该区域内哪条曲线在上方。">
 <figcaption><span data-lang="en">Two curves crossing at several points, with each enclosed region shaded separately and labelled by which curve is on top.</span><span data-lang="zh">两条曲线多次相交，每个封闭区域分别填色，并标出该区域内哪条曲线在上方。</span></figcaption>
 </figure>
-<h2 data-lang="zh">求多次相交的两曲线之间的面积</h2></div>
       <div class="sg-objectives">
         <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
         <ul data-lang="en"><li>Find every intersection of the two curves inside the interval.</li><li>Determine which curve is on top on each subinterval with a test point.</li><li>Set up one integral per subinterval, top minus bottom, and add them.</li><li>Use $\int_a^b |f(x)-g(x)|\,dx$ on a calculator as a one-step check.</li><li>Explain why the signed integral of $f-g$ can understate the area.</li></ul>
@@ -1046,8 +1116,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <p data-lang="en">If the top and bottom curves switch positions, a single integral will no longer work unless you use absolute value. Usually the safest method is to split the interval at every intersection.</p>
       <p data-lang="zh">如果上下曲线发生位置互换，一个不带绝对值的积分就不能直接用了。最稳妥的做法通常是在每一个交点处把区间拆开。</p>
       <div class="formula-box">$$A=\int_a^b |f(x)-g(x)|\,dx$$</div>
-      <div class="concept-box red" data-lang="en"><strong>Common Mistake: Not Splitting at a Crossing</strong><p>Students often forget to split at an intersection where the graphs cross. That causes cancellation and gives signed area instead of actual area.</p></div>
-      <div class="concept-box red" data-lang="zh"><strong>常见错误：没有在交点处拆分</strong><p>学生常常忘记在两条曲线相交处拆分区间，导致正负相消，得到的是带号面积而不是实际面积。</p></div>
+      <div class="concept-box red" data-lang="en"><strong>Common Mistake: Not Splitting at a Crossing</strong><p>Not splitting at an intersection where the graphs cross causes cancellation and gives signed area instead of actual area.</p></div>
+      <div class="concept-box red" data-lang="zh"><strong>常见错误：没有在交点处拆分</strong><p>如果没有在两条曲线相交处拆分区间，就会正负相消，得到的是带号面积而不是实际面积。</p></div>
 
       <details class="sg-we" open><summary><span data-lang="en">Worked Example: $\displaystyle\int_{-1}^{1} |x^{3} - x|\,dx$</span><span data-lang="zh">例题：$\displaystyle\int_{-1}^{1} |x^{3} - x|\,dx$</span></summary>
       <div class="worked-example">
@@ -1137,6 +1207,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
           <summary><span data-lang="en">Explain why $\int_{-1}^{1}(x^3-x)\,dx=0$ does not mean that $y=x^3$ and $y=x$ enclose zero area.</span><span data-lang="zh">解释为何 $\int_{-1}^{1}(x^3-x)\,dx=0$ 并不表示 $y=x^3$ 与 $y=x$ 所围面积为零。</span></summary>
           <div class="sg-a"><p data-lang="en">The integrand is odd, so the positive part on $(-1,0)$ cancels the negative part on $(0,1)$. Splitting at $x=0$ gives the area $\frac12$.</p><p data-lang="zh">被积函数是奇函数，$(-1,0)$ 上的正部分与 $(0,1)$ 上的负部分相互抵消。在 $x=0$ 处拆分，得面积 $\frac12$。</p></div>
         </details>
+        <details class="sg-q">
+          <summary><span data-lang="en">Write the single integral a calculator can evaluate for the total area between $y=\sin x$ and $y=\cos x$ on $[0,\pi]$, and use the worked example above to check its value.</span><span data-lang="zh">写出可直接用计算器计算的单个积分，求 $[0,\pi]$ 上 $y=\sin x$ 与 $y=\cos x$ 之间的总面积，并用上面的例题检验其值。</span></summary>
+          <div class="sg-a"><p data-lang="en">$\int_0^\pi|\sin x-\cos x|\,dx\approx2.828$, which matches the split computation $2\sqrt2$.</p><p data-lang="zh">$\int_0^\pi|\sin x-\cos x|\,dx\approx2.828$，与分段计算得到的 $2\sqrt2$ 一致。</p></div>
+        </details>
       </div>
     </section>
     <hr class="section-divider">
@@ -1162,6 +1236,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <p style="margin-top:6px;">小节 8.7 – 8.12 之间的差别仅在切片的<em>形状</em>。下面的四步决策树告诉你该用哪种。</p>
       </div>
 
+      <h3 data-lang="en">The Four-Step Decision Tree</h3>
+      <h3 data-lang="zh">四步决策树</h3>
       <div class="concept-box" data-lang="en"><strong>Step 1: Cross-sections, or revolved?</strong>
         <p style="margin-top:6px;">If the problem describes a solid built from <em>specified cross-sectional shapes</em> (squares, equilateral triangles, semicircles, …) sitting over a planar region, use the <strong>Cross-Section Method</strong> (Topics 8.7 – 8.8). Otherwise, if a planar region is <em>revolved</em> about a line, go to Step 2.</p>
       </div>
@@ -1230,12 +1306,14 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         </ul>
       </div>
 
+      <h3 data-lang="en">Methods at a Glance</h3>
+      <h3 data-lang="zh">各方法一览</h3>
       <table class="content-table" style="margin-top:14px;" data-lang="en">
         <thead><tr><th>Method</th><th>When</th><th>Integrand</th><th>Topic</th></tr></thead>
         <tbody>
           <tr><td>Cross Section</td><td>Solid built from named cross-sectional shapes</td><td>$A(x)\,dx$ &nbsp;(or $A(y)\,dy$)</td><td>8.7 – 8.8</td></tr>
           <tr><td>Disc, axis = $x$ or $y$</td><td>Revolved; region's edge sits on axis</td><td>$\pi\,R^2\,dx$ &nbsp;(or $dy$)</td><td>8.9</td></tr>
-          <tr><td>Disc, axis = $y=k$ or $x=k$</td><td>Revolved; region's edge sits on the line</td><td>$\pi\,[\,\text{dist}(f, \text{axis})\,]^{\,2}\,dx$</td><td>8.10</td></tr>
+          <tr><td>Disc, axis = $y=k$ or $x=k$</td><td>Revolved; region's edge sits on the line</td><td>$\pi\,R^2\,dx$ &nbsp;(or $dy$), with $R$ measured to the line</td><td>8.10</td></tr>
           <tr><td>Washer, axis = $x$ or $y$</td><td>Revolved; gap between region and axis</td><td>$\pi\,(R^2 - r^2)\,dx$</td><td>8.11</td></tr>
           <tr><td>Washer, axis = $y=k$ or $x=k$</td><td>Revolved; gap between region and the line</td><td>$\pi\,(R^2 - r^2)\,dx$ &nbsp;where $R, r$ = distances to the axis</td><td>8.12</td></tr>
         </tbody>
@@ -1245,7 +1323,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <tbody>
           <tr><td>横截面法</td><td>实体由命名的横截面形状构成</td><td>$A(x)\,dx$ &nbsp;（或 $A(y)\,dy$）</td><td>8.7 – 8.8</td></tr>
           <tr><td>圆盘法，轴 = $x$ 或 $y$</td><td>旋转体；区域边缘在轴上</td><td>$\pi\,R^2\,dx$ &nbsp;（或 $dy$）</td><td>8.9</td></tr>
-          <tr><td>圆盘法，轴 = $y=k$ 或 $x=k$</td><td>旋转体；区域边缘落在该直线上</td><td>$\pi\,[\,\text{dist}(f, \text{axis})\,]^{\,2}\,dx$</td><td>8.10</td></tr>
+          <tr><td>圆盘法，轴 = $y=k$ 或 $x=k$</td><td>旋转体；区域边缘落在该直线上</td><td>$\pi\,R^2\,dx$ &nbsp;（或 $dy$），$R$ 量到该直线</td><td>8.10</td></tr>
           <tr><td>圆环法，轴 = $x$ 或 $y$</td><td>旋转体；区域与轴之间有间隙</td><td>$\pi\,(R^2 - r^2)\,dx$</td><td>8.11</td></tr>
           <tr><td>圆环法，轴 = $y=k$ 或 $x=k$</td><td>旋转体；区域与该直线之间有间隙</td><td>$\pi\,(R^2 - r^2)\,dx$ &nbsp;其中 $R, r$ 为到轴的距离</td><td>8.12</td></tr>
         </tbody>
@@ -1374,6 +1452,16 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <div class="concept-box green" data-lang="zh"><strong>原理</strong><p>底面在每个 $x$ 处提供一条长度；形状规则（这里高 $=3s$）把长度变成面积，再沿 $x$ 积分把切片叠起来。</p></div>
       </div>
       </details>
+      <div class="sg-hist">
+        <div class="sg-label"><span data-lang="en">History: Cavalieri and equal cross sections</span><span data-lang="zh">历史：卡瓦列里与相等的横截面</span></div>
+        <p data-lang="en">According to the MacTutor History of Mathematics archive, Bonaventura Cavalieri (born 1598 in Milan, died 1647 in Bologna) developed a method of indivisibles. He presented it in his <em>Geometria indivisibilibus continuorum nova quadam ratione promota</em> of 1635.</p>
+        <p data-lang="zh">据 <code>MacTutor</code> 数学史档案，博纳文图拉·卡瓦列里（<code>Bonaventura Cavalieri</code>，1598 年生于米兰，1647 年卒于博洛尼亚）发展了不可分量法（<code>method of indivisibles</code>）。他在 1635 年出版的 <code>Geometria indivisibilibus continuorum nova quadam ratione promota</code> 中提出了这一方法。</p>
+        <p data-lang="en">The principle now named after him, in the form MacTutor quotes from Howard Eves, says: if two solids lie between a pair of parallel planes, and every plane parallel to those planes cuts them in sections of equal area, then the two solids have equal volumes.</p>
+        <p data-lang="zh">今天以他命名的原理，按 <code>MacTutor</code> 引用的 <code>Howard Eves</code> 的表述是：若两个实体夹在一对平行平面之间，且每个与这对平面平行的平面截两者所得截面面积都相等，则这两个实体体积相等。</p>
+        <p data-lang="en">The formula $V=\int_a^b A(x)\,dx$ explains why: equal $A(x)$ at every $x$ gives equal integrals. MacTutor also notes that the method was not put on a rigorous basis and that the book was widely attacked, in particular by Paul Guldin.</p>
+        <p data-lang="zh">公式 $V=\int_a^b A(x)\,dx$ 说明了原因：每个 $x$ 处 $A(x)$ 相等，积分就相等。<code>MacTutor</code> 还指出，这一方法当时没有建立在严格的基础上，这本书受到广泛批评，尤其是来自古尔丁（<code>Paul Guldin</code>）的批评。</p>
+        <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cavalieri/" target="_blank" rel="noopener"><span data-lang="en">MacTutor: Bonaventura Cavalieri</span><span data-lang="zh"><code>MacTutor</code>：卡瓦列里传记</span></a></p>
+      </div>
       <div class="sg-examtip">
         <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
         <p data-lang="en">The side that lies in the base is the distance across the region at $x$, top minus bottom. It equals the function value only when the bottom boundary is $y=0$. Write $A(x)$ on its own line before integrating so the shape rule is visible in your work.</p><p data-lang="zh">位于底面上的那条边是区域在 $x$ 处的宽度，即上减下。只有当下边界是 $y=0$ 时它才等于函数值。积分前单独写一行 $A(x)$，让形状规则在解答中清楚可见。</p>
@@ -1392,24 +1480,35 @@ body.lang-zh [data-lang="en"] { display: none !important; }
           <summary><span data-lang="en">Why does a volume with square cross-sections usually contain no $\pi$?</span><span data-lang="zh">为什么正方形横截面的体积通常不含 $\pi$？</span></summary>
           <div class="sg-a"><p data-lang="en">Nothing is revolved and $A(x)=s^2$ has no $\pi$. A $\pi$ appears only when the base or the slice shape involves circles.</p><p data-lang="zh">没有旋转，且 $A(x)=s^2$ 不含 $\pi$。只有底面或切片形状涉及圆时才会出现 $\pi$。</p></div>
         </details>
+        <details class="sg-q">
+          <summary><span data-lang="en">For the rectangle worked example (base between $y=x$ and $y=x^2$, height three times the base side), sketch the base and the cross-section standing at $x=\frac12$. Label its side and height, and find its area.</span><span data-lang="zh">对矩形例题（底面在 $y=x$ 与 $y=x^2$ 之间，高为底边的 3 倍），画出底面以及立在 $x=\frac12$ 处的横截面。标出它的底边和高，并求其面积。</span></summary>
+          <div class="sg-a"><p data-lang="en">At $x=\frac12$ the base segment runs from $y=\frac14$ (on the parabola) up to $y=\frac12$ (on the line), so the side in the base is $s=\frac14$. The rectangle stands on that segment, perpendicular to the $x$-axis, with height $3s=\frac34$. Its area is $\frac14\cdot\frac34=\frac{3}{16}$, which matches $A\left(\frac12\right)=3\left(\frac12-\frac14\right)^2$.</p><p data-lang="zh">在 $x=\frac12$ 处，底面线段从抛物线上的 $y=\frac14$ 到直线上的 $y=\frac12$，所以底边 $s=\frac14$。矩形立在这条线段上，垂直于 $x$ 轴，高为 $3s=\frac34$。面积为 $\frac14\cdot\frac34=\frac{3}{16}$，与 $A\left(\frac12\right)=3\left(\frac12-\frac14\right)^2$ 一致。</p></div>
+        </details>
       </div>
     </section>
     <hr class="section-divider">
     <section class="topic-section" id="s8-8">
       <div class="topic-header"><span class="overline">Topic 8.8 · CHA-5</span><h2 data-lang="en">Volumes with Cross Sections: Triangles and Semicircles</h2>
+<h2 data-lang="zh">已知横截面的体积：三角形与半圆</h2></div>
 <!-- dingrui:fig calc8-semicircular-cross-sections -->
 <figure class="dr-fig" id="fig-calc8-semicircular-cross-sections">
 <style>
   #fig-calc8-semicircular-cross-sections img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc8-semicircular-cross-sections .dr-fig-dark { display: none; }
+  #fig-calc8-semicircular-cross-sections .dr-fig-dark, #fig-calc8-semicircular-cross-sections .dr-fig-light-zh, #fig-calc8-semicircular-cross-sections .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc8-semicircular-cross-sections .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc8-semicircular-cross-sections .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc8-semicircular-cross-sections .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc8-semicircular-cross-sections .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-semicircular-cross-sections .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-semicircular-cross-sections .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-semicircular-cross-sections .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-semicircular-cross-sections_light.png" alt="A base region with a representative semicircular cross-section standing on it, the slice whose area A(x) the volume integral accumulates. / 底区域上竖立的一个代表性半圆横截面，即体积积分所累加的面积 A(x)。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-semicircular-cross-sections_dark.png" alt="A base region with a representative semicircular cross-section standing on it, the slice whose area A(x) the volume integral accumulates. / 底区域上竖立的一个代表性半圆横截面，即体积积分所累加的面积 A(x)。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-semicircular-cross-sections_light_zh.png" alt="A base region with a representative semicircular cross-section standing on it, the slice whose area A(x) the volume integral accumulates. / 底区域上竖立的一个代表性半圆横截面，即体积积分所累加的面积 A(x)。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-semicircular-cross-sections_dark_zh.png" alt="A base region with a representative semicircular cross-section standing on it, the slice whose area A(x) the volume integral accumulates. / 底区域上竖立的一个代表性半圆横截面，即体积积分所累加的面积 A(x)。">
 <figcaption><span data-lang="en">A base region with a representative semicircular cross-section standing on it, the slice whose area A(x) the volume integral accumulates.</span><span data-lang="zh">底区域上竖立的一个代表性半圆横截面，即体积积分所累加的面积 A(x)。</span></figcaption>
 </figure>
-<h2 data-lang="zh">已知横截面的体积：三角形与半圆</h2></div>
       <div class="sg-objectives">
         <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
         <ul data-lang="en"><li>State the area of a square, equilateral triangle, isosceles right triangle and semicircle in terms of a side or diameter $s$.</li><li>Distinguish a diameter from a radius when the base segment is the diameter.</li><li>Write $A(x)$ for the stated shape and set up $V=\int_a^b A(x)\,dx$.</li><li>Calculate the volume exactly and compare different shapes on the same base.</li></ul>
@@ -1418,7 +1517,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <p data-lang="en">These problems use the same structure as Topic 8.7, but the cross-sectional area now depends on a geometry formula.</p>
       <p data-lang="zh">这类问题与 8.7 结构相同，只是横截面面积现在要用几何公式计算。</p>
       <table class="content-table" data-lang="en">
-        <thead><tr><th>Cross Section</th><th>Area in terms of side / diameter s</th></tr></thead>
+        <thead><tr><th>Cross Section</th><th>Area in terms of the side or diameter</th></tr></thead>
         <tbody>
           <tr><td>Square</td><td>$A=s^2$</td></tr>
           <tr><td>Equilateral triangle</td><td>$A=\frac{\sqrt3}{4}s^2$</td></tr>
@@ -1427,7 +1526,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         </tbody>
       </table>
       <table class="content-table" data-lang="zh">
-        <thead><tr><th>横截面</th><th>用边长 / 直径 s 表示的面积</th></tr></thead>
+        <thead><tr><th>横截面</th><th>用边长或直径表示的面积</th></tr></thead>
         <tbody>
           <tr><td>正方形（<code>square cross-section</code>）</td><td>$A=s^2$</td></tr>
           <tr><td>等边三角形横截面（<code>equilateral triangle cross-section</code>）</td><td>$A=\frac{\sqrt3}{4}s^2$</td></tr>
@@ -1493,19 +1592,26 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <hr class="section-divider">
     <section class="topic-section" id="s8-9">
       <div class="topic-header"><span class="overline">Topic 8.9 · CHA-5</span><h2 data-lang="en">Volume with Disc Method: Revolving Around the x- or y-Axis</h2>
+<h2 data-lang="zh">圆盘法求体积：绕 x 轴或 y 轴旋转</h2></div>
 <!-- dingrui:fig calc8-disc-method-solid -->
 <figure class="dr-fig" id="fig-calc8-disc-method-solid">
 <style>
   #fig-calc8-disc-method-solid img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc8-disc-method-solid .dr-fig-dark { display: none; }
+  #fig-calc8-disc-method-solid .dr-fig-dark, #fig-calc8-disc-method-solid .dr-fig-light-zh, #fig-calc8-disc-method-solid .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc8-disc-method-solid .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc8-disc-method-solid .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc8-disc-method-solid .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc8-disc-method-solid .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-disc-method-solid .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-disc-method-solid .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-disc-method-solid .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-disc-method-solid_light.png" alt="A plane region revolved about the x-axis with a representative circular disc of radius f(x), whose area pi*f(x)^2 is accumulated along the axis. / 平面区域绕 x 轴旋转，并画出半径 f(x) 的代表性圆盘，其面积 πf(x)² 沿轴累加。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-disc-method-solid_dark.png" alt="A plane region revolved about the x-axis with a representative circular disc of radius f(x), whose area pi*f(x)^2 is accumulated along the axis. / 平面区域绕 x 轴旋转，并画出半径 f(x) 的代表性圆盘，其面积 πf(x)² 沿轴累加。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-disc-method-solid_light_zh.png" alt="A plane region revolved about the x-axis with a representative circular disc of radius f(x), whose area pi*f(x)^2 is accumulated along the axis. / 平面区域绕 x 轴旋转，并画出半径 f(x) 的代表性圆盘，其面积 πf(x)² 沿轴累加。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-disc-method-solid_dark_zh.png" alt="A plane region revolved about the x-axis with a representative circular disc of radius f(x), whose area pi*f(x)^2 is accumulated along the axis. / 平面区域绕 x 轴旋转，并画出半径 f(x) 的代表性圆盘，其面积 πf(x)² 沿轴累加。">
 <figcaption><span data-lang="en">A plane region revolved about the x-axis with a representative circular disc of radius f(x), whose area pi*f(x)^2 is accumulated along the axis.</span><span data-lang="zh">平面区域绕 x 轴旋转，并画出半径 f(x) 的代表性圆盘，其面积 πf(x)² 沿轴累加。</span></figcaption>
 </figure>
-<h2 data-lang="zh">圆盘法求体积：绕 x 轴或 y 轴旋转</h2></div>
       <div class="sg-objectives">
         <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
         <ul data-lang="en"><li>Decide that the disc method applies: the region's edge lies on the axis of revolution.</li><li>Write the radius $R(x)$ or $R(y)$ as the distance from the curve to the axis.</li><li>Set up $V=\pi\int_a^b [R(x)]^2\,dx$ with slices perpendicular to the axis.</li><li>Revolve about the $y$-axis by rewriting the curve as $x=g(y)$ and integrating in $y$.</li><li>Calculate the volume exactly in terms of $\pi$.</li></ul>
@@ -1517,6 +1623,25 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <p data-lang="en">$R$ is the perpendicular distance from the curve to the axis. About the $x$-axis: $R = f(x)$. About the $y$-axis (slicing in $y$): $R = g(y)$ where $x = g(y)$.</p>
       <p data-lang="zh">$R$ 是曲线到旋转轴的垂直距离。绕 $x$ 轴旋转（<code>rotating about x-axis</code>）：$R = f(x)$。绕 $y$ 轴旋转（沿 $y$ 切片，<code>rotating about y-axis</code>）：$R = g(y)$，其中 $x = g(y)$。</p>
 
+      <div class="sg-fp">
+        <div class="sg-label"><span data-lang="en">First principles: a solid of revolution as a stack of thin discs</span><span data-lang="zh">第一性原理：旋转体是一摞薄圆盘</span></div>
+        <p data-lang="en">Let $R$ be continuous and $R(x)\ge0$ on $[a,b]$, and revolve the region under $y=R(x)$ about the $x$-axis.</p>
+        <p data-lang="zh">设 $R$ 在 $[a,b]$ 上连续且 $R(x)\ge0$，把 $y=R(x)$ 下方的区域绕 $x$ 轴旋转。</p>
+        <ol class="sg-steps" data-lang="en">
+          <li>Slice the solid perpendicular to the axis into $n$ slabs of thickness $\Delta x$, and pick a point $x_i$ in each slab.</li>
+          <li>Each slab is close to a cylinder of radius $R(x_i)$, because the point at height $R(x_i)$ sweeps out a circle of that radius. Its volume is about $\pi[R(x_i)]^2\,\Delta x$: circle area times thickness.</li>
+          <li>The whole solid has volume about $\sum_{i=1}^{n}\pi[R(x_i)]^2\,\Delta x$, a Riemann sum for $\pi R^2$.</li>
+          <li>As $n\to\infty$ the error goes to $0$ and the sum approaches $V=\pi\int_a^b[R(x)]^2\,dx$.</li>
+        </ol>
+        <ol class="sg-steps" data-lang="zh">
+          <li>垂直于旋转轴把实体切成 $n$ 片厚为 $\Delta x$ 的薄片，每片中取一点 $x_i$。</li>
+          <li>每一片都接近一个半径为 $R(x_i)$ 的圆柱，因为高度为 $R(x_i)$ 的点旋转一周扫出该半径的圆。它的体积约为 $\pi[R(x_i)]^2\,\Delta x$：圆面积乘厚度。</li>
+          <li>整个实体的体积约为 $\sum_{i=1}^{n}\pi[R(x_i)]^2\,\Delta x$，这是 $\pi R^2$ 的黎曼和（<code>Riemann sum</code>）。</li>
+          <li>当 $n\to\infty$ 时误差趋于 $0$，和式趋于 $V=\pi\int_a^b[R(x)]^2\,dx$。</li>
+        </ol>
+        <p data-lang="en">Test it on a cone of base radius $r$ and height $h$. Revolve $y=\frac{r}{h}x$ on $[0,h]$ about the $x$-axis: $\pi\int_0^h\frac{r^2}{h^2}x^2\,dx=\frac{\pi r^2}{h^2}\cdot\frac{h^3}{3}=\frac13\pi r^2h$, the cone formula from geometry.</p>
+        <p data-lang="zh">用底面半径为 $r$、高为 $h$ 的圆锥检验。把 $y=\frac{r}{h}x$ 在 $[0,h]$ 上绕 $x$ 轴旋转：$\pi\int_0^h\frac{r^2}{h^2}x^2\,dx=\frac{\pi r^2}{h^2}\cdot\frac{h^3}{3}=\frac13\pi r^2h$，正是几何中的圆锥体积公式。</p>
+      </div>
       <details class="sg-we" open><summary><span data-lang="en">Worked Example: Revolve $y = x^2$ on $[0,1]$ about the $x$-axis</span><span data-lang="zh">例题：将 $y = x^2$ 在 $[0,1]$ 上绕 $x$ 轴旋转</span></summary>
       <div class="worked-example">
         <ol class="example-steps">
@@ -1581,7 +1706,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       </div>
       <p data-lang="en">When the axis is $y=k$ or $x=k$, the formula is the same; only the radius changes. The radius is now the perpendicular distance from the curve to <em>that line</em>, not to the standard axis.</p>
       <p data-lang="zh">当旋转轴为 $y=k$ 或 $x=k$ 时，公式不变，只是半径变了。半径现在是曲线到<em>该直线</em>的垂直距离，而不是到标准坐标轴的距离。</p>
-      <div class="formula-box">$$V=\pi\int_a^b [f(x)-k]^2\,dx \qquad\text{(around } y=k\text{, axis below the curve)}$$</div>
+      <div class="formula-box">$$V=\pi\int_a^b [f(x)-k]^2\,dx$$<p data-lang="en">around $y=k$, with the axis below the curve</p><p data-lang="zh">绕 $y=k$ 旋转，且旋转轴在曲线下方</p></div>
       <p data-lang="en">If the axis lies <em>above</em> the curve, swap to $\,k - f(x)\,$. Either way, $|f(x)-k|$ is the perpendicular distance, and squaring it makes the sign moot.</p>
       <p data-lang="zh">如果轴在曲线<em>上方</em>，则改写为 $\,k - f(x)\,$。无论如何，$|f(x)-k|$ 才是垂直距离，平方后符号无关紧要。</p>
 
@@ -1645,19 +1770,26 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <hr class="section-divider">
     <section class="topic-section" id="s8-11">
       <div class="topic-header"><span class="overline">Topic 8.11 · CHA-5</span><h2 data-lang="en">Volume with Washer Method: Revolving Around the x- or y-Axis</h2>
+<h2 data-lang="zh">圆环法求体积：绕 x 轴或 y 轴旋转</h2></div>
 <!-- dingrui:fig calc8-washer-radii -->
 <figure class="dr-fig" id="fig-calc8-washer-radii">
 <style>
   #fig-calc8-washer-radii img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc8-washer-radii .dr-fig-dark { display: none; }
+  #fig-calc8-washer-radii .dr-fig-dark, #fig-calc8-washer-radii .dr-fig-light-zh, #fig-calc8-washer-radii .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc8-washer-radii .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc8-washer-radii .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc8-washer-radii .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc8-washer-radii .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-washer-radii .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-washer-radii .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-washer-radii .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-washer-radii_light.png" alt="A washer cross-section with its outer radius R(x) and inner radius r(x) drawn to the two bounding curves, whose area pi*(R^2 - r^2) the integral accumulates. / 圆环法的横截面：外半径 R(x) 与内半径 r(x) 分别画到两条边界曲线，积分累加的面积是 π(R² − r²)。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-washer-radii_dark.png" alt="A washer cross-section with its outer radius R(x) and inner radius r(x) drawn to the two bounding curves, whose area pi*(R^2 - r^2) the integral accumulates. / 圆环法的横截面：外半径 R(x) 与内半径 r(x) 分别画到两条边界曲线，积分累加的面积是 π(R² − r²)。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-washer-radii_light_zh.png" alt="A washer cross-section with its outer radius R(x) and inner radius r(x) drawn to the two bounding curves, whose area pi*(R^2 - r^2) the integral accumulates. / 圆环法的横截面：外半径 R(x) 与内半径 r(x) 分别画到两条边界曲线，积分累加的面积是 π(R² − r²)。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-washer-radii_dark_zh.png" alt="A washer cross-section with its outer radius R(x) and inner radius r(x) drawn to the two bounding curves, whose area pi*(R^2 - r^2) the integral accumulates. / 圆环法的横截面：外半径 R(x) 与内半径 r(x) 分别画到两条边界曲线，积分累加的面积是 π(R² − r²)。">
 <figcaption><span data-lang="en">A washer cross-section with its outer radius R(x) and inner radius r(x) drawn to the two bounding curves, whose area pi*(R^2 - r^2) the integral accumulates.</span><span data-lang="zh">圆环法的横截面：外半径 R(x) 与内半径 r(x) 分别画到两条边界曲线，积分累加的面积是 π(R² − r²)。</span></figcaption>
 </figure>
-<h2 data-lang="zh">圆环法求体积：绕 x 轴或 y 轴旋转</h2></div>
       <div class="sg-objectives">
         <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
         <ul data-lang="en"><li>Recognize that a gap between the region and the axis produces a washer.</li><li>Identify the outer radius $R$ (farther curve) and the inner radius $r$ (nearer curve).</li><li>Set up $V=\pi\int_a^b (R^2-r^2)\,dx$, never with $(R-r)^2$.</li><li>Apply the washer method about the $y$-axis by integrating in $y$.</li><li>Calculate the volume exactly.</li></ul>
@@ -1675,6 +1807,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <p data-lang="en"><strong>Find the volume generated by revolving the region between</strong> $y=x$ <strong>and</strong> $y=x^2$ <strong>on</strong> $[0,1]$ <strong>around the x-axis.</strong></p>
         <p data-lang="zh"><strong>求</strong> $y=x$ <strong>与</strong> $y=x^2$ <strong>在</strong> $[0,1]$ <strong>上之间的区域绕 $x$ 轴旋转所得的体积。</strong></p>
         <ol class="example-steps">
+          <li data-lang="en"><strong>Washer or disc?</strong> For $0&lt;x&lt;1$ the region lies above $y=x^2&gt;0$, so a gap separates it from the $x$-axis: each slice is a washer.</li>
+          <li data-lang="zh"><strong>圆环还是圆盘？</strong> 当 $0&lt;x&lt;1$ 时区域位于 $y=x^2&gt;0$ 的上方，与 $x$ 轴之间有间隙：每个切片都是圆环。</li>
           <li data-lang="en">On <span class="mono">[0,1]</span>, the outer radius is $R(x)=x$ and the inner radius is $r(x)=x^2$.</li>
           <li data-lang="zh">在 <span class="mono">[0,1]</span> 上，外半径为 $R(x)=x$，内半径为 $r(x)=x^2$。</li>
           <li data-lang="en">Set up the washer integral: $$V=\pi\int_0^1 (x^2-x^4)\,dx$$</li>
@@ -1814,39 +1948,50 @@ body.lang-zh [data-lang="en"] { display: none !important; }
           <summary><span data-lang="en">For revolution about $x=-2$, write the radius to a curve $x=g(y)$ with $g(y)\ge-2$.</span><span data-lang="zh">绕 $x=-2$ 旋转时，写出到曲线 $x=g(y)$（$g(y)\ge-2$）的半径。</span></summary>
           <div class="sg-a"><p data-lang="en">$g(y)-(-2)=g(y)+2$.</p><p data-lang="zh">$g(y)-(-2)=g(y)+2$。</p></div>
         </details>
+        <details class="sg-q">
+          <summary><span data-lang="en">The region between $x=y^2$ and $x=1$ is revolved about the line $x=-2$. Set up the volume integral in $y$, check that $R\ge r$, and evaluate.</span><span data-lang="zh">把 $x=y^2$ 与 $x=1$ 之间的区域绕直线 $x=-2$ 旋转。写出关于 $y$ 的体积积分，检验 $R\ge r$，并计算。</span></summary>
+          <div class="sg-a"><p data-lang="en">The axis is vertical, so integrate in $y$; $y^2=1$ gives $-1\le y\le1$. The line $x=1$ is farther from $x=-2$: $R=1-(-2)=3$ and $r=y^2+2$. At $y=0$, $R=3\ge r=2$. $V=\pi\int_{-1}^{1}\left[9-(y^2+2)^2\right]dy=\pi\int_{-1}^{1}(5-4y^2-y^4)\,dy=\pi\left(10-\frac83-\frac25\right)=\frac{104\pi}{15}$.</p><p data-lang="zh">旋转轴竖直，所以对 $y$ 积分；由 $y^2=1$ 得 $-1\le y\le1$。直线 $x=1$ 离 $x=-2$ 更远：$R=1-(-2)=3$，$r=y^2+2$。在 $y=0$ 处 $R=3\ge r=2$。$V=\pi\int_{-1}^{1}\left[9-(y^2+2)^2\right]dy=\pi\int_{-1}^{1}(5-4y^2-y^4)\,dy=\pi\left(10-\frac83-\frac25\right)=\frac{104\pi}{15}$。</p></div>
+        </details>
       </div>
     </section>
     <hr class="section-divider">
     <section class="topic-section" id="s8-13">
-      <div class="topic-header"><span class="overline">Topic 8.13 · CHA-6 · BC Only</span><h2 data-lang="en">The Arc Length of a Smooth, Planar Curve and Distance Traveled (BC)</h2>
+      <div class="topic-header"><span class="overline">Topic 8.13 · CHA-6 · BC only</span><h2 data-lang="en">The Arc Length of a Smooth, Planar Curve and Distance Traveled (BC only)</h2>
+<h2 data-lang="zh">光滑平面曲线的弧长与路程（仅 BC）</h2></div>
 <!-- dingrui:fig calc8-arc-length-chords -->
 <figure class="dr-fig" id="fig-calc8-arc-length-chords">
 <style>
   #fig-calc8-arc-length-chords img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc8-arc-length-chords .dr-fig-dark { display: none; }
+  #fig-calc8-arc-length-chords .dr-fig-dark, #fig-calc8-arc-length-chords .dr-fig-light-zh, #fig-calc8-arc-length-chords .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc8-arc-length-chords .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc8-arc-length-chords .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc8-arc-length-chords .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc8-arc-length-chords .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-arc-length-chords .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-arc-length-chords .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc8-arc-length-chords .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-arc-length-chords_light.png" alt="A smooth curve approximated by chord segments, each with its dx-by-dy right triangle, whose hypotenuse length is the contribution to arc length. / 光滑曲线用弦段近似，每一段配上直角边为 dx 与 dy 的直角三角形，其斜边长即为弧长的贡献。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-arc-length-chords_dark.png" alt="A smooth curve approximated by chord segments, each with its dx-by-dy right triangle, whose hypotenuse length is the contribution to arc length. / 光滑曲线用弦段近似，每一段配上直角边为 dx 与 dy 的直角三角形，其斜边长即为弧长的贡献。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-arc-length-chords_light_zh.png" alt="A smooth curve approximated by chord segments, each with its dx-by-dy right triangle, whose hypotenuse length is the contribution to arc length. / 光滑曲线用弦段近似，每一段配上直角边为 dx 与 dy 的直角三角形，其斜边长即为弧长的贡献。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_8_Applications_of_Integration/calc8-arc-length-chords_dark_zh.png" alt="A smooth curve approximated by chord segments, each with its dx-by-dy right triangle, whose hypotenuse length is the contribution to arc length. / 光滑曲线用弦段近似，每一段配上直角边为 dx 与 dy 的直角三角形，其斜边长即为弧长的贡献。">
 <figcaption><span data-lang="en">A smooth curve approximated by chord segments, each with its dx-by-dy right triangle, whose hypotenuse length is the contribution to arc length.</span><span data-lang="zh">光滑曲线用弦段近似，每一段配上直角边为 dx 与 dy 的直角三角形，其斜边长即为弧长的贡献。</span></figcaption>
 </figure>
-<h2 data-lang="zh">光滑平面曲线的弧长与路程（BC）</h2></div>
       <div class="sg-objectives">
         <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
-        <ul data-lang="en"><li>State the arc length formula $L=\int_a^b\sqrt{1+[f'(x)]^2}\,dx$ for a smooth curve $y=f(x)$.</li><li>Explain the formula as the limit of sums of chord lengths.</li><li>Calculate an exact arc length when $1+[f'(x)]^2$ simplifies, and a numerical one with a calculator otherwise.</li><li>Calculate the distance traveled along a parametric path with $\int_{t_1}^{t_2}\sqrt{[x'(t)]^2+[y'(t)]^2}\,dt$.</li></ul>
-        <ul data-lang="zh"><li>写出光滑曲线 $y=f(x)$ 的弧长公式 $L=\int_a^b\sqrt{1+[f'(x)]^2}\,dx$。</li><li>把该公式解释为弦长之和的极限。</li><li>当 $1+[f'(x)]^2$ 可化简时精确计算弧长，否则用计算器求数值。</li><li>用 $\int_{t_1}^{t_2}\sqrt{[x'(t)]^2+[y'(t)]^2}\,dt$ 计算沿参数路径的路程。</li></ul>
+        <ul data-lang="en"><li>State the arc length formula $L=\int_a^b\sqrt{1+[f'(x)]^2}\,dx$ for a smooth curve $y=f(x)$.</li><li>Explain the formula as the limit of sums of chord lengths.</li><li>Calculate an exact arc length when $1+[f'(x)]^2$ simplifies, and a numerical one with a calculator otherwise.</li><li>State the smoothness condition the formula needs ($f'$ continuous on $[a,b]$) and where its derivation uses it.</li></ul>
+        <ul data-lang="zh"><li>写出光滑曲线 $y=f(x)$ 的弧长公式 $L=\int_a^b\sqrt{1+[f'(x)]^2}\,dx$。</li><li>把该公式解释为弦长之和的极限。</li><li>当 $1+[f'(x)]^2$ 可化简时精确计算弧长，否则用计算器求数值。</li><li>写出公式所需的光滑条件（$f'$ 在 $[a,b]$ 上连续），并说明推导在哪里用到它。</li></ul>
       </div>
-      <p data-lang="en">Arc length measures the accumulated length of tiny tangent-like segments along a curve.</p>
-      <p data-lang="zh">弧长（<code>arc length</code>）衡量沿曲线累积起来的、近似切向的小段长度之和。</p>
+      <p data-lang="en">Arc length measures the accumulated length of tiny tangent-like segments along a curve. For the graph of $y=f(x)$ from $x=a$ to $x=b$, it is the distance traveled by a point that moves along the graph from one end to the other.</p>
+      <p data-lang="zh">弧长（<code>arc length</code>）衡量沿曲线累积起来的、近似切向的小段长度之和。对 $y=f(x)$ 从 $x=a$ 到 $x=b$ 的图像，它就是一个点沿图像从一端走到另一端所经过的路程。</p>
       <div class="formula-box">$$L=\int_a^b \sqrt{1+[f'(x)]^2}\,dx$$</div>
-      <p data-lang="en">For parametric motion in the plane, the total distance traveled is:</p>
-      <p data-lang="zh">对于平面参数运动，总路程为：</p>
-      <div class="formula-box">$$L=\int_{t_1}^{t_2} \sqrt{[x'(t)]^2+[y'(t)]^2}\,dt$$</div>
 
-      <details>
-        <summary><span data-lang="en">Derivation Sketch: From Polygonal Approximation to the Integral</span><span data-lang="zh">推导提纲：从折线近似到积分</span></summary>
-        <div class="detail-body">
+      <h3 data-lang="en">Where the Formula Comes From</h3>
+      <h3 data-lang="zh">公式从何而来</h3>
+      <div class="sg-fp">
+          <div class="sg-label"><span data-lang="en">First principles: arc length from Pythagoras on tiny chords</span><span data-lang="zh">第一性原理：由微小弦上的勾股定理得到弧长</span></div>
+          <p data-lang="en">Let the curve be smooth: $f'$ exists and is continuous on $[a,b]$.</p>
+          <p data-lang="zh">设曲线光滑：$f'$ 在 $[a,b]$ 上存在且连续。</p>
           <p data-lang="en">The idea: approximate a smooth curve by a chain of straight segments, sum their lengths, then refine.</p>
           <p data-lang="zh">思路：用一串直线段去逼近光滑曲线，把它们的长度加起来，再不断加密。</p>
           <ol class="example-steps">
@@ -1879,13 +2024,12 @@ body.lang-zh [data-lang="en"] { display: none !important; }
           </ol>
           <div class="concept-box" data-lang="en"><strong>Why $\sqrt{1+(dy/dx)^2}$?</strong><p>Geometrically: if you walk a horizontal step of length $1$ along a curve, you also rise by $\tfrac{dy}{dx}$ vertically, so the actual <em>arc</em> distance is the hypotenuse $\sqrt{1+(dy/dx)^2}$. The integral just accumulates this "speed-along-the-curve" over $[a,b]$.</p></div>
           <div class="concept-box" data-lang="zh"><strong>为什么是 $\sqrt{1+(dy/dx)^2}$？</strong><p>几何上：沿曲线水平方向走 $1$ 单位，竖直方向同时上升 $\tfrac{dy}{dx}$ 单位，因此真正的<em>弧线</em>距离是斜边 $\sqrt{1+(dy/dx)^2}$。积分就是把这个“沿曲线的速度”在 $[a,b]$ 上累加。</p></div>
-          <div class="concept-box green" data-lang="en"><strong>Parametric form: same idea</strong><p>Repeat the derivation with the segment from $\bigl(x(t_{i-1}),y(t_{i-1})\bigr)$ to $\bigl(x(t_i),y(t_i)\bigr)$. Its length is $\sqrt{(\Delta x)^2+(\Delta y)^2}=\sqrt{(\Delta x/\Delta t)^2+(\Delta y/\Delta t)^2}\,\Delta t$. MVT on each component yields the parametric arc-length integral.</p></div>
-          <div class="concept-box green" data-lang="zh"><strong>参数形式：同样的思路</strong><p>把推导应用到从 $\bigl(x(t_{i-1}),y(t_{i-1})\bigr)$ 到 $\bigl(x(t_i),y(t_i)\bigr)$ 的线段上。其长度为 $\sqrt{(\Delta x)^2+(\Delta y)^2}=\sqrt{(\Delta x/\Delta t)^2+(\Delta y/\Delta t)^2}\,\Delta t$。对每个分量分别用 MVT，就得到参数形式的弧长积分。</p></div>
-        </div>
-      </details>
+          <p data-lang="en">The last step needs the continuity of $f'$: it makes $\sqrt{1+[f'(x)]^2}$ continuous, so the Riemann sums have a limit. That is why the formula asks for a smooth curve.</p>
+          <p data-lang="zh">最后一步需要 $f'$ 连续：它使 $\sqrt{1+[f'(x)]^2}$ 连续，从而黎曼和有极限。这就是公式要求曲线光滑的原因。</p>
+      </div>
 
-      <div class="concept-box red" data-lang="en"><strong>Sign trap on $f'(x)$</strong><p>The formula uses $[f'(x)]^2$, not $|f'(x)|$ or $f'(x)$. Because of the square, the sign of $f'$ doesn't matter, but you must square <em>before</em> integrating, never after. A common student error is writing $\int f'(x)\sqrt{\cdots}\,dx$.</p></div>
-      <div class="concept-box red" data-lang="zh"><strong>关于 $f'(x)$ 的符号陷阱</strong><p>公式使用的是 $[f'(x)]^2$，不是 $|f'(x)|$，也不是 $f'(x)$。由于平方，$f'$ 的符号无所谓，但必须在<em>积分前</em>就平方，绝不能积分后再平方。常见学生错误是写成 $\int f'(x)\sqrt{\cdots}\,dx$。</p></div>
+      <div class="concept-box red" data-lang="en"><strong>Sign trap on $f'(x)$</strong><p>The formula uses $[f'(x)]^2$, not $|f'(x)|$ or $f'(x)$. Because of the square, the sign of $f'$ doesn't matter, but you must square <em>before</em> integrating, never after. Do not write $\int f'(x)\sqrt{\cdots}\,dx$.</p></div>
+      <div class="concept-box red" data-lang="zh"><strong>关于 $f'(x)$ 的符号陷阱</strong><p>公式使用的是 $[f'(x)]^2$，不是 $|f'(x)|$，也不是 $f'(x)$。由于平方，$f'$ 的符号无所谓，但必须在<em>积分前</em>就平方，绝不能积分后再平方。不要写成 $\int f'(x)\sqrt{\cdots}\,dx$。</p></div>
       <details class="sg-we" open><summary><span data-lang="en">Worked Example: Arc Length of $y=\frac23x^{3/2}$ on $[0,3]$</span><span data-lang="zh">例题：$y=\frac23x^{3/2}$ 在 $[0,3]$ 上的弧长</span></summary>
       <div class="worked-example">
         <p data-lang="en">Find the length of the curve $y=\frac23x^{3/2}$ from $x=0$ to $x=3$.</p>
@@ -1902,25 +2046,49 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <div class="concept-box green" data-lang="zh"><strong>原理</strong><p>把 $f'$ 平方消去了 $f'$ 中的根号，所以 $\sqrt{1+x}$ 有初等原函数。直线弦是最短路径，所以必然比曲线短。</p></div>
       </div>
       </details>
-      <details class="sg-we" open><summary><span data-lang="en">Worked Example: Distance Along a Parametric Path</span><span data-lang="zh">例题：沿参数路径的路程</span></summary>
+      <details class="sg-we" open><summary><span data-lang="en">Worked Example: An Arc Length Whose Integrand Is a Perfect Square</span><span data-lang="zh">例题：被积式为完全平方的弧长</span></summary>
       <div class="worked-example">
-        <p data-lang="en">A particle moves with $x(t)=t^2$ and $y(t)=\frac23t^3$ for $0\le t\le1$. Find the distance it travels.</p>
-        <p data-lang="zh">质点按 $x(t)=t^2$、$y(t)=\frac23t^3$ 运动，$0\le t\le1$。求它走过的路程。</p>
+        <p data-lang="en">Find the length of the curve $y=\frac{x^3}{6}+\frac{1}{2x}$ from $x=1$ to $x=2$.</p>
+        <p data-lang="zh">求曲线 $y=\frac{x^3}{6}+\frac{1}{2x}$ 从 $x=1$ 到 $x=2$ 的长度。</p>
         <ol class="example-steps">
-          <li data-lang="en"><strong>Speed.</strong> $x'(t)=2t$ and $y'(t)=2t^2$, so the speed is $\sqrt{4t^2+4t^4}=2t\sqrt{1+t^2}$ for $t\ge0$.</li>
-          <li data-lang="zh"><strong>速率。</strong> $x'(t)=2t$，$y'(t)=2t^2$，所以当 $t\ge0$ 时速率为 $\sqrt{4t^2+4t^4}=2t\sqrt{1+t^2}$。</li>
-          <li data-lang="en"><strong>Substitute.</strong> In $\int_0^1 2t\sqrt{1+t^2}\,dt$ let $u=1+t^2$, $du=2t\,dt$: $\int_1^2\sqrt{u}\,du=\frac23\left(2^{3/2}-1\right)$.</li>
-          <li data-lang="zh"><strong>换元。</strong> 在 $\int_0^1 2t\sqrt{1+t^2}\,dt$ 中令 $u=1+t^2$，$du=2t\,dt$：$\int_1^2\sqrt{u}\,du=\frac23\left(2^{3/2}-1\right)$。</li>
-          <li data-lang="en"><strong>Value.</strong> $\frac23(2\sqrt2-1)\approx1.219$.</li>
-          <li data-lang="zh"><strong>数值。</strong> $\frac23(2\sqrt2-1)\approx1.219$。</li>
+          <li data-lang="en"><strong>Smoothness.</strong> $f'(x)=\frac{x^2}{2}-\frac{1}{2x^2}$ is continuous on $[1,2]$, so the formula applies.</li>
+          <li data-lang="zh"><strong>光滑性。</strong> $f'(x)=\frac{x^2}{2}-\frac{1}{2x^2}$ 在 $[1,2]$ 上连续，所以可以用弧长公式。</li>
+          <li data-lang="en"><strong>Square and add $1$.</strong> $[f'(x)]^2=\frac{x^4}{4}-\frac12+\frac{1}{4x^4}$, so $1+[f'(x)]^2=\frac{x^4}{4}+\frac12+\frac{1}{4x^4}=\left(\frac{x^2}{2}+\frac{1}{2x^2}\right)^2$.</li>
+          <li data-lang="zh"><strong>平方后加 $1$。</strong> $[f'(x)]^2=\frac{x^4}{4}-\frac12+\frac{1}{4x^4}$，所以 $1+[f'(x)]^2=\frac{x^4}{4}+\frac12+\frac{1}{4x^4}=\left(\frac{x^2}{2}+\frac{1}{2x^2}\right)^2$。</li>
+          <li data-lang="en"><strong>Integrate.</strong> The square root is $\frac{x^2}{2}+\frac{1}{2x^2}$, which is positive. $L=\int_1^2\left(\frac{x^2}{2}+\frac{1}{2x^2}\right)dx=\left[\frac{x^3}{6}-\frac{1}{2x}\right]_1^2=\frac{13}{12}-\left(-\frac13\right)=\frac{17}{12}\approx1.417$.</li>
+          <li data-lang="zh"><strong>积分。</strong> 平方根为 $\frac{x^2}{2}+\frac{1}{2x^2}$，它是正数。$L=\int_1^2\left(\frac{x^2}{2}+\frac{1}{2x^2}\right)dx=\left[\frac{x^3}{6}-\frac{1}{2x}\right]_1^2=\frac{13}{12}-\left(-\frac13\right)=\frac{17}{12}\approx1.417$。</li>
+          <li data-lang="en"><strong>Sanity check.</strong> The chord from $\left(1,\frac23\right)$ to $\left(2,\frac{19}{12}\right)$ has length $\frac{\sqrt{265}}{12}\approx1.357$, a little less than $L$.</li>
+          <li data-lang="zh"><strong>合理性检验。</strong> 从 $\left(1,\frac23\right)$ 到 $\left(2,\frac{19}{12}\right)$ 的弦长为 $\frac{\sqrt{265}}{12}\approx1.357$，略小于 $L$。</li>
         </ol>
-        <div class="concept-box green" data-lang="en"><strong>Why this works</strong><p>Speed is the rate at which arc length accumulates, so integrating speed over the time interval gives the distance traveled; the limits are $t$-values.</p></div>
-        <div class="concept-box green" data-lang="zh"><strong>原理</strong><p>速率是弧长累积的速率，所以在时间区间上对速率积分就得到路程；上下限是 $t$ 值。</p></div>
+        <div class="concept-box green" data-lang="en"><strong>Why this works</strong><p>Adding $1$ turned the middle term $-\frac12$ into $+\frac12$, which made a perfect square, so the square root disappears and the integrand is a sum of powers.</p></div>
+        <div class="concept-box green" data-lang="zh"><strong>原理</strong><p>加上 $1$ 把中间项 $-\frac12$ 变成 $+\frac12$，构成完全平方，于是根号消失，被积式变成幂函数之和。</p></div>
       </div>
+      </details>
+      <details>
+        <summary><span data-lang="en">Looking ahead (Topic 9.3, BC only): distance along a parametric path</span><span data-lang="zh">预习（主题 9.3，仅 BC）：沿参数路径的路程</span></summary>
+        <div class="detail-body">
+          <p data-lang="en">Unit 9 extends the same idea to curves given by parametric equations. For parametric motion in the plane, the total distance traveled is:</p>
+          <p data-lang="zh">第 9 单元把同样的思想推广到参数方程给出的曲线。对于平面参数运动，总路程为：</p>
+          <div class="formula-box">$$L=\int_{t_1}^{t_2} \sqrt{[x'(t)]^2+[y'(t)]^2}\,dt$$</div>
+          <div class="concept-box green" data-lang="en"><strong>Parametric form: same idea</strong><p>Repeat the derivation with the segment from $\bigl(x(t_{i-1}),y(t_{i-1})\bigr)$ to $\bigl(x(t_i),y(t_i)\bigr)$. Its length is $\sqrt{(\Delta x)^2+(\Delta y)^2}=\sqrt{(\Delta x/\Delta t)^2+(\Delta y/\Delta t)^2}\,\Delta t$. MVT on each component yields the parametric arc-length integral.</p></div>
+          <div class="concept-box green" data-lang="zh"><strong>参数形式：同样的思路</strong><p>把推导应用到从 $\bigl(x(t_{i-1}),y(t_{i-1})\bigr)$ 到 $\bigl(x(t_i),y(t_i)\bigr)$ 的线段上。其长度为 $\sqrt{(\Delta x)^2+(\Delta y)^2}=\sqrt{(\Delta x/\Delta t)^2+(\Delta y/\Delta t)^2}\,\Delta t$。对每个分量分别用 MVT，就得到参数形式的弧长积分。</p></div>
+          <p data-lang="en"><strong>Example.</strong> A particle moves with $x(t)=t^2$ and $y(t)=\frac23t^3$ for $0\le t\le1$. Find the distance it travels.</p>
+          <p data-lang="zh"><strong>例。</strong> 质点按 $x(t)=t^2$、$y(t)=\frac23t^3$ 运动，$0\le t\le1$。求它走过的路程。</p>
+          <ol class="example-steps">
+            <li data-lang="en"><strong>Speed.</strong> $x'(t)=2t$ and $y'(t)=2t^2$, so the speed is $\sqrt{4t^2+4t^4}=2t\sqrt{1+t^2}$ for $t\ge0$.</li>
+            <li data-lang="zh"><strong>速率。</strong> $x'(t)=2t$，$y'(t)=2t^2$，所以当 $t\ge0$ 时速率为 $\sqrt{4t^2+4t^4}=2t\sqrt{1+t^2}$。</li>
+            <li data-lang="en"><strong>Substitute.</strong> In $\int_0^1 2t\sqrt{1+t^2}\,dt$ let $u=1+t^2$, $du=2t\,dt$: $\int_1^2\sqrt{u}\,du=\frac23\left(2^{3/2}-1\right)$.</li>
+            <li data-lang="zh"><strong>换元。</strong> 在 $\int_0^1 2t\sqrt{1+t^2}\,dt$ 中令 $u=1+t^2$，$du=2t\,dt$：$\int_1^2\sqrt{u}\,du=\frac23\left(2^{3/2}-1\right)$。</li>
+            <li data-lang="en"><strong>Value.</strong> $\frac23(2\sqrt2-1)\approx1.219$.</li>
+            <li data-lang="zh"><strong>数值。</strong> $\frac23(2\sqrt2-1)\approx1.219$。</li>
+          </ol>
+          <p data-lang="en">Speed is the rate at which arc length accumulates, so integrating speed over the time interval gives the distance traveled. For a parametric path the limits are $t$-values, not $x$-values.</p>
+          <p data-lang="zh">速率是弧长累积的速率，所以在时间区间上对速率积分就得到路程。参数路径的上下限是 $t$ 值，不是 $x$ 值。</p>
+        </div>
       </details>
       <div class="sg-examtip">
         <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-        <p data-lang="en">Write the complete integral, square root and limits included, before using a calculator. For a parametric path the limits are $t$-values, not $x$-values. Many arc length integrals have no elementary antiderivative; then a numerical value from the calculator is the answer.</p><p data-lang="zh">使用计算器之前，先写出完整积分，包括根号与上下限。参数路径的上下限是 $t$ 值，不是 $x$ 值。许多弧长积分没有初等原函数，这时计算器给出的数值就是答案。</p>
+        <p data-lang="en">Write the complete integral, square root and limits included, before using a calculator. Many arc length integrals have no elementary antiderivative; then a numerical value from the calculator is the answer.</p><p data-lang="zh">使用计算器之前，先写出完整积分，包括根号与上下限。许多弧长积分没有初等原函数，这时计算器给出的数值就是答案。</p>
       </div>
       <div class="sg-check">
         <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
@@ -1936,6 +2104,14 @@ body.lang-zh [data-lang="en"] { display: none !important; }
           <summary><span data-lang="en">Explain why the arc length of $y=f(x)$ on $[a,b]$ is always at least $b-a$.</span><span data-lang="zh">解释为何 $y=f(x)$ 在 $[a,b]$ 上的弧长总不小于 $b-a$。</span></summary>
           <div class="sg-a"><p data-lang="en">$\sqrt{1+[f'(x)]^2}\ge1$ for every $x$, so $L\ge\int_a^b 1\,dx=b-a$, with equality only for a horizontal line.</p><p data-lang="zh">对每个 $x$ 都有 $\sqrt{1+[f'(x)]^2}\ge1$，所以 $L\ge\int_a^b 1\,dx=b-a$，只有水平线时取等号。</p></div>
         </details>
+        <details class="sg-q">
+          <summary><span data-lang="en">Explain, using one chord over a short interval of width $\Delta x$, where the factor $\sqrt{1+[f'(x)]^2}$ in the arc length formula comes from.</span><span data-lang="zh">用宽为 $\Delta x$ 的短区间上的一条弦，解释弧长公式中的因子 $\sqrt{1+[f'(x)]^2}$ 从何而来。</span></summary>
+          <div class="sg-a"><p data-lang="en">By Pythagoras the chord has length $\sqrt{(\Delta x)^2+(\Delta y)^2}=\sqrt{1+\left(\frac{\Delta y}{\Delta x}\right)^2}\,\Delta x$. By the Mean Value Theorem $\frac{\Delta y}{\Delta x}=f'(x^*)$ for some $x^*$ in the interval. Adding the chords gives a Riemann sum, and its limit as $\Delta x\to0$ is $\int_a^b\sqrt{1+[f'(x)]^2}\,dx$.</p><p data-lang="zh">由勾股定理，弦长为 $\sqrt{(\Delta x)^2+(\Delta y)^2}=\sqrt{1+\left(\frac{\Delta y}{\Delta x}\right)^2}\,\Delta x$。由中值定理，区间内存在 $x^*$ 使 $\frac{\Delta y}{\Delta x}=f'(x^*)$。把各段弦长相加得到黎曼和，当 $\Delta x\to0$ 时其极限为 $\int_a^b\sqrt{1+[f'(x)]^2}\,dx$。</p></div>
+        </details>
+        <details class="sg-q">
+          <summary><span data-lang="en">State the condition on $f$ that the arc length formula needs on $[a,b]$, and say where the derivation uses it.</span><span data-lang="zh">写出弧长公式要求 $f$ 在 $[a,b]$ 上满足的条件，并说明推导在哪里用到它。</span></summary>
+          <div class="sg-a"><p data-lang="en">The curve must be smooth: $f'$ exists and is continuous on $[a,b]$. Differentiability lets the Mean Value Theorem turn each chord slope into $f'(x_i^*)$. Continuity of $f'$ makes $\sqrt{1+[f'(x)]^2}$ continuous, so the Riemann sums have a limit.</p><p data-lang="zh">曲线必须光滑：$f'$ 在 $[a,b]$ 上存在且连续。可导性使中值定理能把每条弦的斜率写成 $f'(x_i^*)$。$f'$ 连续使 $\sqrt{1+[f'(x)]^2}$ 连续，从而黎曼和有极限。</p></div>
+        </details>
       </div>
     </section>
     <hr class="section-divider">
@@ -1949,6 +2125,20 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <div class="checkpoint-card" data-lang="en"><h4>State the setup first</h4><p>Write the integral with its limits and integrand before evaluating. A complete setup shows your reasoning and makes an arithmetic slip easy to find.</p></div>
         <div class="checkpoint-card" data-lang="zh"><h4>先写出建立式</h4><p>先写出完整积分（含上下限与被积式）再计算。完整的建立式能展示推理过程，也便于发现计算失误。</p></div>
       </div>
+      <h3 data-lang="en">Further Reading</h3>
+      <h3 data-lang="zh">延伸阅读</h3>
+      <ul class="sg-list" data-lang="en">
+        <li><a href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax Calculus Volume 1</a>: Chapter 6 (Applications of Integration) covers areas between curves, volumes by slicing, discs and washers, and arc length.</li>
+        <li><a href="https://activecalculus.org/single/" target="_blank" rel="noopener">Active Calculus</a> (Boelkins and others): a free activity-driven text. Chapter 6 (Using Definite Integrals) treats area, arc length and volume.</li>
+        <li>Paul's Online Math Notes (Lamar University): <a href="https://tutorial.math.lamar.edu/Classes/CalcI/AvgFcnValue.aspx" target="_blank" rel="noopener">Average Function Value</a>, <a href="https://tutorial.math.lamar.edu/Classes/CalcI/AreaBetweenCurves.aspx" target="_blank" rel="noopener">Area Between Curves</a>, <a href="https://tutorial.math.lamar.edu/Classes/CalcI/VolumeWithRings.aspx" target="_blank" rel="noopener">Volumes of Solids of Revolution</a>, and for BC <a href="https://tutorial.math.lamar.edu/Classes/CalcII/ArcLength.aspx" target="_blank" rel="noopener">Arc Length</a>, with more worked examples.</li>
+        <li><a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/" target="_blank" rel="noopener">MIT OpenCourseWare 18.01SC, Single Variable Calculus</a>: lecture videos, notes and problem sets.</li>
+      </ul>
+      <ul class="sg-list" data-lang="zh">
+        <li><a href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax Calculus Volume 1</a>：第 6 章（<code>Applications of Integration</code>）讲曲线间面积、切片法求体积、圆盘与圆环以及弧长。</li>
+        <li><a href="https://activecalculus.org/single/" target="_blank" rel="noopener">Active Calculus</a>（Boelkins 等）：一本免费的、以活动为主线的教材。第 6 章（<code>Using Definite Integrals</code>）讲面积、弧长与体积。</li>
+        <li>Paul's Online Math Notes（拉马尔大学）：<a href="https://tutorial.math.lamar.edu/Classes/CalcI/AvgFcnValue.aspx" target="_blank" rel="noopener">Average Function Value</a>、<a href="https://tutorial.math.lamar.edu/Classes/CalcI/AreaBetweenCurves.aspx" target="_blank" rel="noopener">Area Between Curves</a>、<a href="https://tutorial.math.lamar.edu/Classes/CalcI/VolumeWithRings.aspx" target="_blank" rel="noopener">Volumes of Solids of Revolution</a>，以及 BC 内容 <a href="https://tutorial.math.lamar.edu/Classes/CalcII/ArcLength.aspx" target="_blank" rel="noopener">Arc Length</a>，有更多例题。</li>
+        <li><a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/" target="_blank" rel="noopener">MIT OpenCourseWare 18.01SC, Single Variable Calculus</a>：讲座视频、讲义与习题。</li>
+      </ul>
     </section>
     <hr class="section-divider">
     <section class="topic-section" id="sec-mistakes">
@@ -1975,7 +2165,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><span class="flashcard-label" data-lang="en">Question</span><span class="flashcard-label" data-lang="zh">问题</span><span class="flashcard-text" data-lang="en">Total distance from velocity?</span><span class="flashcard-text" data-lang="zh">速度积出总路程？</span></div><div class="flashcard-back"><span class="flashcard-label" data-lang="en">Answer</span><span class="flashcard-label" data-lang="zh">答案</span><span class="flashcard-text">$$\int_a^b |v(t)|\,dt$$</span></div></div></div>
         <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><span class="flashcard-label" data-lang="en">Question</span><span class="flashcard-label" data-lang="zh">问题</span><span class="flashcard-text" data-lang="en">Washer method?</span><span class="flashcard-text" data-lang="zh">圆环法？</span></div><div class="flashcard-back"><span class="flashcard-label" data-lang="en">Answer</span><span class="flashcard-label" data-lang="zh">答案</span><span class="flashcard-text">$$V=\pi\int_a^b (R^2-r^2)\,dx$$</span></div></div></div>
         <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><span class="flashcard-label" data-lang="en">Question</span><span class="flashcard-label" data-lang="zh">问题</span><span class="flashcard-text" data-lang="en">Semicircle area in terms of diameter s?</span><span class="flashcard-text" data-lang="zh">半圆面积（直径 s）？</span></div><div class="flashcard-back"><span class="flashcard-label" data-lang="en">Answer</span><span class="flashcard-label" data-lang="zh">答案</span><span class="flashcard-text">$$A=\frac{\pi}{8}s^2$$</span></div></div></div>
-        <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><span class="flashcard-label" data-lang="en">Question</span><span class="flashcard-label" data-lang="zh">问题</span><span class="flashcard-text" data-lang="en">Arc length for $y=f(x)$? (BC)</span><span class="flashcard-text" data-lang="zh">$y=f(x)$ 弧长（BC）？</span></div><div class="flashcard-back"><span class="flashcard-label" data-lang="en">Answer</span><span class="flashcard-label" data-lang="zh">答案</span><span class="flashcard-text">$$L=\int_a^b \sqrt{1+[f'(x)]^2}\,dx$$</span></div></div></div>
+        <div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-front"><span class="flashcard-label" data-lang="en">Question</span><span class="flashcard-label" data-lang="zh">问题</span><span class="flashcard-text" data-lang="en">Arc length for $y=f(x)$? (BC only)</span><span class="flashcard-text" data-lang="zh">$y=f(x)$ 弧长（仅 BC）？</span></div><div class="flashcard-back"><span class="flashcard-label" data-lang="en">Answer</span><span class="flashcard-label" data-lang="zh">答案</span><span class="flashcard-text">$$L=\int_a^b \sqrt{1+[f'(x)]^2}\,dx$$</span></div></div></div>
       </div>
     </section>
     <hr class="section-divider">
@@ -2012,7 +2202,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span data-lang="en">Apply the Disc Method about a horizontal or vertical line</span><span data-lang="zh">用圆盘法绕水平或竖直直线旋转</span></li>
         <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span data-lang="en">Apply the Washer Method for volumes of revolution</span><span data-lang="zh">用圆环法求旋转体体积</span></li>
         <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span data-lang="en">Choose outer/inner radii correctly for non-axis axes of rotation</span><span data-lang="zh">在非标准旋转轴情形下正确选择外/内半径</span></li>
-        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span data-lang="en">Compute arc length with $\int \sqrt{1 + (f'(x))^2}\,dx$ (BC)</span><span data-lang="zh">用 $\int \sqrt{1 + (f'(x))^2}\,dx$ 计算弧长（BC）</span></li>
+        <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span data-lang="en">Compute arc length with $\int \sqrt{1 + (f'(x))^2}\,dx$ (BC only)</span><span data-lang="zh">用 $\int \sqrt{1 + (f'(x))^2}\,dx$ 计算弧长（仅 BC）</span></li>
         <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span data-lang="en">Sketch the region and axis of rotation before setting up the integral</span><span data-lang="zh">写积分前先画出区域和旋转轴</span></li>
         <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span data-lang="en">Select the appropriate method (disc, washer, cross-section) per problem</span><span data-lang="zh">针对每道题选择合适方法（圆盘、圆环、横截面）</span></li>
         <li onclick="toggleCheck(this)"><span class="check-icon">✓</span><span data-lang="en">Use proper notation and units in contextual applications</span><span data-lang="zh">在情境应用题中使用正确的记号与单位</span></li>

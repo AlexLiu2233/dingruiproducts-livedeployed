@@ -990,20 +990,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -1030,8 +1038,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <style id="sg-figure-css">
@@ -1045,7 +1053,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -1066,7 +1074,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -1175,7 +1183,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </div>
 
   <p data-lang="en">A <strong>differential equation</strong> is an equation that relates a function to one or more of its derivatives. The ability to translate a verbal description of a real-world situation into a differential equation is a foundational skill in this unit.</p>
-  <p data-lang="zh"><strong>微分方程</strong>是把一个函数（<code>function</code>）与其一个或多个导数（<code>derivative</code>）联系起来的方程。把真实世界情境的文字描述翻译成微分方程，是本单元最基础的技能。</p>
+  <p data-lang="zh"><strong>微分方程</strong>是把一个函数（<code>function</code>）与其一个或多个导数（<code>derivative</code>）联系起来的方程。把真实世界情境的文字描述翻译成微分方程，是本单元的一项基础技能。</p>
 
   <div class="concept-box green">
     <strong data-lang="en">Enduring Understanding: FUN-7</strong>
@@ -1277,8 +1285,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   <p data-lang="en"><strong>FUN-7.B.1:</strong> Derivatives can be used to verify that a function is a solution to a given differential equation. To verify, substitute the function and its derivative into the equation and check that both sides are equal.</p>
   <p data-lang="zh"><strong>FUN-7.B.1：</strong> 可以用导数来验证一个函数是否为给定微分方程的解。验证方法：把函数及其导数代入方程，检查两边是否相等。</p>
 
-  <p data-lang="en"><strong>FUN-7.B.2:</strong> There may be infinitely many general solutions to a differential equation. These solutions differ only by a constant of integration.</p>
-  <p data-lang="zh"><strong>FUN-7.B.2：</strong> 一个微分方程的通解（<code>general solution</code>）可以有无穷多个，它们之间仅差一个积分常数。</p>
+  <p data-lang="en"><strong>FUN-7.B.2:</strong> There may be infinitely many solutions to a differential equation. A general solution contains an arbitrary constant, and each value of the constant gives a different solution. The constant does not always appear as an added term: for $\frac{dy}{dx} = 3y$ it multiplies, as the example below shows.</p>
+  <p data-lang="zh"><strong>FUN-7.B.2：</strong> 一个微分方程可能有无穷多个解。通解（<code>general solution</code>）中含有一个任意常数，常数每取一个值就得到一个不同的解。这个常数不一定以相加的形式出现：对 $\frac{dy}{dx} = 3y$，它是乘在前面的，见下例。</p>
 
   <div class="concept-box purple">
     <strong data-lang="en">Example: Verification Technique</strong>
@@ -1350,6 +1358,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">Is $y = \sin x$ a solution of $\frac{dy}{dx} = \sqrt{1 - y^2}$? On what interval?</span><span data-lang="zh">$y = \sin x$ 是 $\frac{dy}{dx} = \sqrt{1 - y^2}$ 的解吗？在什么区间上成立？</span></summary>
       <div class="sg-a"><p data-lang="en">$\frac{dy}{dx} = \cos x$ and $\sqrt{1 - y^2} = \sqrt{1 - \sin^2 x} = |\cos x|$. These agree where $\cos x \ge 0$, so $y = \sin x$ is a solution on $-\frac{\pi}{2} \le x \le \frac{\pi}{2}$ but not on $\frac{\pi}{2} &lt; x &lt; \frac{3\pi}{2}$, where $\cos x &lt; 0$.</p><p data-lang="zh">$\frac{dy}{dx} = \cos x$，而 $\sqrt{1 - y^2} = \sqrt{1 - \sin^2 x} = |\cos x|$。二者在 $\cos x \ge 0$ 处相等，所以 $y = \sin x$ 在 $-\frac{\pi}{2} \le x \le \frac{\pi}{2}$ 上是解，但在 $\frac{\pi}{2} &lt; x &lt; \frac{3\pi}{2}$ 上不是，因为那里 $\cos x &lt; 0$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why $\frac{dy}{dx} = 3y$ has infinitely many solutions, and how the condition $y(0) = 5$ picks out one of them.</span><span data-lang="zh">解释为什么 $\frac{dy}{dx} = 3y$ 有无穷多个解，以及条件 $y(0) = 5$ 如何从中选出一个。</span></summary>
+      <div class="sg-a"><p data-lang="en">Every function $y = Ce^{3x}$ satisfies the equation, since $\frac{dy}{dx} = 3Ce^{3x} = 3y$ whatever the value of $C$. Each value of $C$ gives a different function, so there are infinitely many solutions. The condition gives $5 = Ce^{0} = C$, so the member of the family through $(0, 5)$ is $y = 5e^{3x}$.</p><p data-lang="zh">每个函数 $y = Ce^{3x}$ 都满足方程，因为无论 $C$ 取何值都有 $\frac{dy}{dx} = 3Ce^{3x} = 3y$。$C$ 每取一个值就得到一个不同的函数，所以解有无穷多个。由条件得 $5 = Ce^{0} = C$，所以解族中经过 $(0, 5)$ 的那一个是 $y = 5e^{3x}$。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1363,12 +1375,19 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <figure class="dr-fig" id="fig-calc7-slope-field-grid">
 <style>
   #fig-calc7-slope-field-grid img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc7-slope-field-grid .dr-fig-dark { display: none; }
+  #fig-calc7-slope-field-grid .dr-fig-dark, #fig-calc7-slope-field-grid .dr-fig-light-zh, #fig-calc7-slope-field-grid .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc7-slope-field-grid .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc7-slope-field-grid .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc7-slope-field-grid .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc7-slope-field-grid .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-slope-field-grid .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-slope-field-grid .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-slope-field-grid .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_7_Differential_Equations/calc7-slope-field-grid_light.png" alt="A slope field for a first-order differential equation: a short segment of the prescribed slope at each grid point. / 一阶微分方程的斜率场：每个格点处画出指定斜率的短线段。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_7_Differential_Equations/calc7-slope-field-grid_dark.png" alt="A slope field for a first-order differential equation: a short segment of the prescribed slope at each grid point. / 一阶微分方程的斜率场：每个格点处画出指定斜率的短线段。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_7_Differential_Equations/calc7-slope-field-grid_light_zh.png" alt="A slope field for a first-order differential equation: a short segment of the prescribed slope at each grid point. / 一阶微分方程的斜率场：每个格点处画出指定斜率的短线段。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_7_Differential_Equations/calc7-slope-field-grid_dark_zh.png" alt="A slope field for a first-order differential equation: a short segment of the prescribed slope at each grid point. / 一阶微分方程的斜率场：每个格点处画出指定斜率的短线段。">
 <figcaption><span data-lang="en">A slope field for a first-order differential equation: a short segment of the prescribed slope at each grid point.</span><span data-lang="zh">一阶微分方程的斜率场：每个格点处画出指定斜率的短线段。</span></figcaption>
 </figure>
 
@@ -1397,8 +1416,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <li data-lang="zh">在每个点 $(x, y)$ 用微分方程计算 $\frac{dy}{dx}$ 的值。</li>
     <li data-lang="en">Draw a short segment at each point with the computed slope.</li>
     <li data-lang="zh">在该点处画一段短线段，使其斜率等于刚才算出的值。</li>
-    <li data-lang="en">Look for patterns: are slopes constant along rows (depends only on $x$), columns (depends only on $y$), or diagonals?</li>
-    <li data-lang="zh">观察规律：斜率是沿着行（只依赖于 $x$）、沿着列（只依赖于 $y$），还是沿着对角线保持不变？</li>
+    <li data-lang="en">Look for patterns: are slopes constant along rows (depends only on $y$), columns (depends only on $x$), or diagonals?</li>
+    <li data-lang="zh">观察规律：斜率是沿着行（只依赖于 $y$）、沿着列（只依赖于 $x$），还是沿着对角线保持不变？</li>
   </ol>
 
   <div class="concept-box green">
@@ -1406,6 +1425,30 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <strong data-lang="zh">关键洞察</strong>
     <p data-lang="en">If $\frac{dy}{dx}$ depends only on $y$, slopes will be identical along every horizontal line. If it depends only on $x$, slopes are identical along vertical lines. Recognizing these patterns saves time.</p>
     <p data-lang="zh">如果 $\frac{dy}{dx}$ 仅依赖于 $y$，那么每条水平线上的斜率都相同；如果它仅依赖于 $x$，那么每条竖直线上的斜率都相同。识别这些规律能节省大量时间。</p>
+  </div>
+
+  <h3><span data-lang="en">Reading a Slope Field from Its Equation</span><span data-lang="zh">由方程读出斜率场</span></h3>
+  <p data-lang="en">Each feature of the formula for $\frac{dy}{dx}$ shows up as a pattern in the field. Look for these before computing many slopes.</p>
+  <p data-lang="zh">$\frac{dy}{dx}$ 表达式的每个特征都会在斜率场中表现为某种规律。先找这些规律，再去逐点计算斜率。</p>
+  <div class="table-wrap" data-lang="en">
+    <table>
+      <tr><th>Feature of the equation</th><th>What the slope field shows</th><th>Example</th></tr>
+      <tr><td>Depends only on $x$</td><td>Every segment in a vertical column is the same</td><td>$\frac{dy}{dx} = x^2$</td></tr>
+      <tr><td>Depends only on $y$</td><td>Every segment in a horizontal row is the same</td><td>$\frac{dy}{dx} = y - 1$</td></tr>
+      <tr><td>Equals zero along a curve</td><td>Horizontal segments all along that curve</td><td>$x - y = 0$ on $y = x$</td></tr>
+      <tr><td>Positive (or negative) in a region</td><td>Segments rise (or fall) from left to right in that region</td><td>$x - y &gt; 0$ below $y = x$</td></tr>
+      <tr><td>Constant along a line</td><td>Parallel segments all along that line</td><td>$x - y = -1$ on $y = x + 1$</td></tr>
+    </table>
+  </div>
+  <div class="table-wrap" data-lang="zh">
+    <table>
+      <tr><th>方程的特征</th><th>斜率场中的表现</th><th>例子</th></tr>
+      <tr><td>只依赖于 $x$</td><td>同一竖列中的线段完全相同</td><td>$\frac{dy}{dx} = x^2$</td></tr>
+      <tr><td>只依赖于 $y$</td><td>同一水平行中的线段完全相同</td><td>$\frac{dy}{dx} = y - 1$</td></tr>
+      <tr><td>沿某条曲线等于零</td><td>沿这条曲线的线段全部水平</td><td>$x - y = 0$ 在 $y = x$ 上</td></tr>
+      <tr><td>在某区域内为正（或为负）</td><td>该区域内的线段从左到右上升（或下降）</td><td>$x - y &gt; 0$ 在 $y = x$ 下方</td></tr>
+      <tr><td>沿某条直线为常数</td><td>沿这条直线的线段互相平行</td><td>$x - y = -1$ 在 $y = x + 1$ 上</td></tr>
+    </table>
   </div>
 
   <div class="concept-box">
@@ -1451,8 +1494,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">When the grid points are given, compute every slope from the equation before drawing anything. Draw slope $0$ as horizontal and slope $1$ at $45°$, make larger slopes visibly steeper, and make negative slopes fall to the right. If $\frac{dy}{dx}$ depends only on $x$, every segment in a column is the same; if it depends only on $y$, every segment in a row is the same.</p>
-    <p data-lang="zh">给定网格点时，先用方程算出每个点的斜率，再动笔画。斜率 $0$ 画成水平，斜率 $1$ 画成 $45°$，斜率越大画得越陡，负斜率向右下倾斜。若 $\frac{dy}{dx}$ 只依赖于 $x$，同一列的线段全都相同；若只依赖于 $y$，同一行的线段全都相同。</p>
+    <p data-lang="en">When the grid points are given, compute every slope from the equation before drawing anything. Draw slope $0$ as horizontal and slope $1$ at $45°$, make larger slopes visibly steeper, and make negative slopes fall to the right.</p>
+    <p data-lang="zh">给定网格点时，先用方程算出每个点的斜率，再动笔画。斜率 $0$ 画成水平，斜率 $1$ 画成 $45°$，斜率越大画得越陡，负斜率向右下倾斜。</p>
+    <p data-lang="en">If $\frac{dy}{dx}$ depends only on $x$, every segment in a column is the same; if it depends only on $y$, every segment in a row is the same.</p>
+    <p data-lang="zh">若 $\frac{dy}{dx}$ 只依赖于 $x$，同一列的线段全都相同；若只依赖于 $y$，同一行的线段全都相同。</p>
   </div>
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
@@ -1468,6 +1513,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">A slope field has slope $0$ at every point of the line $y = -x$ and positive slopes above that line. Which equation fits: $\frac{dy}{dx} = x + y$, $\frac{dy}{dx} = x - y$ or $\frac{dy}{dx} = -x - y$?</span><span data-lang="zh">某斜率场在直线 $y = -x$ 上处处斜率为 $0$，在该直线上方斜率为正。哪个方程符合：$\frac{dy}{dx} = x + y$、$\frac{dy}{dx} = x - y$ 还是 $\frac{dy}{dx} = -x - y$？</span></summary>
       <div class="sg-a"><p data-lang="en">$\frac{dy}{dx} = x + y$. It is $0$ exactly when $y = -x$, and above that line $y &gt; -x$, so $x + y &gt; 0$. The equation $\frac{dy}{dx} = x - y$ is zero on $y = x$ instead, and $\frac{dy}{dx} = -x - y$ is negative above $y = -x$.</p><p data-lang="zh">$\frac{dy}{dx} = x + y$。它恰在 $y = -x$ 时为 $0$；在该直线上方 $y &gt; -x$，所以 $x + y &gt; 0$。而 $\frac{dy}{dx} = x - y$ 的零斜率在 $y = x$ 上，$\frac{dy}{dx} = -x - y$ 在 $y = -x$ 上方为负。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Sketch the slope field of $\frac{dy}{dx} = x + y$ at the nine grid points $(x, y)$ with $x, y \in \{-1, 0, 1\}$. Describe each segment you draw.</span><span data-lang="zh">在九个网格点 $(x, y)$（其中 $x, y \in \{-1, 0, 1\}$）处画出 $\frac{dy}{dx} = x + y$ 的斜率场。描述你画的每一条线段。</span></summary>
+      <div class="sg-a"><p data-lang="en">The slope is $x + y$. It is $0$ at $(-1, 1)$, $(0, 0)$ and $(1, -1)$: horizontal segments. It is $1$ at $(0, 1)$ and $(1, 0)$: rising at $45°$. It is $2$ at $(1, 1)$: a visibly steeper rising segment.</p><p data-lang="zh">斜率为 $x + y$。在 $(-1, 1)$、$(0, 0)$ 和 $(1, -1)$ 处为 $0$：水平线段。在 $(0, 1)$ 和 $(1, 0)$ 处为 $1$：以 $45°$ 上升。在 $(1, 1)$ 处为 $2$：明显更陡的上升线段。</p><p data-lang="en">It is $-1$ at $(-1, 0)$ and $(0, -1)$: falling at $45°$. It is $-2$ at $(-1, -1)$: a steeper falling segment. Segments are parallel along each line $x + y = c$.</p><p data-lang="zh">在 $(-1, 0)$ 和 $(0, -1)$ 处为 $-1$：以 $45°$ 下降。在 $(-1, -1)$ 处为 $-2$：更陡的下降线段。沿每条直线 $x + y = c$ 的线段互相平行。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1481,12 +1530,19 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <figure class="dr-fig" id="fig-calc7-slope-field-solutions">
 <style>
   #fig-calc7-slope-field-solutions img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc7-slope-field-solutions .dr-fig-dark { display: none; }
+  #fig-calc7-slope-field-solutions .dr-fig-dark, #fig-calc7-slope-field-solutions .dr-fig-light-zh, #fig-calc7-slope-field-solutions .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc7-slope-field-solutions .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc7-slope-field-solutions .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc7-slope-field-solutions .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc7-slope-field-solutions .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-slope-field-solutions .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-slope-field-solutions .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-slope-field-solutions .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_7_Differential_Equations/calc7-slope-field-solutions_light.png" alt="One slope field with several solution curves through different initial points, showing the equilibrium behaviour solutions flatten toward. / 同一斜率场叠加多条不同初值的解曲线，展示解逐渐趋于的平衡状态。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_7_Differential_Equations/calc7-slope-field-solutions_dark.png" alt="One slope field with several solution curves through different initial points, showing the equilibrium behaviour solutions flatten toward. / 同一斜率场叠加多条不同初值的解曲线，展示解逐渐趋于的平衡状态。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_7_Differential_Equations/calc7-slope-field-solutions_light_zh.png" alt="One slope field with several solution curves through different initial points, showing the equilibrium behaviour solutions flatten toward. / 同一斜率场叠加多条不同初值的解曲线，展示解逐渐趋于的平衡状态。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_7_Differential_Equations/calc7-slope-field-solutions_dark_zh.png" alt="One slope field with several solution curves through different initial points, showing the equilibrium behaviour solutions flatten toward. / 同一斜率场叠加多条不同初值的解曲线，展示解逐渐趋于的平衡状态。">
 <figcaption><span data-lang="en">One slope field with several solution curves through different initial points, showing the equilibrium behaviour solutions flatten toward.</span><span data-lang="zh">同一斜率场叠加多条不同初值的解曲线，展示解逐渐趋于的平衡状态。</span></figcaption>
 </figure>
 
@@ -1591,6 +1647,14 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">For $\frac{dy}{dt} = (y - 1)(y - 4)$, which equilibrium do nearby solutions approach?</span><span data-lang="zh">对 $\frac{dy}{dt} = (y - 1)(y - 4)$，附近的解趋近哪个平衡解？</span></summary>
       <div class="sg-a"><p data-lang="en">The rate is positive for $y &lt; 1$, negative for $1 &lt; y &lt; 4$ and positive for $y &gt; 4$. Solutions on both sides of $y = 1$ move toward it, so $y = 1$ is stable; solutions move away from $y = 4$, so it is unstable.</p><p data-lang="zh">当 $y &lt; 1$ 时变化率为正，$1 &lt; y &lt; 4$ 时为负，$y &gt; 4$ 时为正。$y = 1$ 两侧的解都向它靠拢，所以 $y = 1$ 稳定；解都远离 $y = 4$，所以它不稳定。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A slope field has identical segments along every horizontal row, horizontal segments along the line $y = 2$, rising segments below that line and falling segments above it. Which equation matches: $\frac{dy}{dx} = y - 2$, $\frac{dy}{dx} = 2 - y$, $\frac{dy}{dx} = x - 2$ or $\frac{dy}{dx} = x(2 - y)$?</span><span data-lang="zh">某斜率场在每一水平行上的线段都相同，沿直线 $y = 2$ 的线段水平，该直线下方的线段上升、上方的线段下降。哪个方程与之匹配：$\frac{dy}{dx} = y - 2$、$\frac{dy}{dx} = 2 - y$、$\frac{dy}{dx} = x - 2$ 还是 $\frac{dy}{dx} = x(2 - y)$？</span></summary>
+      <div class="sg-a"><p data-lang="en">$\frac{dy}{dx} = 2 - y$. Identical rows mean the slope depends only on $y$, which rules out $x - 2$ and $x(2 - y)$. Test the point $(0, 1)$ below the line: $2 - 1 = 1 &gt; 0$, a rising segment, while $y - 2$ gives $-1$, a falling one. So $y - 2$ has the right zeros but the wrong signs.</p><p data-lang="zh">$\frac{dy}{dx} = 2 - y$。各行相同说明斜率只依赖于 $y$，这就排除了 $x - 2$ 和 $x(2 - y)$。检验直线下方的点 $(0, 1)$：$2 - 1 = 1 &gt; 0$，线段上升；而 $y - 2$ 给出 $-1$，线段下降。所以 $y - 2$ 的零点对，但符号错。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">On Figure 1, sketch the solution of $\frac{dy}{dx} = x - y$ through $(0, -2)$ and describe its shape.</span><span data-lang="zh">在图 1 上画出 $\frac{dy}{dx} = x - y$ 过 $(0, -2)$ 的解曲线，并描述它的形状。</span></summary>
+      <div class="sg-a"><p data-lang="en">At $(0, -2)$ the slope is $0 - (-2) = 2$, so the curve starts by rising steeply. The point lies below the solution line $y = x - 1$, and there $y &lt; x - 1$, so every slope $x - y$ is greater than $1$: the curve rises all the way.</p><p data-lang="zh">在 $(0, -2)$ 处斜率为 $0 - (-2) = 2$，所以曲线一开始陡峭上升。该点位于解直线 $y = x - 1$ 下方，那里 $y &lt; x - 1$，所以每处斜率 $x - y$ 都大于 $1$：曲线一路上升。</p><p data-lang="en">Since $\frac{d^2y}{dx^2} = 1 - \frac{dy}{dx} &lt; 0$ there, it is concave down. It cannot cross the solution $y = x - 1$, so it flattens toward a slope of $1$ and approaches the dashed line from below. Check: $y = x - 1 - e^{-x}$.</p><p data-lang="zh">由于那里 $\frac{d^2y}{dx^2} = 1 - \frac{dy}{dx} &lt; 0$，曲线下凹。它不能穿过解 $y = x - 1$，所以斜率逐渐趋于 $1$，并从下方趋近虚线。检验：$y = x - 1 - e^{-x}$。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1599,7 +1663,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- ===== TOPIC 7.5 ===== -->
 <section class="topic" id="s7-5">
   <p class="section-label">Topic 7.5 <span class="bc-tag">BC Only</span></p>
-  <h2><span data-lang="en">Approximating Solutions Using Euler's Method (BC)</span><span data-lang="zh">用欧拉方法（<code>Euler's method</code>）近似求解（BC）</span></h2>
+  <h2><span data-lang="en">Approximating Solutions Using Euler's Method (BC only)</span><span data-lang="zh">用欧拉方法（<code>Euler's method</code>）近似求解（仅 BC）</span></h2>
   <div class="section-divider"></div>
 
   <div class="sg-objectives">
@@ -1620,12 +1684,19 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <figure class="dr-fig" id="fig-calc7-euler-method-polygon">
 <style>
   #fig-calc7-euler-method-polygon img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc7-euler-method-polygon .dr-fig-dark { display: none; }
+  #fig-calc7-euler-method-polygon .dr-fig-dark, #fig-calc7-euler-method-polygon .dr-fig-light-zh, #fig-calc7-euler-method-polygon .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc7-euler-method-polygon .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc7-euler-method-polygon .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc7-euler-method-polygon .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc7-euler-method-polygon .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-euler-method-polygon .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-euler-method-polygon .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-euler-method-polygon .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_7_Differential_Equations/calc7-euler-method-polygon_light.png" alt="Euler&#x27;s method drawn as a polygonal path of tangent-slope steps from an initial point, compared with the true solution curve. / 欧拉法画成从初始点出发、沿切线斜率的折线路径，并与真实解曲线比较。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_7_Differential_Equations/calc7-euler-method-polygon_dark.png" alt="Euler&#x27;s method drawn as a polygonal path of tangent-slope steps from an initial point, compared with the true solution curve. / 欧拉法画成从初始点出发、沿切线斜率的折线路径，并与真实解曲线比较。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_7_Differential_Equations/calc7-euler-method-polygon_light_zh.png" alt="Euler&#x27;s method drawn as a polygonal path of tangent-slope steps from an initial point, compared with the true solution curve. / 欧拉法画成从初始点出发、沿切线斜率的折线路径，并与真实解曲线比较。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_7_Differential_Equations/calc7-euler-method-polygon_dark_zh.png" alt="Euler&#x27;s method drawn as a polygonal path of tangent-slope steps from an initial point, compared with the true solution curve. / 欧拉法画成从初始点出发、沿切线斜率的折线路径，并与真实解曲线比较。">
 <figcaption><span data-lang="en">Euler's method drawn as a polygonal path of tangent-slope steps from an initial point, compared with the true solution curve.</span><span data-lang="zh">欧拉法画成从初始点出发、沿切线斜率的折线路径，并与真实解曲线比较。</span></figcaption>
 </figure>
 
@@ -1656,12 +1727,19 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <figure class="dr-fig" id="fig-calc7-euler-bias-concavity">
 <style>
   #fig-calc7-euler-bias-concavity img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc7-euler-bias-concavity .dr-fig-dark { display: none; }
+  #fig-calc7-euler-bias-concavity .dr-fig-dark, #fig-calc7-euler-bias-concavity .dr-fig-light-zh, #fig-calc7-euler-bias-concavity .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc7-euler-bias-concavity .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc7-euler-bias-concavity .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc7-euler-bias-concavity .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc7-euler-bias-concavity .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-euler-bias-concavity .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-euler-bias-concavity .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-euler-bias-concavity .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_7_Differential_Equations/calc7-euler-bias-concavity_light.png" alt="Euler&#x27;s method on a concave-up and on a concave-down solution: the polygonal path falls below the curve in the first case and above it in the second. / 欧拉法分别用于凹向上与凹向下的解：前者折线位于曲线下方，后者位于曲线上方。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_7_Differential_Equations/calc7-euler-bias-concavity_dark.png" alt="Euler&#x27;s method on a concave-up and on a concave-down solution: the polygonal path falls below the curve in the first case and above it in the second. / 欧拉法分别用于凹向上与凹向下的解：前者折线位于曲线下方，后者位于曲线上方。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_7_Differential_Equations/calc7-euler-bias-concavity_light_zh.png" alt="Euler&#x27;s method on a concave-up and on a concave-down solution: the polygonal path falls below the curve in the first case and above it in the second. / 欧拉法分别用于凹向上与凹向下的解：前者折线位于曲线下方，后者位于曲线上方。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_7_Differential_Equations/calc7-euler-bias-concavity_dark_zh.png" alt="Euler&#x27;s method on a concave-up and on a concave-down solution: the polygonal path falls below the curve in the first case and above it in the second. / 欧拉法分别用于凹向上与凹向下的解：前者折线位于曲线下方，后者位于曲线上方。">
 <figcaption><span data-lang="en">Euler's method on a concave-up and on a concave-down solution: the polygonal path falls below the curve in the first case and above it in the second.</span><span data-lang="zh">欧拉法分别用于凹向上与凹向下的解：前者折线位于曲线下方，后者位于曲线上方。</span></figcaption>
 </figure>
 
@@ -1691,6 +1769,29 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     $$y'' \;=\; \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y}\cdot y' \;=\; f_x + f_y \cdot f(x,y).$$
     <p style="margin-top:6px;" data-lang="en">Evaluate at the relevant point and read off the sign: that is the bias.</p>
     <p style="margin-top:6px;" data-lang="zh">在相关点处代入求值，看其正负号，这就是偏差方向。</p>
+  </div>
+
+  <h3><span data-lang="en">Why the Bias Rule Holds</span><span data-lang="zh">偏差判定规则为什么成立</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: Euler steps are tangent lines</span><span data-lang="zh">第一性原理：欧拉法的每一步都是切线</span></div>
+    <p data-lang="en">One Euler step from a point $(x_0, y_0)$ on a solution curve follows the tangent line $T(x) = y_0 + y'(x_0)(x - x_0)$: the local linear approximation from Unit 4, with the slope supplied by the differential equation. Compare the curve with that line over a step of length $h &gt; 0$.</p>
+    <p data-lang="zh">从解曲线上一点 $(x_0, y_0)$ 出发的一步欧拉法，沿着切线 $T(x) = y_0 + y'(x_0)(x - x_0)$ 前进：这就是第 4 单元的局部线性近似（<code>local linear approximation</code>），斜率由微分方程给出。下面在长度为 $h &gt; 0$ 的一步上比较曲线与这条切线。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>Let $g(h) = y(x_0 + h) - \bigl[y_0 + y'(x_0)\,h\bigr]$: the gap between the true value and the Euler estimate after one step. Then $g(0) = 0$.</li>
+      <li>Differentiate with respect to $h$: $g'(h) = y'(x_0 + h) - y'(x_0)$.</li>
+      <li>If $y'' &gt; 0$ on the step, then $y'$ is increasing, so $g'(h) &gt; 0$ for $h &gt; 0$. Starting from $g(0) = 0$, $g$ increases, so $g(h) &gt; 0$: the curve lies above the tangent line and the estimate is too low.</li>
+      <li>If $y'' &lt; 0$ on the step, the same argument gives $g(h) &lt; 0$: the curve lies below the tangent line and the estimate is too high.</li>
+      <li>Over several steps, each step starts from the estimated point, which lies on a neighbouring solution curve. If every solution curve in the region is concave up, each step lands below the curve it started on, and that curve stays below the true solution because solution curves cannot cross. So the final estimate is still too low.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>设 $g(h) = y(x_0 + h) - \bigl[y_0 + y'(x_0)\,h\bigr]$：一步之后真实值与欧拉估计值之差。则 $g(0) = 0$。</li>
+      <li>对 $h$ 求导：$g'(h) = y'(x_0 + h) - y'(x_0)$。</li>
+      <li>若在该步上 $y'' &gt; 0$，则 $y'$ 递增，所以当 $h &gt; 0$ 时 $g'(h) &gt; 0$。由 $g(0) = 0$ 出发，$g$ 递增，所以 $g(h) &gt; 0$：曲线在切线上方，估计值偏低。</li>
+      <li>若在该步上 $y'' &lt; 0$，同样的论证给出 $g(h) &lt; 0$：曲线在切线下方，估计值偏高。</li>
+      <li>多步时，每一步都从估计点出发，而估计点位于相邻的另一条解曲线上。若该区域内每条解曲线都上凹，每一步都落在它出发时所在曲线的下方；又因为解曲线不能相交，那条曲线始终在真实解的下方。所以最终估计值仍然偏低。</li>
+    </ol>
+    <p data-lang="en">The gap $g(h)$ also shrinks faster than $h$ itself as $h \to 0$: $\frac{g(h)}{h} = \frac{y(x_0 + h) - y_0}{h} - y'(x_0) \to 0$ by the definition of the derivative. That is why smaller steps usually give a better approximation.</p>
+    <p data-lang="zh">当 $h \to 0$ 时，差值 $g(h)$ 比 $h$ 本身缩小得更快：由导数的定义，$\frac{g(h)}{h} = \frac{y(x_0 + h) - y_0}{h} - y'(x_0) \to 0$。这就是为什么步长越小，近似通常越好。</p>
   </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example: Euler Bias via Concavity</span><span data-lang="zh">例题：由凹凸性判断欧拉偏差</span></summary>
@@ -1746,6 +1847,24 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <li data-lang="en"><strong>Check.</strong> The exact solution is $y = 2x - 2 + 3e^{1 - x}$, with $\frac{d^2y}{dx^2} = 3e^{1 - x} &gt; 0$ everywhere, and $y(2) = 2 + 3e^{-1} \approx 3.104$, which is above $2.75$.</li>
       <li data-lang="zh"><strong>检验。</strong>精确解为 $y = 2x - 2 + 3e^{1 - x}$，处处有 $\frac{d^2y}{dx^2} = 3e^{1 - x} &gt; 0$，且 $y(2) = 2 + 3e^{-1} \approx 3.104$，大于 $2.75$。</li>
     </ol>
+    <p data-lang="en">The same two steps as a table, one row per step:</p>
+    <p data-lang="zh">把同样的两步列成表格，每一步一行：</p>
+    <div class="table-wrap" data-lang="en">
+      <table>
+        <tr><th>Input value</th><th>Output estimate</th><th>Slope there</th><th>Change over the step</th></tr>
+        <tr><td>$1$</td><td>$3$</td><td>$2(1) - 3 = -1$</td><td>$-1 \cdot 0.5 = -0.5$</td></tr>
+        <tr><td>$1.5$</td><td>$2.5$</td><td>$2(1.5) - 2.5 = 0.5$</td><td>$0.5 \cdot 0.5 = 0.25$</td></tr>
+        <tr><td>$2$</td><td>$2.75$</td><td colspan="2">End of the interval: $y(2) \approx 2.75$</td></tr>
+      </table>
+    </div>
+    <div class="table-wrap" data-lang="zh">
+      <table>
+        <tr><th>自变量取值</th><th>函数估计值</th><th>该点斜率</th><th>本步变化量</th></tr>
+        <tr><td>$1$</td><td>$3$</td><td>$2(1) - 3 = -1$</td><td>$-1 \cdot 0.5 = -0.5$</td></tr>
+        <tr><td>$1.5$</td><td>$2.5$</td><td>$2(1.5) - 2.5 = 0.5$</td><td>$0.5 \cdot 0.5 = 0.25$</td></tr>
+        <tr><td>$2$</td><td>$2.75$</td><td colspan="2">区间终点：$y(2) \approx 2.75$</td></tr>
+      </table>
+    </div>
     <div class="example-result">
       <strong data-lang="en">Why this works</strong>
       <strong data-lang="zh">为什么可行</strong>
@@ -1767,6 +1886,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <details class="sg-q">
       <summary><span data-lang="en">For $\frac{dy}{dx} = x^2 - y$ with $y(0) = 2$, use one Euler step with $\Delta x = 0.1$ to approximate $y(0.1)$, and decide whether it is too high or too low.</span><span data-lang="zh">对 $\frac{dy}{dx} = x^2 - y$，$y(0) = 2$，用一步步长 $\Delta x = 0.1$ 的欧拉方法近似 $y(0.1)$，并判断偏高还是偏低。</span></summary>
       <div class="sg-a"><p data-lang="en">The slope at $(0, 2)$ is $0 - 2 = -2$, so $y(0.1) \approx 2 + (-2)(0.1) = 1.8$. $\frac{d^2y}{dx^2} = 2x - \frac{dy}{dx} = 0 - (-2) = 2 &gt; 0$, so the curve is concave up near $x = 0$ and $1.8$ is an underestimate.</p><p data-lang="zh">在 $(0, 2)$ 处斜率为 $0 - 2 = -2$，所以 $y(0.1) \approx 2 + (-2)(0.1) = 1.8$。$\frac{d^2y}{dx^2} = 2x - \frac{dy}{dx} = 0 - (-2) = 2 &gt; 0$，曲线在 $x = 0$ 附近上凹，所以 $1.8$ 是低估。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why one step of Euler's method is a tangent-line approximation.</span><span data-lang="zh">解释为什么欧拉方法的一步就是一次切线近似。</span></summary>
+      <div class="sg-a"><p data-lang="en">From $(x_n, y_n)$ the step moves $\Delta x$ along a line of slope $f(x_n, y_n)$, which is the slope the differential equation gives the solution curve through that point. That line is the curve's tangent line there, so $y_{n+1} = y_n + f(x_n, y_n)\,\Delta x$ is the tangent line's value at $x_{n+1}$: a local linear approximation.</p><p data-lang="zh">从 $(x_n, y_n)$ 出发，这一步沿斜率为 $f(x_n, y_n)$ 的直线前进 $\Delta x$，而这个斜率正是微分方程给经过该点的解曲线的斜率。这条直线就是曲线在该点的切线，所以 $y_{n+1} = y_n + f(x_n, y_n)\,\Delta x$ 是切线在 $x_{n+1}$ 处的值：一次局部线性近似。</p></div>
     </details>
   </div>
 </section>
@@ -1799,12 +1922,19 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <figure class="dr-fig" id="fig-calc7-separation-procedure">
 <style>
   #fig-calc7-separation-procedure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc7-separation-procedure .dr-fig-dark { display: none; }
+  #fig-calc7-separation-procedure .dr-fig-dark, #fig-calc7-separation-procedure .dr-fig-light-zh, #fig-calc7-separation-procedure .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc7-separation-procedure .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc7-separation-procedure .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc7-separation-procedure .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc7-separation-procedure .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-separation-procedure .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-separation-procedure .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-separation-procedure .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_7_Differential_Equations/calc7-separation-procedure_light.png" alt="Flowchart of separation of variables: separate, integrate both sides, combine the constant, then solve for the explicit solution if required. / 分离变量法的流程图：分离变量、两边积分、合并常数、必要时解出显式解。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_7_Differential_Equations/calc7-separation-procedure_dark.png" alt="Flowchart of separation of variables: separate, integrate both sides, combine the constant, then solve for the explicit solution if required. / 分离变量法的流程图：分离变量、两边积分、合并常数、必要时解出显式解。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_7_Differential_Equations/calc7-separation-procedure_light_zh.png" alt="Flowchart of separation of variables: separate, integrate both sides, combine the constant, then solve for the explicit solution if required. / 分离变量法的流程图：分离变量、两边积分、合并常数、必要时解出显式解。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_7_Differential_Equations/calc7-separation-procedure_dark_zh.png" alt="Flowchart of separation of variables: separate, integrate both sides, combine the constant, then solve for the explicit solution if required. / 分离变量法的流程图：分离变量、两边积分、合并常数、必要时解出显式解。">
 <figcaption><span data-lang="en">Flowchart of separation of variables: separate, integrate both sides, combine the constant, then solve for the explicit solution if required.</span><span data-lang="zh">分离变量法的流程图：分离变量、两边积分、合并常数、必要时解出显式解。</span></figcaption>
 </figure>
 
@@ -1818,6 +1948,27 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </ol>
 
   <div class="math-block">$$\frac{dy}{dx} = g(x) \cdot h(y) \implies \int \frac{1}{h(y)}\, dy = \int g(x)\, dx + C$$</div>
+
+  <h3><span data-lang="en">Why Separation Works</span><span data-lang="zh">分离变量法为什么成立</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the chain rule run backwards</span><span data-lang="zh">第一性原理：倒过来用链式法则</span></div>
+    <p data-lang="en">Writing $\frac{1}{h(y)}\,dy = g(x)\,dx$ looks like splitting a fraction, but the step is really the chain rule used in reverse. Work where $h(y) \neq 0$.</p>
+    <p data-lang="zh">写成 $\frac{1}{h(y)}\,dy = g(x)\,dx$ 看起来像是把分式拆开，其实这一步是把链式法则（<code>chain rule</code>）倒过来用。下面只在 $h(y) \neq 0$ 处讨论。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>Let $y(x)$ be a solution, so $\frac{1}{h(y)}\cdot\frac{dy}{dx} = g(x)$ on an interval.</li>
+      <li>Let $H$ be an antiderivative of $\frac{1}{h}$ and $G$ an antiderivative of $g$.</li>
+      <li>By the chain rule, $\frac{d}{dx}\bigl[H(y(x))\bigr] = H'(y)\cdot\frac{dy}{dx} = \frac{1}{h(y)}\cdot\frac{dy}{dx} = g(x) = G'(x)$.</li>
+      <li>Two functions with the same derivative on an interval differ by a constant (a consequence of the Mean Value Theorem, Unit 5). So $H(y) = G(x) + C$, which is exactly $\int \frac{1}{h(y)}\,dy = \int g(x)\,dx + C$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>设 $y(x)$ 是一个解，则在某区间上 $\frac{1}{h(y)}\cdot\frac{dy}{dx} = g(x)$。</li>
+      <li>设 $H$ 是 $\frac{1}{h}$ 的一个原函数，$G$ 是 $g$ 的一个原函数。</li>
+      <li>由链式法则，$\frac{d}{dx}\bigl[H(y(x))\bigr] = H'(y)\cdot\frac{dy}{dx} = \frac{1}{h(y)}\cdot\frac{dy}{dx} = g(x) = G'(x)$。</li>
+      <li>在一个区间上导数相同的两个函数只差一个常数（中值定理的推论，第 5 单元）。所以 $H(y) = G(x) + C$，这正是 $\int \frac{1}{h(y)}\,dy = \int g(x)\,dx + C$。</li>
+    </ol>
+    <p data-lang="en">So one $+C$ is enough: the constants from the two antiderivatives combine into one. Dividing by $h(y)$ needs $h(y) \neq 0$. A value $c$ with $h(c) = 0$ gives the constant solution $y = c$, which has to be checked separately.</p>
+    <p data-lang="zh">所以只需一个 $+C$：两个原函数的常数合并成一个。除以 $h(y)$ 需要 $h(y) \neq 0$。若某个值 $c$ 使 $h(c) = 0$，它给出常数解 $y = c$，必须单独检验。</p>
+  </div>
 
   <div class="concept-box red">
     <strong data-lang="en">Critical Warning</strong>
@@ -1882,8 +2033,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </details>
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Separate completely before integrating. If an $x$ term and a $y$ term are added, as in $\frac{dy}{dx} = x + y$, the equation is not separable and a separation attempt is wrong from the first line. Write $+C$ on the same line as the integration, and if you divide by an expression in $y$, check whether setting it to zero gives a constant solution you divided away.</p>
-    <p data-lang="zh">积分前要把变量彻底分离。若 $x$ 项与 $y$ 项相加，如 $\frac{dy}{dx} = x + y$，方程不可分离，硬做分离从第一行起就是错的。积分的同一行就写上 $+C$；若除以了含 $y$ 的式子，要检查令它为零是否给出一个被除掉的常数解。</p>
+    <p data-lang="en">Separate completely before integrating. If an $x$ term and a $y$ term are added, as in $\frac{dy}{dx} = x + y$, the equation is not separable and a separation attempt is wrong from the first line.</p>
+    <p data-lang="zh">积分前要把变量彻底分离。若 $x$ 项与 $y$ 项相加，如 $\frac{dy}{dx} = x + y$，方程不可分离，硬做分离从第一行起就是错的。</p>
+    <p data-lang="en">Write $+C$ on the same line as the integration, and if you divide by an expression in $y$, check whether setting it to zero gives a constant solution you divided away.</p>
+    <p data-lang="zh">积分的同一行就写上 $+C$；若除以了含 $y$ 的式子，要检查令它为零是否给出一个被除掉的常数解。</p>
   </div>
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
@@ -2074,6 +2227,27 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <p data-lang="zh">通过代回验证解的正确性：若 $y = y_0 e^{kt}$，则 $\frac{dy}{dt} = ky_0 e^{kt} = ky$。 ✓</p>
   </div>
 
+  <h3><span data-lang="en">Why No Other Solution Exists</span><span data-lang="zh">为什么没有其他解</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: every solution is exponential</span><span data-lang="zh">第一性原理：每个解都是指数函数</span></div>
+    <p data-lang="en">Separation of variables divides by $y$, so on its own it says nothing about a solution that equals $0$ at some time. A short argument covers every case.</p>
+    <p data-lang="zh">分离变量法要除以 $y$，所以它本身无法说明在某一时刻等于 $0$ 的解。下面这个简短的论证涵盖所有情形。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>Let $y(t)$ be any solution of $\frac{dy}{dt} = ky$ on an interval, and set $z(t) = y(t)\,e^{-kt}$.</li>
+      <li>By the product rule, $z'(t) = y'(t)\,e^{-kt} - k\,y(t)\,e^{-kt} = \bigl(y' - ky\bigr)e^{-kt} = 0$.</li>
+      <li>A function whose derivative is $0$ on an interval is constant (Mean Value Theorem), so $z(t) = C$ and $y = Ce^{kt}$.</li>
+      <li>At $t = 0$: $C = y(0) = y_0$, so $y = y_0e^{kt}$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>设 $y(t)$ 是 $\frac{dy}{dt} = ky$ 在某区间上的任意一个解，令 $z(t) = y(t)\,e^{-kt}$。</li>
+      <li>由乘积法则，$z'(t) = y'(t)\,e^{-kt} - k\,y(t)\,e^{-kt} = \bigl(y' - ky\bigr)e^{-kt} = 0$。</li>
+      <li>在一个区间上导数为 $0$ 的函数是常数（中值定理），所以 $z(t) = C$，$y = Ce^{kt}$。</li>
+      <li>令 $t = 0$：$C = y(0) = y_0$，所以 $y = y_0e^{kt}$。</li>
+    </ol>
+    <p data-lang="en">So $y = y_0e^{kt}$ is the only solution through $(0, y_0)$. This includes $y_0 = 0$, which gives the equilibrium solution $y = 0$, and it shows that a solution that starts positive stays positive.</p>
+    <p data-lang="zh">所以 $y = y_0e^{kt}$ 是经过 $(0, y_0)$ 的唯一解。这也包括 $y_0 = 0$ 的情形，它给出平衡解 $y = 0$；同时说明初值为正的解始终为正。</p>
+  </div>
+
   <details class="sg-we" open><summary><span data-lang="en">Worked Example: Bacteria Growth</span><span data-lang="zh">例题：细菌增长</span></summary>
   <div class="concept-box purple">
     <p data-lang="en">A bacteria culture grows at a rate proportional to its size. There are $500$ bacteria at $t = 0$ hours and $1500$ at $t = 2$ hours. Find $k$ and predict the population at $t = 5$ hours.</p>
@@ -2083,7 +2257,9 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     $$500e^{2k} = 1500 \;\Rightarrow\; e^{2k} = 3 \;\Rightarrow\; k = \tfrac{1}{2}\ln 3 \approx 0.5493.$$
     <p data-lang="en"><strong>Predict at $t=5$:</strong></p>
     <p data-lang="zh"><strong>预测 $t=5$ 时：</strong></p>
-    $$y(5) = 500e^{5(0.5493)} \approx 500 e^{2.747} \approx 7794 \text{ bacteria.}$$
+    $$y(5) = 500e^{5k} = 500 \cdot 3^{5/2} \approx 7794$$
+    <p data-lang="en">About $7794$ bacteria. Keeping $k$ exact avoids rounding error: $e^{5k} = \left(e^{2k}\right)^{5/2} = 3^{5/2}$.</p>
+    <p data-lang="zh">约 $7794$ 个细菌。保留 $k$ 的精确值可以避免舍入误差：$e^{5k} = \left(e^{2k}\right)^{5/2} = 3^{5/2}$。</p>
   </div>
   </details>
 
@@ -2137,17 +2313,24 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- ===== TOPIC 7.9 ===== -->
 <section class="topic" id="s7-9">
   <p class="section-label">Topic 7.9 <span class="bc-tag">BC Only</span></p>
-  <h2><span data-lang="en">Logistic Models with Differential Equations (BC)</span><span data-lang="zh">基于微分方程的逻辑斯蒂模型（<code>logistic model</code>）（BC）</span></h2>
+  <h2><span data-lang="en">Logistic Models with Differential Equations (BC only)</span><span data-lang="zh">基于微分方程的逻辑斯蒂模型（<code>logistic model</code>）（仅 BC）</span></h2>
 <!-- dingrui:fig calc7-logistic-curve -->
 <figure class="dr-fig" id="fig-calc7-logistic-curve">
 <style>
   #fig-calc7-logistic-curve img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc7-logistic-curve .dr-fig-dark { display: none; }
+  #fig-calc7-logistic-curve .dr-fig-dark, #fig-calc7-logistic-curve .dr-fig-light-zh, #fig-calc7-logistic-curve .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc7-logistic-curve .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc7-logistic-curve .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc7-logistic-curve .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc7-logistic-curve .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-logistic-curve .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-logistic-curve .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc7-logistic-curve .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_7_Differential_Equations/calc7-logistic-curve_light.png" alt="The logistic solution curve: exponential-like growth at small population, an inflection point at half the carrying capacity, and levelling off at the carrying capacity. / Logistic 解曲线：种群较小时近似指数增长，在环境容纳量一半处出现拐点，最终趋于容纳量。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_7_Differential_Equations/calc7-logistic-curve_dark.png" alt="The logistic solution curve: exponential-like growth at small population, an inflection point at half the carrying capacity, and levelling off at the carrying capacity. / Logistic 解曲线：种群较小时近似指数增长，在环境容纳量一半处出现拐点，最终趋于容纳量。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_7_Differential_Equations/calc7-logistic-curve_light_zh.png" alt="The logistic solution curve: exponential-like growth at small population, an inflection point at half the carrying capacity, and levelling off at the carrying capacity. / Logistic 解曲线：种群较小时近似指数增长，在环境容纳量一半处出现拐点，最终趋于容纳量。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_7_Differential_Equations/calc7-logistic-curve_dark_zh.png" alt="The logistic solution curve: exponential-like growth at small population, an inflection point at half the carrying capacity, and levelling off at the carrying capacity. / Logistic 解曲线：种群较小时近似指数增长，在环境容纳量一半处出现拐点，最终趋于容纳量。">
 <figcaption><span data-lang="en">The logistic solution curve: exponential-like growth at small population, an inflection point at half the carrying capacity, and levelling off at the carrying capacity.</span><span data-lang="zh">Logistic 解曲线：种群较小时近似指数增长，在环境容纳量一半处出现拐点，最终趋于容纳量。</span></figcaption>
 </figure>
 
@@ -2169,18 +2352,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   <p data-lang="en">where $a$ is the carrying capacity.</p>
   <p data-lang="zh">其中 $a$ 即为环境容量。</p>
 
-  <p data-lang="en"><strong>FUN-7.H.2:</strong> The logistic differential equation and initial conditions can be interpreted without solving the differential equation.</p>
-  <p data-lang="zh"><strong>FUN-7.H.2：</strong> 不必真正求解逻辑斯蒂微分方程，仅凭方程本身和初始条件即可作出解释。</p>
-  <p data-lang="en"><strong>FUN-7.H.3:</strong> The limiting value (carrying capacity) of a logistic differential equation as $t \to \infty$ can be determined using the logistic growth model and initial conditions.</p>
-  <p data-lang="zh"><strong>FUN-7.H.3：</strong> 逻辑斯蒂微分方程在 $t \to \infty$ 时的极限值（即环境容量），可以直接由模型和初始条件确定。</p>
-  <p data-lang="en"><strong>FUN-7.H.4:</strong> The value of the dependent variable at the point when it is changing fastest can be determined using the logistic growth model and initial conditions.</p>
-  <p data-lang="zh"><strong>FUN-7.H.4：</strong> 因变量在变化最快时刻所取的值，可以直接由模型和初始条件确定。</p>
+  <p data-lang="en"><strong>FUN-7.H.2 (BC only):</strong> The logistic differential equation and initial conditions can be interpreted without solving the differential equation.</p>
+  <p data-lang="zh"><strong>FUN-7.H.2（仅 BC）：</strong> 不必真正求解逻辑斯蒂微分方程，仅凭方程本身和初始条件即可作出解释。</p>
+  <p data-lang="en"><strong>FUN-7.H.3 (BC only):</strong> The limiting value (carrying capacity) of a logistic differential equation as $t \to \infty$ can be determined using the logistic growth model and initial conditions.</p>
+  <p data-lang="zh"><strong>FUN-7.H.3（仅 BC）：</strong> 逻辑斯蒂微分方程在 $t \to \infty$ 时的极限值（即环境容量），可以直接由模型和初始条件确定。</p>
+  <p data-lang="en"><strong>FUN-7.H.4 (BC only):</strong> The value of the dependent variable at the point when it is changing fastest can be determined using the logistic growth model and initial conditions.</p>
+  <p data-lang="zh"><strong>FUN-7.H.4（仅 BC）：</strong> 因变量在变化最快时刻所取的值，可以直接由模型和初始条件确定。</p>
 
   <div class="concept-box purple">
     <strong data-lang="en">Important Properties of the Logistic Model</strong>
     <strong data-lang="zh">逻辑斯蒂模型的重要性质</strong>
-    <p data-lang="en">For $\frac{dy}{dt} = ky(a - y)$: the carrying capacity is $a$; the population grows fastest when $y = \frac{a}{2}$; the graph of $y(t)$ has an inflection point at $y = \frac{a}{2}$; and the solution curve is sigmoidal (S-shaped).</p>
-    <p data-lang="zh">对 $\frac{dy}{dt} = ky(a - y)$：环境容量为 $a$；种群在 $y = \frac{a}{2}$ 时增长最快；$y(t)$ 的图像在 $y = \frac{a}{2}$ 处有一个拐点；解曲线呈 S 形（sigmoid）。</p>
+    <p data-lang="en">For $\frac{dy}{dt} = ky(a - y)$ with $k &gt; 0$: the carrying capacity is $a$; the population grows fastest when $y = \frac{a}{2}$; and a solution that starts with $0 &lt; y_0 &lt; \frac{a}{2}$ has an inflection point at $y = \frac{a}{2}$, so its graph is sigmoidal (S-shaped).</p>
+    <p data-lang="zh">对 $\frac{dy}{dt} = ky(a - y)$（$k &gt; 0$）：环境容量为 $a$；种群在 $y = \frac{a}{2}$ 时增长最快；初值满足 $0 &lt; y_0 &lt; \frac{a}{2}$ 的解在 $y = \frac{a}{2}$ 处有一个拐点，所以其图像呈 S 形（<code>sigmoid</code>）。</p>
+  </div>
+
+  <h3><span data-lang="en">Where the Logistic Model Came From</span><span data-lang="zh">逻辑斯蒂模型的由来</span></h3>
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: Verhulst and population growth</span><span data-lang="zh">历史：韦吕勒与人口增长</span></div>
+    <p data-lang="en">According to the MacTutor History of Mathematics archive, the Belgian statistician Pierre François Verhulst (1804 to 1849) proposed the equation now known as the logistic equation in his 1838 paper <em>Notice sur la loi que la population suit dans son accroissement</em>. He named its solution the "logistic function"; MacTutor notes that it is unclear why he chose that name.</p>
+    <p data-lang="zh">据 <code>MacTutor</code> 数学史档案，比利时统计学家韦吕勒（<code>Pierre François Verhulst</code>，1804 年至 1849 年）在 1838 年的论文 <code>Notice sur la loi que la population suit dans son accroissement</code> 中提出了今天称为逻辑斯蒂方程（<code>logistic equation</code>）的方程。他把方程的解命名为"逻辑斯蒂函数"（<code>logistic function</code>）；<code>MacTutor</code> 指出，他为何取这个名字并不清楚。</p>
+    <p data-lang="en">MacTutor reports that, based on his theory, Verhulst predicted an upper limit of 9,400,000 for the population of Belgium: in the language of this topic, a carrying capacity. It also reports that his equation was ignored for many years, until the work of Raymond Pearl and Lowell Reed in 1920.</p>
+    <p data-lang="zh">据 <code>MacTutor</code> 记载，韦吕勒根据他的理论预测比利时人口的上限为 940 万：用本主题的语言说，就是环境容量。该档案还说，他的方程多年无人问津，直到 1920 年雷蒙德·珀尔（<code>Raymond Pearl</code>）与洛厄尔·里德（<code>Lowell Reed</code>）的工作。</p>
+    <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Verhulst/" target="_blank" rel="noopener"><span data-lang="en">MacTutor: Pierre François Verhulst</span><span data-lang="zh"><code>MacTutor</code>：韦吕勒传记</span></a></p>
   </div>
 
   <figure class="sg-fig" role="group">
@@ -2247,9 +2440,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </div>
     </details>
 
-  <details style="margin-top: 18px;">
-    <summary><strong><span data-lang="en">Derivation: Why the Inflection Lies at $y = a/2$</span><span data-lang="zh">推导：为什么拐点恰好在 $y = a/2$</span></strong></summary>
-    <div class="detail-body">
+  <h3><span data-lang="en">Why the Inflection Is at Half the Carrying Capacity</span><span data-lang="zh">为什么拐点在环境容量的一半处</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: inflection and fastest growth</span><span data-lang="zh">第一性原理：拐点与最快增长</span></div>
+    <div>
       <p data-lang="en">The "growth fastest at $a/2$" claim is not a coincidence: it falls out of computing $\dfrac{d^{2}y}{dt^{2}}$ for the logistic ODE and reading off where it changes sign.</p>
       <p data-lang="zh">"在 $a/2$ 处增长最快"并不是巧合：只要对逻辑斯蒂常微分方程（<code>ODE</code>）算出 $\dfrac{d^{2}y}{dt^{2}}$，再看它在哪里变号，结论自然就出来了。</p>
       <div class="worked-solution">
@@ -2267,8 +2461,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         <p data-lang="en"><strong>Step 3: Substitute the original $\dfrac{dy}{dt}$ back in</strong> to get $\dfrac{d^{2}y}{dt^{2}}$ purely as a function of $y$:</p>
         <p data-lang="zh"><strong>第 3 步：把原方程中的 $\dfrac{dy}{dt}$ 代回去</strong>，使 $\dfrac{d^{2}y}{dt^{2}}$ 变成纯粹关于 $y$ 的函数：</p>
         $$\frac{d^{2}y}{dt^{2}} \;=\; k\,\bigl[\,k\,y\,(a-y)\,\bigr]\,(a - 2y) \;=\; k^{2}\,y\,(a-y)\,(a-2y).$$
-        <p data-lang="en"><strong>Step 4: Sign analysis</strong> for $0 &lt; y &lt; a$ (the only physically meaningful range for a population). Throughout this range $y &gt; 0$ and $a - y &gt; 0$, so the sign of $\dfrac{d^{2}y}{dt^{2}}$ is governed entirely by $(a - 2y)$:</p>
-        <p data-lang="zh"><strong>第 4 步：符号分析。</strong> 在 $0 &lt; y &lt; a$ 范围内（这是种群唯一有物理意义的范围），$y &gt; 0$ 且 $a - y &gt; 0$，因此 $\dfrac{d^{2}y}{dt^{2}}$ 的符号完全由 $(a - 2y)$ 决定：</p>
+        <p data-lang="en"><strong>Step 4: Sign analysis</strong> for $0 &lt; y &lt; a$ (a solution that starts between $0$ and $a$ stays there, because it cannot cross the equilibrium solutions $y = 0$ and $y = a$). Throughout this range $y &gt; 0$ and $a - y &gt; 0$, so the sign of $\dfrac{d^{2}y}{dt^{2}}$ is governed entirely by $(a - 2y)$:</p>
+        <p data-lang="zh"><strong>第 4 步：符号分析。</strong> 在 $0 &lt; y &lt; a$ 范围内（初值在 $0$ 与 $a$ 之间的解会一直留在这里，因为它不能穿过平衡解 $y = 0$ 与 $y = a$），$y &gt; 0$ 且 $a - y &gt; 0$，因此 $\dfrac{d^{2}y}{dt^{2}}$ 的符号完全由 $(a - 2y)$ 决定：</p>
         <ul style="margin-left:18px; margin-top:4px;" data-lang="en">
           <li>If $y &lt; a/2$: $a - 2y &gt; 0$ → $\dfrac{d^{2}y}{dt^{2}} &gt; 0$ → <strong>concave up</strong>, growth accelerating.</li>
           <li>If $y = a/2$: $a - 2y = 0$ → $\dfrac{d^{2}y}{dt^{2}} = 0$ and changes sign → <strong>inflection point</strong>.</li>
@@ -2279,19 +2473,22 @@ body.lang-zh [data-lang="en"] { display: none !important; }
           <li>若 $y = a/2$：$a - 2y = 0$ → $\dfrac{d^{2}y}{dt^{2}} = 0$ 且变号 → <strong>拐点</strong>。</li>
           <li>若 $y &gt; a/2$：$a - 2y &lt; 0$ → $\dfrac{d^{2}y}{dt^{2}} &lt; 0$ → <strong>向下凹</strong>，增长减速。</li>
         </ul>
-        <p style="margin-top:8px;" data-lang="en"><strong>Conclusion:</strong> the unique inflection point of the logistic curve sits exactly at $y = a/2$, half the carrying capacity. The same $y = a/2$ is also where $\dfrac{dy}{dt}$ is maximized, making it the moment of fastest growth. $\;\Box$</p>
-        <p style="margin-top:8px;" data-lang="zh"><strong>结论：</strong> 逻辑斯蒂曲线的唯一拐点恰好位于 $y = a/2$，即环境容量的一半。同一处 $y = a/2$ 也是 $\dfrac{dy}{dt}$ 取最大值的点，因此是增长最快的时刻。 $\;\Box$</p>
+        <p style="margin-top:8px;" data-lang="en"><strong>Conclusion:</strong> a solution has an inflection point for $t &gt; 0$ only if $0 &lt; y_0 &lt; a/2$, and when it has one, it sits exactly at $y = a/2$, half the carrying capacity. The same $y = a/2$ is also where $\dfrac{dy}{dt}$ is maximized, making it the moment of fastest growth. $\;\Box$</p>
+        <p style="margin-top:8px;" data-lang="zh"><strong>结论：</strong> 只有当 $0 &lt; y_0 &lt; a/2$ 时，解在 $t &gt; 0$ 范围内才有拐点；若有拐点，它恰好位于 $y = a/2$，即环境容量的一半。同一处 $y = a/2$ 也是 $\dfrac{dy}{dt}$ 取最大值的点，因此是增长最快的时刻。 $\;\Box$</p>
       </div>
+      <h4><span data-lang="en">How Inflection and Fastest Growth Connect</span><span data-lang="zh">拐点与最快增长的联系</span></h4>
       <div class="concept-box green"><strong data-lang="en">Why the two coincide.</strong><strong data-lang="zh">两者为何重合。</strong>
-        <p style="margin-top:6px;" data-lang="en">$\dfrac{d^{2}y}{dt^{2}} = 0$ is exactly the condition that $\dfrac{dy}{dt}$ stops increasing and starts decreasing, that is, the maximum of $\dfrac{dy}{dt}$. So the inflection point of $y(t)$ <em>is</em> the moment of fastest growth, and both occur at the same value of $y$.</p>
-        <p style="margin-top:6px;" data-lang="zh">$\dfrac{d^{2}y}{dt^{2}} = 0$ 正是 $\dfrac{dy}{dt}$ 由增到减的临界条件，也就是 $\dfrac{dy}{dt}$ 的极大值点。所以 $y(t)$ 的拐点<em>正是</em>增长最快的时刻，二者都发生在同一 $y$ 值处。</p>
+        <p style="margin-top:6px;" data-lang="en">At $y = a/2$, $\dfrac{d^{2}y}{dt^{2}}$ changes from positive to negative, so $\dfrac{dy}{dt}$ stops increasing and starts decreasing there: that is the maximum of $\dfrac{dy}{dt}$. So the inflection point of $y(t)$ <em>is</em> the moment of fastest growth, and both occur at the same value of $y$.</p>
+        <p style="margin-top:6px;" data-lang="zh">在 $y = a/2$ 处，$\dfrac{d^{2}y}{dt^{2}}$ 由正变负，所以 $\dfrac{dy}{dt}$ 在这里由增转减：这正是 $\dfrac{dy}{dt}$ 的最大值。所以 $y(t)$ 的拐点<em>正是</em>增长最快的时刻，二者都发生在同一 $y$ 值处。</p>
       </div>
       <div class="concept-box orange"><strong data-lang="en">Aliases for the formula.</strong><strong data-lang="zh">公式的等价形式。</strong>
         <p style="margin-top:6px;" data-lang="en">If your textbook writes the logistic in the alternative form $\dfrac{dy}{dt} = k\,y\!\left(1 - \dfrac{y}{K}\right)$ with carrying capacity $K$, the same derivation gives $\dfrac{d^{2}y}{dt^{2}} = k^{2}\,y\!\left(1 - \dfrac{y}{K}\right)\!\left(1 - \dfrac{2y}{K}\right)$, with inflection at $y = K/2$.</p>
         <p style="margin-top:6px;" data-lang="zh">如果你的教材把逻辑斯蒂方程写成等价形式 $\dfrac{dy}{dt} = k\,y\!\left(1 - \dfrac{y}{K}\right)$（其中 $K$ 为环境容量），同样的推导可得 $\dfrac{d^{2}y}{dt^{2}} = k^{2}\,y\!\left(1 - \dfrac{y}{K}\right)\!\left(1 - \dfrac{2y}{K}\right)$，拐点位于 $y = K/2$。</p>
       </div>
+      <p data-lang="en">A quicker check of the fastest-growth claim: as a function of $y$, the rate $ky(a - y)$ with $k &gt; 0$ is a downward-opening parabola with zeros $0$ and $a$, so its maximum is at the vertex $y = \frac{a}{2}$, where the rate equals $\frac{ka^2}{4}$.</p>
+      <p data-lang="zh">对"增长最快"结论的一个更快的检验：把变化率 $ky(a - y)$（$k &gt; 0$）看作 $y$ 的函数，它是开口向下、零点为 $0$ 与 $a$ 的抛物线，所以最大值在顶点 $y = \frac{a}{2}$ 处，此时变化率为 $\frac{ka^2}{4}$。</p>
     </div>
-  </details>
+  </div>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
@@ -2351,7 +2548,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </div>
 
   <div class="interactive-shell">
-    <h3><span data-lang="en">Logistic Growth vs. Carrying Capacity</span><span data-lang="zh">逻辑斯蒂增长与环境容量</span></h3>
+    <h3><span data-lang="en">Logistic Growth vs. Carrying Capacity (BC only)</span><span data-lang="zh">逻辑斯蒂增长与环境容量（仅 BC）</span></h3>
     <p class="interactive-subtitle" data-lang="en">The axes stay fixed so you can focus on shape. Adjust the growth rate and carrying capacity to see what changes and what does not.</p>
     <p class="interactive-subtitle" data-lang="zh">坐标轴保持不变，帮助你专注于曲线形状。调节增长率与环境容量，观察哪些会变、哪些不变。</p>
     <div class="interactive-grid">
@@ -2411,12 +2608,48 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <p data-lang="zh">看到 $\frac{dy}{dt} = ky$ 立刻识别，并直接给出解 $y = y_0 e^{kt}$。BC 学生还要把 $\frac{dy}{dt} = ky(a - y)$ 识别为逻辑斯蒂模型。这些标准形式可以直接使用或解释，无需每次重新推导。</p>
   </div>
 
+  <h3><span data-lang="en">Comparing the Unit's Models</span><span data-lang="zh">本单元模型对比</span></h3>
+  <p data-lang="en">Each model starts from a statement about a rate. The equilibrium is where the rate is zero, and the sign of the rate on each side of it fixes the long-run behaviour.</p>
+  <p data-lang="zh">每个模型都从关于变化率的一句陈述出发。变化率为零之处是平衡解，平衡解两侧变化率的符号决定了长期行为。</p>
+  <div class="table-wrap" data-lang="en">
+    <table>
+      <tr><th>Model</th><th>Differential equation</th><th>Solution</th><th>Equilibrium and long run</th></tr>
+      <tr><td>Exponential growth, $k &gt; 0$</td><td>$\frac{dy}{dt} = ky$</td><td>$y = y_0e^{kt}$</td><td>Equilibrium $y = 0$; if $y_0 &gt; 0$, $y$ grows without bound</td></tr>
+      <tr><td>Exponential decay, $k &lt; 0$</td><td>$\frac{dy}{dt} = ky$</td><td>$y = y_0e^{kt}$</td><td>Equilibrium $y = 0$; $y \to 0$</td></tr>
+      <tr><td>Newton's law of cooling, $k &lt; 0$</td><td>$\frac{dy}{dt} = k(y - A)$</td><td>$y = A + (y_0 - A)e^{kt}$</td><td>Equilibrium $y = A$, the surrounding temperature; $y \to A$</td></tr>
+      <tr><td>Logistic (BC only), $k &gt; 0$</td><td>$\frac{dy}{dt} = ky(a - y)$</td><td>Not needed: read the behaviour from the equation</td><td>Equilibria $y = 0$ and $y = a$; if $y_0 &gt; 0$, $y \to a$</td></tr>
+    </table>
+  </div>
+  <div class="table-wrap" data-lang="zh">
+    <table>
+      <tr><th>模型</th><th>微分方程</th><th>解</th><th>平衡解与长期行为</th></tr>
+      <tr><td>指数增长，$k &gt; 0$</td><td>$\frac{dy}{dt} = ky$</td><td>$y = y_0e^{kt}$</td><td>平衡解 $y = 0$；若 $y_0 &gt; 0$，$y$ 无界增长</td></tr>
+      <tr><td>指数衰减，$k &lt; 0$</td><td>$\frac{dy}{dt} = ky$</td><td>$y = y_0e^{kt}$</td><td>平衡解 $y = 0$；$y \to 0$</td></tr>
+      <tr><td>牛顿冷却定律，$k &lt; 0$</td><td>$\frac{dy}{dt} = k(y - A)$</td><td>$y = A + (y_0 - A)e^{kt}$</td><td>平衡解 $y = A$，即环境温度；$y \to A$</td></tr>
+      <tr><td>逻辑斯蒂（仅 BC），$k &gt; 0$</td><td>$\frac{dy}{dt} = ky(a - y)$</td><td>不需要：直接由方程读出行为</td><td>平衡解 $y = 0$ 与 $y = a$；若 $y_0 &gt; 0$，$y \to a$</td></tr>
+    </table>
+  </div>
+  <p data-lang="en">Newton's law of cooling is the exponential model shifted by $A$: the difference $y - A$ satisfies $\frac{d}{dt}(y - A) = k(y - A)$, so $y - A = (y_0 - A)e^{kt}$. A potato in a hot oven (Topic 7.1) is the same model with $y_0 &lt; A$: it warms toward $A$. Topic 7.1 writes it as $\frac{dy}{dt} = k(A - y)$ with $k &gt; 0$, which is the same equation with the sign of $k$ flipped.</p>
+  <p data-lang="zh">牛顿冷却定律就是平移了 $A$ 的指数模型：差值 $y - A$ 满足 $\frac{d}{dt}(y - A) = k(y - A)$，所以 $y - A = (y_0 - A)e^{kt}$。烤箱里的土豆（主题 7.1）是同一个模型，只是 $y_0 &lt; A$：它升温并趋近 $A$。主题 7.1 把它写成 $\frac{dy}{dt} = k(A - y)$，其中 $k &gt; 0$，这与上式是同一个方程，只是把 $k$ 的符号反过来。</p>
+
   <div class="concept-box purple">
     <strong data-lang="en">Differential Equations Give Derivative Information</strong>
     <strong data-lang="zh">微分方程提供的是导数信息</strong>
     <p data-lang="en">Remember: a differential equation tells you the derivative. You can use it directly to find slopes, rates of change, or to justify increasing/decreasing behavior without solving the entire equation.</p>
     <p data-lang="zh">记住：微分方程告诉你的是导数。可以直接用它求斜率、变化率，或者论证单调性，而不必先把方程解出来。</p>
   </div>
+
+  <h3><span data-lang="en">Further Reading</span><span data-lang="zh">延伸阅读</span></h3>
+  <ul class="sg-list" data-lang="en">
+    <li><a href="https://openstax.org/details/books/calculus-volume-2" target="_blank" rel="noopener">OpenStax Calculus Volume 2</a>: Chapter 4, <a href="https://openstax.org/books/calculus-volume-2/pages/4-introduction" target="_blank" rel="noopener">Introduction to Differential Equations</a>, covers this unit, including <a href="https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods" target="_blank" rel="noopener">direction fields and numerical methods</a>, <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations" target="_blank" rel="noopener">separable equations</a> and, for BC, <a href="https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation" target="_blank" rel="noopener">the logistic equation</a>.</li>
+    <li>Paul's Online Math Notes (Lamar University): <a href="https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx" target="_blank" rel="noopener">Separable Equations</a> and, for BC, <a href="https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx" target="_blank" rel="noopener">Euler's Method</a>, with more worked examples.</li>
+    <li><a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/" target="_blank" rel="noopener">MIT OpenCourseWare 18.03SC, Differential Equations</a>: a university course with lecture videos, notes and problem sets, for students who want to go beyond the AP course.</li>
+  </ul>
+  <ul class="sg-list" data-lang="zh">
+    <li><a href="https://openstax.org/details/books/calculus-volume-2" target="_blank" rel="noopener">OpenStax Calculus Volume 2</a>：第 4 章 <a href="https://openstax.org/books/calculus-volume-2/pages/4-introduction" target="_blank" rel="noopener">Introduction to Differential Equations</a> 覆盖本单元内容，包括<a href="https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods" target="_blank" rel="noopener">方向场与数值方法</a>、<a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations" target="_blank" rel="noopener">可分离变量方程</a>，以及 BC 内容<a href="https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation" target="_blank" rel="noopener">逻辑斯蒂方程</a>。</li>
+    <li>Paul's Online Math Notes（拉马尔大学）：<a href="https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx" target="_blank" rel="noopener">Separable Equations</a>，以及 BC 内容 <a href="https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx" target="_blank" rel="noopener">Euler's Method</a>，有更多例题。</li>
+    <li><a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/" target="_blank" rel="noopener">MIT OpenCourseWare 18.03SC, Differential Equations</a>：一门大学课程，含讲座视频、讲义与习题，适合想超越 AP 课程范围的同学。</li>
+  </ul>
 </section>
 
 <hr class="section-break">
@@ -2475,7 +2708,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 
   <div class="flashcard-grid">
     <div class="flashcard" onclick="this.classList.toggle('revealed')">
-      <div class="flashcard-q"><span data-lang="en">What is the Euler's method formula?</span><span data-lang="zh">欧拉方法的公式是什么？</span></div>
+      <div class="flashcard-q"><span data-lang="en">What is the Euler's method formula? (BC only)</span><span data-lang="zh">欧拉方法的公式是什么？（仅 BC）</span></div>
       <div class="flashcard-a">$$y_{n+1} = y_n + f(x_n, y_n)\,\Delta x$$ <span data-lang="en">(BC only)</span><span data-lang="zh">（仅 BC）</span></div>
       <span class="flashcard-hint"><span data-lang="en">tap to reveal</span><span data-lang="zh">点击查看</span></span>
     </div>
@@ -2487,8 +2720,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     </div>
 
     <div class="flashcard" onclick="this.classList.toggle('revealed')">
-      <div class="flashcard-q"><span data-lang="en">What is the logistic differential equation?</span><span data-lang="zh">逻辑斯蒂微分方程是什么？</span></div>
-      <div class="flashcard-a">$$\frac{dy}{dt} = ky(a - y)$$ <span data-lang="en">fastest growth at $y = a/2$ (BC)</span><span data-lang="zh">在 $y = a/2$ 处增长最快（BC）</span></div>
+      <div class="flashcard-q"><span data-lang="en">What is the logistic differential equation? (BC only)</span><span data-lang="zh">逻辑斯蒂微分方程是什么？（仅 BC）</span></div>
+      <div class="flashcard-a">$$\frac{dy}{dt} = ky(a - y)$$ <span data-lang="en">fastest growth at $y = a/2$ (BC only)</span><span data-lang="zh">在 $y = a/2$ 处增长最快（仅 BC）</span></div>
       <span class="flashcard-hint"><span data-lang="en">tap to reveal</span><span data-lang="zh">点击查看</span></span>
     </div>
   </div>
@@ -2503,6 +2736,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   <p data-lang="en">Test your understanding of the key concepts from Unit 7. Select the best answer for each question, then check your results.</p>
   <p data-lang="zh">检验你对第 7 单元核心概念的掌握。每题选出最佳答案后，再核对结果。</p>
 
+  <h3><span data-lang="en">Questions 1 to 3</span><span data-lang="zh">第 1 至 3 题</span></h3>
   <!-- Q1 -->
   <div class="quiz-question" data-correct="B">
     <div class="quiz-question-text"><span data-lang="en">1. Which of the following is a differential equation for the statement "the rate of change of $y$ with respect to $x$ is proportional to $y$"?</span><span data-lang="zh">1. 下列哪个微分方程对应"$y$ 关于 $x$ 的变化率与 $y$ 成正比"这一陈述？</span></div>
@@ -2545,6 +2779,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <button class="quiz-check-btn" disabled><span data-lang="en">Check Answer</span><span data-lang="zh">核对答案</span></button>
   </div>
 
+  <h3><span data-lang="en">Questions 4 to 6</span><span data-lang="zh">第 4 至 6 题</span></h3>
   <!-- Q4 -->
   <div class="quiz-question" data-correct="D">
     <div class="quiz-question-text"><span data-lang="en">4. What is the first step when solving $\frac{dy}{dx} = \frac{x^2}{y}$ by separation of variables?</span><span data-lang="zh">4. 用分离变量法求解 $\frac{dy}{dx} = \frac{x^2}{y}$，第一步应该做什么？</span></div>
@@ -2575,7 +2810,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 
   <!-- Q6 -->
   <div class="quiz-question" data-correct="C">
-    <div class="quiz-question-text"><span data-lang="en">6. For the logistic equation $\frac{dy}{dt} = 0.5y(100 - y)$, the population grows fastest when $y$ equals:</span><span data-lang="zh">6. 对逻辑斯蒂方程 $\frac{dy}{dt} = 0.5y(100 - y)$，种群增长最快时 $y$ 等于：</span></div>
+    <div class="quiz-question-text"><span data-lang="en">6. (BC only) For the logistic equation $\frac{dy}{dt} = 0.5y(100 - y)$, the population grows fastest when $y$ equals:</span><span data-lang="zh">6.（仅 BC）对逻辑斯蒂方程 $\frac{dy}{dt} = 0.5y(100 - y)$，种群增长最快时 $y$ 等于：</span></div>
     <div class="quiz-options">
       <div class="quiz-option" data-value="A"><span class="quiz-option-letter">A</span><span>$0$</span></div>
       <div class="quiz-option" data-value="B"><span class="quiz-option-letter">B</span><span>$100$</span></div>
@@ -2606,14 +2841,14 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Verify whether a given function is a solution of a DE</span><span data-lang="zh">验证给定函数是否为微分方程的解</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Sketch a slope field from a differential equation</span><span data-lang="zh">根据微分方程绘制斜率场</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Sketch an approximate solution curve on a slope field</span><span data-lang="zh">在斜率场上画出近似的解曲线</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply Euler's method for a specified step size (BC)</span><span data-lang="zh">按指定步长应用欧拉方法（BC）</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Determine whether Euler's method over- or underestimates (BC)</span><span data-lang="zh">判断欧拉方法是高估还是低估（BC）</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply Euler's method for a specified step size (BC only)</span><span data-lang="zh">按指定步长应用欧拉方法（仅 BC）</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Determine whether Euler's method over- or underestimates (BC only)</span><span data-lang="zh">判断欧拉方法是高估还是低估（仅 BC）</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Solve a separable differential equation</span><span data-lang="zh">求解可分离变量的微分方程</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Find a particular solution from an initial condition</span><span data-lang="zh">由初始条件求出特解</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Set up and solve exponential growth/decay models $\frac{dy}{dt} = ky$</span><span data-lang="zh">建立并求解指数增长／衰减模型 $\frac{dy}{dt} = ky$</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Interpret $k$, doubling time, and half-life in context</span><span data-lang="zh">结合情境解释 $k$、倍增时间与半衰期</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Recognize the logistic model $\frac{dy}{dt} = ky(1 - y/L)$ (BC)</span><span data-lang="zh">识别逻辑斯蒂模型 $\frac{dy}{dt} = ky(1 - y/L)$（BC）</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Identify the carrying capacity and inflection point of a logistic curve (BC)</span><span data-lang="zh">识别逻辑斯蒂曲线的环境容量与拐点（BC）</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Recognize the logistic model $\frac{dy}{dt} = ky(1 - y/L)$ (BC only)</span><span data-lang="zh">识别逻辑斯蒂模型 $\frac{dy}{dt} = ky(1 - y/L)$（仅 BC）</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Identify the carrying capacity and inflection point of a logistic curve (BC only)</span><span data-lang="zh">识别逻辑斯蒂曲线的环境容量与拐点（仅 BC）</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Use proper notation including $+C$ on general antiderivatives</span><span data-lang="zh">使用正确的记号，包括在通解处写上 $+C$</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Interpret a DE solution in the context of the real-world problem</span><span data-lang="zh">结合现实情境解释微分方程的解</span></li>
   </ul>

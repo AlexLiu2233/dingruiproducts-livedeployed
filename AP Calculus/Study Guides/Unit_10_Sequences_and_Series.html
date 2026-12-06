@@ -1017,20 +1017,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -1059,8 +1067,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <style id="sg-figure-css">
@@ -1074,7 +1082,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -1095,7 +1103,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -1171,10 +1179,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   <h1 data-lang="en">Unit 10: Infinite Sequences<br>and Series</h1>
   <h1 data-lang="zh">单元 10：无穷数列<br>与级数</h1>
   <p class="hero-sub" data-lang="en">
-    Discover how the sum of infinitely many terms can converge to a finite value. Master convergence tests, Taylor &amp; Maclaurin series, and error bounds.
+    Discover how the sum of infinitely many terms can converge to a finite value. Master convergence tests, Taylor &amp; Maclaurin series, and error bounds. The whole unit is BC only.
   </p>
   <p class="hero-sub" data-lang="zh">
-    探索无穷多项之和如何收敛到一个有限值。掌握各类收敛判别法、泰勒与麦克劳林级数，以及误差界。
+    探索无穷多项之和如何收敛到一个有限值。掌握各类收敛判别法、泰勒与麦克劳林级数，以及误差界。本单元全部内容仅 BC。
   </p>
   <div class="hero-meta">
     <span class="chip chip-purple"><span data-lang="en">15 Topics · BC Only</span><span data-lang="zh">15 个主题 · 仅 BC</span></span>
@@ -1196,28 +1204,34 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.1 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-1">
-  <div class="section-label">Topic 10.1</div>
+  <div class="section-label"><span data-lang="en">Topic 10.1 · BC only</span><span data-lang="zh">主题 10.1 · 仅 BC</span></div>
   <h2 data-lang="en">Defining Convergent &amp; Divergent Infinite Series</h2>
-<!-- dingrui:fig calc10-partial-sums-convergence -->
-<figure class="dr-fig" id="fig-calc10-partial-sums-convergence">
-<style>
-  #fig-calc10-partial-sums-convergence img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc10-partial-sums-convergence .dr-fig-dark { display: none; }
-  [data-theme="dark"] #fig-calc10-partial-sums-convergence .dr-fig-light { display: none; }
-  [data-theme="dark"] #fig-calc10-partial-sums-convergence .dr-fig-dark { display: block; }
-</style>
-<img class="dr-fig-light" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-partial-sums-convergence_light.png" alt="Partial sums S_n of a convergent series plotted against n, leveling off toward the limit S. / 收敛级数的部分和 S_n 相对于 n 作图，逐渐趋于极限 S。">
-<img class="dr-fig-dark" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-partial-sums-convergence_dark.png" alt="Partial sums S_n of a convergent series plotted against n, leveling off toward the limit S. / 收敛级数的部分和 S_n 相对于 n 作图，逐渐趋于极限 S。">
-<figcaption><span data-lang="en">Partial sums S_n of a convergent series plotted against n, leveling off toward the limit S.</span><span data-lang="zh">收敛级数的部分和 S_n 相对于 n 作图，逐渐趋于极限 S。</span></figcaption>
-</figure>
-
   <h2 data-lang="zh">定义收敛与发散的无穷级数</h2>
-
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
     <ul data-lang="en"><li>Define the $n$th partial sum $S_n$ of a series.</li><li>State the definition of a convergent series in terms of $\lim_{n\to\infty} S_n$.</li><li>Distinguish a convergent sequence of terms from a convergent series.</li><li>Calculate the sum of a telescoping or geometric series from a formula for $S_n$.</li><li>Explain why $a_n \to 0$ alone does not show that a series converges.</li></ul>
     <ul data-lang="zh"><li>定义级数的第 $n$ 个部分和 $S_n$。</li><li>用 $\lim_{n\to\infty} S_n$ 表述级数收敛（<code>convergent series</code>）的定义。</li><li>区分各项组成的数列收敛与级数收敛。</li><li>由 $S_n$ 的公式计算裂项相消级数或等比级数的和。</li><li>解释为什么仅有 $a_n \to 0$ 不能说明级数收敛。</li></ul>
   </div>
+
+<!-- dingrui:fig calc10-partial-sums-convergence -->
+<figure class="dr-fig" id="fig-calc10-partial-sums-convergence">
+<style>
+  #fig-calc10-partial-sums-convergence img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  #fig-calc10-partial-sums-convergence .dr-fig-dark, #fig-calc10-partial-sums-convergence .dr-fig-light-zh, #fig-calc10-partial-sums-convergence .dr-fig-dark-zh { display: none; }
+  [data-theme="dark"] #fig-calc10-partial-sums-convergence .dr-fig-light { display: none; }
+  [data-theme="dark"] #fig-calc10-partial-sums-convergence .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc10-partial-sums-convergence .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc10-partial-sums-convergence .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-partial-sums-convergence .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-partial-sums-convergence .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-partial-sums-convergence .dr-fig-dark-zh { display: block; }
+</style>
+<img class="dr-fig-light" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-partial-sums-convergence_light.png" alt="Partial sums S_n of a convergent series plotted against n, leveling off toward the limit S. / 收敛级数的部分和 S_n 相对于 n 作图，逐渐趋于极限 S。">
+<img class="dr-fig-dark" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-partial-sums-convergence_dark.png" alt="Partial sums S_n of a convergent series plotted against n, leveling off toward the limit S. / 收敛级数的部分和 S_n 相对于 n 作图，逐渐趋于极限 S。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-partial-sums-convergence_light_zh.png" alt="Partial sums S_n of a convergent series plotted against n, leveling off toward the limit S. / 收敛级数的部分和 S_n 相对于 n 作图，逐渐趋于极限 S。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-partial-sums-convergence_dark_zh.png" alt="Partial sums S_n of a convergent series plotted against n, leveling off toward the limit S. / 收敛级数的部分和 S_n 相对于 n 作图，逐渐趋于极限 S。">
+<figcaption><span data-lang="en">Partial sums S_n of a convergent series plotted against n, leveling off toward the limit S.</span><span data-lang="zh">收敛级数的部分和 S_n 相对于 n 作图，逐渐趋于极限 S。</span></figcaption>
+</figure>
 
   <div class="concept-box">
     <strong style="color: var(--accent);" data-lang="en">Big Idea</strong>
@@ -1232,7 +1246,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   <div class="formula-box" style="border-top-color: var(--green);">
     <div class="formula-label" style="color: var(--green);" data-lang="en">Definition of Convergence</div>
     <div class="formula-label" style="color: var(--green);" data-lang="zh">收敛的定义</div>
-    $$ \sum_{n=1}^{\infty} a_n = S \quad \Longleftrightarrow \quad \lim_{n \to \infty} S_n = S \quad \text{where } S_n = \sum_{k=1}^{n} a_k $$
+    $$ \sum_{n=1}^{\infty} a_n = S \quad \Longleftrightarrow \quad \lim_{n \to \infty} S_n = S, \qquad S_n = \sum_{k=1}^{n} a_k $$
   </div>
 
   <div class="concept-box orange">
@@ -1317,7 +1331,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.2 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-2">
-  <div class="section-label">Topic 10.2</div>
+  <div class="section-label"><span data-lang="en">Topic 10.2 · BC only</span><span data-lang="zh">主题 10.2 · 仅 BC</span></div>
   <h2 data-lang="en">Working with Geometric Series</h2>
   <h2 data-lang="zh">处理等比级数</h2>
 
@@ -1336,6 +1350,31 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     $$ \sum_{n=0}^{\infty} ar^n = a + ar + ar^2 + \cdots = \frac{a}{1-r}, \quad |r| < 1 $$
     <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="en">For $a \ne 0$: converges if and only if $|r| < 1$; diverges if $|r| \geq 1$.</p>
     <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="zh">当 $a \ne 0$ 时：当且仅当 $|r| < 1$ 时收敛；当 $|r| \geq 1$ 时发散。</p>
+  </div>
+
+  <h3><span data-lang="en">Where the Formula Comes From</span><span data-lang="zh">公式从何而来</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the geometric sum</span><span data-lang="zh">第一性原理：等比级数求和</span></div>
+    <p data-lang="en">Shift the series by one term and subtract: almost everything cancels.</p>
+    <p data-lang="zh">把级数错开一项再相减：几乎所有项都会相消。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>The $n$th partial sum has $n$ terms: $S_n = a + ar + ar^2 + \cdots + ar^{n-1}$.</li>
+      <li>Multiply by $r$: $rS_n = ar + ar^2 + \cdots + ar^{n-1} + ar^n$.</li>
+      <li>Subtract. Every term except the first of $S_n$ and the last of $rS_n$ cancels: $S_n - rS_n = a - ar^n$.</li>
+      <li>For $r \ne 1$, divide by $1 - r$: $S_n = \dfrac{a(1 - r^n)}{1 - r}$.</li>
+      <li>If $|r| &lt; 1$, then $r^n \to 0$, so $S_n \to \dfrac{a}{1-r}$.</li>
+      <li>If $|r| \ge 1$ (and $a \ne 0$), the terms $ar^n$ do not tend to $0$: for $r = 1$, $S_n = na$ grows without bound; for $r = -1$, $S_n$ jumps between $a$ and $0$; for $|r| &gt; 1$, $|ar^n| \to \infty$. Either way $S_n$ has no finite limit.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>第 $n$ 个部分和有 $n$ 项：$S_n = a + ar + ar^2 + \cdots + ar^{n-1}$。</li>
+      <li>两边乘以 $r$：$rS_n = ar + ar^2 + \cdots + ar^{n-1} + ar^n$。</li>
+      <li>相减。除了 $S_n$ 的第一项和 $rS_n$ 的最后一项，其余各项全部相消：$S_n - rS_n = a - ar^n$。</li>
+      <li>当 $r \ne 1$ 时，两边除以 $1 - r$：$S_n = \dfrac{a(1 - r^n)}{1 - r}$。</li>
+      <li>若 $|r| &lt; 1$，则 $r^n \to 0$，所以 $S_n \to \dfrac{a}{1-r}$。</li>
+      <li>若 $|r| \ge 1$（且 $a \ne 0$），各项 $ar^n$ 不趋于 $0$：$r = 1$ 时 $S_n = na$ 无界增长；$r = -1$ 时 $S_n$ 在 $a$ 与 $0$ 之间来回跳动；$|r| &gt; 1$ 时 $|ar^n| \to \infty$。无论哪种情形，$S_n$ 都没有有限的极限。</li>
+    </ol>
+    <p data-lang="en">Check with Figure 10.1: for $\sum_{n=1}^{\infty} 1/2^n$, $a = \tfrac12$ and $r = \tfrac12$, so $S_n = \dfrac{\tfrac12\left(1 - (1/2)^n\right)}{1/2} = 1 - \dfrac{1}{2^n}$, exactly the partial sums plotted there.</p>
+    <p data-lang="zh">用图 10.1 验证：对 $\sum_{n=1}^{\infty} 1/2^n$，$a = \tfrac12$，$r = \tfrac12$，所以 $S_n = \dfrac{\tfrac12\left(1 - (1/2)^n\right)}{1/2} = 1 - \dfrac{1}{2^n}$，正是图中画出的部分和。</p>
   </div>
 
   <!-- ─── INTERACTIVE GEOMETRIC SERIES VISUALIZER ─── -->
@@ -1430,6 +1469,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">Does $\displaystyle\sum_{n=0}^{\infty}(-1)^n$ converge?</span><span data-lang="zh">$\displaystyle\sum_{n=0}^{\infty}(-1)^n$ 是否收敛？</span></summary>
       <div class="sg-a"><p data-lang="en">No. Here $r = -1$, so $|r| = 1$. The partial sums are $1, 0, 1, 0, \ldots$, which have no finite limit, and that is what divergence means. The $n$th term test confirms it: the terms do not tend to $0$, which is enough to prove divergence (but terms tending to $0$ would not prove convergence).</p><p data-lang="zh">不收敛。此处 $r = -1$，$|r| = 1$。部分和依次为 $1, 0, 1, 0, \ldots$，没有有限的极限，这正是发散的含义。第 $n$ 项判别法也可确认：各项不趋于 $0$，这足以证明发散（但各项趋于 $0$ 并不能证明收敛）。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why $\displaystyle\sum_{n=0}^{\infty}(-1.5)^n$ diverges.</span><span data-lang="zh">解释为什么 $\displaystyle\sum_{n=0}^{\infty}(-1.5)^n$ 发散。</span></summary>
+      <div class="sg-a"><p data-lang="en">It is geometric with $a = 1$ and $r = -1.5$, so $|r| = 1.5 \ge 1$. The terms have size $|a_n| = 1.5^n \to \infty$, so they do not tend to $0$ and the partial sums have no finite limit: the series diverges (the $n$th term test confirms it). The formula $\dfrac{a}{1-r} = \dfrac{1}{2.5} = 0.4$ does not apply, because it needs $|r| &lt; 1$.</p><p data-lang="zh">这是 $a = 1$、$r = -1.5$ 的等比级数，$|r| = 1.5 \ge 1$。各项的大小为 $|a_n| = 1.5^n \to \infty$，不趋于 $0$，部分和没有有限的极限：级数发散（第 $n$ 项判别法也可确认）。公式 $\dfrac{a}{1-r} = \dfrac{1}{2.5} = 0.4$ 不适用，因为它要求 $|r| &lt; 1$。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1439,22 +1482,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.3 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-3">
-  <div class="section-label">Topic 10.3</div>
+  <div class="section-label"><span data-lang="en">Topic 10.3 · BC only</span><span data-lang="zh">主题 10.3 · 仅 BC</span></div>
   <h2 data-lang="en">The $n$th Term Test for Divergence</h2>
+  <h2 data-lang="zh">第 $n$ 项发散判别法</h2>
 <!-- dingrui:fig calc10-nth-term-trap -->
 <figure class="dr-fig" id="fig-calc10-nth-term-trap">
 <style>
   #fig-calc10-nth-term-trap img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc10-nth-term-trap .dr-fig-dark { display: none; }
+  #fig-calc10-nth-term-trap .dr-fig-dark, #fig-calc10-nth-term-trap .dr-fig-light-zh, #fig-calc10-nth-term-trap .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc10-nth-term-trap .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc10-nth-term-trap .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc10-nth-term-trap .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc10-nth-term-trap .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-nth-term-trap .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-nth-term-trap .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-nth-term-trap .dr-fig-dark-zh { display: block; }
 </style>
-<img class="dr-fig-light" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-nth-term-trap_light.png" alt="Two series with terms a_n to 0: partial sums of the harmonic series grow without bound while partial sums of the p=2 series level off -- the nth Term Test cannot distinguish them. / 两个级数的各项均趋于 0：调和级数的部分和无界增长，而 p=2 级数的部分和趋于平稳——第 n 项判别法无法区分两者。">
-<img class="dr-fig-dark" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-nth-term-trap_dark.png" alt="Two series with terms a_n to 0: partial sums of the harmonic series grow without bound while partial sums of the p=2 series level off -- the nth Term Test cannot distinguish them. / 两个级数的各项均趋于 0：调和级数的部分和无界增长，而 p=2 级数的部分和趋于平稳——第 n 项判别法无法区分两者。">
-<figcaption><span data-lang="en">Two series with terms a_n to 0: partial sums of the harmonic series grow without bound while partial sums of the p=2 series level off -- the nth Term Test cannot distinguish them.</span><span data-lang="zh">两个级数的各项均趋于 0：调和级数的部分和无界增长，而 p=2 级数的部分和趋于平稳；第 n 项判别法无法区分两者。</span></figcaption>
+<img class="dr-fig-light" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-nth-term-trap_light.png" alt="Two series with terms a_n to 0: partial sums of the harmonic series grow without bound while partial sums of the p=2 series level off; the nth Term Test cannot distinguish them. / 两个级数的各项均趋于 0：调和级数的部分和无界增长，而 p=2 级数的部分和趋于平稳；第 n 项判别法无法区分两者。">
+<img class="dr-fig-dark" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-nth-term-trap_dark.png" alt="Two series with terms a_n to 0: partial sums of the harmonic series grow without bound while partial sums of the p=2 series level off; the nth Term Test cannot distinguish them. / 两个级数的各项均趋于 0：调和级数的部分和无界增长，而 p=2 级数的部分和趋于平稳；第 n 项判别法无法区分两者。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-nth-term-trap_light_zh.png" alt="Two series with terms a_n to 0: partial sums of the harmonic series grow without bound while partial sums of the p=2 series level off; the nth Term Test cannot distinguish them. / 两个级数的各项均趋于 0：调和级数的部分和无界增长，而 p=2 级数的部分和趋于平稳；第 n 项判别法无法区分两者。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-nth-term-trap_dark_zh.png" alt="Two series with terms a_n to 0: partial sums of the harmonic series grow without bound while partial sums of the p=2 series level off; the nth Term Test cannot distinguish them. / 两个级数的各项均趋于 0：调和级数的部分和无界增长，而 p=2 级数的部分和趋于平稳；第 n 项判别法无法区分两者。">
+<figcaption><span data-lang="en">Two series with terms a_n to 0: partial sums of the harmonic series grow without bound while partial sums of the p=2 series level off; the nth Term Test cannot distinguish them.</span><span data-lang="zh">两个级数的各项均趋于 0：调和级数的部分和无界增长，而 p=2 级数的部分和趋于平稳；第 n 项判别法无法区分两者。</span></figcaption>
 </figure>
-
-  <h2 data-lang="zh">第 $n$ 项发散判别法</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -1464,8 +1513,30 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 
   <div class="formula-box" style="border-top-color: var(--red);">
     <div class="formula-label" style="color: var(--red);" data-lang="en">nth Term Test (Divergence Test)</div>
-    <div class="formula-label" style="color: var(--red);" data-lang="zh">第 n 项判别法（<code>nth-term test</code>）</div>
-    $$ \text{If } \lim_{n \to \infty} a_n \neq 0, \text{ then } \sum_{n=1}^{\infty} a_n \text{ diverges.} $$
+    <div class="formula-label" style="color: var(--red);" data-lang="zh">发散判别法</div>
+    <p data-lang="en">If $\lim_{n \to \infty} a_n \neq 0$, or the limit does not exist, then $\sum_{n=1}^{\infty} a_n$ diverges.</p>
+    <p data-lang="zh">若 $\lim_{n \to \infty} a_n \neq 0$，或该极限不存在，则 $\sum_{n=1}^{\infty} a_n$ 发散（第 n 项判别法，<code>nth-term test</code>）。</p>
+  </div>
+
+  <h3><span data-lang="en">Why Convergence Forces the Terms to Zero</span><span data-lang="zh">为什么收敛迫使各项趋于零</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the nth term test</span><span data-lang="zh">第一性原理：各项为何必须趋于零</span></div>
+    <p data-lang="en">Each term is the gap between two neighbouring partial sums.</p>
+    <p data-lang="zh">每一项都是相邻两个部分和之差。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>For $n \ge 2$, $S_n = S_{n-1} + a_n$, so $a_n = S_n - S_{n-1}$.</li>
+      <li>Suppose $\sum a_n$ converges to $S$. Then $S_n \to S$, and $S_{n-1} \to S$ as well (it is the same list, one step behind).</li>
+      <li>Therefore $a_n = S_n - S_{n-1} \to S - S = 0$.</li>
+      <li>Read it backwards (the contrapositive): if $a_n$ does not tend to $0$, either because the limit is not $0$ or because it does not exist, the series cannot converge.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>当 $n \ge 2$ 时 $S_n = S_{n-1} + a_n$，所以 $a_n = S_n - S_{n-1}$。</li>
+      <li>设 $\sum a_n$ 收敛到 $S$。则 $S_n \to S$，同时 $S_{n-1} \to S$（它是同一个数列，只是落后一步）。</li>
+      <li>因此 $a_n = S_n - S_{n-1} \to S - S = 0$。</li>
+      <li>反过来读（逆否命题）：若 $a_n$ 不趋于 $0$（极限不是 $0$，或极限不存在），级数就不可能收敛。</li>
+    </ol>
+    <p data-lang="en">The argument only runs one way. Knowing $a_n \to 0$ says the steps get small, not that the partial sums settle: the harmonic series takes ever smaller steps and still climbs without bound (Topic 10.5).</p>
+    <p data-lang="zh">这个论证只能单向使用。知道 $a_n \to 0$ 只说明步长越来越小，并不说明部分和会稳定下来：调和级数的步长越来越小，却仍然无界地增长（主题 10.5）。</p>
   </div>
 
   <div class="concept-box red">
@@ -1501,8 +1572,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   <div class="concept-box purple">
     <strong style="color: var(--purple);" data-lang="en">Common Mistake: Running the Test Backwards</strong>
     <strong style="color: var(--purple);" data-lang="zh">常见错误：反向套用判别法</strong>
-    <span style="display:block; margin-top:8px;" data-lang="en">Students often try to use the nth Term Test "in reverse" to prove convergence; this is invalid. Contrast $a_n = 1/n$ (harmonic series, diverges) with $a_n = 1/n^2$ ($p$-series, converges). Both satisfy $\lim a_n = 0$, yet only one converges.</span>
-    <span style="display:block; margin-top:8px;" data-lang="zh">学生常试图“反向”使用第 n 项判别法来证明收敛，这是无效的。对比 $a_n = 1/n$（调和级数，发散）与 $a_n = 1/n^2$（$p$ 级数，收敛）：两者都满足 $\lim a_n = 0$，但只有一个收敛。</span>
+    <span style="display:block; margin-top:8px;" data-lang="en">A tempting misuse is to run the nth Term Test "in reverse" to prove convergence; this is invalid. Contrast $a_n = 1/n$ (harmonic series, diverges) with $a_n = 1/n^2$ ($p$-series, converges). Both satisfy $\lim a_n = 0$, yet only one converges.</span>
+    <span style="display:block; margin-top:8px;" data-lang="zh">一种诱人的误用是“反向”使用第 n 项判别法来证明收敛，这是无效的。对比 $a_n = 1/n$（调和级数，发散）与 $a_n = 1/n^2$（$p$ 级数，收敛）：两者都满足 $\lim a_n = 0$，但只有一个收敛。</span>
     <span style="display:block; margin-top:8px;" data-lang="en">Once the limit is zero, the test tells you nothing; switch to the integral test, a comparison test, or the $p$-series rule to settle the question.</span>
     <span style="display:block; margin-top:8px;" data-lang="zh">一旦极限为零，该判别法就无法给出任何结论，需改用积分判别法、比较判别法或 $p$ 级数规则来判定。</span>
   </div>
@@ -1539,6 +1610,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">The terms of $\displaystyle\sum_{n=1}^{\infty}\ln\frac{n}{n+1}$ tend to $0$. Does the series converge?</span><span data-lang="zh">$\displaystyle\sum_{n=1}^{\infty}\ln\frac{n}{n+1}$ 的各项趋于 $0$。该级数是否收敛？</span></summary>
       <div class="sg-a"><p data-lang="en">The $n$th term test is inconclusive. Write $a_n = \ln n - \ln(n+1)$; the sum telescopes to $S_n = \ln 1 - \ln(n+1) = -\ln(n+1)$, which tends to $-\infty$. The series diverges even though $a_n \to 0$.</p><p data-lang="zh">第 $n$ 项判别法不能下结论。写成 $a_n = \ln n - \ln(n+1)$，求和时裂项相消得 $S_n = \ln 1 - \ln(n+1) = -\ln(n+1)$，趋于 $-\infty$。虽然 $a_n \to 0$，级数仍发散。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Does $\displaystyle\sum_{n=1}^{\infty}\frac{3^n}{3^n+5}$ converge?</span><span data-lang="zh">$\displaystyle\sum_{n=1}^{\infty}\frac{3^n}{3^n+5}$ 是否收敛？</span></summary>
+      <div class="sg-a"><p data-lang="en">No. Divide top and bottom by $3^n$: $a_n = \dfrac{1}{1 + 5/3^n} \to \dfrac{1}{1+0} = 1 \ne 0$, so the series diverges by the $n$th term test.</p><p data-lang="zh">不收敛。分子分母同除以 $3^n$：$a_n = \dfrac{1}{1 + 5/3^n} \to \dfrac{1}{1+0} = 1 \ne 0$，所以由第 $n$ 项判别法级数发散。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1548,22 +1623,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.4 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-4">
-  <div class="section-label">Topic 10.4</div>
+  <div class="section-label"><span data-lang="en">Topic 10.4 · BC only</span><span data-lang="zh">主题 10.4 · 仅 BC</span></div>
   <h2 data-lang="en">Integral Test for Convergence</h2>
+  <h2 data-lang="zh">收敛的积分判别法</h2>
 <!-- dingrui:fig calc10-integral-test-bars -->
 <figure class="dr-fig" id="fig-calc10-integral-test-bars">
 <style>
   #fig-calc10-integral-test-bars img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc10-integral-test-bars .dr-fig-dark { display: none; }
+  #fig-calc10-integral-test-bars .dr-fig-dark, #fig-calc10-integral-test-bars .dr-fig-light-zh, #fig-calc10-integral-test-bars .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc10-integral-test-bars .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc10-integral-test-bars .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc10-integral-test-bars .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc10-integral-test-bars .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-integral-test-bars .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-integral-test-bars .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-integral-test-bars .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-integral-test-bars_light.png" alt="Rectangles of height f(n) against the curve y = f(x): the sum of the rectangle areas and the area under the curve converge or diverge together. / 高度为 f(n) 的矩形与曲线 y = f(x)：矩形面积之和与曲线下面积同时收敛或同时发散。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-integral-test-bars_dark.png" alt="Rectangles of height f(n) against the curve y = f(x): the sum of the rectangle areas and the area under the curve converge or diverge together. / 高度为 f(n) 的矩形与曲线 y = f(x)：矩形面积之和与曲线下面积同时收敛或同时发散。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-integral-test-bars_light_zh.png" alt="Rectangles of height f(n) against the curve y = f(x): the sum of the rectangle areas and the area under the curve converge or diverge together. / 高度为 f(n) 的矩形与曲线 y = f(x)：矩形面积之和与曲线下面积同时收敛或同时发散。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-integral-test-bars_dark_zh.png" alt="Rectangles of height f(n) against the curve y = f(x): the sum of the rectangle areas and the area under the curve converge or diverge together. / 高度为 f(n) 的矩形与曲线 y = f(x)：矩形面积之和与曲线下面积同时收敛或同时发散。">
 <figcaption><span data-lang="en">Rectangles of height f(n) against the curve y = f(x): the sum of the rectangle areas and the area under the curve converge or diverge together.</span><span data-lang="zh">高度为 f(n) 的矩形与曲线 y = f(x)：矩形面积之和与曲线下面积同时收敛或同时发散。</span></figcaption>
 </figure>
-
-  <h2 data-lang="zh">收敛的积分判别法</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -1581,8 +1662,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   <div class="formula-box" style="border-top-color: var(--purple);">
     <div class="formula-label" style="color: var(--purple);" data-lang="en">Integral Test</div>
     <div class="formula-label" style="color: var(--purple);" data-lang="zh">积分判别法</div>
-    $$ \text{If } f \text{ is positive, continuous, decreasing for } x \geq 1 \text{ and } a_n = f(n): $$
-    $$ \sum_{n=1}^{\infty} a_n \text{ and } \int_1^{\infty} f(x)\,dx \text{ both converge or both diverge.} $$
+    <p data-lang="en">If $f$ is positive, continuous and decreasing for $x \geq 1$ and $a_n = f(n)$, then $\sum_{n=1}^{\infty} a_n$ and $\int_1^{\infty} f(x)\,dx$ both converge or both diverge.</p>
+    <p data-lang="zh">若 $f$ 在 $x \geq 1$ 上为正、连续且单调递减，且 $a_n = f(n)$，则 $\sum_{n=1}^{\infty} a_n$ 与 $\int_1^{\infty} f(x)\,dx$ 同时收敛或同时发散。</p>
   </div>
 
   <div class="concept-box orange">
@@ -1590,6 +1671,29 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <strong style="color: var(--orange);" data-lang="zh">条件必须满足！</strong>
     <span style="display:block; margin-top:8px;" data-lang="en">Before using the test, verify that $f$ is positive, continuous, and decreasing. Writing "by the integral test" without checking these conditions is an incomplete justification.</span>
     <span style="display:block; margin-top:8px;" data-lang="zh">使用该判别法之前，必须验证 $f$ 为正、连续且单调递减。仅写“由积分判别法”而不检验这些条件，论证是不完整的。</span>
+  </div>
+
+  <h3><span data-lang="en">Why the Integral Decides the Series</span><span data-lang="zh">为什么积分能决定级数的敛散</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: rectangles against the area</span><span data-lang="zh">第一性原理：矩形与曲线下面积的比较</span></div>
+    <p data-lang="en">Let $f$ be positive, continuous and decreasing on $[1, \infty)$ with $a_n = f(n)$. Put a rectangle of width $1$ on each interval $[k, k+1]$, as in the figure above.</p>
+    <p data-lang="zh">设 $f$ 在 $[1, \infty)$ 上为正、连续且单调递减，且 $a_n = f(n)$。在每个区间 $[k, k+1]$ 上放一个宽为 $1$ 的矩形，如上图所示。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>Because $f$ is decreasing, on $[k, k+1]$ we have $f(k+1) \le f(x) \le f(k)$.</li>
+      <li>Integrate over that interval of width $1$: $a_{k+1} \le \int_k^{k+1} f(x)\,dx \le a_k$.</li>
+      <li>Add these for $k = 1, 2, \ldots, n-1$: $S_n - a_1 \le \int_1^{n} f(x)\,dx \le S_{n-1}$.</li>
+      <li>If $\int_1^{\infty} f(x)\,dx$ converges to $I$, the left inequality gives $S_n \le a_1 + I$. The partial sums increase (every term is positive) and stay below a fixed number, so they have a limit: the series converges.</li>
+      <li>If the integral diverges, the right inequality gives $S_{n-1} \ge \int_1^{n} f(x)\,dx \to \infty$: the series diverges.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>因为 $f$ 单调递减，在 $[k, k+1]$ 上有 $f(k+1) \le f(x) \le f(k)$。</li>
+      <li>在这个宽为 $1$ 的区间上积分：$a_{k+1} \le \int_k^{k+1} f(x)\,dx \le a_k$。</li>
+      <li>对 $k = 1, 2, \ldots, n-1$ 求和：$S_n - a_1 \le \int_1^{n} f(x)\,dx \le S_{n-1}$。</li>
+      <li>若 $\int_1^{\infty} f(x)\,dx$ 收敛到 $I$，左边的不等式给出 $S_n \le a_1 + I$。部分和单调递增（每一项都为正）且不超过一个固定的数，所以有极限：级数收敛。</li>
+      <li>若积分发散，右边的不等式给出 $S_{n-1} \ge \int_1^{n} f(x)\,dx \to \infty$：级数发散。</li>
+    </ol>
+    <p data-lang="en">Each hypothesis is used: positive terms make $S_n$ increase, decreasing gives the two inequalities in the first step, and continuity makes the integrals exist. The same inequalities show why the integral's value is not the sum: they only trap $S_n$ between two numbers.</p>
+    <p data-lang="zh">每个条件都用上了：各项为正使 $S_n$ 递增；单调递减给出第一步中的两个不等式；连续性保证积分存在。同样的不等式也说明了积分的值为何不是级数的和：它们只是把 $S_n$ 夹在两个数之间。</p>
   </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example: Integral Test</span><span data-lang="zh">例题：积分判别法</span></summary>
@@ -1613,8 +1717,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <strong style="color: var(--accent);" data-lang="zh">附加：估计余项</strong>
     <span style="display:block; margin-top:8px;" data-lang="en">The same reasoning bounds how far a partial sum is from the true total: $\int_{n+1}^{\infty} f(x)\,dx \leq \sum_{k=n+1}^{\infty} a_k \leq \int_{n}^{\infty} f(x)\,dx$.</span>
     <span style="display:block; margin-top:8px;" data-lang="zh">同样的推理可以界定部分和与真实总和之间的差距：$\int_{n+1}^{\infty} f(x)\,dx \leq \sum_{k=n+1}^{\infty} a_k \leq \int_{n}^{\infty} f(x)\,dx$。</span>
-    <span style="display:block; margin-top:8px;" data-lang="en">This works for <strong>any</strong> series meeting the integral test's hypotheses, not just alternating ones, so it is a more general tool than the alternating series error bound.</span>
-    <span style="display:block; margin-top:8px;" data-lang="zh">这对满足积分判别法条件的<strong>任何</strong>级数都成立，不只是交错级数，因此比交错级数误差界更通用。</span>
+    <span style="display:block; margin-top:8px;" data-lang="en">It needs the integral test's hypotheses, so it applies to series of positive, decreasing terms. For alternating series use the alternating series error bound (Topic 10.10) instead.</span>
+    <span style="display:block; margin-top:8px;" data-lang="zh">它需要积分判别法的条件，所以适用于各项为正且单调递减的级数。交错级数则应改用交错级数误差界（主题 10.10）。</span>
   </div>
   <details class="sg-we" open><summary><span data-lang="en">Worked Example: A Series That Diverges Slowly</span><span data-lang="zh">例题：缓慢发散的级数</span></summary>
   <div class="example-card">
@@ -1659,22 +1763,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.5 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-5">
-  <div class="section-label">Topic 10.5</div>
+  <div class="section-label"><span data-lang="en">Topic 10.5 · BC only</span><span data-lang="zh">主题 10.5 · 仅 BC</span></div>
   <h2 data-lang="en">Harmonic Series and $p$-Series</h2>
+  <h2 data-lang="zh">调和级数与 $p$ 级数</h2>
 <!-- dingrui:fig calc10-harmonic-grouping-proof -->
 <figure class="dr-fig" id="fig-calc10-harmonic-grouping-proof">
 <style>
   #fig-calc10-harmonic-grouping-proof img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc10-harmonic-grouping-proof .dr-fig-dark { display: none; }
+  #fig-calc10-harmonic-grouping-proof .dr-fig-dark, #fig-calc10-harmonic-grouping-proof .dr-fig-light-zh, #fig-calc10-harmonic-grouping-proof .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc10-harmonic-grouping-proof .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc10-harmonic-grouping-proof .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc10-harmonic-grouping-proof .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc10-harmonic-grouping-proof .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-harmonic-grouping-proof .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-harmonic-grouping-proof .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-harmonic-grouping-proof .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-harmonic-grouping-proof_light.png" alt="Harmonic series grouped as 1, 1/2, (1/3+1/4), (1/5+...+1/8), ...; each group from (1/3+1/4) on sums to more than 1/2 (the first two contribute 1 and 1/2 exactly), so the sum grows without bound. / 调和级数按 1、1/2、(1/3+1/4)、(1/5+⋯+1/8)⋯ 分组；从 (1/3+1/4) 起的每一组之和都超过 1/2（前两组分别为 1 与 1/2），故和无界增长。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-harmonic-grouping-proof_dark.png" alt="Harmonic series grouped as 1, 1/2, (1/3+1/4), (1/5+...+1/8), ...; each group from (1/3+1/4) on sums to more than 1/2 (the first two contribute 1 and 1/2 exactly), so the sum grows without bound. / 调和级数按 1、1/2、(1/3+1/4)、(1/5+⋯+1/8)⋯ 分组；从 (1/3+1/4) 起的每一组之和都超过 1/2（前两组分别为 1 与 1/2），故和无界增长。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-harmonic-grouping-proof_light_zh.png" alt="Harmonic series grouped as 1, 1/2, (1/3+1/4), (1/5+...+1/8), ...; each group from (1/3+1/4) on sums to more than 1/2 (the first two contribute 1 and 1/2 exactly), so the sum grows without bound. / 调和级数按 1、1/2、(1/3+1/4)、(1/5+⋯+1/8)⋯ 分组；从 (1/3+1/4) 起的每一组之和都超过 1/2（前两组分别为 1 与 1/2），故和无界增长。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-harmonic-grouping-proof_dark_zh.png" alt="Harmonic series grouped as 1, 1/2, (1/3+1/4), (1/5+...+1/8), ...; each group from (1/3+1/4) on sums to more than 1/2 (the first two contribute 1 and 1/2 exactly), so the sum grows without bound. / 调和级数按 1、1/2、(1/3+1/4)、(1/5+⋯+1/8)⋯ 分组；从 (1/3+1/4) 起的每一组之和都超过 1/2（前两组分别为 1 与 1/2），故和无界增长。">
 <figcaption><span data-lang="en">Harmonic series grouped as 1, 1/2, (1/3+1/4), (1/5+...+1/8), ...; each group from (1/3+1/4) on sums to more than 1/2 (the first two contribute 1 and 1/2 exactly), so the sum grows without bound.</span><span data-lang="zh">调和级数按 1、1/2、(1/3+1/4)、(1/5+⋯+1/8)⋯ 分组；从 (1/3+1/4) 起的每一组之和都超过 1/2（前两组分别为 1 与 1/2），故和无界增长。</span></figcaption>
 </figure>
-
-  <h2 data-lang="zh">调和级数与 $p$ 级数</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -1722,8 +1832,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </div>
 
   <div class="concept-box purple">
-    <strong style="color: var(--purple);" data-lang="en">$p$-Series Quick Check</strong>
-    <strong style="color: var(--purple);" data-lang="zh">$p$ 级数速查</strong>
+    <strong style="color: var(--purple);" data-lang="en">Quick Check: Read Off the Exponent</strong>
+    <strong style="color: var(--purple);" data-lang="zh">速查：读出指数</strong>
     <span style="display:block; margin-top:8px;" data-lang="en">$\sum 1/n^2$ → $p = 2 > 1$ → <strong>converges</strong></span>
     <span style="display:block; margin-top:8px;" data-lang="zh">$\sum 1/n^2$ → $p = 2 > 1$ → <strong>收敛</strong></span>
     <span style="display:block; margin-top:4px;" data-lang="en">$\sum 1/n^{1/2}$ → $p = 1/2 \leq 1$ → <strong>diverges</strong></span>
@@ -1733,13 +1843,25 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </div>
 
   <div class="concept-box orange">
-    <strong style="color: var(--orange);" data-lang="en">Proof Sketch: Oresme's Grouping Argument</strong>
-    <strong style="color: var(--orange);" data-lang="zh">证明思路：奥雷姆的分组法</strong>
+    <strong style="color: var(--orange);" data-lang="en">Proof Sketch: The Grouping Argument</strong>
+    <strong style="color: var(--orange);" data-lang="zh">证明思路：分组法</strong>
     <span style="display:block; margin-top:8px;" data-lang="en">Group the harmonic series as $1 + \tfrac12 + \left(\tfrac13+\tfrac14\right) + \left(\tfrac15+\tfrac16+\tfrac17+\tfrac18\right) + \cdots$. Each parenthesized group sums to more than $\tfrac12$; for instance $\tfrac13+\tfrac14 > \tfrac14+\tfrac14 = \tfrac12$.</span>
     <span style="display:block; margin-top:8px;" data-lang="zh">将调和级数分组：$1 + \tfrac12 + \left(\tfrac13+\tfrac14\right) + \left(\tfrac15+\tfrac16+\tfrac17+\tfrac18\right) + \cdots$。每个括号内的和都大于 $\tfrac12$，例如 $\tfrac13+\tfrac14 > \tfrac14+\tfrac14 = \tfrac12$。</span>
     <span style="display:block; margin-top:8px;" data-lang="en">Since infinitely many groups each add at least $\tfrac12$, the partial sums grow without bound: a calculus-free proof of divergence.</span>
     <span style="display:block; margin-top:8px;" data-lang="zh">由于有无穷多个这样的组，每组都至少贡献 $\tfrac12$，部分和会无界增长。这是一个不用微积分的发散证明。</span>
   </div>
+  <h3><span data-lang="en">Mengoli and the Harmonic Series</span><span data-lang="zh">门戈利与调和级数</span></h3>
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: Pietro Mengoli in Bologna</span><span data-lang="zh">历史：博洛尼亚的门戈利</span></div>
+    <p data-lang="en">According to the MacTutor History of Mathematics archive, Pietro Mengoli (1626 to 1686) was taught mathematics by Cavalieri at the University of Bologna, where he later taught.</p>
+    <p data-lang="zh">据 <code>MacTutor</code> 数学史档案，皮耶特罗·门戈利（<code>Pietro Mengoli</code>，1626 至 1686 年）在博洛尼亚大学师从卡瓦列里（<code>Cavalieri</code>）学习数学，后来也在该校任教。</p>
+    <p data-lang="en">MacTutor reports that his 1650 book <em>Novae quadraturae arithmeticae</em> begins with geometric series and then shows that the harmonic series does not converge.</p>
+    <p data-lang="zh"><code>MacTutor</code> 记载，他在 1650 年出版的 <code>Novae quadraturae arithmeticae</code> 一书中先讨论等比级数，然后证明调和级数不收敛。</p>
+    <p data-lang="en">MacTutor adds that he proved the alternating harmonic series converges to $\ln 2$ (MacTutor writes log 2), the sum in the table above, and that he could not find the sum of $\sum 1/n^2$.</p>
+    <p data-lang="zh"><code>MacTutor</code> 还记载，他证明了交错调和级数收敛到 $\ln 2$（<code>MacTutor</code> 写作 <code>log 2</code>），即上表中的和；但他未能求出 $\sum 1/n^2$ 的和。</p>
+    <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Mengoli/" target="_blank" rel="noopener"><span data-lang="en">MacTutor: Pietro Mengoli</span><span data-lang="zh"><code>MacTutor</code>：门戈利传记</span></a></p>
+  </div>
+
   <details class="sg-we" open><summary><span data-lang="en">Worked Example: Rewrite, Then Read Off $p$</span><span data-lang="zh">例题：先改写，再读出 $p$</span></summary>
   <div class="example-card">
     <div class="example-steps">
@@ -1789,6 +1911,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">For which values of $k$ does $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^{2k-1}}$ converge?</span><span data-lang="zh">$k$ 取哪些值时 $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^{2k-1}}$ 收敛？</span></summary>
       <div class="sg-a"><p data-lang="en">It is a $p$-series with $p = 2k - 1$. It converges when $2k - 1 &gt; 1$, that is $k &gt; 1$.</p><p data-lang="zh">这是 $p = 2k - 1$ 的 $p$ 级数。当 $2k - 1 &gt; 1$，即 $k &gt; 1$ 时收敛。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Use the grouping argument to show that the partial sum $S_{16}$ of the harmonic series is greater than $3$. Why does this pattern make the partial sums unbounded even though $1/n \to 0$?</span><span data-lang="zh">用分组法说明调和级数的部分和 $S_{16}$ 大于 $3$。为什么尽管 $1/n \to 0$，这一规律仍使部分和无界？</span></summary>
+      <div class="sg-a"><p data-lang="en">$S_{16} = 1 + \tfrac12 + \left(\tfrac13+\tfrac14\right) + \left(\tfrac15+\cdots+\tfrac18\right) + \left(\tfrac19+\cdots+\tfrac1{16}\right)$. Each of the last three groups is more than $\tfrac12$, so $S_{16} &gt; 1 + 4\cdot\tfrac12 = 3$ (in fact $S_{16} \approx 3.381$). In the same way $S_{2^k} &gt; 1 + \tfrac{k}{2}$ for $k \ge 2$, and $1 + \tfrac{k}{2}$ grows without bound. The terms shrink, but each doubling of the number of terms adds more than another $\tfrac12$.</p><p data-lang="zh">$S_{16} = 1 + \tfrac12 + \left(\tfrac13+\tfrac14\right) + \left(\tfrac15+\cdots+\tfrac18\right) + \left(\tfrac19+\cdots+\tfrac1{16}\right)$。后三组每组都大于 $\tfrac12$，所以 $S_{16} &gt; 1 + 4\cdot\tfrac12 = 3$（实际上 $S_{16} \approx 3.381$）。同理，当 $k \ge 2$ 时 $S_{2^k} &gt; 1 + \tfrac{k}{2}$，而 $1 + \tfrac{k}{2}$ 无界增长。各项虽然越来越小，但项数每翻一倍，和就再增加超过 $\tfrac12$。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1798,7 +1924,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.6 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-6">
-  <div class="section-label">Topic 10.6</div>
+  <div class="section-label"><span data-lang="en">Topic 10.6 · BC only</span><span data-lang="zh">主题 10.6 · 仅 BC</span></div>
   <h2 data-lang="en">Comparison Tests for Convergence</h2>
   <h2 data-lang="zh">收敛的比较判别法</h2>
 
@@ -1809,20 +1935,26 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </div>
 
   <h3 data-lang="en">Direct Comparison Test (DCT)</h3>
+  <h3 data-lang="zh">比较判别法（<code>direct comparison test</code>，DCT）</h3>
 <!-- dingrui:fig calc10-comparison-test-bound -->
 <figure class="dr-fig" id="fig-calc10-comparison-test-bound">
 <style>
   #fig-calc10-comparison-test-bound img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc10-comparison-test-bound .dr-fig-dark { display: none; }
+  #fig-calc10-comparison-test-bound .dr-fig-dark, #fig-calc10-comparison-test-bound .dr-fig-light-zh, #fig-calc10-comparison-test-bound .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc10-comparison-test-bound .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc10-comparison-test-bound .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc10-comparison-test-bound .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc10-comparison-test-bound .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-comparison-test-bound .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-comparison-test-bound .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-comparison-test-bound .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-comparison-test-bound_light.png" alt="a_n bounded above by b_n, term by term: if the larger series converges, the smaller one must too. / a_n 逐项被 b_n 从上方限制：若较大的级数收敛，较小的级数也必收敛。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-comparison-test-bound_dark.png" alt="a_n bounded above by b_n, term by term: if the larger series converges, the smaller one must too. / a_n 逐项被 b_n 从上方限制：若较大的级数收敛，较小的级数也必收敛。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-comparison-test-bound_light_zh.png" alt="a_n bounded above by b_n, term by term: if the larger series converges, the smaller one must too. / a_n 逐项被 b_n 从上方限制：若较大的级数收敛，较小的级数也必收敛。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-comparison-test-bound_dark_zh.png" alt="a_n bounded above by b_n, term by term: if the larger series converges, the smaller one must too. / a_n 逐项被 b_n 从上方限制：若较大的级数收敛，较小的级数也必收敛。">
 <figcaption><span data-lang="en">a_n bounded above by b_n, term by term: if the larger series converges, the smaller one must too.</span><span data-lang="zh">a_n 逐项被 b_n 从上方限制：若较大的级数收敛，较小的级数也必收敛。</span></figcaption>
 </figure>
-
-  <h3 data-lang="zh">比较判别法（<code>direct comparison test</code>，DCT）</h3>
 
   <div class="concept-box">
     <strong style="color: var(--accent);" data-lang="en">Direct Comparison Test</strong>
@@ -1841,8 +1973,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   <div class="formula-box">
     <div class="formula-label" data-lang="en">Limit Comparison Test</div>
     <div class="formula-label" data-lang="zh">极限比较判别法</div>
-    $$ \text{If } a_n > 0,\ b_n > 0 \text{ and } \lim_{n\to\infty} \frac{a_n}{b_n} = L, \quad 0 < L < \infty $$
-    $$ \text{then } \sum a_n \text{ and } \sum b_n \text{ both converge or both diverge.} $$
+    <p data-lang="en">If $a_n &gt; 0$, $b_n &gt; 0$ and $\lim_{n\to\infty} \frac{a_n}{b_n} = L$ with $0 &lt; L &lt; \infty$, then $\sum a_n$ and $\sum b_n$ both converge or both diverge.</p>
+    <p data-lang="zh">若 $a_n &gt; 0$，$b_n &gt; 0$，且 $\lim_{n\to\infty} \frac{a_n}{b_n} = L$，$0 &lt; L &lt; \infty$，则 $\sum a_n$ 与 $\sum b_n$ 同时收敛或同时发散。</p>
   </div>
 
   <div class="concept-box green">
@@ -1850,8 +1982,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <strong style="color: var(--green);" data-lang="zh">何时使用哪一种</strong>
     <span style="display:block; margin-top:8px;" data-lang="en"><strong>Direct Comparison:</strong> When you can easily show $a_n \leq b_n$ (or $a_n \geq b_n$) for all $n$.</span>
     <span style="display:block; margin-top:8px;" data-lang="zh"><strong>比较判别法：</strong>能轻松证明对所有 $n$ 都有 $a_n \leq b_n$（或 $a_n \geq b_n$）时使用。</span>
-    <span style="display:block; margin-top:4px;" data-lang="en"><strong>Limit Comparison:</strong> When the terms have similar "dominant behavior" but the inequality is hard to establish. This is usually the easier test to apply.</span>
-    <span style="display:block; margin-top:4px;" data-lang="zh"><strong>极限比较：</strong>当各项有相近的“主导行为”但不等式不易建立时使用。通常更易操作。</span>
+    <span style="display:block; margin-top:4px;" data-lang="en"><strong>Limit Comparison:</strong> When the terms have similar "dominant behavior" but the inequality is hard to establish. It avoids proving an inequality for every $n$.</span>
+    <span style="display:block; margin-top:4px;" data-lang="zh"><strong>极限比较：</strong>当各项有相近的“主导行为”但不等式不易建立时使用。它不需要对每个 $n$ 证明不等式。</span>
   </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example: Limit Comparison Test</span><span data-lang="zh">例题：极限比较判别法</span></summary>
@@ -1876,7 +2008,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
         $$\sum_{n=1}^{\infty}\frac{1}{3^n+n}$$
       </div>
       <div class="example-step"><strong><span data-lang="en">Inequality</span><span data-lang="zh">不等式</span></strong> <span data-lang="en">Making the denominator smaller makes the fraction larger:</span><span data-lang="zh">分母变小，分数变大：</span>
-        $$0&lt;\frac{1}{3^n+n}&lt;\frac{1}{3^n}\quad\text{for all } n\ge 1$$
+        $$0&lt;\frac{1}{3^n+n}&lt;\frac{1}{3^n}\qquad (n\ge 1)$$
       </div>
       <div class="example-step"><strong><span data-lang="en">Benchmark</span><span data-lang="zh">基准</span></strong> <span data-lang="en">$\sum 1/3^n$ is geometric with $r = \tfrac13$, $|r| &lt; 1$, so it converges.</span><span data-lang="zh">$\sum 1/3^n$ 是 $r = \tfrac13$、$|r| &lt; 1$ 的等比级数，收敛。</span></div>
       <div class="example-step example-result"><span data-lang="en">The given series is smaller than a convergent series, so it converges by the direct comparison test.</span><span data-lang="zh">原级数小于一个收敛级数，所以由比较判别法收敛。</span></div>
@@ -1912,22 +2044,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.7 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-7">
-  <div class="section-label">Topic 10.7</div>
+  <div class="section-label"><span data-lang="en">Topic 10.7 · BC only</span><span data-lang="zh">主题 10.7 · 仅 BC</span></div>
   <h2 data-lang="en">Alternating Series Test for Convergence</h2>
+  <h2 data-lang="zh">交错级数收敛判别法</h2>
 <!-- dingrui:fig calc10-alternating-series-brackets -->
 <figure class="dr-fig" id="fig-calc10-alternating-series-brackets">
 <style>
   #fig-calc10-alternating-series-brackets img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc10-alternating-series-brackets .dr-fig-dark { display: none; }
+  #fig-calc10-alternating-series-brackets .dr-fig-dark, #fig-calc10-alternating-series-brackets .dr-fig-light-zh, #fig-calc10-alternating-series-brackets .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc10-alternating-series-brackets .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc10-alternating-series-brackets .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc10-alternating-series-brackets .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc10-alternating-series-brackets .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-alternating-series-brackets .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-alternating-series-brackets .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-alternating-series-brackets .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-alternating-series-brackets_light.png" alt="Odd partial sums S_1, S_3, S_5, ... decrease toward S while even partial sums S_2, S_4, S_6, ... increase toward S, trapping the true sum between consecutive partial sums. / 奇数项部分和 S_1, S_3, S_5, ⋯ 从上方递减趋近 S，偶数项部分和 S_2, S_4, S_6, ⋯ 从下方递增趋近 S，真实和被相邻部分和夹在中间。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-alternating-series-brackets_dark.png" alt="Odd partial sums S_1, S_3, S_5, ... decrease toward S while even partial sums S_2, S_4, S_6, ... increase toward S, trapping the true sum between consecutive partial sums. / 奇数项部分和 S_1, S_3, S_5, ⋯ 从上方递减趋近 S，偶数项部分和 S_2, S_4, S_6, ⋯ 从下方递增趋近 S，真实和被相邻部分和夹在中间。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-alternating-series-brackets_light_zh.png" alt="Odd partial sums S_1, S_3, S_5, ... decrease toward S while even partial sums S_2, S_4, S_6, ... increase toward S, trapping the true sum between consecutive partial sums. / 奇数项部分和 S_1, S_3, S_5, ⋯ 从上方递减趋近 S，偶数项部分和 S_2, S_4, S_6, ⋯ 从下方递增趋近 S，真实和被相邻部分和夹在中间。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-alternating-series-brackets_dark_zh.png" alt="Odd partial sums S_1, S_3, S_5, ... decrease toward S while even partial sums S_2, S_4, S_6, ... increase toward S, trapping the true sum between consecutive partial sums. / 奇数项部分和 S_1, S_3, S_5, ⋯ 从上方递减趋近 S，偶数项部分和 S_2, S_4, S_6, ⋯ 从下方递增趋近 S，真实和被相邻部分和夹在中间。">
 <figcaption><span data-lang="en">Odd partial sums S_1, S_3, S_5, ... decrease toward S while even partial sums S_2, S_4, S_6, ... increase toward S, trapping the true sum between consecutive partial sums.</span><span data-lang="zh">奇数项部分和 S_1, S_3, S_5, ⋯ 从上方递减趋近 S，偶数项部分和 S_2, S_4, S_6, ⋯ 从下方递增趋近 S，真实和被相邻部分和夹在中间。</span></figcaption>
 </figure>
-
-  <h2 data-lang="zh">交错级数收敛判别法</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -1938,8 +2076,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   <div class="formula-box" style="border-top-color: var(--green);">
     <div class="formula-label" style="color: var(--green);" data-lang="en">Alternating Series Test (Leibniz Test)</div>
     <div class="formula-label" style="color: var(--green);" data-lang="zh">交错级数判别法（<code>alternating series test</code>，莱布尼茨判别法）</div>
-    $$ \text{The series } \sum_{n=1}^{\infty} (-1)^{n+1} b_n \text{ converges if:} $$
-    $$ \text{1. } b_n > 0 \quad \text{2. } b_{n+1} \leq b_n \text{ (decreasing)} \quad \text{3. } \lim_{n\to\infty} b_n = 0 $$
+    <p data-lang="en">The series $\sum_{n=1}^{\infty} (-1)^{n+1} b_n$ converges if all three conditions hold:</p>
+    <p data-lang="zh">若以下三个条件都成立，则级数 $\sum_{n=1}^{\infty} (-1)^{n+1} b_n$ 收敛：</p>
+    <ol class="sg-steps" data-lang="en"><li>$b_n &gt; 0$;</li><li>$b_{n+1} \leq b_n$ (decreasing, at least from some index on);</li><li>$\lim_{n\to\infty} b_n = 0$.</li></ol>
+    <ol class="sg-steps" data-lang="zh"><li>$b_n &gt; 0$；</li><li>$b_{n+1} \leq b_n$（单调递减，至少从某项起）；</li><li>$\lim_{n\to\infty} b_n = 0$。</li></ol>
   </div>
 
   <div class="concept-box red">
@@ -1950,8 +2090,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </div>
 
   <div class="concept-box orange">
-    <strong style="color: var(--orange);" data-lang="en">Showing $b_n$ is Decreasing</strong>
-    <strong style="color: var(--orange);" data-lang="zh">证明 $b_n$ 单调递减</strong>
+    <strong style="color: var(--orange);" data-lang="en">Showing the Terms Are Decreasing</strong>
+    <strong style="color: var(--orange);" data-lang="zh">证明各项单调递减</strong>
     <span style="display:block; margin-top:8px;" data-lang="en">Two common approaches:</span>
     <span style="display:block; margin-top:8px;" data-lang="zh">两种常用方法：</span>
     <span style="display:block; margin-top:4px;" data-lang="en">1. Show $b_{n+1} < b_n$ directly (algebraic manipulation).</span>
@@ -1996,7 +2136,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       </div>
       <div class="example-step"><strong><span data-lang="en">Positive</span><span data-lang="zh">为正</span></strong> <span data-lang="en">$b_n = \dfrac{\ln n}{n} &gt; 0$ for $n \ge 2$.</span><span data-lang="zh">当 $n \ge 2$ 时 $b_n = \dfrac{\ln n}{n} &gt; 0$。</span></div>
       <div class="example-step"><strong><span data-lang="en">Decreasing</span><span data-lang="zh">递减</span></strong> <span data-lang="en">Let $f(x) = \dfrac{\ln x}{x}$. Then</span><span data-lang="zh">设 $f(x) = \dfrac{\ln x}{x}$，则</span>
-        $$f'(x)=\frac{1-\ln x}{x^2}&lt;0\quad\text{for } x&gt;e$$
+        $$f'(x)=\frac{1-\ln x}{x^2}&lt;0\qquad (x&gt;e)$$
       </div>
       <div class="example-step"><strong><span data-lang="en">Eventually</span><span data-lang="zh">从某项起</span></strong> <span data-lang="en">So $b_n$ is decreasing for $n \ge 3$; the first terms do not affect convergence.</span><span data-lang="zh">所以 $b_n$ 从 $n \ge 3$ 起单调递减；前几项不影响收敛性。</span></div>
       <div class="example-step"><strong><span data-lang="en">Limit</span><span data-lang="zh">极限</span></strong> <span data-lang="en">By L'Hospital's rule, $\displaystyle\lim_{x\to\infty}\frac{\ln x}{x}=\lim_{x\to\infty}\frac{1/x}{1}=0$.</span><span data-lang="zh">由洛必达法则，$\displaystyle\lim_{x\to\infty}\frac{\ln x}{x}=\lim_{x\to\infty}\frac{1/x}{1}=0$。</span></div>
@@ -2033,7 +2173,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.8 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-8">
-  <div class="section-label">Topic 10.8</div>
+  <div class="section-label"><span data-lang="en">Topic 10.8 · BC only</span><span data-lang="zh">主题 10.8 · 仅 BC</span></div>
   <h2 data-lang="en">Ratio Test for Convergence</h2>
   <h2 data-lang="zh">收敛的比值判别法</h2>
 
@@ -2100,6 +2240,29 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </div>
   </details>
 
+  <h3><span data-lang="en">Why the Ratio Test Works</span><span data-lang="zh">比值判别法为何成立</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: comparison with a geometric series</span><span data-lang="zh">第一性原理：与等比级数比较</span></div>
+    <p data-lang="en">When $L &lt; 1$, the terms eventually shrink at least as fast as a geometric series.</p>
+    <p data-lang="zh">当 $L &lt; 1$ 时，各项从某项起至少像等比级数一样快地缩小。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>Suppose $L &lt; 1$ and pick a number $r$ with $L &lt; r &lt; 1$.</li>
+      <li>Since $\left|\dfrac{a_{n+1}}{a_n}\right| \to L$, there is an index $N$ with $|a_{n+1}| \le r\,|a_n|$ for every $n \ge N$.</li>
+      <li>Repeating this, $|a_{N+k}| \le |a_N|\,r^k$ for $k = 0, 1, 2, \ldots$</li>
+      <li>$\sum_k |a_N|\,r^k$ is geometric with $0 &lt; r &lt; 1$, so it converges. By the direct comparison test $\sum |a_n|$ converges (the first $N$ terms do not matter), so $\sum a_n$ converges absolutely.</li>
+      <li>If $L &gt; 1$, then $|a_{n+1}| &gt; |a_n|$ from some index on, so the terms cannot tend to $0$ and the series diverges by the $n$th term test.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>设 $L &lt; 1$，取一个数 $r$ 使 $L &lt; r &lt; 1$。</li>
+      <li>因为 $\left|\dfrac{a_{n+1}}{a_n}\right| \to L$，存在指标 $N$，使得对每个 $n \ge N$ 都有 $|a_{n+1}| \le r\,|a_n|$。</li>
+      <li>反复使用这一点，得 $|a_{N+k}| \le |a_N|\,r^k$（$k = 0, 1, 2, \ldots$）。</li>
+      <li>$\sum_k |a_N|\,r^k$ 是 $0 &lt; r &lt; 1$ 的等比级数，收敛。由比较判别法 $\sum |a_n|$ 收敛（前 $N$ 项无关紧要），所以 $\sum a_n$ 绝对收敛。</li>
+      <li>若 $L &gt; 1$，则从某项起 $|a_{n+1}| &gt; |a_n|$，各项不可能趋于 $0$，由第 $n$ 项判别法级数发散。</li>
+    </ol>
+    <p data-lang="en">Example: for $\sum 5^n/n!$ the ratio is $\dfrac{5}{n+1}$, which is at most $\tfrac12$ once $n \ge 9$, so from there on the terms shrink at least as fast as a geometric series with $r = \tfrac12$. When $L = 1$ no such $r &lt; 1$ exists, and the test is silent.</p>
+    <p data-lang="zh">例：对 $\sum 5^n/n!$，比值为 $\dfrac{5}{n+1}$，当 $n \ge 9$ 时它不超过 $\tfrac12$，所以从这一项起各项至少像 $r = \tfrac12$ 的等比级数一样快地缩小。当 $L = 1$ 时找不到这样的 $r &lt; 1$，判别法便无话可说。</p>
+  </div>
+
   <div class="concept-box red">
     <strong style="color: var(--red);" data-lang="en">Where the Ratio Test Fails</strong>
     <strong style="color: var(--red);" data-lang="zh">比值判别法失效之处</strong>
@@ -2133,6 +2296,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">Does $\displaystyle\sum_{n=1}^{\infty}\frac{2^n\, n!}{n^n}$ converge?</span><span data-lang="zh">$\displaystyle\sum_{n=1}^{\infty}\frac{2^n\, n!}{n^n}$ 是否收敛？</span></summary>
       <div class="sg-a"><p data-lang="en">$\dfrac{a_{n+1}}{a_n} = \dfrac{2^{n+1}(n+1)!}{(n+1)^{n+1}}\cdot\dfrac{n^n}{2^n\, n!} = \dfrac{2(n+1)\,n^n}{(n+1)^{n+1}} = 2\left(\dfrac{n}{n+1}\right)^n$. Since $\left(\dfrac{n}{n+1}\right)^n = \dfrac{1}{(1+1/n)^n} \to \dfrac1e$, $L = \dfrac2e \approx 0.736 &lt; 1$, so the series converges absolutely.</p><p data-lang="zh">$\dfrac{a_{n+1}}{a_n} = \dfrac{2^{n+1}(n+1)!}{(n+1)^{n+1}}\cdot\dfrac{n^n}{2^n\, n!} = \dfrac{2(n+1)\,n^n}{(n+1)^{n+1}} = 2\left(\dfrac{n}{n+1}\right)^n$。因为 $\left(\dfrac{n}{n+1}\right)^n = \dfrac{1}{(1+1/n)^n} \to \dfrac1e$，所以 $L = \dfrac2e \approx 0.736 &lt; 1$，级数绝对收敛。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Show that the ratio test gives $L = 1$ for every $p$-series $\sum 1/n^p$, and explain why that means the test cannot separate $p = 2$ from $p = 1$.</span><span data-lang="zh">说明比值判别法对每个 $p$ 级数 $\sum 1/n^p$ 都得到 $L = 1$，并解释为什么这意味着该判别法无法区分 $p = 2$ 与 $p = 1$。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\left|\dfrac{a_{n+1}}{a_n}\right| = \dfrac{n^p}{(n+1)^p} = \left(\dfrac{n}{n+1}\right)^p \to 1^p = 1$ for every $p$. Both $\sum 1/n^2$ (converges) and $\sum 1/n$ (diverges) give the same $L = 1$, so the value $L = 1$ cannot tell them apart; use the $p$-series rule instead.</p><p data-lang="zh">对每个 $p$，$\left|\dfrac{a_{n+1}}{a_n}\right| = \dfrac{n^p}{(n+1)^p} = \left(\dfrac{n}{n+1}\right)^p \to 1^p = 1$。$\sum 1/n^2$（收敛）与 $\sum 1/n$（发散）给出同样的 $L = 1$，所以 $L = 1$ 无法区分两者；应改用 $p$ 级数规则。</p></div>
+    </details>
   </div>
 </section>
 
@@ -2142,27 +2309,33 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.9 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-9">
-  <div class="section-label">Topic 10.9</div>
+  <div class="section-label"><span data-lang="en">Topic 10.9 · BC only</span><span data-lang="zh">主题 10.9 · 仅 BC</span></div>
   <h2 data-lang="en">Determining Absolute or Conditional Convergence</h2>
+  <h2 data-lang="zh">判别绝对收敛或条件收敛</h2>
 <!-- dingrui:fig calc10-conditional-convergence-classification -->
 <figure class="dr-fig" id="fig-calc10-conditional-convergence-classification">
 <style>
   #fig-calc10-conditional-convergence-classification img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc10-conditional-convergence-classification .dr-fig-dark { display: none; }
+  #fig-calc10-conditional-convergence-classification .dr-fig-dark, #fig-calc10-conditional-convergence-classification .dr-fig-light-zh, #fig-calc10-conditional-convergence-classification .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc10-conditional-convergence-classification .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc10-conditional-convergence-classification .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc10-conditional-convergence-classification .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc10-conditional-convergence-classification .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-conditional-convergence-classification .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-conditional-convergence-classification .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-conditional-convergence-classification .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-conditional-convergence-classification_light.png" alt="Absolutely convergent series form a strict subset of convergent series; conditionally convergent series are the convergent series left over once the absolutely convergent ones are removed. / 绝对收敛级数是收敛级数的真子集；条件收敛级数是除去绝对收敛级数后剩下的收敛级数。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-conditional-convergence-classification_dark.png" alt="Absolutely convergent series form a strict subset of convergent series; conditionally convergent series are the convergent series left over once the absolutely convergent ones are removed. / 绝对收敛级数是收敛级数的真子集；条件收敛级数是除去绝对收敛级数后剩下的收敛级数。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-conditional-convergence-classification_light_zh.png" alt="Absolutely convergent series form a strict subset of convergent series; conditionally convergent series are the convergent series left over once the absolutely convergent ones are removed. / 绝对收敛级数是收敛级数的真子集；条件收敛级数是除去绝对收敛级数后剩下的收敛级数。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-conditional-convergence-classification_dark_zh.png" alt="Absolutely convergent series form a strict subset of convergent series; conditionally convergent series are the convergent series left over once the absolutely convergent ones are removed. / 绝对收敛级数是收敛级数的真子集；条件收敛级数是除去绝对收敛级数后剩下的收敛级数。">
 <figcaption><span data-lang="en">Absolutely convergent series form a strict subset of convergent series; conditionally convergent series are the convergent series left over once the absolutely convergent ones are removed.</span><span data-lang="zh">绝对收敛级数是收敛级数的真子集；条件收敛级数是除去绝对收敛级数后剩下的收敛级数。</span></figcaption>
 </figure>
 
-  <h2 data-lang="zh">判别绝对收敛或条件收敛</h2>
-
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
-    <ul data-lang="en"><li>Define absolute convergence and conditional convergence.</li><li>State that absolute convergence implies convergence, and that the converse is false.</li><li>Test $\sum |a_n|$ first, with a $p$-series, comparison or ratio test.</li><li>Apply the alternating series test to the original series when $\sum |a_n|$ diverges.</li><li>Classify series whose signs are not strictly alternating, such as $\sum \sin n / n^2$.</li></ul>
-    <ul data-lang="zh"><li>定义绝对收敛与条件收敛。</li><li>说明绝对收敛蕴含收敛，且逆命题不成立。</li><li>先用 $p$ 级数、比较或比值判别法检验 $\sum |a_n|$。</li><li>当 $\sum |a_n|$ 发散时，对原级数使用交错级数判别法。</li><li>判别符号并非严格交替的级数，例如 $\sum \sin n / n^2$。</li></ul>
+    <ul data-lang="en"><li>Define absolute convergence and conditional convergence.</li><li>State that absolute convergence implies convergence, and that the converse is false.</li><li>Test $\sum |a_n|$ first, with a $p$-series, comparison or ratio test.</li><li>Apply the alternating series test to the original series when $\sum |a_n|$ diverges.</li><li>Classify series whose signs are not strictly alternating, such as $\sum \sin n / n^2$.</li><li>Explain why reordering the terms keeps the sum of an absolutely convergent series but can change the sum of a conditionally convergent one.</li></ul>
+    <ul data-lang="zh"><li>定义绝对收敛与条件收敛。</li><li>说明绝对收敛蕴含收敛，且逆命题不成立。</li><li>先用 $p$ 级数、比较或比值判别法检验 $\sum |a_n|$。</li><li>当 $\sum |a_n|$ 发散时，对原级数使用交错级数判别法。</li><li>判别符号并非严格交替的级数，例如 $\sum \sin n / n^2$。</li><li>解释为什么重排各项不改变绝对收敛级数的和，却可能改变条件收敛级数的和。</li></ul>
   </div>
 
   <div class="concept-box">
@@ -2225,6 +2398,83 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     </div>
   </div>
   </details>
+  <h3><span data-lang="en">Reordering the Terms: Why Absolute Convergence Matters</span><span data-lang="zh">重排各项：绝对收敛为何重要</span></h3>
+  <p data-lang="en">A finite sum gives the same total in any order. An infinite series is different: its sum is the limit of its partial sums, and the partial sums depend on the order in which the terms are added.</p>
+  <p data-lang="zh">有限和按任何顺序相加，结果都一样。无穷级数则不同：它的和是部分和的极限，而部分和取决于各项相加的顺序。</p>
+  <p data-lang="en">A <strong>rearrangement</strong> uses every term exactly once, in a new order. A <strong>regrouping</strong> keeps the order and only inserts parentheses, as in $(a_1 + a_2) + (a_3 + a_4) + \cdots$.</p>
+  <p data-lang="zh"><strong>重排（<code>rearrangement</code>）</strong>是把每一项恰好用一次，但换一种顺序。<strong>重新分组（<code>regrouping</code>）</strong>则保持顺序，只加上括号，例如 $(a_1 + a_2) + (a_3 + a_4) + \cdots$。</p>
+
+  <div class="concept-box green">
+    <strong><span data-lang="en">Absolutely Convergent: The Sum Is Safe</span><span data-lang="zh">绝对收敛：和不会改变</span></strong>
+    <span data-lang="en">If $\sum a_n$ converges absolutely with sum $S$, then every rearrangement and every regrouping of it also converges, and the sum is still $S$. Informally: because $\sum |a_n|$ converges, all the terms beyond some point have a total size as small as we like, so once enough terms have been added, every ordering has collected the same large terms.</span>
+    <span data-lang="zh">若 $\sum a_n$ 绝对收敛且和为 $S$，则它的任何重排和任何重新分组也都收敛，和仍为 $S$。直观地说：因为 $\sum |a_n|$ 收敛，从某项起之后所有项的总大小可以任意小，所以加了足够多的项之后，无论按什么顺序，都已收集到相同的那些较大的项。</span>
+  </div>
+
+  <div class="concept-box red">
+    <strong><span data-lang="en">Conditionally Convergent: The Order Can Change the Sum</span><span data-lang="zh">条件收敛：顺序可以改变和</span></strong>
+    <span data-lang="en">A conditionally convergent series can be rearranged to give a different sum. Its positive terms alone diverge to $\infty$ and its negative terms alone diverge to $-\infty$; the sum is a balance between two infinite totals, and the order decides how they balance.</span>
+    <span data-lang="zh">条件收敛的级数经过重排可以得到不同的和。它的正项单独相加发散到 $\infty$，负项单独相加发散到 $-\infty$；它的和是两个无穷总量之间的平衡，而顺序决定了怎样平衡。</span>
+  </div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Rearranging the Alternating Harmonic Series</span><span data-lang="zh">例题：重排交错调和级数</span></summary>
+  <div class="example-card">
+    <div class="example-steps">
+      <div class="example-step"><strong><span data-lang="en">Question</span><span data-lang="zh">问题</span></strong> <span data-lang="en">The alternating harmonic series converges to $\ln 2 \approx 0.6931$ (Topic 10.5). Rearrange it so that each positive term is followed by two negative terms, and find the new sum.</span><span data-lang="zh">交错调和级数收敛到 $\ln 2 \approx 0.6931$（主题 10.5）。把它重排为每个正项后面跟两个负项，求新的和。</span>
+        $$1-\frac12-\frac14+\frac13-\frac16-\frac18+\frac15-\frac1{10}-\frac1{12}+\cdots$$
+      </div>
+      <div class="example-step"><strong><span data-lang="en">Same terms</span><span data-lang="zh">同样的项</span></strong> <span data-lang="en">The odd denominators $1, 3, 5, \ldots$ appear once each with a plus sign, and the even denominators $2, 4, 6, \ldots$ appear once each with a minus sign: only the order has changed.</span><span data-lang="zh">奇数分母 $1, 3, 5, \ldots$ 各出现一次且带正号，偶数分母 $2, 4, 6, \ldots$ 各出现一次且带负号：只是顺序变了。</span></div>
+      <div class="example-step"><strong><span data-lang="en">One block</span><span data-lang="zh">一个块</span></strong> <span data-lang="en">Block $k$ is $\dfrac{1}{2k-1} - \dfrac{1}{4k-2} - \dfrac{1}{4k}$. Since $\dfrac{1}{2k-1} - \dfrac{1}{4k-2} = \dfrac{1}{4k-2}$, the block equals</span><span data-lang="zh">第 $k$ 块为 $\dfrac{1}{2k-1} - \dfrac{1}{4k-2} - \dfrac{1}{4k}$。因为 $\dfrac{1}{2k-1} - \dfrac{1}{4k-2} = \dfrac{1}{4k-2}$，这一块等于</span>
+        $$\frac{1}{4k-2}-\frac{1}{4k}=\frac12\left(\frac{1}{2k-1}-\frac{1}{2k}\right)$$
+      </div>
+      <div class="example-step"><strong><span data-lang="en">Add the blocks</span><span data-lang="zh">各块相加</span></strong> <span data-lang="en">The blocks are half of $\left(1-\tfrac12\right)+\left(\tfrac13-\tfrac14\right)+\cdots$, the original series in pairs, so they add up to $\tfrac12\ln 2$. A partial sum that stops inside a block differs from the last complete block total by at most two terms, and those tend to $0$.</span><span data-lang="zh">这些块是 $\left(1-\tfrac12\right)+\left(\tfrac13-\tfrac14\right)+\cdots$（原级数两两分组）的一半，所以总和为 $\tfrac12\ln 2$。在某一块中间停止的部分和，与最后一个完整块的累计和至多相差两项，而这些项趋于 $0$。</span></div>
+      <div class="example-step example-result"><span data-lang="en">The rearranged series converges to $\tfrac12\ln 2 \approx 0.3466$, half the original sum: the same terms in a different order give a different sum.</span><span data-lang="zh">重排后的级数收敛到 $\tfrac12\ln 2 \approx 0.3466$，是原来和的一半：同样的项换了顺序，和就变了。</span></div>
+      <div class="example-step"><strong><span data-lang="en">Why this works</span><span data-lang="zh">原理</span></strong> <span data-lang="en">The new order brings in negative terms twice as fast as positive ones, so the balance between the two infinite totals settles at a lower value.</span><span data-lang="zh">新顺序引入负项的速度是正项的两倍，所以两个无穷总量之间的平衡落在一个更低的值上。</span></div>
+    </div>
+  </div>
+  </details>
+
+  <p data-lang="en">This is no accident. <strong>Riemann's rearrangement theorem</strong>, stated informally: the terms of a conditionally convergent series can be rearranged to converge to any real number you choose, or to diverge.</p>
+  <p data-lang="zh">这并非偶然。<strong>黎曼重排定理（<code>Riemann rearrangement theorem</code>）</strong>的非正式表述：条件收敛级数的各项经过重排，可以收敛到你任意指定的实数，也可以发散。</p>
+  <p data-lang="en">The idea: add positive terms until the total passes the target, then negative terms until it drops below, and repeat. Both parts diverge, so you never run out, and $a_n \to 0$, so the overshoots shrink to $0$.</p>
+  <p data-lang="zh">思路：先加正项直到总和超过目标，再加负项直到低于目标，如此反复。正负两部分都发散，所以永远不会用完；又因为 $a_n \to 0$，每次越过目标的量会缩小到 $0$。</p>
+  <p data-lang="en">Regrouping without reordering is safer: inserting parentheses into a convergent series keeps its sum, because the grouped partial sums are some of the original partial sums. Removing parentheses is the risky direction: $(1 - 1) + (1 - 1) + \cdots = 0$, but $1 - 1 + 1 - 1 + \cdots$ has partial sums $1, 0, 1, 0, \ldots$ and diverges.</p>
+  <p data-lang="zh">只分组不重排则较为安全：给收敛级数加括号不会改变它的和，因为分组后的部分和就是原来部分和中的一部分。去掉括号才是有风险的方向：$(1 - 1) + (1 - 1) + \cdots = 0$，但 $1 - 1 + 1 - 1 + \cdots$ 的部分和为 $1, 0, 1, 0, \ldots$，发散。</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th><span data-lang="en">Property</span><span data-lang="zh">性质</span></th>
+        <th><span data-lang="en">Absolutely convergent</span><span data-lang="zh">绝对收敛</span></th>
+        <th><span data-lang="en">Conditionally convergent</span><span data-lang="zh">条件收敛</span></th>
+      </tr>
+      <tr>
+        <td><span data-lang="en">Example</span><span data-lang="zh">例子</span></td>
+        <td>$\sum (-1)^{n+1}/n^2$</td>
+        <td>$\sum (-1)^{n+1}/n$</td>
+      </tr>
+      <tr>
+        <td><span data-lang="en">Series of absolute values</span><span data-lang="zh">绝对值级数</span></td>
+        <td><span data-lang="en">converges</span><span data-lang="zh">收敛</span></td>
+        <td><span data-lang="en">diverges</span><span data-lang="zh">发散</span></td>
+      </tr>
+      <tr>
+        <td><span data-lang="en">Positive terms alone; negative terms alone</span><span data-lang="zh">正项单独求和；负项单独求和</span></td>
+        <td><span data-lang="en">both converge</span><span data-lang="zh">都收敛</span></td>
+        <td><span data-lang="en">both diverge</span><span data-lang="zh">都发散</span></td>
+      </tr>
+      <tr>
+        <td><span data-lang="en">Rearranging the terms</span><span data-lang="zh">重排各项</span></td>
+        <td><span data-lang="en">same sum, every time</span><span data-lang="zh">和总是不变</span></td>
+        <td><span data-lang="en">can give any sum, or diverge</span><span data-lang="zh">可以得到任意的和，也可以发散</span></td>
+      </tr>
+      <tr>
+        <td><span data-lang="en">How it is shown</span><span data-lang="zh">如何判定</span></td>
+        <td><span data-lang="en">a test on $\sum |a_n|$ ($p$-series, comparison, ratio)</span><span data-lang="zh">对 $\sum |a_n|$ 用判别法（$p$ 级数、比较、比值）</span></td>
+        <td><span data-lang="en">$\sum |a_n|$ diverges, and a test such as the alternating series test shows $\sum a_n$ converges</span><span data-lang="zh">$\sum |a_n|$ 发散，且用交错级数判别法等证明 $\sum a_n$ 收敛</span></td>
+      </tr>
+    </table>
+  </div>
+
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
     <p data-lang="en">Classify in a fixed order and name each test: first $\sum |a_n|$, then the original series. The answer conditionally convergent needs both halves shown: $\sum |a_n|$ diverges and $\sum a_n$ converges.</p>
@@ -2244,6 +2494,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">Classify $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n n}{n+1}$.</span><span data-lang="zh">判别 $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n n}{n+1}$ 的类型。</span></summary>
       <div class="sg-a"><p data-lang="en">Divergent: $|a_n| = \dfrac{n}{n+1} \to 1$, so the terms do not tend to $0$ (the $n$th term test).</p><p data-lang="zh">发散：$|a_n| = \dfrac{n}{n+1} \to 1$，各项不趋于 $0$（第 $n$ 项判别法）。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why the terms of $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^2}$ can be put in any order without changing the sum, while the terms of $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}$ cannot.</span><span data-lang="zh">解释为什么 $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^2}$ 的各项可以按任意顺序排列而和不变，而 $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}$ 的各项不行。</span></summary>
+      <div class="sg-a"><p data-lang="en">The first series converges absolutely, since $\sum 1/n^2$ is a $p$-series with $p = 2 &gt; 1$; every rearrangement of an absolutely convergent series has the same sum. The second converges only conditionally, since $\sum 1/n$ diverges; its order matters, and the worked example above rearranges it to $\tfrac12\ln 2$ instead of $\ln 2$.</p><p data-lang="zh">第一个级数绝对收敛，因为 $\sum 1/n^2$ 是 $p = 2 &gt; 1$ 的 $p$ 级数；绝对收敛级数的任何重排都有相同的和。第二个级数只是条件收敛，因为 $\sum 1/n$ 发散；它的顺序很重要，上面的例题把它重排后得到 $\tfrac12\ln 2$，而不是 $\ln 2$。</p></div>
+    </details>
   </div>
 </section>
 
@@ -2253,22 +2507,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.10 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-10">
-  <div class="section-label">Topic 10.10</div>
+  <div class="section-label"><span data-lang="en">Topic 10.10 · BC only</span><span data-lang="zh">主题 10.10 · 仅 BC</span></div>
   <h2 data-lang="en">Alternating Series Error Bound</h2>
+  <h2 data-lang="zh">交错级数误差界</h2>
 <!-- dingrui:fig calc10-error-bound-next-term -->
 <figure class="dr-fig" id="fig-calc10-error-bound-next-term">
 <style>
   #fig-calc10-error-bound-next-term img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc10-error-bound-next-term .dr-fig-dark { display: none; }
+  #fig-calc10-error-bound-next-term .dr-fig-dark, #fig-calc10-error-bound-next-term .dr-fig-light-zh, #fig-calc10-error-bound-next-term .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc10-error-bound-next-term .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc10-error-bound-next-term .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc10-error-bound-next-term .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc10-error-bound-next-term .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-error-bound-next-term .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-error-bound-next-term .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-error-bound-next-term .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-error-bound-next-term_light.png" alt="The distance from a partial sum S_n to the true sum S is at most the size of the first omitted term, b_{n+1}. / 部分和 S_n 到真实和 S 的距离至多为第一个被舍弃项的大小 b_{n+1}。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-error-bound-next-term_dark.png" alt="The distance from a partial sum S_n to the true sum S is at most the size of the first omitted term, b_{n+1}. / 部分和 S_n 到真实和 S 的距离至多为第一个被舍弃项的大小 b_{n+1}。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-error-bound-next-term_light_zh.png" alt="The distance from a partial sum S_n to the true sum S is at most the size of the first omitted term, b_{n+1}. / 部分和 S_n 到真实和 S 的距离至多为第一个被舍弃项的大小 b_{n+1}。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-error-bound-next-term_dark_zh.png" alt="The distance from a partial sum S_n to the true sum S is at most the size of the first omitted term, b_{n+1}. / 部分和 S_n 到真实和 S 的距离至多为第一个被舍弃项的大小 b_{n+1}。">
 <figcaption><span data-lang="en">The distance from a partial sum S_n to the true sum S is at most the size of the first omitted term, b_{n+1}.</span><span data-lang="zh">部分和 S_n 到真实和 S 的距离至多为第一个被舍弃项的大小 b_{n+1}。</span></figcaption>
 </figure>
-
-  <h2 data-lang="zh">交错级数误差界</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -2354,6 +2614,10 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">Why can the alternating series error bound not be used for $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n n}{n+1}$?</span><span data-lang="zh">为什么不能对 $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n n}{n+1}$ 使用交错级数误差界？</span></summary>
       <div class="sg-a"><p data-lang="en">Its $b_n = \dfrac{n}{n+1} \to 1$, so the alternating series test conditions fail; in fact the series diverges by the $n$th term test, so there is no sum to approximate.</p><p data-lang="zh">其 $b_n = \dfrac{n}{n+1} \to 1$，交错级数判别法的条件不成立；事实上由第 $n$ 项判别法该级数发散，根本没有可近似的和。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">For the alternating harmonic series, $S_4 = \tfrac{7}{12}$ and $S_5 = \tfrac{47}{60}$. Without using the value of the sum, explain why the sum $S$ lies between them, and bound $|S - S_4|$.</span><span data-lang="zh">对交错调和级数，$S_4 = \tfrac{7}{12}$，$S_5 = \tfrac{47}{60}$。不使用级数和的值，解释为什么和 $S$ 位于两者之间，并给出 $|S - S_4|$ 的界。</span></summary>
+      <div class="sg-a"><p data-lang="en">The alternating series test conditions hold ($b_n = 1/n$ is positive, decreasing and tends to $0$). So the odd partial sums decrease toward $S$ and the even ones increase toward $S$, and every pair of consecutive partial sums brackets $S$: $\tfrac{7}{12} \approx 0.5833 \le S \le \tfrac{47}{60} \approx 0.7833$. The gap is $S_5 - S_4 = b_5 = \tfrac15$, so $|S - S_4| \le \tfrac15 = 0.2$. (Indeed $\ln 2 \approx 0.6931$.)</p><p data-lang="zh">交错级数判别法的条件成立（$b_n = 1/n$ 为正、单调递减且趋于 $0$）。所以奇数项部分和递减趋于 $S$，偶数项部分和递增趋于 $S$，任何相邻两个部分和都把 $S$ 夹在中间：$\tfrac{7}{12} \approx 0.5833 \le S \le \tfrac{47}{60} \approx 0.7833$。两者之差为 $S_5 - S_4 = b_5 = \tfrac15$，所以 $|S - S_4| \le \tfrac15 = 0.2$。（确实 $\ln 2 \approx 0.6931$。）</p></div>
+    </details>
   </div>
 </section>
 
@@ -2363,7 +2627,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.11 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-11">
-  <div class="section-label">Topic 10.11</div>
+  <div class="section-label"><span data-lang="en">Topic 10.11 · BC only</span><span data-lang="zh">主题 10.11 · 仅 BC</span></div>
   <h2 data-lang="en">Finding Taylor Polynomial Approximations of Functions</h2>
   <h2 data-lang="zh">求函数的泰勒多项式近似</h2>
 
@@ -2381,17 +2645,38 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </div>
 
   <div class="formula-box">
-    <div class="formula-label" data-lang="en">Taylor Polynomial of Degree $n$</div>
-    <div class="formula-label" data-lang="zh">$n$ 次泰勒多项式（<code>nth-degree Taylor polynomial</code>）</div>
+    <div class="formula-label" data-lang="en">Taylor Polynomial</div>
+    <div class="formula-label" data-lang="zh">泰勒多项式</div>
     $$ P_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x-a)^k = f(a) + f'(a)(x-a) + \frac{f''(a)}{2!}(x-a)^2 + \cdots $$
   </div>
 
   <div class="concept-box green">
-    <strong style="color: var(--green);" data-lang="en">Maclaurin Polynomial = Taylor at $a = 0$</strong>
-    <strong style="color: var(--green);" data-lang="zh">麦克劳林多项式 = $a = 0$ 处的泰勒多项式</strong>
+    <strong style="color: var(--green);" data-lang="en">Maclaurin Polynomial: A Taylor Polynomial Centred at Zero</strong>
+    <strong style="color: var(--green);" data-lang="zh">麦克劳林多项式：以零为中心的泰勒多项式</strong>
     <span style="display:block; margin-top:8px;" data-lang="en">A Maclaurin polynomial is simply a Taylor polynomial centered at $x = 0$:</span>
     <span style="display:block; margin-top:8px;" data-lang="zh"><strong>麦克劳林多项式（<code>Maclaurin series</code> 的多项式版本）</strong>就是以 $x = 0$ 为<strong>中心（<code>center of a power series</code>）</strong>的泰勒多项式：</span>
     $$ P_n(x) = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 + \frac{f'''(0)}{3!}x^3 + \cdots $$
+  </div>
+
+  <h3><span data-lang="en">Where the Factorials Come From</span><span data-lang="zh">阶乘从何而来</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: matching derivatives at the centre</span><span data-lang="zh">第一性原理：在中心处匹配各阶导数</span></div>
+    <p data-lang="en">Write $P(x) = c_0 + c_1(x-a) + c_2(x-a)^2 + \cdots + c_n(x-a)^n$ and ask for $P^{(k)}(a) = f^{(k)}(a)$ for $k = 0, 1, \ldots, n$.</p>
+    <p data-lang="zh">设 $P(x) = c_0 + c_1(x-a) + c_2(x-a)^2 + \cdots + c_n(x-a)^n$，要求对 $k = 0, 1, \ldots, n$ 都有 $P^{(k)}(a) = f^{(k)}(a)$。</p>
+    <ol class="sg-steps" data-lang="en">
+      <li>At $x = a$ every term except $c_0$ is $0$, so $P(a) = c_0$ and $c_0 = f(a)$.</li>
+      <li>Differentiate once: $P'(x) = c_1 + 2c_2(x-a) + 3c_3(x-a)^2 + \cdots$, so $P'(a) = c_1$ and $c_1 = f'(a)$.</li>
+      <li>Differentiate again: $P''(x) = 2c_2 + 3\cdot 2\,c_3(x-a) + \cdots$, so $P''(a) = 2c_2$ and $c_2 = \dfrac{f''(a)}{2!}$.</li>
+      <li>In general, differentiating $(x-a)^k$ $k$ times leaves the constant $k!$. Lower powers have already become $0$, and higher powers still carry a factor $(x-a)$, which is $0$ at $x = a$. So $P^{(k)}(a) = k!\,c_k$ and $c_k = \dfrac{f^{(k)}(a)}{k!}$.</li>
+    </ol>
+    <ol class="sg-steps" data-lang="zh">
+      <li>在 $x = a$ 处，除 $c_0$ 以外的各项都为 $0$，所以 $P(a) = c_0$，$c_0 = f(a)$。</li>
+      <li>求一次导：$P'(x) = c_1 + 2c_2(x-a) + 3c_3(x-a)^2 + \cdots$，所以 $P'(a) = c_1$，$c_1 = f'(a)$。</li>
+      <li>再求导：$P''(x) = 2c_2 + 3\cdot 2\,c_3(x-a) + \cdots$，所以 $P''(a) = 2c_2$，$c_2 = \dfrac{f''(a)}{2!}$。</li>
+      <li>一般地，对 $(x-a)^k$ 求 $k$ 次导数后剩下常数 $k!$。较低次的幂已经变成 $0$，较高次的幂仍带有因子 $(x-a)$，在 $x = a$ 处为 $0$。所以 $P^{(k)}(a) = k!\,c_k$，$c_k = \dfrac{f^{(k)}(a)}{k!}$。</li>
+    </ol>
+    <p data-lang="en">Read backwards, the same fact gives $f^{(k)}(a) = k! \times$ (the coefficient of $(x-a)^k$). In the table example below, $f''(2) = 4$ gives the coefficient $\tfrac{4}{2!} = 2$.</p>
+    <p data-lang="zh">反过来读，同一事实给出 $f^{(k)}(a) = k! \times$（$(x-a)^k$ 的系数）。在下面由数值表构造的例题中，$f''(2) = 4$ 给出系数 $\tfrac{4}{2!} = 2$。</p>
   </div>
 
   <!-- ─── INTERACTIVE TAYLOR POLYNOMIAL VISUALIZER ─── -->
@@ -2470,6 +2755,14 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">Find the second-degree Taylor polynomial for $\ln x$ about $x = 1$ and use it to approximate $\ln(1.1)$.</span><span data-lang="zh">求 $\ln x$ 关于 $x = 1$ 的二次泰勒多项式，并用它近似 $\ln(1.1)$。</span></summary>
       <div class="sg-a"><p data-lang="en">$f(1) = 0$, $f'(x) = 1/x$ gives $f'(1) = 1$, and $f''(x) = -1/x^2$ gives $f''(1) = -1$. So $P_2(x) = (x-1) - \dfrac{(x-1)^2}{2}$ and $\ln(1.1) \approx 0.1 - 0.005 = 0.095$. (A calculator gives $0.09531$.)</p><p data-lang="zh">$f(1) = 0$；$f'(x) = 1/x$ 得 $f'(1) = 1$；$f''(x) = -1/x^2$ 得 $f''(1) = -1$。所以 $P_2(x) = (x-1) - \dfrac{(x-1)^2}{2}$，$\ln(1.1) \approx 0.1 - 0.005 = 0.095$。（计算器给出 $0.09531$。）</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why the coefficient of $(x-a)^2$ in a Taylor polynomial is $\dfrac{f''(a)}{2}$ and not $f''(a)$.</span><span data-lang="zh">解释为什么泰勒多项式中 $(x-a)^2$ 的系数是 $\dfrac{f''(a)}{2}$ 而不是 $f''(a)$。</span></summary>
+      <div class="sg-a"><p data-lang="en">The polynomial must have the same second derivative as $f$ at $a$. Differentiating $c_2(x-a)^2$ twice gives $2c_2$, while the lower terms become $0$ and the higher terms still contain a factor $(x-a)$, which is $0$ at $x = a$. So $P''(a) = 2c_2$, and $2c_2 = f''(a)$ gives $c_2 = \dfrac{f''(a)}{2}$. With $c_2 = f''(a)$ the curvature at the centre would be doubled.</p><p data-lang="zh">多项式在 $a$ 处的二阶导数必须与 $f$ 相同。对 $c_2(x-a)^2$ 求两次导得 $2c_2$，较低次的项变为 $0$，较高次的项仍带有因子 $(x-a)$，在 $x = a$ 处为 $0$。所以 $P''(a) = 2c_2$，由 $2c_2 = f''(a)$ 得 $c_2 = \dfrac{f''(a)}{2}$。若取 $c_2 = f''(a)$，中心处的弯曲程度就会加倍。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Use Figure 10.2: at $x = 2$, which of $P_1$, $P_3$ and $P_5$ is closest to $\sin x$? Check by computing each value.</span><span data-lang="zh">利用图 10.2：在 $x = 2$ 处，$P_1$、$P_3$ 与 $P_5$ 中哪一个最接近 $\sin x$？逐一计算加以验证。</span></summary>
+      <div class="sg-a"><p data-lang="en">On the graph, at $x = 2$ the line $P_1$ is far above $\sin x$, $P_3$ is below it, and $P_5$ almost touches it. The values: $P_1(2) = 2$, $P_3(2) = 2 - \tfrac{8}{6} \approx 0.6667$, $P_5(2) = 2 - \tfrac{8}{6} + \tfrac{32}{120} \approx 0.9333$, while $\sin 2 \approx 0.9093$. So $P_5$ is closest (error about $0.024$), as expected from the higher degree.</p><p data-lang="zh">从图上看，在 $x = 2$ 处直线 $P_1$ 远在 $\sin x$ 上方，$P_3$ 在其下方，而 $P_5$ 几乎与之重合。数值为：$P_1(2) = 2$，$P_3(2) = 2 - \tfrac{8}{6} \approx 0.6667$，$P_5(2) = 2 - \tfrac{8}{6} + \tfrac{32}{120} \approx 0.9333$，而 $\sin 2 \approx 0.9093$。所以 $P_5$ 最接近（误差约 $0.024$），这与次数更高的预期一致。</p></div>
+    </details>
   </div>
 </section>
 
@@ -2479,22 +2772,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.12 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-12">
-  <div class="section-label">Topic 10.12</div>
+  <div class="section-label"><span data-lang="en">Topic 10.12 · BC only</span><span data-lang="zh">主题 10.12 · 仅 BC</span></div>
   <h2 data-lang="en">Lagrange Error Bound</h2>
+  <h2 data-lang="zh">拉格朗日误差界</h2>
 <!-- dingrui:fig calc10-lagrange-error-gap -->
 <figure class="dr-fig" id="fig-calc10-lagrange-error-gap">
 <style>
   #fig-calc10-lagrange-error-gap img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc10-lagrange-error-gap .dr-fig-dark { display: none; }
+  #fig-calc10-lagrange-error-gap .dr-fig-dark, #fig-calc10-lagrange-error-gap .dr-fig-light-zh, #fig-calc10-lagrange-error-gap .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc10-lagrange-error-gap .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc10-lagrange-error-gap .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc10-lagrange-error-gap .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc10-lagrange-error-gap .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-lagrange-error-gap .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-lagrange-error-gap .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-lagrange-error-gap .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-lagrange-error-gap_light.png" alt="At a fixed x, the vertical gap between f(x) and the degree-n Taylor polynomial P_n(x) is the remainder R_n(x), bounded using the maximum of the (n+1)th derivative. / 在固定的 x 处，f(x) 与 n 次泰勒多项式 P_n(x) 之间的竖直差距即为余项 R_n(x)，可用 (n+1) 阶导数的最大值来界定。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-lagrange-error-gap_dark.png" alt="At a fixed x, the vertical gap between f(x) and the degree-n Taylor polynomial P_n(x) is the remainder R_n(x), bounded using the maximum of the (n+1)th derivative. / 在固定的 x 处，f(x) 与 n 次泰勒多项式 P_n(x) 之间的竖直差距即为余项 R_n(x)，可用 (n+1) 阶导数的最大值来界定。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-lagrange-error-gap_light_zh.png" alt="At a fixed x, the vertical gap between f(x) and the degree-n Taylor polynomial P_n(x) is the remainder R_n(x), bounded using the maximum of the (n+1)th derivative. / 在固定的 x 处，f(x) 与 n 次泰勒多项式 P_n(x) 之间的竖直差距即为余项 R_n(x)，可用 (n+1) 阶导数的最大值来界定。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-lagrange-error-gap_dark_zh.png" alt="At a fixed x, the vertical gap between f(x) and the degree-n Taylor polynomial P_n(x) is the remainder R_n(x), bounded using the maximum of the (n+1)th derivative. / 在固定的 x 处，f(x) 与 n 次泰勒多项式 P_n(x) 之间的竖直差距即为余项 R_n(x)，可用 (n+1) 阶导数的最大值来界定。">
 <figcaption><span data-lang="en">At a fixed x, the vertical gap between f(x) and the degree-n Taylor polynomial P_n(x) is the remainder R_n(x), bounded using the maximum of the (n+1)th derivative.</span><span data-lang="zh">在固定的 x 处，f(x) 与 n 次泰勒多项式 P_n(x) 之间的竖直差距即为余项 R_n(x)，可用 (n+1) 阶导数的最大值来界定。</span></figcaption>
 </figure>
-
-  <h2 data-lang="zh">拉格朗日误差界</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -2580,6 +2879,14 @@ body.lang-zh [data-lang="en"] { display: none !important; }
       <summary><span data-lang="en">A student takes $M = |f^{(n+1)}(a)|$, the value at the centre only. Why is that not a valid choice in general?</span><span data-lang="zh">某学生只取中心处的值 $M = |f^{(n+1)}(a)|$。为什么这一般不是有效的选择？</span></summary>
       <div class="sg-a"><p data-lang="en">$M$ must bound $|f^{(n+1)}(c)|$ for every $c$ between $a$ and $x$, because the theorem only says the error equals $\dfrac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$ for some unknown $c$ there. The value at $a$ can be smaller than the values further along.</p><p data-lang="zh">$M$ 必须对 $a$ 与 $x$ 之间的每个 $c$ 都是 $|f^{(n+1)}(c)|$ 的上界，因为定理只说明误差等于 $\dfrac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$，其中 $c$ 是该区间内某个未知的点。$a$ 处的值可能小于区间其他位置的值。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">In the worked example for $e^{0.2}$, would $M = 2$ also be a valid choice? What error bound does it give, and why is any valid $M$ acceptable?</span><span data-lang="zh">在估计 $e^{0.2}$ 的例题中，$M = 2$ 也是有效的选择吗？它给出什么误差界？为什么任何有效的 $M$ 都可以？</span></summary>
+      <div class="sg-a"><p data-lang="en">Yes. On $[0, 0.2]$, $f'''(c) = e^c \le e^{0.2} &lt; 2$, so $M = 2$ bounds $|f'''|$ there. It gives $\dfrac{2\,(0.2)^3}{3!} = \dfrac{0.016}{6} \approx 0.0027$. The theorem says the error equals $\dfrac{f'''(c)}{3!}(0.2)^3$ for some unknown $c$, so any $M$ at least as large as every $|f'''(c)|$ gives a true bound; a smaller valid $M$ simply gives a tighter one ($0.0027$ instead of $0.004$ with $M = 3$).</p><p data-lang="zh">是的。在 $[0, 0.2]$ 上 $f'''(c) = e^c \le e^{0.2} &lt; 2$，所以 $M = 2$ 是该区间上 $|f'''|$ 的一个上界。它给出 $\dfrac{2\,(0.2)^3}{3!} = \dfrac{0.016}{6} \approx 0.0027$。定理说明误差等于 $\dfrac{f'''(c)}{3!}(0.2)^3$，其中 $c$ 是某个未知的点，所以任何不小于所有 $|f'''(c)|$ 的 $M$ 都给出正确的界；有效的 $M$ 越小，界越紧（$0.0027$，而 $M = 3$ 时为 $0.004$）。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">For $\cos(0.5)$ approximated by the Maclaurin polynomial $P_4$ (the second item in this check), could the alternating series error bound be used instead of the Lagrange bound? Which bound results?</span><span data-lang="zh">用麦克劳林多项式 $P_4$ 近似 $\cos(0.5)$ 时（本组第二题），能否改用交错级数误差界代替拉格朗日误差界？得到什么界？</span></summary>
+      <div class="sg-a"><p data-lang="en">Yes. At $x = 0.5$ the series $1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \dfrac{x^6}{6!} + \cdots$ alternates, and its terms $\dfrac{(0.5)^{2n}}{(2n)!}$ are positive, decreasing and tend to $0$. $P_4$ stops after the $x^4$ term, so the first omitted term is $\dfrac{(0.5)^6}{6!} = \dfrac{0.015625}{720} \approx 0.0000217$. That is a smaller bound than the Lagrange value $0.00026$; both statements are true, and either answers the question.</p><p data-lang="zh">可以。在 $x = 0.5$ 处，级数 $1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \dfrac{x^6}{6!} + \cdots$ 正负交替，其各项 $\dfrac{(0.5)^{2n}}{(2n)!}$ 为正、单调递减且趋于 $0$。$P_4$ 截止到 $x^4$ 项，所以第一个被舍弃的项为 $\dfrac{(0.5)^6}{6!} = \dfrac{0.015625}{720} \approx 0.0000217$。这比拉格朗日误差界 $0.00026$ 更小；两个结论都成立，用哪一个都能回答问题。</p></div>
+    </details>
   </div>
 </section>
 
@@ -2589,22 +2896,28 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.13 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-13">
-  <div class="section-label">Topic 10.13</div>
+  <div class="section-label"><span data-lang="en">Topic 10.13 · BC only</span><span data-lang="zh">主题 10.13 · 仅 BC</span></div>
   <h2 data-lang="en">Radius and Interval of Convergence of Power Series</h2>
+  <h2 data-lang="zh">幂级数的收敛半径与收敛区间</h2>
 <!-- dingrui:fig calc10-interval-endpoints -->
 <figure class="dr-fig" id="fig-calc10-interval-endpoints">
 <style>
   #fig-calc10-interval-endpoints img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc10-interval-endpoints .dr-fig-dark { display: none; }
+  #fig-calc10-interval-endpoints .dr-fig-dark, #fig-calc10-interval-endpoints .dr-fig-light-zh, #fig-calc10-interval-endpoints .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc10-interval-endpoints .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc10-interval-endpoints .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc10-interval-endpoints .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc10-interval-endpoints .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-interval-endpoints .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-interval-endpoints .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-interval-endpoints .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-interval-endpoints_light.png" alt="The interval of convergence [1, 5) with a closed dot at x = 1 (included, endpoint converges) and an open circle at x = 5 (excluded, endpoint diverges). / 收敛区间 [1, 5)：x = 1 处为实心点（该端点收敛，取等号），x = 5 处为空心圈（该端点发散，不取等号）。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-interval-endpoints_dark.png" alt="The interval of convergence [1, 5) with a closed dot at x = 1 (included, endpoint converges) and an open circle at x = 5 (excluded, endpoint diverges). / 收敛区间 [1, 5)：x = 1 处为实心点（该端点收敛，取等号），x = 5 处为空心圈（该端点发散，不取等号）。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-interval-endpoints_light_zh.png" alt="The interval of convergence [1, 5) with a closed dot at x = 1 (included, endpoint converges) and an open circle at x = 5 (excluded, endpoint diverges). / 收敛区间 [1, 5)：x = 1 处为实心点（该端点收敛，取等号），x = 5 处为空心圈（该端点发散，不取等号）。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-interval-endpoints_dark_zh.png" alt="The interval of convergence [1, 5) with a closed dot at x = 1 (included, endpoint converges) and an open circle at x = 5 (excluded, endpoint diverges). / 收敛区间 [1, 5)：x = 1 处为实心点（该端点收敛，取等号），x = 5 处为空心圈（该端点发散，不取等号）。">
 <figcaption><span data-lang="en">The interval of convergence [1, 5) with a closed dot at x = 1 (included, endpoint converges) and an open circle at x = 5 (excluded, endpoint diverges).</span><span data-lang="zh">收敛区间 [1, 5)：x = 1 处为实心点（该端点收敛，取等号），x = 5 处为空心圈（该端点发散，不取等号）。</span></figcaption>
 </figure>
-
-  <h2 data-lang="zh">幂级数的收敛半径与收敛区间</h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -2622,9 +2935,9 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   <div class="formula-box" style="border-top-color: var(--purple);">
     <div class="formula-label" style="color: var(--purple);" data-lang="en">Finding Radius of Convergence</div>
     <div class="formula-label" style="color: var(--purple);" data-lang="zh">求收敛半径（<code>radius of convergence</code>）</div>
-    $$ R = \lim_{n\to\infty} \left|\frac{a_n}{a_{n+1}}\right| \quad \text{(or use the ratio test on the series)} $$
-    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="en">The series converges when $|x - c| < R$ and diverges when $|x - c| > R$. The shortcut formula needs every coefficient nonzero and the limit to exist; for a series with only even or odd powers, such as $\sum x^{2n}/4^n$, apply the ratio test to the whole term instead.</p>
-    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="zh">当 $|x - c| < R$ 时级数收敛，当 $|x - c| > R$ 时发散。该简便公式要求每个系数都不为零且极限存在；对只含偶次或奇次幂的级数（如 $\sum x^{2n}/4^n$），应对整个通项使用比值判别法。</p>
+    $$ R = \lim_{n\to\infty} \left|\frac{a_n}{a_{n+1}}\right| $$
+    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="en">You can also apply the ratio test to the whole series. The series converges when $|x - c| < R$ and diverges when $|x - c| > R$. The shortcut formula needs every coefficient nonzero and the limit to exist; for a series with only even or odd powers, such as $\sum x^{2n}/4^n$, apply the ratio test to the whole term instead.</p>
+    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px;" data-lang="zh">也可以对整个级数使用比值判别法。当 $|x - c| < R$ 时级数收敛，当 $|x - c| > R$ 时发散。该简便公式要求每个系数都不为零且极限存在；对只含偶次或奇次幂的级数（如 $\sum x^{2n}/4^n$），应对整个通项使用比值判别法。</p>
   </div>
 
   <div class="card">
@@ -2717,7 +3030,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.14 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-14">
-  <div class="section-label">Topic 10.14</div>
+  <div class="section-label"><span data-lang="en">Topic 10.14 · BC only</span><span data-lang="zh">主题 10.14 · 仅 BC</span></div>
   <h2 data-lang="en">Finding Taylor or Maclaurin Series for a Function</h2>
   <h2 data-lang="zh">求函数的泰勒或麦克劳林级数</h2>
 
@@ -2819,7 +3132,7 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <!-- TOPIC 10.15 -->
 <!-- ═══════════════════════════════════════════════ -->
 <section class="section" id="s10-15">
-  <div class="section-label">Topic 10.15</div>
+  <div class="section-label"><span data-lang="en">Topic 10.15 · BC only</span><span data-lang="zh">主题 10.15 · 仅 BC</span></div>
   <h2 data-lang="en">Representing Functions as Power Series</h2>
   <h2 data-lang="zh">将函数表示为幂级数</h2>
 
@@ -2913,20 +3226,26 @@ body.lang-zh [data-lang="en"] { display: none !important; }
 <section class="section" id="convergence-flowchart">
   <div class="section-label">Reference</div>
   <h2 data-lang="en">Which Convergence Test Should I Use?</h2>
+  <h2 data-lang="zh">应该使用哪个收敛判别法？</h2>
 <!-- dingrui:fig calc10-convergence-test-flowchart -->
 <figure class="dr-fig" id="fig-calc10-convergence-test-flowchart">
 <style>
   #fig-calc10-convergence-test-flowchart img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  #fig-calc10-convergence-test-flowchart .dr-fig-dark { display: none; }
+  #fig-calc10-convergence-test-flowchart .dr-fig-dark, #fig-calc10-convergence-test-flowchart .dr-fig-light-zh, #fig-calc10-convergence-test-flowchart .dr-fig-dark-zh { display: none; }
   [data-theme="dark"] #fig-calc10-convergence-test-flowchart .dr-fig-light { display: none; }
   [data-theme="dark"] #fig-calc10-convergence-test-flowchart .dr-fig-dark { display: block; }
+  body.lang-zh #fig-calc10-convergence-test-flowchart .dr-fig-light { display: none; }
+  body.lang-zh #fig-calc10-convergence-test-flowchart .dr-fig-light-zh { display: block; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-convergence-test-flowchart .dr-fig-dark { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-convergence-test-flowchart .dr-fig-light-zh { display: none; }
+  [data-theme="dark"] body.lang-zh #fig-calc10-convergence-test-flowchart .dr-fig-dark-zh { display: block; }
 </style>
 <img class="dr-fig-light" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-convergence-test-flowchart_light.png" alt="Decision flowchart for choosing a convergence test, from the nth Term Test through geometric, p-series, alternating, ratio, comparison, and integral tests. / 选择收敛判别法的决策流程图，依次经过第 n 项判别法、等比级数、p 级数、交错级数、比值判别法、比较判别法和积分判别法。">
 <img class="dr-fig-dark" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-convergence-test-flowchart_dark.png" alt="Decision flowchart for choosing a convergence test, from the nth Term Test through geometric, p-series, alternating, ratio, comparison, and integral tests. / 选择收敛判别法的决策流程图，依次经过第 n 项判别法、等比级数、p 级数、交错级数、比值判别法、比较判别法和积分判别法。">
+<img class="dr-fig-light-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-convergence-test-flowchart_light_zh.png" alt="Decision flowchart for choosing a convergence test, from the nth Term Test through geometric, p-series, alternating, ratio, comparison, and integral tests. / 选择收敛判别法的决策流程图，依次经过第 n 项判别法、等比级数、p 级数、交错级数、比值判别法、比较判别法和积分判别法。">
+<img class="dr-fig-dark-zh" src="../../out/figures/Unit_10_Sequences_and_Series/calc10-convergence-test-flowchart_dark_zh.png" alt="Decision flowchart for choosing a convergence test, from the nth Term Test through geometric, p-series, alternating, ratio, comparison, and integral tests. / 选择收敛判别法的决策流程图，依次经过第 n 项判别法、等比级数、p 级数、交错级数、比值判别法、比较判别法和积分判别法。">
 <figcaption><span data-lang="en">Decision flowchart for choosing a convergence test, from the nth Term Test through geometric, p-series, alternating, ratio, comparison, and integral tests.</span><span data-lang="zh">选择收敛判别法的决策流程图，依次经过第 n 项判别法、等比级数、p 级数、交错级数、比值判别法、比较判别法和积分判别法。</span></figcaption>
 </figure>
-
-  <h2 data-lang="zh">应该使用哪个收敛判别法？</h2>
 
   <div class="card">
     <div class="card-header">
@@ -3047,8 +3366,8 @@ body.lang-zh [data-lang="en"] { display: none !important; }
   </div>
 
   <div class="concept-box red">
-    <strong style="color: var(--red);" data-lang="en">Top Mistakes to Avoid</strong>
-    <strong style="color: var(--red);" data-lang="zh">最常见的错误</strong>
+    <strong style="color: var(--red);" data-lang="en">Mistakes to Avoid</strong>
+    <strong style="color: var(--red);" data-lang="zh">需要避免的错误</strong>
     <span style="display:block; margin-top:8px;" data-lang="en">1. Not verifying conditions for a convergence test (especially the AST).</span>
     <span style="display:block; margin-top:8px;" data-lang="zh">1. 不验证收敛判别法的前提条件（尤其是交错级数判别法）。</span>
     <span style="display:block; margin-top:4px;" data-lang="en">2. Saying "by the nth Term Test, the series converges": it only proves divergence!</span>
@@ -3060,6 +3379,16 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <span style="display:block; margin-top:4px;" data-lang="en">5. Writing the general term of a Taylor series with the wrong factorial or exponent.</span>
     <span style="display:block; margin-top:4px;" data-lang="zh">5. 泰勒级数通项的阶乘或指数写错。</span>
   </div>
+
+  <h3><span data-lang="en">Further Reading</span><span data-lang="zh">延伸阅读</span></h3>
+  <ul class="sg-list" data-lang="en">
+    <li><a href="https://openstax.org/details/books/calculus-volume-2" target="_blank" rel="noopener">OpenStax Calculus Volume 2</a>, Chapters 5 and 6: <a href="https://openstax.org/books/calculus-volume-2/pages/5-3-the-divergence-and-integral-tests" target="_blank" rel="noopener">The Divergence and Integral Tests</a>, <a href="https://openstax.org/books/calculus-volume-2/pages/5-5-alternating-series" target="_blank" rel="noopener">Alternating Series</a> and <a href="https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series" target="_blank" rel="noopener">Taylor and Maclaurin Series</a>.</li>
+    <li>Paul's Online Math Notes (Lamar University): <a href="https://tutorial.math.lamar.edu/Classes/CalcII/AbsoluteConvergence.aspx" target="_blank" rel="noopener">Absolute Convergence</a> (including rearrangements) and <a href="https://tutorial.math.lamar.edu/Classes/CalcII/TaylorSeries.aspx" target="_blank" rel="noopener">Taylor Series</a>, with more worked examples.</li>
+  </ul>
+  <ul class="sg-list" data-lang="zh">
+    <li><a href="https://openstax.org/details/books/calculus-volume-2" target="_blank" rel="noopener">OpenStax Calculus Volume 2</a> 第 5、6 章：<a href="https://openstax.org/books/calculus-volume-2/pages/5-3-the-divergence-and-integral-tests" target="_blank" rel="noopener">The Divergence and Integral Tests</a>、<a href="https://openstax.org/books/calculus-volume-2/pages/5-5-alternating-series" target="_blank" rel="noopener">Alternating Series</a> 与 <a href="https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series" target="_blank" rel="noopener">Taylor and Maclaurin Series</a>。</li>
+    <li>Paul's Online Math Notes（拉马尔大学）：<a href="https://tutorial.math.lamar.edu/Classes/CalcII/AbsoluteConvergence.aspx" target="_blank" rel="noopener">Absolute Convergence</a>（含重排）与 <a href="https://tutorial.math.lamar.edu/Classes/CalcII/TaylorSeries.aspx" target="_blank" rel="noopener">Taylor Series</a>，有更多例题。</li>
+  </ul>
 </section>
 
 <hr class="sep">
@@ -3090,13 +3419,13 @@ body.lang-zh [data-lang="en"] { display: none !important; }
     <div class="flashcard" onclick="flipCard(this)">
       <div class="flashcard-inner">
         <div class="flashcard-front"><span data-lang="en">nth Term Test:<br>If $\lim a_n \neq 0$, then…?</span><span data-lang="zh">第 n 项判别法：<br>若 $\lim a_n \neq 0$，则……？</span></div>
-        <div class="flashcard-back"><br>$$\lim a_n \neq 0 \;\Rightarrow\; \sum a_n \text{ diverges}$$<br><span data-lang="en">converse fails</span><span data-lang="zh">逆命题不成立</span></div>
+        <div class="flashcard-back"><br><span data-lang="en">If $\lim a_n \neq 0$, then $\sum a_n$ diverges.<br>The converse fails.</span><span data-lang="zh">若 $\lim a_n \neq 0$，则 $\sum a_n$ 发散。<br>逆命题不成立。</span></div>
       </div>
     </div>
     <div class="flashcard" onclick="flipCard(this)">
       <div class="flashcard-inner">
         <div class="flashcard-front"><span data-lang="en">$p$-Series:<br>$\sum 1/n^p$ converges when…?</span><span data-lang="zh">$p$ 级数：<br>$\sum 1/n^p$ 何时收敛？</span></div>
-        <div class="flashcard-back"><br>$$\sum \frac{1}{n^p} \text{ converges} \iff p > 1$$</div>
+        <div class="flashcard-back"><br><span data-lang="en">$\sum 1/n^p$ converges when $p &gt; 1$ and diverges when $p \le 1$.</span><span data-lang="zh">$\sum 1/n^p$ 在 $p &gt; 1$ 时收敛，在 $p \le 1$ 时发散。</span></div>
       </div>
     </div>
     <div class="flashcard" onclick="flipCard(this)">
@@ -3320,7 +3649,7 @@ function updateDashboard() {
   const pct = quizScore.total > 0 ? Math.round((quizScore.correct / quizScore.total) * 100) : 0;
   const dashQuiz = document.getElementById('dashQuiz');
   const dashQuizBar = document.getElementById('dashQuizBar');
-  if (dashQuiz) dashQuiz.textContent = quizScore.total > 0 ? pct + '%' : '—';
+  if (dashQuiz) dashQuiz.textContent = quizScore.total > 0 ? pct + '%' : '-';
   if (dashQuizBar) dashQuizBar.style.width = (quizScore.total / totalQ * 100) + '%';
 
   const dashPractice = document.getElementById('dashPractice');
@@ -3470,7 +3799,7 @@ function checkPractice(inputId, correct, feedbackId) {
     practiceScore.correct++;
     updateDashboard();
   } else {
-    fb.innerHTML = '<span data-lang="en">✗ Not quite — try again or the answer is ' + correct + '.</span><span data-lang="zh">✗ 还差一点 — 再试一次，正确答案是 ' + correct + '。</span>';
+    fb.innerHTML = '<span data-lang="en">✗ Not quite: try again, or the answer is ' + correct + '.</span><span data-lang="zh">✗ 还差一点：再试一次，正确答案是 ' + correct + '。</span>';
     fb.classList.add('wrong', 'show');
   }
 }
@@ -3662,7 +3991,7 @@ updateDashboard();
       banner.style.background = 'var(--green-light)';
       banner.style.borderColor = 'var(--green)';
       banner.style.color = 'var(--green)';
-      banner.innerHTML = '|r| = ' + Math.abs(r).toFixed(2) + ' < 1 — Series converges!';
+      banner.innerHTML = '|r| = ' + Math.abs(r).toFixed(2) + ' < 1: the series converges!';
     } else {
       exactEl.textContent = 'DNE';
       banner.style.display = 'block';
@@ -3670,7 +3999,7 @@ updateDashboard();
       banner.style.background = 'var(--red-light)';
       banner.style.borderColor = 'var(--red)';
       banner.style.color = 'var(--red)';
-      banner.innerHTML = '|r| = ' + Math.abs(r).toFixed(2) + ' ≥ 1 — Series diverges!';
+      banner.innerHTML = '|r| = ' + Math.abs(r).toFixed(2) + ' ≥ 1: the series diverges!';
     }
   }
 
