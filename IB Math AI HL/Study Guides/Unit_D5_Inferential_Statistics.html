@@ -809,20 +809,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -851,8 +859,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <meta name="dingrui:courses" content="hl,sl">
@@ -876,7 +884,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -897,7 +905,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -942,13 +950,33 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">6 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">26 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
+        <a class="sidebar-course-link" href="Unit_A1_Representation_of_Functions.html"><span data-lang="en">Unit A1: Representation of Functions</span><span data-lang="zh">单元 A1：函数的表示</span></a>
+        <a class="sidebar-course-link" href="Unit_A2_Polynomial_Models.html"><span data-lang="en">Unit A2: Polynomial Models</span><span data-lang="zh">单元 A2：多项式模型</span></a>
+        <a class="sidebar-course-link" href="Unit_A3_Functions_with_Asymptotes.html"><span data-lang="en">Unit A3: Functions with Asymptotes</span><span data-lang="zh">单元 A3：带渐近线的函数</span></a>
+        <a class="sidebar-course-link" href="Unit_A4_Trigonometric_Functions.html"><span data-lang="en">Unit A4: Trigonometric Functions</span><span data-lang="zh">单元 A4：三角函数</span></a>
+        <a class="sidebar-course-link" href="Unit_A5_Piecewise_Functions.html"><span data-lang="en">Unit A5: Piecewise Functions</span><span data-lang="zh">单元 A5：分段函数</span></a>
+        <a class="sidebar-course-link" href="Unit_A6_Transformations_of_Graphs.html"><span data-lang="en">Unit A6: Transformations of Graphs</span><span data-lang="zh">单元 A6：图像变换</span></a>
+        <a class="sidebar-course-link" href="Unit_B1_Approximation_and_Error.html"><span data-lang="en">Unit B1: Approximation and Error</span><span data-lang="zh">单元 B1：近似与误差</span></a>
+        <a class="sidebar-course-link" href="Unit_B2_Sequences_and_Series.html"><span data-lang="en">Unit B2: Sequences and Series</span><span data-lang="zh">单元 B2：数列与级数</span></a>
         <a class="sidebar-course-link" href="Unit_B3_Financial_Mathematics.html"><span data-lang="en">Unit B3: Financial Mathematics</span><span data-lang="zh">单元 B3：金融数学</span></a>
+        <a class="sidebar-course-link" href="Unit_B4_Exponentials_and_Logarithms.html"><span data-lang="en">Unit B4: Exponentials and Logarithms</span><span data-lang="zh">单元 B4：指数与对数</span></a>
         <a class="sidebar-course-link" href="Unit_B5_Matrices_and_Markov_Chains.html"><span data-lang="en">Unit B5: Matrices and Markov Chains</span><span data-lang="zh">单元 B5：矩阵与马尔可夫链</span></a>
-        <a class="sidebar-course-link" href="Unit_C1_Straight_Lines_and_Voronoi_Diagrams.html"><span data-lang="en">Unit C1: Straight Lines and Voronoi Diagrams</span><span data-lang="zh">单元 C1：直线与沃罗诺伊图</span></a>
+        <a class="sidebar-course-link" href="Unit_C1_Straight_Lines_and_Voronoi_Diagrams.html"><span data-lang="en">Unit C1: Straight Line Geometry</span><span data-lang="zh">单元 C1：直线几何</span></a>
+        <a class="sidebar-course-link" href="Unit_C2_Surface_Areas_Volumes_and_Circles.html"><span data-lang="en">Unit C2: Surface Areas, Volumes and Circles</span><span data-lang="zh">单元 C2：表面积、体积与圆</span></a>
+        <a class="sidebar-course-link" href="Unit_C3_Trigonometry_and_Applications.html"><span data-lang="en">Unit C3: Trigonometry and its Applications</span><span data-lang="zh">单元 C3：三角学及其应用</span></a>
+        <a class="sidebar-course-link" href="Unit_C4_Vectors_and_Kinematics.html"><span data-lang="en">Unit C4: Vectors and Kinematics</span><span data-lang="zh">单元 C4：向量与运动学</span></a>
         <a class="sidebar-course-link" href="Unit_C5_Graph_Theory.html"><span data-lang="en">Unit C5: Graph Theory</span><span data-lang="zh">单元 C5：图论</span></a>
+        <a class="sidebar-course-link" href="Unit_D1_Univariate_Data_and_Sampling.html"><span data-lang="en">Unit D1: Univariate Data and Sampling</span><span data-lang="zh">单元 D1：单变量数据与抽样</span></a>
+        <a class="sidebar-course-link" href="Unit_D2_Bivariate_Data.html"><span data-lang="en">Unit D2: Bivariate Data</span><span data-lang="zh">单元 D2：双变量数据</span></a>
+        <a class="sidebar-course-link" href="Unit_D3_Probability.html"><span data-lang="en">Unit D3: Probability</span><span data-lang="zh">单元 D3：概率</span></a>
+        <a class="sidebar-course-link" href="Unit_D4_Probability_Distributions.html"><span data-lang="en">Unit D4: Probability Distributions</span><span data-lang="zh">单元 D4：概率分布</span></a>
         <a class="sidebar-course-link sidebar-course-link--current" href="Unit_D5_Inferential_Statistics.html" aria-current="page"><span data-lang="en">Unit D5: Inferential Statistics</span><span data-lang="zh">单元 D5：推断统计</span></a>
+        <a class="sidebar-course-link" href="Unit_E1_Differential_Calculus_Principles.html"><span data-lang="en">Unit E1: Principles of Differential Calculus</span><span data-lang="zh">单元 E1：微分学原理</span></a>
+        <a class="sidebar-course-link" href="Unit_E2_Differentiation_Techniques.html"><span data-lang="en">Unit E2: Differentiation Techniques</span><span data-lang="zh">单元 E2：微分技巧</span></a>
+        <a class="sidebar-course-link" href="Unit_E3_Integration_Techniques.html"><span data-lang="en">Unit E3: Integration Techniques</span><span data-lang="zh">单元 E3：积分技巧</span></a>
+        <a class="sidebar-course-link" href="Unit_E4_Calculus_Problem_Solving.html"><span data-lang="en">Unit E4: Calculus Problem Solving</span><span data-lang="zh">单元 E4：微积分解决问题</span></a>
         <a class="sidebar-course-link" href="Unit_E5_Differential_Equations_and_Modelling.html"><span data-lang="en">Unit E5: Differential Equations and Modelling</span><span data-lang="zh">单元 E5：微分方程与建模</span></a>
       </div>
     </details>
@@ -997,14 +1025,28 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="cram-cheat">
     <strong><span data-lang="en">Everything in this unit, on one card.</span><span data-lang="zh">整个单元浓缩成一张卡。</span></strong>
     <p><strong><span data-lang="en">Core (SL 4.10, 4.11; SL and HL):</span><span data-lang="zh">核心内容（SL 4.10、4.11；SL 与 HL 共同）：</span></strong></p>
-    $$ r_s = \text{Pearson's } r \text{ applied to the ranks} \qquad \left( r_s = 1 - \frac{6\sum d^2}{n(n^2-1)} \text{ when there are no ties} \right) $$
-    $$ \chi^2_{calc} = \sum \frac{(f_o - f_e)^2}{f_e} \qquad f_e = \frac{\text{row total} \times \text{column total}}{\text{grand total}} $$
-    $$ \text{Independence: } \nu = (r-1)(c-1) \qquad \text{Goodness of fit: } \nu = k - 1 - (\text{number of estimated parameters}) $$
-    $$ \text{Decision: } p\text{-value} &lt; \alpha \Rightarrow \text{reject } H_0; \quad p\text{-value} \ge \alpha \Rightarrow \text{do not reject } H_0 $$
+    $$ r_s = 1 - \frac{6\sum d^2}{n(n^2-1)} \qquad \chi^2_{calc} = \sum \frac{(f_o - f_e)^2}{f_e} $$
+    <ul class="sg-list">
+      <li data-lang="en">$r_s$ is Pearson's $r$ applied to the ranks; the $\sum d^2$ formula is exact only when there are no tied ranks.</li>
+      <li data-lang="zh">$r_s$ 就是对名次计算的皮尔逊 $r$；$\sum d^2$ 公式只在没有并列名次时精确。</li>
+      <li data-lang="en">Expected frequency of a cell: $f_e$ = row total × column total ÷ grand total.</li>
+      <li data-lang="zh">某格的期望频数：$f_e$ = 行合计 × 列合计 ÷ 总计。</li>
+      <li data-lang="en">Degrees of freedom: independence $\nu = (r-1)(c-1)$; goodness of fit $\nu = k - 1 - m$, where $m$ is the number of parameters estimated from the data.</li>
+      <li data-lang="zh">自由度：独立性检验 $\nu = (r-1)(c-1)$；拟合优度检验 $\nu = k - 1 - m$，其中 $m$ 为用数据估计的参数个数。</li>
+      <li data-lang="en">Decision: p-value $&lt; \alpha$, reject $H_0$; p-value $\ge \alpha$, do not reject $H_0$.</li>
+      <li data-lang="zh">判断：p 值 $&lt; \alpha$，拒绝 $H_0$；p 值 $\ge \alpha$，不拒绝 $H_0$。</li>
+    </ul>
     <div data-course="hl">
     <p><strong><span data-lang="en">HL only (AHL 4.15, 4.16, 4.18):</span><span data-lang="zh">仅 HL（AHL 4.15、4.16、4.18）：</span></strong></p>
-    $$ \bar{X} \sim N\!\left(\mu, \frac{\sigma^2}{n}\right) \text{ (approximately, for large } n\text{)} \qquad \bar{x} \pm z^{*}\frac{\sigma}{\sqrt{n}} \qquad \bar{x} \pm t^{*}\frac{s_{n-1}}{\sqrt{n}} $$
-    $$ P(\text{type I}) = P(\text{reject } H_0 \mid H_0 \text{ true}) \qquad P(\text{type II}) = P(\text{do not reject } H_0 \mid H_1 \text{ true}) $$
+    $$ \bar{X} \sim N\!\left(\mu, \frac{\sigma^2}{n}\right) \qquad \bar{x} \pm z^{*}\frac{\sigma}{\sqrt{n}} \qquad \bar{x} \pm t^{*}\frac{s_{n-1}}{\sqrt{n}} $$
+    <ul class="sg-list">
+      <li data-lang="en">$\bar{X}$ is exactly normal when the population is normal, and approximately normal for large $n$ by the central limit theorem.</li>
+      <li data-lang="zh">总体服从正态分布时 $\bar{X}$ 恰好服从正态分布；$n$ 较大时，由中心极限定理，它近似服从正态分布。</li>
+      <li data-lang="en">Use $z^{*}$ when $\sigma$ is known; use $t^{*}$ with $\nu = n - 1$ when $\sigma$ is unknown and the population is normal.</li>
+      <li data-lang="zh">$\sigma$ 已知时用 $z^{*}$；$\sigma$ 未知且总体服从正态分布时，用自由度 $\nu = n - 1$ 的 $t^{*}$。</li>
+      <li data-lang="en">Type I error: reject $H_0$ when $H_0$ is true. Type II error: do not reject $H_0$ when $H_0$ is false.</li>
+      <li data-lang="zh">第一类错误：$H_0$ 为真却拒绝 $H_0$。第二类错误：$H_0$ 为假却不拒绝 $H_0$。</li>
+    </ul>
     </div>
     <p class="sg-list" data-lang="en"><strong>Decision tree:</strong> two categorical variables in a table &rarr; chi-squared test for independence; one variable against a claimed distribution &rarr; goodness of fit; two independent means from normal populations &rarr; two-sample t-test; monotonic association in ranked or skewed data &rarr; Spearman.</p>
     <p class="sg-list" data-lang="zh"><strong>关键词决策树：</strong>表格中两个分类变量 &rarr; 卡方独立性检验（<code>chi-squared test for independence</code>）；一个变量与某个声称的分布比较 &rarr; 拟合优度检验（<code>goodness of fit</code>）；来自正态总体的两个独立样本均值 &rarr; 双样本 t 检验（<code>t-test</code>）；有序或偏态数据中的单调关系 &rarr; 斯皮尔曼（<code>Spearman</code>）。</p>
@@ -1039,39 +1081,58 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <h3><span data-lang="en">What $r_s$ measures</span><span data-lang="zh">$r_s$ 衡量什么</span></h3>
   <p data-lang="en"><strong>Definition.</strong> Spearman's rank correlation coefficient $r_s$ is Pearson's product-moment correlation coefficient calculated on the <em>ranks</em> of the data instead of the raw values. Rank each variable separately (rank 1 for the smallest value, or rank 1 for the largest, as long as both variables use the same direction), then find Pearson's $r$ for the pairs of ranks.</p>
   <p data-lang="zh"><strong>定义。</strong>斯皮尔曼等级相关系数 $r_s$ 就是对数据的<em>名次</em>（而不是原始数值）计算的皮尔逊积矩相关系数（<code>Pearson's product-moment correlation coefficient</code>）。两个变量分别排名（最小值记为第 1 名，或最大值记为第 1 名，只要两个变量方向一致即可），再对成对的名次计算皮尔逊 $r$。</p>
-  <p data-lang="en"><strong>Why it works.</strong> Ranks keep only the order of the data. If $y$ always increases when $x$ increases, the two rank lists are identical and $r_s = 1$, even when the relationship is a curve. So $r_s$ measures how close the relationship is to <em>monotonic</em> (always increasing or always decreasing), while Pearson's $r$ measures how close it is to <em>linear</em>. $r_s = 1$ means a perfectly increasing monotonic relationship; $r_s = -1$ a perfectly decreasing one; $r_s$ near $0$ means no monotonic trend.</p>
-  <p data-lang="zh"><strong>原理。</strong>名次只保留数据的顺序。若 $x$ 增大时 $y$ 总是增大，两列名次完全一致，于是 $r_s = 1$，即使两者是曲线关系。因此 $r_s$ 衡量关系有多接近<em>单调</em>（<code>monotonic</code>，一直增或一直减），而皮尔逊 $r$ 衡量关系有多接近<em>线性</em>。$r_s = 1$ 表示完全单调递增；$r_s = -1$ 表示完全单调递减；$r_s$ 接近 $0$ 表示没有单调趋势。</p>
+  <p data-lang="en"><strong>Why it works.</strong> Ranks keep only the order of the data. If $y$ always increases when $x$ increases, the two rank lists are identical and $r_s = 1$, even when the relationship is a curve.</p>
+  <p data-lang="zh"><strong>原理。</strong>名次只保留数据的顺序。若 $x$ 增大时 $y$ 总是增大，两列名次完全一致，于是 $r_s = 1$，即使两者是曲线关系。</p>
+  <p data-lang="en">So $r_s$ measures how close the relationship is to <em>monotonic</em> (always increasing or always decreasing), while Pearson's $r$ measures how close it is to <em>linear</em>. $r_s = 1$ means a perfectly increasing monotonic relationship; $r_s = -1$ a perfectly decreasing one; $r_s$ near $0$ means no monotonic trend.</p>
+  <p data-lang="zh">因此 $r_s$ 衡量关系有多接近<em>单调</em>（<code>monotonic</code>，一直增或一直减），而皮尔逊 $r$ 衡量关系有多接近<em>线性</em>。$r_s = 1$ 表示完全单调递增；$r_s = -1$ 表示完全单调递减；$r_s$ 接近 $0$ 表示没有单调趋势。</p>
 
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Spearman's rank correlation coefficient</span><span data-lang="zh">斯皮尔曼等级相关系数</span></div>
-    $$ r_s = \text{Pearson's } r \text{ of the ranks}, \qquad -1 \le r_s \le 1 $$
-    $$ r_s = 1 - \frac{6\sum d^2}{n(n^2-1)} \quad \text{(exact only when there are no tied ranks; } d = \text{difference in ranks)} $$
+    $$ -1 \le r_s \le 1, \qquad r_s = 1 - \frac{6\sum d^2}{n(n^2-1)} $$
+    <p data-lang="en">$r_s$ is Pearson's $r$ of the ranks. In the shortcut, $d$ is the difference between the two ranks of a pair and $n$ is the number of pairs; it is exact only when there are no tied ranks.</p>
+    <p data-lang="zh">$r_s$ 就是名次的皮尔逊 $r$。简化公式中，$d$ 为每一对数据的两个名次之差，$n$ 为数据对数；只有没有并列名次时它才精确。</p>
+  </div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: where the shortcut formula comes from</span><span data-lang="zh">推导：简化公式从何而来</span></div>
+    <p data-lang="en">With no ties, each rank list is $1, 2, \dots, n$ in some order. Both lists have mean $\frac{n+1}{2}$ and the same sum of squared deviations:</p>
+    <p data-lang="zh">没有并列时，每列名次都是 $1, 2, \dots, n$ 的某种排列。两列的均值都是 $\frac{n+1}{2}$，离差平方和也相同：</p>
+    $$ S = \sum_{k=1}^{n}\left(k - \frac{n+1}{2}\right)^2 = \frac{n(n+1)(2n+1)}{6} - \frac{n(n+1)^2}{4} = \frac{n(n^2-1)}{12} $$
+    <p data-lang="en">Write $a$ and $b$ for the two ranks of a pair, so $d = a - b$. Expanding $\sum d^2$ about the common mean gives $\sum d^2 = S + S - 2S_{ab}$, where $S_{ab}$ is the sum of products of deviations.</p>
+    <p data-lang="zh">设一对数据的两个名次为 $a$ 和 $b$，则 $d = a - b$。把 $\sum d^2$ 围绕共同的均值展开，得 $\sum d^2 = S + S - 2S_{ab}$，其中 $S_{ab}$ 为离差乘积之和。</p>
+    <p data-lang="en">Pearson's $r$ of the ranks is $\frac{S_{ab}}{\sqrt{S \cdot S}} = \frac{S_{ab}}{S}$. Substituting $S_{ab} = S - \frac{1}{2}\sum d^2$:</p>
+    <p data-lang="zh">名次的皮尔逊 $r$ 为 $\frac{S_{ab}}{\sqrt{S \cdot S}} = \frac{S_{ab}}{S}$。代入 $S_{ab} = S - \frac{1}{2}\sum d^2$：</p>
+    $$ r_s = 1 - \frac{\sum d^2}{2S} = 1 - \frac{6\sum d^2}{n(n^2-1)} $$
+    <p data-lang="en">The argument needs both lists to be exactly $1, \dots, n$. Averaged tied ranks change $S$, which is why the shortcut is then only an approximation. Since $r_s$ is a Pearson coefficient, it always lies between $-1$ and $1$.</p>
+    <p data-lang="zh">这个推导要求两列名次恰好都是 $1, \dots, n$。并列取平均名次会改变 $S$，所以此时简化公式只是近似。由于 $r_s$ 本身是皮尔逊系数，它总在 $-1$ 与 $1$ 之间。</p>
   </div>
 
   <h3><span data-lang="en">Tied ranks</span><span data-lang="zh">并列名次</span></h3>
-  <p data-lang="en">When values are equal, give each of them the <strong>average of the ranks they would occupy</strong>. For example, if three equal values would take ranks $1$, $2$ and $3$, each gets rank $\frac{1+2+3}{3} = 2$, and the next value gets rank $4$. With tied ranks, find $r_s$ by entering the ranks into the GDC and calculating Pearson's $r$; the $\sum d^2$ shortcut is then only an approximation.</p>
-  <p data-lang="zh">数值相等时，每个都取<strong>它们本应占据的名次的平均值</strong>（<code>average of the ranks</code>）。例如三个相等的数本应占第 $1$、$2$、$3$ 名，则每个都记为 $\frac{1+2+3}{3} = 2$，下一个数记为第 $4$ 名。有并列名次时，把名次输入 GDC 计算皮尔逊 $r$ 来得到 $r_s$；此时 $\sum d^2$ 简化公式只是近似。</p>
+  <p data-lang="en">When values are equal, give each of them the <strong>average of the ranks they would occupy</strong>. For example, if three equal values would take ranks $1$, $2$ and $3$, each gets rank $\frac{1+2+3}{3} = 2$, and the next value gets rank $4$.</p>
+  <p data-lang="zh">数值相等时，每个都取<strong>它们本应占据的名次的平均值</strong>（<code>average of the ranks</code>）。例如三个相等的数本应占第 $1$、$2$、$3$ 名，则每个都记为 $\frac{1+2+3}{3} = 2$，下一个数记为第 $4$ 名。</p>
+  <p data-lang="en">With tied ranks, find $r_s$ by entering the ranks into the GDC and calculating Pearson's $r$; the $\sum d^2$ shortcut is then only an approximation.</p>
+  <p data-lang="zh">有并列名次时，把名次输入 GDC 计算皮尔逊 $r$ 来得到 $r_s$；此时 $\sum d^2$ 简化公式只是近似。</p>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Revision hours and test scores (no ties)</span><span data-lang="zh">例题：复习时间与考试成绩（无并列）</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Revision hours and test scores (no ties) [By hand · GDC check]</span><span data-lang="zh">例题：复习时间与考试成绩（无并列）[手算 · GDC 验算]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> Six students record hours of revision $x$ and test score $y$: $(2, 45)$, $(5, 60)$, $(1, 50)$, $(8, 85)$, $(4, 52)$, $(6, 70)$. Find $r_s$ and interpret it.</p>
     <p><strong>Step 1: rank each variable</strong> (rank 1 = smallest). Ranks of $x$: $2, 4, 1, 6, 3, 5$. Ranks of $y$: $1, 4, 2, 6, 3, 5$.</p>
-    <p><strong>Step 2: differences.</strong> $d = 1, 0, -1, 0, 0, 0$, so $\sum d^2 = 2$.</p>
-    $$ r_s = 1 - \frac{6 \times 2}{6(6^2 - 1)} = 1 - \frac{12}{210} = 0.943 \text{ (3 s.f.)} $$
+    <p><strong>Step 2: differences.</strong> $d = 1, 0, -1, 0, 0, 0$, so $\sum d^2 = 2$. No ties, so the shortcut is exact (to 3 s.f.):</p>
+    $$ r_s = 1 - \frac{6 \times 2}{6(6^2 - 1)} = 1 - \frac{12}{210} = 0.943 $$
     <p><strong>GDC:</strong> enter the two rank lists and run linear regression (or the correlation function): $r = 0.943$, which agrees. For comparison, Pearson's $r$ on the raw data is $0.931$.</p>
     <p><strong>Interpretation:</strong> $r_s = 0.943$ shows a strong positive monotonic association: students who revised more tended to score higher. Why this works: the shortcut formula is exactly Pearson's $r$ for ranks when every rank is a distinct whole number.</p>
   </div>
   <div class="worked-solution" data-lang="zh">
     <p><strong>题目：</strong>六名学生记录复习时间 $x$（小时）和考试成绩 $y$：$(2, 45)$、$(5, 60)$、$(1, 50)$、$(8, 85)$、$(4, 52)$、$(6, 70)$。求 $r_s$ 并解释。</p>
     <p><strong>第 1 步：分别排名</strong>（最小值为第 1 名）。$x$ 的名次：$2, 4, 1, 6, 3, 5$。$y$ 的名次：$1, 4, 2, 6, 3, 5$。</p>
-    <p><strong>第 2 步：名次差。</strong>$d = 1, 0, -1, 0, 0, 0$，所以 $\sum d^2 = 2$。</p>
-    $$ r_s = 1 - \frac{6 \times 2}{6(6^2 - 1)} = 1 - \frac{12}{210} = 0.943 \text{ (3 s.f.)} $$
+    <p><strong>第 2 步：名次差。</strong>$d = 1, 0, -1, 0, 0, 0$，所以 $\sum d^2 = 2$。没有并列，简化公式是精确的（保留 3 位有效数字）：</p>
+    $$ r_s = 1 - \frac{6 \times 2}{6(6^2 - 1)} = 1 - \frac{12}{210} = 0.943 $$
     <p><strong>GDC：</strong>把两列名次输入，运行线性回归（或相关系数功能）：$r = 0.943$，结果一致。作为对比，原始数据的皮尔逊 $r$ 为 $0.931$。</p>
     <p><strong>解释：</strong>$r_s = 0.943$ 表示很强的正单调关系：复习越多的学生成绩往往越高。原理：当每个名次都是互不相同的整数时，简化公式恰好等于名次的皮尔逊 $r$。</p>
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Two judges with tied scores</span><span data-lang="zh">例题：有并列分数的两位评委</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Two judges with tied scores [GDC]</span><span data-lang="zh">例题：有并列分数的两位评委 [GDC]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> Two judges score seven dancers. Judge A: $7, 5, 8, 5, 9, 6, 5$. Judge B: $6, 4, 8, 5, 9, 7, 3$. Find $r_s$.</p>
     <p><strong>Step 1: rank Judge A.</strong> The three scores of $5$ would occupy ranks $1, 2, 3$, so each gets $2$. Then $6 \to 4$, $7 \to 5$, $8 \to 6$, $9 \to 7$. Ranks: $5, 2, 6, 2, 7, 4, 2$.</p>
@@ -1091,8 +1152,16 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </details>
 
   <h3><span data-lang="en">Spearman or Pearson?</span><span data-lang="zh">用斯皮尔曼还是皮尔逊？</span></h3>
-  <p data-lang="en">Take $x = 1, 2, 3, 4, 5, 6$ and $y = 2^x$, that is $y = 2, 4, 8, 16, 32, 64$. The relationship is perfectly increasing, so $r_s = 1$, but it is curved, so Pearson's $r = 0.906$. Use Pearson's $r$ when the scatter diagram looks linear and the data are measurements; use $r_s$ when the trend is monotonic but curved, when the data are already ranks or ordinal (judges' placings, preferences), or when an outlier would distort $r$. An outlier can be any distance from the other values, but its rank can never exceed $n$, so its effect on $r_s$ is limited and $r_s$ is more resistant.</p>
-  <p data-lang="zh">取 $x = 1, 2, 3, 4, 5, 6$，$y = 2^x$，即 $y = 2, 4, 8, 16, 32, 64$。这个关系完全递增，所以 $r_s = 1$；但它是曲线，所以皮尔逊 $r = 0.906$。散点图呈线性、数据是测量值时用皮尔逊 $r$；趋势单调但弯曲、数据本身就是名次或有序数据（评委名次、偏好），或离群值会扭曲 $r$ 时，用 $r_s$。离群值可以离其他数据任意远，但它的名次永远不会超过 $n$，所以它对 $r_s$ 的影响有限，$r_s$ 更稳健（<code>resistant</code>）。</p>
+  <p data-lang="en">Take $x = 1, 2, 3, 4, 5, 6$ and $y = 2^x$, that is $y = 2, 4, 8, 16, 32, 64$. The relationship is perfectly increasing, so $r_s = 1$, but it is curved, so Pearson's $r = 0.906$.</p>
+  <p data-lang="zh">取 $x = 1, 2, 3, 4, 5, 6$，$y = 2^x$，即 $y = 2, 4, 8, 16, 32, 64$。这个关系完全递增，所以 $r_s = 1$；但它是曲线，所以皮尔逊 $r = 0.906$。</p>
+  <ul class="sg-list">
+    <li data-lang="en"><strong>Use Pearson's $r$</strong> when the scatter diagram looks linear and the data are measurements.</li>
+    <li data-lang="zh"><strong>用皮尔逊 $r$：</strong>散点图呈线性、数据是测量值时。</li>
+    <li data-lang="en"><strong>Use $r_s$</strong> when the trend is monotonic but curved, when the data are already ranks or ordinal (judges' placings, preferences), or when an outlier would distort $r$.</li>
+    <li data-lang="zh"><strong>用 $r_s$：</strong>趋势单调但弯曲、数据本身就是名次或有序数据（评委名次、偏好），或离群值会扭曲 $r$ 时。</li>
+  </ul>
+  <p data-lang="en">An outlier can be any distance from the other values, but its rank can never exceed $n$. So its effect on $r_s$ is limited, and $r_s$ is more resistant to outliers than $r$.</p>
+  <p data-lang="zh">离群值可以离其他数据任意远，但它的名次永远不会超过 $n$。所以它对 $r_s$ 的影响有限，$r_s$ 比 $r$ 更不易受离群值影响（<code>resistant</code>）。</p>
 
   <figure class="sg-fig" role="group">
     <svg viewBox="0 0 440 262" role="img" aria-label="Scatter diagram of y = 2 to the power x for x = 1 to 6 with the least-squares line; Spearman r_s = 1 but Pearson r = 0.906">
@@ -1135,15 +1204,17 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </figure>
 
   <div class="concept-box red">
-    <strong><span data-lang="en">Common Mistake: Reading $r_s = 1$ as "linear"</span><span data-lang="zh">常见错误：把 $r_s = 1$ 理解为"线性"</span></strong>
+    <strong><span data-lang="en">Common Mistake: Reading a perfect Spearman coefficient as "linear"</span><span data-lang="zh">常见错误：把完全的斯皮尔曼相关理解为"线性"</span></strong>
     <p data-lang="en">$r_s = 1$ says only that the order of $y$ matches the order of $x$ exactly. It does not say the points lie on a straight line, and neither coefficient shows that $x$ causes $y$.</p>
     <p data-lang="zh">$r_s = 1$ 只说明 $y$ 的顺序与 $x$ 的顺序完全一致，并不说明点落在一条直线上；而且两种相关系数都不能说明 $x$ 导致 $y$（相关不等于因果）。</p>
   </div>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Show the two rank lists before giving $r_s$: they are the working that a GDC value cannot show. Rank both variables in the same direction, average tied ranks, and give $r_s$ to 3 significant figures. When asked to "interpret", name the direction, the strength and the word monotonic in context (for example "strong positive monotonic association between revision time and score"); when asked to compare with Pearson's $r$, refer to linear versus monotonic.</p>
-    <p data-lang="zh">给出 $r_s$ 之前先写出两列名次：这是 GDC 数值无法体现的过程。两个变量按同一方向排名，并列取平均名次，$r_s$ 保留 3 位有效数字。题目要求"解释"（<code>interpret</code>）时，结合情境说出方向、强弱和"单调"一词（如"复习时间与成绩之间存在强的正单调关系"）；要求与皮尔逊 $r$ 比较时，要落到"线性"与"单调"的区别上。</p>
+    <p data-lang="en">Show the two rank lists before giving $r_s$: they are the working that a GDC value cannot show. Rank both variables in the same direction, average tied ranks, and give $r_s$ to 3 significant figures unless the question asks otherwise.</p>
+    <p data-lang="zh">给出 $r_s$ 之前先写出两列名次：这是 GDC 数值无法体现的过程。两个变量按同一方向排名，并列取平均名次；除非题目另有要求，$r_s$ 保留 3 位有效数字。</p>
+    <p data-lang="en">When asked to "interpret", name the direction, the strength and the word monotonic in context (for example "strong positive monotonic association between revision time and score"). When asked to compare with Pearson's $r$, refer to linear versus monotonic.</p>
+    <p data-lang="zh">题目要求"解释"（<code>interpret</code>）时，结合情境说出方向、强弱和"单调"一词（如"复习时间与成绩之间存在强的正单调关系"）。要求与皮尔逊 $r$ 比较时，要落到"线性"与"单调"的区别上。</p>
   </div>
 
   <div class="sg-check">
@@ -1159,6 +1230,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">A scatter diagram of drug dose against response rises steeply and then levels off, with every point higher than the one before. Which coefficient describes it better, and why?</span><span data-lang="zh">药物剂量与反应的散点图先陡升后趋平，每个点都比前一个点高。哪个系数描述得更好？为什么？</span></summary>
       <div class="sg-a"><p data-lang="en">Spearman's $r_s$. The relationship is increasing but not linear, so $r_s = 1$ captures the perfect monotonic trend, while Pearson's $r$ would be less than $1$ because the points do not lie on a straight line.</p><p data-lang="zh">斯皮尔曼 $r_s$。关系递增但非线性，$r_s = 1$ 反映出完全的单调趋势；而皮尔逊 $r$ 会小于 $1$，因为点不在一条直线上。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Two judges rank six singers in exactly opposite orders. Calculate $r_s$, and explain why no value outside $-1 \le r_s \le 1$ is possible.</span><span data-lang="zh">两位评委对六名歌手的排名顺序完全相反。计算 $r_s$，并解释为什么不可能出现 $-1 \le r_s \le 1$ 之外的值。</span></summary>
+      <div class="sg-a"><p data-lang="en">Pairs $(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)$ give $d = -5, -3, -1, 1, 3, 5$ and $\sum d^2 = 70$. So $r_s = 1 - \frac{6 \times 70}{6 \times 35} = 1 - 2 = -1$: a perfectly decreasing monotonic relationship. $r_s$ is Pearson's $r$ of the ranks, and every Pearson coefficient lies between $-1$ and $1$; opposite orders give the largest possible $\sum d^2$.</p><p data-lang="zh">名次对 $(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)$ 给出 $d = -5, -3, -1, 1, 3, 5$，$\sum d^2 = 70$。所以 $r_s = 1 - \frac{6 \times 70}{6 \times 35} = 1 - 2 = -1$：完全单调递减。$r_s$ 是名次的皮尔逊 $r$，而任何皮尔逊系数都在 $-1$ 与 $1$ 之间；顺序完全相反时 $\sum d^2$ 达到最大。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">The data $(1, 3), (2, 5), (3, 6), (4, 8), (5, 40)$ contain an outlier. A GDC gives Pearson's $r = 0.784$; with $40$ replaced by $9$ it gives $r = 0.993$. Find $r_s$ in both cases and explain the difference.</span><span data-lang="zh">数据 $(1, 3), (2, 5), (3, 6), (4, 8), (5, 40)$ 含有一个离群值。GDC 给出皮尔逊 $r = 0.784$；把 $40$ 换成 $9$ 后 $r = 0.993$。分别求两种情况下的 $r_s$，并解释差别。</span></summary>
+      <div class="sg-a"><p data-lang="en">In both cases the $y$-ranks are $1, 2, 3, 4, 5$, the same as the $x$-ranks, so $\sum d^2 = 0$ and $r_s = 1$ both times. The value $40$ only has to be the largest to get rank $5$; how far it is from the rest does not matter.</p><p data-lang="zh">两种情况下 $y$ 的名次都是 $1, 2, 3, 4, 5$，与 $x$ 的名次相同，所以 $\sum d^2 = 0$，两次都有 $r_s = 1$。数值 $40$ 只要是最大值就得第 $5$ 名；它离其他数据多远并不重要。</p><p data-lang="en">Pearson's $r$ uses the actual distances, so the outlier pulls it down from $0.993$ to $0.784$. That is why $r_s$ is less affected by an outlier.</p><p data-lang="zh">皮尔逊 $r$ 用的是实际距离，所以离群值把它从 $0.993$ 拉低到 $0.784$。这就是 $r_s$ 受离群值影响较小的原因。</p></div>
     </details>
   </div>
 </section>
@@ -1193,13 +1272,19 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <h3><span data-lang="en">The language of a hypothesis test</span><span data-lang="zh">假设检验的基本语言</span></h3>
   <p data-lang="en"><strong>Null hypothesis $H_0$:</strong> the "nothing is going on" statement that the test assumes is true, for example "age group and preferred news source are independent" or "the mean scores are equal". <strong>Alternative hypothesis $H_1$:</strong> what you are looking for evidence of, for example "age group and preferred news source are not independent".</p>
   <p data-lang="zh"><strong>原假设 $H_0$</strong>（<code>null hypothesis</code>）：检验时假定成立的"没有效应"的陈述，例如"年龄组与首选新闻来源相互独立"或"两组平均分相等"。<strong>备择假设 $H_1$</strong>（<code>alternative hypothesis</code>）：你想寻找证据支持的陈述，例如"年龄组与首选新闻来源不独立"。</p>
-  <p data-lang="en"><strong>Significance level $\alpha$:</strong> the threshold chosen before the test, usually $5\%$, $1\%$ or $10\%$. For a continuous test statistic it is the probability of rejecting $H_0$ when $H_0$ is in fact true. <strong>p-value:</strong> the probability, assuming $H_0$ is true, of obtaining a test statistic at least as extreme as the one observed. A small p-value means the data would be unusual if $H_0$ were true.</p>
-  <p data-lang="zh"><strong>显著性水平 $\alpha$</strong>（<code>significance level</code>）：检验前选定的阈值，通常为 $5\%$、$1\%$ 或 $10\%$。对连续型检验统计量，它是 $H_0$ 实际成立时却拒绝 $H_0$ 的概率。<strong>p 值</strong>（<code>p-value</code>）：在假定 $H_0$ 成立的前提下，得到至少与观测值一样极端的检验统计量的概率。p 值小，说明如果 $H_0$ 成立，这样的数据会很少见。</p>
-  <p data-lang="en"><strong>Decision rule:</strong> if p-value $&lt; \alpha$, reject $H_0$: there is sufficient evidence for $H_1$. If p-value $\ge \alpha$, do not reject $H_0$: there is insufficient evidence for $H_1$. The critical-value method reaches the same decision: compare the test statistic with a <em>critical value</em> read from the distribution. A test whose $H_1$ names a direction ($\mu_1 &gt; \mu_2$) is <strong>one-tailed</strong>; a test whose $H_1$ only says "different" ($\mu_1 \ne \mu_2$) is <strong>two-tailed</strong>. The chi-squared tests in this unit are always one-tailed in the upper tail.</p>
-  <p data-lang="zh"><strong>判断规则：</strong>若 p 值 $&lt; \alpha$，拒绝 $H_0$：有足够证据支持 $H_1$。若 p 值 $\ge \alpha$，不拒绝 $H_0$：没有足够证据支持 $H_1$。临界值法得出同样的判断：把检验统计量与从分布中查得的<em>临界值</em>（<code>critical value</code>）比较。$H_1$ 指明方向（$\mu_1 &gt; \mu_2$）的是<strong>单尾检验</strong>（<code>one-tailed</code>）；$H_1$ 只说"不同"（$\mu_1 \ne \mu_2$）的是<strong>双尾检验</strong>（<code>two-tailed</code>）。本单元的卡方检验总是上尾的单尾检验。</p>
+  <p data-lang="en"><strong>Significance level $\alpha$:</strong> the threshold chosen before the test, usually $5\%$, $1\%$ or $10\%$. For a continuous test statistic it is the probability of rejecting $H_0$ when $H_0$ is in fact true.</p>
+  <p data-lang="zh"><strong>显著性水平 $\alpha$</strong>（<code>significance level</code>）：检验前选定的阈值，通常为 $5\%$、$1\%$ 或 $10\%$。对连续型检验统计量，它是 $H_0$ 实际成立时却拒绝 $H_0$ 的概率。</p>
+  <p data-lang="en"><strong>p-value:</strong> the probability, assuming $H_0$ is true, of obtaining a test statistic at least as extreme as the one observed. A small p-value means the data would be unusual if $H_0$ were true.</p>
+  <p data-lang="zh"><strong>p 值</strong>（<code>p-value</code>）：在假定 $H_0$ 成立的前提下，得到至少与观测值一样极端的检验统计量的概率。p 值小，说明如果 $H_0$ 成立，这样的数据会很少见。</p>
+  <p data-lang="en"><strong>Decision rule:</strong> if p-value $&lt; \alpha$, reject $H_0$; there is sufficient evidence for $H_1$. If p-value $\ge \alpha$, do not reject $H_0$; there is insufficient evidence for $H_1$.</p>
+  <p data-lang="zh"><strong>判断规则：</strong>若 p 值 $&lt; \alpha$，拒绝 $H_0$：有足够证据支持 $H_1$。若 p 值 $\ge \alpha$，不拒绝 $H_0$：没有足够证据支持 $H_1$。</p>
+  <p data-lang="en">The critical-value method reaches the same decision: compare the test statistic with a <em>critical value</em> read from the distribution. The values beyond the critical value, for which $H_0$ is rejected, form the <em>critical region</em> (shaded in Figure 2).</p>
+  <p data-lang="zh">临界值法得出同样的判断：把检验统计量与从分布中查得的<em>临界值</em>（<code>critical value</code>）比较。临界值以外、使 $H_0$ 被拒绝的取值构成<em>拒绝域</em>（<code>critical region</code>，即图 2 中的阴影部分）。</p>
+  <p data-lang="en">A test whose $H_1$ names a direction ($\mu_1 &gt; \mu_2$) is <strong>one-tailed</strong>; a test whose $H_1$ only says "different" ($\mu_1 \ne \mu_2$) is <strong>two-tailed</strong>. The chi-squared tests in this unit are always one-tailed in the upper tail.</p>
+  <p data-lang="zh">$H_1$ 指明方向（$\mu_1 &gt; \mu_2$）的是<strong>单尾检验</strong>（<code>one-tailed</code>）；$H_1$ 只说"不同"（$\mu_1 \ne \mu_2$）的是<strong>双尾检验</strong>（<code>two-tailed</code>）。本单元的卡方检验总是上尾的单尾检验。</p>
 
   <div class="concept-box red">
-    <strong><span data-lang="en">Common Mistake: "Accept $H_0$" and "the probability that $H_0$ is true"</span><span data-lang="zh">常见错误："接受 $H_0$"与"$H_0$ 为真的概率"</span></strong>
+    <strong><span data-lang="en">Common Mistake: "Accept the null hypothesis" and "the probability that it is true"</span><span data-lang="zh">常见错误："接受原假设"与"原假设为真的概率"</span></strong>
     <p data-lang="en">Never write "accept $H_0$" or "$H_0$ is true". Not rejecting $H_0$ means only that the data are not strong enough evidence against it. And the p-value is not the probability that $H_0$ is true: it is calculated assuming $H_0$ is true.</p>
     <p data-lang="zh">绝不要写"接受 $H_0$"（<code>accept</code>）或"$H_0$ 成立"。不拒绝 $H_0$ 只表示数据还不足以构成反对它的证据。p 值也不是 $H_0$ 为真的概率：它本身就是在假定 $H_0$ 成立的前提下算出来的。</p>
   </div>
@@ -1207,14 +1292,47 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <h3><span data-lang="en">The chi-squared test for independence</span><span data-lang="zh">卡方独立性检验</span></h3>
   <p data-lang="en"><strong>Set-up.</strong> Two categorical variables are recorded for each member of a sample and the observed frequencies $f_o$ are arranged in a contingency table with $r$ rows and $c$ columns. $H_0$: the two variables are independent; $H_1$: they are not independent.</p>
   <p data-lang="zh"><strong>设定。</strong>对样本中每个个体记录两个分类变量，把观测频数 $f_o$ 排成 $r$ 行 $c$ 列的列联表（<code>contingency table</code>）。$H_0$：两个变量相互独立；$H_1$：两个变量不独立。</p>
-  <p data-lang="en"><strong>Expected frequencies.</strong> If the variables are independent, $P(\text{row } i \text{ and column } j) = P(\text{row } i) \times P(\text{column } j)$, so the expected frequency of a cell is</p>
-  <p data-lang="zh"><strong>期望频数</strong>（<code>expected frequency</code>）。若两个变量独立，则 $P(\text{row } i \text{ and column } j) = P(\text{row } i) \times P(\text{column } j)$，所以每个格子的期望频数为</p>
+  <p data-lang="en"><strong>Expected frequencies.</strong> If the two variables are independent, the expected frequency $f_e$ of each cell depends only on its row total and its column total (derivation below). The test statistic $\chi^2_{calc}$ then adds up the squared gaps between observed and expected frequencies, each divided by $f_e$.</p>
+  <p data-lang="zh"><strong>期望频数</strong>（<code>expected frequency</code>）。若两个变量独立，每个格子的期望频数 $f_e$ 只取决于该格的行合计与列合计（推导见下）。检验统计量 $\chi^2_{calc}$ 把观测频数与期望频数之差的平方（各自除以 $f_e$）加总起来。</p>
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Chi-squared test for independence</span><span data-lang="zh">卡方独立性检验</span></div>
-    $$ f_e = \frac{\text{row total} \times \text{column total}}{\text{grand total}}, \qquad \chi^2_{calc} = \sum \frac{(f_o - f_e)^2}{f_e}, \qquad \nu = (r-1)(c-1) $$
+    $$ f_e = \frac{a \times b}{N}, \qquad \chi^2_{calc} = \sum \frac{(f_o - f_e)^2}{f_e}, \qquad \nu = (r-1)(c-1) $$
+    <p data-lang="en">Here $a$ is the cell's row total, $b$ its column total and $N$ the grand total: $f_e$ = row total × column total ÷ grand total.</p>
+    <p data-lang="zh">其中 $a$ 为该格的行合计，$b$ 为列合计，$N$ 为总计：$f_e$ = 行合计 × 列合计 ÷ 总计。</p>
   </div>
-  <p data-lang="en"><strong>Degrees of freedom.</strong> Once the row and column totals are fixed, only $(r-1)(c-1)$ cells can be filled freely; the rest are forced by the totals. That number is the degrees of freedom $\nu$. <strong>Condition:</strong> $\chi^2_{calc}$ follows the chi-squared distribution only approximately, and the usual rule is that every expected frequency must be at least $5$ for the approximation to be reliable. If some $f_e &lt; 5$, combine a row or column with a neighbouring one that makes sense in context, then recompute $\nu$ from the new table.</p>
-  <p data-lang="zh"><strong>自由度</strong>（<code>degrees of freedom</code>）。行合计与列合计固定后，只有 $(r-1)(c-1)$ 个格子能自由填写，其余格子由合计决定。这个数就是自由度 $\nu$。<strong>条件：</strong>$\chi^2_{calc}$ 只是近似服从卡方分布，通常的规则是每个期望频数都至少为 $5$，近似才可靠。若某些 $f_e &lt; 5$，就把该行或列与情境上合理的相邻行或列合并，再按新表重新计算 $\nu$。</p>
+
+  <h3><span data-lang="en">Where the formulas come from</span><span data-lang="zh">公式从何而来</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: expected frequencies from independence</span><span data-lang="zh">推导：由独立性得到期望频数</span></div>
+    <p data-lang="en">Choose one member of the sample at random. Let $R$ be the event that it is in the cell's row and $C$ the event that it is in the cell's column. The totals estimate the two probabilities: $P(R) \approx \frac{a}{N}$ and $P(C) \approx \frac{b}{N}$.</p>
+    <p data-lang="zh">从样本中随机选一个个体。设 $R$ 为它落在该格所在行的事件，$C$ 为它落在该格所在列的事件。用合计估计这两个概率：$P(R) \approx \frac{a}{N}$，$P(C) \approx \frac{b}{N}$。</p>
+    <p data-lang="en">$H_0$ says the two variables are independent, so the multiplication rule for independent events applies:</p>
+    <p data-lang="zh">$H_0$ 说两个变量相互独立，所以可以用独立事件的乘法法则：</p>
+    $$ P(R \cap C) = P(R) \times P(C) \approx \frac{a}{N} \times \frac{b}{N} $$
+    <p data-lang="en">Multiply by the $N$ members of the sample to get the expected count:</p>
+    <p data-lang="zh">再乘以样本中的 $N$ 个个体，得到期望频数：</p>
+    $$ f_e = N \times \frac{a}{N} \times \frac{b}{N} = \frac{ab}{N} $$
+    <p data-lang="en">Example: in the news-source table below, the cell for adults aged 50 and over who use social media has $a = 120$, $b = 110$ and $N = 300$, so $f_e = 300 \times \frac{120}{300} \times \frac{110}{300} = 44$.</p>
+    <p data-lang="zh">例：在下面的新闻来源表中，"50 岁及以上、社交媒体"这一格有 $a = 120$，$b = 110$，$N = 300$，所以 $f_e = 300 \times \frac{120}{300} \times \frac{110}{300} = 44$。</p>
+    <p data-lang="en">The formula uses only the totals because independence means that knowing a member's row tells you nothing about its column.</p>
+    <p data-lang="zh">公式只用到合计，因为独立意味着知道一个个体在哪一行，对判断它在哪一列毫无帮助。</p>
+  </div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: degrees of freedom by counting free cells</span><span data-lang="zh">推导：数一数能自由填写的格子</span></div>
+    <p data-lang="en">Fix every row total and every column total. In each of the first $r - 1$ rows, the first $c - 1$ entries can be chosen freely; the last entry of that row is then forced by its row total.</p>
+    <p data-lang="zh">固定所有行合计与列合计。在前 $r - 1$ 行的每一行中，前 $c - 1$ 个格子可以自由填写；该行最后一格随即由行合计决定。</p>
+    <p data-lang="en">Every entry of the last row is then forced by its column total. So once the row and column totals are fixed, only $(r-1)(c-1)$ cells can be filled freely; the rest are forced by the totals. That number is the <strong>degrees of freedom</strong> $\nu$.</p>
+    <p data-lang="zh">最后一行的每一格又由列合计决定。所以行合计与列合计固定后，只有 $(r-1)(c-1)$ 个格子能自由填写，其余格子由合计决定。这个数就是<strong>自由度</strong>（<code>degrees of freedom</code>）$\nu$。</p>
+    <p data-lang="en">Example: in the $3 \times 3$ news-source table, choose the four entries of the top-left $2 \times 2$ block; the other five entries follow from the totals, so $\nu = (3-1)(3-1) = 4$.</p>
+    <p data-lang="zh">例：在 $3 \times 3$ 的新闻来源表中，选定左上角 $2 \times 2$ 块的四个格子，其余五个格子由合计决定，所以 $\nu = (3-1)(3-1) = 4$。</p>
+  </div>
+
+  <h3><span data-lang="en">The expected-frequency condition</span><span data-lang="zh">期望频数条件</span></h3>
+  <p data-lang="en"><strong>Condition:</strong> $\chi^2_{calc}$ follows the chi-squared distribution only approximately, and the usual rule is that every expected frequency must be at least $5$ for the approximation to be reliable.</p>
+  <p data-lang="zh"><strong>条件：</strong>$\chi^2_{calc}$ 只是近似服从卡方分布，通常的规则是每个期望频数都至少为 $5$，近似才可靠。</p>
+  <p data-lang="en">If some $f_e &lt; 5$, combine a row or column with a neighbouring one that makes sense in context, then recompute $\nu$ from the new table.</p>
+  <p data-lang="zh">若某些 $f_e &lt; 5$，就把该行或列与情境上合理的相邻行或列合并，再按新表重新计算 $\nu$。</p>
 
   <figure class="sg-fig" role="group">
     <svg viewBox="0 0 440 268" role="img" aria-label="Chi-squared distribution with 4 degrees of freedom; the critical region to the right of 9.49 has area 0.05">
@@ -1245,7 +1363,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <figcaption><span data-lang="en">Figure 2. The chi-squared distribution with $\nu = 4$ degrees of freedom, drawn to scale. It starts at $0$, is skewed to the right and peaks at $\chi^2 = 2$. The shaded upper tail beyond the critical value $9.49$ has area $0.05$: a calculated $\chi^2$ in it means reject $H_0$ at the $5\%$ level. A chi-squared test is always one-tailed (upper tail), because large values of $\chi^2$ are the evidence against $H_0$.</span><span data-lang="zh">图 2. 自由度 $\nu = 4$ 的卡方分布（按比例绘制）。它从 $0$ 开始，向右偏，在 $\chi^2 = 2$ 处达到峰值。临界值 $9.49$ 右侧的阴影上尾面积为 $0.05$：计算出的 $\chi^2$ 落在其中就在 $5\%$ 水平下拒绝 $H_0$。卡方检验总是单尾（上尾）检验，因为 $\chi^2$ 越大，反对 $H_0$ 的证据越强。</span></figcaption>
   </figure>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Age group and news source</span><span data-lang="zh">例题：年龄组与新闻来源</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Age group and news source [GDC]</span><span data-lang="zh">例题：年龄组与新闻来源 [GDC]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> $300$ adults are asked for their main news source. Test at the $5\%$ significance level whether news source is independent of age group.</p>
     <div class="table-wrap">
@@ -1288,7 +1406,20 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Combining columns with small expected frequencies</span><span data-lang="zh">例题：合并期望频数过小的列</span></summary>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Why the decision rule works: evidence against the null hypothesis</span><span data-lang="zh">判断规则为何成立：反对原假设的证据</span></div>
+    <p data-lang="en">The p-value is a probability calculated <em>assuming $H_0$ is true</em>. In the news-source example it is the probability that a chi-squared variable with $\nu = 4$ is at least $25.4$:</p>
+    <p data-lang="zh">p 值是在<em>假定 $H_0$ 成立</em>的前提下算出的概率。在新闻来源的例子中，它是自由度 $\nu = 4$ 的卡方变量至少为 $25.4$ 的概率：</p>
+    $$ P(\chi^2 \ge 25.4) = 4.24 \times 10^{-5} $$
+    <p data-lang="en">So there are only two explanations. Either $H_0$ is true and we have seen something that happens in about $4$ samples in $100\,000$, or $H_0$ is false.</p>
+    <p data-lang="zh">于是只有两种解释：要么 $H_0$ 成立，而我们恰好看到了大约每 $100\,000$ 个样本中只出现 $4$ 次的结果；要么 $H_0$ 不成立。</p>
+    <p data-lang="en">The smaller the p-value, the harder the first explanation is to believe, so the stronger the evidence against $H_0$.</p>
+    <p data-lang="zh">p 值越小，第一种解释越难令人相信，所以反对 $H_0$ 的证据越强。</p>
+    <p data-lang="en">This is also why the rule is "reject when p-value $&lt; \alpha$". If $H_0$ is true and the test statistic is continuous, the p-value falls below $\alpha$ in a proportion $\alpha$ of samples. So the rule rejects a true $H_0$ only that rarely: in $5\%$ of samples at the $5\%$ level.</p>
+    <p data-lang="zh">这也是"p 值 $&lt; \alpha$ 时拒绝"这条规则的道理。若 $H_0$ 成立且检验统计量是连续型的，p 值小于 $\alpha$ 的样本只占比例 $\alpha$。所以这条规则错误拒绝成立的 $H_0$ 的机会也只有这么小：在 $5\%$ 水平下为 $5\%$ 的样本。</p>
+  </div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Combining columns with small expected frequencies [GDC]</span><span data-lang="zh">例题：合并期望频数过小的列 [GDC]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> $70$ students name their favourite sport. Test at the $5\%$ level whether favourite sport is independent of year group.</p>
     <div class="table-wrap">
@@ -1327,10 +1458,24 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
+  <h3><span data-lang="en">Where the 5% level comes from</span><span data-lang="zh">5% 水平从何而来</span></h3>
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: Fisher and the 5% level</span><span data-lang="zh">历史：费希尔与 5% 水平</span></div>
+    <p data-lang="en">Karl Pearson's chi-squared test of 1900 (Section D5.3) turned a table of counts into a probability. In 1922 Ronald Fisher showed that a contingency table has $(r-1)(c-1)$ degrees of freedom; Pearson had counted them differently.</p>
+    <p data-lang="zh">卡尔·皮尔逊（Karl Pearson）1900 年的卡方检验（见 D5.3 节）把一张计数表变成了一个概率。1922 年，罗纳德·费希尔（Ronald Fisher）证明列联表的自由度为 $(r-1)(c-1)$；皮尔逊原先的数法与此不同。</p>
+    <p data-lang="en">Fisher's book <em>Statistical Methods for Research Workers</em> (1925) did much to spread significance testing. He suggested that a probability of about 1 in 20 is a convenient limit for judging whether a result is significant, and this is usually given as the origin of the $5\%$ convention.</p>
+    <p data-lang="zh">费希尔的著作《研究工作者的统计方法》（<em>Statistical Methods for Research Workers</em>，1925）大大推广了显著性检验。他提出，把大约 20 分之 1 的概率作为判断结果是否显著的界限较为方便；这通常被认为是 $5\%$ 惯例的由来。</p>
+    <p data-lang="en">He presented it as a convenient guide, not a law, which is why $1\%$ and $10\%$ levels are also used.</p>
+    <p data-lang="zh">他把它当作方便的参考，而不是定律，所以 $1\%$ 与 $10\%$ 的水平也同样在用。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Ronald_Fisher" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Ronald Fisher</span><span data-lang="zh">维基百科：Ronald Fisher（罗纳德·费希尔）</span></a></p>
+  </div>
+
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Write both hypotheses in words and in context ("... is independent of ..."), not just as symbols. Show one expected frequency calculation even when the GDC gives the whole matrix, and state $\nu$. Quote the p-value (or $\chi^2_{calc}$ and the critical value), compare it with $\alpha$ in a sentence, and finish with a conclusion in context: "there is sufficient (insufficient) evidence at the $5\%$ level that ...". On the GDC, the expected matrix is stored after the test: check it for values below $5$.</p>
-    <p data-lang="zh">两个假设都要用文字结合情境写出（"……与……独立"），不要只写符号。即使 GDC 给出了整个期望矩阵，也要写出一个期望频数的计算过程，并写明 $\nu$。写出 p 值（或 $\chi^2_{calc}$ 与临界值），用一句话与 $\alpha$ 比较，最后结合情境下结论："在 $5\%$ 水平下有（没有）足够证据表明……"。GDC 做完检验后会存储期望矩阵：检查其中是否有小于 $5$ 的值。</p>
+    <p data-lang="en">Write both hypotheses in words and in context ("... is independent of ..."), not just as symbols. Show one expected frequency calculation even when the GDC gives the whole matrix, and state $\nu$.</p>
+    <p data-lang="zh">两个假设都要用文字结合情境写出（"……与……独立"），不要只写符号。即使 GDC 给出了整个期望矩阵，也要写出一个期望频数的计算过程，并写明 $\nu$。</p>
+    <p data-lang="en">Quote the p-value (or $\chi^2_{calc}$ and the critical value), compare it with $\alpha$ in a sentence, and finish with a conclusion in context: "there is sufficient (insufficient) evidence at the $5\%$ level that ...". After the test, look at the expected frequencies your GDC reports and check that none is below $5$.</p>
+    <p data-lang="zh">写出 p 值（或 $\chi^2_{calc}$ 与临界值），用一句话与 $\alpha$ 比较，最后结合情境下结论："在 $5\%$ 水平下有（没有）足够证据表明……"。检验完成后，查看 GDC 给出的期望频数，确认没有小于 $5$ 的值。</p>
   </div>
 
   <div class="sg-check">
@@ -1350,6 +1495,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">A student writes: "p-value $= 0.42$, so we accept $H_0$: the variables are independent." Correct the conclusion.</span><span data-lang="zh">某学生写道："p 值 $= 0.42$，所以接受 $H_0$：两个变量独立。"请改正这个结论。</span></summary>
       <div class="sg-a"><p data-lang="en">"Since $0.42 &gt; 0.05$, do not reject $H_0$. There is insufficient evidence at the $5\%$ level that the variables are not independent." The data fail to show dependence; they do not prove independence.</p><p data-lang="zh">"由于 $0.42 &gt; 0.05$，不拒绝 $H_0$。在 $5\%$ 水平下没有足够证据表明两个变量不独立。"数据没能显示相关性，但这并不证明独立。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Define the significance level and the p-value of a test. A chi-squared test gives p-value $= 0.003$: explain why this is strong evidence against $H_0$.</span><span data-lang="zh">定义检验的显著性水平与 p 值。某卡方检验得到 p 值 $= 0.003$：解释为什么这是反对 $H_0$ 的有力证据。</span></summary>
+      <div class="sg-a"><p data-lang="en">The significance level $\alpha$ is the threshold fixed before the test; for a continuous test statistic it is the probability of rejecting $H_0$ when $H_0$ is true. The p-value is the probability, assuming $H_0$ is true, of a test statistic at least as extreme as the one observed.</p><p data-lang="zh">显著性水平 $\alpha$ 是检验前确定的阈值；对连续型检验统计量，它是 $H_0$ 成立时却拒绝 $H_0$ 的概率。p 值是在假定 $H_0$ 成立时，得到至少与观测值一样极端的检验统计量的概率。</p><p data-lang="en">If $H_0$ were true, a result this extreme would occur in only about $3$ samples in $1000$. That is hard to believe, so the data are strong evidence against $H_0$: $0.003$ is below both $0.05$ and $0.01$, so $H_0$ is rejected at either level.</p><p data-lang="zh">若 $H_0$ 成立，这样极端的结果大约每 $1000$ 个样本中只出现 $3$ 次。这很难令人相信，所以数据是反对 $H_0$ 的有力证据：$0.003$ 同时小于 $0.05$ 和 $0.01$，在这两个水平下都拒绝 $H_0$。</p></div>
     </details>
   </div>
 </section>
@@ -1382,16 +1531,19 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <h3><span data-lang="en">How the test works</span><span data-lang="zh">检验的原理</span></h3>
   <p data-lang="en"><strong>Definition.</strong> A goodness of fit test compares the observed frequencies of one variable with the frequencies a model predicts. $H_0$: the data come from the stated distribution (for example "the die is fair" or "the number germinating follows a binomial distribution"). $H_1$: the data do not come from that distribution.</p>
   <p data-lang="zh"><strong>定义。</strong>拟合优度检验（<code>goodness of fit</code>）把一个变量的观测频数与模型预测的频数相比较。$H_0$：数据来自所声称的分布（如"骰子是均匀的"或"发芽数服从二项分布"）。$H_1$：数据不来自该分布。</p>
-  <p data-lang="en"><strong>Mechanism.</strong> With $n$ observations and model probabilities $p_i$, the expected frequency of class $i$ is $f_e = n p_i$, and the statistic is the same $\chi^2_{calc} = \sum \frac{(f_o - f_e)^2}{f_e}$ as before. The degrees of freedom start at $k - 1$ for $k$ classes, because the frequencies must add to $n$. Each parameter estimated from the data (a binomial $p$, a normal mean or standard deviation) forces the expected values to match the data once more, so it removes one more degree of freedom.</p>
-  <p data-lang="zh"><strong>机制。</strong>共有 $n$ 个观测、模型概率为 $p_i$ 时，第 $i$ 组的期望频数为 $f_e = n p_i$，统计量仍是 $\chi^2_{calc} = \sum \frac{(f_o - f_e)^2}{f_e}$。$k$ 个组的自由度从 $k - 1$ 开始，因为各频数之和必须为 $n$。每用数据估计一个参数（二项分布的 $p$、正态分布的均值或标准差），期望值就被迫再与数据吻合一次，于是再减少一个自由度。</p>
+  <p data-lang="en"><strong>Mechanism.</strong> With $n$ observations and model probabilities $p_i$, the expected frequency of class $i$ is $f_e = n p_i$, and the statistic is the same $\chi^2_{calc} = \sum \frac{(f_o - f_e)^2}{f_e}$ as before.</p>
+  <p data-lang="zh"><strong>机制。</strong>共有 $n$ 个观测、模型概率为 $p_i$ 时，第 $i$ 组的期望频数为 $f_e = n p_i$，统计量仍是 $\chi^2_{calc} = \sum \frac{(f_o - f_e)^2}{f_e}$。</p>
+  <p data-lang="en">The degrees of freedom start at $k - 1$ for $k$ classes, because the frequencies must add to $n$. Each parameter estimated from the data (a binomial $p$, a normal mean or standard deviation) forces the expected values to match the data once more, so it removes one more degree of freedom.</p>
+  <p data-lang="zh">$k$ 个组的自由度从 $k - 1$ 开始，因为各频数之和必须为 $n$。每用数据估计一个参数（二项分布的 $p$、正态分布的均值或标准差），期望值就被迫再与数据吻合一次，于是再减少一个自由度。</p>
 
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Goodness of fit</span><span data-lang="zh">拟合优度</span></div>
     $$ f_e = n p_i, \qquad \chi^2_{calc} = \sum \frac{(f_o - f_e)^2}{f_e}, \qquad \nu = k - 1 - m $$
-    $$ k = \text{number of classes after combining}, \quad m = \text{number of parameters estimated from the data} $$
+    <p data-lang="en">Here $k$ is the number of classes after combining and $m$ is the number of parameters estimated from the data.</p>
+    <p data-lang="zh">其中 $k$ 为合并后的组数，$m$ 为用数据估计的参数个数。</p>
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Is the die fair?</span><span data-lang="zh">例题：骰子是否均匀？</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Is the die fair? [By hand · GDC check]</span><span data-lang="zh">例题：骰子是否均匀？[手算 · GDC 验算]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> A die is rolled $120$ times. The scores $1$ to $6$ occur $15, 25, 18, 22, 14, 26$ times. Test at the $5\%$ level whether the die is fair.</p>
     <p><strong>Hypotheses:</strong> $H_0$: the die is fair (each score has probability $\frac{1}{6}$). $H_1$: the die is not fair.</p>
@@ -1412,7 +1564,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: A binomial model with an estimated parameter</span><span data-lang="zh">例题：含估计参数的二项模型</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: A binomial model with an estimated parameter [GDC]</span><span data-lang="zh">例题：含估计参数的二项模型 [GDC]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> In each of $100$ pots, $4$ seeds are planted. The number of seeds that germinate per pot is recorded: $0$ seeds: $3$ pots; $1$: $12$; $2$: $28$; $3$: $35$; $4$: $22$. Test at the $5\%$ level whether a binomial model fits.</p>
     <p><strong>Hypotheses:</strong> $H_0$: the number germinating per pot follows a binomial distribution $B(4, p)$. $H_1$: it does not follow a binomial distribution.</p>
@@ -1439,6 +1591,16 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <strong><span data-lang="en">Common Mistake: Forgetting the estimated parameter</span><span data-lang="zh">常见错误：忘记减去估计参数</span></strong>
     <p data-lang="en">The GDC's goodness of fit test asks you for $\nu$; it does not know that you estimated $p$ or $\mu$ from the same data. Count classes after combining, subtract $1$, then subtract one more for each estimated parameter (a normal model with both $\mu$ and $\sigma$ estimated loses $2$).</p>
     <p data-lang="zh">GDC 的拟合优度检验要你输入 $\nu$；它并不知道你用同一组数据估计了 $p$ 或 $\mu$。合并后再数组数，减 $1$，每估计一个参数再减一（同时估计 $\mu$ 和 $\sigma$ 的正态模型要减 $2$）。</p>
+  </div>
+
+  <h3><span data-lang="en">Where the chi-squared test comes from</span><span data-lang="zh">卡方检验从何而来</span></h3>
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: Pearson's test of fit</span><span data-lang="zh">历史：皮尔逊的拟合检验</span></div>
+    <p data-lang="en">Karl Pearson introduced the chi-squared statistic in a paper published in 1900 in the <em>Philosophical Magazine</em>. His question was the one in this section: could the observed frequencies reasonably have come from a proposed model?</p>
+    <p data-lang="zh">卡尔·皮尔逊（Karl Pearson）在 1900 年发表于《哲学杂志》（<em>Philosophical Magazine</em>）的一篇论文中提出了卡方统计量。他要回答的正是本节的问题：观测频数能否合理地来自某个给定的模型？</p>
+    <p data-lang="en">One of his examples used a large set of dice-throwing records collected by the biologist W. F. R. Weldon, compared with the frequencies that fair dice would give. The die example in this section is a small version of the same idea.</p>
+    <p data-lang="zh">他的例子之一使用了生物学家韦尔登（W. F. R. Weldon）收集的大量掷骰记录，并与均匀骰子应给出的频数比较。本节的骰子例题就是同一思想的小型版本。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Pearson's chi-squared test</span><span data-lang="zh">维基百科：Pearson's chi-squared test（皮尔逊卡方检验）</span></a></p>
   </div>
 
   <div class="sg-examtip">
@@ -1490,20 +1652,25 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <h3><span data-lang="en">The two-sample t-test</span><span data-lang="zh">双样本 t 检验</span></h3>
-  <p data-lang="en"><strong>Definition.</strong> The two-sample t-test uses the means of two independent samples to test whether two population means differ. $H_0: \mu_1 = \mu_2$. The alternative is $H_1: \mu_1 \ne \mu_2$ (two-tailed) when the question asks whether the means are different, and $H_1: \mu_1 &gt; \mu_2$ or $H_1: \mu_1 &lt; \mu_2$ (one-tailed) when it asks whether one is larger. The direction comes from the question, never from looking at which sample mean happens to be larger.</p>
-  <p data-lang="zh"><strong>定义。</strong>双样本 t 检验（<code>t-test</code>）用两个独立样本的均值检验两个总体均值是否不同。$H_0: \mu_1 = \mu_2$。题目问均值"是否不同"时，备择假设为 $H_1: \mu_1 \ne \mu_2$（双尾）；问某一个"是否更大"时，为 $H_1: \mu_1 &gt; \mu_2$ 或 $H_1: \mu_1 &lt; \mu_2$（单尾）。方向由题目决定，绝不能看哪个样本均值碰巧更大来定。</p>
-  <p data-lang="en"><strong>Assumptions.</strong> The two samples are independent random samples, and both populations are normally distributed. The <em>pooled</em> version also assumes the two populations have equal variances and combines both samples into one estimate $s_p$ of the common standard deviation. On the GDC this is the "Pooled: Yes" option; if a question tells you not to assume equal variances, choose "Pooled: No", which gives a slightly different $t$ and p-value. The worked examples here assume equal variances.</p>
-  <p data-lang="zh"><strong>前提条件。</strong>两个样本是独立的随机样本，且两个总体都服从正态分布。<em>合并方差</em>（<code>pooled</code>）版本还假定两个总体方差相等，并把两个样本合在一起，得到公共标准差的估计 $s_p$。在 GDC 上这对应"Pooled: Yes"；若题目说明不假定方差相等，则选"Pooled: No"，得到的 $t$ 与 p 值会略有不同。这里的例题都假定方差相等。</p>
+  <p data-lang="en"><strong>Definition.</strong> The two-sample t-test uses the means of two independent samples to test whether two population means differ. $H_0: \mu_1 = \mu_2$.</p>
+  <p data-lang="zh"><strong>定义。</strong>双样本 t 检验（<code>t-test</code>）用两个独立样本的均值检验两个总体均值是否不同。$H_0: \mu_1 = \mu_2$。</p>
+  <p data-lang="en">The alternative is $H_1: \mu_1 \ne \mu_2$ (two-tailed) when the question asks whether the means are different, and $H_1: \mu_1 &gt; \mu_2$ or $H_1: \mu_1 &lt; \mu_2$ (one-tailed) when it asks whether one is larger. The direction comes from the question, never from looking at which sample mean happens to be larger.</p>
+  <p data-lang="zh">题目问均值"是否不同"时，备择假设为 $H_1: \mu_1 \ne \mu_2$（双尾）；问某一个"是否更大"时，为 $H_1: \mu_1 &gt; \mu_2$ 或 $H_1: \mu_1 &lt; \mu_2$（单尾）。方向由题目决定，绝不能看哪个样本均值碰巧更大来定。</p>
+  <p data-lang="en"><strong>Assumptions.</strong> The two samples are independent random samples, and both populations are normally distributed. The <em>pooled</em> version also assumes the two populations have equal variances and combines both samples into one estimate $s_p$ of the common standard deviation.</p>
+  <p data-lang="zh"><strong>前提条件。</strong>两个样本是独立的随机样本，且两个总体都服从正态分布。<em>合并方差</em>（<code>pooled</code>）版本还假定两个总体方差相等，并把两个样本合在一起，得到公共标准差的估计 $s_p$。</p>
+  <p data-lang="en">On the GDC this is the "Pooled: Yes" option; if a question tells you not to assume equal variances, choose "Pooled: No", which gives a slightly different $t$ and p-value. The worked examples here assume equal variances.</p>
+  <p data-lang="zh">在 GDC 上这对应"Pooled: Yes"；若题目说明不假定方差相等，则选"Pooled: No"，得到的 $t$ 与 p 值会略有不同。这里的例题都假定方差相等。</p>
 
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Pooled two-sample t statistic</span><span data-lang="zh">合并方差双样本 t 统计量</span></div>
+    <div class="formula-label"><span data-lang="en">Pooled two-sample test statistic</span><span data-lang="zh">合并方差双样本检验统计量</span></div>
     $$ t = \frac{\bar{x}_1 - \bar{x}_2}{s_p\sqrt{\dfrac{1}{n_1} + \dfrac{1}{n_2}}}, \qquad s_p^2 = \frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}, \qquad \nu = n_1 + n_2 - 2 $$
-    $$ s_1, s_2 = \text{unbiased sample standard deviations } (s_{n-1}) $$
+    <p data-lang="en">Here $s_1$ and $s_2$ are the unbiased sample standard deviations ($s_{n-1}$) and $s_p$ is the pooled estimate of the common standard deviation.</p>
+    <p data-lang="zh">其中 $s_1$、$s_2$ 为无偏样本标准差（$s_{n-1}$），$s_p$ 为公共标准差的合并估计。</p>
   </div>
   <p data-lang="en"><strong>Why $t$ and not $z$:</strong> the population standard deviation is unknown and is estimated from small samples, which adds uncertainty. The t-distribution has heavier tails than the normal distribution to allow for this, and it approaches the normal distribution as the degrees of freedom grow.</p>
   <p data-lang="zh"><strong>为什么用 $t$ 而不是 $z$：</strong>总体标准差未知，需要用小样本估计，这带来额外的不确定性。t 分布（<code>t-distribution</code>）的尾部比正态分布更厚，正是为此留出余地；自由度越大，它越接近正态分布。</p>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Two teaching methods (two-tailed)</span><span data-lang="zh">例题：两种教学方法（双尾）</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Two teaching methods (two-tailed) [By hand · GDC check]</span><span data-lang="zh">例题：两种教学方法（双尾）[手算 · GDC 验算]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> Test scores of students taught by method A: $68, 74, 71, 80, 77, 72$. Method B: $65, 70, 62, 73, 68, 66, 64$. Assume both populations are normal with equal variances. Test at the $5\%$ level whether the mean scores differ.</p>
     <p><strong>Hypotheses:</strong> $H_0: \mu_A = \mu_B$; $H_1: \mu_A \ne \mu_B$, where $\mu_A$ and $\mu_B$ are the population mean scores. Two-tailed, because the question asks whether they differ.</p>
@@ -1512,7 +1679,9 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     $$ s_p^2 = \frac{5(18.67) + 6(14.14)}{11} = 16.20, \quad s_p = 4.025, \quad t = \frac{73.667 - 66.857}{4.025\sqrt{\frac{1}{6} + \frac{1}{7}}} = 3.04, \quad \nu = 11 $$
     <p><strong>GDC</strong> (2-sample t-test, Pooled: Yes, $\mu_1 \ne \mu_2$): $t = 3.04$, p-value $= 0.0112$.</p>
     <p><strong>Decision:</strong> $0.0112 &lt; 0.05$, so reject $H_0$.</p>
-    <p><strong>Conclusion:</strong> there is sufficient evidence at the $5\%$ level that the mean scores for the two methods are different. Why this works: $t$ measures the gap between the sample means in units of its standard error; a gap of about three standard errors is unlikely if the population means are equal. (With Pooled: No the GDC gives $t = 3.01$, p-value $= 0.0131$: same conclusion.)</p>
+    <p><strong>Conclusion:</strong> there is sufficient evidence at the $5\%$ level that the mean scores for the two methods are different.</p>
+    <p>Why this works: $t$ measures the gap between the sample means in units of its standard error, the denominator $s_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}$, which estimates how much $\bar{x}_1 - \bar{x}_2$ varies from sample to sample. A gap of about three standard errors is unlikely if the population means are equal.</p>
+    <p>(With Pooled: No the GDC gives $t = 3.01$, p-value $= 0.0131$: same conclusion.)</p>
   </div>
   <div class="worked-solution" data-lang="zh">
     <p><strong>题目：</strong>用方法 A 教学的学生成绩：$68, 74, 71, 80, 77, 72$。方法 B：$65, 70, 62, 73, 68, 66, 64$。假定两个总体都服从正态分布且方差相等。在 $5\%$ 水平下检验平均成绩是否不同。</p>
@@ -1522,24 +1691,30 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     $$ s_p^2 = \frac{5(18.67) + 6(14.14)}{11} = 16.20, \quad s_p = 4.025, \quad t = \frac{73.667 - 66.857}{4.025\sqrt{\frac{1}{6} + \frac{1}{7}}} = 3.04, \quad \nu = 11 $$
     <p><strong>GDC</strong>（双样本 t 检验，Pooled: Yes，$\mu_1 \ne \mu_2$）：$t = 3.04$，p 值 $= 0.0112$。</p>
     <p><strong>判断：</strong>$0.0112 &lt; 0.05$，所以拒绝 $H_0$。</p>
-    <p><strong>结论：</strong>在 $5\%$ 水平下有足够证据表明两种方法的平均成绩不同。原理：$t$ 以标准误为单位衡量两个样本均值的差距；若总体均值相等，出现约三个标准误的差距是不太可能的。（选 Pooled: No 时 GDC 给出 $t = 3.01$，p 值 $= 0.0131$：结论相同。）</p>
+    <p><strong>结论：</strong>在 $5\%$ 水平下有足够证据表明两种方法的平均成绩不同。</p>
+    <p>原理：$t$ 以标准误（<code>standard error</code>）为单位衡量两个样本均值的差距；标准误就是分母 $s_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}$，它估计 $\bar{x}_1 - \bar{x}_2$ 在不同样本之间的波动大小。若总体均值相等，出现约三个标准误的差距是不太可能的。</p>
+    <p>（选 Pooled: No 时 GDC 给出 $t = 3.01$，p 值 $= 0.0131$：结论相同。）</p>
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: A fertiliser claim from summary statistics (one-tailed)</span><span data-lang="zh">例题：由汇总统计量检验肥料说法（单尾）</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: A fertiliser claim from summary statistics (one-tailed) [GDC]</span><span data-lang="zh">例题：由汇总统计量检验肥料说法（单尾）[GDC]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> A grower claims a new fertiliser increases mean plant height. Treated plants: $n_1 = 12$, $\bar{x}_1 = 24.8$ cm, $s_1 = 3.1$ cm. Untreated: $n_2 = 10$, $\bar{x}_2 = 22.6$ cm, $s_2 = 2.9$ cm. Assume normal populations with equal variances. Test the claim at the $5\%$ level.</p>
     <p><strong>Hypotheses:</strong> $H_0: \mu_1 = \mu_2$; $H_1: \mu_1 &gt; \mu_2$ (one-tailed, because the claim is an increase).</p>
     <p><strong>GDC</strong> (2-sample t-test from statistics, Pooled: Yes, $\mu_1 &gt; \mu_2$): $t = 1.71$, $\nu = 20$, p-value $= 0.0517$.</p>
     <p><strong>Decision:</strong> $0.0517 &gt; 0.05$, so do not reject $H_0$.</p>
-    <p><strong>Conclusion:</strong> there is insufficient evidence at the $5\%$ level that the fertiliser increases mean height. Note how close this is: at the $10\%$ level the decision would be to reject $H_0$, and the two-tailed p-value would be $2 \times 0.0517 = 0.103$. Why this works: in a one-tailed test only one tail counts as "at least as extreme", so when the sample difference is in the claimed direction the one-tailed p-value is half the two-tailed one.</p>
+    <p><strong>Conclusion:</strong> there is insufficient evidence at the $5\%$ level that the fertiliser increases mean height.</p>
+    <p>Note how close this is: at the $10\%$ level the decision would be to reject $H_0$, and the two-tailed p-value would be $2 \times 0.0517 = 0.103$.</p>
+    <p>Why this works: in a one-tailed test only one tail counts as "at least as extreme", so when the sample difference is in the claimed direction the one-tailed p-value is half the two-tailed one.</p>
   </div>
   <div class="worked-solution" data-lang="zh">
     <p><strong>题目：</strong>种植者声称新肥料能提高植株平均高度。施肥组：$n_1 = 12$，$\bar{x}_1 = 24.8$ cm，$s_1 = 3.1$ cm。未施肥组：$n_2 = 10$，$\bar{x}_2 = 22.6$ cm，$s_2 = 2.9$ cm。假定两总体服从正态分布且方差相等。在 $5\%$ 水平下检验这一说法。</p>
     <p><strong>假设：</strong>$H_0: \mu_1 = \mu_2$；$H_1: \mu_1 &gt; \mu_2$（单尾，因为说法是"提高"）。</p>
     <p><strong>GDC</strong>（由统计量做双样本 t 检验，Pooled: Yes，$\mu_1 &gt; \mu_2$）：$t = 1.71$，$\nu = 20$，p 值 $= 0.0517$。</p>
     <p><strong>判断：</strong>$0.0517 &gt; 0.05$，所以不拒绝 $H_0$。</p>
-    <p><strong>结论：</strong>在 $5\%$ 水平下没有足够证据表明该肥料能提高平均高度。注意结果非常接近：在 $10\%$ 水平下会拒绝 $H_0$；而双尾 p 值为 $2 \times 0.0517 = 0.103$。原理：单尾检验中只有一侧尾部算作"至少一样极端"，所以当样本差异与所声称的方向一致时，单尾 p 值是双尾 p 值的一半。</p>
+    <p><strong>结论：</strong>在 $5\%$ 水平下没有足够证据表明该肥料能提高平均高度。</p>
+    <p>注意结果非常接近：在 $10\%$ 水平下会拒绝 $H_0$；而双尾 p 值为 $2 \times 0.0517 = 0.103$。</p>
+    <p>原理：单尾检验中只有一侧尾部算作"至少一样极端"，所以当样本差异与所声称的方向一致时，单尾 p 值是双尾 p 值的一半。</p>
   </div>
   </details>
 
@@ -1548,6 +1723,29 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="en">Hypotheses are about populations: write $H_0: \mu_1 = \mu_2$, never $H_0: \bar{x}_1 = \bar{x}_2$. The sample means are known numbers; the test asks what they suggest about the unknown population means.</p>
     <p data-lang="zh">假设针对的是总体：写 $H_0: \mu_1 = \mu_2$，绝不写 $H_0: \bar{x}_1 = \bar{x}_2$。样本均值是已知的数；检验要回答的是它们对未知的总体均值说明了什么。</p>
   </div>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: a pen name and a Dublin brewery</span><span data-lang="zh">历史：一个笔名与都柏林的啤酒厂</span></div>
+    <p data-lang="en">The t-distribution was published in 1908 in the journal <em>Biometrika</em> by William Sealy Gosset, a chemist at the Guinness brewery in Dublin. He wrote under the pen name "Student", reportedly because the brewery preferred its staff not to publish under their own names.</p>
+    <p data-lang="zh">t 分布由威廉·西利·戈塞特（William Sealy Gosset）于 1908 年发表在期刊《生物统计》（<em>Biometrika</em>）上，他当时是都柏林健力士（Guinness）啤酒厂的化学师。他以笔名"Student"（学生）发表，据说是因为酒厂不希望员工以真名发表论文。</p>
+    <p data-lang="en">His problem was the one in this section: judging a mean from a small sample, where replacing $\sigma$ by an estimate makes the normal distribution too optimistic. Ronald Fisher later extended Gosset's idea, and the name "Student's t" stayed.</p>
+    <p data-lang="zh">他面对的正是本节的问题：用小样本判断均值，而用估计值代替 $\sigma$ 会让正态分布显得过于乐观。后来罗纳德·费希尔（Ronald Fisher）推广了戈塞特的思想，"Student's t"这个名字也一直沿用下来。</p>
+    <p><a href="https://en.wikipedia.org/wiki/William_Sealy_Gosset" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: William Sealy Gosset</span><span data-lang="zh">维基百科：William Sealy Gosset（威廉·西利·戈塞特）</span></a></p>
+  </div>
+
+  <h3><span data-lang="en">Summary: choosing a method (SL 4.10 and 4.11)</span><span data-lang="zh">小结：如何选择方法（SL 4.10 与 4.11）</span></h3>
+  <p data-lang="en">The table collects the four methods of D5.1 to D5.4. Decide from the question what is being compared, then check the conditions before you use the GDC.</p>
+  <p data-lang="zh">下表汇总 D5.1 至 D5.4 的四种方法。先根据题目判断比较的是什么，再在使用 GDC 之前检查条件。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Question asked</span><span data-lang="zh">题目问的是</span></th><th><span data-lang="en">Method</span><span data-lang="zh">方法</span></th><th><span data-lang="en">Degrees of freedom and conditions</span><span data-lang="zh">自由度与条件</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Is there a monotonic association between two variables?</span><span data-lang="zh">两个变量之间是否有单调关系？</span></td><td><span data-lang="en">Spearman's $r_s$ (a measure of association)</span><span data-lang="zh">斯皮尔曼 $r_s$（衡量相关程度）</span></td><td><span data-lang="en">Rank both variables in the same direction and average ties; $-1 \le r_s \le 1$</span><span data-lang="zh">两变量按同一方向排名，并列取平均；$-1 \le r_s \le 1$</span></td></tr>
+      <tr><td><span data-lang="en">Are two categorical variables independent?</span><span data-lang="zh">两个分类变量是否独立？</span></td><td><span data-lang="en">Chi-squared test for independence</span><span data-lang="zh">卡方独立性检验</span></td><td><span data-lang="en">$\nu = (r-1)(c-1)$; every $f_e \ge 5$</span><span data-lang="zh">$\nu = (r-1)(c-1)$；每个 $f_e \ge 5$</span></td></tr>
+      <tr><td><span data-lang="en">Does one variable follow a stated distribution?</span><span data-lang="zh">一个变量是否服从给定的分布？</span></td><td><span data-lang="en">Chi-squared goodness of fit</span><span data-lang="zh">卡方拟合优度检验</span></td><td><span data-lang="en">$\nu = k - 1 - m$; every $f_e \ge 5$</span><span data-lang="zh">$\nu = k - 1 - m$；每个 $f_e \ge 5$</span></td></tr>
+      <tr><td><span data-lang="en">Do two population means differ?</span><span data-lang="zh">两个总体均值是否不同？</span></td><td><span data-lang="en">Two-sample t-test (pooled)</span><span data-lang="zh">双样本 t 检验（合并方差）</span></td><td><span data-lang="en">$\nu = n_1 + n_2 - 2$; independent random samples, normal populations, equal variances</span><span data-lang="zh">$\nu = n_1 + n_2 - 2$；独立随机样本、总体正态、方差相等</span></td></tr>
+    </tbody>
+  </table></div>
+  <p><a href="https://www.openintro.org/book/os/" target="_blank" rel="noopener"><span data-lang="en">OpenIntro Statistics (free textbook): more practice with chi-squared tests and t-tests</span><span data-lang="zh">OpenIntro Statistics（免费教材）：更多卡方检验与 t 检验练习</span></a></p>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
@@ -1568,6 +1766,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">A two-tailed t-test gives p-value $= 0.08$ and $\bar{x}_1 &gt; \bar{x}_2$. Had the question asked whether $\mu_1 &gt; \mu_2$, what would the p-value and decision at $5\%$ be?</span><span data-lang="zh">某双尾 t 检验得 p 值 $= 0.08$，且 $\bar{x}_1 &gt; \bar{x}_2$。若题目问的是 $\mu_1 &gt; \mu_2$ 是否成立，p 值和 $5\%$ 水平下的判断是什么？</span></summary>
       <div class="sg-a"><p data-lang="en">The difference is in the claimed direction, so the one-tailed p-value is $\frac{0.08}{2} = 0.04 &lt; 0.05$: reject $H_0$ and conclude there is sufficient evidence that $\mu_1 &gt; \mu_2$. This is why the tail must be decided from the question before the test, not chosen afterwards to get a result.</p><p data-lang="zh">差异与所声称的方向一致，所以单尾 p 值为 $\frac{0.08}{2} = 0.04 &lt; 0.05$：拒绝 $H_0$，有足够证据表明 $\mu_1 &gt; \mu_2$。正因如此，单尾或双尾必须在检验前由题目决定，而不能事后为了得到结果再选。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A researcher compares the reaction times of two groups of athletes with a pooled two-sample t-test. State the assumptions she is making.</span><span data-lang="zh">某研究者用合并方差双样本 t 检验比较两组运动员的反应时间。写出她所作的前提假设。</span></summary>
+      <div class="sg-a"><p data-lang="en">The two samples are independent random samples; reaction times in both populations are normally distributed; and the two populations have equal variances (this last one is what "pooled" adds). If the equal-variance assumption is doubtful, she should use the unpooled version.</p><p data-lang="zh">两个样本是独立的随机样本；两个总体的反应时间都服从正态分布；两个总体方差相等（最后这一条正是"合并方差"所附加的）。若方差相等的假设值得怀疑，应改用不合并方差的版本。</p></div>
     </details>
   </div>
 </section>
@@ -1598,18 +1800,23 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <h3><span data-lang="en">The distribution of the sample mean</span><span data-lang="zh">样本均值的分布</span></h3>
-  <p data-lang="en">Take a random sample $X_1, X_2, \dots, X_n$ from a population with mean $\mu$ and variance $\sigma^2$, and let $\bar{X} = \frac{X_1 + X_2 + \dots + X_n}{n}$. Different samples give different values of $\bar{X}$, so $\bar{X}$ is a random variable with its own distribution, the <em>sampling distribution</em> of the sample mean. Using the rules for linear combinations of independent random variables, $E(\bar{X}) = \mu$ and $\mathrm{Var}(\bar{X}) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}$. Its standard deviation $\frac{\sigma}{\sqrt{n}}$ is called the <strong>standard error</strong>: sample means vary less than single observations, and less still as $n$ grows.</p>
-  <p data-lang="zh">从均值为 $\mu$、方差为 $\sigma^2$ 的总体中抽取随机样本 $X_1, X_2, \dots, X_n$，令 $\bar{X} = \frac{X_1 + X_2 + \dots + X_n}{n}$。不同样本给出不同的 $\bar{X}$，所以 $\bar{X}$ 本身是一个随机变量，有自己的分布，即样本均值的<em>抽样分布</em>（<code>sampling distribution</code>）。由独立随机变量线性组合的法则，$E(\bar{X}) = \mu$，$\mathrm{Var}(\bar{X}) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}$。它的标准差 $\frac{\sigma}{\sqrt{n}}$ 叫作<strong>标准误</strong>（<code>standard error</code>）：样本均值的波动比单个观测值小，且 $n$ 越大越小。</p>
+  <p data-lang="en">Take a random sample $X_1, X_2, \dots, X_n$ from a population with mean $\mu$ and variance $\sigma^2$, and let $\bar{X} = \frac{X_1 + X_2 + \dots + X_n}{n}$. Different samples give different values of $\bar{X}$, so $\bar{X}$ is a random variable with its own distribution, the <em>sampling distribution</em> of the sample mean.</p>
+  <p data-lang="zh">从均值为 $\mu$、方差为 $\sigma^2$ 的总体中抽取随机样本 $X_1, X_2, \dots, X_n$，令 $\bar{X} = \frac{X_1 + X_2 + \dots + X_n}{n}$。不同样本给出不同的 $\bar{X}$，所以 $\bar{X}$ 本身是一个随机变量，有自己的分布，即样本均值的<em>抽样分布</em>（<code>sampling distribution</code>）。</p>
+  <p data-lang="en">Using the rules for linear combinations of independent random variables, $E(\bar{X}) = \mu$ and $\mathrm{Var}(\bar{X}) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}$. Its standard deviation $\frac{\sigma}{\sqrt{n}}$ is called the <strong>standard error</strong>: sample means vary less than single observations, and less still as $n$ grows.</p>
+  <p data-lang="zh">由独立随机变量线性组合的法则，$E(\bar{X}) = \mu$，$\mathrm{Var}(\bar{X}) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}$。它的标准差 $\frac{\sigma}{\sqrt{n}}$ 叫作<strong>标准误</strong>（<code>standard error</code>）：样本均值的波动比单个观测值小，且 $n$ 越大越小。</p>
 
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Sample mean and the central limit theorem</span><span data-lang="zh">样本均值与中心极限定理</span></div>
-    $$ \text{If } X \sim N(\mu, \sigma^2): \quad \bar{X} \sim N\!\left(\mu, \frac{\sigma^2}{n}\right) \text{ for every } n $$
-    $$ \text{Any population, } n \text{ large: } \quad \bar{X} \text{ is approximately } N\!\left(\mu, \frac{\sigma^2}{n}\right) $$
+    $$ \bar{X} \sim N\!\left(\mu, \frac{\sigma^2}{n}\right) $$
+    <p data-lang="en">This holds exactly for every $n$ when $X \sim N(\mu, \sigma^2)$. For any population with finite variance it holds approximately when $n$ is large (central limit theorem).</p>
+    <p data-lang="zh">当 $X \sim N(\mu, \sigma^2)$ 时，它对任意 $n$ 都恰好成立。对任意方差有限的总体，当 $n$ 较大时它近似成立（中心极限定理）。</p>
   </div>
-  <p data-lang="en"><strong>The central limit theorem (CLT).</strong> For a population of any shape with mean $\mu$ and finite variance $\sigma^2$, the distribution of $\bar{X}$ is approximately normal when $n$ is large, and the approximation improves as $n$ increases. A common working rule is $n \ge 30$. When the population itself is normal you do not need the CLT: $\bar{X}$ is then exactly normal for any $n$. The CLT also applies to the sum: $X_1 + \dots + X_n$ is approximately $N(n\mu, n\sigma^2)$ for large $n$.</p>
-  <p data-lang="zh"><strong>中心极限定理（<code>central limit theorem</code>，CLT）。</strong>对任意形状、均值为 $\mu$、方差 $\sigma^2$ 有限的总体，当 $n$ 较大时 $\bar{X}$ 的分布近似为正态，且 $n$ 越大近似越好。常用的经验标准是 $n \ge 30$。若总体本身服从正态分布，就不需要 CLT：此时对任意 $n$，$\bar{X}$ 都恰好服从正态分布。CLT 同样适用于总和：$n$ 较大时 $X_1 + \dots + X_n$ 近似服从 $N(n\mu, n\sigma^2)$。</p>
+  <p data-lang="en"><strong>The central limit theorem (CLT).</strong> For a population of any shape with mean $\mu$ and finite variance $\sigma^2$, the distribution of $\bar{X}$ is approximately normal when $n$ is large, and the approximation improves as $n$ increases. A common working rule is $n \ge 30$.</p>
+  <p data-lang="zh"><strong>中心极限定理（<code>central limit theorem</code>，CLT）。</strong>对任意形状、均值为 $\mu$、方差 $\sigma^2$ 有限的总体，当 $n$ 较大时 $\bar{X}$ 的分布近似为正态，且 $n$ 越大近似越好。常用的经验标准是 $n \ge 30$。</p>
+  <p data-lang="en">When the population itself is normal you do not need the CLT: $\bar{X}$ is then exactly normal for any $n$. The CLT also applies to the sum: $X_1 + \dots + X_n$ is approximately $N(n\mu, n\sigma^2)$ for large $n$.</p>
+  <p data-lang="zh">若总体本身服从正态分布，就不需要 CLT：此时对任意 $n$，$\bar{X}$ 都恰好服从正态分布。CLT 同样适用于总和：$n$ 较大时 $X_1 + \dots + X_n$ 近似服从 $N(n\mu, n\sigma^2)$。</p>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Waiting times that are not normal</span><span data-lang="zh">例题：不服从正态分布的等候时间</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Waiting times that are not normal [By hand · GDC check]</span><span data-lang="zh">例题：不服从正态分布的等候时间 [手算 · GDC 验算]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> Waiting times at a clinic have mean $12$ minutes and standard deviation $5$ minutes, with a strongly right-skewed distribution. A random sample of $40$ waiting times is taken. Find the probability that the sample mean exceeds $13$ minutes.</p>
     <p><strong>Step 1: justify the model.</strong> The population is not normal, but $n = 40$ is large, so by the central limit theorem $\bar{X}$ is approximately $N\!\left(12, \frac{5^2}{40}\right)$.</p>
@@ -1629,59 +1836,83 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </details>
 
   <h3><span data-lang="en">Confidence intervals for the mean</span><span data-lang="zh">均值的置信区间</span></h3>
-  <p data-lang="en"><strong>Definition.</strong> A confidence interval is a range of plausible values for the population mean $\mu$, built from one sample as estimate $\pm$ margin of error. A $95\%$ confidence interval comes from a method that captures $\mu$ in $95\%$ of repeated samples. <strong>When $\sigma$ is known</strong> (and the population is normal, or $n$ is large), use the normal distribution; <strong>when the variance is unknown</strong> and the population is normal, replace $\sigma$ by $s_{n-1}$ and use the t-distribution with $\nu = n - 1$.</p>
-  <p data-lang="zh"><strong>定义。</strong>置信区间（<code>confidence interval</code>）是由一个样本构造的、总体均值 $\mu$ 的合理取值范围，形式为"估计值 $\pm$ 误差范围"。$95\%$ 置信区间来自这样一种方法：在重复抽样中，有 $95\%$ 的区间能包含 $\mu$。<strong>$\sigma$ 已知</strong>（且总体服从正态分布，或 $n$ 很大）时用正态分布；<strong>方差未知</strong>（<code>variance unknown</code>）且总体服从正态分布时，用 $s_{n-1}$ 代替 $\sigma$，并使用自由度 $\nu = n - 1$ 的 t 分布。</p>
+  <p data-lang="en"><strong>Definition.</strong> A confidence interval is a range of plausible values for the population mean $\mu$, built from one sample as estimate $\pm$ margin of error. A $95\%$ confidence interval comes from a method that captures $\mu$ in $95\%$ of repeated samples.</p>
+  <p data-lang="zh"><strong>定义。</strong>置信区间（<code>confidence interval</code>）是由一个样本构造的、总体均值 $\mu$ 的合理取值范围，形式为"估计值 $\pm$ 误差范围"。$95\%$ 置信区间来自这样一种方法：在重复抽样中，有 $95\%$ 的区间能包含 $\mu$。</p>
+  <p data-lang="en"><strong>When $\sigma$ is known</strong> (and the population is normal, or $n$ is large), use the normal distribution. <strong>When the variance is unknown</strong> and the population is normal, replace $\sigma$ by $s_{n-1}$ and use the t-distribution with $\nu = n - 1$.</p>
+  <p data-lang="zh"><strong>$\sigma$ 已知</strong>（且总体服从正态分布，或 $n$ 很大）时用正态分布。<strong>方差未知</strong>（<code>variance unknown</code>）且总体服从正态分布时，用 $s_{n-1}$ 代替 $\sigma$，并使用自由度 $\nu = n - 1$ 的 t 分布。</p>
 
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Confidence interval for $\mu$</span><span data-lang="zh">$\mu$ 的置信区间</span></div>
-    $$ \sigma \text{ known: } \bar{x} \pm z^{*}\frac{\sigma}{\sqrt{n}} \qquad z^{*} = 1.645\ (90\%),\ 1.960\ (95\%),\ 2.576\ (99\%) $$
-    $$ \sigma \text{ unknown: } \bar{x} \pm t^{*}\frac{s_{n-1}}{\sqrt{n}}, \qquad \nu = n - 1 $$
+    <div class="formula-label"><span data-lang="en">Confidence interval for the population mean</span><span data-lang="zh">总体均值的置信区间</span></div>
+    <p data-lang="en">When $\sigma$ is known:</p>
+    <p data-lang="zh">$\sigma$ 已知时：</p>
+    $$ \bar{x} \pm z^{*}\frac{\sigma}{\sqrt{n}}, \qquad z^{*} = 1.645\ (90\%),\ 1.960\ (95\%),\ 2.576\ (99\%) $$
+    <p data-lang="en">When $\sigma$ is unknown and the population is normal:</p>
+    <p data-lang="zh">$\sigma$ 未知且总体服从正态分布时：</p>
+    $$ \bar{x} \pm t^{*}\frac{s_{n-1}}{\sqrt{n}}, \qquad \nu = n - 1 $$
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: A 95% interval with known standard deviation</span><span data-lang="zh">例题：标准差已知时的 95% 区间</span></summary>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: the interval from the standardised mean</span><span data-lang="zh">推导：由标准化的均值得到区间</span></div>
+    <p data-lang="en">Standardise the sample mean: $Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0, 1)$, and $P(-1.960 &lt; Z &lt; 1.960) = 0.95$. Substitute for $Z$ and multiply through by $\frac{\sigma}{\sqrt{n}}$:</p>
+    <p data-lang="zh">把样本均值标准化：$Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0, 1)$，且 $P(-1.960 &lt; Z &lt; 1.960) = 0.95$。代入 $Z$，再同乘 $\frac{\sigma}{\sqrt{n}}$：</p>
+    $$ P\!\left(-1.960\frac{\sigma}{\sqrt{n}} &lt; \bar{X} - \mu &lt; 1.960\frac{\sigma}{\sqrt{n}}\right) = 0.95 $$
+    <p data-lang="en">Rearrange each inequality to isolate $\mu$:</p>
+    <p data-lang="zh">把每个不等式整理成只含 $\mu$ 的形式：</p>
+    $$ P\!\left(\bar{X} - 1.960\frac{\sigma}{\sqrt{n}} &lt; \mu &lt; \bar{X} + 1.960\frac{\sigma}{\sqrt{n}}\right) = 0.95 $$
+    <p data-lang="en">Before the sample is taken, the random endpoints trap the fixed $\mu$ with probability $0.95$. Putting in the observed $\bar{x}$ gives the interval $\bar{x} \pm 1.960\frac{\sigma}{\sqrt{n}}$, so the $0.95$ belongs to the method, not to one calculated interval.</p>
+    <p data-lang="zh">在抽样之前，两个随机端点以 $0.95$ 的概率把固定的 $\mu$ 夹在中间。代入观测到的 $\bar{x}$，得到区间 $\bar{x} \pm 1.960\frac{\sigma}{\sqrt{n}}$；所以 $0.95$ 属于方法，而不属于某一个算出来的区间。</p>
+    <p data-lang="en">With $s_{n-1}$ in place of $\sigma$, the standardised mean follows the t-distribution with $\nu = n - 1$, so $t^{*}$ replaces $1.960$.</p>
+    <p data-lang="zh">用 $s_{n-1}$ 代替 $\sigma$ 时，标准化的均值服从自由度 $\nu = n - 1$ 的 t 分布，所以用 $t^{*}$ 代替 $1.960$。</p>
+  </div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: A 95% interval with known standard deviation [By hand · GDC check]</span><span data-lang="zh">例题：标准差已知时的 95% 区间 [手算 · GDC 验算]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> The masses of apples from an orchard are normally distributed with standard deviation $4.2$ g. A random sample of $25$ apples has mean $71.3$ g. Find a $95\%$ confidence interval for the population mean mass.</p>
-    <p><strong>Standard error:</strong> $\frac{4.2}{\sqrt{25}} = 0.84$. <strong>Margin:</strong> $1.960 \times 0.84 = 1.646$.</p>
-    $$ 71.3 \pm 1.646 \;\Rightarrow\; (69.7,\ 72.9) \text{ g (3 s.f.)} $$
+    <p><strong>Standard error:</strong> $\frac{4.2}{\sqrt{25}} = 0.84$. <strong>Margin:</strong> $1.960 \times 0.84 = 1.646$. Interval in grams, to 3 s.f.:</p>
+    $$ 71.3 \pm 1.646 \;\Rightarrow\; (69.7,\ 72.9) $$
     <p><strong>GDC:</strong> z-interval with $\sigma = 4.2$, $\bar{x} = 71.3$, $n = 25$, level $0.95$ gives $(69.65, 72.95)$.</p>
     <p><strong>Interpretation:</strong> we are $95\%$ confident that the population mean mass lies between $69.7$ g and $72.9$ g. Why this works: $\bar{X}$ lies within $1.960$ standard errors of $\mu$ with probability $0.95$, so the interval built around $\bar{x}$ reaches $\mu$ in $95\%$ of samples.</p>
   </div>
   <div class="worked-solution" data-lang="zh">
     <p><strong>题目：</strong>某果园苹果的质量服从正态分布，标准差为 $4.2$ g。随机抽取 $25$ 个苹果，平均质量为 $71.3$ g。求总体平均质量的 $95\%$ 置信区间。</p>
-    <p><strong>标准误：</strong>$\frac{4.2}{\sqrt{25}} = 0.84$。<strong>误差范围：</strong>$1.960 \times 0.84 = 1.646$。</p>
-    $$ 71.3 \pm 1.646 \;\Rightarrow\; (69.7,\ 72.9) \text{ g (3 s.f.)} $$
+    <p><strong>标准误：</strong>$\frac{4.2}{\sqrt{25}} = 0.84$。<strong>误差范围：</strong>$1.960 \times 0.84 = 1.646$。区间（单位 g，保留 3 位有效数字）：</p>
+    $$ 71.3 \pm 1.646 \;\Rightarrow\; (69.7,\ 72.9) $$
     <p><strong>GDC：</strong>z 区间，$\sigma = 4.2$，$\bar{x} = 71.3$，$n = 25$，置信水平 $0.95$，得 $(69.65, 72.95)$。</p>
     <p><strong>解释：</strong>我们有 $95\%$ 的把握认为总体平均质量在 $69.7$ g 与 $72.9$ g 之间。原理：$\bar{X}$ 以 $0.95$ 的概率落在 $\mu$ 的 $1.960$ 个标准误以内，所以以 $\bar{x}$ 为中心构造的区间在 $95\%$ 的样本中能覆盖 $\mu$。</p>
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: A t-interval when the variance is unknown</span><span data-lang="zh">例题：方差未知时的 t 区间</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: A t-interval when the variance is unknown [By hand · GDC check]</span><span data-lang="zh">例题：方差未知时的 t 区间 [手算 · GDC 验算]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> The battery lives (hours) of $10$ phones of one model are $12.1, 11.6, 12.8, 12.3, 11.9, 12.5, 12.0, 12.7, 11.8, 12.4$. Assuming battery life is normally distributed, find a $95\%$ confidence interval for the mean battery life. The maker claims a mean of $13$ hours: comment.</p>
-    <p><strong>Summary:</strong> $\bar{x} = \frac{122.1}{10} = 12.21$, $s_{n-1} = 0.3957$. The population standard deviation is unknown, so use $t$ with $\nu = 10 - 1 = 9$: $t^{*} = 2.262$.</p>
-    $$ 12.21 \pm 2.262 \times \frac{0.3957}{\sqrt{10}} = 12.21 \pm 0.283 \;\Rightarrow\; (11.9,\ 12.5) \text{ hours (3 s.f.)} $$
+    <p><strong>Summary:</strong> $\bar{x} = \frac{122.1}{10} = 12.21$, $s_{n-1} = 0.3957$. The population standard deviation is unknown, so use $t$ with $\nu = 10 - 1 = 9$: $t^{*} = 2.262$. Interval in hours, to 3 s.f.:</p>
+    $$ 12.21 \pm 2.262 \times \frac{0.3957}{\sqrt{10}} = 12.21 \pm 0.283 \;\Rightarrow\; (11.9,\ 12.5) $$
     <p><strong>GDC:</strong> t-interval from the data list, level $0.95$: $(11.93, 12.49)$.</p>
     <p><strong>Comment:</strong> $13$ hours lies outside the interval (above it), so the sample does not support the maker's claim of a $13$-hour mean. Why $t$: estimating $\sigma$ from only $10$ values adds uncertainty, and $t^{*} = 2.262$ is wider than $z^{*} = 1.960$ to allow for it.</p>
   </div>
   <div class="worked-solution" data-lang="zh">
     <p><strong>题目：</strong>某型号 $10$ 部手机的电池续航（小时）为 $12.1, 11.6, 12.8, 12.3, 11.9, 12.5, 12.0, 12.7, 11.8, 12.4$。假定续航服从正态分布，求平均续航的 $95\%$ 置信区间。厂商声称平均续航为 $13$ 小时：请评论。</p>
-    <p><strong>汇总：</strong>$\bar{x} = \frac{122.1}{10} = 12.21$，$s_{n-1} = 0.3957$。总体标准差未知，所以用自由度 $\nu = 10 - 1 = 9$ 的 $t$：$t^{*} = 2.262$。</p>
-    $$ 12.21 \pm 2.262 \times \frac{0.3957}{\sqrt{10}} = 12.21 \pm 0.283 \;\Rightarrow\; (11.9,\ 12.5) \text{ hours (3 s.f.)} $$
+    <p><strong>汇总：</strong>$\bar{x} = \frac{122.1}{10} = 12.21$，$s_{n-1} = 0.3957$。总体标准差未知，所以用自由度 $\nu = 10 - 1 = 9$ 的 $t$：$t^{*} = 2.262$。区间（单位：小时，保留 3 位有效数字）：</p>
+    $$ 12.21 \pm 2.262 \times \frac{0.3957}{\sqrt{10}} = 12.21 \pm 0.283 \;\Rightarrow\; (11.9,\ 12.5) $$
     <p><strong>GDC：</strong>由数据列表求 t 区间，置信水平 $0.95$：$(11.93, 12.49)$。</p>
     <p><strong>评论：</strong>$13$ 小时在区间之外（高于区间），所以样本不支持厂商"平均 $13$ 小时"的说法。为什么用 $t$：只用 $10$ 个数据估计 $\sigma$ 带来额外的不确定性，$t^{*} = 2.262$ 比 $z^{*} = 1.960$ 宽，正是为此留出余地。</p>
   </div>
   </details>
 
   <div class="concept-box red">
-    <strong><span data-lang="en">Common Mistake: "There is a 95% probability that $\mu$ is in this interval"</span><span data-lang="zh">常见错误："$\mu$ 有 95% 的概率落在这个区间内"</span></strong>
-    <p data-lang="en">Once the interval is calculated, $\mu$ is either in it or not. The $95\%$ describes the method: in the long run, $95\%$ of intervals built this way contain $\mu$. Also, a wider interval comes from a higher confidence level or a smaller $n$; to halve the width you need four times the sample size, because the width is proportional to $\frac{1}{\sqrt{n}}$.</p>
-    <p data-lang="zh">区间一旦算出，$\mu$ 要么在其中，要么不在。$95\%$ 描述的是方法：长期来看，用这种方法构造的区间有 $95\%$ 包含 $\mu$。另外，置信水平越高或 $n$ 越小，区间越宽；宽度与 $\frac{1}{\sqrt{n}}$ 成正比，所以要让宽度减半，样本量需要变为四倍。</p>
+    <strong><span data-lang="en">Common Mistake: "There is a 95% probability that the mean is in this interval"</span><span data-lang="zh">常见错误："总体均值有 95% 的概率落在这个区间内"</span></strong>
+    <p data-lang="en">Once the interval is calculated, $\mu$ is either in it or not. The $95\%$ describes the method: in the long run, $95\%$ of intervals built this way contain $\mu$.</p>
+    <p data-lang="zh">区间一旦算出，$\mu$ 要么在其中，要么不在。$95\%$ 描述的是方法：长期来看，用这种方法构造的区间有 $95\%$ 包含 $\mu$。</p>
+    <p data-lang="en">Also, a wider interval comes from a higher confidence level or a smaller $n$. To halve the width you need four times the sample size, because the width is proportional to $\frac{1}{\sqrt{n}}$.</p>
+    <p data-lang="zh">另外，置信水平越高或 $n$ 越小，区间越宽。宽度与 $\frac{1}{\sqrt{n}}$ 成正比，所以要让宽度减半，样本量需要变为四倍。</p>
   </div>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Say which interval you are using and why ("$\sigma$ known, so a z-interval"; "$\sigma$ unknown and the population is normal, so a t-interval with $\nu = 9$"). When you use the CLT, name it and give the reason ($n$ is large, the population is not normal). Give the interval with units, to 3 significant figures unless told otherwise, and interpret it in context with the word "confident", not "probability".</p>
-    <p data-lang="zh">写明用的是哪种区间及原因（"$\sigma$ 已知，所以用 z 区间"；"$\sigma$ 未知且总体服从正态分布，所以用 $\nu = 9$ 的 t 区间"）。使用 CLT 时要点名并给出理由（$n$ 较大，总体不服从正态分布）。区间要带单位，除非另有要求保留 3 位有效数字，并结合情境用"有把握"（<code>confident</code>）而不是"概率"来解释。</p>
+    <p data-lang="en">Say which interval you are using and why ("$\sigma$ known, so a z-interval"; "$\sigma$ unknown and the population is normal, so a t-interval with $\nu = 9$"). When you use the CLT, name it and give the reason ($n$ is large, the population is not normal).</p>
+    <p data-lang="zh">写明用的是哪种区间及原因（"$\sigma$ 已知，所以用 z 区间"；"$\sigma$ 未知且总体服从正态分布，所以用 $\nu = 9$ 的 t 区间"）。使用 CLT 时要点名并给出理由（$n$ 较大，总体不服从正态分布）。</p>
+    <p data-lang="en">Give the interval with units, to 3 significant figures unless told otherwise, and interpret it in context with the word "confident", not "probability".</p>
+    <p data-lang="zh">区间要带单位，除非另有要求保留 3 位有效数字，并结合情境用"有把握"（<code>confident</code>）而不是"概率"来解释。</p>
   </div>
 
   <div class="sg-check">
@@ -1697,6 +1928,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">$\sigma = 3$, $n = 36$, $\bar{x} = 18.4$. Find a $99\%$ confidence interval for $\mu$.</span><span data-lang="zh">$\sigma = 3$，$n = 36$，$\bar{x} = 18.4$。求 $\mu$ 的 $99\%$ 置信区间。</span></summary>
       <div class="sg-a"><p data-lang="en">Standard error $\frac{3}{6} = 0.5$; margin $2.576 \times 0.5 = 1.288$. Interval $18.4 \pm 1.288 = (17.1, 19.7)$ to 3 s.f.</p><p data-lang="zh">标准误 $\frac{3}{6} = 0.5$；误差范围 $2.576 \times 0.5 = 1.288$。区间 $18.4 \pm 1.288 = (17.1, 19.7)$（3 s.f.）。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A $95\%$ z-interval for $\mu$ from a sample of $25$ has width $4$. Find the width of the $95\%$ interval from a sample of $100$ (same $\sigma$), and say whether a $99\%$ interval from the original sample is wider or narrower.</span><span data-lang="zh">由容量为 $25$ 的样本得到 $\mu$ 的 $95\%$ z 区间，宽度为 $4$。求容量为 $100$ 的样本（$\sigma$ 相同）的 $95\%$ 区间宽度，并说明由原样本得到的 $99\%$ 区间更宽还是更窄。</span></summary>
+      <div class="sg-a"><p data-lang="en">The width $2 \times 1.960 \times \frac{\sigma}{\sqrt{n}}$ is proportional to $\frac{1}{\sqrt{n}}$. From $n = 25$ to $n = 100$, $\sqrt{n}$ doubles, so the width halves to $2$. A $99\%$ interval uses $z^{*} = 2.576$ instead of $1.960$, so it is wider: $4 \times \frac{2.576}{1.960} = 5.26$. More confidence costs width; more data buys precision.</p><p data-lang="zh">宽度 $2 \times 1.960 \times \frac{\sigma}{\sqrt{n}}$ 与 $\frac{1}{\sqrt{n}}$ 成正比。从 $n = 25$ 到 $n = 100$，$\sqrt{n}$ 变为两倍，所以宽度减半为 $2$。$99\%$ 区间用 $z^{*} = 2.576$ 代替 $1.960$，所以更宽：$4 \times \frac{2.576}{1.960} = 5.26$。置信度越高，区间越宽；数据越多，估计越精确。</p></div>
     </details>
   </div>
 </section>
@@ -1729,16 +1964,36 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <h3><span data-lang="en">Critical regions and critical values</span><span data-lang="zh">拒绝域与临界值</span></h3>
-  <p data-lang="en"><strong>Definition.</strong> The <strong>critical region</strong> is the set of values of the test statistic for which $H_0$ is rejected; the <strong>critical value</strong> is its boundary. It is fixed before the data are seen, from $H_1$ and the significance level: for a continuous statistic the critical region has probability exactly $\alpha$ under $H_0$; for a discrete (binomial) statistic it is the largest region whose probability under $H_0$ does not exceed $\alpha$, and that probability is the <em>actual significance level</em>. A one-tailed $H_1$ puts the whole region in one tail; a two-tailed $H_1$ splits it, $\frac{\alpha}{2}$ in each tail.</p>
-  <p data-lang="zh"><strong>定义。</strong><strong>拒绝域</strong>（<code>critical region</code>）是使 $H_0$ 被拒绝的检验统计量取值集合；<strong>临界值</strong>（<code>critical value</code>）是它的边界。拒绝域在看到数据之前就由 $H_1$ 和显著性水平确定：对连续型统计量，拒绝域在 $H_0$ 下的概率恰为 $\alpha$；对离散型（二项）统计量，取在 $H_0$ 下概率不超过 $\alpha$ 的最大区域，这个概率就是<em>实际显著性水平</em>（<code>actual significance level</code>）。单尾 $H_1$ 把整个拒绝域放在一侧尾部；双尾 $H_1$ 把它分成两半，每侧 $\frac{\alpha}{2}$。</p>
+  <p data-lang="en"><strong>Definition.</strong> The <strong>critical region</strong> is the set of values of the test statistic for which $H_0$ is rejected; the <strong>critical value</strong> is its boundary. It is fixed before the data are seen, from $H_1$ and the significance level.</p>
+  <p data-lang="zh"><strong>定义。</strong><strong>拒绝域</strong>（<code>critical region</code>）是使 $H_0$ 被拒绝的检验统计量取值集合；<strong>临界值</strong>（<code>critical value</code>）是它的边界。拒绝域在看到数据之前就由 $H_1$ 和显著性水平确定。</p>
+  <p data-lang="en">For a continuous statistic the critical region has probability exactly $\alpha$ under $H_0$. For a discrete (binomial) statistic it is the largest region whose probability under $H_0$ does not exceed $\alpha$, and that probability is the <em>actual significance level</em>.</p>
+  <p data-lang="zh">对连续型统计量，拒绝域在 $H_0$ 下的概率恰为 $\alpha$。对离散型（二项）统计量，取在 $H_0$ 下概率不超过 $\alpha$ 的最大区域，这个概率就是<em>实际显著性水平</em>（<code>actual significance level</code>）。</p>
+  <p data-lang="en">A one-tailed $H_1$ puts the whole region in one tail; a two-tailed $H_1$ splits it, $\frac{\alpha}{2}$ in each tail.</p>
+  <p data-lang="zh">单尾 $H_1$ 把整个拒绝域放在一侧尾部；双尾 $H_1$ 把它分成两半，每侧 $\frac{\alpha}{2}$。</p>
 
   <h3><span data-lang="en">Tests for a population mean and a population proportion</span><span data-lang="zh">总体均值与总体比例的检验</span></h3>
-  <p data-lang="en"><strong>Test for a population mean.</strong> $H_0: \mu = \mu_0$. If $\sigma$ is known and the population is normal (or $n$ is large, by the CLT), use $Z = \frac{\bar{X} - \mu_0}{\sigma/\sqrt{n}}$, which is $N(0, 1)$ under $H_0$. If $\sigma$ is unknown and the population is normal, use the one-sample t-test with $T = \frac{\bar{X} - \mu_0}{s_{n-1}/\sqrt{n}}$ and $\nu = n - 1$. <strong>Test for a population proportion.</strong> $H_0: p = p_0$. The number of successes in $n$ independent trials is $X \sim B(n, p_0)$ under $H_0$, so the p-value and the critical region come straight from binomial probabilities.</p>
-  <p data-lang="zh"><strong>总体均值的检验。</strong>$H_0: \mu = \mu_0$。若 $\sigma$ 已知且总体服从正态分布（或由 CLT，$n$ 较大），用 $Z = \frac{\bar{X} - \mu_0}{\sigma/\sqrt{n}}$，它在 $H_0$ 下服从 $N(0, 1)$。若 $\sigma$ 未知且总体服从正态分布，用单样本 t 检验，$T = \frac{\bar{X} - \mu_0}{s_{n-1}/\sqrt{n}}$，$\nu = n - 1$。<strong>总体比例的检验。</strong>$H_0: p = p_0$。在 $H_0$ 下，$n$ 次独立试验中的成功次数 $X \sim B(n, p_0)$，所以 p 值和拒绝域直接由二项概率得出。</p>
+  <p data-lang="en"><strong>Test for a population mean.</strong> $H_0: \mu = \mu_0$. If $\sigma$ is known and the population is normal (or $n$ is large, by the CLT), use $Z = \frac{\bar{X} - \mu_0}{\sigma/\sqrt{n}}$, which is $N(0, 1)$ under $H_0$. If $\sigma$ is unknown and the population is normal, use the one-sample t-test with $T = \frac{\bar{X} - \mu_0}{s_{n-1}/\sqrt{n}}$ and $\nu = n - 1$.</p>
+  <p data-lang="zh"><strong>总体均值的检验。</strong>$H_0: \mu = \mu_0$。若 $\sigma$ 已知且总体服从正态分布（或由 CLT，$n$ 较大），用 $Z = \frac{\bar{X} - \mu_0}{\sigma/\sqrt{n}}$，它在 $H_0$ 下服从 $N(0, 1)$。若 $\sigma$ 未知且总体服从正态分布，用单样本 t 检验，$T = \frac{\bar{X} - \mu_0}{s_{n-1}/\sqrt{n}}$，$\nu = n - 1$。</p>
+  <p data-lang="en"><strong>Test for a population proportion.</strong> $H_0: p = p_0$. The number of successes in $n$ independent trials is $X \sim B(n, p_0)$ under $H_0$, so the p-value and the critical region come straight from binomial probabilities.</p>
+  <p data-lang="zh"><strong>总体比例的检验。</strong>$H_0: p = p_0$。在 $H_0$ 下，$n$ 次独立试验中的成功次数 $X \sim B(n, p_0)$，所以 p 值和拒绝域直接由二项概率得出。</p>
 
   <h3><span data-lang="en">Type I and type II errors</span><span data-lang="zh">第一类错误与第二类错误</span></h3>
-  <p data-lang="en">A <strong>type I error</strong> is rejecting $H_0$ when $H_0$ is true. A <strong>type II error</strong> is not rejecting $H_0$ when $H_0$ is false. The probability of a type I error is the probability that the test statistic falls in the critical region when $H_0$ is true: $\alpha$ for a continuous statistic, the actual significance level for a binomial one. The probability of a type II error, often written $\beta$, can only be found for a stated value of the parameter under $H_1$: it is the probability that the statistic falls outside the critical region when the parameter has that value. $1 - \beta$ is the power of the test.</p>
-  <p data-lang="zh"><strong>第一类错误</strong>（<code>type I error</code>）是 $H_0$ 为真时拒绝了 $H_0$。<strong>第二类错误</strong>（<code>type II error</code>）是 $H_0$ 为假时没有拒绝 $H_0$。第一类错误的概率是 $H_0$ 为真时检验统计量落入拒绝域的概率：连续型统计量为 $\alpha$，二项统计量为实际显著性水平。第二类错误的概率常记为 $\beta$，只有给定 $H_1$ 下参数的某个具体值时才能计算：它是参数取该值时统计量落在拒绝域之外的概率。$1 - \beta$ 称为检验的功效（<code>power</code>）。</p>
+  <p data-lang="en">A <strong>type I error</strong> is rejecting $H_0$ when $H_0$ is true. A <strong>type II error</strong> is not rejecting $H_0$ when $H_0$ is false.</p>
+  <p data-lang="zh"><strong>第一类错误</strong>（<code>type I error</code>）是 $H_0$ 为真时拒绝了 $H_0$。<strong>第二类错误</strong>（<code>type II error</code>）是 $H_0$ 为假时没有拒绝 $H_0$。</p>
+  <p data-lang="en">The probability of a type I error is the probability that the test statistic falls in the critical region when $H_0$ is true: $\alpha$ for a continuous statistic, the actual significance level for a binomial one.</p>
+  <p data-lang="zh">第一类错误的概率是 $H_0$ 为真时检验统计量落入拒绝域的概率：连续型统计量为 $\alpha$，二项统计量为实际显著性水平。</p>
+  <p data-lang="en">The probability of a type II error, often written $\beta$, can only be found for a stated value of the parameter under $H_1$: it is the probability that the statistic falls outside the critical region when the parameter has that value. $1 - \beta$ is the power of the test.</p>
+  <p data-lang="zh">第二类错误的概率常记为 $\beta$，只有给定 $H_1$ 下参数的某个具体值时才能计算：它是参数取该值时统计量落在拒绝域之外的概率。$1 - \beta$ 称为检验的功效（<code>power</code>）。</p>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: why the probability of a type I error is the significance level</span><span data-lang="zh">推导：为什么第一类错误的概率等于显著性水平</span></div>
+    <p data-lang="en">Take the one-tailed test of Figure 3, where $\bar{X} \sim N(50, 1.5^2)$ under $H_0$. The critical value $c$ is <em>chosen</em> so that $P(\bar{X} \ge c \mid \mu = 50) = 0.05$; that is what $c = 50 + 1.645 \times 1.5 = 52.47$ means.</p>
+    <p data-lang="zh">以图 3 的单尾检验为例，在 $H_0$ 下 $\bar{X} \sim N(50, 1.5^2)$。临界值 $c$ 正是<em>按照</em> $P(\bar{X} \ge c \mid \mu = 50) = 0.05$ 选出来的；$c = 50 + 1.645 \times 1.5 = 52.47$ 的含义就在于此。</p>
+    <p data-lang="en">A type I error happens exactly when $H_0$ is true and $\bar{x}$ lands in the critical region. So its probability is $P(\bar{X} \ge c \mid \mu = 50) = 0.05 = \alpha$.</p>
+    <p data-lang="zh">第一类错误恰好发生在 $H_0$ 成立而 $\bar{x}$ 落入拒绝域的时候。所以它的概率为 $P(\bar{X} \ge c \mid \mu = 50) = 0.05 = \alpha$。</p>
+    <p data-lang="en">The same argument works for any continuous test statistic, because its critical region is built to have probability exactly $\alpha$ under $H_0$. A discrete statistic has no region of probability exactly $\alpha$, so the type I probability is the actual significance level, which is at most $\alpha$ ($0.0480$ in the café example below).</p>
+    <p data-lang="zh">同样的论证适用于任何连续型检验统计量，因为它的拒绝域就是按 $H_0$ 下概率恰为 $\alpha$ 构造的。离散型统计量没有概率恰为 $\alpha$ 的区域，所以第一类错误的概率是实际显著性水平，它不超过 $\alpha$（下面咖啡馆的例子中为 $0.0480$）。</p>
+  </div>
 
   <figure class="sg-fig" role="group">
     <svg viewBox="0 0 440 300" role="img" aria-label="Sampling distributions of the sample mean under H0 (mean 50) and H1 (mean 54), standard error 1.5, critical value 52.47; alpha region right of the critical value under H0, beta region left of it under H1">
@@ -1780,9 +2035,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <figcaption><span data-lang="en">Figure 3. Distribution of $\bar{X}$ for $n = 16$, $\sigma = 6$ (standard error $1.5$), drawn to scale: under $H_0: \mu = 50$ (left curve) and under the alternative $\mu = 54$ (right curve). The critical value $52.47$ splits the axis. The shaded tail of the $H_0$ curve beyond it is $\alpha = 0.05$, the probability of a type I error; the shaded part of the $\mu = 54$ curve below it is $\beta = 0.153$, the probability of a type II error. Moving the critical value right shrinks $\alpha$ but grows $\beta$.</span><span data-lang="zh">图 3. $n = 16$、$\sigma = 6$（标准误 $1.5$）时 $\bar{X}$ 的分布（按比例绘制）：左边是 $H_0: \mu = 50$ 下的曲线，右边是备择值 $\mu = 54$ 下的曲线。临界值 $52.47$ 把横轴分开。$H_0$ 曲线在其右侧的阴影尾部是 $\alpha = 0.05$，即第一类错误的概率；$\mu = 54$ 曲线在其左侧的阴影部分是 $\beta = 0.153$，即第二类错误的概率。把临界值右移会让 $\alpha$ 变小、$\beta$ 变大。</span></figcaption>
   </figure>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Critical region for a mean, and a type II error</span><span data-lang="zh">例题：均值的拒绝域与第二类错误</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Critical region for a mean, and a type II error [By hand · GDC check]</span><span data-lang="zh">例题：均值的拒绝域与第二类错误 [手算 · GDC 验算]</span></summary>
   <div class="worked-solution" data-lang="en">
-    <p><strong>Problem:</strong> Scores on a reasoning test are normally distributed with mean $50$ and standard deviation $6$. A tutor believes a new course raises the mean score, with $\sigma$ unchanged. A random sample of $16$ students who took the course has mean $52.9$. (a) Find the critical region for a test at the $5\%$ level. (b) Carry out the test. (c) Find the probability of a type II error if the true mean is $54$.</p>
+    <p><strong>Problem:</strong> Scores on a reasoning test are normally distributed with mean $50$ and standard deviation $6$. A tutor believes a new course raises the mean score, with $\sigma$ unchanged. A random sample of $16$ students who took the course has mean $52.9$.</p>
+    <p>(a) Find the critical region for a test at the $5\%$ level. (b) Carry out the test. (c) Find the probability of a type II error if the true mean is $54$.</p>
     <p><strong>Hypotheses:</strong> $H_0: \mu = 50$; $H_1: \mu &gt; 50$, where $\mu$ is the population mean score after the course. Under $H_0$, $\bar{X} \sim N\!\left(50, \frac{6^2}{16}\right)$, standard error $1.5$.</p>
     <p><strong>(a)</strong> Upper $5\%$ point of $N(0, 1)$: $1.645$. Critical value $50 + 1.645 \times 1.5 = 52.47$ (more precisely $52.467$), so the critical region is $\bar{x} \ge 52.47$ (GDC: inverse normal, area $0.95$, mean $50$, standard deviation $1.5$, gives $52.47$).</p>
     <p><strong>(b)</strong> $52.9 \ge 52.47$, so $\bar{x}$ lies in the critical region: reject $H_0$. (Check: $z = \frac{52.9 - 50}{1.5} = 1.93$, p-value $= 0.0266 &lt; 0.05$.) There is sufficient evidence at the $5\%$ level that the course raises the mean score.</p>
@@ -1791,7 +2047,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p>Figure 3 shows both regions. Why this works: the critical region is fixed by $H_0$; the type II probability is the area of the other curve that falls outside it.</p>
   </div>
   <div class="worked-solution" data-lang="zh">
-    <p><strong>题目：</strong>某推理测试的分数服从正态分布，均值 $50$，标准差 $6$。一位导师认为新课程能提高平均分，且 $\sigma$ 不变。随机抽取上过课程的 $16$ 名学生，平均分为 $52.9$。(a) 求 $5\%$ 水平检验的拒绝域。(b) 进行检验。(c) 若真实均值为 $54$，求第二类错误的概率。</p>
+    <p><strong>题目：</strong>某推理测试的分数服从正态分布，均值 $50$，标准差 $6$。一位导师认为新课程能提高平均分，且 $\sigma$ 不变。随机抽取上过课程的 $16$ 名学生，平均分为 $52.9$。</p>
+    <p>(a) 求 $5\%$ 水平检验的拒绝域。(b) 进行检验。(c) 若真实均值为 $54$，求第二类错误的概率。</p>
     <p><strong>假设：</strong>$H_0: \mu = 50$；$H_1: \mu &gt; 50$，其中 $\mu$ 为上课后的总体平均分。在 $H_0$ 下 $\bar{X} \sim N\!\left(50, \frac{6^2}{16}\right)$，标准误为 $1.5$。</p>
     <p><strong>(a)</strong> $N(0, 1)$ 的上侧 $5\%$ 分位点：$1.645$。临界值 $50 + 1.645 \times 1.5 = 52.47$（更精确为 $52.467$），所以拒绝域为 $\bar{x} \ge 52.47$（GDC：逆正态，面积 $0.95$，均值 $50$，标准差 $1.5$，得 $52.47$）。</p>
     <p><strong>(b)</strong> $52.9 \ge 52.47$，所以 $\bar{x}$ 落在拒绝域内：拒绝 $H_0$。（验算：$z = \frac{52.9 - 50}{1.5} = 1.93$，p 值 $= 0.0266 &lt; 0.05$。）在 $5\%$ 水平下有足够证据表明该课程提高了平均分。</p>
@@ -1801,9 +2058,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Test for a proportion with the binomial distribution</span><span data-lang="zh">例题：用二项分布检验比例</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Test for a proportion with the binomial distribution [GDC]</span><span data-lang="zh">例题：用二项分布检验比例 [GDC]</span></summary>
   <div class="worked-solution" data-lang="en">
-    <p><strong>Problem:</strong> In the past, $30\%$ of a café's customers ordered the vegetarian dish. After a menu change the owner believes this proportion has increased. In a random sample of $20$ customers, $X$ order it. (a) Find the critical region at the $5\%$ level and the probability of a type I error. (b) $11$ customers order the dish: state the conclusion. (c) Find the probability of a type II error if the true proportion is $0.5$.</p>
+    <p><strong>Problem:</strong> In the past, $30\%$ of a café's customers ordered the vegetarian dish. After a menu change the owner believes this proportion has increased. In a random sample of $20$ customers, $X$ order it.</p>
+    <p>(a) Find the critical region at the $5\%$ level and the probability of a type I error. (b) $11$ customers order the dish: state the conclusion. (c) Find the probability of a type II error if the true proportion is $0.5$.</p>
     <p><strong>Hypotheses:</strong> $H_0: p = 0.3$; $H_1: p &gt; 0.3$, where $p$ is the proportion of all customers who order the vegetarian dish. Under $H_0$, $X \sim B(20, 0.3)$.</p>
     <p><strong>(a)</strong> GDC binomial cdf: $P(X \ge 9) = 1 - P(X \le 8) = 0.113 &gt; 0.05$, but $P(X \ge 10) = 1 - P(X \le 9) = 0.0480 \le 0.05$. Critical region: $X \ge 10$. The probability of a type I error is the actual significance level, $0.0480$.</p>
     <p><strong>(b)</strong> $11$ lies in the critical region (p-value $P(X \ge 11) = 0.0171$), so reject $H_0$: there is sufficient evidence at the $5\%$ level that the proportion ordering the vegetarian dish has increased.</p>
@@ -1811,7 +2069,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p>Why this works: $X$ is discrete, so no region has probability exactly $0.05$; choosing the largest region with probability at most $0.05$ keeps the type I error probability within the stated level.</p>
   </div>
   <div class="worked-solution" data-lang="zh">
-    <p><strong>题目：</strong>过去某咖啡馆 $30\%$ 的顾客点素食菜。改菜单后，店主认为这一比例上升了。随机抽取 $20$ 名顾客，其中 $X$ 人点了素食。(a) 求 $5\%$ 水平的拒绝域以及第一类错误的概率。(b) 有 $11$ 名顾客点了素食：写出结论。(c) 若真实比例为 $0.5$，求第二类错误的概率。</p>
+    <p><strong>题目：</strong>过去某咖啡馆 $30\%$ 的顾客点素食菜。改菜单后，店主认为这一比例上升了。随机抽取 $20$ 名顾客，其中 $X$ 人点了素食。</p>
+    <p>(a) 求 $5\%$ 水平的拒绝域以及第一类错误的概率。(b) 有 $11$ 名顾客点了素食：写出结论。(c) 若真实比例为 $0.5$，求第二类错误的概率。</p>
     <p><strong>假设：</strong>$H_0: p = 0.3$；$H_1: p &gt; 0.3$，其中 $p$ 为全体顾客中点素食的比例。在 $H_0$ 下 $X \sim B(20, 0.3)$。</p>
     <p><strong>(a)</strong> GDC 二项累积分布：$P(X \ge 9) = 1 - P(X \le 8) = 0.113 &gt; 0.05$，而 $P(X \ge 10) = 1 - P(X \le 9) = 0.0480 \le 0.05$。拒绝域：$X \ge 10$。第一类错误的概率就是实际显著性水平 $0.0480$。</p>
     <p><strong>(b)</strong> $11$ 落在拒绝域内（p 值 $P(X \ge 11) = 0.0171$），所以拒绝 $H_0$：在 $5\%$ 水平下有足够证据表明点素食的比例上升了。</p>
@@ -1820,16 +2079,21 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
+  <h3><span data-lang="en">Trading off the two errors</span><span data-lang="zh">两类错误的取舍</span></h3>
   <div class="concept-box red">
-    <strong><span data-lang="en">Common Mistake: Using $\alpha$ for every type I error, and $1 - \alpha$ for a type II error</span><span data-lang="zh">常见错误：第一类错误一律用 $\alpha$，第二类错误用 $1 - \alpha$</span></strong>
-    <p data-lang="en">For a binomial test the probability of a type I error is the actual significance level ($0.0480$ above), not $0.05$. And $\beta$ is not $1 - \alpha$: it depends on the true parameter value and must be computed from the distribution under that value. Lowering $\alpha$ moves the critical value outward, which makes a type I error less likely but a type II error more likely, for the same $n$.</p>
-    <p data-lang="zh">二项检验中第一类错误的概率是实际显著性水平（上例为 $0.0480$），而不是 $0.05$。$\beta$ 也不是 $1 - \alpha$：它取决于参数的真实值，必须用该值下的分布来计算。在 $n$ 不变时，降低 $\alpha$ 会把临界值向外推，使第一类错误更不容易发生，但第二类错误更容易发生。</p>
+    <strong><span data-lang="en">Common Mistake: The nominal level for every type I error, and one minus it for a type II error</span><span data-lang="zh">常见错误：第一类错误一律用名义水平，第二类错误用 1 减去它</span></strong>
+    <p data-lang="en">For a binomial test the probability of a type I error is the actual significance level ($0.0480$ above), not $0.05$. And $\beta$ is not $1 - \alpha$: it depends on the true parameter value and must be computed from the distribution under that value.</p>
+    <p data-lang="zh">二项检验中第一类错误的概率是实际显著性水平（上例为 $0.0480$），而不是 $0.05$。$\beta$ 也不是 $1 - \alpha$：它取决于参数的真实值，必须用该值下的分布来计算。</p>
+    <p data-lang="en">Lowering $\alpha$ moves the critical value outward, which makes a type I error less likely but a type II error more likely, for the same $n$.</p>
+    <p data-lang="zh">在 $n$ 不变时，降低 $\alpha$ 会把临界值向外推，使第一类错误更不容易发生，但第二类错误更容易发生。</p>
   </div>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Write a critical region as an inequality in the test statistic ($\bar{x} \ge 52.47$, $X \ge 10$), and for a binomial test show the two cumulative probabilities either side of $\alpha$ that justify the boundary. Define each error in the words of the context ("concluding the course raises the mean when it does not"). For a type II probability, state the alternative value you are using and which distribution the statistic follows under it.</p>
-    <p data-lang="zh">把拒绝域写成关于检验统计量的不等式（$\bar{x} \ge 52.47$，$X \ge 10$）；二项检验要写出 $\alpha$ 两侧的两个累积概率，以说明边界的由来。结合情境的语言定义每类错误（"课程其实没有提高均值，却得出提高了的结论"）。求第二类错误概率时，写明所用的备择值以及统计量在该值下服从的分布。</p>
+    <p data-lang="en">Write a critical region as an inequality in the test statistic ($\bar{x} \ge 52.47$, $X \ge 10$), and for a binomial test show the two cumulative probabilities either side of $\alpha$ that justify the boundary.</p>
+    <p data-lang="zh">把拒绝域写成关于检验统计量的不等式（$\bar{x} \ge 52.47$，$X \ge 10$）；二项检验要写出 $\alpha$ 两侧的两个累积概率，以说明边界的由来。</p>
+    <p data-lang="en">Define each error in the words of the context ("concluding the course raises the mean when it does not"). For a type II probability, state the alternative value you are using and which distribution the statistic follows under it.</p>
+    <p data-lang="zh">结合情境的语言定义每类错误（"课程其实没有提高均值，却得出提高了的结论"）。求第二类错误概率时，写明所用的备择值以及统计量在该值下服从的分布。</p>
   </div>
 
   <div class="sg-check">
@@ -1845,6 +2109,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">Packs are labelled $500$ g. A sample of $8$ packs has masses $498, 503, 495, 500, 492, 497, 494, 499$ g. Assuming normal masses with unknown $\sigma$, test at the $5\%$ level whether the mean mass is less than $500$ g.</span><span data-lang="zh">包装标注 $500$ g。抽取 $8$ 包，质量为 $498, 503, 495, 500, 492, 497, 494, 499$ g。假定质量服从正态分布且 $\sigma$ 未知，在 $5\%$ 水平下检验平均质量是否小于 $500$ g。</span></summary>
       <div class="sg-a"><p data-lang="en">$H_0: \mu = 500$; $H_1: \mu &lt; 500$. $\bar{x} = 497.25$, $s_{n-1} = 3.536$. One-sample t-test, $\nu = 7$: $t = \frac{497.25 - 500}{3.536/\sqrt{8}} = -2.20$, p-value $= 0.0319 &lt; 0.05$. Reject $H_0$: there is sufficient evidence at the $5\%$ level that the mean mass is less than $500$ g.</p><p data-lang="zh">$H_0: \mu = 500$；$H_1: \mu &lt; 500$。$\bar{x} = 497.25$，$s_{n-1} = 3.536$。单样本 t 检验，$\nu = 7$：$t = \frac{497.25 - 500}{3.536/\sqrt{8}} = -2.20$，p 值 $= 0.0319 &lt; 0.05$。拒绝 $H_0$：在 $5\%$ 水平下有足够证据表明平均质量小于 $500$ g。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">In the reasoning-test example ($n = 16$, $\sigma = 6$, $H_0: \mu = 50$, $H_1: \mu &gt; 50$) the significance level is lowered to $1\%$. Find the new critical value and the probability of a type II error when $\mu = 54$, and comment.</span><span data-lang="zh">在推理测试的例子中（$n = 16$，$\sigma = 6$，$H_0: \mu = 50$，$H_1: \mu &gt; 50$），把显著性水平降到 $1\%$。求新的临界值以及 $\mu = 54$ 时第二类错误的概率，并作评论。</span></summary>
+      <div class="sg-a"><p data-lang="en">Upper $1\%$ point of $N(0, 1)$: $2.326$. Critical value $50 + 2.326 \times 1.5 = 53.49$, so the critical region is $\bar{x} \ge 53.49$. Type II error: $P(\bar{X} &lt; 53.49 \mid \mu = 54) = P(Z &lt; -0.340) = 0.367$.</p><p data-lang="zh">$N(0, 1)$ 的上侧 $1\%$ 分位点：$2.326$。临界值 $50 + 2.326 \times 1.5 = 53.49$，所以拒绝域为 $\bar{x} \ge 53.49$。第二类错误：$P(\bar{X} &lt; 53.49 \mid \mu = 54) = P(Z &lt; -0.340) = 0.367$。</p><p data-lang="en">Lowering $\alpha$ from $0.05$ to $0.01$ makes a type I error less likely, but $\beta$ rises from $0.153$ to $0.367$: with $n$ fixed, one error can only be made rarer at the cost of the other.</p><p data-lang="zh">把 $\alpha$ 从 $0.05$ 降到 $0.01$ 使第一类错误更不容易发生，但 $\beta$ 从 $0.153$ 升到 $0.367$：$n$ 不变时，减少一类错误只能以增加另一类错误为代价。</p></div>
     </details>
   </div>
 </section>
@@ -1865,8 +2133,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <ul class="sg-list">
         <li data-lang="en">Tied ranks get the average of the ranks they occupy</li>
         <li data-lang="zh">并列数值取所占名次的平均值</li>
-        <li data-lang="en">$f_e = \frac{\text{row total} \times \text{column total}}{\text{grand total}}$ and $\nu = (r-1)(c-1)$</li>
-        <li data-lang="zh">$f_e = \frac{\text{row total} \times \text{column total}}{\text{grand total}}$ 与 $\nu = (r-1)(c-1)$</li>
+        <li data-lang="en">$f_e$ = row total × column total ÷ grand total, and $\nu = (r-1)(c-1)$</li>
+        <li data-lang="zh">$f_e$ = 行合计 × 列合计 ÷ 总计，以及 $\nu = (r-1)(c-1)$</li>
         <li data-lang="en">Goodness of fit: $\nu = k - 1 - m$</li>
         <li data-lang="zh">拟合优度：$\nu = k - 1 - m$</li>
         <li data-lang="en">Every expected frequency at least $5$, otherwise combine</li>
@@ -1898,35 +2166,51 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <h3><span data-lang="en">Common Pitfalls</span><span data-lang="zh">常见陷阱</span></h3>
   <div class="concept-box red">
     <strong><span data-lang="en">Top student errors</span><span data-lang="zh">学生最常犯的错误</span></strong>
-    <p data-lang="en"><strong>1.</strong> Writing "accept $H_0$" instead of "do not reject $H_0$".<br>
-    <strong>2.</strong> Hypotheses only in symbols, or about sample statistics ($\bar{x}$) instead of population parameters ($\mu$).<br>
-    <strong>3.</strong> Running a chi-squared test without checking that every expected frequency is at least $5$.<br>
-    <strong>4.</strong> Forgetting to subtract the estimated parameters from the goodness of fit degrees of freedom.<br>
-    <strong>5.</strong> Using the $\sum d^2$ shortcut for $r_s$ when there are tied ranks.<br>
-    <strong>6.</strong> Choosing a one-tailed test after seeing which sample mean is larger.<br>
-    <strong>7.</strong> A conclusion with no context: always name the variables or the populations.</p>
-    <p data-lang="zh"><strong>1.</strong> 写"接受 $H_0$"，而不是"不拒绝 $H_0$"。<br>
-    <strong>2.</strong> 假设只用符号写，或针对样本统计量（$\bar{x}$）而不是总体参数（$\mu$）。<br>
-    <strong>3.</strong> 做卡方检验时没有检查每个期望频数是否至少为 $5$。<br>
-    <strong>4.</strong> 拟合优度检验的自由度忘记减去估计参数的个数。<br>
-    <strong>5.</strong> 有并列名次时仍用 $\sum d^2$ 简化公式求 $r_s$。<br>
-    <strong>6.</strong> 看到哪个样本均值更大之后才选择单尾检验。<br>
-    <strong>7.</strong> 结论不结合情境：一定要说出具体的变量或总体。</p>
+    <ul class="sg-list">
+      <li data-lang="en"><strong>1.</strong> Writing "accept $H_0$" instead of "do not reject $H_0$".</li>
+      <li data-lang="zh"><strong>1.</strong> 写"接受 $H_0$"，而不是"不拒绝 $H_0$"。</li>
+      <li data-lang="en"><strong>2.</strong> Hypotheses only in symbols, or about sample statistics ($\bar{x}$) instead of population parameters ($\mu$).</li>
+      <li data-lang="zh"><strong>2.</strong> 假设只用符号写，或针对样本统计量（$\bar{x}$）而不是总体参数（$\mu$）。</li>
+      <li data-lang="en"><strong>3.</strong> Running a chi-squared test without checking that every expected frequency is at least $5$.</li>
+      <li data-lang="zh"><strong>3.</strong> 做卡方检验时没有检查每个期望频数是否至少为 $5$。</li>
+      <li data-lang="en"><strong>4.</strong> Forgetting to subtract the estimated parameters from the goodness of fit degrees of freedom.</li>
+      <li data-lang="zh"><strong>4.</strong> 拟合优度检验的自由度忘记减去估计参数的个数。</li>
+      <li data-lang="en"><strong>5.</strong> Using the $\sum d^2$ shortcut for $r_s$ when there are tied ranks.</li>
+      <li data-lang="zh"><strong>5.</strong> 有并列名次时仍用 $\sum d^2$ 简化公式求 $r_s$。</li>
+      <li data-lang="en"><strong>6.</strong> Choosing a one-tailed test after seeing which sample mean is larger.</li>
+      <li data-lang="zh"><strong>6.</strong> 看到哪个样本均值更大之后才选择单尾检验。</li>
+      <li data-lang="en"><strong>7.</strong> A conclusion with no context: always name the variables or the populations.</li>
+      <li data-lang="zh"><strong>7.</strong> 结论不结合情境：一定要说出具体的变量或总体。</li>
+    </ul>
   </div>
   <div class="concept-box red" data-course="hl">
     <strong><span data-lang="en">HL pitfalls: intervals and errors</span><span data-lang="zh">HL 陷阱：区间与错误</span> <span class="hl-flag">HL</span></strong>
-    <p data-lang="en"><strong>8.</strong> Using $z$ when $\sigma$ is unknown and $n$ is small: use $t$ with $\nu = n - 1$.<br>
-    <strong>9.</strong> Saying "there is a $95\%$ probability that $\mu$ lies in the interval".<br>
-    <strong>10.</strong> Giving $0.05$ as the probability of a type I error for a binomial test, instead of the actual significance level.</p>
-    <p data-lang="zh"><strong>8.</strong> $\sigma$ 未知且 $n$ 较小时仍用 $z$：应使用 $\nu = n - 1$ 的 $t$。<br>
-    <strong>9.</strong> 说"$\mu$ 有 $95\%$ 的概率落在区间内"。<br>
-    <strong>10.</strong> 二项检验中把第一类错误的概率写成 $0.05$，而不是实际显著性水平。</p>
+    <ul class="sg-list">
+      <li data-lang="en"><strong>8.</strong> Using $z$ when $\sigma$ is unknown and $n$ is small: use $t$ with $\nu = n - 1$.</li>
+      <li data-lang="zh"><strong>8.</strong> $\sigma$ 未知且 $n$ 较小时仍用 $z$：应使用 $\nu = n - 1$ 的 $t$。</li>
+      <li data-lang="en"><strong>9.</strong> Saying "there is a $95\%$ probability that $\mu$ lies in the interval".</li>
+      <li data-lang="zh"><strong>9.</strong> 说"$\mu$ 有 $95\%$ 的概率落在区间内"。</li>
+      <li data-lang="en"><strong>10.</strong> Giving $0.05$ as the probability of a type I error for a binomial test, instead of the actual significance level.</li>
+      <li data-lang="zh"><strong>10.</strong> 二项检验中把第一类错误的概率写成 $0.05$，而不是实际显著性水平。</li>
+    </ul>
   </div>
 
   <div class="concept-box orange" data-course="hl">
     <strong><span data-lang="en">Exam format (HL)</span><span data-lang="zh">考试形式（HL）</span></strong>
-    <p data-lang="en">Paper 1 (compulsory short-response questions) and Paper 2 (compulsory extended-response questions) each last 2 hours, carry 110 marks and are each worth 30%. Paper 3 (55 marks, 20%) has two compulsory extended-response problems. Technology is required on Papers 1, 2 and 3. The internal assessment, a mathematical exploration, is the remaining 20%. In this unit that means learning the GDC routes for each test and interval as well as the reasoning around them.</p>
-    <p data-lang="zh">Paper 1（必答短答题）与 Paper 2（必答长答题）各 2 小时、各 110 分、各占 30%。Paper 3（55 分，占 20%）有两道必答的长答题。Paper 1、2、3 都要求使用技术工具。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。对本单元而言，这意味着既要熟悉每种检验和区间的 GDC 操作，也要掌握其背后的推理。</p>
+    <p data-lang="en">For exams sat under the 2021 syllabus (through November 2028), IB Mathematics: Applications and Interpretation HL has three papers, and technology is required on Papers 1, 2 and 3.</p>
+    <p data-lang="zh">按 2021 年大纲参加考试（至 2028 年 11 月）时，IB 数学：应用与解释 HL 共有三份试卷，Papers 1、2 与 3 都要求使用技术工具。</p>
+    <ul class="sg-list">
+      <li data-lang="en"><strong>Paper 1</strong> (2 hours, 110 marks, 30%): compulsory short-response questions.</li>
+      <li data-lang="zh"><strong>Paper 1</strong>（2 小时，110 分，占 30%）：必答短答题。</li>
+      <li data-lang="en"><strong>Paper 2</strong> (2 hours, 110 marks, 30%): compulsory extended-response questions.</li>
+      <li data-lang="zh"><strong>Paper 2</strong>（2 小时，110 分，占 30%）：必答长答题。</li>
+      <li data-lang="en"><strong>Paper 3</strong> (55 marks, 20%): two compulsory extended-response problems.</li>
+      <li data-lang="zh"><strong>Paper 3</strong>（55 分，占 20%）：两道必答的长答题。</li>
+      <li data-lang="en"><strong>Internal assessment</strong>: a mathematical exploration, the remaining 20%.</li>
+      <li data-lang="zh"><strong>内部评估</strong>（<code>internal assessment</code>）：数学探究（<code>mathematical exploration</code>），占其余 20%。</li>
+    </ul>
+    <p data-lang="en">In this unit that means learning the GDC routes for each test and interval as well as the reasoning around them.</p>
+    <p data-lang="zh">对本单元而言，这意味着既要熟悉每种检验和区间的 GDC 操作，也要掌握其背后的推理。</p>
   </div>
   <div class="concept-box orange" data-course="sl">
     <strong><span data-lang="en">Exam format (SL)</span><span data-lang="zh">考试形式（SL）</span></strong>
@@ -1978,7 +2262,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <div class="flashcard" onclick="flipCard(this)">
       <div class="flashcard-inner">
         <div class="flashcard-front"><span data-lang="en">Expected frequency in a contingency table?</span><span data-lang="zh">列联表中的期望频数？</span></div>
-        <div class="flashcard-back">$$f_e = \frac{\text{row total} \times \text{column total}}{\text{grand total}}$$</div>
+        <div class="flashcard-back"><span data-lang="en">$f_e$ = row total × column total ÷ grand total</span><span data-lang="zh">$f_e$ = 行合计 × 列合计 ÷ 总计</span></div>
       </div>
     </div>
     <div class="flashcard" onclick="flipCard(this)">
@@ -2035,6 +2319,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <p class="sg-list" data-lang="en">Ten mixed-difficulty items. Your score updates in real time at the top of the page. Items labelled (HL) cover AHL 4.15, 4.16 and 4.18, which are HL only.</p>
   <p class="sg-list" data-lang="zh">10 道难度混合的题目，得分会在页面顶部实时更新。标有（HL）的题属于 AHL 4.15、4.16 与 4.18，仅 HL 学生需要。</p>
 
+  <h3><span data-lang="en">Questions 1 to 5</span><span data-lang="zh">第 1 至 5 题</span></h3>
   <div class="quiz" data-answer="0">
     <div class="quiz-header">
       <div class="quiz-q"><span data-lang="en">1. Five pairs of ranks with no ties give $\sum d^2 = 10$. Find $r_s$.</span><span data-lang="zh">1. 五对名次（无并列）给出 $\sum d^2 = 10$。求 $r_s$。</span></div>
@@ -2111,10 +2396,11 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="quiz-opt" data-idx="3">$32$</div>
     </div>
     <div class="quiz-explain correct-exp"><span data-lang="en">Correct! $f_e = \frac{40 \times 25}{200} = 5$, just enough for the condition $f_e \ge 5$.</span><span data-lang="zh">正确！$f_e = \frac{40 \times 25}{200} = 5$，刚好满足 $f_e \ge 5$ 的条件。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">$f_e = \frac{\text{row total} \times \text{column total}}{\text{grand total}} = \frac{40 \times 25}{200} = 5$.</span><span data-lang="zh">$f_e = \frac{\text{row total} \times \text{column total}}{\text{grand total}} = \frac{40 \times 25}{200} = 5$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">$f_e$ = row total × column total ÷ grand total, so $f_e = \frac{40 \times 25}{200} = 5$.</span><span data-lang="zh">$f_e$ = 行合计 × 列合计 ÷ 总计，所以 $f_e = \frac{40 \times 25}{200} = 5$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)">&#x21BB; <span data-lang="en">Try Again</span><span data-lang="zh">再试一次</span></button>
   </div>
 
+  <h3><span data-lang="en">Questions 6 to 10</span><span data-lang="zh">第 6 至 10 题</span></h3>
   <div class="quiz" data-answer="1">
     <div class="quiz-header">
       <div class="quiz-q"><span data-lang="en">6. A binomial model with $p$ estimated from the data is tested for goodness of fit. After combining, there are $5$ classes. Find $\nu$.</span><span data-lang="zh">6. 用数据估计 $p$ 后，对二项模型做拟合优度检验。合并后有 $5$ 组。求 $\nu$。</span></div>
@@ -2292,25 +2578,25 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
 <!-- BEGIN unit-nav -->
 <nav class="unit-nav" aria-label="Course navigation">
-  <a class="unit-nav__link unit-nav__link--prev" href="Unit_C5_Graph_Theory.html">
+  <a class="unit-nav__link unit-nav__link--prev" href="Unit_D4_Probability_Distributions.html">
     <span class="unit-nav__arrow" aria-hidden="true">&larr;</span>
     <span class="unit-nav__body">
       <span class="unit-nav__hint"><span data-lang="en">Previous unit</span><span data-lang="zh">上一单元</span></span>
-      <span class="unit-nav__title"><span data-lang="en">Unit C5: Graph Theory</span><span data-lang="zh">单元 C5：图论</span></span>
+      <span class="unit-nav__title"><span data-lang="en">Unit D4: Probability Distributions</span><span data-lang="zh">单元 D4：概率分布</span></span>
     </span>
   </a>
-  <a class="unit-nav__link unit-nav__link--next" href="Unit_E5_Differential_Equations_and_Modelling.html">
+  <a class="unit-nav__link unit-nav__link--next" href="Unit_E1_Differential_Calculus_Principles.html">
     <span class="unit-nav__arrow" aria-hidden="true">&rarr;</span>
     <span class="unit-nav__body">
       <span class="unit-nav__hint"><span data-lang="en">Next unit</span><span data-lang="zh">下一单元</span></span>
-      <span class="unit-nav__title"><span data-lang="en">Unit E5: Differential Equations and Modelling</span><span data-lang="zh">单元 E5：微分方程与建模</span></span>
+      <span class="unit-nav__title"><span data-lang="en">Unit E1: Principles of Differential Calculus</span><span data-lang="zh">单元 E1：微分学原理</span></span>
     </span>
   </a>
 </nav>
 <!-- END unit-nav -->
 
 <div class="footer-wrap">
-  <div class="footer-brand">&#40180;&#30585;&#23398;&#33489; &middot; Dingrui Scholars</div>
+  <div class="footer-brand">鼎睿学苑 &middot; Dingrui Scholars</div>
   <p data-lang="en">IB Math AI HL (Applications and Interpretation) &middot; Unit D5: Inferential Statistics</p>
   <p data-lang="zh">IB Math AI HL（应用与解释） &middot; D5 单元：推断统计</p>
 </div>
@@ -2693,6 +2979,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -2764,10 +3056,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();

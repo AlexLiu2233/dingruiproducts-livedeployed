@@ -4,7 +4,7 @@
 
 📖 **Read online:** <https://notes.dingruischolars.com>  
 <!-- catalog-stats:start -->
-🗂️ **Full catalog:** [PRODUCTS.md](PRODUCTS.md) lists all 603 products across 17 courses and shows which ones are free.
+🗂️ **Full catalog:** [PRODUCTS.md](PRODUCTS.md) lists all 668 products across 18 courses and shows which ones are free.
 <!-- catalog-stats:end -->
 ✍️ **Get full access:** [Sign up](https://www.dingruischolars.com/signup) · [中文报名](https://www.dingruischolars.com/signup-ch)
 
@@ -48,12 +48,13 @@ Every page is one self-contained web app:
 | AP Calculus | 9 | 21 | 30 |
 | AP CSA | 11 | 5 | 16 |
 | AP CSP | 15 | 6 | 21 |
-| AP Physics | 9 | 13 | 22 |
+| AP Physics | 9 | 15 | 24 |
+| AP Physics C E&M | 18 | 12 | 30 |
 | AP Statistics | 18 | 30 | 48 |
-| IB Math HL | 9 | 57 | 66 |
-| IB Math AI HL | 3 | 3 | 6 |
-| IB Physics HL | 9 | 63 | 72 |
-| IB Chemistry HL | 11 | 9 | 20 |
+| IB Math HL | 10 | 57 | 67 |
+| IB Math AI HL | 4 | 23 | 27 |
+| IB Physics HL | 10 | 63 | 73 |
+| IB Chemistry HL | 12 | 18 | 30 |
 | High School Math | 9 | 36 | 45 |
 | High School Physics | 9 | 27 | 36 |
 | High School Chemistry | 9 | 33 | 42 |
@@ -62,7 +63,7 @@ Every page is one self-contained web app:
 | University Calculus | 36 | 60 | 96 |
 | ACT Math | 3 | 1 | 4 |
 | SAT Math | 3 | 1 | 4 |
-| **Total** | **181** | **422** | **603** |
+| **Total** | **203** | **465** | **668** |
 <!-- counts:end -->
 
 The first 3 units of every course are **free**, with no account needed. The rest of the catalog unlocks on the live site with an approved student email. For a unit-by-unit list, see **[PRODUCTS.md](PRODUCTS.md)**.
@@ -86,7 +87,7 @@ python download_preview.py --serve
 Then open <http://localhost:8000/>.
 
 - The script downloads only the **free preview pages** listed in [`preview-manifest.json`](https://notes.dingruischolars.com/preview-manifest.json), together with the math fonts, scripts and figures they need, into `./dingrui-preview/`.
-- Running it again skips files you already have. Use `--dest DIR` to choose another folder, `--port N` to use another port, `--force` to download everything again, or leave out `--serve` to download without serving. Run `python download_preview.py --help` to see every option.
+- Running it again updates your copy: it asks the site whether each file you already have has changed and downloads only the ones that did. Use `--no-revalidate` to skip that check (for example when you're offline), `--force` to download everything again, `--dest DIR` to choose another folder, `--port N` to use another port, or leave out `--serve` to download without serving. Run `python download_preview.py --help` to see every option.
 - To serve the folder again later: `cd dingrui-preview && python -m http.server 8000`.
 - **Serve the files over HTTP; don't open them by double-clicking.** The pages load KaTeX from `/vendor/`, and that path only resolves through a web server, so math shows as raw LaTeX under `file://`.
 - **Unlockable products** are only available on the live site at <https://notes.dingruischolars.com>. Links to them from a local copy won't open.
@@ -112,4 +113,4 @@ The third-party libraries keep their own licenses. The course content (all study
 
 ---
 
-<sub>Maintainers: this site is generated from a private source repo by its publish script. Only this README, `PRODUCTS.md`, `download_preview.py` and `preview-manifest.json` are maintained by hand here. Don't hand-edit course pages.</sub>
+<sub>Maintainers: everything in this repo, including this README, is written by the private source repo's publish script. Don't edit anything here by hand: change it in the source repo and publish. `PRODUCTS.md` and `preview-manifest.json` are generated there; this README and `download_preview.py` are maintained there.</sub>

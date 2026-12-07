@@ -407,20 +407,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -449,8 +457,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <meta name="dingrui:courses" content="hl,sl">
@@ -474,7 +482,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -495,7 +503,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -539,7 +547,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">23 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">22 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
         <a class="sidebar-course-link" href="Unit_A1_Sequences_and_Series.html"><span data-lang="en">Unit A1: Sequences &amp; Series</span><span data-lang="zh">单元 A1：数列与级数</span></a>
         <a class="sidebar-course-link" href="Unit_A2_Exponents_and_Logarithms.html"><span data-lang="en">Unit A2: Exponents &amp; Logarithms</span><span data-lang="zh">单元 A2：指数与对数</span></a>
@@ -551,7 +559,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
         <a class="sidebar-course-link" href="Unit_B3_Functions_with_Asymptotes.html"><span data-lang="en">Unit B3: Functions with Asymptotes</span><span data-lang="zh">单元 B3：含渐近线的函数</span></a>
         <a class="sidebar-course-link" href="Unit_B4_Trigonometric_Functions.html"><span data-lang="en">Unit B4: Trigonometric Functions</span><span data-lang="zh">单元 B4：三角函数</span></a>
         <a class="sidebar-course-link" href="Unit_B5_Transformations_of_Graphs_and_Functions.html"><span data-lang="en">Unit B5: Transformations of Graphs and Functions</span><span data-lang="zh">单元 B5：图像与函数的变换</span></a>
-        <a class="sidebar-course-link" href="https://www.dingruischolars.com/signup?utm_source=notes&utm_medium=crosslink_lock&utm_campaign=ib_math_hl&utm_content=unit_e1_principles_of_differential_calculus__gated_en"><span data-lang="en">Unit C: Geometry</span><span data-lang="zh">单元 C：几何</span></a>
         <a class="sidebar-course-link" href="Unit_C1_Surface_Areas_Volumes_Circles.html"><span data-lang="en">Unit C1: Surface Areas, Volumes and Measurement in Circles</span><span data-lang="zh">单元 C1：表面积、体积与圆的度量</span></a>
         <a class="sidebar-course-link" href="Unit_C2_Trigonometry_Applications.html"><span data-lang="en">Unit C2: Trigonometry and its Applications</span><span data-lang="zh">单元 C2：三角学及其应用</span></a>
         <a class="sidebar-course-link" href="Unit_C3_Vectors.html"><span data-lang="en">Unit C3: Vectors</span><span data-lang="zh">单元 C3：向量</span></a>
@@ -577,13 +584,11 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="hero-overline">IB Mathematics: Analysis &amp; Approaches HL · 鼎睿学苑</div>
   <h1><span data-lang="en">Unit E1: Principles<br>of Differential Calculus</span><span data-lang="zh">单元 E1：微分学原理</span></h1>
   <p class="hero-sub">
-    <span data-lang="en">The opening sub-unit of Topic 5 (Calculus): the foundation everything else in Topic E rests on. You build the derivative from the limit, then learn to read it geometrically (slope of the tangent) and analytically (its sign tells you where the function is increasing or decreasing). The Power Rule and tangent / normal lines bridge to Unit E2 (techniques) and E4 (problem-solving), and the second derivative describes concavity and points of inflection. <span data-course="hl">The HL extension adds differentiation from first principles and continuity and differentiability (AHL 5.12).</span><span data-course="sl">The SL view hides the HL-only section E1.5.</span></span><span data-lang="zh">Topic 5（微积分）的开篇子单元：整个 Topic E 都建立在它之上。本单元由极限（<code>limit</code>）出发构造导数（<code>derivative</code>），并学会两种读法：几何上（切线斜率）与分析上（符号决定单调性）。幂法则与切线/法线衔接 Unit E2（求导技巧）和 E4（应用题）；二阶导数则描述凹凸性与拐点。<span data-course="hl">HL 拓展加入用定义求导以及连续性与可导性（AHL 5.12）。</span><span data-course="sl">SL 视图隐藏 HL 专属小节 E1.5。</span></span>
+    <span data-lang="en">This unit opens Topic 5 (Calculus). You build the derivative from secant gradients, use its sign to find where a function increases or decreases, find tangents and normals, and study concavity with the second derivative. <span data-course="hl">The HL extension adds differentiation from first principles and continuity and differentiability (AHL 5.12).</span><span data-course="sl">The SL view hides the HL-only section E1.5.</span></span><span data-lang="zh">本单元是 Topic 5（微积分）的开篇。你将把导数（<code>derivative</code>）构造为割线斜率的极限（<code>limit</code>），用它的符号判断函数的增减，求切线与法线，并用二阶导数研究凹凸性。<span data-course="hl">HL 拓展加入用定义求导以及连续性与可导性（AHL 5.12）。</span><span data-course="sl">SL 视图隐藏 HL 专属小节 E1.5。</span></span>
   </p>
   <div class="hero-meta">
     <span class="chip chip-maroon" data-course="hl">IB AA HL · Topic 5.1 / 5.2 / 5.3 / 5.4 / 5.7 / 5.8 / 5.12</span>
-    <span class="chip chip-purple" data-course="hl"><span data-lang="en">6 Concepts · SL + HL mix</span><span data-lang="zh">6 个核心概念 · SL + HL 混合</span></span>
     <span class="chip chip-maroon" data-course="sl">IB AA SL · Topic 5.1 / 5.2 / 5.3 / 5.4 / 5.7 / 5.8</span>
-    <span class="chip chip-purple" data-course="sl"><span data-lang="en">5 Sections · SL</span><span data-lang="zh">5 个小节 · SL</span></span>
   </div>
 </section>
 
@@ -626,7 +631,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="cram-cheat" data-lang="en">
     <strong>$\displaystyle\lim_{x \to a} f(x) = L$</strong> means "$f(x)$ gets arbitrarily close to $L$ as $x$ gets arbitrarily close to $a$ (but not equal to $a$)." Three methods to evaluate:
     <ol style="margin: 6px 0 0 22px; font-size: 0.94rem;">
-      <li><strong>Direct substitution</strong>: if $f$ is continuous at $a$, just compute $f(a)$.</li>
+      <li><strong>Direct substitution</strong>: for a polynomial, or a fraction whose denominator is not $0$ at $a$, the limit is just $f(a)$.</li>
       <li><strong>Factor &amp; cancel</strong>: if direct substitution gives $\tfrac{0}{0}$, factor numerator and denominator, cancel the common $(x - a)$, then substitute.</li>
       <li><strong>Rationalise</strong>: when a square-root term causes $\tfrac{0}{0}$, multiply top and bottom by the conjugate.</li>
     </ol>
@@ -635,7 +640,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="cram-cheat" data-lang="zh">
     <strong>$\displaystyle\lim_{x \to a} f(x) = L$</strong> 表示"当 $x$ 任意接近 $a$ 但不等于 $a$ 时，$f(x)$ 任意接近 $L$"。三种求法：
     <ol style="margin: 6px 0 0 22px; font-size: 0.94rem;">
-      <li><strong>直接代入</strong>：若 $f$ 在 $a$ 处连续，算 $f(a)$ 即可。</li>
+      <li><strong>直接代入</strong>：对多项式，或分母在 $a$ 处不为 $0$ 的分式，极限就是 $f(a)$。</li>
       <li><strong>因式分解 &amp; 约分</strong>：若直接代入得 $\tfrac{0}{0}$，把分子分母分别分解、约掉公因子 $(x - a)$，再代入。</li>
       <li><strong>有理化（<code>rationalise</code>）</strong>：若根式造成 $\tfrac{0}{0}$，用共轭因子（<code>conjugate</code>）同乘分子分母。</li>
     </ol>
@@ -676,8 +681,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <details>
     <summary><span data-lang="en">▸ Going deeper: what "indeterminate" actually means</span><span data-lang="zh">▸ 深入："未定式"究竟是什么意思</span></summary>
     <div class="detail-body">
-      <p data-lang="en">"$\tfrac{0}{0}$" is not a number; it's a <em>shape</em> a limit can take that doesn't pin down the answer. The same shape can resolve to $0$, $1$, $\infty$, or any real number depending on how the numerator and denominator approach $0$ relative to each other. Example: $\lim_{x \to 0} \tfrac{x^{2}}{x} = 0$ but $\lim_{x \to 0} \tfrac{x}{x^{2}}$ diverges, even though both are "$\tfrac{0}{0}$" at face value. The algebraic manipulation (factor / rationalise) is how you uncover which case you're in.</p>
-      <p data-lang="zh">"$\tfrac{0}{0}$"不是一个数，而是一种极限可能呈现的<em>形态</em>，本身并不锁定答案。同一形态可解出 $0$、$1$、$\infty$ 或任意实数，取决于分子分母各自趋近 $0$ 的速率。例：$\lim_{x \to 0} \tfrac{x^{2}}{x} = 0$，但 $\lim_{x \to 0} \tfrac{x}{x^{2}}$ 发散，二者表面都是"$\tfrac{0}{0}$"。代数化简（分解 / 有理化）就是揭示真实情形的工具。</p>
+      <p data-lang="en">"$\tfrac{0}{0}$" is not a number; it's a <em>shape</em> a limit can take that doesn't pin down the answer. The same shape can resolve to $0$, $1$, $\infty$, or any real number depending on how the numerator and denominator approach $0$ relative to each other.</p>
+      <p data-lang="zh">"$\tfrac{0}{0}$"不是一个数，而是一种极限可能呈现的<em>形态</em>，本身并不锁定答案。同一形态可解出 $0$、$1$、$\infty$ 或任意实数，取决于分子分母各自趋近 $0$ 的速率。</p>
+      <p data-lang="en">Example: $\lim_{x \to 0} \tfrac{x^{2}}{x} = 0$ but $\lim_{x \to 0} \tfrac{x}{x^{2}}$ diverges, even though both are "$\tfrac{0}{0}$" at face value. The algebraic manipulation (factor / rationalise) is how you uncover which case you're in.</p>
+      <p data-lang="zh">例：$\lim_{x \to 0} \tfrac{x^{2}}{x} = 0$，但 $\lim_{x \to 0} \tfrac{x}{x^{2}}$ 发散，二者表面都是"$\tfrac{0}{0}$"。代数化简（分解 / 有理化）就是揭示真实情形的工具。</p>
     </div>
   </details>
 
@@ -696,12 +703,28 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Paper 1 is taken without technology, so a limit there must come from algebra: show the substitution that gives $\frac{0}{0}$, the factorisation or conjugate step, the cancellation, and only then the substitution. Keep writing "$\lim_{x \to a}$" on every line until the final substitution; a chain that drops the limit sign and then writes "$= 4$" says that two different expressions are equal. On Paper 2, technology required, a table of values can support an estimate, but a question that asks for an exact value still needs the algebra.</p>
-    <p data-lang="zh">Paper 1 不允许使用技术工具，因此极限必须由代数得出：写出代入后得到 $\frac{0}{0}$ 的一步、因式分解或共轭的一步、约分，最后才代入。在最后一次代入之前，每一行都要写 "$\lim_{x \to a}$"；中途丢掉极限符号再写 "$= 4$"，等于声称两个不同的表达式相等。Paper 2 必须使用技术工具，数值表可以支持估计，但题目要求精确值（<code>exact value</code>）时仍需代数推导。</p>
+    <p data-lang="en">Paper 1 is taken without technology, so a limit there must come from algebra: show the substitution that gives $\frac{0}{0}$, the factorisation or conjugate step, the cancellation, and only then the substitution.</p>
+    <p data-lang="zh">Paper 1 不允许使用技术工具，因此极限必须由代数得出：写出代入后得到 $\frac{0}{0}$ 的一步、因式分解或共轭的一步、约分，最后才代入。</p>
+    <p data-lang="en">Keep writing "$\lim_{x \to a}$" on every line until the final substitution; a chain that drops the limit sign and then writes "$= 4$" says that two different expressions are equal.</p>
+    <p data-lang="zh">在最后一次代入之前，每一行都要写 "$\lim_{x \to a}$"；中途丢掉极限符号再写 "$= 4$"，等于声称两个不同的表达式相等。</p>
+    <p data-lang="en">On Paper 2, technology required, a table of values can support an estimate, but a question that asks for an exact value still needs the algebra.</p>
+    <p data-lang="zh">Paper 2 必须使用技术工具，数值表可以支持估计，但题目要求精确值（<code>exact value</code>）时仍需代数推导。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">A function $g$ has $g(x) = x + 2$ for every $x \ne 1$, and $g(1) = 7$. Explain why $\lim_{x \to 1} g(x) = 3$, even though $g(1) = 7$.</span><span data-lang="zh">函数 $g$ 满足：对每个 $x \ne 1$ 有 $g(x) = x + 2$，且 $g(1) = 7$。解释为何 $\lim_{x \to 1} g(x) = 3$，尽管 $g(1) = 7$。</span></summary>
+      <div class="sg-a"><p data-lang="en">The limit describes the values of $g(x)$ as $x$ gets close to $1$, with $x \ne 1$. For those $x$, $g(x) = x + 2$, which gets close to $1 + 2 = 3$. The single value $g(1) = 7$ is never used, so it cannot change the limit.</p><p data-lang="zh">极限描述的是 $x$ 接近 $1$（且 $x \ne 1$）时 $g(x)$ 的取值。对这些 $x$，$g(x) = x + 2$，它接近 $1 + 2 = 3$。单独的函数值 $g(1) = 7$ 从未被用到，所以不能改变极限。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Calculate $f(1.9)$, $f(1.99)$, $f(2.01)$ and $f(2.1)$ for $f(x) = \dfrac{x^{3} - 8}{x - 2}$, and use the table of values to estimate $\lim_{x \to 2} f(x)$.</span><span data-lang="zh">对 $f(x) = \dfrac{x^{3} - 8}{x - 2}$，计算 $f(1.9)$、$f(1.99)$、$f(2.01)$ 与 $f(2.1)$，并用这张数值表估计 $\lim_{x \to 2} f(x)$。</span></summary>
+      <div class="sg-a"><p data-lang="en">$f(1.9) = 11.41$, $f(1.99) = 11.9401$, $f(2.01) = 12.0601$ and $f(2.1) = 12.61$. The values from both sides close in on $12$, so the estimate is $\lim_{x \to 2} f(x) = 12$. Algebra confirms it: $x^{3} - 8 = (x - 2)(x^{2} + 2x + 4)$, and $4 + 4 + 4 = 12$.</p><p data-lang="zh">$f(1.9) = 11.41$，$f(1.99) = 11.9401$，$f(2.01) = 12.0601$，$f(2.1) = 12.61$。两侧的值都逼近 $12$，故估计 $\lim_{x \to 2} f(x) = 12$。代数可以证实：$x^{3} - 8 = (x - 2)(x^{2} + 2x + 4)$，且 $4 + 4 + 4 = 12$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">For each limit, identify whether direct substitution gives a value or the form $\frac{0}{0}$, then evaluate it: (a) $\lim_{x \to 3} \dfrac{x^{2} + 2x}{x + 1}$; (b) $\lim_{x \to 3} \dfrac{x^{2} - 2x - 3}{x - 3}$.</span><span data-lang="zh">对下面每个极限，识别直接代入得到的是一个值还是 $\frac{0}{0}$ 型，再求出极限：(a) $\lim_{x \to 3} \dfrac{x^{2} + 2x}{x + 1}$；(b) $\lim_{x \to 3} \dfrac{x^{2} - 2x - 3}{x - 3}$。</span></summary>
+      <div class="sg-a"><p data-lang="en">(a) Substitution gives $\dfrac{9 + 6}{4} = \dfrac{15}{4}$, a defined value, so the limit is $\dfrac{15}{4}$. (b) Substitution gives $\dfrac{9 - 6 - 3}{0} = \dfrac{0}{0}$, which is indeterminate. Factorise: $\dfrac{(x - 3)(x + 1)}{x - 3} = x + 1$ for $x \ne 3$, so the limit is $3 + 1 = 4$.</p><p data-lang="zh">(a) 代入得 $\dfrac{9 + 6}{4} = \dfrac{15}{4}$，是确定的值，故极限为 $\dfrac{15}{4}$。(b) 代入得 $\dfrac{9 - 6 - 3}{0} = \dfrac{0}{0}$，为未定式。分解：$x \ne 3$ 时 $\dfrac{(x - 3)(x + 1)}{x - 3} = x + 1$，故极限为 $3 + 1 = 4$。</p></div>
+    </details>
     <details class="sg-q">
       <summary><span data-lang="en">Evaluate $\lim_{x \to 4} \dfrac{x^{2} - 16}{x - 4}$.</span><span data-lang="zh">求 $\lim_{x \to 4} \dfrac{x^{2} - 16}{x - 4}$。</span></summary>
       <div class="sg-a"><p data-lang="en">Substitution gives $\frac{0}{0}$. Factorise: $\dfrac{(x - 4)(x + 4)}{x - 4} = x + 4$ for $x \ne 4$. So the limit is $4 + 4 = 8$.</p><p data-lang="zh">代入得 $\frac{0}{0}$。分解：$x \ne 4$ 时 $\dfrac{(x - 4)(x + 4)}{x - 4} = x + 4$。故极限为 $4 + 4 = 8$。</p></div>
@@ -722,7 +745,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- E1.2 FIRST PRINCIPLES -->
 <section class="section" id="s-e1-2">
   <div class="section-label"><span data-lang="en">Topic E1.2 · Secants and Tangents</span><span data-lang="zh">Topic E1.2 · 割线与切线</span></div>
-  <h2><span data-lang="en">The Derivative as a Limit of Secant Gradients</span><span data-lang="zh">导数：割线斜率的极限</span> <span class="ib-ref">SL 5.1 · AHL 5.12</span></h2>
+  <h2><span data-lang="en">The Derivative as a Limit of Secant Gradients</span><span data-lang="zh">导数：割线斜率的极限</span> <span class="ib-ref">SL 5.1<span data-course="hl"> · AHL 5.12</span></span></h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
@@ -817,8 +840,30 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <text class="c3t" data-lang="en" x="362.0" y="176.0">gradient 2</text>
       <text class="c3t" data-lang="zh" x="362.0" y="176.0">斜率 2</text>
     </svg>
-    <figcaption><span data-lang="en">Figure 1. Secants of $y = x^{2}$ from $P(1, 1)$. With $h = 1$ the secant to $(2, 4)$ has gradient $\frac{4 - 1}{1} = 3$; with $h = 0.5$ the secant to $(1.5, 2.25)$ has gradient $\frac{2.25 - 1}{0.5} = 2.5$. In general the gradient is $\frac{(1 + h)^{2} - 1}{h} = 2 + h$, so as $h \to 0$ the secants swing onto the tangent at $P$, whose gradient is $f'(1) = 2$. Read the gradients off the rise over the run $h$.</span><span data-lang="zh">图 1. 从 $P(1, 1)$ 出发的 $y = x^{2}$ 的割线。$h = 1$ 时，到 $(2, 4)$ 的割线斜率为 $\frac{4 - 1}{1} = 3$；$h = 0.5$ 时，到 $(1.5, 2.25)$ 的割线斜率为 $\frac{2.25 - 1}{0.5} = 2.5$。一般地，斜率为 $\frac{(1 + h)^{2} - 1}{h} = 2 + h$，故 $h \to 0$ 时割线转向 $P$ 处的切线（<code>tangent</code>），其斜率为 $f'(1) = 2$。斜率等于竖直变化量除以水平距离 $h$。</span></figcaption>
+    <figcaption><span data-lang="en">Figure 1. Secants of $y = x^{2}$ from $P(1, 1)$. With $h = 1$ the secant to $(2, 4)$ has gradient $\frac{4 - 1}{1} = 3$; with $h = 0.5$ the secant to $(1.5, 2.25)$ has gradient $\frac{2.25 - 1}{0.5} = 2.5$. In general the gradient is $\frac{(1 + h)^{2} - 1}{h} = 2 + h$, so as $h \to 0$ the secants swing onto the tangent at $P$, whose gradient is $f'(1) = 2$. Read the gradients off the rise over the run $h$. The vertical scale is compressed.</span><span data-lang="zh">图 1. 从 $P(1, 1)$ 出发的 $y = x^{2}$ 的割线。$h = 1$ 时，到 $(2, 4)$ 的割线斜率为 $\frac{4 - 1}{1} = 3$；$h = 0.5$ 时，到 $(1.5, 2.25)$ 的割线斜率为 $\frac{2.25 - 1}{0.5} = 2.5$。一般地，斜率为 $\frac{(1 + h)^{2} - 1}{h} = 2 + h$，故 $h \to 0$ 时割线转向 $P$ 处的切线（<code>tangent</code>），其斜率为 $f'(1) = 2$。斜率等于竖直变化量除以水平距离 $h$。纵轴比例已压缩。</span></figcaption>
   </figure>
+
+  <h3><span data-lang="en">The secant gradient in general</span><span data-lang="zh">一般情形下的割线斜率</span></h3>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: secant gradients of the square and the cube</span><span data-lang="zh">推导：平方函数与立方函数的割线斜率</span></div>
+    <p data-lang="en"><strong>The square.</strong> On $y = x^{2}$ take $P(a, a^{2})$ and $Q(a + h, (a + h)^{2})$ with $h \ne 0$. The secant $PQ$ has gradient</p>
+    <p data-lang="zh"><strong>平方函数。</strong>在 $y = x^{2}$ 上取 $P(a, a^{2})$ 与 $Q(a + h, (a + h)^{2})$，其中 $h \ne 0$。割线 $PQ$ 的斜率为</p>
+    $$ \frac{(a + h)^{2} - a^{2}}{h} \;=\; \frac{2ah + h^{2}}{h} \;=\; 2a + h. $$
+    <p data-lang="en">Cancelling $h$ is allowed because $h \ne 0$. With $a = 1$ this gives $3$ for $h = 1$, $2.5$ for $h = 0.5$ and $2.25$ for $h = 0.25$: the first two are the secants in Figure 1. As $h \to 0$, $2a + h \to 2a$, so the tangent to $y = x^{2}$ at $x = a$ has gradient $2a$.</p>
+    <p data-lang="zh">因为 $h \ne 0$，所以可以约去 $h$。取 $a = 1$：$h = 1$ 时得 $3$，$h = 0.5$ 时得 $2.5$，$h = 0.25$ 时得 $2.25$；前两条正是图 1 中的割线。$h \to 0$ 时 $2a + h \to 2a$，所以 $y = x^{2}$ 在 $x = a$ 处的切线斜率为 $2a$。</p>
+    <p data-lang="en"><strong>The cube.</strong> On $y = x^{3}$ the same steps give</p>
+    <p data-lang="zh"><strong>立方函数。</strong>在 $y = x^{3}$ 上用同样的步骤得</p>
+    $$ \frac{(a + h)^{3} - a^{3}}{h} \;=\; \frac{3a^{2}h + 3ah^{2} + h^{3}}{h} \;=\; 3a^{2} + 3ah + h^{2}. $$
+    <p data-lang="en">With $a = 1$ and $h = 0.1$ this is $3 + 0.3 + 0.01 = 3.31$, the value in Worked Example E1.2a. As $h \to 0$ the gradient tends to $3a^{2}$.</p>
+    <p data-lang="zh">取 $a = 1$、$h = 0.1$，得 $3 + 0.3 + 0.01 = 3.31$，与例题 E1.2a 的数值一致。$h \to 0$ 时斜率趋于 $3a^{2}$。</p>
+    <p data-lang="en"><strong>The pattern.</strong> The gradient functions $2x$ for $x^{2}$ and $3x^{2}$ for $x^{3}$ are the cases $n = 2$ and $n = 3$ of the power rule $\frac{d}{dx}(x^{n}) = nx^{n - 1}$ in section E1.3.</p>
+    <p data-lang="zh"><strong>规律。</strong>$x^{2}$ 的斜率函数 $2x$ 与 $x^{3}$ 的斜率函数 $3x^{2}$，正是 E1.3 节幂法则 $\frac{d}{dx}(x^{n}) = nx^{n - 1}$ 在 $n = 2$ 与 $n = 3$ 时的情形。</p>
+    <div data-course="hl">
+    <p data-lang="en">(HL) Written with $f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}$, this is differentiation from first principles. Worked Examples E1.2c and E1.2d set out the full form an answer needs.</p>
+    <p data-lang="zh">（HL）用 $f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}$ 写出，这就是用定义求导（<code>differentiation from first principles</code>）。例题 E1.2c 与 E1.2d 给出了完整的作答格式。</p>
+    </div>
+  </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example E1.2a: estimate a gradient from secants</span><span data-lang="zh">E1.2a 例题：用割线估计斜率</span></summary>
   <div class="formula-box">
@@ -886,7 +931,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </details>
 
   <div class="concept-box red" data-course="hl">
-    <strong style="color: var(--red);"><span data-lang="en">Common Mistake (HL): substituting $h = 0$ before cancelling</span><span data-lang="zh">常见错误（HL）：约分前就代入 $h = 0$</span></strong>
+    <strong style="color: var(--red);"><span data-lang="en">Pitfall (HL): substituting zero before cancelling</span><span data-lang="zh">陷阱（HL）：约分前就代入零</span></strong>
     <span data-lang="en">The whole point of first-principles derivation is to <em>extract</em> a common factor of $h$ from the numerator so it cancels the denominator. Writing $\lim_{h \to 0} \tfrac{2xh + h^{2}}{h}$ and immediately substituting $h = 0$ gives $\tfrac{0}{0}$, which is undefined. The structural step "$h \cdot (2x + h) / h \to 2x + h$" is the move that turns the indeterminate form into a clean limit.</span><span data-lang="zh">从定义求导的整个目的就是从分子<em>提出</em>公因子 $h$，与分母约去。若写出 $\lim_{h \to 0} \tfrac{2xh + h^{2}}{h}$ 后立即代 $h = 0$，得 $\tfrac{0}{0}$，没有意义。"$h \cdot (2x + h) / h \to 2x + h$"这一结构性化简才是把未定式变成清晰极限的关键。</span>
   </div>
 
@@ -901,7 +946,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     </div>
   </details>
 
-  <div class="quiz" data-answer="2">
+  <div class="quiz" data-answer="2" data-course="hl">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) Using first principles, find $f'(x)$ for $f(x) = 3x^{2} - x$.</span><span data-lang="zh">（HL）用定义求 $f(x) = 3x^{2} - x$ 的导数 $f'(x)$。</span></div><div class="quiz-number">E1.2 · Q1</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$6x$</div>
@@ -914,15 +959,35 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
+  <h3><span data-lang="en">Where the derivative came from</span><span data-lang="zh">导数的由来</span></h3>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: fluxions, differentials and limits</span><span data-lang="zh">历史：流数、微分与极限</span></div>
+    <p data-lang="en">Isaac Newton worked out his method of fluxions around 1665 to 1671. He pictured a curve as traced by a moving point, and a fluxion as the rate at which a quantity flows. His main account was written around 1671 but was not published until 1736, after his death.</p>
+    <p data-lang="zh">艾萨克·牛顿（Isaac Newton）大约在 1665 至 1671 年间发展出他的流数法（<code>method of fluxions</code>）。他把曲线看作动点画出的轨迹，把流数看作一个量"流动"的速率。他的主要论述大约写于 1671 年，但直到他去世后的 1736 年才出版。</p>
+    <p data-lang="en">Gottfried Wilhelm Leibniz developed his own calculus in the mid-1670s and published first, in 1684, in the journal <em>Acta Eruditorum</em>. The notation $dy$, $dx$ and $\frac{dy}{dx}$ used in this guide goes back to Leibniz.</p>
+    <p data-lang="zh">戈特弗里德·威廉·莱布尼茨（Gottfried Wilhelm Leibniz）在 17 世纪 70 年代中期发展出自己的微积分，并于 1684 年在期刊 <em>Acta Eruditorum</em> 上率先发表。本指南使用的记号 $dy$、$dx$ 与 $\frac{dy}{dx}$ 源自莱布尼茨。</p>
+    <p data-lang="en">A bitter dispute over priority followed. A Royal Society committee reported in Newton's favour in 1712, at a time when Newton was the Society's president. Historians today generally regard the two discoveries as independent.</p>
+    <p data-lang="zh">随后爆发了激烈的优先权之争。1712 年，英国皇家学会的一个委员会作出了有利于牛顿的报告，而当时牛顿正是学会会长。今天的历史学家一般认为两人的发现是各自独立的。</p>
+    <p data-lang="en">Neither man gave a precise definition of a limit. Augustin-Louis Cauchy's <em>Cours d'analyse</em> (1821) rebuilt analysis on limits, and his lectures of 1823 defined the derivative as the limit of the difference quotient, the idea behind this section.</p>
+    <p data-lang="zh">两人都没有给出极限的精确定义。奥古斯丁-路易·柯西（Augustin-Louis Cauchy）在《分析教程》（<em>Cours d'analyse</em>，1821 年）中以极限为基础重建了分析学；他 1823 年的讲义把导数定义为差商的极限，这正是本节背后的思想。</p>
+    <p><a href="https://en.wikipedia.org/wiki/History_of_calculus" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: History of calculus</span><span data-lang="zh">维基百科：History of calculus（微积分的历史）</span></a></p>
+    <p><a href="https://en.wikipedia.org/wiki/Leibniz%E2%80%93Newton_calculus_controversy" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Leibniz and Newton calculus controversy</span><span data-lang="zh">维基百科：Leibniz–Newton calculus controversy（微积分优先权之争）</span></a></p>
+  </div>
+
   <div class="sg-examtip" data-course="sl">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Bracket $f(a + h)$ fully before subtracting $f(a)$: $-(a + h)$, not $-a + h$, is the most common sign slip. Work out the secant gradient for at least two shrinking values of $h$ before you state the value they approach, and give a rate of change with its units, for example litres per minute.</p>
-    <p data-lang="zh">先把 $f(a + h)$ 完整加括号，再减去 $f(a)$：应为 $-(a + h)$ 而不是 $-a + h$，这是最常见的符号错误。至少对两个逐渐缩小的 $h$ 算出割线斜率，再写出它们趋近的值；变化率要带单位，例如升每分钟。</p>
+    <p data-lang="en">Bracket $f(a + h)$ fully before subtracting $f(a)$: write $-(a + h)$, not $-a + h$. Work out the secant gradient for at least two shrinking values of $h$ before you state the value they approach, and give a rate of change with its units, for example litres per minute.</p>
+    <p data-lang="zh">先把 $f(a + h)$ 完整加括号，再减去 $f(a)$：应写 $-(a + h)$ 而不是 $-a + h$。至少对两个逐渐缩小的 $h$ 算出割线斜率，再写出它们趋近的值；变化率要带单位，例如升每分钟。</p>
   </div>
   <div class="sg-examtip" data-course="hl">
     <div class="sg-label"><span data-lang="en">Exam tip (HL)</span><span data-lang="zh">考试提示（HL）</span></div>
-    <p data-lang="en">When a question says "from first principles", the power rule alone is an incomplete answer, however correct the result. Write the definition, substitute $f(x + h)$, expand, collect the terms so that every one carries a factor $h$, cancel $h$ (allowed because $h \ne 0$ inside the limit), and then let $h \to 0$ in a separate final line. Bracket $f(x + h)$ fully before subtracting: $-(x + h)$, not $-x + h$, is the most common sign slip.</p>
-    <p data-lang="zh">题目要求"用定义"（<code>from first principles</code>）时，只用幂法则是不完整的回答，即使结果正确。依次写出定义、代入 $f(x + h)$、展开、整理使每一项都含因子 $h$、约去 $h$（极限中 $h \ne 0$，所以可以约），最后单独一行令 $h \to 0$。相减之前把 $f(x + h)$ 完整加括号：应为 $-(x + h)$ 而不是 $-x + h$，这是最常见的符号错误。</p>
+    <p data-lang="en">When a question says "from first principles", the power rule alone is an incomplete answer, however correct the result.</p>
+    <p data-lang="zh">题目要求"用定义"（<code>from first principles</code>）时，只用幂法则是不完整的回答，即使结果正确。</p>
+    <p data-lang="en">Write the definition, substitute $f(x + h)$, expand, collect the terms so that every one carries a factor $h$, cancel $h$ (allowed because $h \ne 0$ inside the limit), and then let $h \to 0$ in a separate final line.</p>
+    <p data-lang="zh">依次写出定义、代入 $f(x + h)$、展开、整理使每一项都含因子 $h$、约去 $h$（极限中 $h \ne 0$，所以可以约），最后单独一行令 $h \to 0$。</p>
+    <p data-lang="en">Bracket $f(x + h)$ fully before subtracting: write $-(x + h)$, not $-x + h$.</p>
+    <p data-lang="zh">相减之前把 $f(x + h)$ 完整加括号：应写 $-(x + h)$ 而不是 $-x + h$。</p>
   </div>
 
   <div class="sg-check">
@@ -939,13 +1004,21 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <summary><span data-lang="en">The height of a ball is $s(t)$ metres after $t$ seconds, and $s'(2) = -3$. Interpret $s'(2)$ in context and as a gradient.</span><span data-lang="zh">小球的高度为 $s(t)$ 米，其中 $t$ 为秒数，且 $s'(2) = -3$。结合情境并从斜率角度解释 $s'(2)$。</span></summary>
       <div class="sg-a"><p data-lang="en">At $t = 2$ seconds the height is decreasing at an instantaneous rate of $3$ metres per second (the ball is falling). On the graph of $s$ against $t$, the tangent at $t = 2$ has gradient $-3$.</p><p data-lang="zh">在 $t = 2$ 秒时，高度以每秒 $3$ 米的瞬时变化率减小（小球在下落）。在 $s$ 关于 $t$ 的图像上，$t = 2$ 处切线的斜率为 $-3$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">On the curve $y = f(x)$, $P$ is the point where $x = 1$ and $Q$ is the point where $x = 1 + h$. Explain why $\dfrac{f(1 + h) - f(1)}{h}$ is the gradient of the secant $PQ$, and what this gradient approaches as $h \to 0$.</span><span data-lang="zh">在曲线 $y = f(x)$ 上，$P$ 是 $x = 1$ 处的点，$Q$ 是 $x = 1 + h$ 处的点。解释为何 $\dfrac{f(1 + h) - f(1)}{h}$ 是割线 $PQ$ 的斜率，以及 $h \to 0$ 时这个斜率趋近什么。</span></summary>
+      <div class="sg-a"><p data-lang="en">$P = (1, f(1))$ and $Q = (1 + h, f(1 + h))$. The rise from $P$ to $Q$ is $f(1 + h) - f(1)$ and the run is $(1 + h) - 1 = h$, so the fraction is rise over run: the gradient of the line $PQ$.</p><p data-lang="zh">$P = (1, f(1))$，$Q = (1 + h, f(1 + h))$。从 $P$ 到 $Q$ 的竖直变化量为 $f(1 + h) - f(1)$，水平距离为 $(1 + h) - 1 = h$，所以这个分式就是竖直变化量除以水平距离，即直线 $PQ$ 的斜率。</p><p data-lang="en">As $h \to 0$, $Q$ slides along the curve towards $P$ and the secant turns towards the tangent at $P$. The gradient approaches the gradient of that tangent, $f'(1)$, which is the instantaneous rate of change at $x = 1$.</p><p data-lang="zh">$h \to 0$ 时，$Q$ 沿曲线滑向 $P$，割线转向 $P$ 处的切线。斜率趋近该切线的斜率 $f'(1)$，也就是 $x = 1$ 处的瞬时变化率。</p></div>
+    </details>
     <details class="sg-q" data-course="hl">
-      <summary><span data-lang="en">(HL) Find the derivative of $f(x) = x^{3}$ from first principles.</span><span data-lang="zh">（HL）用定义求 $f(x) = x^{3}$ 的导数。</span></summary>
-      <div class="sg-a"><p data-lang="en">$(x + h)^{3} - x^{3} = 3x^{2}h + 3xh^{2} + h^{3} = h(3x^{2} + 3xh + h^{2})$. Divide by $h$: $3x^{2} + 3xh + h^{2}$. As $h \to 0$ this tends to $3x^{2}$, so $f'(x) = 3x^{2}$.</p><p data-lang="zh">$(x + h)^{3} - x^{3} = 3x^{2}h + 3xh^{2} + h^{3} = h(3x^{2} + 3xh + h^{2})$。除以 $h$：$3x^{2} + 3xh + h^{2}$。$h \to 0$ 时趋于 $3x^{2}$，故 $f'(x) = 3x^{2}$。</p></div>
+      <summary><span data-lang="en">(HL) State the first-principles definition of $f'(x)$, and use it to find the derivative of $f(x) = x^{3}$.</span><span data-lang="zh">（HL）写出 $f'(x)$ 的定义（<code>first principles</code>），并用它求 $f(x) = x^{3}$ 的导数。</span></summary>
+      <div class="sg-a"><p data-lang="en">The definition is $f'(x) = \lim_{h \to 0} \dfrac{f(x + h) - f(x)}{h}$. Here $(x + h)^{3} - x^{3} = 3x^{2}h + 3xh^{2} + h^{3} = h(3x^{2} + 3xh + h^{2})$. Divide by $h$: $3x^{2} + 3xh + h^{2}$. As $h \to 0$ this tends to $3x^{2}$, so $f'(x) = 3x^{2}$.</p><p data-lang="zh">定义为 $f'(x) = \lim_{h \to 0} \dfrac{f(x + h) - f(x)}{h}$。这里 $(x + h)^{3} - x^{3} = 3x^{2}h + 3xh^{2} + h^{3} = h(3x^{2} + 3xh + h^{2})$。除以 $h$：$3x^{2} + 3xh + h^{2}$。$h \to 0$ 时趋于 $3x^{2}$，故 $f'(x) = 3x^{2}$。</p></div>
     </details>
     <details class="sg-q" data-course="hl">
       <summary><span data-lang="en">(HL) Use $f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}$ to find $f'(1)$ for $f(x) = x^{2} + 3x$. If $x$ is in seconds and $f(x)$ in metres, interpret your answer.</span><span data-lang="zh">（HL）用 $f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}$ 求 $f(x) = x^{2} + 3x$ 的 $f'(1)$。若 $x$ 以秒为单位、$f(x)$ 以米为单位，解释所得结果。</span></summary>
       <div class="sg-a"><p data-lang="en">$f(1) = 4$, so $\dfrac{f(x) - f(1)}{x - 1} = \dfrac{x^{2} + 3x - 4}{x - 1} = \dfrac{(x + 4)(x - 1)}{x - 1} = x + 4$ for $x \ne 1$. As $x \to 1$ this tends to $5$, so $f'(1) = 5$. At $x = 1$ second, $f$ is increasing at an instantaneous rate of $5$ metres per second.</p><p data-lang="zh">$f(1) = 4$，故 $x \ne 1$ 时 $\dfrac{f(x) - f(1)}{x - 1} = \dfrac{x^{2} + 3x - 4}{x - 1} = \dfrac{(x + 4)(x - 1)}{x - 1} = x + 4$。$x \to 1$ 时趋于 $5$，故 $f'(1) = 5$。在 $x = 1$ 秒时，$f$ 以每秒 $5$ 米的瞬时变化率增加。</p></div>
+    </details>
+    <details class="sg-q" data-course="hl">
+      <summary><span data-lang="en">(HL) Derive the derivative of $g(x) = \dfrac{2}{x}$ from first principles.</span><span data-lang="zh">（HL）用定义推导 $g(x) = \dfrac{2}{x}$ 的导数。</span></summary>
+      <div class="sg-a"><p data-lang="en">$g(x + h) - g(x) = \dfrac{2}{x + h} - \dfrac{2}{x} = \dfrac{2x - 2(x + h)}{x(x + h)} = \dfrac{-2h}{x(x + h)}$. Divide by $h$ (allowed, since $h \ne 0$): $\dfrac{-2}{x(x + h)}$. As $h \to 0$ this tends to $-\dfrac{2}{x^{2}}$, so $g'(x) = -\dfrac{2}{x^{2}}$ for $x \ne 0$.</p><p data-lang="zh">$g(x + h) - g(x) = \dfrac{2}{x + h} - \dfrac{2}{x} = \dfrac{2x - 2(x + h)}{x(x + h)} = \dfrac{-2h}{x(x + h)}$。除以 $h$（$h \ne 0$，可以除）：$\dfrac{-2}{x(x + h)}$。$h \to 0$ 时趋于 $-\dfrac{2}{x^{2}}$，故 $x \ne 0$ 时 $g'(x) = -\dfrac{2}{x^{2}}$。</p></div>
     </details>
   </div>
 </section>
@@ -1041,8 +1114,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <details>
     <summary><span data-lang="en">▸ Going deeper: why tangent and normal slopes multiply to $-1$</span><span data-lang="zh">▸ 深入：切线与法线斜率为何乘积为 $-1$</span></summary>
     <div class="detail-body">
-      <p data-lang="en">Two lines are perpendicular iff their slopes are negative reciprocals: $m_{1} m_{2} = -1$. The tangent at $(a, f(a))$ has slope $f'(a)$; the normal, being perpendicular, has slope $-1/f'(a)$. The exception is when $f'(a) = 0$ (horizontal tangent): there the normal is <em>vertical</em>, with equation $x = a$ (no defined slope). The opposite exception: a vertical tangent (e.g. $y = \sqrt[3]{x}$ at $x = 0$, where $f'(x) = \tfrac{1}{3} x^{-2/3} \to \infty$) has a horizontal normal $y = f(a)$.</p>
-      <p data-lang="zh">两直线垂直当且仅当斜率互为负倒数：$m_{1} m_{2} = -1$。$(a, f(a))$ 处的切线斜率为 $f'(a)$，故法线斜率为 $-1/f'(a)$。例外：$f'(a) = 0$（水平切线）时法线是<em>垂直</em>的，方程 $x = a$（无定义斜率）。反向例外：若切线垂直（如 $y = \sqrt[3]{x}$ 在 $x = 0$ 处，$f'(x) = \tfrac{1}{3} x^{-2/3} \to \infty$），法线为水平的 $y = f(a)$。</p>
+      <p data-lang="en">Two lines are perpendicular iff their slopes are negative reciprocals: $m_{1} m_{2} = -1$. The tangent at $(a, f(a))$ has slope $f'(a)$; the normal, being perpendicular, has slope $-1/f'(a)$.</p>
+      <p data-lang="zh">两直线垂直当且仅当斜率互为负倒数：$m_{1} m_{2} = -1$。$(a, f(a))$ 处的切线斜率为 $f'(a)$，故法线斜率为 $-1/f'(a)$。</p>
+      <p data-lang="en">The exception is when $f'(a) = 0$ (horizontal tangent): there the normal is <em>vertical</em>, with equation $x = a$ (no defined slope). The opposite case: on $y = \sqrt[3]{x}$, $f'(x) = \tfrac{1}{3} x^{-2/3}$ grows without bound as $x \to 0$, so the tangent at the origin is the vertical line $x = 0$, and the normal there is the horizontal line $y = f(a)$.</p>
+      <p data-lang="zh">例外：$f'(a) = 0$（水平切线）时法线是<em>垂直</em>的，方程 $x = a$（无定义斜率）。反过来的情形：在 $y = \sqrt[3]{x}$ 上，$x \to 0$ 时 $f'(x) = \tfrac{1}{3} x^{-2/3}$ 无限增大，所以原点处的切线是竖直直线 $x = 0$，该处的法线是水平直线 $y = f(a)$。</p>
     </div>
   </details>
 
@@ -1061,22 +1136,30 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Read which line is asked for: the normal has gradient $-\frac{1}{f'(a)}$, the tangent has $f'(a)$. Take the $y$-coordinate from $f(a)$ when only $x = a$ is given, and give the final equation in the form the question requests (for example $y = mx + c$, or $ax + by + d = 0$ with integer coefficients). If the question gives the gradient instead of the point ("the tangent is parallel to $y = 9x$"), set $f'(x)$ equal to that gradient and solve for $x$ first: there may be more than one point.</p>
-    <p data-lang="zh">看清要求的是哪条线：法线斜率为 $-\frac{1}{f'(a)}$，切线斜率为 $f'(a)$。题目只给 $x = a$ 时，$y$ 坐标要由 $f(a)$ 算出；最终方程按题目要求的形式给出（例如 $y = mx + c$，或整数系数的 $ax + by + d = 0$）。若题目给的是斜率而不是点（"切线与 $y = 9x$ 平行"），先令 $f'(x)$ 等于该斜率解出 $x$：满足条件的点可能不止一个。</p>
+    <p data-lang="en">Read which line is asked for: the normal has gradient $-\frac{1}{f'(a)}$, the tangent has $f'(a)$.</p>
+    <p data-lang="zh">看清要求的是哪条线：法线斜率为 $-\frac{1}{f'(a)}$，切线斜率为 $f'(a)$。</p>
+    <p data-lang="en">Take the $y$-coordinate from $f(a)$ when only $x = a$ is given, and give the final equation in the form the question requests (for example $y = mx + c$, or $ax + by + d = 0$ with integer coefficients).</p>
+    <p data-lang="zh">题目只给 $x = a$ 时，$y$ 坐标要由 $f(a)$ 算出；最终方程按题目要求的形式给出（例如 $y = mx + c$，或整数系数的 $ax + by + d = 0$）。</p>
+    <p data-lang="en">If the question gives the gradient instead of the point ("the tangent is parallel to $y = 9x$"), set $f'(x)$ equal to that gradient and solve for $x$ first: there may be more than one point.</p>
+    <p data-lang="zh">若题目给的是斜率而不是点（"切线与 $y = 9x$ 平行"），先令 $f'(x)$ 等于该斜率解出 $x$：满足条件的点可能不止一个。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
-      <summary><span data-lang="en">Differentiate $y = 6x^{2/3} - \dfrac{1}{2x}$.</span><span data-lang="zh">求 $y = 6x^{2/3} - \dfrac{1}{2x}$ 的导数。</span></summary>
+      <summary><span data-lang="en">Rewrite $y = 6x^{2/3} - \dfrac{1}{2x}$ as a sum of powers of $x$, then differentiate.</span><span data-lang="zh">把 $y = 6x^{2/3} - \dfrac{1}{2x}$ 改写为 $x$ 的幂之和，再求导。</span></summary>
       <div class="sg-a"><p data-lang="en">Rewrite: $y = 6x^{2/3} - \frac{1}{2}x^{-1}$. Then $\dfrac{dy}{dx} = 6 \cdot \frac{2}{3}x^{-1/3} - \frac{1}{2} \cdot (-1)x^{-2} = 4x^{-1/3} + \dfrac{1}{2x^{2}}$.</p><p data-lang="zh">改写：$y = 6x^{2/3} - \frac{1}{2}x^{-1}$。则 $\dfrac{dy}{dx} = 6 \cdot \frac{2}{3}x^{-1/3} - \frac{1}{2} \cdot (-1)x^{-2} = 4x^{-1/3} + \dfrac{1}{2x^{2}}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Calculate the gradient of the curve $y = x^{3} - 4x$ at the point $(2, 0)$.</span><span data-lang="zh">计算曲线 $y = x^{3} - 4x$ 在点 $(2, 0)$ 处的斜率。</span></summary>
+      <div class="sg-a"><p data-lang="en">The point is on the curve, since $8 - 8 = 0$. $\dfrac{dy}{dx} = 3x^{2} - 4$, so at $x = 2$ the gradient is $3(4) - 4 = 8$.</p><p data-lang="zh">该点在曲线上，因为 $8 - 8 = 0$。$\dfrac{dy}{dx} = 3x^{2} - 4$，故 $x = 2$ 处的斜率为 $3(4) - 4 = 8$。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">Find the equation of the normal to $y = \sqrt{x}$ at $x = 4$.</span><span data-lang="zh">求 $y = \sqrt{x}$ 在 $x = 4$ 处的法线方程。</span></summary>
       <div class="sg-a"><p data-lang="en">Point: $y = \sqrt{4} = 2$, so $(4, 2)$. $\dfrac{dy}{dx} = \dfrac{1}{2\sqrt{x}}$, which is $\dfrac{1}{4}$ at $x = 4$. The normal gradient is $-4$, so $y - 2 = -4(x - 4)$, that is $y = -4x + 18$.</p><p data-lang="zh">点：$y = \sqrt{4} = 2$，即 $(4, 2)$。$\dfrac{dy}{dx} = \dfrac{1}{2\sqrt{x}}$，在 $x = 4$ 处为 $\dfrac{1}{4}$。法线斜率为 $-4$，故 $y - 2 = -4(x - 4)$，即 $y = -4x + 18$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">Find the points on $y = x^{3} - 3x + 1$ where the tangent is parallel to $y = 9x$, and the equation of each tangent.</span><span data-lang="zh">求 $y = x^{3} - 3x + 1$ 上切线与 $y = 9x$ 平行的点，以及每条切线的方程。</span></summary>
+      <summary><span data-lang="en">Deduce the points on $y = x^{3} - 3x + 1$ where the tangent is parallel to $y = 9x$, and find the equation of each tangent.</span><span data-lang="zh">推断 $y = x^{3} - 3x + 1$ 上切线与 $y = 9x$ 平行的点，并求每条切线的方程。</span></summary>
       <div class="sg-a"><p data-lang="en">$\dfrac{dy}{dx} = 3x^{2} - 3 = 9$ gives $x^{2} = 4$, so $x = 2$ or $x = -2$. At $x = 2$: $y = 8 - 6 + 1 = 3$, tangent $y - 3 = 9(x - 2)$, that is $y = 9x - 15$. At $x = -2$: $y = -8 + 6 + 1 = -1$, tangent $y + 1 = 9(x + 2)$, that is $y = 9x + 17$.</p><p data-lang="zh">令 $\dfrac{dy}{dx} = 3x^{2} - 3 = 9$，得 $x^{2} = 4$，故 $x = 2$ 或 $x = -2$。$x = 2$ 时 $y = 8 - 6 + 1 = 3$，切线 $y - 3 = 9(x - 2)$，即 $y = 9x - 15$。$x = -2$ 时 $y = -8 + 6 + 1 = -1$，切线 $y + 1 = 9(x + 2)$，即 $y = 9x + 17$。</p></div>
     </details>
   </div>
@@ -1147,11 +1230,11 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="zh"><strong>第 2 步：稳定点。</strong>$f'(x) = 0 \Rightarrow x = 0$ 或 $x = 2$。</p>
     <p data-lang="en"><strong>Step 3. Sign chart of $f'$.</strong> The parabola $3x(x-2)$ opens upward with roots $0$ and $2$:</p>
     <p data-lang="zh"><strong>第 3 步：$f'$ 的符号表。</strong>抛物线 $3x(x-2)$ 开口向上，零点 $0$、$2$：</p>
-    <table>
-      <tr><th><span data-lang="en">Interval</span><span data-lang="zh">区间</span></th><th>$x &lt; 0$</th><th>$0 &lt; x &lt; 2$</th><th>$x &gt; 2$</th></tr>
+    <div class="table-wrap"><table>
+      <tr><th scope="row"><span data-lang="en">Interval</span><span data-lang="zh">区间</span></th><td>$x &lt; 0$</td><td>$0 &lt; x &lt; 2$</td><td>$x &gt; 2$</td></tr>
       <tr><td>$f'(x)$</td><td>$+$</td><td>$-$</td><td>$+$</td></tr>
       <tr><td>$f$</td><td><span data-lang="en">increasing</span><span data-lang="zh">递增</span></td><td><span data-lang="en">decreasing</span><span data-lang="zh">递减</span></td><td><span data-lang="en">increasing</span><span data-lang="zh">递增</span></td></tr>
-    </table>
+    </table></div>
     <p data-lang="en"><strong>Step 4. Classify.</strong> At $x = 0$: $f'$ goes $+ \to -$, so <strong>local max</strong> at $(0, 2)$. At $x = 2$: $f'$ goes $- \to +$, so <strong>local min</strong> at $(2, -2)$.</p>
     <p data-lang="zh"><strong>第 4 步：分类。</strong>$x = 0$ 处：$f'$ 由 $+ \to -$，<strong>局部极大值</strong>在 $(0, 2)$。$x = 2$ 处：$f'$ 由 $- \to +$，<strong>局部极小值</strong>在 $(2, -2)$。</p>
   </div>
@@ -1181,8 +1264,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <text class="mut" data-lang="zh" x="134.0" y="150.0" text-anchor="end">O</text>
       <text class="mut" data-lang="en" x="49.0" y="126.0" text-anchor="middle">−1</text>
       <text class="mut" data-lang="zh" x="49.0" y="126.0" text-anchor="middle">−1</text>
-      <text class="mut" data-lang="en" x="224.0" y="150.0" text-anchor="end">1</text>
-      <text class="mut" data-lang="zh" x="224.0" y="150.0" text-anchor="end">1</text>
+      <text class="mut" data-lang="en" x="216.0" y="153.0" text-anchor="end">1</text>
+      <text class="mut" data-lang="zh" x="216.0" y="153.0" text-anchor="end">1</text>
       <text class="mut" data-lang="en" x="320.5" y="150.0" text-anchor="middle">2</text>
       <text class="mut" data-lang="zh" x="320.5" y="150.0" text-anchor="middle">2</text>
       <text class="mut" data-lang="en" x="411.0" y="150.0" text-anchor="middle">3</text>
@@ -1210,12 +1293,31 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <text class="mut" data-lang="en" x="370.0" y="320.0" text-anchor="middle">increasing</text>
       <text class="mut" data-lang="zh" x="370.0" y="320.0" text-anchor="middle">递增</text>
     </svg>
-    <figcaption><span data-lang="en">Figure 2. The curve of Worked Example E1.4, $f(x) = x^{3} - 3x^{2} + 2$, drawn to scale with its sign diagram for $f'(x) = 3x(x - 2)$ underneath. Both stationary points have horizontal tangents (green, dashed). Read the classification off the signs: $f'$ changes from $+$ to $-$ at $x = 0$, so $(0, 2)$ is a local maximum, and from $-$ to $+$ at $x = 2$, so $(2, -2)$ is a local minimum. Between them the curve falls while $f' &lt; 0$.</span><span data-lang="zh">图 2. 例题 E1.4 的曲线 $f(x) = x^{3} - 3x^{2} + 2$（按比例绘制），下方为 $f'(x) = 3x(x - 2)$ 的符号图（<code>sign diagram</code>）。两个稳定点处的切线都是水平的（绿色虚线）。由符号读出分类：$f'$ 在 $x = 0$ 处由 $+$ 变为 $-$，故 $(0, 2)$ 为局部极大值；在 $x = 2$ 处由 $-$ 变为 $+$，故 $(2, -2)$ 为局部极小值。两者之间 $f' &lt; 0$，曲线下降。</span></figcaption>
+    <figcaption><span data-lang="en">Figure 2. The curve of Worked Example E1.4, $f(x) = x^{3} - 3x^{2} + 2$, plotted from its equation (vertical scale compressed), with its sign diagram for $f'(x) = 3x(x - 2)$ underneath. Both stationary points have horizontal tangents (green, dashed). Read the classification off the signs: $f'$ changes from $+$ to $-$ at $x = 0$, so $(0, 2)$ is a local maximum, and from $-$ to $+$ at $x = 2$, so $(2, -2)$ is a local minimum. Between them the curve falls while $f' &lt; 0$.</span><span data-lang="zh">图 2. 例题 E1.4 的曲线 $f(x) = x^{3} - 3x^{2} + 2$（由方程描点绘制，纵轴比例已压缩），下方为 $f'(x) = 3x(x - 2)$ 的符号图（<code>sign diagram</code>）。两个稳定点处的切线都是水平的（绿色虚线）。由符号读出分类：$f'$ 在 $x = 0$ 处由 $+$ 变为 $-$，故 $(0, 2)$ 为局部极大值；在 $x = 2$ 处由 $-$ 变为 $+$，故 $(2, -2)$ 为局部极小值。两者之间 $f' &lt; 0$，曲线下降。</span></figcaption>
   </figure>
 
   <div class="concept-box orange">
     <strong style="color: var(--orange);"><span data-lang="en">Horizontal point of inflection: the canonical example</span><span data-lang="zh">水平拐点：经典反例</span></strong>
     <span data-lang="en">$f(x) = x^{3}$ has $f'(x) = 3x^{2}$, which is zero at $x = 0$. But $f' \ge 0$ everywhere, so the sign doesn't change. So $x = 0$ is a <em>stationary</em> point but not a maximum or minimum; the tangent is horizontal and the curve flexes through. This is the prototype "horizontal point of inflection." Always check whether $f'$ changes sign; don't classify by "$f' = 0$" alone.</span><span data-lang="zh">$f(x) = x^{3}$ 的 $f'(x) = 3x^{2}$ 在 $x = 0$ 处为零。但 $f' \ge 0$ 处处成立，符号未变。故 $x = 0$ 是<em>稳定点</em>但既非极大也非极小；切线水平、曲线穿过。这是"水平拐点"的标本。务必检查 $f'$ 是否变号，不要仅凭"$f' = 0$"下结论。</span>
+  </div>
+
+  <h3><span data-lang="en">Why the sign of the gradient decides the direction</span><span data-lang="zh">为何斜率的符号决定增减</span></h3>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Why it works: a positive gradient means increasing</span><span data-lang="zh">原理：为何正斜率意味着递增</span></div>
+    <p data-lang="en"><strong>The set-up.</strong> Take two points $x_{1} &lt; x_{2}$ in an interval where $f'(x) &gt; 0$. The secant from $(x_{1}, f(x_{1}))$ to $(x_{2}, f(x_{2}))$ has gradient $\dfrac{f(x_{2}) - f(x_{1})}{x_{2} - x_{1}}$, and its denominator is positive.</p>
+    <p data-lang="zh"><strong>设定。</strong>在 $f'(x) &gt; 0$ 的区间内取两点 $x_{1} &lt; x_{2}$。从 $(x_{1}, f(x_{1}))$ 到 $(x_{2}, f(x_{2}))$ 的割线斜率为 $\dfrac{f(x_{2}) - f(x_{1})}{x_{2} - x_{1}}$，其分母为正。</p>
+    <p data-lang="en"><strong>The informal argument.</strong> Every tangent between the two points slopes upward. A curve that is climbing at every point cannot end level with, or lower than, where it started: for that it would need a level or falling stretch, where $f'(x) \le 0$. So $f(x_{2}) &gt; f(x_{1})$, which is what increasing means.</p>
+    <p data-lang="zh"><strong>非正式论证。</strong>两点之间每条切线都向上倾斜。一条在每一点都在上升的曲线，终点不可能与起点持平或更低：要做到这一点，它需要一段持平或下降的部分，而那里 $f'(x) \le 0$。所以 $f(x_{2}) &gt; f(x_{1})$，这正是递增的含义。</p>
+    <p data-lang="en">Made precise, this argument is the mean value theorem: somewhere between $x_{1}$ and $x_{2}$ there is a tangent parallel to the secant.</p>
+    <p data-lang="zh">把这个论证严格化，就是中值定理（<code>mean value theorem</code>）：在 $x_{1}$ 与 $x_{2}$ 之间某处，存在一条与割线平行的切线。</p>
+    <p data-lang="en"><strong>A check by algebra.</strong> For $f(x) = x^{3} + x$ the secant gradient is $\dfrac{x_{2}^{3} - x_{1}^{3}}{x_{2} - x_{1}} + 1 = x_{1}^{2} + x_{1}x_{2} + x_{2}^{2} + 1$.</p>
+    <p data-lang="zh"><strong>代数验证。</strong>对 $f(x) = x^{3} + x$，割线斜率为 $\dfrac{x_{2}^{3} - x_{1}^{3}}{x_{2} - x_{1}} + 1 = x_{1}^{2} + x_{1}x_{2} + x_{2}^{2} + 1$。</p>
+    $$ x_{1}^{2} + x_{1}x_{2} + x_{2}^{2} \;=\; \left(x_{1} + \tfrac{1}{2}x_{2}\right)^{2} + \tfrac{3}{4}x_{2}^{2} \;\ge\; 0, $$
+    <p data-lang="en">so every secant gradient is at least $1$ and $f$ is increasing, as $f'(x) = 3x^{2} + 1 &gt; 0$ predicts.</p>
+    <p data-lang="zh">所以每条割线的斜率都至少为 $1$，$f$ 递增，与 $f'(x) = 3x^{2} + 1 &gt; 0$ 的预测一致。</p>
+    <p data-lang="en"><strong>One direction only.</strong> The test is sufficient, not necessary: $f(x) = x^{3}$ is increasing everywhere, yet $f'(0) = 0$.</p>
+    <p data-lang="zh"><strong>只有一个方向。</strong>这个判别法是充分条件，不是必要条件：$f(x) = x^{3}$ 处处递增，但 $f'(0) = 0$。</p>
   </div>
 
   <div class="quiz" data-answer="1">
@@ -1242,30 +1344,44 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="zh"><strong>第 2 步：稳定点。</strong>由于 $x^{2} &gt; 0$ 恒成立（且 $x \neq 0$），$f'(x) = 0$ 仅当分子为零：$x = \pm 2$。</p>
     <p data-lang="en"><strong>Step 3. Sign chart.</strong> The denominator $x^2$ is always positive, so the sign of $f'$ matches the sign of $x^2 - 4$: positive outside $[-2,2]$, negative inside (excluding $x=0$, which is not in the domain).</p>
     <p data-lang="zh"><strong>第 3 步：符号表。</strong>分母 $x^2$ 恒正，故 $f'$ 的符号与 $x^2-4$ 一致：在 $[-2,2]$ 之外为正，之内为负（$x=0$ 不在定义域内）。</p>
-    <p data-lang="en"><strong>Step 4. Classify.</strong> At $x = -2$: $f'$ goes $+ \to -$, <strong>local max</strong> at $(-2, -4)$. At $x = 2$: $f'$ goes $- \to +$, <strong>local min</strong> at $(2, 4)$. Note that $x=0$ is <em>not</em> a stationary point: it is not in the domain, so neither $f$ nor $f'$ is defined there. It still splits the intervals, so $f$ is increasing for $x &lt; -2$ and for $x &gt; 2$, and decreasing for $-2 &lt; x &lt; 0$ and for $0 &lt; x &lt; 2$.</p>
-    <p data-lang="zh"><strong>第 4 步：分类。</strong>$x = -2$ 处：$f'$ 由 $+ \to -$，<strong>局部极大值</strong>在 $(-2, -4)$。$x = 2$ 处：$f'$ 由 $- \to +$，<strong>局部极小值</strong>在 $(2, 4)$。注意 $x=0$ <em>不是</em>稳定点：它不在定义域内，$f$ 与 $f'$ 在该处都无定义。但它仍把区间分开，故 $f$ 在 $x &lt; -2$ 与 $x &gt; 2$ 上递增，在 $-2 &lt; x &lt; 0$ 与 $0 &lt; x &lt; 2$ 上递减。</p>
+    <p data-lang="en"><strong>Step 4. Classify.</strong> At $x = -2$: $f'$ goes $+ \to -$, <strong>local max</strong> at $(-2, -4)$. At $x = 2$: $f'$ goes $- \to +$, <strong>local min</strong> at $(2, 4)$.</p>
+    <p data-lang="zh"><strong>第 4 步：分类。</strong>$x = -2$ 处：$f'$ 由 $+ \to -$，<strong>局部极大值</strong>在 $(-2, -4)$。$x = 2$ 处：$f'$ 由 $- \to +$，<strong>局部极小值</strong>在 $(2, 4)$。</p>
+    <p data-lang="en">Note that $x=0$ is <em>not</em> a stationary point: it is not in the domain, so neither $f$ nor $f'$ is defined there. It still splits the intervals, so $f$ is increasing for $x &lt; -2$ and for $x &gt; 2$, and decreasing for $-2 &lt; x &lt; 0$ and for $0 &lt; x &lt; 2$.</p>
+    <p data-lang="zh">注意 $x=0$ <em>不是</em>稳定点：它不在定义域内，$f$ 与 $f'$ 在该处都无定义。但它仍把区间分开，故 $f$ 在 $x &lt; -2$ 与 $x &gt; 2$ 上递增，在 $-2 &lt; x &lt; 0$ 与 $0 &lt; x &lt; 2$ 上递减。</p>
   </div>
   </details>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">"Classify" needs a reason, not just a label. Show the sign of $f'$ on each side of every stationary point, either as a sign diagram or as test values (for E1.4: $f'(-1) = 9 &gt; 0$, $f'(1) = -3 &lt; 0$, $f'(3) = 9 &gt; 0$), then name the type and give the point as coordinates $(x, y)$, not only the $x$-value. A squared factor such as $(x - 1)^{2}$ in $f'$ does not change sign, so check it before assuming a maximum or minimum. For "increasing" intervals, list separate intervals separately and leave out any $x$-value outside the domain.</p>
-    <p data-lang="zh">"分类"（<code>classify</code>）需要理由，而不只是名称。写出每个稳定点两侧 $f'$ 的符号，可以用符号图，也可以用试验值（例题 E1.4：$f'(-1) = 9 &gt; 0$，$f'(1) = -3 &lt; 0$，$f'(3) = 9 &gt; 0$），再说明类型，并以坐标 $(x, y)$ 给出该点，而不只写 $x$ 值。$f'$ 中的平方因子如 $(x - 1)^{2}$ 不变号，判断极大或极小之前先检查它。写递增区间时，不同的区间分开写，定义域之外的 $x$ 值不要包含在内。</p>
+    <p data-lang="en">"Classify" needs a reason, not just a label. Show the sign of $f'$ on each side of every stationary point, either as a sign diagram or as test values (for E1.4: $f'(-1) = 9 &gt; 0$, $f'(1) = -3 &lt; 0$, $f'(3) = 9 &gt; 0$), then name the type and give the point as coordinates $(x, y)$, not only the $x$-value.</p>
+    <p data-lang="zh">"分类"（<code>classify</code>）需要理由，而不只是名称。写出每个稳定点两侧 $f'$ 的符号，可以用符号图，也可以用试验值（例题 E1.4：$f'(-1) = 9 &gt; 0$，$f'(1) = -3 &lt; 0$，$f'(3) = 9 &gt; 0$），再说明类型，并以坐标 $(x, y)$ 给出该点，而不只写 $x$ 值。</p>
+    <p data-lang="en">A squared factor such as $(x - 1)^{2}$ in $f'$ does not change sign, so check it before assuming a maximum or minimum.</p>
+    <p data-lang="zh">$f'$ 中的平方因子如 $(x - 1)^{2}$ 不变号，判断极大或极小之前先检查它。</p>
+    <p data-lang="en">For "increasing" intervals, list separate intervals separately and leave out any $x$-value outside the domain.</p>
+    <p data-lang="zh">写递增区间时，不同的区间分开写，定义域之外的 $x$ 值不要包含在内。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
+      <summary><span data-lang="en">State what $f'(x) &gt; 0$ on an interval tells you about $f$ there, and what $f'(x) &lt; 0$ tells you.</span><span data-lang="zh">写出区间上 $f'(x) &gt; 0$ 说明 $f$ 在该区间的什么性质，以及 $f'(x) &lt; 0$ 说明什么。</span></summary>
+      <div class="sg-a"><p data-lang="en">$f'(x) &gt; 0$ on an interval means $f$ is increasing on that interval: every tangent there slopes upward. $f'(x) &lt; 0$ on an interval means $f$ is decreasing there.</p><p data-lang="zh">区间上 $f'(x) &gt; 0$ 表示 $f$ 在该区间递增：那里每条切线都向上倾斜。区间上 $f'(x) &lt; 0$ 表示 $f$ 在该区间递减。</p></div>
+    </details>
+    <details class="sg-q">
       <summary><span data-lang="en">Show that $f(x) = x^{3} + x$ has no stationary points and is increasing for all $x$.</span><span data-lang="zh">证明 $f(x) = x^{3} + x$ 没有稳定点，且对所有 $x$ 递增。</span></summary>
       <div class="sg-a"><p data-lang="en">$f'(x) = 3x^{2} + 1$. Since $3x^{2} \ge 0$, $f'(x) \ge 1 &gt; 0$ for every $x$. So $f'(x) = 0$ has no solution (no stationary points), and $f$ is increasing everywhere.</p><p data-lang="zh">$f'(x) = 3x^{2} + 1$。由于 $3x^{2} \ge 0$，对每个 $x$ 都有 $f'(x) \ge 1 &gt; 0$。故 $f'(x) = 0$ 无解（没有稳定点），且 $f$ 处处递增。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">For $f(x) = x^{3} - 12x$, find the intervals on which $f$ is increasing and decreasing, and classify the stationary points.</span><span data-lang="zh">对 $f(x) = x^{3} - 12x$，求 $f$ 的递增与递减区间，并对稳定点分类。</span></summary>
+      <summary><span data-lang="en">For $f(x) = x^{3} - 12x$, construct a sign diagram for $f'$, find the intervals on which $f$ is increasing and decreasing, and classify the stationary points.</span><span data-lang="zh">对 $f(x) = x^{3} - 12x$，作出 $f'$ 的符号图，求 $f$ 的递增与递减区间，并对稳定点分类。</span></summary>
       <div class="sg-a"><p data-lang="en">$f'(x) = 3x^{2} - 12 = 3(x - 2)(x + 2)$, zero at $x = \pm 2$. Signs: $+$ for $x &lt; -2$, $-$ for $-2 &lt; x &lt; 2$, $+$ for $x &gt; 2$. So $f$ is increasing for $x &lt; -2$ and for $x &gt; 2$, decreasing for $-2 &lt; x &lt; 2$. $f(-2) = -8 + 24 = 16$: local maximum $(-2, 16)$. $f(2) = 8 - 24 = -16$: local minimum $(2, -16)$.</p><p data-lang="zh">$f'(x) = 3x^{2} - 12 = 3(x - 2)(x + 2)$，在 $x = \pm 2$ 处为零。符号：$x &lt; -2$ 时 $+$，$-2 &lt; x &lt; 2$ 时 $-$，$x &gt; 2$ 时 $+$。故 $f$ 在 $x &lt; -2$ 与 $x &gt; 2$ 上递增，在 $-2 &lt; x &lt; 2$ 上递减。$f(-2) = -8 + 24 = 16$：局部极大值 $(-2, 16)$。$f(2) = 8 - 24 = -16$：局部极小值 $(2, -16)$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">Find and classify the stationary point of $f(x) = (x - 1)^{3} + 2$. Is it a turning point?</span><span data-lang="zh">求 $f(x) = (x - 1)^{3} + 2$ 的稳定点并分类。它是转折点吗？</span></summary>
+      <summary><span data-lang="en">Find and classify the stationary point of $f(x) = (x - 1)^{3} + 2$. Is it a turning point? Explain.</span><span data-lang="zh">求 $f(x) = (x - 1)^{3} + 2$ 的稳定点并分类。它是转折点吗？说明理由。</span></summary>
       <div class="sg-a"><p data-lang="en">$f'(x) = 3(x - 1)^{2}$, which is $0$ only at $x = 1$, and $f(1) = 2$. On both sides $f'(x) &gt; 0$, so the sign does not change: $(1, 2)$ is a stationary point of inflection, not a local maximum or minimum. It is not a turning point, because $f$ is increasing on both sides of it.</p><p data-lang="zh">$f'(x) = 3(x - 1)^{2}$，仅在 $x = 1$ 处为 $0$，且 $f(1) = 2$。两侧都有 $f'(x) &gt; 0$，符号不变：$(1, 2)$ 是水平拐点，不是局部极大值或极小值。它不是转折点，因为 $f$ 在其两侧都递增。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Determine the intervals on which $f(x) = x + \dfrac{9}{x}$ ($x \ne 0$) is increasing and decreasing.</span><span data-lang="zh">确定 $f(x) = x + \dfrac{9}{x}$（$x \ne 0$）的递增与递减区间。</span></summary>
+      <div class="sg-a"><p data-lang="en">$f'(x) = 1 - \dfrac{9}{x^{2}} = \dfrac{x^{2} - 9}{x^{2}}$, zero at $x = \pm 3$. The denominator $x^{2}$ is positive, so $f'$ has the sign of $x^{2} - 9$.</p><p data-lang="zh">$f'(x) = 1 - \dfrac{9}{x^{2}} = \dfrac{x^{2} - 9}{x^{2}}$，在 $x = \pm 3$ 处为零。分母 $x^{2}$ 为正，故 $f'$ 与 $x^{2} - 9$ 同号。</p><p data-lang="en">So $f$ is increasing for $x &lt; -3$ and for $x &gt; 3$, and decreasing for $-3 &lt; x &lt; 0$ and for $0 &lt; x &lt; 3$. The value $x = 0$ is not in the domain, so the two decreasing intervals stay separate. The stationary points are a local maximum $(-3, -6)$ and a local minimum $(3, 6)$.</p><p data-lang="zh">所以 $f$ 在 $x &lt; -3$ 与 $x &gt; 3$ 上递增，在 $-3 &lt; x &lt; 0$ 与 $0 &lt; x &lt; 3$ 上递减。$x = 0$ 不在定义域内，所以两个递减区间要分开写。稳定点为局部极大值 $(-3, -6)$ 与局部极小值 $(3, 6)$。</p></div>
     </details>
   </div>
 </section>
@@ -1356,16 +1472,18 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: why differentiable implies continuous</span><span data-lang="zh">▸ 深入：为何可导蕴含连续</span></summary>
-    <div class="detail-body">
+  <h3><span data-lang="en">Why differentiable implies continuous</span><span data-lang="zh">为何可导蕴含连续</span></h3>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: differentiable implies continuous</span><span data-lang="zh">第一性原理：可导蕴含连续</span></div>
       <p data-lang="en">If $f'(a)$ exists, then</p>
       <p data-lang="zh">若 $f'(a)$ 存在，则</p>
       $$ \lim_{x \to a} \bigl[f(x) - f(a)\bigr] \;=\; \lim_{x \to a} \frac{f(x) - f(a)}{x - a} \cdot (x - a) \;=\; f'(a) \cdot 0 \;=\; 0. $$
       <p data-lang="en">So $\lim_{x \to a} f(x) = f(a)$, exactly the definition of continuity at $a$. The converse fails because the difference quotient can have left/right limits that disagree even when $f(x) \to f(a)$.</p>
       <p data-lang="zh">即 $\lim_{x \to a} f(x) = f(a)$，这正是连续性在 $a$ 处的定义。反向不成立：差商的左右极限可以不相等，即使 $f(x) \to f(a)$。</p>
-    </div>
-  </details>
+      <p data-lang="en"><strong>The counterexample $|x|$.</strong> At $x = 0$, $|x| \to 0 = f(0)$ from both sides, so $|x|$ is continuous there. But the difference quotient $\dfrac{|0 + h| - |0|}{h} = \dfrac{|h|}{h}$ equals $1$ for every $h &gt; 0$ and $-1$ for every $h &lt; 0$. It has no limit as $h \to 0$, so $|x|$ is not differentiable at $0$ (Worked Example E1.5).</p>
+      <p data-lang="zh"><strong>反例 $|x|$。</strong>在 $x = 0$ 处，两侧都有 $|x| \to 0 = f(0)$，所以 $|x|$ 在该处连续。但差商 $\dfrac{|0 + h| - |0|}{h} = \dfrac{|h|}{h}$ 对每个 $h &gt; 0$ 等于 $1$，对每个 $h &lt; 0$ 等于 $-1$。$h \to 0$ 时它没有极限，所以 $|x|$ 在 $0$ 处不可导（例题 E1.5）。</p>
+  </div>
 
   <div class="quiz" data-answer="2">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Which statement is <strong>true</strong>?</span><span data-lang="zh">下列哪个说法<strong>正确</strong>？</span></div><div class="quiz-number">E1.5 · Q1</div></div>
@@ -1382,14 +1500,26 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">For a piecewise function, test continuity before differentiability: matching the derivative formulas of the two pieces at the join proves nothing if the pieces do not meet. Write both one-sided limits and $f(a)$, then both one-sided derivatives, and end with a sentence that answers the question ("so $f$ is continuous but not differentiable at $x = 1$"). When asked to show non-differentiability, one pair of unequal one-sided derivatives (or an infinite one) is enough; a sketch alone is not a proof.</p>
-    <p data-lang="zh">对分段函数，先检验连续，再检验可导：如果两段在衔接点不相接，令两段导数公式相等也证明不了什么。写出两个单侧极限与 $f(a)$，再写出两个单侧导数，最后用一句话回答问题（"所以 $f$ 在 $x = 1$ 处连续但不可导"）。要证明不可导时，给出一对不相等（或为无穷）的单侧导数即可；只画草图不算证明。</p>
+    <p data-lang="en">For a piecewise function, test continuity before differentiability: matching the derivative formulas of the two pieces at the join proves nothing if the pieces do not meet.</p>
+    <p data-lang="zh">对分段函数，先检验连续，再检验可导：如果两段在衔接点不相接，令两段导数公式相等也证明不了什么。</p>
+    <p data-lang="en">Write both one-sided limits and $f(a)$, then both one-sided derivatives, and end with a sentence that answers the question ("so $f$ is continuous but not differentiable at $x = 1$").</p>
+    <p data-lang="zh">写出两个单侧极限与 $f(a)$，再写出两个单侧导数，最后用一句话回答问题（"所以 $f$ 在 $x = 1$ 处连续但不可导"）。</p>
+    <p data-lang="en">When asked to show non-differentiability, one pair of unequal one-sided derivatives (or an infinite one) is enough; a sketch alone is not a proof.</p>
+    <p data-lang="zh">要证明不可导时，给出一对不相等（或为无穷）的单侧导数即可；只画草图不算证明。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
-      <summary><span data-lang="en">Is $f(x) = |x - 3|$ continuous at $x = 3$? Is it differentiable there?</span><span data-lang="zh">$f(x) = |x - 3|$ 在 $x = 3$ 处连续吗？可导吗？</span></summary>
+      <summary><span data-lang="en">State the conditions for $f$ to be continuous at $x = a$, and the condition for $f$ to be differentiable at $x = a$.</span><span data-lang="zh">写出 $f$ 在 $x = a$ 处连续的条件，以及 $f$ 在 $x = a$ 处可导的条件。</span></summary>
+      <div class="sg-a"><p data-lang="en">Continuous at $x = a$: $f(a)$ is defined, $\lim_{x \to a} f(x)$ exists, and the two are equal. Differentiable at $x = a$: $\lim_{h \to 0} \dfrac{f(a + h) - f(a)}{h}$ exists as a finite number, so the left and right derivatives are equal and finite.</p><p data-lang="zh">在 $x = a$ 处连续：$f(a)$ 有定义，$\lim_{x \to a} f(x)$ 存在，且两者相等。在 $x = a$ 处可导：$\lim_{h \to 0} \dfrac{f(a + h) - f(a)}{h}$ 存在且有限，即左右导数相等且有限。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why a function that is differentiable at $x = a$ must be continuous at $x = a$.</span><span data-lang="zh">解释为何在 $x = a$ 处可导的函数必在 $x = a$ 处连续。</span></summary>
+      <div class="sg-a"><p data-lang="en">For $x \ne a$, $f(x) - f(a) = \dfrac{f(x) - f(a)}{x - a} \cdot (x - a)$. As $x \to a$ the first factor tends to the finite number $f'(a)$ and the second tends to $0$, so $f(x) - f(a) \to f'(a) \cdot 0 = 0$. That is $\lim_{x \to a} f(x) = f(a)$, the definition of continuity at $a$.</p><p data-lang="zh">当 $x \ne a$ 时，$f(x) - f(a) = \dfrac{f(x) - f(a)}{x - a} \cdot (x - a)$。$x \to a$ 时第一个因子趋于有限数 $f'(a)$，第二个因子趋于 $0$，所以 $f(x) - f(a) \to f'(a) \cdot 0 = 0$。即 $\lim_{x \to a} f(x) = f(a)$，这正是在 $a$ 处连续的定义。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Is $f(x) = |x - 3|$ continuous at $x = 3$? Is it differentiable there? Identify the type of point at $x = 3$.</span><span data-lang="zh">$f(x) = |x - 3|$ 在 $x = 3$ 处连续吗？可导吗？识别 $x = 3$ 处点的类型。</span></summary>
       <div class="sg-a"><p data-lang="en">Continuous: both one-sided limits are $0$ and $f(3) = 0$. Not differentiable: for $h &gt; 0$ the difference quotient is $\frac{|h|}{h} = 1$, for $h &lt; 0$ it is $-1$. The one-sided derivatives $1$ and $-1$ differ, so the graph has a corner at $(3, 0)$.</p><p data-lang="zh">连续：两个单侧极限都是 $0$，且 $f(3) = 0$。不可导：$h &gt; 0$ 时差商为 $\frac{|h|}{h} = 1$，$h &lt; 0$ 时为 $-1$。单侧导数 $1$ 与 $-1$ 不相等，图像在 $(3, 0)$ 处有角点。</p></div>
     </details>
     <details class="sg-q">
@@ -1397,8 +1527,16 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="sg-a"><p data-lang="en">Continuity: left limit $2(2) + 1 = 5$ and $g(2) = 4 + c$, so $c = 1$. Then the left derivative is $2$ and the right derivative is $2x = 4$ at $x = 2$. Since $2 \ne 4$, $g$ is continuous but not differentiable at $x = 2$.</p><p data-lang="zh">连续：左极限为 $2(2) + 1 = 5$，$g(2) = 4 + c$，故 $c = 1$。此时左导数为 $2$，右导数在 $x = 2$ 处为 $2x = 4$。由于 $2 \ne 4$，$g$ 在 $x = 2$ 处连续但不可导。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">True or false: "if $f$ is continuous at $a$, then $f'(a)$ exists." Justify with an example.</span><span data-lang="zh">判断真假："若 $f$ 在 $a$ 处连续，则 $f'(a)$ 存在。"举例说明。</span></summary>
+      <summary><span data-lang="en">True or false: "if $f$ is continuous at $a$, then $f'(a)$ exists." Justify with the example $f(x) = \sqrt[3]{x}$ at $a = 0$, and identify the type of point there.</span><span data-lang="zh">判断真假："若 $f$ 在 $a$ 处连续，则 $f'(a)$ 存在。"用 $f(x) = \sqrt[3]{x}$ 在 $a = 0$ 处的例子说明理由，并识别该点的类型。</span></summary>
       <div class="sg-a"><p data-lang="en">False. $f(x) = \sqrt[3]{x}$ is continuous at $0$, but its difference quotient at $0$ is $\frac{h^{1/3}}{h} = h^{-2/3}$, which tends to $+\infty$ as $h \to 0$, so $f'(0)$ does not exist (a vertical tangent). Only the reverse implication is true: differentiable at $a$ implies continuous at $a$.</p><p data-lang="zh">假。$f(x) = \sqrt[3]{x}$ 在 $0$ 处连续，但其在 $0$ 处的差商为 $\frac{h^{1/3}}{h} = h^{-2/3}$，$h \to 0$ 时趋于 $+\infty$，故 $f'(0)$ 不存在（垂直切线）。只有反向蕴含成立：在 $a$ 处可导蕴含在 $a$ 处连续。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Identify the type of point on $y = x^{2/3}$ at $x = 0$ by finding the one-sided limits of its difference quotient.</span><span data-lang="zh">求 $y = x^{2/3}$ 在 $x = 0$ 处差商的单侧极限，并据此识别该点的类型。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\dfrac{f(0 + h) - f(0)}{h} = \dfrac{h^{2/3}}{h} = h^{-1/3}$. As $h \to 0^{+}$ it tends to $+\infty$; as $h \to 0^{-}$ it tends to $-\infty$. The function is continuous at $0$, since $x^{2/3} \to 0 = f(0)$. The slopes go to $+\infty$ on one side and $-\infty$ on the other, so the point is a cusp, and $f$ is not differentiable at $0$.</p><p data-lang="zh">$\dfrac{f(0 + h) - f(0)}{h} = \dfrac{h^{2/3}}{h} = h^{-1/3}$。$h \to 0^{+}$ 时趋于 $+\infty$；$h \to 0^{-}$ 时趋于 $-\infty$。函数在 $0$ 处连续，因为 $x^{2/3} \to 0 = f(0)$。斜率在一侧趋于 $+\infty$、在另一侧趋于 $-\infty$，所以该点是尖点（<code>cusp</code>），$f$ 在 $0$ 处不可导。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">$f(x) = x^{3}$ for $x \le 1$ and $f(x) = px + q$ for $x &gt; 1$. Determine $p$ and $q$ so that $f$ is differentiable at $x = 1$.</span><span data-lang="zh">$x \le 1$ 时 $f(x) = x^{3}$，$x &gt; 1$ 时 $f(x) = px + q$。确定 $p$ 与 $q$，使 $f$ 在 $x = 1$ 处可导。</span></summary>
+      <div class="sg-a"><p data-lang="en">Continuity first: $f(1) = 1$ and the right-hand limit is $p + q$, so $p + q = 1$. Left derivative: $\lim_{h \to 0^{-}} \dfrac{(1 + h)^{3} - 1}{h} = \lim_{h \to 0^{-}} (3 + 3h + h^{2}) = 3$.</p><p data-lang="zh">先保证连续：$f(1) = 1$，右极限为 $p + q$，故 $p + q = 1$。左导数：$\lim_{h \to 0^{-}} \dfrac{(1 + h)^{3} - 1}{h} = \lim_{h \to 0^{-}} (3 + 3h + h^{2}) = 3$。</p><p data-lang="en">Right derivative: with $p + q = 1$, $\dfrac{p(1 + h) + q - 1}{h} = \dfrac{ph}{h} = p$. So $p = 3$ and $q = 1 - 3 = -2$. The line $y = 3x - 2$ is the tangent to $y = x^{3}$ at $(1, 1)$.</p><p data-lang="zh">右导数：由 $p + q = 1$，$\dfrac{p(1 + h) + q - 1}{h} = \dfrac{ph}{h} = p$。故 $p = 3$，$q = 1 - 3 = -2$。直线 $y = 3x - 2$ 正是 $y = x^{3}$ 在 $(1, 1)$ 处的切线。</p></div>
     </details>
   </div>
 </section>
@@ -1476,11 +1614,11 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="zh"><strong>分类 $x = 0$。</strong>$f''(0) = 0$，检验不确定。退回一阶导符号表。$f'(x) = 4x^{2}(x - 3)$：$4x^{2} \ge 0$ 恒成立；$(x - 3) &lt; 0$ 当 $x &lt; 3$。故 $x \le 3$ 时 $f'(x) \le 0$，符号在 $x = 0$ 处不变。$(0, 0)$ 是<strong>水平拐点</strong>：稳定，但不是极值。</p>
     <p data-lang="en"><strong>Inflection points.</strong> $f''(x) = 0 \Rightarrow x = 0$ or $x = 2$. Check sign change:</p>
     <p data-lang="zh"><strong>拐点。</strong>$f''(x) = 0 \Rightarrow x = 0$ 或 $x = 2$。检查变号：</p>
-    <table>
-      <tr><th><span data-lang="en">Interval</span><span data-lang="zh">区间</span></th><th>$x &lt; 0$</th><th>$0 &lt; x &lt; 2$</th><th>$x &gt; 2$</th></tr>
+    <div class="table-wrap"><table>
+      <tr><th scope="row"><span data-lang="en">Interval</span><span data-lang="zh">区间</span></th><td>$x &lt; 0$</td><td>$0 &lt; x &lt; 2$</td><td>$x &gt; 2$</td></tr>
       <tr><td>$f''(x)$</td><td>$+$</td><td>$-$</td><td>$+$</td></tr>
-      <tr><td><span data-lang="en">Concavity</span><span data-lang="zh">凹凸性</span></td><td><span data-lang="en">up</span><span data-lang="zh">凹上</span></td><td><span data-lang="en">down</span><span data-lang="zh">凹下</span></td><td><span data-lang="en">up</span><span data-lang="zh">凹上</span></td></tr>
-    </table>
+      <tr><th scope="row"><span data-lang="en">Concavity</span><span data-lang="zh">凹凸性</span></th><td><span data-lang="en">up</span><span data-lang="zh">凹上</span></td><td><span data-lang="en">down</span><span data-lang="zh">凹下</span></td><td><span data-lang="en">up</span><span data-lang="zh">凹上</span></td></tr>
+    </table></div>
     <p data-lang="en">$f''$ changes sign at both $x = 0$ and $x = 2$. Inflections at $(0, 0)$ and $(2, f(2)) = (2, 16 - 32) = (2, -16)$. Note that $(0, 0)$ is <em>both</em> a horizontal inflection point and a stationary point; these aren't exclusive.</p>
     <p data-lang="zh">$f''$ 在 $x = 0$ 与 $x = 2$ 处都变号。拐点为 $(0, 0)$ 与 $(2, f(2)) = (2, 16 - 32) = (2, -16)$。注意 $(0, 0)$ <em>同时</em>是水平拐点与稳定点，二者不互斥。</p>
   </div>
@@ -1504,13 +1642,88 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: why $f''(a) = 0$ is necessary for an inflection (when $f''$ exists)</span><span data-lang="zh">▸ 深入：为何拐点处必有 $f''(a) = 0$（当 $f''$ 存在时）</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">A point of inflection is where $f''$ <em>changes sign</em>. If $f''$ is continuous (true for most IB functions you'll meet), the intermediate value theorem forces $f''(a) = 0$ at the crossing point. The converse fails: $f''(a) = 0$ without sign change gives a "flat" zero of $f''$ that's not an inflection (e.g. $f(x) = x^{4}$ at $x = 0$). So a complete answer verifies the <strong>sign change</strong>, not just the solution of $f''(x) = 0$.</p>
-      <p data-lang="zh">拐点是 $f''$ <em>变号</em>之处。若 $f''$ 连续（IB 出现的多数函数都满足），由介值定理（<code>IVT</code>），过零处必有 $f''(a) = 0$。反向不成立：$f''(a) = 0$ 但符号未变，是 $f''$ 的"平稳零点"，并非拐点（如 $f(x) = x^{4}$ 在 $x = 0$）。所以完整的解答要验证<strong>变号</strong>，而不只是解出 $f''(x) = 0$。</p>
-    </div>
-  </details>
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 440 380" role="img" aria-label="Graph of f of x equals 2 x cubed plus 3 x squared minus 12 x plus 4 for x from minus 3.5 to 2.5. Local maximum at (minus 2, 24) and local minimum at (1, minus 3), each with a horizontal tangent. Point of inflection at (minus one half, 21 over 2), midway between them. Below the graph, sign rows: f prime is plus for x less than minus 2, minus between minus 2 and 1, plus for x greater than 1; f double prime is minus for x less than minus one half (concave down) and plus after it (concave up).">
+    <line class="ax" x1="44.0" y1="210.5" x2="418.0" y2="210.5"/>
+    <polyline class="ax" points="412.0,213.4 418.0,210.5 412.0,207.6"/>
+    <line class="ax" x1="257.5" y1="250.0" x2="257.5" y2="16.0"/>
+    <polyline class="ax" points="260.4,22.0 257.5,16.0 254.6,22.0"/>
+    <text class="lbl" x="420.0" y="214.5">x</text>
+    <text class="lbl" x="263.5" y="20.0">y</text>
+    <text class="mut" x="252.5" y="224.5" text-anchor="end">O</text>
+    <line class="ax thin" x1="74.5" y1="207.0" x2="74.5" y2="214.0"/>
+    <text class="mut" x="74.5" y="225.5" text-anchor="middle">−3</text>
+    <line class="ax thin" x1="135.5" y1="207.0" x2="135.5" y2="214.0"/>
+    <text class="mut" x="135.5" y="225.5" text-anchor="middle">−2</text>
+    <line class="ax thin" x1="196.5" y1="207.0" x2="196.5" y2="214.0"/>
+    <text class="mut" x="196.5" y="225.5" text-anchor="middle">−1</text>
+    <line class="ax thin" x1="318.5" y1="207.0" x2="318.5" y2="214.0"/>
+    <text class="mut" x="318.5" y="225.5" text-anchor="middle">1</text>
+    <line class="ax thin" x1="379.5" y1="207.0" x2="379.5" y2="214.0"/>
+    <text class="mut" x="379.5" y="225.5" text-anchor="middle">2</text>
+    <line class="ax thin" x1="254.0" y1="144.6" x2="261.0" y2="144.6"/>
+    <text class="mut" x="264.5" y="148.6" text-anchor="start">10</text>
+    <line class="ax thin" x1="254.0" y1="78.7" x2="261.0" y2="78.7"/>
+    <text class="mut" x="264.5" y="82.7" text-anchor="start">20</text>
+    <path class="c1" d="M 44.00,230.24 L 46.44,219.75 L 48.88,209.64 L 51.32,199.90 L 53.76,190.53 L 56.20,181.51 L 58.64,172.85 L 61.08,164.53 L 63.52,156.56 L 65.96,148.93 L 68.40,141.64 L 70.84,134.67 L 73.28,128.03 L 75.72,121.70 L 78.16,115.69 L 80.60,109.99 L 83.04,104.59 L 85.48,99.49 L 87.92,94.68 L 90.36,90.16 L 92.80,85.93 L 95.24,81.97 L 97.68,78.29 L 100.12,74.87 L 102.56,71.72 L 105.00,68.82 L 107.44,66.18 L 109.88,63.79 L 112.32,61.64 L 114.76,59.73 L 117.20,58.05 L 119.64,56.59 L 122.08,55.36 L 124.52,54.35 L 126.96,53.55 L 129.40,52.96 L 131.84,52.57 L 134.28,52.38 L 136.72,52.38 L 139.16,52.56 L 141.60,52.93 L 144.04,53.48 L 146.48,54.20 L 148.92,55.08 L 151.36,56.13 L 153.80,57.33 L 156.24,58.69 L 158.68,60.19 L 161.12,61.84 L 163.56,63.62 L 166.00,65.53 L 168.44,67.57 L 170.88,69.73 L 173.32,72.01 L 175.76,74.39 L 178.20,76.89 L 180.64,79.48 L 183.08,82.17 L 185.52,84.96 L 187.96,87.83 L 190.40,90.78 L 192.84,93.80 L 195.28,96.90 L 197.72,100.06 L 200.16,103.28 L 202.60,106.56 L 205.04,109.89 L 207.48,113.26 L 209.92,116.68 L 212.36,120.13 L 214.80,123.61 L 217.24,127.12 L 219.68,130.64 L 222.12,134.19 L 224.56,137.74 L 227.00,141.29 L 229.44,144.85 L 231.88,148.40 L 234.32,151.94 L 236.76,155.47 L 239.20,158.98 L 241.64,162.46 L 244.08,165.91 L 246.52,169.32 L 248.96,172.70 L 251.40,176.03 L 253.84,179.31 L 256.28,182.53 L 258.72,185.69 L 261.16,188.79 L 263.60,191.81 L 266.04,194.76 L 268.48,197.63 L 270.92,200.41 L 273.36,203.11 L 275.80,205.70 L 278.24,208.19 L 280.68,210.58 L 283.12,212.86 L 285.56,215.02 L 288.00,217.06 L 290.44,218.97 L 292.88,220.75 L 295.32,222.40 L 297.76,223.90 L 300.20,225.25 L 302.64,226.46 L 305.08,227.51 L 307.52,228.39 L 309.96,229.11 L 312.40,229.66 L 314.84,230.02 L 317.28,230.21 L 319.72,230.21 L 322.16,230.02 L 324.60,229.63 L 327.04,229.04 L 329.48,228.24 L 331.92,227.23 L 334.36,226.00 L 336.80,224.54 L 339.24,222.86 L 341.68,220.95 L 344.12,218.80 L 346.56,216.41 L 349.00,213.76 L 351.44,210.87 L 353.88,207.72 L 356.32,204.30 L 358.76,200.62 L 361.20,196.66 L 363.64,192.43 L 366.08,187.91 L 368.52,183.10 L 370.96,178.00 L 373.40,172.60 L 375.84,166.90 L 378.28,160.89 L 380.72,154.56 L 383.16,147.92 L 385.60,140.95 L 388.04,133.66 L 390.48,126.02 L 392.92,118.06 L 395.36,109.74 L 397.80,101.08 L 400.24,92.06 L 402.68,82.69 L 405.12,72.95 L 407.56,62.84 L 410.00,52.35"/>
+    <line class="c3 dash" x1="98.9" y1="52.4" x2="172.1" y2="52.4"/>
+    <line class="c3 dash" x1="281.9" y1="230.2" x2="355.1" y2="230.2"/>
+    <line class="c2 dash" x1="199.5" y1="101.3" x2="254.5" y2="181.3"/>
+    <circle class="dot" cx="135.5" cy="52.4" r="3.5"/>
+    <circle class="dot" cx="318.5" cy="230.2" r="3.5"/>
+    <circle class="dot" cx="227.0" cy="141.3" r="3.5"/>
+    <text class="c1t" data-lang="en" x="135.5" y="42.4" text-anchor="middle">local max (−2, 24)</text><text class="c1t" data-lang="zh" x="135.5" y="42.4" text-anchor="middle">局部极大值 (−2, 24)</text>
+    <text class="c1t" data-lang="en" x="328.5" y="246.2" text-anchor="start">local min</text><text class="c1t" data-lang="zh" x="328.5" y="246.2" text-anchor="start">局部极小值</text>
+    <text class="c1t" data-lang="en" x="328.5" y="262.2" text-anchor="start">(1, −3)</text><text class="c1t" data-lang="zh" x="328.5" y="262.2" text-anchor="start">(1, −3)</text>
+    <text class="c2t" data-lang="en" x="207.0" y="159.3" text-anchor="end">inflection (−0.5, 10.5)</text><text class="c2t" data-lang="zh" x="207.0" y="159.3" text-anchor="end">拐点 (−0.5, 10.5)</text>
+    <line class="ax" x1="76.0" y1="296.0" x2="410.0" y2="296.0"/>
+    <line class="ax" x1="76.0" y1="344.0" x2="410.0" y2="344.0"/>
+    <text class="lbl" x="70.0" y="300.0" text-anchor="end">f′(x)</text>
+    <text class="lbl" x="70.0" y="348.0" text-anchor="end">f″(x)</text>
+    <line class="ax dash thin" x1="135.5" y1="250.0" x2="135.5" y2="296.0"/>
+    <line class="ax dash thin" x1="318.5" y1="230.2" x2="318.5" y2="296.0"/>
+    <line class="ax dash thin" x1="227.0" y1="250.0" x2="227.0" y2="350.0"/>
+    <text class="mut" x="135.5" y="313.0" text-anchor="middle">−2</text>
+    <text class="mut" x="318.5" y="313.0" text-anchor="middle">1</text>
+    <text class="mut" x="227.0" y="361.0" text-anchor="middle">−0.5</text>
+    <text class="c3t" x="105.8" y="290.0" text-anchor="middle">+</text>
+    <text class="c4t" x="272.8" y="290.0" text-anchor="middle">−</text>
+    <text class="c3t" x="364.2" y="290.0" text-anchor="middle">+</text>
+    <text class="c4t" x="151.5" y="338.0" text-anchor="middle">−</text>
+    <text class="c3t" x="318.5" y="338.0" text-anchor="middle">+</text>
+    <text class="mut" data-lang="en" x="151.5" y="374.0" text-anchor="middle">concave down</text><text class="mut" data-lang="zh" x="151.5" y="374.0" text-anchor="middle">凹向下</text>
+    <text class="mut" data-lang="en" x="318.5" y="374.0" text-anchor="middle">concave up</text><text class="mut" data-lang="zh" x="318.5" y="374.0" text-anchor="middle">凹向上</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 3. The cubic of Worked Example E1.6b, $f(x) = 2x^{3} + 3x^{2} - 12x + 4$, with the sign rows of $f'(x) = 6(x + 2)(x - 1)$ and $f''(x) = 12x + 6$ underneath. The turning points $(-2, 24)$ (maximum) and $(1, -3)$ (minimum) have horizontal tangents, where $f'$ changes sign. The point of inflection $\left(-\frac{1}{2}, \frac{21}{2}\right)$ is where $f''$ changes from $-$ to $+$, so the curve switches from concave down to concave up. Its tangent (dashed) has gradient $f'(-\frac{1}{2}) = -\frac{27}{2}$, not $0$, so it is not a stationary point. The vertical scale is compressed.</span><span data-lang="zh">图 3. 例题 E1.6b 的三次函数 $f(x) = 2x^{3} + 3x^{2} - 12x + 4$，下方为 $f'(x) = 6(x + 2)(x - 1)$ 与 $f''(x) = 12x + 6$ 的符号行。转折点 $(-2, 24)$（极大）与 $(1, -3)$（极小）处切线水平，$f'$ 在这两处变号。拐点 $\left(-\frac{1}{2}, \frac{21}{2}\right)$ 处 $f''$ 由 $-$ 变为 $+$，曲线由凹向下变为凹向上。该点的切线（虚线）斜率为 $f'(-\frac{1}{2}) = -\frac{27}{2}$，不是 $0$，所以它不是稳定点。纵轴比例已压缩。</span></figcaption>
+  </figure>
+
+  <h3><span data-lang="en">What the first and second derivatives tell you</span><span data-lang="zh">一阶与二阶导数告诉你什么</span></h3>
+
+  <p data-lang="en">The table collects the tests of sections E1.4 and E1.6. Each test works in one direction only, so the last column gives the case it does not settle.</p>
+  <p data-lang="zh">下表汇总 E1.4 与 E1.6 节的判别法。每个判别法都只在一个方向上成立，所以最后一列给出它不能判定的情形。</p>
+  <div class="table-wrap"><table>
+    <tr><th><span data-lang="en">Condition</span><span data-lang="zh">条件</span></th><th><span data-lang="en">What it tells you</span><span data-lang="zh">说明什么</span></th><th><span data-lang="en">What it does not settle</span><span data-lang="zh">不能判定的情形</span></th></tr>
+    <tr><td>$f'(x) &gt; 0$ <span data-lang="en">on an interval</span><span data-lang="zh">（在区间上）</span></td><td><span data-lang="en">$f$ is increasing there</span><span data-lang="zh">$f$ 在该区间递增</span></td><td><span data-lang="en">$x^{3}$ is increasing, yet $f'(0) = 0$</span><span data-lang="zh">$x^{3}$ 递增，但 $f'(0) = 0$</span></td></tr>
+    <tr><td>$f'(x) &lt; 0$ <span data-lang="en">on an interval</span><span data-lang="zh">（在区间上）</span></td><td><span data-lang="en">$f$ is decreasing there</span><span data-lang="zh">$f$ 在该区间递减</span></td><td><span data-lang="en">$-x^{3}$ is decreasing, yet $f'(0) = 0$</span><span data-lang="zh">$-x^{3}$ 递减，但 $f'(0) = 0$</span></td></tr>
+    <tr><td>$f'(a) = 0$</td><td><span data-lang="en">stationary point: the tangent is horizontal</span><span data-lang="zh">稳定点：切线水平</span></td><td><span data-lang="en">maximum, minimum or stationary inflection: check the sign of $f'$ on each side</span><span data-lang="zh">极大、极小或水平拐点：检查两侧 $f'$ 的符号</span></td></tr>
+    <tr><td>$f''(x) &gt; 0$ <span data-lang="en">on an interval</span><span data-lang="zh">（在区间上）</span></td><td><span data-lang="en">concave up there</span><span data-lang="zh">在该区间凹向上</span></td><td><span data-lang="en">$x^{4}$ is concave up, yet $f''(0) = 0$</span><span data-lang="zh">$x^{4}$ 凹向上，但 $f''(0) = 0$</span></td></tr>
+    <tr><td>$f''(x) &lt; 0$ <span data-lang="en">on an interval</span><span data-lang="zh">（在区间上）</span></td><td><span data-lang="en">concave down there</span><span data-lang="zh">在该区间凹向下</span></td><td><span data-lang="en">$-x^{4}$ is concave down, yet $f''(0) = 0$</span><span data-lang="zh">$-x^{4}$ 凹向下，但 $f''(0) = 0$</span></td></tr>
+    <tr><td>$f''(a) = 0$</td><td><span data-lang="en">a candidate for a point of inflection</span><span data-lang="zh">拐点的候选点</span></td><td><span data-lang="en">$x^{4}$ at $0$: $f''$ does not change sign, so there is no inflection</span><span data-lang="zh">$x^{4}$ 在 $0$ 处：$f''$ 不变号，所以不是拐点</span></td></tr>
+  </table></div>
+
+  <h3><span data-lang="en">What a point of inflection needs</span><span data-lang="zh">拐点需要什么</span></h3>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Why it works: a sign change, not just a zero</span><span data-lang="zh">原理：要变号，而不只是等于零</span></div>
+    <p data-lang="en"><strong>The definition.</strong> A point of inflection is a point on the curve where the concavity changes: $f''$ is positive on one side and negative on the other.</p>
+    <p data-lang="zh"><strong>定义。</strong>拐点是曲线上凹凸性改变的点：$f''$ 在一侧为正，在另一侧为负。</p>
+    <p data-lang="en"><strong>Why the candidates solve $f''(x) = 0$.</strong> For the polynomials in this section, $f''$ is itself a polynomial, and its graph has no jumps or gaps. To go from negative to positive it must pass through $0$. So every point of inflection is among the solutions of $f''(x) = 0$.</p>
+    <p data-lang="zh"><strong>为何候选点满足 $f''(x) = 0$。</strong>对本节的多项式，$f''$ 本身也是多项式，它的图像没有跳跃或断开。要由负变正，就必须经过 $0$。所以每个拐点都在 $f''(x) = 0$ 的解之中。</p>
+    <p data-lang="en"><strong>Why $f''(a) = 0$ is not enough.</strong> Take $f(x) = x^{4}$, so $f''(x) = 12x^{2}$ and $f''(0) = 0$. But $f''(-0.1) = 0.12 &gt; 0$ and $f''(0.1) = 0.12 &gt; 0$. The curve is concave up on both sides of $0$, the concavity never changes, and $(0, 0)$ is not a point of inflection: it is a local minimum.</p>
+    <p data-lang="zh"><strong>为何只有 $f''(a) = 0$ 不够。</strong>取 $f(x) = x^{4}$，则 $f''(x) = 12x^{2}$，$f''(0) = 0$。但 $f''(-0.1) = 0.12 &gt; 0$，$f''(0.1) = 0.12 &gt; 0$。曲线在 $0$ 的两侧都凹向上，凹凸性从未改变，所以 $(0, 0)$ 不是拐点，而是局部极小值。</p>
+    <p data-lang="en"><strong>Compare $x^{3}$.</strong> For $f(x) = x^{3}$, $f''(x) = 6x$ gives $f''(-0.1) = -0.6 &lt; 0$ and $f''(0.1) = 0.6 &gt; 0$. The sign does change, so $(0, 0)$ is a point of inflection, and a stationary one because $f'(0) = 0$. A complete answer therefore shows the sign of $f''$ on each side.</p>
+    <p data-lang="zh"><strong>对比 $x^{3}$。</strong>对 $f(x) = x^{3}$，$f''(x) = 6x$ 给出 $f''(-0.1) = -0.6 &lt; 0$ 与 $f''(0.1) = 0.6 &gt; 0$。符号确实改变，所以 $(0, 0)$ 是拐点，而且因为 $f'(0) = 0$，它是水平拐点。因此完整的解答要写出 $f''$ 在两侧的符号。</p>
+  </div>
 
   <div class="quiz" data-answer="1">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">For $f(x) = x^{3} - 6x^{2} + 9x + 1$, the second-derivative test classifies the stationary point at $x = 1$ as:</span><span data-lang="zh">对 $f(x) = x^{3} - 6x^{2} + 9x + 1$，二阶导数检验把 $x = 1$ 处的稳定点分类为：</span></div><div class="quiz-number">E1.6 · Q1</div></div>
@@ -1527,12 +1740,20 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">For a point of inflection, two lines are needed: the solution of $f''(x) = 0$ and the evidence that $f''$ changes sign there (a sign table, or values of $f''$ on each side). For the second derivative test, state $f'(a) = 0$ and the sign of $f''(a)$ before naming the type. If $f''(a) = 0$, "inconclusive" is where the work starts, not the answer: switch to the sign of $f'$ on each side. Read "concave up" and "concave down" from $f''$, not from whether the function is increasing.</p>
-    <p data-lang="zh">求拐点需要两步：解出 $f''(x) = 0$，并给出 $f''$ 在该处变号的证据（符号表，或两侧的 $f''$ 值）。用二阶导数检验时，先写出 $f'(a) = 0$ 与 $f''(a)$ 的符号，再说明类型。若 $f''(a) = 0$，"无法判断"只是起点而不是答案：改看两侧 $f'$ 的符号。凹向上与凹向下要由 $f''$ 判断，而不是由函数是否递增判断。</p>
+    <p data-lang="en">For a point of inflection, two lines are needed: the solution of $f''(x) = 0$ and the evidence that $f''$ changes sign there (a sign table, or values of $f''$ on each side).</p>
+    <p data-lang="zh">求拐点需要两步：解出 $f''(x) = 0$，并给出 $f''$ 在该处变号的证据（符号表，或两侧的 $f''$ 值）。</p>
+    <p data-lang="en">For the second derivative test, state $f'(a) = 0$ and the sign of $f''(a)$ before naming the type.</p>
+    <p data-lang="zh">用二阶导数检验时，先写出 $f'(a) = 0$ 与 $f''(a)$ 的符号，再说明类型。</p>
+    <p data-lang="en">If $f''(a) = 0$, "inconclusive" is where the work starts, not the answer: switch to the sign of $f'$ on each side. Read "concave up" and "concave down" from $f''$, not from whether the function is increasing.</p>
+    <p data-lang="zh">若 $f''(a) = 0$，"无法判断"只是起点而不是答案：改看两侧 $f'$ 的符号。凹向上与凹向下要由 $f''$ 判断，而不是由函数是否递增判断。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">State what $f''(x) &gt; 0$ on an interval tells you about the graph there, and what $f''(x) &lt; 0$ tells you.</span><span data-lang="zh">写出区间上 $f''(x) &gt; 0$ 说明图像在该区间的什么性质，以及 $f''(x) &lt; 0$ 说明什么。</span></summary>
+      <div class="sg-a"><p data-lang="en">$f''(x) &gt; 0$ on an interval: the graph is concave up there, and the gradient $f'$ is increasing. $f''(x) &lt; 0$ on an interval: the graph is concave down there, and the gradient $f'$ is decreasing.</p><p data-lang="zh">区间上 $f''(x) &gt; 0$：图像在该区间凹向上，斜率 $f'$ 递增。区间上 $f''(x) &lt; 0$：图像在该区间凹向下，斜率 $f'$ 递减。</p></div>
+    </details>
     <details class="sg-q">
       <summary><span data-lang="en">Find the interval on which $f(x) = x^{3} - 3x^{2}$ is concave down, and its point of inflection.</span><span data-lang="zh">求 $f(x) = x^{3} - 3x^{2}$ 凹向下的区间及其拐点。</span></summary>
       <div class="sg-a"><p data-lang="en">$f''(x) = 6x - 6$, which is negative for $x &lt; 1$ (concave down) and positive for $x &gt; 1$. It changes sign at $x = 1$, and $f(1) = 1 - 3 = -2$, so the point of inflection is $(1, -2)$.</p><p data-lang="zh">$f''(x) = 6x - 6$，$x &lt; 1$ 时为负（凹向下），$x &gt; 1$ 时为正。它在 $x = 1$ 处变号，且 $f(1) = 1 - 3 = -2$，故拐点为 $(1, -2)$。</p></div>
@@ -1542,8 +1763,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="sg-a"><p data-lang="en">$f''(x) = 12x^{2} \ge 0$ for all $x$, positive on both sides of $0$. The concavity does not change (the graph is concave up on both sides), so $(0, 0)$ is not a point of inflection. It is a local minimum, since $f'(x) = 4x^{3}$ changes from $-$ to $+$ at $0$.</p><p data-lang="zh">对所有 $x$ 有 $f''(x) = 12x^{2} \ge 0$，在 $0$ 两侧都为正。凹凸性没有改变（两侧都凹向上），故 $(0, 0)$ 不是拐点。它是局部极小值，因为 $f'(x) = 4x^{3}$ 在 $0$ 处由 $-$ 变为 $+$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">For $f(x) = x^{4} - 2x^{3}$, classify the stationary points and find all points of inflection.</span><span data-lang="zh">对 $f(x) = x^{4} - 2x^{3}$，对稳定点分类并求所有拐点。</span></summary>
-      <div class="sg-a"><p data-lang="en">$f'(x) = 4x^{3} - 6x^{2} = 2x^{2}(2x - 3)$, zero at $x = 0$ and $x = \frac{3}{2}$. $f''(x) = 12x^{2} - 12x = 12x(x - 1)$. At $x = \frac{3}{2}$: $f''(\frac{3}{2}) = 12 \cdot \frac{3}{2} \cdot \frac{1}{2} = 9 &gt; 0$, a local minimum at $(\frac{3}{2}, \frac{81}{16} - \frac{27}{4}) = (\frac{3}{2}, -\frac{27}{16})$. At $x = 0$: $f''(0) = 0$, so use $f'$: $2x^{2} \ge 0$ and $2x - 3 &lt; 0$ near $0$, so $f' \le 0$ on both sides, no sign change: $(0, 0)$ is a stationary point of inflection. $f''$ changes sign at $x = 0$ and $x = 1$ ($+$, then $-$, then $+$), so the points of inflection are $(0, 0)$ and $(1, -1)$.</p><p data-lang="zh">$f'(x) = 4x^{3} - 6x^{2} = 2x^{2}(2x - 3)$，在 $x = 0$ 与 $x = \frac{3}{2}$ 处为零。$f''(x) = 12x^{2} - 12x = 12x(x - 1)$。$x = \frac{3}{2}$ 处：$f''(\frac{3}{2}) = 12 \cdot \frac{3}{2} \cdot \frac{1}{2} = 9 &gt; 0$，局部极小值为 $(\frac{3}{2}, \frac{81}{16} - \frac{27}{4}) = (\frac{3}{2}, -\frac{27}{16})$。$x = 0$ 处：$f''(0) = 0$，改用 $f'$：在 $0$ 附近 $2x^{2} \ge 0$ 且 $2x - 3 &lt; 0$，故两侧 $f' \le 0$，不变号：$(0, 0)$ 是水平拐点。$f''$ 在 $x = 0$ 与 $x = 1$ 处变号（依次为 $+$、$-$、$+$），故拐点为 $(0, 0)$ 与 $(1, -1)$。</p></div>
+      <summary><span data-lang="en">For $f(x) = x^{4} - 2x^{3}$, classify the stationary points, find all points of inflection, and distinguish the stationary inflection from the non-stationary one.</span><span data-lang="zh">对 $f(x) = x^{4} - 2x^{3}$，对稳定点分类，求所有拐点，并区分水平拐点与非水平拐点。</span></summary>
+      <div class="sg-a"><p data-lang="en">$f'(x) = 4x^{3} - 6x^{2} = 2x^{2}(2x - 3)$, zero at $x = 0$ and $x = \frac{3}{2}$. $f''(x) = 12x^{2} - 12x = 12x(x - 1)$.</p><p data-lang="zh">$f'(x) = 4x^{3} - 6x^{2} = 2x^{2}(2x - 3)$，在 $x = 0$ 与 $x = \frac{3}{2}$ 处为零。$f''(x) = 12x^{2} - 12x = 12x(x - 1)$。</p><p data-lang="en">At $x = \frac{3}{2}$: $f''(\frac{3}{2}) = 12 \cdot \frac{3}{2} \cdot \frac{1}{2} = 9 &gt; 0$, a local minimum at $(\frac{3}{2}, \frac{81}{16} - \frac{27}{4}) = (\frac{3}{2}, -\frac{27}{16})$. At $x = 0$: $f''(0) = 0$, so use $f'$. Near $0$, $2x^{2} \ge 0$ and $2x - 3 &lt; 0$, so $f' \le 0$ on both sides, with no sign change: $(0, 0)$ is a stationary point of inflection.</p><p data-lang="zh">$x = \frac{3}{2}$ 处：$f''(\frac{3}{2}) = 12 \cdot \frac{3}{2} \cdot \frac{1}{2} = 9 &gt; 0$，局部极小值为 $(\frac{3}{2}, \frac{81}{16} - \frac{27}{4}) = (\frac{3}{2}, -\frac{27}{16})$。$x = 0$ 处：$f''(0) = 0$，改用 $f'$。在 $0$ 附近 $2x^{2} \ge 0$ 且 $2x - 3 &lt; 0$，故两侧 $f' \le 0$，不变号：$(0, 0)$ 是水平拐点。</p><p data-lang="en">$f''$ changes sign at $x = 0$ and $x = 1$ ($+$, then $-$, then $+$), so the points of inflection are $(0, 0)$ and $(1, -1)$. $(0, 0)$ is stationary, since $f'(0) = 0$. $(1, -1)$ is not, since $f'(1) = 4 - 6 = -2 \ne 0$.</p><p data-lang="zh">$f''$ 在 $x = 0$ 与 $x = 1$ 处变号（依次为 $+$、$-$、$+$），故拐点为 $(0, 0)$ 与 $(1, -1)$。$(0, 0)$ 是水平拐点，因为 $f'(0) = 0$；$(1, -1)$ 不是，因为 $f'(1) = 4 - 6 = -2 \ne 0$。</p></div>
     </details>
   </div>
 </section>
@@ -1553,7 +1774,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- EXAM STRATEGY -->
 <section class="section" id="exam-strategy">
   <div class="section-label"><span data-lang="en">Exam Tactics</span><span data-lang="zh">考试技巧</span></div>
-  <h2><span data-lang="en">Exam Strategy &amp; Common Pitfalls</span><span data-lang="zh">考试策略与常见陷阱</span></h2>
+  <h2><span data-lang="en">Exam Strategy &amp; Pitfalls</span><span data-lang="zh">考试策略与陷阱</span></h2>
 
   <div class="concept-box orange" data-course="hl">
     <strong><span data-lang="en">First principles without technology (HL)</span><span data-lang="zh">不用技术工具的 first principles（HL）</span></strong>
@@ -1574,8 +1795,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li data-lang="zh"><strong>由曲线算出点。</strong>题目只给 $x = a$ 时，点为 $(a, f(a))$；写直线方程前先算 $f(a)$。</li>
       <li data-lang="en"><strong>Use point-slope form first.</strong> $y - f(a) = m(x - a)$ needs no separate $y$-intercept step; rearrange at the end into the form the question asks for.</li>
       <li data-lang="zh"><strong>先用点斜式。</strong>$y - f(a) = m(x - a)$ 无需单独求 $y$ 截距；最后再整理成题目要求的形式。</li>
-      <li data-lang="en"><strong>Normal: $m_{\text{normal}} = -1/m_{\text{tangent}}$.</strong> Both the minus sign and the reciprocal are needed; a gradient of $-m$ or $1/m$ gives a line that is not perpendicular.</li>
-      <li data-lang="zh"><strong>法线：$m_{\text{normal}} = -1/m_{\text{tangent}}$。</strong>负号与倒数都不能少；斜率写成 $-m$ 或 $1/m$ 得到的直线并不垂直。</li>
+      <li data-lang="en"><strong>Normal: $m_{n} = -1/m_{t}$.</strong> Here $m_{t}$ is the gradient of the tangent and $m_{n}$ the gradient of the normal. Both the minus sign and the reciprocal are needed; a gradient of $-m_{t}$ or $1/m_{t}$ gives a line that is not perpendicular.</li>
+      <li data-lang="zh"><strong>法线：$m_{n} = -1/m_{t}$。</strong>其中 $m_{t}$ 是切线的斜率，$m_{n}$ 是法线的斜率。负号与倒数都不能少；斜率写成 $-m_{t}$ 或 $1/m_{t}$ 得到的直线并不垂直。</li>
     </ul>
   </div>
 
@@ -1617,14 +1838,13 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="section-label"><span data-lang="en">Active Recall</span><span data-lang="zh">主动回忆</span></div>
   <h2><span data-lang="en">Flashcards</span><span data-lang="zh">闪卡</span></h2>
   <div class="flashcard-toolbar">
-    <div id="fcCount"><span data-lang="en">0 / 12 flipped</span><span data-lang="zh">已翻 0 / 12</span></div>
+    <div id="fcCount"><span data-lang="en">0 / 11 flipped</span><span data-lang="zh">已翻 0 / 11</span></div>
     <div>
       <button onclick="shuffleFlashcards()"><span data-lang="en">Shuffle</span><span data-lang="zh">打乱</span></button>
       <button onclick="resetFlashcards()"><span data-lang="en">Reset</span><span data-lang="zh">重置</span></button>
     </div>
   </div>
   <div class="flashcard-grid" id="flashcardGrid">
-    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) Definition of $f'(x)$?</span><span data-lang="zh">（HL）$f'(x)$ 的定义？</span></div><div class="flashcard-back">$$\displaystyle\lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Power rule?</span><span data-lang="zh">幂法则？</span></div><div class="flashcard-back">$$\frac{d}{dx}(x^{n}) = n x^{n-1}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$\dfrac{d}{dx}(\sqrt{x}) = ?$</span><span data-lang="zh">$\dfrac{d}{dx}(\sqrt{x}) = ?$</span></div><div class="flashcard-back">$$\frac{1}{2\sqrt{x}}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$\dfrac{d}{dx}(1/x) = ?$</span><span data-lang="zh">$\dfrac{d}{dx}(1/x) = ?$</span></div><div class="flashcard-back">$$-\frac{1}{x^{2}}$$</div></div></div>
@@ -1632,10 +1852,21 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Normal at $x = a$ (when $f'(a) \ne 0$)?</span><span data-lang="zh">$x = a$ 处的法线（$f'(a) \ne 0$）？</span></div><div class="flashcard-back">$$y - f(a) = -\frac{1}{f'(a)}(x - a)$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$f' &gt; 0$ on interval means?</span><span data-lang="zh">区间上 $f' &gt; 0$ 表示？</span></div><div class="flashcard-back"><span data-lang="en">$f$ strictly increasing on that interval.</span><span data-lang="zh">$f$ 在该区间严格递增。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Stationary point definition?</span><span data-lang="zh">稳定点定义？</span></div><div class="flashcard-back"><span data-lang="en">$f'(x) = 0$: the tangent is horizontal.</span><span data-lang="zh">$f'(x) = 0$：切线水平。</span></div></div></div>
-    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) $|x|$ at $x = 0$: differentiable?</span><span data-lang="zh">（HL）$|x|$ 在 $x = 0$ 处可导吗？</span></div><div class="flashcard-back"><span data-lang="en">No: left-derivative $-1 \ne$ right-derivative $+1$.</span><span data-lang="zh">否：左导数 $-1 \ne$ 右导数 $+1$。</span></div></div></div>
-    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) Differentiable implies?</span><span data-lang="zh">（HL）可导蕴含？</span></div><div class="flashcard-back"><span data-lang="en">Continuous (one-way). Converse false.</span><span data-lang="zh">连续（单向）。反之不成立。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$f''(a) &gt; 0$ at stationary $a$?</span><span data-lang="zh">稳定点 $a$ 处 $f''(a) &gt; 0$？</span></div><div class="flashcard-back"><span data-lang="en">Local minimum.</span><span data-lang="zh">局部极小值。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Inflection point requires?</span><span data-lang="zh">拐点要求？</span></div><div class="flashcard-back"><span data-lang="en">$f''$ <em>changes sign</em> across the point (not just $f''(a) = 0$).</span><span data-lang="zh">$f''$ 在该点<em>变号</em>（仅 $f''(a) = 0$ 不够）。</span></div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Secant gradient of $y = x^{2}$ from $x = a$ to $x = a + h$?</span><span data-lang="zh">$y = x^{2}$ 从 $x = a$ 到 $x = a + h$ 的割线斜率？</span></div><div class="flashcard-back">$$2a + h \;\to\; 2a$$</div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$f''(a) &lt; 0$ at stationary $a$?</span><span data-lang="zh">稳定点 $a$ 处 $f''(a) &lt; 0$？</span></div><div class="flashcard-back"><span data-lang="en">Local maximum.</span><span data-lang="zh">局部极大值。</span></div></div></div>
+  </div>
+  <div data-course="hl">
+    <h3><span data-lang="en">HL cards</span><span data-lang="zh">HL 闪卡</span></h3>
+    <p data-lang="en">These extra cards cover the HL content: first principles and section E1.5. They are not included in the count above.</p>
+    <p data-lang="zh">以下额外闪卡涵盖 HL 内容：用定义求导与 E1.5 小节，不计入上方的计数。</p>
+    <div class="flashcard-grid">
+      <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Definition of $f'(x)$?</span><span data-lang="zh">$f'(x)$ 的定义？</span></div><div class="flashcard-back">$$\displaystyle\lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$</div></div></div>
+      <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$|x|$ at $x = 0$: differentiable?</span><span data-lang="zh">$|x|$ 在 $x = 0$ 处可导吗？</span></div><div class="flashcard-back"><span data-lang="en">No: left-derivative $-1 \ne$ right-derivative $+1$.</span><span data-lang="zh">否：左导数 $-1 \ne$ 右导数 $+1$。</span></div></div></div>
+      <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Differentiable implies?</span><span data-lang="zh">可导蕴含？</span></div><div class="flashcard-back"><span data-lang="en">Continuous (one-way). Converse false.</span><span data-lang="zh">连续（单向）。反之不成立。</span></div></div></div>
+      <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">An example of a corner, a cusp and a vertical tangent?</span><span data-lang="zh">角点、尖点与垂直切线各举一例？</span></div><div class="flashcard-back"><span data-lang="en">At $x = 0$: $|x|$ (corner), $x^{2/3}$ (cusp), $\sqrt[3]{x}$ (vertical tangent).</span><span data-lang="zh">在 $x = 0$ 处：$|x|$（角点），$x^{2/3}$（尖点），$\sqrt[3]{x}$（垂直切线）。</span></div></div></div>
+    </div>
   </div>
 </section>
 
@@ -1645,6 +1876,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <section class="section" id="unit-quiz">
   <div class="section-label"><span data-lang="en">Mixed Practice</span><span data-lang="zh">综合练习</span></div>
   <h2><span data-lang="en">Unit E1: Practice Quiz</span><span data-lang="zh">单元 E1：练习测验</span></h2>
+  <div data-course="sl">
+  <p data-lang="en">Five questions covering sections E1.1 to E1.4 and E1.6.</p>
+  <p data-lang="zh">共 5 题，覆盖 E1.1 至 E1.4 与 E1.6。</p>
+  </div>
+  <div data-course="hl">
+  <p data-lang="en">Five questions on the content common to SL and HL (sections E1.1 to E1.4 and E1.6). The HL content is practised in the section quizzes and check questions of E1.2 and E1.5.</p>
+  <p data-lang="zh">共 5 题，考查 SL 与 HL 共同的内容（E1.1 至 E1.4 与 E1.6）。HL 内容在 E1.2 与 E1.5 的小节测验与自我检测中练习。</p>
+  </div>
 
   <div class="quiz" data-answer="2">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">$\displaystyle\lim_{x \to 1} \dfrac{x^{3} - 1}{x - 1} = ?$</span><span data-lang="zh">$\displaystyle\lim_{x \to 1} \dfrac{x^{3} - 1}{x - 1} = ?$</span></div><div class="quiz-number">Q1</div></div>
@@ -1704,9 +1943,9 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="quiz-opt" data-idx="0">$x = 0$ <span data-lang="en">only</span><span data-lang="zh">（唯一）</span></div>
       <div class="quiz-opt" data-idx="1">$x = \pm\sqrt{3}$</div>
       <div class="quiz-opt" data-idx="2">$x = \pm\sqrt{2}$ <span data-lang="en">and</span><span data-lang="zh">与</span> $x = \pm 2$</div>
-      <div class="quiz-opt" data-idx="3">$x = \pm 1$ <span data-lang="en">(both are inflection points after verifying sign change)</span><span data-lang="zh">（两者均为拐点，经验证 $g''$ 变号）</span></div>
+      <div class="quiz-opt" data-idx="3">$x = \pm 1$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">$g'(x) = 4x^{3} - 12x$, $g''(x) = 12x^{2} - 12 = 12(x - 1)(x + 1)$. $g''(x) = 0$ at $x = \pm 1$. Sign: $+$ for $|x| &gt; 1$, $-$ for $|x| &lt; 1$. Sign changes at <em>both</em> $\pm 1$, so two inflection points.</span><span data-lang="zh">$g'(x) = 4x^{3} - 12x$，$g''(x) = 12x^{2} - 12 = 12(x - 1)(x + 1)$。$g''(x) = 0$ 于 $x = \pm 1$。符号：$|x| &gt; 1$ 时 $+$，$|x| &lt; 1$ 时 $-$。在 $x = 1$ 与 $x = -1$ <em>两处</em>都变号，故有两个拐点。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">$g'(x) = 4x^{3} - 12x$, $g''(x) = 12x^{2} - 12 = 12(x - 1)(x + 1)$. $g''(x) = 0$ at $x = \pm 1$. Sign: $+$ for $|x| &gt; 1$, $-$ for $|x| &lt; 1$. Sign changes at <em>both</em> $x = 1$ and $x = -1$, so both are inflection points: solving $g''(x) = 0$ gives the candidates, and the sign change confirms each one.</span><span data-lang="zh">$g'(x) = 4x^{3} - 12x$，$g''(x) = 12x^{2} - 12 = 12(x - 1)(x + 1)$。$g''(x) = 0$ 于 $x = \pm 1$。符号：$|x| &gt; 1$ 时 $+$，$|x| &lt; 1$ 时 $-$。在 $x = 1$ 与 $x = -1$ <em>两处</em>都变号，故两者均为拐点：解 $g''(x) = 0$ 得到候选点，变号确认每一个。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">Solve $g''(x) = 0$ and verify sign change. Both $x = +1$ and $x = -1$ are crossings of the upward-opening parabola $g''(x) = 12(x^{2} - 1)$, so both are inflections.</span><span data-lang="zh">解 $g''(x) = 0$ 并验证变号。$g''(x) = 12(x^{2} - 1)$ 是开口向上的抛物线，$x = \pm 1$ 均为零点，且左右变号，故均为拐点。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
@@ -1722,23 +1961,31 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <p data-lang="en">Tick each one when you can do it cold: without notes, without the formula box, on your first attempt.</p>
   <p data-lang="zh">每一条都要"裸做"做对（不看笔记、不看公式框、一次过）才打勾。</p>
 
-  <div id="checkProgress" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; font-weight: 600;"><span data-lang="en">0 / 13 mastered</span><span data-lang="zh">已掌握 0 / 13</span></div>
+  <div id="checkProgress" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; font-weight: 600;"><span data-lang="en">0 / 10 mastered</span><span data-lang="zh">已掌握 0 / 10</span></div>
 
   <ul class="checklist" id="checklistUl">
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Evaluate a $\tfrac{0}{0}$ limit by factoring and cancelling a common $(x - a)$</span><span data-lang="zh">用"分解 + 约 $(x - a)$"求 $\tfrac{0}{0}$ 型极限</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Rationalise a square-root expression to remove $\tfrac{0}{0}$</span><span data-lang="zh">用有理化消除根式中的 $\tfrac{0}{0}$</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Write down the first-principles definition of $f'(x)$ from memory</span><span data-lang="zh">（HL）凭记忆写出 $f'(x)$ 的 first principles 定义</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Derive $\tfrac{d}{dx}(x^{2})$ and $\tfrac{d}{dx}(1/x)$ from first principles</span><span data-lang="zh">（HL）用定义推 $\tfrac{d}{dx}(x^{2})$ 与 $\tfrac{d}{dx}(1/x)$</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply the power rule term-by-term, including negative and fractional exponents</span><span data-lang="zh">逐项使用幂法则（含负指数与分数指数）</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Convert $\sqrt{x}$ and $1/x^{n}$ into exponent form before differentiating</span><span data-lang="zh">求导前把 $\sqrt{x}$、$1/x^{n}$ 化为指数形式</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Find the equation of the tangent and the normal at a given $x$-value</span><span data-lang="zh">求曲线在给定 $x$ 处的切线与法线方程</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Find stationary points by solving $f'(x) = 0$ and classify with the sign chart</span><span data-lang="zh">解 $f'(x) = 0$ 求稳定点，并用符号表分类</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Identify a horizontal point of inflection (stationary but no sign change in $f'$)</span><span data-lang="zh">识别水平拐点（稳定但 $f'$ 不变号）</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Show a function is continuous but not differentiable at a point via one-sided limits</span><span data-lang="zh">（HL）用单侧极限证明函数在某点连续但不可导</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Recognise the four canonical non-differentiable shapes (corner, cusp, vertical tangent, jump)</span><span data-lang="zh">（HL）识别四种典型不可导图形（角点、尖点、垂直切线、跳跃）</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply the second-derivative test to classify stationary points</span><span data-lang="zh">用二阶导数检验对稳定点分类</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Find points of inflection by solving $f''(x) = 0$ <em>and</em> verifying sign change</span><span data-lang="zh">由 $f''(x) = 0$ <em>并</em>验证变号求拐点</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Estimate a gradient from secants for shrinking $h$ and state the value they approach</span><span data-lang="zh">对逐渐缩小的 $h$ 用割线估计斜率，并写出它们趋近的值</span></li>
   </ul>
+  <div data-course="hl">
+    <h3><span data-lang="en">HL items</span><span data-lang="zh">HL 条目</span></h3>
+    <p data-lang="en">These extra items cover the HL content. They are not included in the count above.</p>
+    <p data-lang="zh">以下额外条目涵盖 HL 内容，不计入上方的计数。</p>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Write down the first-principles definition of $f'(x)$ from memory</span><span data-lang="zh">凭记忆写出 $f'(x)$ 的 first principles 定义</span></li>
+      <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Derive $\tfrac{d}{dx}(x^{2})$ and $\tfrac{d}{dx}(1/x)$ from first principles</span><span data-lang="zh">用定义推 $\tfrac{d}{dx}(x^{2})$ 与 $\tfrac{d}{dx}(1/x)$</span></li>
+      <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Show a function is continuous but not differentiable at a point via one-sided limits</span><span data-lang="zh">用单侧极限证明函数在某点连续但不可导</span></li>
+      <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Recognise the four standard non-differentiable shapes (corner, cusp, vertical tangent, jump)</span><span data-lang="zh">识别四种标准的不可导图形（角点、尖点、垂直切线、跳跃）</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- IB PRACTICE -->
@@ -1747,11 +1994,11 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="section-label" data-lang="zh">下一步</div>
   <h2><span data-lang="en">IB Paper-Style Practice</span><span data-lang="zh">IB 试卷风格练习</span></h2>
   <div style="background:var(--accent-light);border-left:4px solid var(--accent);border-radius:var(--radius);padding:20px 24px;margin:12px 0;">
-    <p data-lang="en" style="margin-bottom:16px;">E1 Practice + Solutions are on the roadmap (sibling of the A1/A2/A3/A4/A5/D1/D2/D3 sets). They will ship under <code>Practice Questions/Unit_E1_*.html</code> with the bilingual built-in pattern.</p>
-    <p data-lang="zh" style="margin-bottom:16px;">E1 配套的 Practice + Solutions 已在排期（与 A1/A2/A3/A4/A5/D1/D2/D3 的练习集同级）。上线后将位于 <code>Practice Questions/Unit_E1_*.html</code>，采用双语内嵌格式。</p>
+    <p data-lang="en" style="margin-bottom:16px;">IB exam-style questions for this unit, with and without technology, and a separate file of worked solutions. Use them after the in-page quiz and flashcards.</p>
+    <p data-lang="zh" style="margin-bottom:16px;">本单元的 IB 考试风格题，含不使用与使用技术工具的题目，另有一份解题过程文件。建议在做完本页测验与闪卡后再来。</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <a href="../Practice%20Questions/Unit_A2_Exponents_and_Logarithms_Practice.html" style="display:inline-block;padding:10px 22px;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;"><span data-lang="en">A2 Practice (template) →</span><span data-lang="zh">A2 练习题（模板）→</span></a>
-      <a href="../Practice%20Questions/Unit_A5_Proof_and_Algebraic_Manipulation_Practice.html" style="display:inline-block;padding:10px 22px;background:#fff;color:var(--accent);text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;border:1px solid var(--accent);"><span data-lang="en">A5 Practice (most recent) →</span><span data-lang="zh">A5 练习题（最新）→</span></a>
+      <a href="../Practice%20Questions/Unit_E1_Principles_of_Differential_Calculus_Practice.html" style="display:inline-block;padding:10px 22px;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;"><span data-lang="en">Practice Questions →</span><span data-lang="zh">练习题 →</span></a>
+      <a href="../Practice%20Questions/Solutions/Unit_E1_Principles_of_Differential_Calculus_Solutions.html" style="display:inline-block;padding:10px 22px;background:#fff;color:var(--accent);text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;border:1px solid var(--accent);"><span data-lang="en">Solutions →</span><span data-lang="zh">解答 →</span></a>
     </div>
   </div>
 </section>
@@ -1773,7 +2020,11 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <section class="section" id="how-to-use">
   <div class="section-label"><span data-lang="en">Read me first</span><span data-lang="zh">先读这里</span></div>
   <h2><span data-lang="en">How to use this guide</span><span data-lang="zh">本指南使用说明</span></h2>
-  <p><span data-lang="en">E1 is foundational. The power rule and the tangent-line formula are used in every calculus unit that follows (E2 to E4), so make them automatic first. Each section opens with learning objectives and a cheat sheet; the worked examples apply the methods to exam-style problems; the Going deeper blocks explain where the results come from; the check questions at the end of each section test you. <span data-course="hl">The HL section (E1.5 continuity and differentiability) is less computational and more about precise reasoning.</span><span data-course="sl">The SL view shows sections E1.1 to E1.4 and E1.6.</span></span><span data-lang="zh">E1 是基础。<strong>幂法则</strong>与<strong>切线方程</strong>会用于之后每个微积分单元（E2 至 E4），所以先把它们练到熟练。每节先给学习目标与速查框；例题把方法用于考试风格的题目；进阶块解释结论的来源；每节末尾的自我检测用来检验掌握程度。<span data-course="hl">HL 小节（E1.5 连续性与可导性）计算量较小，更看重严谨推理。</span><span data-course="sl">SL 视图显示 E1.1 至 E1.4 与 E1.6 小节。</span></span></p>
+  <p><span data-lang="en">E1 is foundational. The power rule and the tangent-line formula are used in every calculus unit that follows (E2 to E4), so make them automatic first. <span data-course="hl">The HL section (E1.5 continuity and differentiability) is less computational and more about precise reasoning.</span><span data-course="sl">The SL view shows sections E1.1 to E1.4 and E1.6.</span></span><span data-lang="zh">E1 是基础。<strong>幂法则</strong>与<strong>切线方程</strong>会用于之后每个微积分单元（E2 至 E4），所以先把它们练到熟练。<span data-course="hl">HL 小节（E1.5 连续性与可导性）计算量较小，更看重严谨推理。</span><span data-course="sl">SL 视图显示 E1.1 至 E1.4 与 E1.6 小节。</span></span></p>
+  <p data-lang="en">Each section opens with learning objectives and a cheat sheet. The worked examples apply the methods to exam-style problems, the derivation boxes show where the results come from, and the check questions at the end of each section test you.</p>
+  <p data-lang="zh">每节先给学习目标与速查框。例题把方法用于考试风格的题目，推导框说明结论的来源，每节末尾的自我检测用来检验掌握程度。</p>
+
+  <h3><span data-lang="en">Two ways to study this unit</span><span data-lang="zh">两种学习路线</span></h3>
 
   <div class="two-col">
     <div class="card">
@@ -1791,8 +2042,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="card-header"><div class="card-icon icon-purple">★</div><div class="card-title"><span data-lang="en">If you're going for a 7</span><span data-lang="zh">如果你目标是 7 分</span></div></div>
       <p data-lang="en" data-course="sl">Estimate $f'(a)$ from secant gradients for shrinking $h$ and state the limit they approach. Find tangents and normals when the question gives a gradient instead of a point. Classify every stationary point with a sign diagram of $f'$, including the stationary point of inflection, and check the classification with the second derivative test where $f''(a) \ne 0$.</p>
       <p data-lang="zh" data-course="sl">对逐渐缩小的 $h$ 计算割线斜率来估计 $f'(a)$，并写出它们趋近的极限。题目给斜率而不给点时，也能求切线与法线。用 $f'$ 的符号图对每个稳定点分类，包括水平拐点；在 $f''(a) \ne 0$ 处再用二阶导数检验核对。</p>
-      <p data-lang="en" data-course="hl">Derive $\tfrac{d}{dx}(x^{2})$, $\tfrac{d}{dx}(x^{3})$ and $\tfrac{d}{dx}(1/x)$ from first principles in one sitting. Memorise the four canonical non-differentiable shapes (corner, cusp, vertical tangent, jump). Practise classifying stationary points by both the first-derivative sign chart and the second-derivative test.</p>
-      <p data-lang="zh" data-course="hl">一次性从 first principles 推出 $\tfrac{d}{dx}(x^{2})$、$\tfrac{d}{dx}(x^{3})$ 与 $\tfrac{d}{dx}(1/x)$。背熟四种典型不可导图形（角点、尖点、垂直切线、跳跃）。稳定点分类要会两种方法：一阶导符号表与二阶导检验。</p>
+      <p data-lang="en" data-course="hl">Derive $\tfrac{d}{dx}(x^{2})$, $\tfrac{d}{dx}(x^{3})$ and $\tfrac{d}{dx}(1/x)$ from first principles in one sitting. Memorise the four standard non-differentiable shapes (corner, cusp, vertical tangent, jump). Practise classifying stationary points by both the first-derivative sign chart and the second-derivative test.</p>
+      <p data-lang="zh" data-course="hl">一次性从 first principles 推出 $\tfrac{d}{dx}(x^{2})$、$\tfrac{d}{dx}(x^{3})$ 与 $\tfrac{d}{dx}(1/x)$。背熟四种标准的不可导图形（角点、尖点、垂直切线、跳跃）。稳定点分类要会两种方法：一阶导符号表与二阶导检验。</p>
     </div>
   </div>
 
@@ -1929,20 +2180,8 @@ function updateFlashcardCount() {
   const el = document.getElementById('fcCount');
   if (el) el.innerHTML = '<span data-lang="en">' + flipped + ' / ' + total + ' flipped</span><span data-lang="zh">已翻 ' + flipped + ' / ' + total + '</span>';
 }
-function resetFlashcards() {
-  document.querySelectorAll('#flashcardGrid .flashcard').forEach(c => c.classList.remove('flipped'));
-  updateFlashcardCount();
-}
-function shuffleFlashcards() {
-  const grid = document.getElementById('flashcardGrid');
-  if (!grid) return;
-  const cards = [...grid.children];
-  for (let i = cards.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    grid.appendChild(cards[j]);
-    [cards[i], cards[j]] = [cards[j], cards[i]];
-  }
-}
+function resetFlashcards() { document.querySelectorAll('#flashcards .flashcard').forEach(c => c.classList.remove('flipped')); updateFlashcardCount(); }
+function shuffleFlashcards() { document.querySelectorAll('#flashcards .flashcard-grid').forEach(grid => { const cards = [...grid.children]; for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); grid.appendChild(cards[j]); [cards[i], cards[j]] = [cards[j], cards[i]]; } }); }
 function toggleCheck(li) {
   li.classList.toggle('checked');
   const total = document.querySelectorAll('#checklistUl li').length;
@@ -2186,6 +2425,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -2257,10 +2502,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();

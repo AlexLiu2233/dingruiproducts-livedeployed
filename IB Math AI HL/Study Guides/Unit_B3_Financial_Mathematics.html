@@ -408,20 +408,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -450,8 +458,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <style id="sg-figure-css">
@@ -465,7 +473,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -486,8 +494,18 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
+</style>
+<meta name="dingrui:courses" content="hl,sl">
+<style id="course-variant-css">
+/* course_variant.py: one guide, several course views (rag/COURSE_VARIANTS.md) */
+html[data-course="hl"] [data-course]:not([data-course~="hl"]) { display: none !important; }
+html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !important; }
+.course-flag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
+  padding: 1px 7px; margin-left: 6px; border-radius: 999px; vertical-align: middle;
+  border: 1px solid var(--accent); color: var(--accent); }
+#courseToggle [data-course-label][hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -503,6 +521,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <span class="score-badge zero" id="scoreBadge">0 / 0</span>
     <button class="nav-btn" id="tocToggle" onclick="toggleSidebar()"><span data-lang="en">Contents</span><span data-lang="zh">目录</span></button>
     <button class="nav-btn" id="langToggle" onclick="toggleLang()" title="Switch language / 切换语言"><span data-lang="en">中文</span><span data-lang="zh">EN</span></button>
+    <button class="nav-btn" id="courseToggle" onclick="toggleCourse()" title="Switch course view / 切换课程版本"><span data-course-label="hl"><span data-lang="en">HL</span><span data-lang="zh">HL</span></span><span data-course-label="sl" hidden><span data-lang="en">SL</span><span data-lang="zh">SL</span></span></button>
     <button class="nav-btn" id="themeToggle" onclick="toggleTheme()"><span data-lang="en">Dark</span><span data-lang="zh">深色</span></button>
   </div>
 </nav>
@@ -528,13 +547,33 @@ body.lang-zh       [data-lang="en"] { display: none; }
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">6 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">26 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
+        <a class="sidebar-course-link" href="Unit_A1_Representation_of_Functions.html"><span data-lang="en">Unit A1: Representation of Functions</span><span data-lang="zh">单元 A1：函数的表示</span></a>
+        <a class="sidebar-course-link" href="Unit_A2_Polynomial_Models.html"><span data-lang="en">Unit A2: Polynomial Models</span><span data-lang="zh">单元 A2：多项式模型</span></a>
+        <a class="sidebar-course-link" href="Unit_A3_Functions_with_Asymptotes.html"><span data-lang="en">Unit A3: Functions with Asymptotes</span><span data-lang="zh">单元 A3：带渐近线的函数</span></a>
+        <a class="sidebar-course-link" href="Unit_A4_Trigonometric_Functions.html"><span data-lang="en">Unit A4: Trigonometric Functions</span><span data-lang="zh">单元 A4：三角函数</span></a>
+        <a class="sidebar-course-link" href="Unit_A5_Piecewise_Functions.html"><span data-lang="en">Unit A5: Piecewise Functions</span><span data-lang="zh">单元 A5：分段函数</span></a>
+        <a class="sidebar-course-link" href="Unit_A6_Transformations_of_Graphs.html"><span data-lang="en">Unit A6: Transformations of Graphs</span><span data-lang="zh">单元 A6：图像变换</span></a>
+        <a class="sidebar-course-link" href="Unit_B1_Approximation_and_Error.html"><span data-lang="en">Unit B1: Approximation and Error</span><span data-lang="zh">单元 B1：近似与误差</span></a>
+        <a class="sidebar-course-link" href="Unit_B2_Sequences_and_Series.html"><span data-lang="en">Unit B2: Sequences and Series</span><span data-lang="zh">单元 B2：数列与级数</span></a>
         <a class="sidebar-course-link sidebar-course-link--current" href="Unit_B3_Financial_Mathematics.html" aria-current="page"><span data-lang="en">Unit B3: Financial Mathematics</span><span data-lang="zh">单元 B3：金融数学</span></a>
+        <a class="sidebar-course-link" href="Unit_B4_Exponentials_and_Logarithms.html"><span data-lang="en">Unit B4: Exponentials and Logarithms</span><span data-lang="zh">单元 B4：指数与对数</span></a>
         <a class="sidebar-course-link" href="Unit_B5_Matrices_and_Markov_Chains.html"><span data-lang="en">Unit B5: Matrices and Markov Chains</span><span data-lang="zh">单元 B5：矩阵与马尔可夫链</span></a>
-        <a class="sidebar-course-link" href="Unit_C1_Straight_Lines_and_Voronoi_Diagrams.html"><span data-lang="en">Unit C1: Straight Lines and Voronoi Diagrams</span><span data-lang="zh">单元 C1：直线与沃罗诺伊图</span></a>
+        <a class="sidebar-course-link" href="Unit_C1_Straight_Lines_and_Voronoi_Diagrams.html"><span data-lang="en">Unit C1: Straight Line Geometry</span><span data-lang="zh">单元 C1：直线几何</span></a>
+        <a class="sidebar-course-link" href="Unit_C2_Surface_Areas_Volumes_and_Circles.html"><span data-lang="en">Unit C2: Surface Areas, Volumes and Circles</span><span data-lang="zh">单元 C2：表面积、体积与圆</span></a>
+        <a class="sidebar-course-link" href="Unit_C3_Trigonometry_and_Applications.html"><span data-lang="en">Unit C3: Trigonometry and its Applications</span><span data-lang="zh">单元 C3：三角学及其应用</span></a>
+        <a class="sidebar-course-link" href="Unit_C4_Vectors_and_Kinematics.html"><span data-lang="en">Unit C4: Vectors and Kinematics</span><span data-lang="zh">单元 C4：向量与运动学</span></a>
         <a class="sidebar-course-link" href="Unit_C5_Graph_Theory.html"><span data-lang="en">Unit C5: Graph Theory</span><span data-lang="zh">单元 C5：图论</span></a>
+        <a class="sidebar-course-link" href="Unit_D1_Univariate_Data_and_Sampling.html"><span data-lang="en">Unit D1: Univariate Data and Sampling</span><span data-lang="zh">单元 D1：单变量数据与抽样</span></a>
+        <a class="sidebar-course-link" href="Unit_D2_Bivariate_Data.html"><span data-lang="en">Unit D2: Bivariate Data</span><span data-lang="zh">单元 D2：双变量数据</span></a>
+        <a class="sidebar-course-link" href="Unit_D3_Probability.html"><span data-lang="en">Unit D3: Probability</span><span data-lang="zh">单元 D3：概率</span></a>
+        <a class="sidebar-course-link" href="Unit_D4_Probability_Distributions.html"><span data-lang="en">Unit D4: Probability Distributions</span><span data-lang="zh">单元 D4：概率分布</span></a>
         <a class="sidebar-course-link" href="Unit_D5_Inferential_Statistics.html"><span data-lang="en">Unit D5: Inferential Statistics</span><span data-lang="zh">单元 D5：推断统计</span></a>
+        <a class="sidebar-course-link" href="Unit_E1_Differential_Calculus_Principles.html"><span data-lang="en">Unit E1: Principles of Differential Calculus</span><span data-lang="zh">单元 E1：微分学原理</span></a>
+        <a class="sidebar-course-link" href="Unit_E2_Differentiation_Techniques.html"><span data-lang="en">Unit E2: Differentiation Techniques</span><span data-lang="zh">单元 E2：微分技巧</span></a>
+        <a class="sidebar-course-link" href="Unit_E3_Integration_Techniques.html"><span data-lang="en">Unit E3: Integration Techniques</span><span data-lang="zh">单元 E3：积分技巧</span></a>
+        <a class="sidebar-course-link" href="Unit_E4_Calculus_Problem_Solving.html"><span data-lang="en">Unit E4: Calculus Problem Solving</span><span data-lang="zh">单元 E4：微积分解决问题</span></a>
         <a class="sidebar-course-link" href="Unit_E5_Differential_Equations_and_Modelling.html"><span data-lang="en">Unit E5: Differential Equations and Modelling</span><span data-lang="zh">单元 E5：微分方程与建模</span></a>
       </div>
     </details>
@@ -548,9 +587,12 @@ body.lang-zh       [data-lang="en"] { display: none; }
 <section class="hero" id="hero">
   <div class="hero-overline">IB Mathematics: Applications &amp; Interpretation HL · 鼎睿学苑</div>
   <h1><span data-lang="en">Unit B3: Financial<br>Mathematics</span><span data-lang="zh">单元 B3：金融数学</span></h1>
-  <p class="hero-sub">
-    <span data-lang="en">Money problems are growth problems with a calendar. B3 covers compound interest with several compounding periods a year, the effective annual rate, depreciation and the real value of money under inflation, then the GDC finance solver (TVM) with its sign convention, loans and amortization tables, savings plans and withdrawal annuities, and the technology for systems of linear equations in up to three unknowns and for polynomial equations. Every example shows the formula route and the finance-solver entries side by side, with money given in USD and rounded to 2 d.p. at the end only.</span><span data-lang="zh">金钱问题就是带日历的增长问题。B3 涵盖每年多次计息的复利、实际年利率、折旧以及通货膨胀下货币的实际价值，接着是 GDC 金融求解器（TVM）及其符号约定、贷款与分期摊还表、储蓄计划与取款年金，以及解至多三个未知数的线性方程组和多项式方程的技术工具。每个例子都并列给出公式法与金融求解器的输入项，金额以美元计，只在最后保留 2 位小数。</span>
-  </p>
+  <p class="hero-sub" data-lang="en">Money problems are growth problems with a calendar. B3 covers compound interest with several compounding periods a year, the effective annual rate, depreciation and the real value of money under inflation.</p>
+  <p class="hero-sub" data-lang="zh">金钱问题就是带日历的增长问题。B3 涵盖每年多次计息的复利、实际年利率、折旧以及通货膨胀下货币的实际价值。</p>
+  <p class="hero-sub" data-lang="en">It then covers the GDC finance solver (TVM) with its sign convention, loans and amortization tables, savings plans and withdrawal annuities, and the technology for systems of linear equations in up to three unknowns and for polynomial equations.</p>
+  <p class="hero-sub" data-lang="zh">接着是 GDC 金融求解器（TVM）及其符号约定、贷款与分期摊还表、储蓄计划与取款年金，以及解至多三个未知数的线性方程组和多项式方程的技术工具。</p>
+  <p class="hero-sub" data-lang="en">Every example shows the formula route and the finance-solver entries side by side, with money given in USD and rounded to 2 d.p. at the end only.</p>
+  <p class="hero-sub" data-lang="zh">每个例子都并列给出公式法与金融求解器的输入项，金额以美元计，只在最后保留 2 位小数。</p>
   <div class="hero-meta">
     <span class="chip chip-maroon">IB AI HL · SL 1.4 · 1.7 · 1.8</span>
     <span class="chip chip-purple"><span data-lang="en">5 topics · SL and HL</span><span data-lang="zh">5 个主题 · SL 与 HL</span></span>
@@ -601,7 +643,22 @@ body.lang-zh       [data-lang="en"] { display: none; }
     $$ FV \;=\; PV\left(1 + \frac{r}{100k}\right)^{kn}. $$
     每个计息期的利率为 $\frac{r}{100k}$，计息期总数为 $N = kn$。"按月复利"（<code>compounded monthly</code>）即 $k = 12$，"按季复利"即 $k = 4$，"按半年复利"即 $k = 2$，"按年复利"即 $k = 1$。
   </div>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: compound interest with monthly compounding</span><span data-lang="zh">例题：按月复利的复利计算</span></summary>
+
+  <h3><span data-lang="en">Where the formula comes from</span><span data-lang="zh">公式从何而来</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: compound interest is repeated multiplication</span><span data-lang="zh">第一性原理：复利就是反复相乘</span></div>
+    <p data-lang="en">Let $i = \frac{r}{100k}$ be the rate per compounding period. At the end of each period the interest $i \times$ (balance) is added to the balance, so the new balance is the old balance multiplied by $1 + i$.</p>
+    <p data-lang="zh">设 $i = \frac{r}{100k}$ 为每个计息期的利率。每期期末，利息 $i \times$（余额）并入余额，所以新余额等于旧余额乘以 $1 + i$。</p>
+    $$ PV \;\to\; PV(1+i) \;\to\; PV(1+i)^{2} \;\to\; \cdots \;\to\; PV(1+i)^{N} $$
+    <p data-lang="en">After $N = kn$ periods the deposit has been multiplied by $1 + i$ exactly $N$ times, which gives $FV = PV\left(1 + \frac{r}{100k}\right)^{kn}$. The balances form a geometric sequence with common ratio $1 + i$.</p>
+    <p data-lang="zh">经过 $N = kn$ 期后，本金恰好乘了 $N$ 次 $1 + i$，于是 $FV = PV\left(1 + \frac{r}{100k}\right)^{kn}$。各期余额构成公比为 $1 + i$ 的等比数列。</p>
+    <p data-lang="en">Check with the 8000 USD deposit in the next example ($i = 0.003$): the balance is 8024.00 USD after one month, 8048.07 USD after two and 8072.22 USD after three. One year is $k$ periods, so the yearly growth factor is $(1+i)^{k}$; this is where the effective annual rate below comes from.</p>
+    <p data-lang="zh">用下一个例题中 8000 美元的存款检验（$i = 0.003$）：一个月后余额为 8024.00 美元，两个月后为 8048.07 美元，三个月后为 8072.22 美元。一年有 $k$ 期，所以一年的增长倍数为 $(1+i)^{k}$；下面的实际年利率正由此而来。</p>
+    <p data-lang="en">With a GDC, the finance solver (TVM) does this calculation for you. The derivation shows what the solver computes, so you can check its output and spot a wrong entry.</p>
+    <p data-lang="zh">有 GDC 时，金融求解器（TVM）替你完成这一计算。推导说明了求解器在算什么，便于你核对它的结果并发现输错的项。</p>
+  </div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: compound interest with monthly compounding [By hand · GDC check]</span><span data-lang="zh">例题：按月复利的复利计算 [手算 · GDC 验算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">A savings account pays a nominal annual interest rate of $3.6\%$ compounded monthly. A deposit of 8000 USD is left untouched for 5 years. Find the value of the account at the end.</span><span data-lang="zh">某储蓄账户的名义年利率为 $3.6\%$，按月复利。存入 8000 美元并保持 5 年不动。求期末账户的价值。</span></p>
   </div>
@@ -610,7 +667,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>第 1 步：读取数据。</strong>$PV = 8000$，$r = 3.6$，$k = 12$，$n = 5$，所以计息期数 $N = kn = 60$，月利率为 $\frac{3.6}{1200} = 0.003$。</p>
     <p data-lang="en"><strong>Step 2. Formula route.</strong></p>
     <p data-lang="zh"><strong>第 2 步：公式法。</strong></p>
-    $$ FV \;=\; 8000\left(1 + \frac{3.6}{100 \times 12}\right)^{60} \;=\; 8000 \times 1.003^{60} \;\approx\; 9575.16 \text{ USD}. $$
+    $$ FV \;=\; 8000\left(1 + \frac{3.6}{100 \times 12}\right)^{60} \;=\; 8000 \times 1.003^{60} \;\approx\; 9575.16 $$
     <p data-lang="en"><strong>GDC finance solver (TVM).</strong> Enter <code>N = 60, I% = 3.6, PV = -8000, PMT = 0, FV = ?, P/Y = 12, C/Y = 12</code>. Solve for FV: the GDC returns <code>FV = 9575.16</code>. The deposit is money paid out, so PV is negative and the answer comes back positive (money received at the end).</p>
     <p data-lang="zh"><strong>GDC 金融求解器（TVM）。</strong>输入 <code>N = 60, I% = 3.6, PV = -8000, PMT = 0, FV = ?, P/Y = 12, C/Y = 12</code>。对 FV 求解：GDC 给出 <code>FV = 9575.16</code>。存款是付出的钱，所以 PV 为负，结果为正（期末收回的钱）。</p>
     <p data-lang="en"><strong>Why this works.</strong> Each month multiplies the balance by $1.003$, and there are $60$ months. The money is rounded to 2 d.p. once, at the end: $9575.158\ldots$ becomes $9575.16$ USD. Interest earned is $9575.16 - 8000 = 1575.16$ USD.</p>
@@ -619,9 +676,11 @@ body.lang-zh       [data-lang="en"] { display: none; }
   </details>
 
   <h3><span data-lang="en">Effective annual rate</span><span data-lang="zh">实际年利率</span></h3>
-  <p data-lang="en">A nominal rate hides the effect of compounding. The <strong>effective annual rate</strong> is the single yearly rate that gives the same growth in one year: $\left(1 + \frac{r}{100k}\right)^{k} - 1$. For a nominal $6\%$ compounded quarterly it is $1.015^{4} - 1 \approx 0.06136$, that is $6.136\%$. The more often interest is compounded, the larger the effective rate for the same nominal rate. Some GDCs have a built-in conversion between nominal and effective rates; the formula always works.</p>
-  <p data-lang="zh">名义利率掩盖了复利的影响。<strong>实际年利率</strong>（<code>effective annual rate</code>）是一年内产生相同增长的单一年利率：$\left(1 + \frac{r}{100k}\right)^{k} - 1$。名义利率 $6\%$ 按季复利时，它为 $1.015^{4} - 1 \approx 0.06136$，即 $6.136\%$。名义利率相同时，复利越频繁，实际利率越大。部分 GDC 内置名义利率与实际利率的换算；公式法始终适用。</p>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: comparing two accounts with the effective annual rate</span><span data-lang="zh">例题：用实际年利率比较两个账户</span></summary>
+  <p data-lang="en">A nominal rate hides the effect of compounding. The <strong>effective annual rate</strong> is the single yearly rate that gives the same growth in one year: $\left(1 + \frac{r}{100k}\right)^{k} - 1$.</p>
+  <p data-lang="zh">名义利率掩盖了复利的影响。<strong>实际年利率</strong>（<code>effective annual rate</code>）是一年内产生相同增长的单一年利率：$\left(1 + \frac{r}{100k}\right)^{k} - 1$。</p>
+  <p data-lang="en">For a nominal $6\%$ compounded quarterly it is $1.015^{4} - 1 \approx 0.06136$, that is $6.136\%$. The more often interest is compounded, the larger the effective rate for the same nominal rate. Some GDCs have a built-in conversion between nominal and effective rates; the formula always works.</p>
+  <p data-lang="zh">名义利率 $6\%$ 按季复利时，它为 $1.015^{4} - 1 \approx 0.06136$，即 $6.136\%$。名义利率相同时，复利越频繁，实际利率越大。部分 GDC 内置名义利率与实际利率的换算；公式法始终适用。</p>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: comparing two accounts with the effective annual rate [By hand · GDC check]</span><span data-lang="zh">例题：用实际年利率比较两个账户 [手算 · GDC 验算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Account A offers a nominal annual rate of $5.9\%$ compounded monthly. Account B offers $6.0\%$ compounded half-yearly. Which account has the greater effective annual rate?</span><span data-lang="zh">账户 A 的名义年利率为 $5.9\%$，按月复利；账户 B 为 $6.0\%$，按半年复利。哪个账户的实际年利率更大？</span></p>
   </div>
@@ -637,17 +696,32 @@ body.lang-zh       [data-lang="en"] { display: none; }
   </div>
   </details>
 
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: from Fibonacci to Bernoulli's limit</span><span data-lang="zh">历史：从斐波那契到伯努利的极限</span></div>
+    <p data-lang="en">Leonardo of Pisa (Fibonacci) included problems on investments, interest and partnerships in his <em>Liber Abaci</em> of 1202. Some historians of finance read these problems as early examples of present-value reasoning.</p>
+    <p data-lang="zh">比萨的列奥纳多（斐波那契，<code>Fibonacci</code>）在 1202 年的《计算之书》（<em>Liber Abaci</em>）中收录了关于投资、利息与合伙经营的问题。一些金融史学者把这些问题看作现值（<code>present value</code>）思想的早期例子。</p>
+    <p data-lang="en">In 1683 Jacob Bernoulli asked what happens to 1 unit of money at a nominal rate of $100\%$ a year as compounding becomes more frequent. The growth factor $\left(1 + \frac{1}{k}\right)^{k}$ is $2$ for $k = 1$, $2.25$ for $k = 2$, about $2.613$ for $k = 12$ and about $2.7146$ for $k = 365$.</p>
+    <p data-lang="zh">1683 年，雅各布·伯努利（Jacob Bernoulli）提出：名义年利率为 $100\%$ 时，1 单位的钱随着复利越来越频繁会怎样？增长倍数 $\left(1 + \frac{1}{k}\right)^{k}$ 在 $k = 1$ 时为 $2$，$k = 2$ 时为 $2.25$，$k = 12$ 时约为 $2.613$，$k = 365$ 时约为 $2.7146$。</p>
+    <p data-lang="en">The factor keeps rising but approaches a limit, the number now written $e \approx 2.71828$. Histories of mathematics credit Bernoulli with discovering the constant through this compound-interest question. So more frequent compounding raises the effective rate, but only up to a ceiling.</p>
+    <p data-lang="zh">这个倍数不断增大，但趋近于一个极限，即今天记作 $e \approx 2.71828$ 的数。数学史认为伯努利正是通过这个复利问题发现了该常数。因此，更频繁的复利会提高实际利率，但存在上限。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Liber_Abaci" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Liber Abaci</span><span data-lang="zh">维基百科：Liber Abaci（《计算之书》）</span></a> · <a href="https://en.wikipedia.org/wiki/E_(mathematical_constant)" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: e (mathematical constant)</span><span data-lang="zh">维基百科：e（数学常数）</span></a></p>
+  </div>
+
   <h3><span data-lang="en">Depreciation</span><span data-lang="zh">折旧</span></h3>
-  <p data-lang="en"><strong>Depreciation</strong> is compound growth with a negative rate: an asset loses a fixed percentage of its current value in each period. After $n$ years at $r\%$ per year, $V = V_{0}\left(1 - \frac{r}{100}\right)^{n}$. The value falls by a smaller amount each year because the percentage applies to a smaller number. With $k$ reductions per year the formula becomes $V = V_{0}\left(1 - \frac{r}{100k}\right)^{kn}$.</p>
-  <p data-lang="zh"><strong>折旧</strong>（<code>depreciation</code>）就是增长率为负的复合变化：资产每个周期损失其当前价值的固定百分比。以每年 $r\%$ 计，$n$ 年后 $V = V_{0}\left(1 - \frac{r}{100}\right)^{n}$。由于百分比作用在越来越小的数上，每年下降的绝对值逐年变小。若每年折旧 $k$ 次，则 $V = V_{0}\left(1 - \frac{r}{100k}\right)^{kn}$。</p>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: depreciation of a vehicle</span><span data-lang="zh">例题：车辆的折旧</span></summary>
+  <p data-lang="en"><strong>Depreciation</strong> is compound growth with a negative rate: an asset loses a fixed percentage of its current value in each period. After $n$ years at $r\%$ per year, $V = V_{0}\left(1 - \frac{r}{100}\right)^{n}$.</p>
+  <p data-lang="zh"><strong>折旧</strong>（<code>depreciation</code>）就是增长率为负的复合变化：资产每个周期损失其当前价值的固定百分比。以每年 $r\%$ 计，$n$ 年后 $V = V_{0}\left(1 - \frac{r}{100}\right)^{n}$。</p>
+  <p data-lang="en">The value falls by a smaller amount each year because the percentage applies to a smaller number. With $k$ reductions per year the formula becomes $V = V_{0}\left(1 - \frac{r}{100k}\right)^{kn}$.</p>
+  <p data-lang="zh">由于百分比作用在越来越小的数上，每年下降的绝对值逐年变小。若每年折旧 $k$ 次，则 $V = V_{0}\left(1 - \frac{r}{100k}\right)^{kn}$。</p>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: depreciation of a vehicle [GDC]</span><span data-lang="zh">例题：车辆的折旧 [GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">A delivery van costs 25000 USD new and loses $12\%$ of its value at the end of each year. (a) Find its value after 4 years. (b) After how many whole years is the value first below 10000 USD?</span><span data-lang="zh">一辆送货车新车价 25000 美元，每年年末损失其价值的 $12\%$。(a) 求 4 年后的价值。(b) 价值首次低于 10000 美元发生在第几个整年？</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Step 1. Formula for (a).</strong> The yearly multiplier is $1 - 0.12 = 0.88$.</p>
     <p data-lang="zh"><strong>第 1 步：(a) 的公式。</strong>每年的乘数为 $1 - 0.12 = 0.88$。</p>
-    $$ V \;=\; 25000 \times 0.88^{4} \;\approx\; 14992.38 \text{ USD}. $$
+    $$ V \;=\; 25000 \times 0.88^{4} \;\approx\; 14992.38 $$
+    <p data-lang="en">The value after 4 years is 14992.38 USD.</p>
+    <p data-lang="zh">4 年后的价值为 14992.38 美元。</p>
     <p data-lang="en"><strong>GDC finance solver (TVM).</strong> Enter <code>N = 4, I% = -12, PV = -25000, PMT = 0, FV = ?, P/Y = 1, C/Y = 1</code>. The GDC returns <code>FV = 14992.38</code>. A negative I% models a loss; if your GDC does not accept it, use the formula.</p>
     <p data-lang="zh"><strong>GDC 金融求解器（TVM）。</strong>输入 <code>N = 4, I% = -12, PV = -25000, PMT = 0, FV = ?, P/Y = 1, C/Y = 1</code>。GDC 给出 <code>FV = 14992.38</code>。负的 I% 表示损失；若你的 GDC 不接受负值，就用公式。</p>
     <p data-lang="en"><strong>Step 2. Part (b).</strong> Solve $25000 \times 0.88^{n} < 10000$ with the GDC: graph $y = 25000 \times 0.88^{x}$ and $y = 10000$ and find the intersection, or build a table of values. The curves meet at $x \approx 7.17$. Because the value changes only at the end of each year, check the whole years on either side: after 7 years $25000 \times 0.88^{7} \approx 10216.89 > 10000$, after 8 years $25000 \times 0.88^{8} \approx 8990.86 < 10000$.</p>
@@ -657,39 +731,74 @@ body.lang-zh       [data-lang="en"] { display: none; }
   </div>
   </details>
 
+  <h3><span data-lang="en">Why depreciation is geometric</span><span data-lang="zh">折旧为何是等比的</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: depreciation values form a geometric sequence</span><span data-lang="zh">第一性原理：折旧后的价值构成等比数列</span></div>
+    <p data-lang="en">Write $V_n$ for the value after $n$ years. Each year keeps the fraction $1 - \frac{r}{100}$ of the value, so $V_{n+1} = \left(1 - \frac{r}{100}\right)V_n$.</p>
+    <p data-lang="zh">记 $V_n$ 为 $n$ 年后的价值。每年保留价值的 $1 - \frac{r}{100}$，所以 $V_{n+1} = \left(1 - \frac{r}{100}\right)V_n$。</p>
+    <p data-lang="en">A constant ratio between consecutive terms is exactly what makes a sequence geometric. The first term is $V_0$ and the common ratio is $1 - \frac{r}{100}$, which lies between $0$ and $1$, so $V_n = V_0\left(1 - \frac{r}{100}\right)^{n}$.</p>
+    <p data-lang="zh">相邻两项之比为常数，正是等比数列的定义。首项为 $V_0$，公比为 $1 - \frac{r}{100}$，介于 $0$ 与 $1$ 之间，所以 $V_n = V_0\left(1 - \frac{r}{100}\right)^{n}$。</p>
+    <p data-lang="en">For the van the values are 25000.00, 22000.00, 19360.00, 17036.80 and 14992.38 USD, each $0.88$ times the one before. The yearly losses 3000.00, 2640.00, 2323.20 and 2044.42 USD are also geometric with ratio $0.88$. That is why the value falls by less each year and, in this model, never reaches zero.</p>
+    <p data-lang="zh">这辆车的价值依次为 25000.00、22000.00、19360.00、17036.80、14992.38 美元，每项都是前一项的 $0.88$ 倍。每年的损失 3000.00、2640.00、2323.20、2044.42 美元同样构成公比为 $0.88$ 的等比数列。因此价值每年下降得越来越少，并且在这个模型中永远不会降到零。</p>
+    <p data-lang="en">On a GDC, a negative <code>I%</code> in the TVM solver produces the same terms; the sequence view explains why.</p>
+    <p data-lang="zh">在 GDC 上，TVM 求解器中输入负的 <code>I%</code> 会得到同样的各项；等比数列的观点解释了其中的原因。</p>
+  </div>
+
   <h3><span data-lang="en">Inflation and real value</span><span data-lang="zh">通货膨胀与实际价值</span></h3>
-  <p data-lang="en"><strong>Inflation</strong> is a general rise in prices, usually quoted as a percentage per year. It uses the same compound model. A price that is $P$ today becomes $P\left(1 + \frac{r}{100}\right)^{n}$ after $n$ years of inflation at $r\%$. Because money buys less when prices rise, a sum of money $S$ received in $n$ years has a <strong>real value</strong> in today's prices of $S \div \left(1 + \frac{r}{100}\right)^{n}$. Only the money is nominal; the real value says how much it can buy.</p>
-  <p data-lang="zh"><strong>通货膨胀</strong>（<code>inflation</code>）指物价总体上升，通常以每年的百分比表示，用的仍是复合模型。今天价格为 $P$ 的物品，在年通胀率 $r\%$ 下 $n$ 年后价格为 $P\left(1 + \frac{r}{100}\right)^{n}$。物价上升时同样的钱买到的东西更少，所以 $n$ 年后收到的一笔钱 $S$，按今天价格计的<strong>实际价值</strong>（<code>real value</code>）为 $S \div \left(1 + \frac{r}{100}\right)^{n}$。名义金额不变，实际价值说明它能买到多少东西。</p>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: inflation: a future price and a real value</span><span data-lang="zh">例题：通货膨胀：未来价格与实际价值</span></summary>
+  <p data-lang="en"><strong>Inflation</strong> is a general rise in prices, quoted as a percentage per year. It uses the same compound model. A price that is $P$ today becomes $P\left(1 + \frac{r}{100}\right)^{n}$ after $n$ years of inflation at $r\%$.</p>
+  <p data-lang="zh"><strong>通货膨胀</strong>（<code>inflation</code>）指物价总体上升，以每年的百分比表示，用的仍是复合模型。今天价格为 $P$ 的物品，在年通胀率 $r\%$ 下 $n$ 年后价格为 $P\left(1 + \frac{r}{100}\right)^{n}$。</p>
+  <p data-lang="en">Because money buys less when prices rise, a sum of money $S$ received in $n$ years has a <strong>real value</strong> in today's prices of $S \div \left(1 + \frac{r}{100}\right)^{n}$. Only the money is nominal; the real value says how much it can buy.</p>
+  <p data-lang="zh">物价上升时同样的钱买到的东西更少，所以 $n$ 年后收到的一笔钱 $S$，按今天价格计的<strong>实际价值</strong>（<code>real value</code>）为 $S \div \left(1 + \frac{r}{100}\right)^{n}$。名义金额不变，实际价值说明它能买到多少东西。</p>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: inflation: a future price and a real value [By hand · GDC check]</span><span data-lang="zh">例题：通货膨胀：未来价格与实际价值 [手算 · GDC 验算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Inflation is $2.5\%$ per year. (a) A basket of goods costs 120 USD today. Find its price after 10 years. (b) Inflation is $3\%$ per year. Find the value in today's prices of 5000 USD received in 8 years.</span><span data-lang="zh">通货膨胀率为每年 $2.5\%$。(a) 一篮子商品今天价格为 120 美元，求 10 年后的价格。(b) 若通胀率为每年 $3\%$，求 8 年后收到的 5000 美元按今天价格计的价值。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Step 1. Part (a), growth.</strong></p>
     <p data-lang="zh"><strong>第 1 步：(a) 小问，增长。</strong></p>
-    $$ 120 \times 1.025^{10} \;\approx\; 153.61 \text{ USD}. $$
+    $$ 120 \times 1.025^{10} \;\approx\; 153.61 $$
     <p data-lang="en"><strong>GDC finance solver (TVM).</strong> Enter <code>N = 10, I% = 2.5, PV = -120, PMT = 0, FV = ?, P/Y = 1, C/Y = 1</code>. The GDC returns <code>FV = 153.61</code>.</p>
     <p data-lang="zh"><strong>GDC 金融求解器（TVM）。</strong>输入 <code>N = 10, I% = 2.5, PV = -120, PMT = 0, FV = ?, P/Y = 1, C/Y = 1</code>。GDC 给出 <code>FV = 153.61</code>。</p>
     <p data-lang="en"><strong>Step 2. Part (b), real value.</strong> Divide by the growth in prices over 8 years.</p>
     <p data-lang="zh"><strong>第 2 步：(b) 小问，实际价值。</strong>除以 8 年中的物价增长倍数。</p>
-    $$ \frac{5000}{1.03^{8}} \;\approx\; 3947.05 \text{ USD}. $$
+    $$ \frac{5000}{1.03^{8}} \;\approx\; 3947.05 $$
     <p data-lang="en"><strong>GDC finance solver (TVM).</strong> Enter <code>N = 8, I% = 3, PV = ?, PMT = 0, FV = 5000, P/Y = 1, C/Y = 1</code>. The GDC returns <code>PV = -3947.05</code>. The negative sign only says that this is the amount you would pay in today's money; the real value is 3947.05 USD.</p>
     <p data-lang="zh"><strong>GDC 金融求解器（TVM）。</strong>输入 <code>N = 8, I% = 3, PV = ?, PMT = 0, FV = 5000, P/Y = 1, C/Y = 1</code>。GDC 给出 <code>PV = -3947.05</code>。负号只表示这是你今天要付出的金额；实际价值为 3947.05 美元。</p>
     <p data-lang="en"><strong>Why this works.</strong> Prices are $1.03^{8}$ times higher in 8 years, so 5000 USD then buys what 3947.05 USD buys today.</p>
     <p data-lang="zh"><strong>原理。</strong>8 年后物价是现在的 $1.03^{8}$ 倍，所以那时的 5000 美元只能买到今天 3947.05 美元能买到的东西。</p>
   </div>
   </details>
+
+  <h3><span data-lang="en">Real value of an investment</span><span data-lang="zh">投资的实际价值</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: nominal growth, then divide by price growth</span><span data-lang="zh">第一性原理：先算名义增长，再除以物价增长</span></div>
+    <p data-lang="en">A <strong>nominal</strong> amount is counted in the money of its own date; a <strong>real</strong> value is counted in today's prices. Suppose 5000 USD is invested at $4\%$ a year compounded annually for 10 years while inflation is $2.5\%$ a year.</p>
+    <p data-lang="zh"><strong>名义</strong>（<code>nominal</code>）金额按当时的货币计；<strong>实际</strong>（<code>real</code>）价值按今天的物价计。设 5000 美元以年利率 $4\%$ 按年复利投资 10 年，同期年通胀率为 $2.5\%$。</p>
+    <p data-lang="en">The nominal value grows to $5000 \times 1.04^{10} \approx 7401.22$ USD. Prices grow by the factor $1.025^{10}$ in the same time, so the real value in today's prices is the nominal value divided by that factor:</p>
+    <p data-lang="zh">名义价值增长到 $5000 \times 1.04^{10} \approx 7401.22$ 美元。同期物价增长 $1.025^{10}$ 倍，所以按今天价格计的实际价值等于名义价值除以这个倍数：</p>
+    $$ 5000 \times \frac{1.04^{10}}{1.025^{10}} \;=\; 5000\left(\frac{1.04}{1.025}\right)^{10} \;\approx\; 5781.82 $$
+    <p data-lang="en">So the real growth factor per year is $\frac{1.04}{1.025} \approx 1.014634$, a real rate of about $1.463\%$, and the real value is 5781.82 USD. Subtracting the rates ($4\% - 2.5\% = 1.5\%$) is only an approximation: it gives $5000 \times 1.015^{10} \approx 5802.70$ USD, which is 20.88 USD too high.</p>
+    <p data-lang="zh">因此每年的实际增长倍数为 $\frac{1.04}{1.025} \approx 1.014634$，实际利率约为 $1.463\%$，实际价值为 5781.82 美元。直接把两个利率相减（$4\% - 2.5\% = 1.5\%$）只是近似：它给出 $5000 \times 1.015^{10} \approx 5802.70$ 美元，高出 20.88 美元。</p>
+    <p data-lang="en">GDC route, two TVM solves: <code>N = 10, I% = 4, PV = -5000, PMT = 0, FV = ?, P/Y = 1, C/Y = 1</code> gives <code>FV = 7401.22</code>; then <code>N = 10, I% = 2.5, PV = ?, PMT = 0, FV = 7401.22, P/Y = 1, C/Y = 1</code> gives <code>PV = -5781.82</code>. The sign only marks the direction of the money; the real value is 5781.82 USD. If a question tells you which method to use, follow it.</p>
+    <p data-lang="zh">GDC 方法，两次 TVM 求解：<code>N = 10, I% = 4, PV = -5000, PMT = 0, FV = ?, P/Y = 1, C/Y = 1</code> 得 <code>FV = 7401.22</code>；再用 <code>N = 10, I% = 2.5, PV = ?, PMT = 0, FV = 7401.22, P/Y = 1, C/Y = 1</code> 得 <code>PV = -5781.82</code>。符号只表示资金方向；实际价值为 5781.82 美元。若题目指定了方法，就按题目要求做。</p>
+  </div>
   <div class="concept-box red">
-    <strong><span data-lang="en">Common Mistake: dividing by $k$ but forgetting to multiply the exponent</span><span data-lang="zh">常见错误：除以 $k$ 却忘了乘指数</span></strong>
+    <strong><span data-lang="en">Mistake to avoid: dividing the rate but not multiplying the exponent</span><span data-lang="zh">易错点：利率除以了每年期数，却忘了乘指数</span></strong>
     <span data-lang="en">With compounding $k$ times a year, both parts change: the rate per period is $\frac{r}{100k}$ <em>and</em> the exponent is $kn$. Using $\left(1 + \frac{3.6}{1200}\right)^{5}$ for the 5-year monthly example computes only 5 months of interest. Also keep unrounded values in the GDC and round only the final money amount to 2 d.p.</span><span data-lang="zh">每年复利 $k$ 次时，两处都要改：每期利率是 $\frac{r}{100k}$，<em>并且</em>指数是 $kn$。在 5 年按月复利的例子里写成 $\left(1 + \frac{3.6}{1200}\right)^{5}$，只算了 5 个月的利息。另外 GDC 中保留未舍入的值，只对最终金额取 2 位小数。</span>
   </div>
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Write the formula with the numbers substituted <strong>and</strong> the values you typed into the finance solver (<code>N</code>, <code>I%</code>, <code>PV</code>, <code>PMT</code>, <code>FV</code>, <code>P/Y</code>, <code>C/Y</code>), so that your method can be followed even if one entry is wrong. State the currency, round money to 2 d.p. only at the end unless the question asks otherwise, and check that the answer is sensible: a compounding balance must exceed the deposit, and a depreciating value must be smaller than the purchase price.</p>
-    <p data-lang="zh">写出代入数值的公式<strong>以及</strong>你在金融求解器中输入的值（<code>N</code>、<code>I%</code>、<code>PV</code>、<code>PMT</code>、<code>FV</code>、<code>P/Y</code>、<code>C/Y</code>），这样即使某个输入有误，你的方法也能被看清。写明货币单位；除非题目另有要求，金额只在最后取 2 位小数。并检查答案是否合理：复利增长的余额必须大于本金，折旧后的价值必须小于购买价。</p>
+    <p data-lang="en">Write the formula with the numbers substituted <strong>and</strong> the values you typed into the finance solver (<code>N</code>, <code>I%</code>, <code>PV</code>, <code>PMT</code>, <code>FV</code>, <code>P/Y</code>, <code>C/Y</code>), so that your method can be followed even if one entry is wrong.</p>
+    <p data-lang="zh">写出代入数值的公式<strong>以及</strong>你在金融求解器中输入的值（<code>N</code>、<code>I%</code>、<code>PV</code>、<code>PMT</code>、<code>FV</code>、<code>P/Y</code>、<code>C/Y</code>），这样即使某个输入有误，你的方法也能被看清。</p>
+    <p data-lang="en">State the currency, round money to 2 d.p. only at the end unless the question asks otherwise, and check that the answer is sensible: a compounding balance must exceed the deposit, and a depreciating value must be smaller than the purchase price.</p>
+    <p data-lang="zh">写明货币单位；除非题目另有要求，金额只在最后取 2 位小数。并检查答案是否合理：复利增长的余额必须大于本金，折旧后的价值必须小于购买价。</p>
   </div>
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the compound interest formula. Then identify $PV$, $r$, $k$ and $n$ for 3000 USD invested at $4.8\%$ a year compounded annually for 7 years, and find the final value.</span><span data-lang="zh">写出复利公式。然后指出 3000 美元以年利率 $4.8\%$ 按年复利投资 7 年时的 $PV$、$r$、$k$ 与 $n$，并求终值。</span></summary>
+      <div class="sg-a"><p data-lang="en">$FV = PV\left(1 + \frac{r}{100k}\right)^{kn}$, where $PV$ is the amount invested, $r\%$ the nominal annual rate, $k$ the number of compounding periods per year and $n$ the number of years. Here $PV = 3000$, $r = 4.8$, $k = 1$ (annually) and $n = 7$, so $FV = 3000 \times 1.048^{7} \approx 4165.34$ USD. TVM: <code>N = 7, I% = 4.8, PV = -3000, PMT = 0, P/Y = 1, C/Y = 1</code> gives <code>FV = 4165.34</code>.</p><p data-lang="zh">$FV = PV\left(1 + \frac{r}{100k}\right)^{kn}$，其中 $PV$ 为投资额，$r\%$ 为名义年利率，$k$ 为每年计息次数，$n$ 为年数。此处 $PV = 3000$，$r = 4.8$，$k = 1$（按年），$n = 7$，所以 $FV = 3000 \times 1.048^{7} \approx 4165.34$ 美元。TVM：<code>N = 7, I% = 4.8, PV = -3000, PMT = 0, P/Y = 1, C/Y = 1</code> 得 <code>FV = 4165.34</code>。</p></div>
+    </details>
     <details class="sg-q">
       <summary><span data-lang="en">4500 USD is invested at a nominal annual rate of $2.8\%$ compounded quarterly for 6 years. Find the final value.</span><span data-lang="zh">4500 美元以名义年利率 $2.8\%$ 按季复利投资 6 年。求终值。</span></summary>
       <div class="sg-a"><p data-lang="en">$k = 4$, $n = 6$, so $N = 24$ and the rate per quarter is $\frac{2.8}{400} = 0.007$. $FV = 4500 \times 1.007^{24} \approx 5320.10$ USD. TVM: <code>N = 24, I% = 2.8, PV = -4500, PMT = 0, P/Y = 4, C/Y = 4</code> gives <code>FV = 5320.10</code>.</p><p data-lang="zh">$k = 4$，$n = 6$，所以 $N = 24$，每季度利率为 $\frac{2.8}{400} = 0.007$。$FV = 4500 \times 1.007^{24} \approx 5320.10$ 美元。TVM：<code>N = 24, I% = 2.8, PV = -4500, PMT = 0, P/Y = 4, C/Y = 4</code> 得 <code>FV = 5320.10</code>。</p></div>
@@ -705,6 +814,10 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <details class="sg-q">
       <summary><span data-lang="en">Inflation is $2\%$ per year. A student says that 1000 USD in 5 years is "still worth 1000 USD". Correct the statement and give the real value of the 1000 USD in today's prices.</span><span data-lang="zh">通胀率为每年 $2\%$。有学生说 5 年后的 1000 美元"仍然值 1000 美元"。请纠正这一说法，并求这 1000 美元按今天价格计的实际价值。</span></summary>
       <div class="sg-a"><p data-lang="en">The amount is still 1000 USD, but prices are $1.02^{5} \approx 1.1041$ times higher, so it buys less. Real value $= \frac{1000}{1.02^{5}} \approx 905.73$ USD in today's prices.</p><p data-lang="zh">金额仍是 1000 美元，但物价是现在的 $1.02^{5} \approx 1.1041$ 倍，所以买到的东西变少。实际价值 $= \frac{1000}{1.02^{5}} \approx 905.73$ 美元（按今天价格）。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">2000 USD is invested at $5\%$ a year compounded annually for 6 years while inflation is $3\%$ a year. Find the nominal value at the end and its real value in today's prices.</span><span data-lang="zh">2000 美元以年利率 $5\%$ 按年复利投资 6 年，同期年通胀率为 $3\%$。求期末的名义价值及其按今天价格计的实际价值。</span></summary>
+      <div class="sg-a"><p data-lang="en">Nominal value: $2000 \times 1.05^{6} \approx 2680.19$ USD (TVM: <code>N = 6, I% = 5, PV = -2000, PMT = 0, P/Y = 1, C/Y = 1</code> gives <code>FV = 2680.19</code>). Real value: $\frac{2680.19}{1.03^{6}} \approx 2244.62$ USD in today's prices. Subtracting the rates ($2\%$ a year) would only approximate this.</p><p data-lang="zh">名义价值：$2000 \times 1.05^{6} \approx 2680.19$ 美元（TVM：<code>N = 6, I% = 5, PV = -2000, PMT = 0, P/Y = 1, C/Y = 1</code> 得 <code>FV = 2680.19</code>）。实际价值：$\frac{2680.19}{1.03^{6}} \approx 2244.62$ 美元（按今天价格）。直接把利率相减（每年 $2\%$）只能得到近似值。</p></div>
     </details>
   </div>
 </section>
@@ -770,7 +883,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <li data-lang="en"><strong>Withdrawal annuity:</strong> you pay a fund in now, <code>PV</code> negative, and then receive regular payments, <code>PMT</code> positive, with <code>FV = 0</code> if the fund is used up.</li>
     <li data-lang="zh"><strong>取款年金：</strong>你现在向基金存入，<code>PV</code> 为负；之后定期收到款项，<code>PMT</code> 为正；基金用完时 <code>FV = 0</code>。</li>
   </ul>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: solving for the interest rate</span><span data-lang="zh">例题：求利率</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: solving for the interest rate [GDC]</span><span data-lang="zh">例题：求利率 [GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">6000 USD is invested for 3 years with interest compounded quarterly and grows to 7000 USD. Find the nominal annual interest rate.</span><span data-lang="zh">6000 美元投资 3 年，按季复利，增长到 7000 美元。求名义年利率。</span></p>
   </div>
@@ -785,7 +898,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>原理。</strong>求解器找出使三个金额项之和为零的唯一利率。若 <code>PV</code> 与 <code>FV</code> 都输入为正数，则任何利率都无法使它们抵消，GDC 就会报错。</p>
   </div>
   </details>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: solving for the number of periods</span><span data-lang="zh">例题：求期数</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: solving for the number of periods [GDC]</span><span data-lang="zh">例题：求期数 [GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">2500 USD is invested at a nominal annual rate of $4.2\%$ compounded monthly. How long does it take to reach 4000 USD?</span><span data-lang="zh">2500 美元以名义年利率 $4.2\%$ 按月复利投资。需要多长时间才能达到 4000 美元？</span></p>
   </div>
@@ -800,7 +913,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>结论。</strong>余额在 135 个月后首次达到 4000 美元，即 11 年 3 个月。</p>
   </div>
   </details>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: solving for the present value</span><span data-lang="zh">例题：求现值</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: solving for the present value [GDC]</span><span data-lang="zh">例题：求现值 [GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">How much must be invested now at a nominal annual rate of $3.9\%$ compounded quarterly so that the account holds 20000 USD in 5 years?</span><span data-lang="zh">名义年利率 $3.9\%$ 按季复利，现在须投资多少钱，才能使 5 年后账户有 20000 美元？</span></p>
   </div>
@@ -811,28 +924,38 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>GDC 金融求解器（TVM）。</strong>输入 <code>N = 20, I% = 3.9, PV = ?, PMT = 0, FV = 20000, P/Y = 4, C/Y = 4</code>。对 PV 求解：GDC 给出 <code>PV = -16472.24</code>。负号表示这是存入的钱；须投资的金额为 16472.24 美元。</p>
     <p data-lang="en"><strong>Step 2. Formula check.</strong></p>
     <p data-lang="zh"><strong>第 2 步：公式检验。</strong></p>
-    $$ PV \;=\; \frac{20000}{\left(1 + \frac{3.9}{400}\right)^{20}} \;=\; \frac{20000}{1.00975^{20}} \;\approx\; 16472.24 \text{ USD}. $$
+    $$ PV \;=\; \frac{20000}{\left(1 + \frac{3.9}{400}\right)^{20}} \;=\; \frac{20000}{1.00975^{20}} \;\approx\; 16472.24 $$
     <p data-lang="en"><strong>Why this works.</strong> Working back from the future value divides by the growth factor instead of multiplying by it.</p>
     <p data-lang="zh"><strong>原理。</strong>从终值倒推是除以增长因子，而不是乘以它。</p>
   </div>
   </details>
   <div class="concept-box red">
-    <strong><span data-lang="en">Common Mistake: inconsistent signs and double dividing by $k$</span><span data-lang="zh">常见错误：符号不一致与重复除以 $k$</span></strong>
-    <span data-lang="en">Two errors account for most wrong solver answers. (1) Entering <code>PV</code> and <code>FV</code> with the same sign: the equation then has no sensible solution, so you get an error or a negative number of periods. (2) Typing <code>I% = 0.3</code> (the monthly rate) when the nominal annual rate is 3.6: the solver divides by <code>C/Y</code> itself, so enter 3.6.</span><span data-lang="zh">大多数求解器出错的结果来自两类错误。(1) <code>PV</code> 与 <code>FV</code> 输入了相同的符号：方程此时没有合理的解，你会得到错误提示或负的期数。(2) 名义年利率为 3.6 时却输入 <code>I% = 0.3</code>（月利率）：求解器会自己除以 <code>C/Y</code>，所以应输入 3.6。</span>
+    <strong><span data-lang="en">Mistake to avoid: inconsistent signs and dividing the rate twice</span><span data-lang="zh">易错点：符号不一致与重复除以每年期数</span></strong>
+    <span data-lang="en">Two entry errors give wrong solver answers. (1) Entering <code>PV</code> and <code>FV</code> with the same sign: the equation then has no sensible solution, so you get an error or a negative number of periods. (2) Typing <code>I% = 0.3</code> (the monthly rate) when the nominal annual rate is 3.6: the solver divides by <code>C/Y</code> itself, so enter 3.6.</span><span data-lang="zh">以下两类输入错误会让求解器给出错误结果。(1) <code>PV</code> 与 <code>FV</code> 输入了相同的符号：方程此时没有合理的解，你会得到错误提示或负的期数。(2) 名义年利率为 3.6 时却输入 <code>I% = 0.3</code>（月利率）：求解器会自己除以 <code>C/Y</code>，所以应输入 3.6。</span>
   </div>
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">A GDC is always available in the exam, so using the finance solver is appropriate, but the working still has to be readable: list the seven entries with the unknown marked "?", say which entry the GDC solved for, and state the sign choice in a few words (for example "deposit is negative"). Give an unknown number of periods as a whole number of payments when the question is about payments, and round only the final money amount to 2 d.p.</p>
-    <p data-lang="zh">考试中始终可以使用 GDC，所以使用金融求解器是合适的，但解题过程仍需清晰可读：列出七个输入项并把未知项标为"?"，说明 GDC 对哪一项求解，并用几个字交代符号选择（例如"存款为负"）。当题目问的是付款次数时，期数要给成整数期；只对最终的金额取 2 位小数。</p>
+    <p data-lang="en">A GDC is always available in the exam, so using the finance solver is appropriate, but the working still has to be readable: list the seven entries with the unknown marked "?", say which entry the GDC solved for, and state the sign choice in a few words (for example "deposit is negative").</p>
+    <p data-lang="zh">考试中始终可以使用 GDC，所以使用金融求解器是合适的，但解题过程仍需清晰可读：列出七个输入项并把未知项标为"?"，说明 GDC 对哪一项求解，并用几个字交代符号选择（例如"存款为负"）。</p>
+    <p data-lang="en">Give an unknown number of periods as a whole number of payments when the question is about payments, and round only the final money amount to 2 d.p.</p>
+    <p data-lang="zh">当题目问的是付款次数时，期数要给成整数期；只对最终的金额取 2 位小数。</p>
   </div>
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">State what each of the seven finance-solver entries <code>N</code>, <code>I%</code>, <code>PV</code>, <code>PMT</code>, <code>FV</code>, <code>P/Y</code> and <code>C/Y</code> means.</span><span data-lang="zh">说明金融求解器七个输入项 <code>N</code>、<code>I%</code>、<code>PV</code>、<code>PMT</code>、<code>FV</code>、<code>P/Y</code>、<code>C/Y</code> 各自的含义。</span></summary>
+      <div class="sg-a"><p data-lang="en"><code>N</code>: total number of payments or compounding periods. <code>I%</code>: nominal annual interest rate as a percentage. <code>PV</code>: present value, the amount at the start. <code>PMT</code>: the regular payment each period. <code>FV</code>: future value, the amount at the end. <code>P/Y</code>: payments per year. <code>C/Y</code>: compounding periods per year.</p><p data-lang="zh"><code>N</code>：付款或计息的总期数。<code>I%</code>：名义年利率，以百分数输入。<code>PV</code>：现值，即起始金额。<code>PMT</code>：每期的固定付款。<code>FV</code>：终值，即期末金额。<code>P/Y</code>：每年付款次数。<code>C/Y</code>：每年计息次数。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A student enters <code>PV = 6000</code> and <code>FV = 7000</code>, both positive, with <code>PMT = 0</code>, and the GDC reports an error when solving for <code>I%</code>. Explain why.</span><span data-lang="zh">某学生输入 <code>PV = 6000</code> 与 <code>FV = 7000</code>（都为正），<code>PMT = 0</code>，对 <code>I%</code> 求解时 GDC 报错。解释原因。</span></summary>
+      <div class="sg-a"><p data-lang="en">The solver needs $PV(1+i)^{N} + FV = 0$ when <code>PMT = 0</code>. With both values positive, the left side is positive for every rate with $1 + i > 0$, so no rate makes the sum zero and there is no solution. From the investor's view the 6000 USD is paid out, so enter <code>PV = -6000</code>.</p><p data-lang="zh"><code>PMT = 0</code> 时，求解器要求 $PV(1+i)^{N} + FV = 0$。两个值都为正时，对任何满足 $1 + i > 0$ 的利率，左边都为正，没有利率能使和为零，所以无解。从投资者的视角，6000 美元是付出的钱，应输入 <code>PV = -6000</code>。</p></div>
+    </details>
     <details class="sg-q">
       <summary><span data-lang="en">Complete the sentence: in a loan problem, <code>PV</code> is ______ and <code>PMT</code> is ______ because ______.</span><span data-lang="zh">补全句子：在贷款问题中，<code>PV</code> 为______，<code>PMT</code> 为______，因为______。</span></summary>
       <div class="sg-a"><p data-lang="en"><code>PV</code> is positive and <code>PMT</code> is negative, because the borrower receives the loan (money in) and then pays each repayment out (money out). <code>FV = 0</code> when the loan is fully repaid.</p><p data-lang="zh"><code>PV</code> 为正，<code>PMT</code> 为负，因为借款人先收到贷款（资金流入），之后每期付出还款（资金流出）。贷款还清时 <code>FV = 0</code>。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">3000 USD is invested at a nominal annual rate of $5\%$ compounded annually for 4 years. Give the finance-solver entries and find the final value.</span><span data-lang="zh">3000 美元以名义年利率 $5\%$ 按年复利投资 4 年。写出金融求解器的输入项并求终值。</span></summary>
+      <summary><span data-lang="en">3000 USD is invested at a nominal annual rate of $5\%$ compounded annually for 4 years. Give the finance-solver entries, find the final value and check it with the formula.</span><span data-lang="zh">3000 美元以名义年利率 $5\%$ 按年复利投资 4 年。写出金融求解器的输入项，求终值，并用公式检验。</span></summary>
       <div class="sg-a"><p data-lang="en"><code>N = 4, I% = 5, PV = -3000, PMT = 0, FV = ?, P/Y = 1, C/Y = 1</code>. Formula: $3000 \times 1.05^{4} = 3646.51875$, so <code>FV = 3646.52</code> USD.</p><p data-lang="zh"><code>N = 4, I% = 5, PV = -3000, PMT = 0, FV = ?, P/Y = 1, C/Y = 1</code>。公式：$3000 \times 1.05^{4} = 3646.51875$，所以 <code>FV = 3646.52</code> 美元。</p></div>
     </details>
     <details class="sg-q">
@@ -867,15 +990,15 @@ body.lang-zh       [data-lang="en"] { display: none; }
   </div>
   <div class="cram-cheat" data-lang="en">
     <strong>Loan and amortization.</strong> A <em>loan</em> of $PV$ is repaid by equal <em>repayments</em> at the end of each period for $N$ periods. <strong>Amortization</strong> means that every repayment pays the interest owed for that period first, and the rest reduces the balance. With rate per period $i = \frac{r}{100k}$,
-    $$ PMT \;=\; \frac{PV\,i}{1 - (1+i)^{-N}}, \qquad \text{interest} = \text{balance} \times i, \qquad \text{principal} = PMT - \text{interest}. $$
-    The balance after $k$ payments is $PV(1+i)^{k} - PMT\,\frac{(1+i)^{k} - 1}{i}$, and the total interest over the loan is $N \times PMT - PV$.
+    $$ PMT \;=\; \frac{PV\,i}{1 - (1+i)^{-N}}. $$
+    In each payment, the interest is $i$ times the balance before that payment, and the principal is $PMT$ minus that interest. The balance after $k$ payments is $PV(1+i)^{k} - PMT\,\frac{(1+i)^{k} - 1}{i}$, and the total interest over the loan is $N \times PMT - PV$.
   </div>
   <div class="cram-cheat" data-lang="zh">
     <strong>贷款与分期摊还。</strong><em>贷款</em>（<code>loan</code>）$PV$ 通过在每期期末等额<em>还款</em>（<code>repayment</code>）、共 $N$ 期还清。<strong>分期摊还</strong>（<code>amortization</code>）指每次还款先付清该期应付的利息，余下部分用来减少余额。设每期利率 $i = \frac{r}{100k}$，则
-    $$ PMT \;=\; \frac{PV\,i}{1 - (1+i)^{-N}}, \qquad \text{interest} = \text{balance} \times i, \qquad \text{principal} = PMT - \text{interest}. $$
-    还款 $k$ 次后的余额为 $PV(1+i)^{k} - PMT\,\frac{(1+i)^{k} - 1}{i}$，贷款全期总利息为 $N \times PMT - PV$。
+    $$ PMT \;=\; \frac{PV\,i}{1 - (1+i)^{-N}}. $$
+    每次还款中，利息等于 $i$ 乘以该次还款前的余额，本金等于 $PMT$ 减去这部分利息。还款 $k$ 次后的余额为 $PV(1+i)^{k} - PMT\,\frac{(1+i)^{k} - 1}{i}$，贷款全期总利息为 $N \times PMT - PV$。
   </div>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: the repayment and the total interest on a loan</span><span data-lang="zh">例题：贷款的还款额与总利息</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: the repayment and the total interest on a loan [By hand · GDC check]</span><span data-lang="zh">例题：贷款的还款额与总利息 [手算 · GDC 验算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">A bank lends 18000 USD at a nominal annual rate of $6\%$ compounded monthly. The loan is repaid by equal payments at the end of each month for 2 years. Find (a) the monthly payment and (b) the total interest paid.</span><span data-lang="zh">银行以名义年利率 $6\%$ 按月复利贷出 18000 美元。贷款在 2 年内每月月末等额还款。求 (a) 每月还款额；(b) 所付总利息。</span></p>
   </div>
@@ -884,7 +1007,9 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>第 1 步：设定。</strong>$PV = 18000$（收到的钱，为正），$N = 24$，月利率 $i = \frac{6}{1200} = 0.005$，贷款最终还清，所以 $FV = 0$。</p>
     <p data-lang="en"><strong>Step 2. Formula route for (a).</strong></p>
     <p data-lang="zh"><strong>第 2 步：(a) 的公式法。</strong></p>
-    $$ PMT \;=\; \frac{18000 \times 0.005}{1 - 1.005^{-24}} \;\approx\; 797.77 \text{ USD per month}. $$
+    $$ PMT \;=\; \frac{18000 \times 0.005}{1 - 1.005^{-24}} \;\approx\; 797.77 $$
+    <p data-lang="en">The monthly payment is 797.77 USD.</p>
+    <p data-lang="zh">每月还款额为 797.77 美元。</p>
     <p data-lang="en"><strong>GDC finance solver (TVM).</strong> Enter <code>N = 24, I% = 6, PV = 18000, PMT = ?, FV = 0, P/Y = 12, C/Y = 12</code>. The GDC returns <code>PMT = -797.77</code>. The negative sign says each repayment is money paid out.</p>
     <p data-lang="zh"><strong>GDC 金融求解器（TVM）。</strong>输入 <code>N = 24, I% = 6, PV = 18000, PMT = ?, FV = 0, P/Y = 12, C/Y = 12</code>。GDC 给出 <code>PMT = -797.77</code>。负号表示每次还款都是付出的钱。</p>
     <p data-lang="en"><strong>Step 3. Part (b).</strong> Use the unrounded payment stored by the GDC (797.7710 USD): total repaid $= 24 \times 797.7710 = 19146.50$ USD, so total interest $= 19146.50 - 18000 = 1146.50$ USD. A bank that rounds each payment to 797.77 USD collects 19146.48 USD, a few cents less, so state which you used.</p>
@@ -894,18 +1019,34 @@ body.lang-zh       [data-lang="en"] { display: none; }
   </div>
   </details>
 
+  <h3><span data-lang="en">Where the payment formula comes from</span><span data-lang="zh">还款公式从何而来</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the loan payment from a geometric series</span><span data-lang="zh">第一性原理：由等比级数得出贷款还款额</span></div>
+    <p data-lang="en">Let $B_j$ be the balance after $j$ payments, with $B_0 = PV$. In each period the balance grows by the factor $1 + i$ and then one payment is subtracted: $B_{j} = B_{j-1}(1+i) - PMT$.</p>
+    <p data-lang="zh">设 $B_j$ 为还款 $j$ 次后的余额，$B_0 = PV$。每一期余额先乘以 $1 + i$，再减去一次还款：$B_{j} = B_{j-1}(1+i) - PMT$。</p>
+    <p data-lang="en">Unrolling this, the loan grows for $j$ periods and each payment is grown from the date it is made, so the payments form a geometric series with common ratio $1 + i$:</p>
+    <p data-lang="zh">逐步展开，贷款增长了 $j$ 期，每笔还款也从付款之日起增长，所以各笔还款构成公比为 $1 + i$ 的等比级数：</p>
+    $$ B_{j} \;=\; PV(1+i)^{j} - PMT\left[1 + (1+i) + \cdots + (1+i)^{j-1}\right] \;=\; PV(1+i)^{j} - PMT\,\frac{(1+i)^{j} - 1}{i} $$
+    <p data-lang="en">The loan is repaid when $B_N = 0$. Solving for $PMT$ and dividing the numerator and denominator by $(1+i)^{N}$ gives $PMT = \frac{PV\,i}{1 - (1+i)^{-N}}$. For the loan above, $\frac{18000 \times 0.005}{1 - 1.005^{-24}} \approx 797.77$ USD, matching the GDC.</p>
+    <p data-lang="zh">当 $B_N = 0$ 时贷款还清。解出 $PMT$，并把分子分母同除以 $(1+i)^{N}$，得 $PMT = \frac{PV\,i}{1 - (1+i)^{-N}}$。对上面的贷款，$\frac{18000 \times 0.005}{1 - 1.005^{-24}} \approx 797.77$ 美元，与 GDC 一致。</p>
+    <p data-lang="en">This is the TVM equation of Section B3.2 with $FV = 0$. The GDC finance solver is the practical route in this unit; the derivation explains why the balance formula in the cheat sheet holds.</p>
+    <p data-lang="zh">这正是 B3.2 节中 $FV = 0$ 时的 TVM 方程。本单元的实际做法是用 GDC 金融求解器；推导说明了速记框中的余额公式为何成立。</p>
+  </div>
+
   <h3><span data-lang="en">Amortization table</span><span data-lang="zh">分期摊还表</span></h3>
-  <p data-lang="en">An <strong>amortization table</strong> lists, for each payment, the interest, the principal repaid and the balance left. For payment $k$: interest $= i \times$ (previous balance), principal $= PMT -$ interest, new balance $=$ previous balance $-$ principal. Rows below are for the loan above, shown to 2 d.p. but calculated from unrounded values, so a displayed row can differ from a hand sum by 0.01.</p>
-  <p data-lang="zh"><strong>分期摊还表</strong>（<code>amortization table</code>）逐次列出利息、偿还的本金和剩余余额。第 $k$ 次还款：利息 $= i \times$（上一次余额），本金 $= PMT -$ 利息，新余额 $=$ 上一次余额 $-$ 本金。下表对应上面的贷款，数值显示到 2 位小数，但由未舍入值算出，所以显示的某行可能与手算之和相差 0.01。</p>
+  <p data-lang="en">An <strong>amortization table</strong> lists, for each payment, the interest, the principal repaid and the balance left. For payment $k$: interest $= i \times$ (previous balance), principal $= PMT -$ interest, new balance $=$ previous balance $-$ principal.</p>
+  <p data-lang="zh"><strong>分期摊还表</strong>（<code>amortization table</code>）逐次列出利息、偿还的本金和剩余余额。第 $k$ 次还款：利息 $= i \times$（上一次余额），本金 $= PMT -$ 利息，新余额 $=$ 上一次余额 $-$ 本金。</p>
+  <p data-lang="en">Rows below are for the loan above, where every payment is 797.77 USD. Values are shown to 2 d.p. but calculated from unrounded values, so a displayed row can differ from a hand sum by 0.01.</p>
+  <p data-lang="zh">下表对应上面的贷款，每次还款均为 797.77 美元。数值显示到 2 位小数，但由未舍入值算出，所以显示的某行可能与手算之和相差 0.01。</p>
   <div class="table-wrap">
   <table>
-    <tr><th><span data-lang="en">Payment $k$</span><span data-lang="zh">还款次数 $k$</span></th><th><span data-lang="en">Payment (USD)</span><span data-lang="zh">还款额（美元）</span></th><th><span data-lang="en">Interest (USD)</span><span data-lang="zh">利息（美元）</span></th><th><span data-lang="en">Principal (USD)</span><span data-lang="zh">本金（美元）</span></th><th><span data-lang="en">Balance (USD)</span><span data-lang="zh">余额（美元）</span></th></tr>
-    <tr><td>$1$</td><td>797.77</td><td>90.00</td><td>707.77</td><td>17292.23</td></tr>
-    <tr><td>$2$</td><td>797.77</td><td>86.46</td><td>711.31</td><td>16580.92</td></tr>
-    <tr><td>$3$</td><td>797.77</td><td>82.90</td><td>714.87</td><td>15866.05</td></tr>
-    <tr><td>$12$</td><td>797.77</td><td>50.08</td><td>747.69</td><td>9269.25</td></tr>
-    <tr><td>$13$</td><td>797.77</td><td>46.35</td><td>751.42</td><td>8517.82</td></tr>
-    <tr><td>$24$</td><td>797.77</td><td>3.97</td><td>793.80</td><td>0.00</td></tr>
+    <tr><th><span data-lang="en">Payment number</span><span data-lang="zh">还款序号</span></th><th><span data-lang="en">Interest (USD)</span><span data-lang="zh">利息（美元）</span></th><th><span data-lang="en">Principal (USD)</span><span data-lang="zh">本金（美元）</span></th><th><span data-lang="en">Balance (USD)</span><span data-lang="zh">余额（美元）</span></th></tr>
+    <tr><td>$1$</td><td>90.00</td><td>707.77</td><td>17292.23</td></tr>
+    <tr><td>$2$</td><td>86.46</td><td>711.31</td><td>16580.92</td></tr>
+    <tr><td>$3$</td><td>82.90</td><td>714.87</td><td>15866.05</td></tr>
+    <tr><td>$12$</td><td>50.08</td><td>747.69</td><td>9269.25</td></tr>
+    <tr><td>$13$</td><td>46.35</td><td>751.42</td><td>8517.82</td></tr>
+    <tr><td>$24$</td><td>3.97</td><td>793.80</td><td>0.00</td></tr>
   </table>
   </div>
   <figure class="sg-fig" role="group">
@@ -962,16 +1103,16 @@ body.lang-zh       [data-lang="en"] { display: none; }
     </svg>
     <figcaption><span data-lang="en">Figure 1. Drawn to scale. The balance of the 18000 USD loan after $k$ monthly payments of 797.77 USD at a nominal annual rate of $6\%$ compounded monthly. It starts at 18000. Marked values: after 6 payments the balance is 13699.94 USD, after 12 payments 9269.25 USD, after 18 payments 4703.96 USD, and after 24 payments 0. The fall steepens slightly month by month, because each payment removes more principal than the one before.</span><span data-lang="zh">图 1. 按比例绘制。18000 美元贷款在每月还款 797.77 美元、名义年利率 $6\%$ 按月复利下，还款 $k$ 次后的余额。标出的数值：还款 6 次后余额为 13699.94 美元，12 次后为 9269.25 美元，18 次后为 4703.96 美元，24 次后为 0。余额的下降逐月略微变陡，因为每次还款偿还的本金比前一次更多。</span></figcaption>
   </figure>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: the balance after k payments and one row of the table</span><span data-lang="zh">例题：还款 k 次后的余额与表中的一行</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: the balance after k payments and one row of the table [By hand · GDC check]</span><span data-lang="zh">例题：还款 k 次后的余额与表中的一行 [手算 · GDC 验算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">For the loan above, find (a) the balance after 12 payments and (b) the interest and the principal in the 13th payment.</span><span data-lang="zh">对上面的贷款，求 (a) 还款 12 次后的余额；(b) 第 13 次还款中的利息和本金。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Step 1. Balance by formula.</strong></p>
     <p data-lang="zh"><strong>第 1 步：用公式求余额。</strong></p>
-    $$ 18000 \times 1.005^{12} - 797.7710 \times \frac{1.005^{12} - 1}{0.005} \;\approx\; 9269.25 \text{ USD}. $$
+    $$ 18000 \times 1.005^{12} - 797.7710 \times \frac{1.005^{12} - 1}{0.005} \;\approx\; 9269.25 $$
     <p data-lang="en"><strong>GDC finance solver (TVM).</strong> Enter <code>N = 12, I% = 6, PV = 18000, PMT = -797.7710 (the stored value), FV = ?, P/Y = 12, C/Y = 12</code>. The GDC returns <code>FV = -9269.25</code>. A negative <code>FV</code> means you still owe that amount, so the balance is 9269.25 USD. Use the stored, unrounded payment: typing 797.77 changes the last digits.</p>
-    <p data-lang="zh"><strong>GDC 金融求解器（TVM）。</strong>输入 <code>N = 12, I% = 6, PV = 18000, PMT = -797.7710 (the stored value), FV = ?, P/Y = 12, C/Y = 12</code>。GDC 给出 <code>FV = -9269.25</code>。<code>FV</code> 为负表示你仍欠这么多，所以余额为 9269.25 美元。使用存储的未舍入还款额：输入 797.77 会改变末几位数字。</p>
+    <p data-lang="zh"><strong>GDC 金融求解器（TVM）。</strong>输入 <code>N = 12, I% = 6, PV = 18000, PMT = -797.7710, FV = ?, P/Y = 12, C/Y = 12</code>（<code>PMT</code> 取存储的值）。GDC 给出 <code>FV = -9269.25</code>。<code>FV</code> 为负表示你仍欠这么多，所以余额为 9269.25 美元。使用存储的未舍入还款额：输入 797.77 会改变末几位数字。</p>
     <p data-lang="en"><strong>Step 2. The 13th payment.</strong> The balance before it is 9269.25 USD, so interest $= 0.005 \times 9269.25 = 46.35$ USD and principal $= 797.77 - 46.35 = 751.42$ USD. The new balance is 8517.82 USD (the table row, from unrounded values; subtracting the rounded figures gives 8517.83).</p>
     <p data-lang="zh"><strong>第 2 步：第 13 次还款。</strong>此前余额为 9269.25 美元，所以利息 $= 0.005 \times 9269.25 = 46.35$ 美元，本金 $= 797.77 - 46.35 = 751.42$ 美元。新余额为 8517.82 美元（表中该行，由未舍入值算出；用已舍入的数相减会得到 8517.83）。</p>
     <p data-lang="en"><strong>Why this works.</strong> The balance after $k$ payments is the loan grown for $k$ months minus the growth of the payments already made; the GDC evaluates exactly that. After half of the payments (12 of 24), the balance is still more than half of the loan (9269.25 is above 9000), because early payments are mostly interest.</p>
@@ -1116,11 +1257,11 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <text class="lbl" data-lang="en" x="225.0" y="262.0" text-anchor="middle">payment number k</text>
       <text class="lbl" data-lang="zh" x="225.0" y="262.0" text-anchor="middle">还款期数 k</text>
     </svg>
-    <figcaption><span data-lang="en">Figure 2. Drawn to scale ($1$ USD = 0.2125 px high). Every bar is one payment of 797.77 USD. The lower part is principal repaid and the upper part is interest: in payment 1 the interest is 90.00 USD and the principal 707.77 USD; in payment 24 the interest is only 3.97 USD and the principal 793.80 USD. The bars have the same total height, so the total payment is constant while the split changes.</span><span data-lang="zh">图 2. 按比例绘制（$1$ 美元 = 0.2125 px 高）。每根柱代表一次 797.77 美元的还款。下部为偿还的本金，上部为利息：第 1 次还款中利息为 90.00 美元、本金 707.77 美元；第 24 次中利息仅 3.97 美元、本金 793.80 美元。各柱总高度相同，说明每期还款额不变，只是构成在变化。</span></figcaption>
+    <figcaption><span data-lang="en">Figure 2. Drawn to scale. Every bar is one payment of 797.77 USD. The lower part is principal repaid and the upper part is interest: in payment 1 the interest is 90.00 USD and the principal 707.77 USD; in payment 24 the interest is only 3.97 USD and the principal 793.80 USD. The bars have the same total height, so the total payment is constant while the split changes.</span><span data-lang="zh">图 2. 按比例绘制。每根柱代表一次 797.77 美元的还款。下部为偿还的本金，上部为利息：第 1 次还款中利息为 90.00 美元、本金 707.77 美元；第 24 次中利息仅 3.97 美元、本金 793.80 美元。各柱总高度相同，说明每期还款额不变，只是构成在变化。</span></figcaption>
   </figure>
   <p data-lang="en">Read Figure 2 left to right: the interest part shrinks from 90.00 USD to 3.97 USD while the principal part grows by the same amounts, so each payment reduces the balance by a little more than the one before, and the balance curve in Figure 1 steepens slightly.</p>
   <p data-lang="zh">从左到右读图 2：利息部分从 90.00 美元缩小到 3.97 美元，本金部分增加相同的数额，所以每次还款使余额减少得比上一次略多，图 1 中的余额曲线因此逐月略微变陡。</p>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: finding the number of payments, with a smaller final payment</span><span data-lang="zh">例题：求还款次数，最后一次金额较小</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: finding the number of payments, with a smaller final payment [GDC]</span><span data-lang="zh">例题：求还款次数，最后一次金额较小 [GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">A loan of 9000 USD at a nominal annual rate of $8\%$ compounded monthly is repaid by payments of 300 USD at the end of each month. Find how many payments are needed and the amount of the last payment.</span><span data-lang="zh">9000 美元贷款，名义年利率 $8\%$ 按月复利，每月月末还款 300 美元。求所需还款次数以及最后一次还款的金额。</span></p>
   </div>
@@ -1138,19 +1279,25 @@ body.lang-zh       [data-lang="en"] { display: none; }
   </div>
   </details>
   <div class="concept-box red">
-    <strong><span data-lang="en">Common Mistake: total interest as simple interest</span><span data-lang="zh">常见错误：把总利息当成单利</span></strong>
+    <strong><span data-lang="en">Mistake to avoid: total interest as simple interest</span><span data-lang="zh">易错点：把总利息当成单利</span></strong>
     <span data-lang="en">Total interest is $N \times PMT - PV$, not $PV \times r \times$ time. Every payment includes some principal, so the balance and the interest charged both shrink. Also, never type a rounded payment into the solver when asking for a balance: use the stored value or the full decimal.</span><span data-lang="zh">总利息是 $N \times PMT - PV$，不是 $PV \times r \times$ 时间。每次还款都含有一部分本金，所以余额和所收利息都在变小。另外，求余额时不要把舍入后的还款额输入求解器：用存储值或完整小数。</span>
   </div>
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Say what the signs mean in your answer: a positive <code>PV</code> is the loan received, a negative <code>PMT</code> is each repayment, and a negative <code>FV</code> is the balance still owed. Give the repayment and every table value in USD to 2 d.p. At the end of a loan the last payment is usually different from the others, so answer "how many payments" with a whole number and say how large the final one is.</p>
-    <p data-lang="zh">在答案中说明符号的含义：正的 <code>PV</code> 是收到的贷款，负的 <code>PMT</code> 是每次还款，负的 <code>FV</code> 是仍欠的余额。还款额和表中每个数值都以美元计、保留 2 位小数。贷款最后一次还款通常与其他各次不同，因此回答"需要多少次还款"时给出整数，并说明最后一次的金额。</p>
+    <p data-lang="en">Say what the signs mean in your answer: a positive <code>PV</code> is the loan received, a negative <code>PMT</code> is each repayment, and a negative <code>FV</code> is the balance still owed. Give the repayment and every table value in USD to 2 d.p.</p>
+    <p data-lang="zh">在答案中说明符号的含义：正的 <code>PV</code> 是收到的贷款，负的 <code>PMT</code> 是每次还款，负的 <code>FV</code> 是仍欠的余额。还款额和表中每个数值都以美元计、保留 2 位小数。</p>
+    <p data-lang="en">When the solver gives a non-integer <code>N</code>, the last payment differs from the others. Answer "how many payments" with a whole number and say how large the final one is.</p>
+    <p data-lang="zh">当求解器给出的 <code>N</code> 不是整数时，最后一次还款与其他各次不同。回答"需要多少次还款"时给出整数，并说明最后一次的金额。</p>
   </div>
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
       <summary><span data-lang="en">A loan of 6000 USD at a nominal annual rate of $9\%$ compounded monthly is repaid by equal monthly payments over 18 months. Find the payment and the total interest.</span><span data-lang="zh">6000 美元贷款，名义年利率 $9\%$ 按月复利，分 18 个月等额月供还清。求月供和总利息。</span></summary>
       <div class="sg-a"><p data-lang="en"><code>N = 18, I% = 9, PV = 6000, PMT = ?, FV = 0, P/Y = 12, C/Y = 12</code> gives <code>PMT = -357.59</code>, so the payment is 357.59 USD. Using the stored value, total interest $= 18 \times 357.5860 - 6000 = 436.55$ USD.</p><p data-lang="zh"><code>N = 18, I% = 9, PV = 6000, PMT = ?, FV = 0, P/Y = 12, C/Y = 12</code> 得 <code>PMT = -357.59</code>，月供为 357.59 美元。用存储值计算，总利息 $= 18 \times 357.5860 - 6000 = 436.55$ 美元。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">The 6000 USD loan above costs 436.55 USD in total interest over 18 months. Explain why this is less than $6000 \times 0.09 \times 1.5 = 810$ USD.</span><span data-lang="zh">上题中 6000 美元的贷款在 18 个月内的总利息为 436.55 美元。解释为何它少于 $6000 \times 0.09 \times 1.5 = 810$ 美元。</span></summary>
+      <div class="sg-a"><p data-lang="en">The 810 USD would be the interest if the whole 6000 USD were owed for all 18 months. Each payment repays some principal, so the balance falls month by month and each month's interest is charged only on the smaller amount still owed.</p><p data-lang="zh">810 美元是整笔 6000 美元在 18 个月中一直未还时的利息。每次还款都偿还一部分本金，余额逐月下降，每月的利息只按仍欠的较小金额计算。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">Explain why, in an amortization table, the interest part of the payments falls while the principal part rises, although the payment itself stays the same.</span><span data-lang="zh">解释为何在分期摊还表中，尽管每期还款额不变，各次还款的利息部分下降而本金部分上升。</span></summary>
@@ -1200,7 +1347,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <br><br>
     <strong>取款年金。</strong>基金 $PV$ 每期支付你 $PMT$，直到用完：$PMT = \dfrac{PV\,i}{1 - (1+i)^{-N}}$，与贷款的公式相同，只是你扮演银行的角色。
   </div>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: the future value of a savings plan</span><span data-lang="zh">例题：储蓄计划的终值</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: the future value of a savings plan [By hand · GDC check]</span><span data-lang="zh">例题：储蓄计划的终值 [手算 · GDC 验算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Sofia pays 250 USD at the end of every month into an account with a nominal annual rate of $4.8\%$ compounded monthly, for 10 years. Find the value of the account at the end and the interest earned.</span><span data-lang="zh">Sofia 每月月末向一个名义年利率 $4.8\%$ 按月复利的账户存入 250 美元，持续 10 年。求期末账户的价值和所得利息。</span></p>
   </div>
@@ -1209,28 +1356,42 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>第 1 步：设定。</strong>共 $N = 120$ 次存款，月利率 $i = \frac{4.8}{1200} = 0.004$。Sofia 每次付出 250 美元，所以 $PMT = -250$；起始为零，$PV = 0$；期末收到总额，所以 $FV$ 为正。</p>
     <p data-lang="en"><strong>Step 2. Formula route.</strong></p>
     <p data-lang="zh"><strong>第 2 步：公式法。</strong></p>
-    $$ FV \;=\; 250 \times \frac{1.004^{120} - 1}{0.004} \;\approx\; 38407.99 \text{ USD}. $$
+    $$ FV \;=\; 250 \times \frac{1.004^{120} - 1}{0.004} \;\approx\; 38407.99 $$
     <p data-lang="en"><strong>GDC finance solver (TVM).</strong> Enter <code>N = 120, I% = 4.8, PV = 0, PMT = -250, FV = ?, P/Y = 12, C/Y = 12</code>. The GDC returns <code>FV = 38407.99</code>.</p>
     <p data-lang="zh"><strong>GDC 金融求解器（TVM）。</strong>输入 <code>N = 120, I% = 4.8, PV = 0, PMT = -250, FV = ?, P/Y = 12, C/Y = 12</code>。GDC 给出 <code>FV = 38407.99</code>。</p>
     <p data-lang="en"><strong>Step 3. Interest earned.</strong> Total paid in $= 120 \times 250 = 30000$ USD, so the interest earned is $38407.99 - 30000 = 8407.99$ USD.</p>
     <p data-lang="zh"><strong>第 3 步：所得利息。</strong>存入总额 $= 120 \times 250 = 30000$ 美元，所以所得利息为 $38407.99 - 30000 = 8407.99$ 美元。</p>
   </div>
   </details>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a withdrawal annuity from a lump sum</span><span data-lang="zh">例题：由一笔资金提供的取款年金</span></summary>
+
+  <h3><span data-lang="en">Where the savings formula comes from</span><span data-lang="zh">储蓄公式从何而来</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: a savings plan is a geometric series</span><span data-lang="zh">第一性原理：储蓄计划是一个等比级数</span></div>
+    <p data-lang="en">Payment number $j$ is made at the end of period $j$ and then earns interest for the remaining $N - j$ periods, so at the end it is worth $PMT(1+i)^{N-j}$. The last payment gains no interest; the first grows for $N - 1$ periods.</p>
+    <p data-lang="zh">第 $j$ 笔存款在第 $j$ 期期末存入，之后在剩下的 $N - j$ 期中生息，所以期末价值为 $PMT(1+i)^{N-j}$。最后一笔不生息；第一笔生息 $N - 1$ 期。</p>
+    $$ FV \;=\; PMT\left[1 + (1+i) + (1+i)^{2} + \cdots + (1+i)^{N-1}\right] $$
+    <p data-lang="en">This is a geometric series with first term $u_1 = PMT$, common ratio $q = 1 + i$ and $N$ terms. The sum $S_N = \frac{u_1(q^{N} - 1)}{q - 1}$ gives $FV = PMT\,\frac{(1+i)^{N} - 1}{i}$.</p>
+    <p data-lang="zh">这是首项 $u_1 = PMT$、公比 $q = 1 + i$、共 $N$ 项的等比级数。由求和公式 $S_N = \frac{u_1(q^{N} - 1)}{q - 1}$ 得 $FV = PMT\,\frac{(1+i)^{N} - 1}{i}$。</p>
+    <p data-lang="en">For Sofia, the first 250 USD grows for 119 months to $250 \times 1.004^{119} \approx 402.02$ USD, the last stays at 250.00 USD, and the 120 terms add up to 38407.99 USD, as the GDC gave. A withdrawal annuity is the same kind of series discounted back to the start, which is why it shares the loan formula.</p>
+    <p data-lang="zh">对 Sofia 而言，第一笔 250 美元增长 119 个月后为 $250 \times 1.004^{119} \approx 402.02$ 美元，最后一笔仍为 250.00 美元，120 项之和为 38407.99 美元，与 GDC 结果一致。取款年金是同类级数折算回起点，因此与贷款共用同一公式。</p>
+    <p data-lang="en">With a GDC, the TVM solver sums this series for you, so the solver is the working route; the formula is how you check it.</p>
+    <p data-lang="zh">有 GDC 时，TVM 求解器替你求出这个级数的和，所以求解器是解题的做法；公式是检验它的方法。</p>
+  </div>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a withdrawal annuity from a lump sum [By hand · GDC check]</span><span data-lang="zh">例题：由一笔资金提供的取款年金 [手算 · GDC 验算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">A fund of 90000 USD earns a nominal annual rate of $3.6\%$ compounded monthly. Equal withdrawals are made at the end of each month for 20 years, and the fund is then empty. Find the monthly withdrawal.</span><span data-lang="zh">一笔 90000 美元的基金，名义年利率 $3.6\%$ 按月复利。每月月末等额取款，持续 20 年，之后基金耗尽。求每月取款额。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Step 1. Set up.</strong> $N = 240$, $i = \frac{3.6}{1200} = 0.003$. Paying the fund in is money out, so $PV = -90000$; the withdrawals are money in, so $PMT$ is positive; $FV = 0$.</p>
     <p data-lang="zh"><strong>第 1 步：设定。</strong>$N = 240$，$i = \frac{3.6}{1200} = 0.003$。存入基金是资金流出，所以 $PV = -90000$；取款是资金流入，所以 $PMT$ 为正；$FV = 0$。</p>
-    $$ PMT \;=\; \frac{90000 \times 0.003}{1 - 1.003^{-240}} \;\approx\; 526.60 \text{ USD}. $$
+    $$ PMT \;=\; \frac{90000 \times 0.003}{1 - 1.003^{-240}} \;\approx\; 526.60 $$
     <p data-lang="en"><strong>GDC finance solver (TVM).</strong> Enter <code>N = 240, I% = 3.6, PV = -90000, PMT = ?, FV = 0, P/Y = 12, C/Y = 12</code>. The GDC returns <code>PMT = 526.60</code>.</p>
     <p data-lang="zh"><strong>GDC 金融求解器（TVM）。</strong>输入 <code>N = 240, I% = 3.6, PV = -90000, PMT = ?, FV = 0, P/Y = 12, C/Y = 12</code>。GDC 给出 <code>PMT = 526.60</code>。</p>
-    <p data-lang="en"><strong>Why this works.</strong> Over 20 years the fund pays out $240 \times 526.6003 = 126384.08$ USD, which is 36384.08 USD more than was paid in: that extra is the interest the fund kept earning on the balance that remained.</p>
-    <p data-lang="zh"><strong>原理。</strong>20 年间基金共支付 $240 \times 526.6003 = 126384.08$ 美元，比存入的多 36384.08 美元：多出的部分是基金对剩余余额持续赚取的利息。</p>
+    <p data-lang="en"><strong>Why this works.</strong> Over 20 years the fund pays out $240 \times 526.60032 \approx 126384.08$ USD, which is 36384.08 USD more than was paid in: that extra is the interest the fund kept earning on the balance that remained.</p>
+    <p data-lang="zh"><strong>原理。</strong>20 年间基金共支付 $240 \times 526.60032 \approx 126384.08$ 美元，比存入的多 36384.08 美元：多出的部分是基金对剩余余额持续赚取的利息。</p>
   </div>
   </details>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: the saving needed to reach a target</span><span data-lang="zh">例题：达到目标所需的储蓄额</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: the saving needed to reach a target [GDC]</span><span data-lang="zh">例题：达到目标所需的储蓄额 [GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Mia wants 50000 USD in 8 years by paying equal amounts at the end of each month into an account with a nominal annual rate of $5\%$ compounded monthly. Find the monthly payment.</span><span data-lang="zh">Mia 想在 8 年后得到 50000 美元，办法是每月月末向一个名义年利率 $5\%$ 按月复利的账户存入相等的金额。求每月存款额。</span></p>
   </div>
@@ -1241,43 +1402,64 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>GDC 金融求解器（TVM）。</strong>输入 <code>N = 96, I% = 5, PV = 0, PMT = ?, FV = 50000, P/Y = 12, C/Y = 12</code>。GDC 给出 <code>PMT = -424.66</code>：Mia 每月付出 424.66 美元。</p>
     <p data-lang="en"><strong>Step 2. Formula check.</strong></p>
     <p data-lang="zh"><strong>第 2 步：公式检验。</strong></p>
-    $$ PMT \;=\; \frac{50000 \times \frac{0.05}{12}}{\left(1 + \frac{0.05}{12}\right)^{96} - 1} \;\approx\; 424.6627 \text{ USD}. $$
+    $$ PMT \;=\; \frac{50000 \times \frac{0.05}{12}}{\left(1 + \frac{0.05}{12}\right)^{96} - 1} \;\approx\; 424.6627 $$
     <p data-lang="en"><strong>Step 3. Rounding to cents.</strong> To the nearest cent the payment is 424.66 USD, but 96 payments of 424.66 USD grow to slightly less than 50000 USD (about 0.3 USD short). If the target must be met, round the payment <em>up</em> to 424.67 USD. State which you chose.</p>
     <p data-lang="zh"><strong>第 3 步：取整到分。</strong>四舍五入到分，月存款为 424.66 美元，但 96 次 424.66 美元的存款增长后略少于 50000 美元（约差 0.3 美元）。若必须达到目标，应把存款额<em>向上</em>取整为 424.67 美元。请说明你选择了哪一个。</p>
   </div>
   </details>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a lump sum together with regular deposits</span><span data-lang="zh">例题：一次性存款加定期存款</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a lump sum together with regular deposits [By hand · GDC check]</span><span data-lang="zh">例题：一次性存款加定期存款 [手算 · GDC 验算]</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">An account has a nominal annual rate of $3\%$ compounded quarterly. 5000 USD is deposited now, and 150 USD is deposited at the end of each quarter for 6 years. Find the final value.</span><span data-lang="zh">一个账户的名义年利率为 $3\%$，按季复利。现在存入 5000 美元，并在此后 6 年每季度末存入 150 美元。求终值。</span></p>
+    <p><span data-lang="en">An account has a nominal annual rate of $3\%$ compounded quarterly. 5000 USD is deposited now, and 150 USD is deposited at the end of each quarter for 6 years. Find the final value and state the interest earned.</span><span data-lang="zh">一个账户的名义年利率为 $3\%$，按季复利。现在存入 5000 美元，并在此后 6 年每季度末存入 150 美元。求终值，并说明所得利息。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Step 1. Set up.</strong> $N = 24$, $i = \frac{3}{400} = 0.0075$ per quarter. Both the lump sum and the deposits are paid out, so $PV = -5000$ and $PMT = -150$.</p>
     <p data-lang="zh"><strong>第 1 步：设定。</strong>$N = 24$，季度利率 $i = \frac{3}{400} = 0.0075$。一次性存款和各期存款都是付出的钱，所以 $PV = -5000$，$PMT = -150$。</p>
-    $$ FV \;=\; 5000 \times 1.0075^{24} \;+\; 150 \times \frac{1.0075^{24} - 1}{0.0075} \;\approx\; 5982.07 + 3928.27 \;\approx\; 9910.34 \text{ USD}. $$
+    $$ FV \;=\; 5000 \times 1.0075^{24} \;+\; 150 \times \frac{1.0075^{24} - 1}{0.0075} \;\approx\; 5982.07 + 3928.27 \;\approx\; 9910.34 $$
     <p data-lang="en"><strong>GDC finance solver (TVM).</strong> Enter <code>N = 24, I% = 3, PV = -5000, PMT = -150, FV = ?, P/Y = 4, C/Y = 4</code>. The GDC returns <code>FV = 9910.34</code>.</p>
     <p data-lang="zh"><strong>GDC 金融求解器（TVM）。</strong>输入 <code>N = 24, I% = 3, PV = -5000, PMT = -150, FV = ?, P/Y = 4, C/Y = 4</code>。GDC 给出 <code>FV = 9910.34</code>。</p>
     <p data-lang="en"><strong>Why this works.</strong> The solver adds the growth of the lump sum and the growth of the regular deposits in a single equation. The money paid in is $5000 + 24 \times 150 = 8600$ USD, so the interest earned is $9910.34 - 8600 = 1310.34$ USD.</p>
     <p data-lang="zh"><strong>原理。</strong>求解器在一个方程中同时加总一次性存款的增长和定期存款的增长。存入总额为 $5000 + 24 \times 150 = 8600$ 美元，所以所得利息为 $9910.34 - 8600 = 1310.34$ 美元。</p>
   </div>
   </details>
+  <h3><span data-lang="en">Four set-ups at a glance</span><span data-lang="zh">四种设定一览</span></h3>
+  <p data-lang="en">The same seven entries describe every problem in this unit. Only the signs and which entry is zero change, from your point of view as the investor or borrower.</p>
+  <p data-lang="zh">本单元的每道题都用同样的七个输入项描述。从你（投资者或借款人）的视角看，变化的只是符号以及哪一项为零。</p>
+  <div class="table-wrap">
+  <table>
+    <tr><th><span data-lang="en">Situation</span><span data-lang="zh">情形</span></th><th>PV</th><th>PMT</th><th>FV</th></tr>
+    <tr><td><span data-lang="en">lump-sum investment</span><span data-lang="zh">一次性投资</span></td><td><span data-lang="en">negative</span><span data-lang="zh">负</span></td><td>0</td><td><span data-lang="en">positive</span><span data-lang="zh">正</span></td></tr>
+    <tr><td><span data-lang="en">savings plan</span><span data-lang="zh">储蓄计划</span></td><td><span data-lang="en">0, or negative with a starting deposit</span><span data-lang="zh">0；有起始存款时为负</span></td><td><span data-lang="en">negative</span><span data-lang="zh">负</span></td><td><span data-lang="en">positive</span><span data-lang="zh">正</span></td></tr>
+    <tr><td><span data-lang="en">loan</span><span data-lang="zh">贷款</span></td><td><span data-lang="en">positive</span><span data-lang="zh">正</span></td><td><span data-lang="en">negative</span><span data-lang="zh">负</span></td><td><span data-lang="en">0 when fully repaid</span><span data-lang="zh">还清时为 0</span></td></tr>
+    <tr><td><span data-lang="en">withdrawal annuity</span><span data-lang="zh">取款年金</span></td><td><span data-lang="en">negative</span><span data-lang="zh">负</span></td><td><span data-lang="en">positive</span><span data-lang="zh">正</span></td><td><span data-lang="en">0 when the fund is used up</span><span data-lang="zh">基金用完时为 0</span></td></tr>
+  </table>
+  </div>
+  <p data-lang="en">Further reading: an open textbook treatment of savings, loans and annuities is in OpenStax <em>Contemporary Mathematics</em>, Chapter 6 (Money Management).</p>
+  <p data-lang="zh">延伸阅读：OpenStax 开放教材《<em>Contemporary Mathematics</em>》第 6 章（<code>Money Management</code>）讲解了储蓄、贷款与年金。</p>
+  <p><a href="https://openstax.org/details/books/contemporary-mathematics" target="_blank" rel="noopener"><span data-lang="en">OpenStax: Contemporary Mathematics</span><span data-lang="zh">OpenStax：Contemporary Mathematics（开放教材）</span></a></p>
   <div class="concept-box red">
-    <strong><span data-lang="en">Common Mistake: the wrong sign on PMT, and payments at the start</span><span data-lang="zh">常见错误：PMT 符号错误与期初付款</span></strong>
-    <span data-lang="en">In a savings plan <code>PMT</code> and <code>FV</code> must have opposite signs; in a withdrawal <code>PV</code> and <code>PMT</code> must. If the first payment is made <em>now</em> rather than at the end of the first period, the annuity is paid at the start of each period; most GDCs have a BEGIN setting for this, and the answer is larger. Unless a question says payments are at the start of each period, use END.</span><span data-lang="zh">在储蓄计划中 <code>PMT</code> 与 <code>FV</code> 的符号必须相反；在取款年金中 <code>PV</code> 与 <code>PMT</code> 的符号必须相反。若第一笔付款发生在<em>现在</em>而不是第一期期末，则年金在每期期初付款；多数 GDC 为此设有 BEGIN 选项，所得结果更大。除非题目说明每期期初付款，否则使用 END。</span>
+    <strong><span data-lang="en">Mistake to avoid: the wrong sign on PMT, and payments at the start</span><span data-lang="zh">易错点：PMT 符号错误与期初付款</span></strong>
+    <span data-lang="en">In a savings plan <code>PMT</code> and <code>FV</code> must have opposite signs; in a withdrawal <code>PV</code> and <code>PMT</code> must. If the first payment is made <em>now</em> rather than at the end of the first period, the annuity is paid at the start of each period; GDC finance solvers have a BEGIN setting for this, and the answer is larger. Unless a question says payments are at the start of each period, use END.</span><span data-lang="zh">在储蓄计划中 <code>PMT</code> 与 <code>FV</code> 的符号必须相反；在取款年金中 <code>PV</code> 与 <code>PMT</code> 的符号必须相反。若第一笔付款发生在<em>现在</em>而不是第一期期末，则年金在每期期初付款；GDC 金融求解器为此设有 BEGIN 选项，所得结果更大。除非题目说明每期期初付款，否则使用 END。</span>
   </div>
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Decide the story before typing: who pays, who receives, and when the fund is empty. Then fix three signs in one line of working, for example "payments out: <code>PMT</code> negative; total received: <code>FV</code> positive". For a target, say whether the payment is rounded to the nearest cent or up to guarantee the target. Quote the interest earned as the final value minus the total paid in.</p>
-    <p data-lang="zh">先想清楚情境再输入：谁付款、谁收款、基金何时耗尽。然后在一行解题过程中确定三个符号，例如"付款为流出：<code>PMT</code> 为负；总额为收入：<code>FV</code> 为正"。对于目标问题，说明付款额是四舍五入到分还是向上取整以保证达标。所得利息写成终值减去存入总额。</p>
+    <p data-lang="en">Decide the story before typing: who pays, who receives, and when the fund is empty. Then fix three signs in one line of working, for example "payments out: <code>PMT</code> negative; total received: <code>FV</code> positive".</p>
+    <p data-lang="zh">先想清楚情境再输入：谁付款、谁收款、基金何时耗尽。然后在一行解题过程中确定三个符号，例如"付款为流出：<code>PMT</code> 为负；总额为收入：<code>FV</code> 为正"。</p>
+    <p data-lang="en">For a target, say whether the payment is rounded to the nearest cent or up to guarantee the target. Quote the interest earned as the final value minus the total paid in.</p>
+    <p data-lang="zh">对于目标问题，说明付款额是四舍五入到分还是向上取整以保证达标。所得利息写成终值减去存入总额。</p>
   </div>
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
-      <summary><span data-lang="en">Explain the difference between a savings plan and a withdrawal annuity in terms of the signs of <code>PV</code>, <code>PMT</code> and <code>FV</code>.</span><span data-lang="zh">从 <code>PV</code>、<code>PMT</code>、<code>FV</code> 的符号角度，解释储蓄计划与取款年金的区别。</span></summary>
-      <div class="sg-a"><p data-lang="en">In a savings plan you pay in regularly (<code>PMT</code> negative) and receive a total at the end (<code>FV</code> positive), usually with <code>PV</code> = 0. In a withdrawal annuity you pay a fund in at the start (<code>PV</code> negative) and receive regular payments (<code>PMT</code> positive), ending with <code>FV</code> = 0 when the fund is used up.</p><p data-lang="zh">储蓄计划中，你定期存入（<code>PMT</code> 为负），期末收到总额（<code>FV</code> 为正），通常 <code>PV</code> = 0。取款年金中，你在开始时向基金存入（<code>PV</code> 为负），之后定期收到款项（<code>PMT</code> 为正），基金耗尽时 <code>FV</code> = 0。</p></div>
+      <summary><span data-lang="en">Define an annuity. Then explain the difference between a savings plan and a withdrawal annuity in terms of the signs of <code>PV</code>, <code>PMT</code> and <code>FV</code>.</span><span data-lang="zh">给年金下定义。然后从 <code>PV</code>、<code>PMT</code>、<code>FV</code> 的符号角度，解释储蓄计划与取款年金的区别。</span></summary>
+      <div class="sg-a"><p data-lang="en">An annuity is a sequence of equal payments made at equal time intervals. In a savings plan you pay in regularly (<code>PMT</code> negative) and receive a total at the end (<code>FV</code> positive), with <code>PV</code> = 0 when there is no starting deposit. In a withdrawal annuity you pay a fund in at the start (<code>PV</code> negative) and receive regular payments (<code>PMT</code> positive), ending with <code>FV</code> = 0 when the fund is used up.</p><p data-lang="zh">年金是在等间隔的时间点上发生的一系列等额付款。储蓄计划中，你定期存入（<code>PMT</code> 为负），期末收到总额（<code>FV</code> 为正），没有起始存款时 <code>PV</code> = 0。取款年金中，你在开始时向基金存入（<code>PV</code> 为负），之后定期收到款项（<code>PMT</code> 为正），基金耗尽时 <code>FV</code> = 0。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">120 USD is saved at the end of every month for 5 years at a nominal annual rate of $3\%$ compounded monthly. Find the final value and the interest earned.</span><span data-lang="zh">每月月末储蓄 120 美元，持续 5 年，名义年利率 $3\%$ 按月复利。求终值和所得利息。</span></summary>
       <div class="sg-a"><p data-lang="en"><code>N = 60, I% = 3, PV = 0, PMT = -120, FV = ?, P/Y = 12, C/Y = 12</code> gives <code>FV = 7757.61</code> USD. Paid in: $60 \times 120 = 7200$ USD, so the interest earned is $7757.61 - 7200 = 557.61$ USD.</p><p data-lang="zh"><code>N = 60, I% = 3, PV = 0, PMT = -120, FV = ?, P/Y = 12, C/Y = 12</code> 得 <code>FV = 7757.61</code> 美元。存入 $60 \times 120 = 7200$ 美元，所以所得利息为 $7757.61 - 7200 = 557.61$ 美元。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Kai needs 10000 USD in 3 years and saves equal amounts at the end of each month in an account paying a nominal annual rate of $3.6\%$ compounded monthly. Find the monthly saving and state the rounding that guarantees the target.</span><span data-lang="zh">Kai 需要在 3 年后得到 10000 美元，每月月末在名义年利率 $3.6\%$、按月复利的账户中存入相等金额。求每月存款额，并说明保证达标的取整方式。</span></summary>
+      <div class="sg-a"><p data-lang="en"><code>N = 36, I% = 3.6, PV = 0, PMT = ?, FV = 10000, P/Y = 12, C/Y = 12</code> gives <code>PMT = -263.46</code> (263.4638 before rounding). Rounded to the nearest cent, 263.46 USD falls about 0.14 USD short, so round <em>up</em>: Kai saves 263.47 USD a month to guarantee the target.</p><p data-lang="zh"><code>N = 36, I% = 3.6, PV = 0, PMT = ?, FV = 10000, P/Y = 12, C/Y = 12</code> 得 <code>PMT = -263.46</code>（舍入前为 263.4638）。四舍五入到分的 263.46 美元会差约 0.14 美元，所以应<em>向上</em>取整：Kai 每月存 263.47 美元才能保证达标。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">A fund of 200000 USD at a nominal annual rate of $4.5\%$ compounded monthly supports withdrawals of 1500 USD at the end of each month. Find the number of whole months for which the full 1500 USD can be paid.</span><span data-lang="zh">一笔 200000 美元的基金，名义年利率 $4.5\%$ 按月复利，每月月末取款 1500 美元。求可以足额支付 1500 美元的整月数。</span></summary>
@@ -1314,16 +1496,16 @@ body.lang-zh       [data-lang="en"] { display: none; }
     $$ a_{1}x + b_{1}y + c_{1}z = d_{1}, \qquad a_{2}x + b_{2}y + c_{2}z = d_{2}, \qquad a_{3}x + b_{3}y + c_{3}z = d_{3}. $$
     A GDC solves it from the nine coefficients and three constants. Three outcomes are possible: exactly one solution, no solution, or infinitely many solutions.
     <br><br>
-    <strong>Polynomial equation.</strong> A polynomial equation such as $x^{3} + x^{2} - 5x + 1 = 0$ rarely factorises. The GDC finds all real roots from the coefficients (polynomial solver), or from the graph of $y = p(x)$ (zeros), or from the intersection of $y = p(x)$ with a horizontal line.
+    <strong>Polynomial equation.</strong> A polynomial equation such as $x^{3} + x^{2} - 5x + 1 = 0$ has no rational root, so it does not factorise neatly. The GDC finds all real roots from the coefficients (polynomial solver), or from the graph of $y = p(x)$ (zeros), or from the intersection of $y = p(x)$ with a horizontal line.
   </div>
   <div class="cram-cheat" data-lang="zh">
     <strong>线性方程组。</strong>含三个未知数 $x$、$y$、$z$ 的<em>线性方程组</em>（联立方程）形如
     $$ a_{1}x + b_{1}y + c_{1}z = d_{1}, \qquad a_{2}x + b_{2}y + c_{2}z = d_{2}, \qquad a_{3}x + b_{3}y + c_{3}z = d_{3}. $$
     GDC 根据九个系数和三个常数求解。可能出现三种结果：恰有一个解、无解、有无穷多解。
     <br><br>
-    <strong>多项式方程。</strong>像 $x^{3} + x^{2} - 5x + 1 = 0$ 这样的多项式方程很少能因式分解。GDC 可以由系数（多项式求解器）、由 $y = p(x)$ 的图像（零点），或由 $y = p(x)$ 与某条水平线的交点求出所有实根。
+    <strong>多项式方程。</strong>像 $x^{3} + x^{2} - 5x + 1 = 0$ 这样的多项式方程没有有理根，不能简单地因式分解。GDC 可以由系数（多项式求解器）、由 $y = p(x)$ 的图像（零点），或由 $y = p(x)$ 与某条水平线的交点求出所有实根。
   </div>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a system of three linear equations, solved with the GDC</span><span data-lang="zh">例题：用 GDC 解三元线性方程组</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a system of three linear equations, solved with the GDC [GDC]</span><span data-lang="zh">例题：用 GDC 解三元线性方程组 [GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Solve the system $2x + y - z = 2$, $x - y + 2z = 7$, $3x + 2y + z = 11$.</span><span data-lang="zh">解方程组 $2x + y - z = 2$，$x - y + 2z = 7$，$3x + 2y + z = 11$。</span></p>
   </div>
@@ -1338,7 +1520,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>原理。</strong>求解器完成的正是手工消元所做的行运算，所以你只需正确输入系数。代入检验能发现输错的数据。</p>
   </div>
   </details>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a context that gives a system of equations with three unknowns</span><span data-lang="zh">例题：一个得出三元方程组的情境</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a context that gives a system of equations with three unknowns [GDC]</span><span data-lang="zh">例题：一个得出三元方程组的情境 [GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">A fund manager invests 12000 USD in three funds A, B and C, which pay $3\%$, $4\%$ and $5\%$ interest for one year. The total interest is 500 USD, and the amount in C is twice the amount in A. Find the amount in each fund.</span><span data-lang="zh">基金经理把 12000 美元投入 A、B、C 三只基金，一年的利率分别为 $3\%$、$4\%$ 与 $5\%$。总利息为 500 美元，且 C 中的金额是 A 中的两倍。求每只基金中的金额。</span></p>
   </div>
@@ -1355,11 +1537,15 @@ body.lang-zh       [data-lang="en"] { display: none; }
   </details>
 
   <h3><span data-lang="en">When there is no unique solution</span><span data-lang="zh">没有唯一解的情形</span></h3>
-  <p data-lang="en">If the GDC reports an error, "no unique solution", or shows a row of zeros in a reduced form, the system does not have exactly one solution. Compare $x + y + z = 6$, $x + 2y + 3z = 14$ and $2x + 3y + 4z = c$. Adding the first two equations gives $2x + 3y + 4z = 20$ for every solution. If $c = 21$ the third equation contradicts this, so there is <strong>no solution</strong>. If $c = 20$ the third equation says nothing new, so there are <strong>infinitely many solutions</strong>: $z = t$, $y = 8 - 2t$, $x = t - 2$ for every real $t$ (for example $t = 3$ gives $x = 1$, $y = 2$, $z = 3$, and $1 + 2 + 3 = 6$, $1 + 4 + 9 = 14$, $2 + 6 + 12 = 20$).</p>
-  <p data-lang="zh">若 GDC 报错、提示"无唯一解"，或在简化形式中出现一行全零，则方程组不是恰有一个解。比较 $x + y + z = 6$，$x + 2y + 3z = 14$，$2x + 3y + 4z = c$。前两式相加，对每个解都有 $2x + 3y + 4z = 20$。若 $c = 21$，第三个方程与此矛盾，所以<strong>无解</strong>。若 $c = 20$，第三个方程没有提供新信息，所以有<strong>无穷多解</strong>：对每个实数 $t$，$z = t$，$y = 8 - 2t$，$x = t - 2$（例如 $t = 3$ 给出 $x = 1$，$y = 2$，$z = 3$，且 $1 + 2 + 3 = 6$，$1 + 4 + 9 = 14$，$2 + 6 + 12 = 20$）。</p>
+  <p data-lang="en">If the GDC reports an error, "no unique solution", or shows a row of zeros in a reduced form, the system does not have exactly one solution. Compare $x + y + z = 6$, $x + 2y + 3z = 14$ and $2x + 3y + 4z = c$.</p>
+  <p data-lang="zh">若 GDC 报错、提示"无唯一解"，或在简化形式中出现一行全零，则方程组不是恰有一个解。比较 $x + y + z = 6$，$x + 2y + 3z = 14$，$2x + 3y + 4z = c$。</p>
+  <p data-lang="en">Adding the first two equations gives $2x + 3y + 4z = 20$ for every solution. If $c = 21$ the third equation contradicts this, so there is <strong>no solution</strong>.</p>
+  <p data-lang="zh">前两式相加，对每个解都有 $2x + 3y + 4z = 20$。若 $c = 21$，第三个方程与此矛盾，所以<strong>无解</strong>。</p>
+  <p data-lang="en">If $c = 20$ the third equation says nothing new, so there are <strong>infinitely many solutions</strong>: $z = t$, $y = 8 - 2t$, $x = t - 2$ for every real $t$ (for example $t = 3$ gives $x = 1$, $y = 2$, $z = 3$, and $1 + 2 + 3 = 6$, $1 + 4 + 9 = 14$, $2 + 6 + 12 = 20$).</p>
+  <p data-lang="zh">若 $c = 20$，第三个方程没有提供新信息，所以有<strong>无穷多解</strong>：对每个实数 $t$，$z = t$，$y = 8 - 2t$，$x = t - 2$（例如 $t = 3$ 给出 $x = 1$，$y = 2$，$z = 3$，且 $1 + 2 + 3 = 6$，$1 + 4 + 9 = 14$，$2 + 6 + 12 = 20$）。</p>
 
   <h3><span data-lang="en">Polynomial equations with technology</span><span data-lang="zh">用技术工具解多项式方程</span></h3>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: the roots of a cubic equation</span><span data-lang="zh">例题：三次方程的根</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: the roots of a cubic equation [GDC]</span><span data-lang="zh">例题：三次方程的根 [GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Solve $x^{3} + x^{2} - 5x + 1 = 0$. Give the roots to 3 significant figures.</span><span data-lang="zh">解 $x^{3} + x^{2} - 5x + 1 = 0$。根保留 3 位有效数字。</span></p>
   </div>
@@ -1373,7 +1559,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>第 3 步：检验。</strong>$x = 0.211$ 时：$0.0094 + 0.0445 - 1.055 + 1 \approx 0$。三次方程至多有三个实根，现已找到三个，所以没有其他实根。</p>
   </div>
   </details>
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a polynomial equation in context, with a domain</span><span data-lang="zh">例题：带定义域的情境多项式方程</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a polynomial equation in context, with a domain [GDC]</span><span data-lang="zh">例题：带定义域的情境多项式方程 [GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">A box without a lid is made from a rectangular sheet of card 30 cm by 20 cm by cutting a square of side $x$ cm from each corner and folding up the sides. Its volume is $V = x(30 - 2x)(20 - 2x)$ $\mathrm{cm}^{3}$. Find the values of $x$ for which the volume is 1000 $\mathrm{cm}^{3}$.</span><span data-lang="zh">用 30 cm 乘 20 cm 的矩形卡纸做一个无盖盒子：从四个角各剪去边长为 $x$ cm 的正方形，再把四边折起。体积为 $V = x(30 - 2x)(20 - 2x)$ $\mathrm{cm}^{3}$。求使体积为 1000 $\mathrm{cm}^{3}$ 的 $x$ 值。</span></p>
   </div>
@@ -1390,13 +1576,15 @@ body.lang-zh       [data-lang="en"] { display: none; }
   </div>
   </details>
   <div class="concept-box red">
-    <strong><span data-lang="en">Common Mistake: accepting every root, and mistyped coefficients</span><span data-lang="zh">常见错误：照单全收所有根，以及系数输错</span></strong>
+    <strong><span data-lang="en">Mistake to avoid: accepting every root, and mistyped coefficients</span><span data-lang="zh">易错点：照单全收所有根，以及系数输错</span></strong>
     <span data-lang="en">A solver returns every real root, but a context may allow only some of them: always compare each root with the domain and say which are rejected and why. In a system, enter a missing unknown as 0 and check the signs of negative coefficients; always substitute the solution back into every original equation.</span><span data-lang="zh">求解器返回所有实根，但情境可能只允许其中一部分：务必把每个根与定义域比较，并说明舍去了哪些、为什么。解方程组时，缺少的未知数要输入 0，并核对负系数的符号；一定要把解代回每一个原方程。</span>
   </div>
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">A GDC solution still needs a setup that can be read: define the unknowns with units, write each equation in the form you will enter, then give the solution and the substitution check. For polynomial roots, quote 3 significant figures unless the question says otherwise, keep unrounded values if the roots are used again, and write down the interval or domain you used to reject roots.</p>
-    <p data-lang="zh">GDC 给出的解仍需配合可读的设定：写出带单位的未知数定义，把每个方程写成你要输入的形式，再给出解和代入检验。多项式的根，除非题目另有说明，取 3 位有效数字；若根还要继续使用，保留未舍入的值；并写出用来舍去某些根的区间或定义域。</p>
+    <p data-lang="en">A GDC solution still needs a setup that can be read: define the unknowns with units, write each equation in the form you will enter, then give the solution and the substitution check.</p>
+    <p data-lang="zh">GDC 给出的解仍需配合可读的设定：写出带单位的未知数定义，把每个方程写成你要输入的形式，再给出解和代入检验。</p>
+    <p data-lang="en">For polynomial roots, quote 3 significant figures unless the question says otherwise, keep unrounded values if the roots are used again, and write down the interval or domain you used to reject roots.</p>
+    <p data-lang="zh">多项式的根，除非题目另有说明，取 3 位有效数字；若根还要继续使用，保留未舍入的值；并写出用来舍去某些根的区间或定义域。</p>
   </div>
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
@@ -1409,7 +1597,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <div class="sg-a"><p data-lang="en">Enter the coefficients $2, -3, -8, 2$ in the polynomial solver (or graph and use the zero tool): $x \approx -1.53$, $x \approx 0.233$, $x \approx 2.80$.</p><p data-lang="zh">在多项式求解器中输入系数 $2, -3, -8, 2$（或作图并使用零点工具）：$x \approx -1.53$，$x \approx 0.233$，$x \approx 2.80$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">A GDC reports "no unique solution" for a system of three equations. State the two possibilities and one way to tell them apart.</span><span data-lang="zh">GDC 对一个三元方程组提示"无唯一解"。写出两种可能性以及区分它们的一种方法。</span></summary>
+      <summary><span data-lang="en">A GDC reports "no unique solution" for a system of three equations. State the two possibilities, explain what each means, and give one way to tell them apart.</span><span data-lang="zh">GDC 对一个三元方程组提示"无唯一解"。写出两种可能性，解释（<code>explain</code>）各自的含义，并给出区分它们的一种方法。</span></summary>
       <div class="sg-a"><p data-lang="en">Either there is no solution (the equations contradict each other) or there are infinitely many (one equation adds nothing new). Combine two of the equations by hand: if the result contradicts the third, there is no solution; if it reproduces the third, there are infinitely many.</p><p data-lang="zh">要么无解（方程之间相互矛盾），要么有无穷多解（某个方程没有提供新信息）。手工组合其中两个方程：若结果与第三个方程矛盾，则无解；若结果恰好重现第三个方程，则有无穷多解。</p></div>
     </details>
   </div>
@@ -1448,12 +1636,21 @@ body.lang-zh       [data-lang="en"] { display: none; }
     </ul>
   </div>
 
-  <div class="concept-box orange">
-    <strong><span data-lang="en">Exam format</span><span data-lang="zh">考试形式</span></strong>
-    <p data-lang="en"><strong>HL.</strong> For exams sat under the 2021 syllabus (through November 2028), IB Mathematics: Applications and Interpretation HL has three papers, and technology is required on Papers 1, 2 and 3. Paper 1 (2 hours, 110 marks, 30%) has compulsory short-response questions; Paper 2 (2 hours, 110 marks, 30%) has compulsory extended-response questions; Paper 3 (55 marks, 20%) has two compulsory extended-response problems. The internal assessment, a mathematical exploration, is the remaining 20%.</p>
-    <p data-lang="zh"><strong>HL。</strong>按 2021 年大纲参加考试（至 2028 年 11 月）时，IB 数学：应用与解释 HL 共有三份试卷，Papers 1、2 与 3 都要求使用技术工具。Paper 1（2 小时，110 分，占 30%）为必答短答题；Paper 2（2 小时，110 分，占 30%）为必答长答题；Paper 3（55 分，占 20%）有两道必答的长答题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。</p>
-    <p data-lang="en"><strong>SL.</strong> SL has Papers 1 and 2 only, each 1 hour 30 minutes and each worth 40%, with no Paper 3; the internal assessment is again 20%. This unit is common to SL and HL, so every section applies to both courses. Because a GDC is always available, practise the finance solver and the equation solver on your own calculator until the menus are automatic.</p>
-    <p data-lang="zh"><strong>SL。</strong>SL 只有 Paper 1 与 Paper 2，各 1 小时 30 分钟，各占 40%，没有 Paper 3；内部评估同样占 20%。本单元是 SL 与 HL 共同的内容，所以每一节对两个课程都适用。由于始终可以使用 GDC，请在自己的计算器上反复练习金融求解器和方程求解器，直到操作成为习惯。</p>
+  <div class="concept-box orange" data-course="hl">
+    <strong><span data-lang="en">Exam format (HL)</span><span data-lang="zh">考试形式（HL）</span></strong>
+    <p data-lang="en">For exams sat under the 2021 syllabus (through November 2028), IB Mathematics: Applications and Interpretation HL has three papers, and technology is required on Papers 1, 2 and 3.</p>
+    <p data-lang="zh">按 2021 年大纲参加考试（至 2028 年 11 月）时，IB 数学：应用与解释 HL 共有三份试卷，Papers 1、2 与 3 都要求使用技术工具。</p>
+    <p data-lang="en">Paper 1 (2 hours, 110 marks, 30%) has compulsory short-response questions; Paper 2 (2 hours, 110 marks, 30%) has compulsory extended-response questions; Paper 3 (55 marks, 20%) has two compulsory extended-response problems. The internal assessment, a mathematical exploration, is the remaining 20%.</p>
+    <p data-lang="zh">Paper 1（2 小时，110 分，占 30%）为必答短答题；Paper 2（2 小时，110 分，占 30%）为必答长答题；Paper 3（55 分，占 20%）有两道必答的长答题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。</p>
+    <p data-lang="en">This unit is common to SL and HL, so every section applies to both courses. Because a GDC is always available, practise the finance solver and the equation solver on your own calculator until the menus are automatic.</p>
+    <p data-lang="zh">本单元是 SL 与 HL 共同的内容，所以每一节对两个课程都适用。由于始终可以使用 GDC，请在自己的计算器上反复练习金融求解器和方程求解器，直到操作成为习惯。</p>
+  </div>
+  <div class="concept-box orange" data-course="sl">
+    <strong><span data-lang="en">Exam format (SL)</span><span data-lang="zh">考试形式（SL）</span></strong>
+    <p data-lang="en">For exams sat under the 2021 syllabus (through November 2028), IB Mathematics: Applications and Interpretation SL has Papers 1 and 2 only, each 1 hour 30 minutes and each worth 40%, with no Paper 3. Technology is required on both papers. The internal assessment, a mathematical exploration, is the remaining 20%.</p>
+    <p data-lang="zh">按 2021 年大纲参加考试（至 2028 年 11 月）时，IB 数学：应用与解释 SL 只有 Paper 1 与 Paper 2，各 1 小时 30 分钟，各占 40%，没有 Paper 3。两份试卷都要求使用技术工具。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。</p>
+    <p data-lang="en">This unit is common to SL and HL, so every section applies to both courses. Because a GDC is always available, practise the finance solver and the equation solver on your own calculator until the menus are automatic.</p>
+    <p data-lang="zh">本单元是 SL 与 HL 共同的内容，所以每一节对两个课程都适用。由于始终可以使用 GDC，请在自己的计算器上反复练习金融求解器和方程求解器，直到操作成为习惯。</p>
   </div>
 </section>
 
@@ -1493,6 +1690,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <div class="section-label"><span data-lang="en">Mixed Practice</span><span data-lang="zh">综合练习</span></div>
   <h2><span data-lang="en">Unit B3 Practice Quiz</span><span data-lang="zh">单元 B3 练习测验</span></h2>
 
+  <h3><span data-lang="en">Questions 1 to 4</span><span data-lang="zh">第 1 至 4 题</span></h3>
   <div class="quiz" data-answer="2">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">2000 USD is invested for 3 years at a nominal annual rate of $4\%$ compounded quarterly. The final value is closest to:</span><span data-lang="zh">2000 美元以名义年利率 $4\%$ 按季复利投资 3 年。终值最接近：</span></div><div class="quiz-number">Q1</div></div>
     <div class="quiz-options">
@@ -1545,6 +1743,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
+  <h3><span data-lang="en">Questions 5 to 7</span><span data-lang="zh">第 5 至 7 题</span></h3>
   <div class="quiz" data-answer="1">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A nominal annual rate of $5\%$ is compounded monthly. The effective annual rate, to 3 d.p., is:</span><span data-lang="zh">名义年利率 $5\%$ 按月复利。实际年利率（保留 3 位小数）为：</span></div><div class="quiz-number">Q5</div></div>
     <div class="quiz-options">
@@ -1630,8 +1829,10 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <section class="section" id="how-to-use">
   <div class="section-label"><span data-lang="en">Read me first</span><span data-lang="zh">先读这里</span></div>
   <h2><span data-lang="en">How to use this guide</span><span data-lang="zh">本指南使用说明</span></h2>
-  <p data-lang="en">B3 covers the 2021 sub-topics SL 1.4 (compound interest and depreciation), SL 1.7 (amortization and annuities with technology) and SL 1.8 (technology for systems of linear equations and polynomial equations). The sections build on each other: compound growth (B3.1) is the engine behind the finance solver (B3.2), which then solves loans (B3.3) and annuities (B3.4); B3.5 turns to the other tools of the GDC. Every example shows the formula route and the GDC route side by side.</p>
-  <p data-lang="zh">B3 涵盖 2021 年大纲子主题 SL 1.4（复利与折旧）、SL 1.7（借助技术工具的分期摊还与年金）和 SL 1.8（借助技术工具解线性方程组与多项式方程）。各节层层递进：复合增长（B3.1）是金融求解器（B3.2）的基础，求解器接着处理贷款（B3.3）与年金（B3.4）；B3.5 转向 GDC 的其他工具。每个例子都并列给出公式法与 GDC 方法。</p>
+  <p data-lang="en">B3 covers the 2021 sub-topics SL 1.4 (compound interest and depreciation), SL 1.7 (amortization and annuities with technology) and SL 1.8 (technology for systems of linear equations and polynomial equations).</p>
+  <p data-lang="zh">B3 涵盖 2021 年大纲子主题 SL 1.4（复利与折旧）、SL 1.7（借助技术工具的分期摊还与年金）和 SL 1.8（借助技术工具解线性方程组与多项式方程）。</p>
+  <p data-lang="en">The sections build on each other: compound growth (B3.1) is the engine behind the finance solver (B3.2), which then solves loans (B3.3) and annuities (B3.4); B3.5 turns to the other tools of the GDC. Every example shows the formula route and the GDC route side by side.</p>
+  <p data-lang="zh">各节层层递进：复合增长（B3.1）是金融求解器（B3.2）的基础，求解器接着处理贷款（B3.3）与年金（B3.4）；B3.5 转向 GDC 的其他工具。每个例子都并列给出公式法与 GDC 方法。</p>
 
   <div class="two-col">
     <div class="card">
@@ -1648,7 +1849,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
 
   <div class="concept-box green">
     <strong><span data-lang="en">SL and HL</span><span data-lang="zh">SL 与 HL</span></strong>
-    <span data-lang="en">B3 contains only SL content (SL 1.4, 1.7, 1.8). SL and HL students study all five sections; there is no HL extension in this unit, so the page has a single view.</span><span data-lang="zh">B3 只包含 SL 内容（SL 1.4、1.7、1.8）。SL 与 HL 学生都学习全部五节；本单元没有 HL 扩展，因此页面只有一个视图。</span>
+    <span data-lang="en">B3 contains only SL content (SL 1.4, 1.7, 1.8). SL and HL students study all five sections; there is no HL extension in this unit, so the SL and HL views of this page teach the same content and differ only in the exam-format note.</span><span data-lang="zh">B3 只包含 SL 内容（SL 1.4、1.7、1.8）。SL 与 HL 学生都学习全部五节；本单元没有 HL 扩展，因此本页的 SL 与 HL 视图教学内容相同，只有考试形式说明不同。</span>
   </div>
 </section>
   </div>
@@ -1659,12 +1860,18 @@ body.lang-zh       [data-lang="en"] { display: none; }
 
 <!-- BEGIN unit-nav -->
 <nav class="unit-nav" aria-label="Course navigation">
-  <div class="unit-nav__placeholder unit-nav__link unit-nav__link--prev" aria-hidden="true"></div>
-  <a class="unit-nav__link unit-nav__link--next" href="Unit_B5_Matrices_and_Markov_Chains.html">
+  <a class="unit-nav__link unit-nav__link--prev" href="Unit_B2_Sequences_and_Series.html">
+    <span class="unit-nav__arrow" aria-hidden="true">&larr;</span>
+    <span class="unit-nav__body">
+      <span class="unit-nav__hint"><span data-lang="en">Previous unit</span><span data-lang="zh">上一单元</span></span>
+      <span class="unit-nav__title"><span data-lang="en">Unit B2: Sequences and Series</span><span data-lang="zh">单元 B2：数列与级数</span></span>
+    </span>
+  </a>
+  <a class="unit-nav__link unit-nav__link--next" href="Unit_B4_Exponentials_and_Logarithms.html">
     <span class="unit-nav__arrow" aria-hidden="true">&rarr;</span>
     <span class="unit-nav__body">
       <span class="unit-nav__hint"><span data-lang="en">Next unit</span><span data-lang="zh">下一单元</span></span>
-      <span class="unit-nav__title"><span data-lang="en">Unit B5: Matrices and Markov Chains</span><span data-lang="zh">单元 B5：矩阵与马尔可夫链</span></span>
+      <span class="unit-nav__title"><span data-lang="en">Unit B4: Exponentials and Logarithms</span><span data-lang="zh">单元 B4：指数与对数</span></span>
     </span>
   </a>
 </nav>
@@ -2023,6 +2230,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -2094,10 +2307,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();
@@ -2188,6 +2441,55 @@ body.dr-locked{overflow:hidden;}
   }
   if(document.readyState!=="loading") applyGate();
   else document.addEventListener("DOMContentLoaded", applyGate);
+})();
+</script>
+<script id="course-variant-js">
+/* course_variant.py: course view from ?course=, cycled by #courseToggle; links keep the view */
+(function () {
+  var meta = document.querySelector('meta[name="dingrui:courses"]');
+  if (!meta) return;
+  var codes = meta.getAttribute('content').split(',');
+  var root = document.documentElement;
+  function shownIn(el, c) {
+    var n = el.closest('[data-course]');
+    while (n) {
+      if ((' ' + n.getAttribute('data-course') + ' ').indexOf(' ' + c + ' ') < 0) return false;
+      n = n.parentElement ? n.parentElement.closest('[data-course]') : null;
+    }
+    return true;
+  }
+  function setCourse(c) {
+    if (codes.indexOf(c) < 0) c = codes[0];
+    root.setAttribute('data-course', c);
+    document.querySelectorAll('#courseToggle [data-course-label]').forEach(function (s) {
+      s.hidden = s.getAttribute('data-course-label') !== c;
+    });
+    document.querySelectorAll('.sidebar a[href^="#"]').forEach(function (a) {
+      var t = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+      a.style.display = (t && !shownIn(t, c)) ? 'none' : '';
+    });
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/\.html(\?|#|$)/.test(h) || /^[a-z]+:/i.test(h)) return;
+      try {
+        var u = new URL(h, location.href);
+        if (c === codes[0]) u.searchParams.delete('course'); else u.searchParams.set('course', c);
+        a.setAttribute('href', h.split(/[?#]/)[0] + u.search + u.hash);
+      } catch (e) {}
+    });
+    try {
+      var here = new URL(location.href);
+      if (c === codes[0]) here.searchParams.delete('course'); else here.searchParams.set('course', c);
+      history.replaceState(null, '', here.pathname + here.search + here.hash);
+    } catch (e) {}
+  }
+  window.toggleCourse = function () {
+    var cur = root.getAttribute('data-course');
+    setCourse(codes[(codes.indexOf(cur) + 1) % codes.length]);
+  };
+  var q = null;
+  try { q = new URLSearchParams(location.search).get('course'); } catch (e) {}
+  setCourse(q || codes[0]);
 })();
 </script>
 </body>

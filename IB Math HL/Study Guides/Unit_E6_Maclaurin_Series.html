@@ -407,20 +407,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -449,8 +457,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <meta name="dingrui:courses" content="hl,sl">
@@ -474,7 +482,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -495,7 +503,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -530,7 +538,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <a href="#s-e6-2"><span data-lang="en">E6.2 By substitution</span><span data-lang="zh">E6.2 代换法</span></a>
   <a href="#s-e6-3"><span data-lang="en">E6.3 By differentiation and integration</span><span data-lang="zh">E6.3 求导与积分</span></a>
   <a href="#s-e6-4"><span data-lang="en">E6.4 Approximation and truncation error</span><span data-lang="zh">E6.4 逼近与截断误差</span></a>
-  <a href="#s-e6-5"><span data-lang="en">E6.5 L'Hopital's rule</span><span data-lang="zh">E6.5 洛必达法则</span></a>
+  <a href="#s-e6-5"><span data-lang="en">E6.5 L'Hôpital's rule</span><span data-lang="zh">E6.5 洛必达法则</span></a>
   <a href="#s-e6-6"><span data-lang="en">E6.6 Limits via Maclaurin series</span><span data-lang="zh">E6.6 用级数求极限</span></a>
   <a href="#exam-strategy"><span data-lang="en">Exam Strategy</span><span data-lang="zh">考试策略</span></a>
   <a href="#flashcards"><span data-lang="en">Flashcards</span><span data-lang="zh">闪卡</span></a>
@@ -539,7 +547,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">23 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">22 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
         <a class="sidebar-course-link" href="Unit_A1_Sequences_and_Series.html"><span data-lang="en">Unit A1: Sequences &amp; Series</span><span data-lang="zh">单元 A1：数列与级数</span></a>
         <a class="sidebar-course-link" href="Unit_A2_Exponents_and_Logarithms.html"><span data-lang="en">Unit A2: Exponents &amp; Logarithms</span><span data-lang="zh">单元 A2：指数与对数</span></a>
@@ -551,7 +559,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
         <a class="sidebar-course-link" href="Unit_B3_Functions_with_Asymptotes.html"><span data-lang="en">Unit B3: Functions with Asymptotes</span><span data-lang="zh">单元 B3：含渐近线的函数</span></a>
         <a class="sidebar-course-link" href="Unit_B4_Trigonometric_Functions.html"><span data-lang="en">Unit B4: Trigonometric Functions</span><span data-lang="zh">单元 B4：三角函数</span></a>
         <a class="sidebar-course-link" href="Unit_B5_Transformations_of_Graphs_and_Functions.html"><span data-lang="en">Unit B5: Transformations of Graphs and Functions</span><span data-lang="zh">单元 B5：图像与函数的变换</span></a>
-        <a class="sidebar-course-link" href="https://www.dingruischolars.com/signup?utm_source=notes&utm_medium=crosslink_lock&utm_campaign=ib_math_hl&utm_content=unit_e6_maclaurin_series__gated_en"><span data-lang="en">Unit C: Geometry</span><span data-lang="zh">单元 C：几何</span></a>
         <a class="sidebar-course-link" href="Unit_C1_Surface_Areas_Volumes_Circles.html"><span data-lang="en">Unit C1: Surface Areas, Volumes and Measurement in Circles</span><span data-lang="zh">单元 C1：表面积、体积与圆的度量</span></a>
         <a class="sidebar-course-link" href="Unit_C2_Trigonometry_Applications.html"><span data-lang="en">Unit C2: Trigonometry and its Applications</span><span data-lang="zh">单元 C2：三角学及其应用</span></a>
         <a class="sidebar-course-link" href="Unit_C3_Vectors.html"><span data-lang="en">Unit C3: Vectors</span><span data-lang="zh">单元 C3：向量</span></a>
@@ -577,18 +584,18 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="hero-overline">IB Mathematics: Analysis &amp; Approaches HL · 鼎睿学苑</div>
   <h1><span data-lang="en">Unit E6: Maclaurin<br>Series</span><span data-lang="zh">单元 E6：麦克劳林级数</span></h1>
   <p class="hero-sub">
-    <span data-lang="en">The capstone of HL calculus. A Maclaurin series writes a smooth function as an infinite polynomial whose coefficients come from its derivatives at zero, $a_{n} = f^{(n)}(0)/n!$. The unit is built on five memorised series ($e^x$, $\sin x$, $\cos x$, $\ln(1+x)$, $(1+x)^n$) and three ways to extend them: substitution, term-by-term differentiation and integration, and combination with L'Hopital's rule for $0/0$ limits.</span><span data-lang="zh">本单元是 HL 微积分的收束。麦克劳林级数把光滑函数写成一个无穷次多项式，其系数来自零点处的各阶导数：$a_{n} = f^{(n)}(0)/n!$。建立在五个必背级数（$e^x$、$\sin x$、$\cos x$、$\ln(1+x)$、$(1+x)^n$）之上，再用三条扩展线索：代换、逐项求导与积分，以及与洛必达法则配合处理 $0/0$ 极限。</span>
+    <span data-lang="en">The capstone of HL calculus. A Maclaurin series writes a smooth function as an infinite polynomial whose coefficients come from its derivatives at zero, $a_{n} = f^{(n)}(0)/n!$. The unit is built on five memorised series ($e^x$, $\sin x$, $\cos x$, $\ln(1+x)$, $(1+x)^n$) and the ways to extend them: substitution, products, term-by-term differentiation and integration; the series then give $0/0$ limits alongside L'Hôpital's rule.</span><span data-lang="zh">本单元是 HL 微积分的收束。麦克劳林级数把光滑函数写成一个无穷次多项式，其系数来自零点处的各阶导数：$a_{n} = f^{(n)}(0)/n!$。建立在五个必背级数（$e^x$、$\sin x$、$\cos x$、$\ln(1+x)$、$(1+x)^n$）之上，再用几种方法扩展它们：代换、乘积、逐项求导与积分；这些级数还可与洛必达法则并用，求 $0/0$ 型极限。</span>
   </p>
   <div class="hero-meta">
-    <span class="chip chip-maroon">IB AA HL · Topic AHL 5.13 / 5.19</span>
-    <span class="chip chip-purple"><span data-lang="en">6 Concepts · HL only</span><span data-lang="zh">6 个核心概念 · HL 专属</span></span>
+    <span class="chip chip-maroon" data-course="hl">IB AA HL · Topic AHL 5.13 / 5.19</span>
+    <span class="chip chip-gold"><span data-lang="en">HL only</span><span data-lang="zh">仅 HL</span></span>
   </div>
 </section>
 
 <div class="concept-box orange" data-course="sl">
   <strong><span data-lang="en">This unit is HL only</span><span data-lang="zh">本单元仅限 HL</span></strong>
-  <p data-lang="en">This unit is HL only; SL students can skip it. Maclaurin series (AHL 5.19) are additional higher level content in IB Mathematics: Analysis and Approaches, so they are not part of the SL course. Switch the course button at the top of the page to HL to read the full unit.</p>
-  <p data-lang="zh">本单元仅限 HL；SL 学生可以跳过。麦克劳林级数（<code>Maclaurin series</code>，AHL 5.19）属于 IB 数学：分析与方法的高级附加内容（<code>additional higher level</code>），不在 SL 课程中。如需阅读完整单元，请把页面顶部的课程按钮切换到 HL。</p>
+  <p data-lang="en">This unit is HL only; SL students can skip it. Maclaurin series and their limits (AHL 5.13 and 5.19) are additional higher level content in IB Mathematics: Analysis and Approaches, so they are not part of the SL course. Switch the course button at the top of the page to HL to read the full unit.</p>
+  <p data-lang="zh">本单元仅限 HL；SL 学生可以跳过。麦克劳林级数（<code>Maclaurin series</code>）及相关极限（AHL 5.13 与 5.19）属于 IB 数学：分析与方法的高级附加内容（<code>additional higher level</code>），不在 SL 课程中。如需阅读完整单元，请把页面顶部的课程按钮切换到 HL。</p>
 </div>
 
 
@@ -652,6 +659,22 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     $$ f(x) \;=\; \sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!} x^{n} \;=\; f(0) + f'(0) x + \tfrac{f''(0)}{2!} x^{2} + \tfrac{f'''(0)}{3!} x^{3} + \cdots. $$
   </div>
 
+  <h3><span data-lang="en">The standard series at a glance</span><span data-lang="zh">标准级数一览</span></h3>
+  <p data-lang="en">The table lists the first terms of each standard series beside the values of $x$ for which the series equals the function. The last two rows are not on the list to memorise: Topic E6.3 derives them from the geometric series.</p>
+  <p data-lang="zh">下表列出每个标准级数的前几项，以及级数等于该函数的 $x$ 取值范围。最后两行不在必背之列：主题 E6.3 由几何级数推导出它们。</p>
+  <div class="table-wrap"><table>
+    <tr><th><span data-lang="en">Function</span><span data-lang="zh">函数</span></th><th><span data-lang="en">First terms</span><span data-lang="zh">前几项</span></th><th><span data-lang="en">Valid for</span><span data-lang="zh">有效范围</span></th></tr>
+    <tr><td>$e^{x}$</td><td>$1 + x + \tfrac{x^{2}}{2!} + \tfrac{x^{3}}{3!} + \cdots$</td><td>$x \in \mathbb{R}$</td></tr>
+    <tr><td>$\sin x$</td><td>$x - \tfrac{x^{3}}{3!} + \tfrac{x^{5}}{5!} - \cdots$</td><td>$x \in \mathbb{R}$</td></tr>
+    <tr><td>$\cos x$</td><td>$1 - \tfrac{x^{2}}{2!} + \tfrac{x^{4}}{4!} - \cdots$</td><td>$x \in \mathbb{R}$</td></tr>
+    <tr><td>$\ln(1 + x)$</td><td>$x - \tfrac{x^{2}}{2} + \tfrac{x^{3}}{3} - \cdots$</td><td>$-1 &lt; x \le 1$</td></tr>
+    <tr><td>$(1 + x)^{n}$</td><td>$1 + n x + \tfrac{n(n - 1)}{2!} x^{2} + \cdots$</td><td>$|x| &lt; 1$</td></tr>
+    <tr><td>$\dfrac{1}{1 - x}$</td><td>$1 + x + x^{2} + x^{3} + \cdots$</td><td>$|x| &lt; 1$</td></tr>
+    <tr><td>$\arctan x$</td><td>$x - \tfrac{x^{3}}{3} + \tfrac{x^{5}}{5} - \cdots$</td><td>$-1 \le x \le 1$</td></tr>
+  </table></div>
+  <p data-lang="en">For $(1 + x)^{n}$ with $n \in \mathbb{N}$ the series stops after $n + 1$ terms and holds for every $x$. The row for $\dfrac{1}{1 - x}$ is the binomial series with $n = -1$ and $x$ replaced by $-x$.</p>
+  <p data-lang="zh">对于 $(1 + x)^{n}$，若 $n \in \mathbb{N}$，级数在 $n + 1$ 项后终止，对任意 $x$ 成立。$\dfrac{1}{1 - x}$ 这一行就是 $n = -1$ 的二项级数，并把 $x$ 换成 $-x$。</p>
+
   <details class="sg-we" open><summary><span data-lang="en">Worked Example E6.1: derive $e^{x}$ from the formula</span><span data-lang="zh">E6.1 例题：用通项公式推导 $e^{x}$</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Derive the first four terms of the Maclaurin series for $f(x) = e^{x}$ directly from the general formula.</span><span data-lang="zh">用通项公式直接推导 $f(x) = e^{x}$ 麦克劳林级数的前四项。</span></p>
@@ -690,9 +713,9 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: why the formula has this shape</span><span data-lang="zh">深入探讨：为何公式呈此形式</span></summary>
-    <div class="detail-body">
+  <h3><span data-lang="en">Why the formula works</span><span data-lang="zh">公式为何成立</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: where the coefficient formula comes from</span><span data-lang="zh">推导：系数公式从何而来</span></div>
       <p data-lang="en">Suppose $f(x) = \sum_{n=0}^{\infty} a_{n} x^{n}$ converges in a neighbourhood of $0$. Differentiate term by term $k$ times:</p>
       <p data-lang="zh">设 $f(x) = \sum_{n=0}^{\infty} a_{n} x^{n}$ 在 $0$ 的邻域内收敛。逐项求导 $k$ 次：</p>
       $$ f^{(k)}(x) \;=\; \sum_{n=k}^{\infty} a_{n} \cdot n (n-1) \cdots (n - k + 1) \cdot x^{n - k}. $$
@@ -700,9 +723,37 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <p data-lang="zh">在 $x = 0$ 处求值：$n &gt; k$ 的项全部为零，$n = k$ 的项留下 $a_{k} \cdot k!$。故 $f^{(k)}(0) = k! \, a_{k}$，即 $a_{k} = f^{(k)}(0) / k!$。此即麦克劳林系数。</p>
       <p data-lang="en"><strong>Caveat.</strong> A function can have all derivatives at $0$ yet the resulting series can have radius of convergence zero or can converge to a different function. The standard catalogue of five series is exempt from this pathology: each equals its Maclaurin series on the stated interval.</p>
       <p data-lang="zh"><strong>警告。</strong>一个函数虽各阶可导，其麦克劳林级数的收敛半径可能为零，或收敛到别的函数。标准五式不存在此病态：在所述区间上每个函数与其麦克劳林级数恒等。</p>
-    </div>
-  </details>
+  </div>
 
+  <h3><span data-lang="en">Odd and even powers</span><span data-lang="zh">奇次幂与偶次幂</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: the sine series from its derivative cycle</span><span data-lang="zh">推导：由导数循环得到正弦级数</span></div>
+    <p data-lang="en"><strong>The cycle.</strong> Differentiating $\sin x$ again and again gives $\cos x$, $-\sin x$, $-\cos x$ and then $\sin x$ once more, so the derivatives repeat every four steps.</p>
+    <p data-lang="zh"><strong>循环。</strong>对 $\sin x$ 反复求导，依次得到 $\cos x$、$-\sin x$、$-\cos x$，然后又回到 $\sin x$，所以导数每四步重复一次。</p>
+    <p data-lang="en"><strong>Values at zero.</strong> Since $\sin 0 = 0$ and $\cos 0 = 1$, the values $f^{(n)}(0)$ for $n = 0, 1, 2, 3, \ldots$ run $0, 1, 0, -1, 0, 1, 0, -1, \ldots$</p>
+    <p data-lang="zh"><strong>零点处的值。</strong>由于 $\sin 0 = 0$，$\cos 0 = 1$，$f^{(n)}(0)$ 在 $n = 0, 1, 2, 3, \ldots$ 时依次为 $0, 1, 0, -1, 0, 1, 0, -1, \ldots$</p>
+    <p data-lang="en"><strong>Even orders vanish.</strong> Every even-order derivative is $\pm \sin x$, which is $0$ at $x = 0$. So every even power of $x$ has coefficient $0$, and only odd powers remain.</p>
+    <p data-lang="zh"><strong>偶数阶为零。</strong>每个偶数阶导数都是 $\pm \sin x$，在 $x = 0$ 处为 $0$。所以 $x$ 的每个偶次幂系数都是 $0$，只剩奇次幂。</p>
+    <p data-lang="en"><strong>Odd orders alternate.</strong> The odd-order values are $1, -1, 1, -1, \ldots$, so $f^{(2k+1)}(0) = (-1)^{k}$. The coefficient formula $a_{n} = f^{(n)}(0)/n!$ then gives</p>
+    <p data-lang="zh"><strong>奇数阶正负交替。</strong>奇数阶导数的值为 $1, -1, 1, -1, \ldots$，即 $f^{(2k+1)}(0) = (-1)^{k}$。再由系数公式 $a_{n} = f^{(n)}(0)/n!$ 得</p>
+    $$ \sin x \;=\; \sum_{k=0}^{\infty} \frac{(-1)^{k}}{(2k+1)!} x^{2k+1} \;=\; x - \frac{x^{3}}{3!} + \frac{x^{5}}{5!} - \cdots. $$
+    <p data-lang="en"><strong>Cosine.</strong> The same argument for $\cos x$, whose values at $0$ run $1, 0, -1, 0, \ldots$, keeps only the even powers. That both series hold for every real $x$ is stated here, not proved.</p>
+    <p data-lang="zh"><strong>余弦。</strong>对 $\cos x$ 用同样的论证，它在 $0$ 处的各阶导数值为 $1, 0, -1, 0, \ldots$，所以只保留偶次幂。两个级数对全体实数 $x$ 都成立，这一点此处只作陈述，不作证明。</p>
+  </div>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: whose series?</span><span data-lang="zh">历史：这些级数归功于谁？</span></div>
+    <p data-lang="en">Series for the sine, the cosine and the arctangent appear in the work of the Kerala school in southern India. They are credited to Madhava of Sangamagrama (around 1340 to 1425), and they survive in later texts by his followers, such as the <em>Yuktibhasa</em> of about 1530.</p>
+    <p data-lang="zh">正弦、余弦与反正切的级数出现在印度南部喀拉拉学派（<code>Kerala school</code>）的著作中。一般认为它们出自桑加马格拉马的马德哈瓦（Madhava of Sangamagrama，约 1340 年至 1425 年），并借其后学的著作流传下来，例如约 1530 年的 <em>Yuktibhasa</em>。</p>
+    <p data-lang="en">In Europe, James Gregory found the arctangent series around 1671. Brook Taylor published the general expansion of a function about any point in his <em>Methodus Incrementorum</em> of 1715.</p>
+    <p data-lang="zh">在欧洲，詹姆斯·格雷戈里（James Gregory）约在 1671 年得到了反正切级数。布鲁克·泰勒（Brook Taylor）在 1715 年的 <em>Methodus Incrementorum</em>（《增量法》）中发表了函数在任意点处的一般展开式。</p>
+    <p data-lang="en">Colin Maclaurin used the special case about $0$ in his <em>Treatise of Fluxions</em> of 1742 and credited Taylor for it. The expansion about $0$ now carries Maclaurin's name all the same.</p>
+    <p data-lang="zh">科林·麦克劳林（Colin Maclaurin）在 1742 年的 <em>Treatise of Fluxions</em>（《流数论》）中使用了在 $0$ 处展开的特例，并把它归功于泰勒。尽管如此，在 $0$ 处的展开如今以麦克劳林命名。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Taylor_series" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Taylor series</span><span data-lang="zh">维基百科：Taylor series（泰勒级数）</span></a></p>
+    <p><a href="https://en.wikipedia.org/wiki/Madhava_of_Sangamagrama" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Madhava of Sangamagrama</span><span data-lang="zh">维基百科：Madhava of Sangamagrama（马德哈瓦）</span></a></p>
+  </div>
+
+  <h3><span data-lang="en">Validity in your answers</span><span data-lang="zh">作答时写明有效区间</span></h3>
   <div class="concept-box red">
     <strong style="color: var(--red);"><span data-lang="en">Pitfall: the radius of convergence</span><span data-lang="zh">陷阱：收敛半径</span></strong>
     <span data-lang="en">$e^{x}$, $\sin x$, $\cos x$ converge for all real $x$. The series for $\ln(1 + x)$ is valid only on $-1 &lt; x \le 1$ (the endpoint $x = 1$ converges conditionally; $x = -1$ diverges). The binomial series for $(1 + x)^{n}$ requires $|x| &lt; 1$ unless $n \in \mathbb{N}$, when it stops after $n + 1$ terms and holds for every $x$. State the interval of validity whenever a question asks you to write the series.</span><span data-lang="zh">$e^{x}$、$\sin x$、$\cos x$ 对全体实 $x$ 收敛。$\ln(1 + x)$ 的级数仅在 $-1 &lt; x \le 1$ 上成立（端点 $x = 1$ 条件收敛，$x = -1$ 发散）。二项级数 $(1 + x)^{n}$ 要求 $|x| &lt; 1$，除非 $n \in \mathbb{N}$，此时级数在 $n + 1$ 项后终止，对任意 $x$ 成立。题目要写级数时务必同时写出有效区间。</span>
@@ -728,17 +779,25 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <summary><span data-lang="en">Find the coefficient of $x^{7}$ in the Maclaurin series for $\sin x$.</span><span data-lang="zh">求 $\sin x$ 麦克劳林级数中 $x^{7}$ 的系数。</span></summary>
       <div class="sg-a"><p data-lang="en">In $\sum \tfrac{(-1)^{n} x^{2n+1}}{(2n+1)!}$ the power $x^{7}$ needs $n = 3$, so the coefficient is $\tfrac{(-1)^{3}}{7!} = -\tfrac{1}{5040}$.</p><p data-lang="zh">在 $\sum \tfrac{(-1)^{n} x^{2n+1}}{(2n+1)!}$ 中，$x^{7}$ 对应 $n = 3$，故系数为 $\tfrac{(-1)^{3}}{7!} = -\tfrac{1}{5040}$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Without notes, state the first two non-zero terms of the series for $e^{x}$, $\sin x$, $\cos x$, $\ln(1 + x)$ and $(1 + x)^{n}$, each with its interval of validity.</span><span data-lang="zh">不看笔记，写出 $e^{x}$、$\sin x$、$\cos x$、$\ln(1 + x)$ 与 $(1 + x)^{n}$ 级数的前两个非零项，并分别写出有效区间。</span></summary>
+      <div class="sg-a"><p data-lang="en">$e^{x} = 1 + x + \cdots$, $\sin x = x - \tfrac{x^{3}}{6} + \cdots$ and $\cos x = 1 - \tfrac{x^{2}}{2} + \cdots$, all for $x \in \mathbb{R}$. Next, $\ln(1 + x) = x - \tfrac{x^{2}}{2} + \cdots$ for $-1 &lt; x \le 1$, and $(1 + x)^{n} = 1 + nx + \cdots$ for $|x| &lt; 1$, or for every $x$ when $n \in \mathbb{N}$. Compare your answers with the table above.</p><p data-lang="zh">$e^{x} = 1 + x + \cdots$，$\sin x = x - \tfrac{x^{3}}{6} + \cdots$，$\cos x = 1 - \tfrac{x^{2}}{2} + \cdots$，三者都对 $x \in \mathbb{R}$ 成立。其次，$\ln(1 + x) = x - \tfrac{x^{2}}{2} + \cdots$ 在 $-1 &lt; x \le 1$ 上成立；$(1 + x)^{n} = 1 + nx + \cdots$ 在 $|x| &lt; 1$ 上成立，若 $n \in \mathbb{N}$ 则对任意 $x$ 成立。把答案与上表对照。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain, using the derivatives at $0$, why the Maclaurin series of $\sin x$ contains only odd powers of $x$ and the series of $\cos x$ only even powers.</span><span data-lang="zh">利用 $0$ 处的各阶导数，解释为何 $\sin x$ 的麦克劳林级数只含 $x$ 的奇次幂，而 $\cos x$ 的级数只含偶次幂。</span></summary>
+      <div class="sg-a"><p data-lang="en">The derivatives of $\sin x$ cycle through $\cos x$, $-\sin x$, $-\cos x$ and $\sin x$. Every even-order derivative is $\pm \sin x$, which is $0$ at $x = 0$, so every even power has coefficient $0$.</p><p data-lang="zh">$\sin x$ 的导数依次循环为 $\cos x$、$-\sin x$、$-\cos x$、$\sin x$。每个偶数阶导数都是 $\pm \sin x$，在 $x = 0$ 处为 $0$，所以每个偶次幂的系数都是 $0$。</p><p data-lang="en">For $\cos x$ the roles swap: every odd-order derivative is $\pm \sin x$, so every odd power has coefficient $0$. This matches the symmetry of the graphs, since $\sin$ is an odd function and $\cos$ is an even function.</p><p data-lang="zh">对 $\cos x$ 情形正好相反：每个奇数阶导数都是 $\pm \sin x$，所以每个奇次幂的系数都是 $0$。这与图像的对称性一致：$\sin$ 是奇函数，$\cos$ 是偶函数。</p></div>
+    </details>
   </div>
 
   <div class="quiz" data-answer="2">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">The coefficient of $x^{4}$ in the Maclaurin series for $\cos x$ is:</span><span data-lang="zh">$\cos x$ 麦克劳林级数中 $x^{4}$ 的系数为：</span></div><div class="quiz-number">E6.1 · Q1</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$\dfrac{1}{4}$</div>
-      <div class="quiz-opt" data-idx="1">$-\dfrac{1}{4!}$</div>
+      <div class="quiz-opt" data-idx="1">$-\dfrac{1}{4}$</div>
       <div class="quiz-opt" data-idx="2">$\dfrac{1}{24}$</div>
       <div class="quiz-opt" data-idx="3">$-\dfrac{1}{24}$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">$\cos x = 1 - \tfrac{x^{2}}{2!} + \tfrac{x^{4}}{4!} - \cdots$. The $x^{4}$ coefficient is $\tfrac{1}{4!} = \tfrac{1}{24}$. Option A drops the factorial and options B and D have the wrong sign.</span><span data-lang="zh">$\cos x = 1 - \tfrac{x^{2}}{2!} + \tfrac{x^{4}}{4!} - \cdots$。$x^{4}$ 系数为 $\tfrac{1}{4!} = \tfrac{1}{24}$。选项 A 漏了阶乘，选项 B 与 D 符号错误。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">$\cos x = 1 - \tfrac{x^{2}}{2!} + \tfrac{x^{4}}{4!} - \cdots$. The $x^{4}$ coefficient is $\tfrac{1}{4!} = \tfrac{1}{24}$. Option A drops the factorial, option D has the wrong sign, and option B makes both slips.</span><span data-lang="zh">$\cos x = 1 - \tfrac{x^{2}}{2!} + \tfrac{x^{4}}{4!} - \cdots$。$x^{4}$ 系数为 $\tfrac{1}{4!} = \tfrac{1}{24}$。选项 A 漏了阶乘，选项 D 符号错误，选项 B 两处都错。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">In $\cos x = \sum (-1)^{n} x^{2n} / (2n)!$, the $x^{4}$ term corresponds to $n = 2$, giving sign $(-1)^{2} = +1$ and denominator $4! = 24$. Coefficient $= +1/24$.</span><span data-lang="zh">$\cos x = \sum (-1)^{n} x^{2n} / (2n)!$ 中，$x^{4}$ 对应 $n = 2$，符号为 $(-1)^{2} = +1$，分母 $4! = 24$。系数为 $+1/24$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
@@ -768,9 +827,9 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="cram-cheat" data-lang="en">
-    <strong>The substitution principle.</strong> If $f(u) = \sum_{n=0}^{\infty} a_{n} u^{n}$ is a known series valid for $|u| &lt; R$, then for any well-defined expression $g(x)$ the composed function has Maclaurin series
-    $$ f \bigl( g(x) \bigr) \;=\; \sum_{n=0}^{\infty} a_{n} \bigl[ g(x) \bigr]^{n}, $$
-    valid wherever $|g(x)| &lt; R$. Substitute $g(x)$ for the dummy variable in the known series and simplify.
+    <strong>The substitution principle.</strong> If $f(u) = \sum_{n=0}^{\infty} a_{n} u^{n}$ is a known series valid for $|u| &lt; R$, then substituting $u = k x^{m}$, with $k$ a non-zero constant and $m$ a positive integer, gives the Maclaurin series
+    $$ f \bigl( k x^{m} \bigr) \;=\; \sum_{n=0}^{\infty} a_{n} k^{n} x^{mn}, $$
+    valid wherever $|k x^{m}| &lt; R$. Substitute $k x^{m}$ for the dummy variable in the known series and simplify.
     <br><br>
     <strong>Standard substitution targets.</strong>
     <ul style="margin: 6px 0 0 22px; font-size: 0.94rem;">
@@ -781,9 +840,9 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     The interval of validity transforms with the substitution.
   </div>
   <div class="cram-cheat" data-lang="zh">
-    <strong>代换原理。</strong>设 $f(u) = \sum_{n=0}^{\infty} a_{n} u^{n}$ 是 $|u| &lt; R$ 上的已知级数，则对任意良定的 $g(x)$，复合函数的麦克劳林级数为
-    $$ f \bigl( g(x) \bigr) \;=\; \sum_{n=0}^{\infty} a_{n} \bigl[ g(x) \bigr]^{n}, $$
-    在 $|g(x)| &lt; R$ 处成立。把已知级数里的哑变量换成 $g(x)$ 即可，再化简。
+    <strong>代换原理。</strong>设 $f(u) = \sum_{n=0}^{\infty} a_{n} u^{n}$ 是 $|u| &lt; R$ 上的已知级数，则代入 $u = k x^{m}$（$k$ 为非零常数，$m$ 为正整数）得麦克劳林级数
+    $$ f \bigl( k x^{m} \bigr) \;=\; \sum_{n=0}^{\infty} a_{n} k^{n} x^{mn}, $$
+    在 $|k x^{m}| &lt; R$ 处成立。把已知级数里的哑变量换成 $k x^{m}$ 即可，再化简。
     <br><br>
     <strong>典型代换。</strong>
     <ul style="margin: 6px 0 0 22px; font-size: 0.94rem;">
@@ -801,7 +860,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="worked-solution">
     <p data-lang="en"><strong>Start from the standard $e^{u}$ series.</strong></p>
     <p data-lang="zh"><strong>由标准 $e^{u}$ 级数出发。</strong></p>
-    $$ e^{u} \;=\; \sum_{n=0}^{\infty} \frac{u^{n}}{n!}, \qquad \text{all real } u. $$
+    $$ e^{u} \;=\; \sum_{n=0}^{\infty} \frac{u^{n}}{n!}, \qquad u \in \mathbb{R}. $$
     <p data-lang="en"><strong>Substitute $u = -x^{2}$.</strong> This is valid for all real $x$ because $-x^{2}$ ranges over all real numbers as $x$ does.</p>
     <p data-lang="zh"><strong>代入 $u = -x^{2}$。</strong>当 $x$ 取遍实数时 $-x^{2}$ 亦遍历实数，故对全体实 $x$ 成立。</p>
     $$ e^{-x^{2}} \;=\; \sum_{n=0}^{\infty} \frac{(-x^{2})^{n}}{n!} \;=\; \sum_{n=0}^{\infty} \frac{(-1)^{n} x^{2n}}{n!}. $$
@@ -827,7 +886,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="quiz-opt" data-idx="3">$x - \dfrac{x^{3}}{3} + \dfrac{x^{5}}{15}$</div>
     </div>
     <div class="quiz-explain correct-exp"><span data-lang="en">Substitute $u = 2x$ into $\sin u = u - \tfrac{u^{3}}{6} + \tfrac{u^{5}}{120} - \cdots$. Get $\sin (2x) = 2x - \tfrac{(2x)^{3}}{6} + \tfrac{(2x)^{5}}{120} - \cdots = 2 x - \tfrac{8 x^{3}}{6} + \tfrac{32 x^{5}}{120} - \cdots = 2 x - \tfrac{4 x^{3}}{3} + \tfrac{4 x^{5}}{15} - \cdots$, which is option B.</span><span data-lang="zh">把 $u = 2x$ 代入 $\sin u = u - \tfrac{u^{3}}{6} + \tfrac{u^{5}}{120} - \cdots$，得 $\sin (2x) = 2x - \tfrac{(2x)^{3}}{6} + \tfrac{(2x)^{5}}{120} - \cdots = 2 x - \tfrac{8 x^{3}}{6} + \tfrac{32 x^{5}}{120} - \cdots = 2 x - \tfrac{4 x^{3}}{3} + \tfrac{4 x^{5}}{15} - \cdots$，即选项 B。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">The substitution $u = 2x$ in $\sin u$ turns <em>every</em> power $u^{k}$ into $(2x)^{k} = 2^{k} x^{k}$, not just some of them. Option C applies the substitution to the cubic term but forgets it on the quintic term, a common partial-substitution slip.</span><span data-lang="zh">在 $\sin u$ 中代 $u = 2x$，<em>每一个</em>幂次 $u^{k}$ 都要变成 $(2x)^{k} = 2^{k} x^{k}$，不能只代一部分。选项 C 在三次项上正确代换，却在五次项上漏代，这是常见的"部分代换"失误。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">The substitution $u = 2x$ in $\sin u$ turns <em>every</em> power $u^{k}$ into $(2x)^{k} = 2^{k} x^{k}$, not just some of them. Option C applies the substitution to the cubic term but forgets it on the quintic term, a partial-substitution slip.</span><span data-lang="zh">在 $\sin u$ 中代 $u = 2x$，<em>每一个</em>幂次 $u^{k}$ 都要变成 $(2x)^{k} = 2^{k} x^{k}$，不能只代一部分。选项 C 在三次项上正确代换，却在五次项上漏代，这是"部分代换"失误。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
@@ -890,6 +949,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">Find the Maclaurin series for $e^{x} \cos x$ up to the term in $x^{3}$.</span><span data-lang="zh">求 $e^{x} \cos x$ 的麦克劳林级数，写到 $x^{3}$ 项。</span></summary>
       <div class="sg-a"><p data-lang="en">$\left(1 + x + \tfrac{x^{2}}{2} + \tfrac{x^{3}}{6}\right)\left(1 - \tfrac{x^{2}}{2}\right)$: the $x^{2}$ terms give $\tfrac{1}{2} - \tfrac{1}{2} = 0$ and the $x^{3}$ terms give $\tfrac{1}{6} - \tfrac{1}{2} = -\tfrac{1}{3}$. So $e^{x} \cos x = 1 + x - \tfrac{x^{3}}{3} + \cdots$. Check: at $x = 0.1$ this gives $1.099\,667$ and $e^{0.1} \cos 0.1 = 1.099\,650$ (6 d.p.); the difference is the $x^{4}$ term, $-\tfrac{x^{4}}{6} \approx -0.000\,017$.</p><p data-lang="zh">$\left(1 + x + \tfrac{x^{2}}{2} + \tfrac{x^{3}}{6}\right)\left(1 - \tfrac{x^{2}}{2}\right)$：$x^{2}$ 项系数为 $\tfrac{1}{2} - \tfrac{1}{2} = 0$，$x^{3}$ 项系数为 $\tfrac{1}{6} - \tfrac{1}{2} = -\tfrac{1}{3}$。故 $e^{x} \cos x = 1 + x - \tfrac{x^{3}}{3} + \cdots$。检验：$x = 0.1$ 时得 $1.099\,667$，而 $e^{0.1} \cos 0.1 = 1.099\,650$（6 位小数）；差值就是 $x^{4}$ 项 $-\tfrac{x^{4}}{6} \approx -0.000\,017$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Find the first three non-zero terms of the series for $e^{-x}$ and for $\sin(x^{2})$. Write each general term in sigma notation and state each interval of validity.</span><span data-lang="zh">求 $e^{-x}$ 与 $\sin(x^{2})$ 级数的前三个非零项。用求和符号写出各自的通项，并写出各自的有效区间。</span></summary>
+      <div class="sg-a"><p data-lang="en">Put $u = -x$ in $e^{u}$: $e^{-x} = 1 - x + \tfrac{x^{2}}{2} - \cdots = \sum_{n=0}^{\infty} \tfrac{(-1)^{n} x^{n}}{n!}$, valid for $x \in \mathbb{R}$.</p><p data-lang="zh">在 $e^{u}$ 中令 $u = -x$：$e^{-x} = 1 - x + \tfrac{x^{2}}{2} - \cdots = \sum_{n=0}^{\infty} \tfrac{(-1)^{n} x^{n}}{n!}$，对 $x \in \mathbb{R}$ 成立。</p><p data-lang="en">Put $u = x^{2}$ in $\sin u$: $\sin(x^{2}) = x^{2} - \tfrac{x^{6}}{6} + \tfrac{x^{10}}{120} - \cdots = \sum_{n=0}^{\infty} \tfrac{(-1)^{n} x^{4n+2}}{(2n+1)!}$, valid for $x \in \mathbb{R}$ because $x^{2}$ is real whenever $x$ is.</p><p data-lang="zh">在 $\sin u$ 中令 $u = x^{2}$：$\sin(x^{2}) = x^{2} - \tfrac{x^{6}}{6} + \tfrac{x^{10}}{120} - \cdots = \sum_{n=0}^{\infty} \tfrac{(-1)^{n} x^{4n+2}}{(2n+1)!}$，对 $x \in \mathbb{R}$ 成立，因为只要 $x$ 是实数，$x^{2}$ 就是实数。</p></div>
     </details>
   </div>
 </section>
@@ -961,9 +1024,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: $\arctan x$ from $1/(1 + x^{2})$</span><span data-lang="zh">深入探讨：由 $1/(1 + x^{2})$ 推 $\arctan x$</span></summary>
-    <div class="detail-body">
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: the arctangent series from the geometric series</span><span data-lang="zh">推导：由几何级数得到反正切级数</span></div>
       <p data-lang="en">Substitute $u = -x^{2}$ into the geometric series:</p>
       <p data-lang="zh">把 $u = -x^{2}$ 代入几何级数：</p>
       $$ \frac{1}{1 + x^{2}} \;=\; \frac{1}{1 - (-x^{2})} \;=\; \sum_{n=0}^{\infty} (-x^{2})^{n} \;=\; \sum_{n=0}^{\infty} (-1)^{n} x^{2n}, \qquad |x| &lt; 1. $$
@@ -972,8 +1034,9 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       $$ \arctan x \;=\; \sum_{n=0}^{\infty} \frac{(-1)^{n} x^{2n+1}}{2n + 1} \;=\; x - \frac{x^{3}}{3} + \frac{x^{5}}{5} - \frac{x^{7}}{7} + \cdots, \qquad |x| \le 1. $$
       <p data-lang="en">At $x = 1$, this is the famous Gregory-Leibniz formula $\pi/4 = 1 - 1/3 + 1/5 - \cdots$. The endpoint $x = 1$ is included because the alternating series converges there (Abel's theorem).</p>
       <p data-lang="zh">$x = 1$ 时即著名的格雷戈里-莱布尼茨公式 $\pi/4 = 1 - 1/3 + 1/5 - \cdots$。端点 $x = 1$ 可纳入，因交错级数在该处收敛（阿贝尔定理）。</p>
-    </div>
-  </details>
+      <p data-lang="en">The endpoint $x = -1$ is included for the same reason: there every term simply changes sign.</p>
+      <p data-lang="zh">端点 $x = -1$ 也可纳入，理由相同：在该处每一项只是改变符号。</p>
+  </div>
 
   <h3><span data-lang="en">Series from a differential equation</span><span data-lang="zh">由微分方程求级数</span></h3>
   <p data-lang="en">A differential equation with an initial condition fixes $y(0)$ and, through the equation itself, $y'(0)$. Differentiating the equation gives $y''$ in terms of $x$, $y$ and $y'$, so $y''(0)$ follows, and so on. These values go straight into $y = y(0) + y'(0)x + \tfrac{y''(0)}{2!}x^{2} + \cdots$, which gives an approximation to $y$ near $x = 0$ even when the equation cannot be solved exactly.</p>
@@ -1019,8 +1082,12 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="sg-a"><p data-lang="en">Integrate term by term: $\ln(1 + x) = C + x - \tfrac{x^{2}}{2} + \tfrac{x^{3}}{3} - \cdots$. At $x = 0$, $\ln 1 = 0$ gives $C = 0$. So $\ln(1 + x) = x - \tfrac{x^{2}}{2} + \tfrac{x^{3}}{3} - \cdots$, the standard series.</p><p data-lang="zh">逐项积分：$\ln(1 + x) = C + x - \tfrac{x^{2}}{2} + \tfrac{x^{3}}{3} - \cdots$。在 $x = 0$ 处 $\ln 1 = 0$，得 $C = 0$。故 $\ln(1 + x) = x - \tfrac{x^{2}}{2} + \tfrac{x^{3}}{3} - \cdots$，即标准级数。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">$y$ satisfies $\dfrac{dy}{dx} = 2y + x$ with $y(0) = 1$. Find the Maclaurin series for $y$ up to the term in $x^{3}$.</span><span data-lang="zh">$y$ 满足 $\dfrac{dy}{dx} = 2y + x$，且 $y(0) = 1$。求 $y$ 的麦克劳林级数，写到 $x^{3}$ 项。</span></summary>
-      <div class="sg-a"><p data-lang="en">$y'(0) = 2(1) + 0 = 2$. Differentiating, $y'' = 2y' + 1$, so $y''(0) = 5$; then $y''' = 2y''$, so $y'''(0) = 10$. Hence $y = 1 + 2x + \tfrac{5}{2}x^{2} + \tfrac{10}{6}x^{3} + \cdots = 1 + 2x + \tfrac{5}{2}x^{2} + \tfrac{5}{3}x^{3} + \cdots$. This agrees with the exact solution $y = \tfrac{5}{4}e^{2x} - \tfrac{x}{2} - \tfrac{1}{4}$.</p><p data-lang="zh">$y'(0) = 2(1) + 0 = 2$。求导得 $y'' = 2y' + 1$，故 $y''(0) = 5$；再求导 $y''' = 2y''$，故 $y'''(0) = 10$。因此 $y = 1 + 2x + \tfrac{5}{2}x^{2} + \tfrac{10}{6}x^{3} + \cdots = 1 + 2x + \tfrac{5}{2}x^{2} + \tfrac{5}{3}x^{3} + \cdots$。这与精确解 $y = \tfrac{5}{4}e^{2x} - \tfrac{x}{2} - \tfrac{1}{4}$ 一致。</p></div>
+      <summary><span data-lang="en">$y$ satisfies $\dfrac{dy}{dx} = 2y + x$ with $y(0) = 1$. Find the Maclaurin series for $y$ up to the term in $x^{3}$, then verify the terms up to $x^{2}$ by substituting the series back into the equation.</span><span data-lang="zh">$y$ 满足 $\dfrac{dy}{dx} = 2y + x$，且 $y(0) = 1$。求 $y$ 的麦克劳林级数，写到 $x^{3}$ 项；再把级数代回方程，验证到 $x^{2}$ 为止的各项。</span></summary>
+      <div class="sg-a"><p data-lang="en">$y'(0) = 2(1) + 0 = 2$. Differentiating, $y'' = 2y' + 1$, so $y''(0) = 5$; then $y''' = 2y''$, so $y'''(0) = 10$. Hence $y = 1 + 2x + \tfrac{5}{2}x^{2} + \tfrac{10}{6}x^{3} + \cdots = 1 + 2x + \tfrac{5}{2}x^{2} + \tfrac{5}{3}x^{3} + \cdots$. This agrees with the exact solution $y = \tfrac{5}{4}e^{2x} - \tfrac{x}{2} - \tfrac{1}{4}$.</p><p data-lang="zh">$y'(0) = 2(1) + 0 = 2$。求导得 $y'' = 2y' + 1$，故 $y''(0) = 5$；再求导 $y''' = 2y''$，故 $y'''(0) = 10$。因此 $y = 1 + 2x + \tfrac{5}{2}x^{2} + \tfrac{10}{6}x^{3} + \cdots = 1 + 2x + \tfrac{5}{2}x^{2} + \tfrac{5}{3}x^{3} + \cdots$。这与精确解 $y = \tfrac{5}{4}e^{2x} - \tfrac{x}{2} - \tfrac{1}{4}$ 一致。</p><p data-lang="en">Verify: the series gives $y' = 2 + 5x + 5x^{2} + \cdots$, and $2y + x = 2 + 4x + 5x^{2} + x + \cdots = 2 + 5x + 5x^{2} + \cdots$, the same.</p><p data-lang="zh">验证：由级数得 $y' = 2 + 5x + 5x^{2} + \cdots$，而 $2y + x = 2 + 4x + 5x^{2} + x + \cdots = 2 + 5x + 5x^{2} + \cdots$，两者相同。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the condition under which a power series may be differentiated or integrated term by term, and state what happens to its radius of convergence.</span><span data-lang="zh">说明幂级数在什么条件下可以逐项求导或逐项积分，并说明其收敛半径会怎样。</span></summary>
+      <div class="sg-a"><p data-lang="en">Inside its interval of convergence, that is for $|x| &lt; R$, a power series may be differentiated or integrated one term at a time. The new series has the same radius of convergence $R$; only the endpoints $x = \pm R$ need a fresh check.</p><p data-lang="zh">在收敛区间内部，即 $|x| &lt; R$ 时，幂级数可以逐项求导或逐项积分。新级数的收敛半径仍为 $R$；只有端点 $x = \pm R$ 需要重新检验。</p></div>
     </details>
   </div>
 
@@ -1145,9 +1212,77 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </details>
 
   <div class="concept-box orange">
-    <strong style="color: var(--orange);"><span data-lang="en">Approximation grows with $|x|$</span><span data-lang="zh">$|x|$ 越大，所需项数越多</span></strong>
+    <strong style="color: var(--orange);"><span data-lang="en">Further from zero, more terms are needed</span><span data-lang="zh">离零越远，所需项数越多</span></strong>
     <span data-lang="en">The four-term polynomial $P_{3}(x)$ for $e^{x}$ has error $\sim x^{4} / 24$. At $x = 0.1$ this is $4 \times 10^{-6}$, excellent. At $x = 1$ the estimate is $1/24 \approx 0.042$; the true error $e - \tfrac{8}{3} \approx 0.052$ is about $2\%$ of $e$. At $x = 2$ the estimate is $16/24 \approx 0.67$ and the true error is about $1.06$ (the true value $e^{2} \approx 7.389$ versus $P_{3}(2) = 1 + 2 + 2 + 4/3 \approx 6.333$), so the approximation is poor. Polynomials of fixed degree are local approximations; for large $|x|$ either keep more terms or use a series centred elsewhere.</span><span data-lang="zh">$e^{x}$ 的四项多项式 $P_{3}(x)$ 误差为 $\sim x^{4} / 24$。$x = 0.1$ 时为 $4 \times 10^{-6}$，极佳。$x = 1$ 时估计为 $1/24 \approx 0.042$；真实误差 $e - \tfrac{8}{3} \approx 0.052$，约为 $e$ 的 $2\%$。$x = 2$ 时估计为 $16/24 \approx 0.67$，真实误差约 $1.06$（真值 $e^{2} \approx 7.389$，$P_{3}(2) = 1 + 2 + 2 + 4/3 \approx 6.333$），近似已经很差。固定次数的多项式是局部近似；$|x|$ 大时要么多保留项，要么改用别处展开的级数。</span>
   </div>
+
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 440 300" role="img" aria-label="Graph of y equals e to the x for x from minus 3.2 to 2, with its Maclaurin polynomials of degree 1, 2 and 3, drawn as dashed curves. All four curves pass through (0, 1) and agree closely near x = 0. Moving away from 0 in either direction the polynomials peel away from the curve: the degree-1 line first, then the degree-2 parabola, then the cubic. At x = 2 the values are 7.39 for e to the x, 6.33 for the cubic, 5 for the parabola and 3 for the line.">
+    <line class="ax" x1="26.0" y1="243.0" x2="391.6" y2="243.0"/>
+    <polyline class="ax" points="385.6,245.9 391.6,243.0 385.6,240.1"/>
+    <line class="ax" x1="234.8" y1="287.0" x2="234.8" y2="15.0"/>
+    <polyline class="ax" points="237.7,21.0 234.8,15.0 231.9,21.0"/>
+    <text x="396.6" y="247.0">x</text>
+    <text x="242.8" y="21.0">y</text>
+    <line class="ax thin" x1="42.8" y1="239.0" x2="42.8" y2="247.0"/>
+    <text class="mut" x="42.8" y="260.0" text-anchor="middle">−3</text>
+    <line class="ax thin" x1="106.8" y1="239.0" x2="106.8" y2="247.0"/>
+    <text class="mut" x="106.8" y="234.0" text-anchor="middle">−2</text>
+    <line class="ax thin" x1="170.8" y1="239.0" x2="170.8" y2="247.0"/>
+    <text class="mut" x="170.8" y="260.0" text-anchor="middle">−1</text>
+    <line class="ax thin" x1="298.8" y1="239.0" x2="298.8" y2="247.0"/>
+    <text class="mut" x="298.8" y="260.0" text-anchor="middle">1</text>
+    <line class="ax thin" x1="362.8" y1="239.0" x2="362.8" y2="247.0"/>
+    <text class="mut" x="362.8" y="260.0" text-anchor="middle">2</text>
+    <line class="ax thin" x1="230.8" y1="187.0" x2="238.8" y2="187.0"/>
+    <text class="mut" x="227.8" y="191.0" text-anchor="end">2</text>
+    <line class="ax thin" x1="230.8" y1="131.0" x2="238.8" y2="131.0"/>
+    <text class="mut" x="227.8" y="135.0" text-anchor="end">4</text>
+    <line class="ax thin" x1="230.8" y1="75.0" x2="238.8" y2="75.0"/>
+    <text class="mut" x="227.8" y="79.0" text-anchor="end">6</text>
+    <line class="ax thin" x1="230.8" y1="19.0" x2="238.8" y2="19.0"/>
+    <text class="mut" x="227.8" y="23.0" text-anchor="end">8</text>
+    <text class="mut" x="227.8" y="260.0" text-anchor="end">O</text>
+    <path class="c2 dash" d="M 74.80,285.00 L 76.40,284.30 L 78.00,283.60 L 79.60,282.90 L 81.20,282.20 L 82.80,281.50 L 84.40,280.80 L 86.00,280.10 L 87.60,279.40 L 89.20,278.70 L 90.80,278.00 L 92.40,277.30 L 94.00,276.60 L 95.60,275.90 L 97.20,275.20 L 98.80,274.50 L 100.40,273.80 L 102.00,273.10 L 103.60,272.40 L 105.20,271.70 L 106.80,271.00 L 108.40,270.30 L 110.00,269.60 L 111.60,268.90 L 113.20,268.20 L 114.80,267.50 L 116.40,266.80 L 118.00,266.10 L 119.60,265.40 L 121.20,264.70 L 122.80,264.00 L 124.40,263.30 L 126.00,262.60 L 127.60,261.90 L 129.20,261.20 L 130.80,260.50 L 132.40,259.80 L 134.00,259.10 L 135.60,258.40 L 137.20,257.70 L 138.80,257.00 L 140.40,256.30 L 142.00,255.60 L 143.60,254.90 L 145.20,254.20 L 146.80,253.50 L 148.40,252.80 L 150.00,252.10 L 151.60,251.40 L 153.20,250.70 L 154.80,250.00 L 156.40,249.30 L 158.00,248.60 L 159.60,247.90 L 161.20,247.20 L 162.80,246.50 L 164.40,245.80 L 166.00,245.10 L 167.60,244.40 L 169.20,243.70 L 170.80,243.00 L 172.40,242.30 L 174.00,241.60 L 175.60,240.90 L 177.20,240.20 L 178.80,239.50 L 180.40,238.80 L 182.00,238.10 L 183.60,237.40 L 185.20,236.70 L 186.80,236.00 L 188.40,235.30 L 190.00,234.60 L 191.60,233.90 L 193.20,233.20 L 194.80,232.50 L 196.40,231.80 L 198.00,231.10 L 199.60,230.40 L 201.20,229.70 L 202.80,229.00 L 204.40,228.30 L 206.00,227.60 L 207.60,226.90 L 209.20,226.20 L 210.80,225.50 L 212.40,224.80 L 214.00,224.10 L 215.60,223.40 L 217.20,222.70 L 218.80,222.00 L 220.40,221.30 L 222.00,220.60 L 223.60,219.90 L 225.20,219.20 L 226.80,218.50 L 228.40,217.80 L 230.00,217.10 L 231.60,216.40 L 233.20,215.70 L 234.80,215.00 L 236.40,214.30 L 238.00,213.60 L 239.60,212.90 L 241.20,212.20 L 242.80,211.50 L 244.40,210.80 L 246.00,210.10 L 247.60,209.40 L 249.20,208.70 L 250.80,208.00 L 252.40,207.30 L 254.00,206.60 L 255.60,205.90 L 257.20,205.20 L 258.80,204.50 L 260.40,203.80 L 262.00,203.10 L 263.60,202.40 L 265.20,201.70 L 266.80,201.00 L 268.40,200.30 L 270.00,199.60 L 271.60,198.90 L 273.20,198.20 L 274.80,197.50 L 276.40,196.80 L 278.00,196.10 L 279.60,195.40 L 281.20,194.70 L 282.80,194.00 L 284.40,193.30 L 286.00,192.60 L 287.60,191.90 L 289.20,191.20 L 290.80,190.50 L 292.40,189.80 L 294.00,189.10 L 295.60,188.40 L 297.20,187.70 L 298.80,187.00 L 300.40,186.30 L 302.00,185.60 L 303.60,184.90 L 305.20,184.20 L 306.80,183.50 L 308.40,182.80 L 310.00,182.10 L 311.60,181.40 L 313.20,180.70 L 314.80,180.00 L 316.40,179.30 L 318.00,178.60 L 319.60,177.90 L 321.20,177.20 L 322.80,176.50 L 324.40,175.80 L 326.00,175.10 L 327.60,174.40 L 329.20,173.70 L 330.80,173.00 L 332.40,172.30 L 334.00,171.60 L 335.60,170.90 L 337.20,170.20 L 338.80,169.50 L 340.40,168.80 L 342.00,168.10 L 343.60,167.40 L 345.20,166.70 L 346.80,166.00 L 348.40,165.30 L 350.00,164.60 L 351.60,163.90 L 353.20,163.20 L 354.80,162.50 L 356.40,161.80 L 358.00,161.10 L 359.60,160.40 L 361.20,159.70 L 362.80,159.00"/>
+    <path class="c3 dash" d="M 30.00,161.24 L 31.60,162.77 L 33.20,164.28 L 34.80,165.78 L 36.40,167.26 L 38.00,168.72 L 39.60,170.16 L 41.20,171.59 L 42.80,173.00 L 44.40,174.39 L 46.00,175.76 L 47.60,177.12 L 49.20,178.46 L 50.80,179.78 L 52.40,181.08 L 54.00,182.37 L 55.60,183.64 L 57.20,184.89 L 58.80,186.12 L 60.40,187.34 L 62.00,188.54 L 63.60,189.72 L 65.20,190.88 L 66.80,192.03 L 68.40,193.16 L 70.00,194.27 L 71.60,195.37 L 73.20,196.44 L 74.80,197.50 L 76.40,198.54 L 78.00,199.56 L 79.60,200.57 L 81.20,201.56 L 82.80,202.53 L 84.40,203.48 L 86.00,204.42 L 87.60,205.34 L 89.20,206.24 L 90.80,207.12 L 92.40,207.99 L 94.00,208.84 L 95.60,209.67 L 97.20,210.48 L 98.80,211.28 L 100.40,212.06 L 102.00,212.82 L 103.60,213.56 L 105.20,214.29 L 106.80,215.00 L 108.40,215.69 L 110.00,216.37 L 111.60,217.02 L 113.20,217.66 L 114.80,218.28 L 116.40,218.88 L 118.00,219.47 L 119.60,220.04 L 121.20,220.59 L 122.80,221.12 L 124.40,221.64 L 126.00,222.14 L 127.60,222.62 L 129.20,223.09 L 130.80,223.53 L 132.40,223.96 L 134.00,224.37 L 135.60,224.76 L 137.20,225.14 L 138.80,225.50 L 140.40,225.84 L 142.00,226.16 L 143.60,226.47 L 145.20,226.76 L 146.80,227.03 L 148.40,227.28 L 150.00,227.52 L 151.60,227.74 L 153.20,227.94 L 154.80,228.12 L 156.40,228.29 L 158.00,228.44 L 159.60,228.57 L 161.20,228.69 L 162.80,228.78 L 164.40,228.86 L 166.00,228.92 L 167.60,228.97 L 169.20,228.99 L 170.80,229.00 L 172.40,228.99 L 174.00,228.97 L 175.60,228.92 L 177.20,228.86 L 178.80,228.78 L 180.40,228.69 L 182.00,228.57 L 183.60,228.44 L 185.20,228.29 L 186.80,228.12 L 188.40,227.94 L 190.00,227.74 L 191.60,227.52 L 193.20,227.28 L 194.80,227.03 L 196.40,226.76 L 198.00,226.47 L 199.60,226.16 L 201.20,225.84 L 202.80,225.50 L 204.40,225.14 L 206.00,224.77 L 207.60,224.37 L 209.20,223.96 L 210.80,223.53 L 212.40,223.08 L 214.00,222.62 L 215.60,222.14 L 217.20,221.64 L 218.80,221.12 L 220.40,220.59 L 222.00,220.04 L 223.60,219.47 L 225.20,218.89 L 226.80,218.28 L 228.40,217.66 L 230.00,217.02 L 231.60,216.37 L 233.20,215.69 L 234.80,215.00 L 236.40,214.29 L 238.00,213.56 L 239.60,212.82 L 241.20,212.06 L 242.80,211.28 L 244.40,210.48 L 246.00,209.67 L 247.60,208.84 L 249.20,207.99 L 250.80,207.12 L 252.40,206.24 L 254.00,205.34 L 255.60,204.42 L 257.20,203.49 L 258.80,202.53 L 260.40,201.56 L 262.00,200.57 L 263.60,199.56 L 265.20,198.54 L 266.80,197.50 L 268.40,196.44 L 270.00,195.37 L 271.60,194.27 L 273.20,193.16 L 274.80,192.03 L 276.40,190.88 L 278.00,189.72 L 279.60,188.54 L 281.20,187.34 L 282.80,186.12 L 284.40,184.89 L 286.00,183.64 L 287.60,182.37 L 289.20,181.09 L 290.80,179.78 L 292.40,178.46 L 294.00,177.12 L 295.60,175.76 L 297.20,174.39 L 298.80,173.00 L 300.40,171.59 L 302.00,170.17 L 303.60,168.72 L 305.20,167.26 L 306.80,165.78 L 308.40,164.28 L 310.00,162.77 L 311.60,161.24 L 313.20,159.69 L 314.80,158.12 L 316.40,156.54 L 318.00,154.94 L 319.60,153.32 L 321.20,151.69 L 322.80,150.03 L 324.40,148.36 L 326.00,146.67 L 327.60,144.96 L 329.20,143.24 L 330.80,141.50 L 332.40,139.74 L 334.00,137.97 L 335.60,136.17 L 337.20,134.36 L 338.80,132.53 L 340.40,130.69 L 342.00,128.82 L 343.60,126.94 L 345.20,125.04 L 346.80,123.12 L 348.40,121.19 L 350.00,119.24 L 351.60,117.27 L 353.20,115.28 L 354.80,113.28 L 356.40,111.26 L 358.00,109.22 L 359.60,107.16 L 361.20,105.09 L 362.80,103.00"/>
+    <path class="c4 dash" d="M 57.20,284.61 L 58.80,283.18 L 60.40,281.77 L 62.00,280.39 L 63.60,279.05 L 65.20,277.73 L 66.80,276.44 L 68.40,275.18 L 70.00,273.95 L 71.60,272.74 L 73.20,271.57 L 74.80,270.42 L 76.40,269.29 L 78.00,268.19 L 79.60,267.12 L 81.20,266.07 L 82.80,265.05 L 84.40,264.05 L 86.00,263.07 L 87.60,262.12 L 89.20,261.19 L 90.80,260.28 L 92.40,259.40 L 94.00,258.53 L 95.60,257.69 L 97.20,256.86 L 98.80,256.06 L 100.40,255.28 L 102.00,254.51 L 103.60,253.77 L 105.20,253.04 L 106.80,252.33 L 108.40,251.64 L 110.00,250.97 L 111.60,250.31 L 113.20,249.67 L 114.80,249.04 L 116.40,248.43 L 118.00,247.84 L 119.60,247.26 L 121.20,246.69 L 122.80,246.14 L 124.40,245.60 L 126.00,245.07 L 127.60,244.55 L 129.20,244.05 L 130.80,243.56 L 132.40,243.07 L 134.00,242.60 L 135.60,242.14 L 137.20,241.69 L 138.80,241.25 L 140.40,240.82 L 142.00,240.39 L 143.60,239.97 L 145.20,239.57 L 146.80,239.16 L 148.40,238.77 L 150.00,238.38 L 151.60,237.99 L 153.20,237.61 L 154.80,237.24 L 156.40,236.87 L 158.00,236.50 L 159.60,236.14 L 161.20,235.78 L 162.80,235.43 L 164.40,235.07 L 166.00,234.72 L 167.60,234.37 L 169.20,234.02 L 170.80,233.67 L 172.40,233.32 L 174.00,232.97 L 175.60,232.61 L 177.20,232.26 L 178.80,231.91 L 180.40,231.55 L 182.00,231.19 L 183.60,230.83 L 185.20,230.46 L 186.80,230.09 L 188.40,229.72 L 190.00,229.34 L 191.60,228.96 L 193.20,228.57 L 194.80,228.17 L 196.40,227.77 L 198.00,227.36 L 199.60,226.94 L 201.20,226.52 L 202.80,226.08 L 204.40,225.64 L 206.00,225.19 L 207.60,224.73 L 209.20,224.26 L 210.80,223.78 L 212.40,223.29 L 214.00,222.78 L 215.60,222.27 L 217.20,221.74 L 218.80,221.20 L 220.40,220.64 L 222.00,220.08 L 223.60,219.50 L 225.20,218.90 L 226.80,218.29 L 228.40,217.66 L 230.00,217.02 L 231.60,216.37 L 233.20,215.69 L 234.80,215.00 L 236.40,214.29 L 238.00,213.56 L 239.60,212.82 L 241.20,212.06 L 242.80,211.27 L 244.40,210.47 L 246.00,209.65 L 247.60,208.80 L 249.20,207.94 L 250.80,207.05 L 252.40,206.14 L 254.00,205.21 L 255.60,204.26 L 257.20,203.28 L 258.80,202.29 L 260.40,201.26 L 262.00,200.21 L 263.60,199.14 L 265.20,198.04 L 266.80,196.92 L 268.40,195.77 L 270.00,194.59 L 271.60,193.38 L 273.20,192.15 L 274.80,190.89 L 276.40,189.60 L 278.00,188.29 L 279.60,186.94 L 281.20,185.56 L 282.80,184.16 L 284.40,182.72 L 286.00,181.25 L 287.60,179.75 L 289.20,178.22 L 290.80,176.65 L 292.40,175.06 L 294.00,173.43 L 295.60,171.76 L 297.20,170.07 L 298.80,168.33 L 300.40,166.57 L 302.00,164.76 L 303.60,162.92 L 305.20,161.05 L 306.80,159.14 L 308.40,157.19 L 310.00,155.20 L 311.60,153.18 L 313.20,151.11 L 314.80,149.01 L 316.40,146.87 L 318.00,144.69 L 319.60,142.47 L 321.20,140.20 L 322.80,137.90 L 324.40,135.55 L 326.00,133.17 L 327.60,130.74 L 329.20,128.27 L 330.80,125.75 L 332.40,123.19 L 334.00,120.59 L 335.60,117.94 L 337.20,115.25 L 338.80,112.51 L 340.40,109.72 L 342.00,106.89 L 343.60,104.01 L 345.20,101.09 L 346.80,98.11 L 348.40,95.09 L 350.00,92.02 L 351.60,88.91 L 353.20,85.74 L 354.80,82.52 L 356.40,79.25 L 358.00,75.93 L 359.60,72.56 L 361.20,69.14 L 362.80,65.67"/>
+    <path class="c1" d="M 30.00,241.86 L 31.60,241.83 L 33.20,241.80 L 34.80,241.77 L 36.40,241.74 L 38.00,241.71 L 39.60,241.67 L 41.20,241.64 L 42.80,241.61 L 44.40,241.57 L 46.00,241.53 L 47.60,241.50 L 49.20,241.46 L 50.80,241.42 L 52.40,241.38 L 54.00,241.34 L 55.60,241.30 L 57.20,241.25 L 58.80,241.21 L 60.40,241.16 L 62.00,241.12 L 63.60,241.07 L 65.20,241.02 L 66.80,240.97 L 68.40,240.92 L 70.00,240.87 L 71.60,240.81 L 73.20,240.76 L 74.80,240.70 L 76.40,240.64 L 78.00,240.58 L 79.60,240.52 L 81.20,240.46 L 82.80,240.40 L 84.40,240.33 L 86.00,240.26 L 87.60,240.19 L 89.20,240.12 L 90.80,240.05 L 92.40,239.97 L 94.00,239.90 L 95.60,239.82 L 97.20,239.74 L 98.80,239.66 L 100.40,239.57 L 102.00,239.48 L 103.60,239.40 L 105.20,239.30 L 106.80,239.21 L 108.40,239.11 L 110.00,239.02 L 111.60,238.92 L 113.20,238.81 L 114.80,238.71 L 116.40,238.60 L 118.00,238.49 L 119.60,238.37 L 121.20,238.25 L 122.80,238.13 L 124.40,238.01 L 126.00,237.88 L 127.60,237.76 L 129.20,237.62 L 130.80,237.49 L 132.40,237.35 L 134.00,237.20 L 135.60,237.06 L 137.20,236.91 L 138.80,236.75 L 140.40,236.59 L 142.00,236.43 L 143.60,236.27 L 145.20,236.10 L 146.80,235.92 L 148.40,235.74 L 150.00,235.56 L 151.60,235.37 L 153.20,235.18 L 154.80,234.98 L 156.40,234.77 L 158.00,234.57 L 159.60,234.35 L 161.20,234.13 L 162.80,233.91 L 164.40,233.68 L 166.00,233.44 L 167.60,233.20 L 169.20,232.95 L 170.80,232.70 L 172.40,232.44 L 174.00,232.17 L 175.60,231.90 L 177.20,231.62 L 178.80,231.33 L 180.40,231.03 L 182.00,230.73 L 183.60,230.42 L 185.20,230.10 L 186.80,229.77 L 188.40,229.44 L 190.00,229.10 L 191.60,228.74 L 193.20,228.38 L 194.80,228.01 L 196.40,227.63 L 198.00,227.24 L 199.60,226.85 L 201.20,226.44 L 202.80,226.02 L 204.40,225.59 L 206.00,225.15 L 207.60,224.69 L 209.20,224.23 L 210.80,223.76 L 212.40,223.27 L 214.00,222.77 L 215.60,222.26 L 217.20,221.73 L 218.80,221.19 L 220.40,220.64 L 222.00,220.08 L 223.60,219.50 L 225.20,218.90 L 226.80,218.29 L 228.40,217.66 L 230.00,217.02 L 231.60,216.37 L 233.20,215.69 L 234.80,215.00 L 236.40,214.29 L 238.00,213.56 L 239.60,212.82 L 241.20,212.06 L 242.80,211.27 L 244.40,210.47 L 246.00,209.65 L 247.60,208.80 L 249.20,207.93 L 250.80,207.05 L 252.40,206.14 L 254.00,205.20 L 255.60,204.25 L 257.20,203.27 L 258.80,202.26 L 260.40,201.23 L 262.00,200.17 L 263.60,199.09 L 265.20,197.98 L 266.80,196.84 L 268.40,195.67 L 270.00,194.47 L 271.60,193.24 L 273.20,191.98 L 274.80,190.69 L 276.40,189.36 L 278.00,188.01 L 279.60,186.61 L 281.20,185.19 L 282.80,183.72 L 284.40,182.22 L 286.00,180.68 L 287.60,179.11 L 289.20,177.49 L 290.80,175.83 L 292.40,174.13 L 294.00,172.39 L 295.60,170.60 L 297.20,168.77 L 298.80,166.89 L 300.40,164.96 L 302.00,162.99 L 303.60,160.96 L 305.20,158.88 L 306.80,156.75 L 308.40,154.57 L 310.00,152.33 L 311.60,150.04 L 313.20,147.68 L 314.80,145.27 L 316.40,142.80 L 318.00,140.26 L 319.60,137.66 L 321.20,134.99 L 322.80,132.26 L 324.40,129.45 L 326.00,126.58 L 327.60,123.63 L 329.20,120.61 L 330.80,117.51 L 332.40,114.34 L 334.00,111.08 L 335.60,107.74 L 337.20,104.32 L 338.80,100.80 L 340.40,97.20 L 342.00,93.51 L 343.60,89.73 L 345.20,85.85 L 346.80,81.87 L 348.40,77.79 L 350.00,73.61 L 351.60,69.32 L 353.20,64.93 L 354.80,60.42 L 356.40,55.79 L 358.00,51.06 L 359.60,46.20 L 361.20,41.21 L 362.80,36.11"/>
+    <circle class="dot" cx="234.8" cy="215.0" r="3"/>
+    <circle class="c1t" cx="362.8" cy="36.1" r="3.2"/>
+    <text class="c1t" x="370.8" y="40.1">7.39</text>
+    <circle class="c4t" cx="362.8" cy="65.7" r="3.2"/>
+    <text class="c4t" x="370.8" y="69.7">6.33</text>
+    <circle class="c3t" cx="362.8" cy="103.0" r="3.2"/>
+    <text class="c3t" x="370.8" y="107.0">5</text>
+    <circle class="c2t" cx="362.8" cy="159.0" r="3.2"/>
+    <text class="c2t" x="370.8" y="163.0">3</text>
+    <line class="c1" x1="39.6" y1="34" x2="65.6" y2="34"/>
+    <text class="c1t" x="73.6" y="38">y = eˣ</text>
+    <line class="c2 dash" x1="39.6" y1="54" x2="65.6" y2="54"/>
+    <text class="c2t" x="73.6" y="58">P₁(x)</text>
+    <line class="c3 dash" x1="39.6" y1="74" x2="65.6" y2="74"/>
+    <text class="c3t" x="73.6" y="78">P₂(x)</text>
+    <line class="c4 dash" x1="39.6" y1="94" x2="65.6" y2="94"/>
+    <text class="c4t" x="73.6" y="98">P₃(x)</text>
+    <text class="mut" data-lang="en" x="257.2" y="284.0" text-anchor="start">vertical scale compressed</text><text class="mut" data-lang="zh" x="257.2" y="284.0" text-anchor="start">纵轴已压缩</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 2. $y = e^{x}$ with its Maclaurin polynomials $P_{1}(x) = 1 + x$, $P_{2}(x) = 1 + x + \tfrac{x^{2}}{2}$ and $P_{3}(x) = 1 + x + \tfrac{x^{2}}{2} + \tfrac{x^{3}}{6}$. One unit on the $y$-axis is drawn shorter than one unit on the $x$-axis. All four graphs pass through $(0, 1)$ with gradient $1$ and hug each other near $x = 0$. Further from $0$ the polynomials peel away, the line first and the cubic last. At $x = 1$: $e \approx 2.718$, $P_{1}(1) = 2$, $P_{2}(1) = 2.5$, $P_{3}(1) \approx 2.667$. At $x = 2$ (the dots): $e^{2} \approx 7.389$, $P_{1}(2) = 3$, $P_{2}(2) = 5$, $P_{3}(2) \approx 6.333$.</span><span data-lang="zh">图 2. $y = e^{x}$ 及其麦克劳林多项式 $P_{1}(x) = 1 + x$、$P_{2}(x) = 1 + x + \tfrac{x^{2}}{2}$ 与 $P_{3}(x) = 1 + x + \tfrac{x^{2}}{2} + \tfrac{x^{3}}{6}$。$y$ 轴的单位长度画得比 $x$ 轴短。四条图像都以斜率 $1$ 经过 $(0, 1)$，在 $x = 0$ 附近彼此紧贴。离 $0$ 越远，多项式越偏离曲线：直线最先偏离，三次多项式最后偏离。在 $x = 1$ 处：$e \approx 2.718$，$P_{1}(1) = 2$，$P_{2}(1) = 2.5$，$P_{3}(1) \approx 2.667$。在 $x = 2$ 处（图中圆点）：$e^{2} \approx 7.389$，$P_{1}(2) = 3$，$P_{2}(2) = 5$，$P_{3}(2) \approx 6.333$。</span></figcaption>
+  </figure>
+
+  <h3><span data-lang="en">How the error grows</span><span data-lang="zh">误差如何增长</span></h3>
+  <p data-lang="en">Figure 2 shows the same effect for $e^{x}$. The table compares $e^{x}$ with the cubic $P_{3}(x)$ at four inputs (6 d.p.).</p>
+  <p data-lang="zh">图 2 对 $e^{x}$ 展示了同样的现象。下表在四个输入值处比较 $e^{x}$ 与三次多项式 $P_{3}(x)$（6 位小数）。</p>
+  <div class="table-wrap"><table>
+    <tr><th><span data-lang="en">Input</span><span data-lang="zh">输入值</span></th><th><span data-lang="en">True value</span><span data-lang="zh">真值</span></th><th><span data-lang="en">Cubic value</span><span data-lang="zh">三次多项式的值</span></th><th><span data-lang="en">Error</span><span data-lang="zh">误差</span></th></tr>
+    <tr><td>$0.1$</td><td>$1.105\,171$</td><td>$1.105\,167$</td><td>$0.000\,004$</td></tr>
+    <tr><td>$0.5$</td><td>$1.648\,721$</td><td>$1.645\,833$</td><td>$0.002\,888$</td></tr>
+    <tr><td>$1$</td><td>$2.718\,282$</td><td>$2.666\,667$</td><td>$0.051\,615$</td></tr>
+    <tr><td>$2$</td><td>$7.389\,056$</td><td>$6.333\,333$</td><td>$1.055\,723$</td></tr>
+  </table></div>
+  <p data-lang="en">The first omitted term, $\tfrac{x^{4}}{24}$, predicts errors of $0.000\,004$, $0.002\,604$, $0.041\,667$ and $0.666\,667$. The prediction is close for small $x$ but falls well short at $x = 2$, where the later dropped terms $\tfrac{x^{5}}{120} + \tfrac{x^{6}}{720} + \cdots$ add a further $0.389$.</p>
+  <p data-lang="zh">首个被舍弃项 $\tfrac{x^{4}}{24}$ 预测的误差为 $0.000\,004$、$0.002\,604$、$0.041\,667$ 与 $0.666\,667$。$x$ 较小时预测很接近，但在 $x = 2$ 处明显偏小，因为其后被舍弃的项 $\tfrac{x^{5}}{120} + \tfrac{x^{6}}{720} + \cdots$ 又贡献了 $0.389$。</p>
+  <p data-lang="en">Every error in the table is positive because, for $x &gt; 0$, every dropped term is positive.</p>
+  <p data-lang="zh">表中每个误差都是正的，因为 $x &gt; 0$ 时每个被舍弃项都是正的。</p>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example E6.4b: approximate $\displaystyle\int_{0}^{0.5} e^{-x^{2}} \, dx$</span><span data-lang="zh">E6.4b 例题：近似计算 $\displaystyle\int_{0}^{0.5} e^{-x^{2}} \, dx$</span></summary>
   <div class="formula-box">
@@ -1164,7 +1299,9 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="zh"><strong>取三项。</strong>$0.5 - \tfrac{0.125}{3} + \tfrac{0.031\,25}{10} = 0.5 - 0.041\,667 + 0.003\,125 = 0.461\,458$。</p>
     <p data-lang="en"><strong>Error bound.</strong> The terms alternate in sign and decrease in size, so the error is less than the first omitted term, $\tfrac{0.5^{7}}{42} = \tfrac{0.007\,812\,5}{42} \approx 0.000\,186$. The integral therefore lies between $0.461\,458 - 0.000\,186 = 0.461\,272$ and $0.461\,458$, and both round to $0.461$.</p>
     <p data-lang="zh"><strong>误差界。</strong>各项符号交替且绝对值递减，所以误差小于首个被舍弃项 $\tfrac{0.5^{7}}{42} = \tfrac{0.007\,812\,5}{42} \approx 0.000\,186$。因此积分值介于 $0.461\,458 - 0.000\,186 = 0.461\,272$ 与 $0.461\,458$ 之间，两者四舍五入都是 $0.461$。</p>
-    $$ \int_{0}^{0.5} e^{-x^{2}} \, dx \;\approx\; 0.461 \quad \text{(3 d.p.)} $$
+    $$ \int_{0}^{0.5} e^{-x^{2}} \, dx \;\approx\; 0.461 $$
+    <p data-lang="en">This value is correct to 3 decimal places.</p>
+    <p data-lang="zh">该值精确到 3 位小数。</p>
     <p data-lang="en"><strong>Compare with the true value.</strong> Technology gives $0.461\,281$ (6 d.p.). The actual error, $0.461\,458 - 0.461\,281 = 0.000\,177$, is indeed below the bound $0.000\,186$.</p>
     <p data-lang="zh"><strong>与真值比较。</strong>技术工具给出 $0.461\,281$（6 位小数）。实际误差 $0.461\,458 - 0.461\,281 = 0.000\,177$，确实小于误差界 $0.000\,186$。</p>
     <p data-lang="en"><strong>Why this works.</strong> A function with no elementary antiderivative can still be integrated as a polynomial, and the alternating-series bound turns the truncation into a guaranteed accuracy.</p>
@@ -1189,8 +1326,16 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="sg-a"><p data-lang="en">$1 - 0.02 + \tfrac{0.0016}{24} = 0.980\,066\,7$. The first omitted term is $\tfrac{0.2^{6}}{720} \approx 8.9 \times 10^{-8}$, so the true value lies between $0.980\,066\,58$ and $0.980\,066\,67$, giving $0.980\,067$ to 6 d.p. (true value $0.980\,066\,58$).</p><p data-lang="zh">$1 - 0.02 + \tfrac{0.0016}{24} = 0.980\,066\,7$。首个被舍弃项为 $\tfrac{0.2^{6}}{720} \approx 8.9 \times 10^{-8}$，所以真值介于 $0.980\,066\,58$ 与 $0.980\,066\,67$ 之间，保证 6 位小数为 $0.980\,067$（真值 $0.980\,066\,58$）。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">Why does $P_{3}(x) = x - \tfrac{x^{3}}{6}$ give a good value of $\sin 0.3$ but a poor value of $\sin 2$?</span><span data-lang="zh">为何 $P_{3}(x) = x - \tfrac{x^{3}}{6}$ 给出的 $\sin 0.3$ 很准，而 $\sin 2$ 却很差？</span></summary>
-      <div class="sg-a"><p data-lang="en">The error is about the first omitted term $\tfrac{x^{5}}{120}$. At $x = 0.3$ that is $2.0 \times 10^{-5}$ ($P_{3} = 0.2955$, $\sin 0.3 = 0.295\,520$); at $x = 2$ it is $0.267$ ($P_{3} \approx 0.667$, $\sin 2 \approx 0.909$). The error grows like $x^{5}$, as Figure 1 shows.</p><p data-lang="zh">误差约等于首个被舍弃项 $\tfrac{x^{5}}{120}$。$x = 0.3$ 时为 $2.0 \times 10^{-5}$（$P_{3} = 0.2955$，$\sin 0.3 = 0.295\,520$）；$x = 2$ 时为 $0.267$（$P_{3} \approx 0.667$，$\sin 2 \approx 0.909$）。误差随 $x^{5}$ 增长，如图 1 所示。</p></div>
+      <summary><span data-lang="en">Using Figure 1, explain why $P_{3}(x) = x - \tfrac{x^{3}}{6}$ gives a good value of $\sin 0.3$ but a poor value of $\sin 2$.</span><span data-lang="zh">借助图 1，解释为何 $P_{3}(x) = x - \tfrac{x^{3}}{6}$ 给出的 $\sin 0.3$ 很准，而 $\sin 2$ 却很差。</span></summary>
+      <div class="sg-a"><p data-lang="en">The error is about the first omitted term $\tfrac{x^{5}}{120}$. At $x = 0.3$ that is $2.0 \times 10^{-5}$ ($P_{3} = 0.2955$, $\sin 0.3 = 0.295\,520$); at $x = 2$ it is $0.267$ ($P_{3} \approx 0.667$, $\sin 2 \approx 0.909$). The error grows like $x^{5}$: in Figure 1 the cubic lies on the sine curve near $x = 0.3$ but has clearly left it by $x = 2$.</p><p data-lang="zh">误差约等于首个被舍弃项 $\tfrac{x^{5}}{120}$。$x = 0.3$ 时为 $2.0 \times 10^{-5}$（$P_{3} = 0.2955$，$\sin 0.3 = 0.295\,520$）；$x = 2$ 时为 $0.267$（$P_{3} \approx 0.667$，$\sin 2 \approx 0.909$）。误差随 $x^{5}$ 增长：在图 1 中，三次多项式在 $x = 0.3$ 附近与正弦曲线重合，到 $x = 2$ 时已明显偏离。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Write down the Maclaurin polynomials $P_{2}(x)$ and $P_{4}(x)$ of $f(x) = \cos x$, and explain why $P_{3}(x) = P_{2}(x)$.</span><span data-lang="zh">写出 $f(x) = \cos x$ 的麦克劳林多项式 $P_{2}(x)$ 与 $P_{4}(x)$，并解释为何 $P_{3}(x) = P_{2}(x)$。</span></summary>
+      <div class="sg-a"><p data-lang="en">$P_{2}(x) = 1 - \tfrac{x^{2}}{2}$ and $P_{4}(x) = 1 - \tfrac{x^{2}}{2} + \tfrac{x^{4}}{24}$. The $x^{3}$ coefficient is $\tfrac{f'''(0)}{3!} = \tfrac{\sin 0}{6} = 0$, so the degree-3 polynomial adds nothing to $P_{2}(x)$.</p><p data-lang="zh">$P_{2}(x) = 1 - \tfrac{x^{2}}{2}$，$P_{4}(x) = 1 - \tfrac{x^{2}}{2} + \tfrac{x^{4}}{24}$。$x^{3}$ 的系数为 $\tfrac{f'''(0)}{3!} = \tfrac{\sin 0}{6} = 0$，所以三次多项式在 $P_{2}(x)$ 之外没有新增任何项。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Use the first three non-zero terms of the series for $\dfrac{\sin x}{x}$ to approximate $\displaystyle\int_{0}^{0.5} \dfrac{\sin x}{x} \, dx$ to 4 decimal places, and justify the accuracy.</span><span data-lang="zh">用 $\dfrac{\sin x}{x}$ 级数的前三个非零项近似 $\displaystyle\int_{0}^{0.5} \dfrac{\sin x}{x} \, dx$，精确到 4 位小数，并说明精度的依据。</span></summary>
+      <div class="sg-a"><p data-lang="en">Dividing the sine series by $x$ gives $\tfrac{\sin x}{x} = 1 - \tfrac{x^{2}}{6} + \tfrac{x^{4}}{120} - \tfrac{x^{6}}{5040} + \cdots$. Integrating three terms from $0$ to $0.5$ gives $0.5 - \tfrac{0.5^{3}}{18} + \tfrac{0.5^{5}}{600} = 0.5 - 0.006\,944\,4 + 0.000\,052\,1 = 0.493\,107\,6$.</p><p data-lang="zh">把正弦级数除以 $x$ 得 $\tfrac{\sin x}{x} = 1 - \tfrac{x^{2}}{6} + \tfrac{x^{4}}{120} - \tfrac{x^{6}}{5040} + \cdots$。取三项从 $0$ 积分到 $0.5$，得 $0.5 - \tfrac{0.5^{3}}{18} + \tfrac{0.5^{5}}{600} = 0.5 - 0.006\,944\,4 + 0.000\,052\,1 = 0.493\,107\,6$。</p><p data-lang="en">The terms alternate in sign and decrease, so the error is below the next term, $\tfrac{0.5^{7}}{35\,280} \approx 2.2 \times 10^{-7}$. Both ends of the interval round to $0.4931$, so the value is $0.4931$ to 4 decimal places. Technology gives $0.493\,107\,4$.</p><p data-lang="zh">各项符号交替且绝对值递减，所以误差小于下一项 $\tfrac{0.5^{7}}{35\,280} \approx 2.2 \times 10^{-7}$。区间两端四舍五入都是 $0.4931$，所以结果精确到 4 位小数为 $0.4931$。技术工具给出 $0.493\,107\,4$。</p></div>
     </details>
   </div>
 
@@ -1212,20 +1357,20 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
 <!-- E6.5 L'HOPITAL'S RULE -->
 <section class="section" id="s-e6-5" data-course="hl">
-  <div class="section-label"><span data-lang="en">Topic E6.5 · L'Hopital's Rule</span><span data-lang="zh">Topic E6.5 · 洛必达法则</span></div>
-  <h2><span data-lang="en">L'Hopital's Rule</span><span data-lang="zh">洛必达法则</span> <span class="hl-flag">HL</span> <span class="ib-ref">AHL 5.13</span></h2>
+  <div class="section-label"><span data-lang="en">Topic E6.5 · L'Hôpital's Rule</span><span data-lang="zh">Topic E6.5 · 洛必达法则</span></div>
+  <h2><span data-lang="en">L'Hôpital's Rule</span><span data-lang="zh">洛必达法则</span> <span class="hl-flag">HL</span> <span class="ib-ref">AHL 5.13</span></h2>
 
   <div class="sg-objectives">
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
     <ul data-lang="en">
-      <li>State L'Hopital's rule and the indeterminate forms $\tfrac{0}{0}$ and $\tfrac{\infty}{\infty}$ to which it applies.</li>
+      <li>State L'Hôpital's rule and the indeterminate forms $\tfrac{0}{0}$ and $\tfrac{\infty}{\infty}$ to which it applies.</li>
       <li>Verify the indeterminate form before each application of the rule.</li>
       <li>Apply the rule repeatedly when the new quotient is still indeterminate.</li>
       <li>Evaluate limits as $x \to \infty$ of the form $\tfrac{\infty}{\infty}$.</li>
       <li>Explain why the rule gives a wrong answer when the form is not indeterminate.</li>
     </ul>
     <ul data-lang="zh">
-      <li>陈述洛必达法则（<code>L'Hopital's rule</code>）及其适用的不定型 $\tfrac{0}{0}$ 与 $\tfrac{\infty}{\infty}$。</li>
+      <li>陈述洛必达法则（<code>L'Hôpital's rule</code>）及其适用的不定型 $\tfrac{0}{0}$ 与 $\tfrac{\infty}{\infty}$。</li>
       <li>每次使用法则前都先验证不定型（<code>indeterminate form</code>）。</li>
       <li>当新的商仍为不定型时，反复使用该法则。</li>
       <li>求 $x \to \infty$ 时 $\tfrac{\infty}{\infty}$ 型的极限。</li>
@@ -1244,8 +1389,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li>The new ratio $f'/g'$ is easier than the original.</li>
     </ul>
     <strong>Repeat if needed.</strong> If $f'(x) / g'(x)$ is still $0/0$ or $\infty / \infty$, apply the rule again. There is no fixed cap on iterations.
-    <br><br>
-    <strong>Other indeterminate forms.</strong> $0 \cdot \infty$ reshape to $0/0$ or $\infty / \infty$ by rewriting; $\infty - \infty$ combines to a single fraction; $1^{\infty}$, $0^{0}$, $\infty^{0}$ take logarithm first.
   </div>
   <div class="cram-cheat" data-lang="zh">
     <strong>定理表述。</strong>设 $f$ 与 $g$ 在 $x = a$ 的开区间（$a$ 本身可除外）上可导，$g'(x) \ne 0$（在 $a$ 附近）。若 $\lim_{x \to a} f(x) / g(x)$ 为不定型 $0/0$ 或 $\infty / \infty$，则
@@ -1258,13 +1401,19 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li>新的比 $f'/g'$ 比原比简单。</li>
     </ul>
     <strong>必要时反复使用。</strong>若 $f'(x) / g'(x)$ 仍为 $0/0$ 或 $\infty / \infty$，再用一次。次数不限。
-    <br><br>
-    <strong>其他不定型。</strong>$0 \cdot \infty$ 改写为 $0/0$ 或 $\infty / \infty$；$\infty - \infty$ 合并为单一分式；$1^{\infty}$、$0^{0}$、$\infty^{0}$ 先取对数。
   </div>
+
+  <details>
+    <summary><span data-lang="en">Going deeper: other indeterminate forms</span><span data-lang="zh">深入探讨：其他不定型</span></summary>
+    <div class="detail-body">
+      <p data-lang="en">Other indeterminate forms can be reshaped into a quotient first. A product of the form $0 \cdot \infty$ is rewritten as $0/0$ or $\infty / \infty$; a difference of the form $\infty - \infty$ is combined into a single fraction; the powers $1^{\infty}$, $0^{0}$ and $\infty^{0}$ are handled by taking the logarithm first.</p>
+      <p data-lang="zh">其他不定型可以先改写为商。$0 \cdot \infty$ 型的积改写为 $0/0$ 或 $\infty / \infty$；$\infty - \infty$ 型的差合并为单一分式；$1^{\infty}$、$0^{0}$、$\infty^{0}$ 型的幂先取对数再处理。</p>
+    </div>
+  </details>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example E6.5: the classic $\sin x / x$ limit</span><span data-lang="zh">E6.5 例题：经典 $\sin x / x$ 极限</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">Evaluate $\lim_{x \to 0} \dfrac{\sin x}{x}$ using L'Hopital's rule.</span><span data-lang="zh">用洛必达法则求 $\lim_{x \to 0} \dfrac{\sin x}{x}$。</span></p>
+    <p><span data-lang="en">Evaluate $\lim_{x \to 0} \dfrac{\sin x}{x}$ using L'Hôpital's rule.</span><span data-lang="zh">用洛必达法则求 $\lim_{x \to 0} \dfrac{\sin x}{x}$。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Check the indeterminate form.</strong> As $x \to 0$, the numerator $\sin x \to 0$ and the denominator $x \to 0$, so the limit has form $0/0$.</p>
@@ -1274,26 +1423,45 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     $$ \lim_{x \to 0} \frac{\sin x}{x} \;=\; \lim_{x \to 0} \frac{(\sin x)'}{(x)'} \;=\; \lim_{x \to 0} \frac{\cos x}{1} \;=\; \cos 0 \;=\; 1. $$
     <p data-lang="en"><strong>Result.</strong> $\lim_{x \to 0} \sin x / x = 1$.</p>
     <p data-lang="zh"><strong>结果。</strong>$\lim_{x \to 0} \sin x / x = 1$。</p>
-    <p data-lang="en"><strong>Caveat.</strong> Strictly, L'Hopital's rule presupposes the derivative of $\sin x$ is $\cos x$, whose standard proof uses precisely $\lim \sin x / x = 1$. So this is a circular argument as a foundational proof; treat it instead as a quick recheck once the derivative is known. The series approach in E6.6 avoids the circularity.</p>
+    <p data-lang="en"><strong>Caveat.</strong> Strictly, L'Hôpital's rule presupposes the derivative of $\sin x$ is $\cos x$, whose standard proof uses precisely $\lim \sin x / x = 1$. So this is a circular argument as a foundational proof; treat it instead as a quick recheck once the derivative is known. The series approach in E6.6 avoids the circularity.</p>
     <p data-lang="zh"><strong>警告。</strong>严格来说，洛必达需要 $\sin x$ 的导数 $\cos x$，而该导数的标准证明恰用 $\lim \sin x / x = 1$。故此论证作为基础证明是循环的；只能视为已知导数后的快速复核。E6.6 的级数法可避免循环。</p>
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: a repeated-application example</span><span data-lang="zh">深入探讨：反复使用的例子</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Evaluate $\lim_{x \to 0} \dfrac{1 - \cos x}{x^{2}}$. As $x \to 0$, both numerator and denominator approach $0$. Apply L'Hopital once:</p>
-      <p data-lang="zh">求 $\lim_{x \to 0} \dfrac{1 - \cos x}{x^{2}}$。$x \to 0$ 时分子分母同趋于 $0$。第一次用洛必达：</p>
-      $$ \lim_{x \to 0} \frac{1 - \cos x}{x^{2}} \;=\; \lim_{x \to 0} \frac{\sin x}{2 x}. $$
-      <p data-lang="en">This is still $0/0$. Apply L'Hopital again:</p>
-      <p data-lang="zh">仍为 $0/0$。再用一次：</p>
-      $$ \lim_{x \to 0} \frac{\sin x}{2 x} \;=\; \lim_{x \to 0} \frac{\cos x}{2} \;=\; \frac{1}{2}. $$
-      <p data-lang="en">Compare with the series approach in E6.6, which arrives at the same answer in one step.</p>
-      <p data-lang="zh">将此与 E6.6 的级数法比较：后者一步即得同一结果。</p>
-    </div>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Why the rule works: local linear approximation</span><span data-lang="zh">原理：局部线性近似</span></div>
+    <p data-lang="en"><strong>Setting.</strong> Take the $\tfrac{0}{0}$ case at $x = a$, so $f(a) = g(a) = 0$. Suppose also that $f'$ and $g'$ are continuous at $a$ and that $g'(a) \ne 0$.</p>
+    <p data-lang="zh"><strong>设定。</strong>考虑 $x = a$ 处的 $\tfrac{0}{0}$ 型，即 $f(a) = g(a) = 0$。再设 $f'$ 与 $g'$ 在 $a$ 处连续，且 $g'(a) \ne 0$。</p>
+    <p data-lang="en"><strong>Tangent lines.</strong> Near $a$ each function is close to its tangent line: $f(x) \approx f(a) + f'(a)(x - a) = f'(a)(x - a)$, and in the same way $g(x) \approx g'(a)(x - a)$.</p>
+    <p data-lang="zh"><strong>切线。</strong>在 $a$ 附近，每个函数都接近它的切线：$f(x) \approx f(a) + f'(a)(x - a) = f'(a)(x - a)$；同理 $g(x) \approx g'(a)(x - a)$。</p>
+    <p data-lang="en"><strong>Cancel the common factor.</strong> For $x \ne a$ the factor $x - a$ cancels:</p>
+    <p data-lang="zh"><strong>约去公因子。</strong>当 $x \ne a$ 时，因子 $x - a$ 可以约去：</p>
+    $$ \frac{f(x)}{g(x)} \;\approx\; \frac{f'(a)(x - a)}{g'(a)(x - a)} \;=\; \frac{f'(a)}{g'(a)}. $$
+    <p data-lang="en">The tangent-line approximation gets better as $x \to a$, so the limit is $\dfrac{f'(a)}{g'(a)}$, the ratio of the two gradients.</p>
+    <p data-lang="zh">当 $x \to a$ 时，切线近似越来越好，所以极限为 $\dfrac{f'(a)}{g'(a)}$，即两个斜率之比。</p>
+    <p data-lang="en"><strong>Example.</strong> In $\lim_{x \to 0} \dfrac{e^{2x} - 1}{\sin 3x}$ the tangent lines at $0$ are $2x$ and $3x$, so the limit is $\tfrac{2}{3}$.</p>
+    <p data-lang="zh"><strong>例。</strong>在 $\lim_{x \to 0} \dfrac{e^{2x} - 1}{\sin 3x}$ 中，分子、分母在 $0$ 处的切线分别为 $2x$ 与 $3x$，所以极限为 $\tfrac{2}{3}$。</p>
+    <p data-lang="en">This argument is informal. The full rule also covers $g'(a) = 0$, which is why it can be applied repeatedly; its proof uses a stronger form of the mean value theorem.</p>
+    <p data-lang="zh">这一论证是非正式的。完整的法则也涵盖 $g'(a) = 0$ 的情形，所以它可以反复使用；其证明要用到中值定理的一个更强的形式。</p>
+  </div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example E6.5b: applying the rule twice</span><span data-lang="zh">E6.5b 例题：连续两次使用法则</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">Evaluate $\lim_{x \to 0} \dfrac{1 - \cos x}{x^{2}}$ using L'Hôpital's rule.</span><span data-lang="zh">用洛必达法则求 $\lim_{x \to 0} \dfrac{1 - \cos x}{x^{2}}$。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Check the form.</strong> As $x \to 0$, both numerator and denominator approach $0$, so the form is $0/0$. Apply L'Hôpital once:</p>
+    <p data-lang="zh"><strong>检查形式。</strong>$x \to 0$ 时分子分母同趋于 $0$，故为 $0/0$ 型。第一次用洛必达：</p>
+    $$ \lim_{x \to 0} \frac{1 - \cos x}{x^{2}} \;=\; \lim_{x \to 0} \frac{\sin x}{2 x}. $$
+    <p data-lang="en">This is still $0/0$. Apply L'Hôpital again:</p>
+    <p data-lang="zh">仍为 $0/0$。再用一次：</p>
+    $$ \lim_{x \to 0} \frac{\sin x}{2 x} \;=\; \lim_{x \to 0} \frac{\cos x}{2} \;=\; \frac{1}{2}. $$
+    <p data-lang="en">Compare with the series approach in E6.6, which arrives at the same answer in one step.</p>
+    <p data-lang="zh">将此与 E6.6 的级数法比较：后者一步即得同一结果。</p>
+  </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example E6.5b: an $\infty/\infty$ limit, $\lim_{x \to \infty} x^{2} e^{-x}$</span><span data-lang="zh">E6.5b 例题：$\infty/\infty$ 型极限 $\lim_{x \to \infty} x^{2} e^{-x}$</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example E6.5c: an $\infty/\infty$ limit, $\lim_{x \to \infty} x^{2} e^{-x}$</span><span data-lang="zh">E6.5c 例题：$\infty/\infty$ 型极限 $\lim_{x \to \infty} x^{2} e^{-x}$</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Evaluate $\lim_{x \to \infty} \dfrac{x^{2}}{e^{x}}$.</span><span data-lang="zh">求 $\lim_{x \to \infty} \dfrac{x^{2}}{e^{x}}$。</span></p>
   </div>
@@ -1312,8 +1480,17 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </details>
 
   <div class="concept-box red">
-    <strong style="color: var(--red);"><span data-lang="en">Pitfall: applying L'Hopital to a non-indeterminate form</span><span data-lang="zh">陷阱：对非不定型使用洛必达</span></strong>
-    <span data-lang="en">L'Hopital's rule requires $0/0$ or $\infty/\infty$. Applying it to, say, $\lim_{x \to 0} (\cos x)/(1 + x)$ would give $\lim (-\sin x)/(1) = 0$, which is wrong: direct substitution gives $\cos 0 / (1 + 0) = 1$. <strong>Always check the form first.</strong> The same trap appears when a problem reduces partway through and the limit ceases to be indeterminate; stop applying the rule the moment substitution gives a finite, defined value.</span><span data-lang="zh">洛必达需要 $0/0$ 或 $\infty/\infty$。若对 $\lim_{x \to 0} (\cos x)/(1 + x)$ 套用，得 $\lim (-\sin x)/(1) = 0$，错。直接代入得 $\cos 0 / (1 + 0) = 1$。<strong>必须先检查形式。</strong>同陷阱发生在问题做到一半时极限已变为可代入：此时立即停手。</span>
+    <strong style="color: var(--red);"><span data-lang="en">Pitfall: applying L'Hôpital to a non-indeterminate form</span><span data-lang="zh">陷阱：对非不定型使用洛必达</span></strong>
+    <span data-lang="en">L'Hôpital's rule requires $0/0$ or $\infty/\infty$. Applying it to, say, $\lim_{x \to 0} (\cos x)/(1 + x)$ would give $\lim (-\sin x)/(1) = 0$, which is wrong: direct substitution gives $\cos 0 / (1 + 0) = 1$. <strong>Always check the form first.</strong> The same trap appears when a problem reduces partway through and the limit ceases to be indeterminate; stop applying the rule the moment substitution gives a finite, defined value.</span><span data-lang="zh">洛必达需要 $0/0$ 或 $\infty/\infty$。若对 $\lim_{x \to 0} (\cos x)/(1 + x)$ 套用，得 $\lim (-\sin x)/(1) = 0$，错。直接代入得 $\cos 0 / (1 + 0) = 1$。<strong>必须先检查形式。</strong>同陷阱发生在问题做到一半时极限已变为可代入：此时立即停手。</span>
+  </div>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: one rule, two authors</span><span data-lang="zh">历史：一条法则，两位作者</span></div>
+    <p data-lang="en">The rule first appeared in print in 1696, in the <em>Analyse des infiniment petits</em> by Guillaume de l'Hôpital. The book is regarded as the first textbook of differential calculus.</p>
+    <p data-lang="zh">该法则于 1696 年首次付印，见于纪尧姆·德·洛必达（Guillaume de l'Hôpital）的 <em>Analyse des infiniment petits</em>（《无穷小分析》）。这本书被视为第一部微分学教科书。</p>
+    <p data-lang="en">Historians credit the rule itself to Johann Bernoulli. In 1694 l'Hôpital agreed to pay Bernoulli for his mathematical discoveries, and their letters, published in the twentieth century, show that Bernoulli had sent him the rule before the book appeared.</p>
+    <p data-lang="zh">历史学家把法则本身归功于约翰·伯努利（Johann Bernoulli）。1694 年，洛必达同意付费获取伯努利的数学发现；两人的通信在 20 世纪出版，表明伯努利在书出版前就把这条法则寄给了他。</p>
+    <p><a href="https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: L'Hôpital's rule</span><span data-lang="zh">维基百科：L'Hôpital's rule（洛必达法则）</span></a></p>
   </div>
 
   <div class="sg-examtip">
@@ -1333,8 +1510,16 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="sg-a"><p data-lang="en">Form $\tfrac{\infty}{\infty}$. Differentiating gives $\lim_{x \to \infty} \dfrac{1/x}{1} = 0$.</p><p data-lang="zh">$\tfrac{\infty}{\infty}$ 型。求导得 $\lim_{x \to \infty} \dfrac{1/x}{1} = 0$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">Evaluate $\lim_{x \to 0} \dfrac{e^{x} - 1 - x}{x^{2}}$.</span><span data-lang="zh">求 $\lim_{x \to 0} \dfrac{e^{x} - 1 - x}{x^{2}}$。</span></summary>
+      <summary><span data-lang="en">Evaluate $\lim_{x \to 0} \dfrac{e^{x} - 1 - x}{x^{2}}$, verifying the indeterminate form before each use of the rule.</span><span data-lang="zh">求 $\lim_{x \to 0} \dfrac{e^{x} - 1 - x}{x^{2}}$，每次使用法则前都验证不定型。</span></summary>
       <div class="sg-a"><p data-lang="en">Form $\tfrac{0}{0}$: the rule gives $\lim \dfrac{e^{x} - 1}{2x}$, still $\tfrac{0}{0}$; again gives $\lim \dfrac{e^{x}}{2} = \tfrac{1}{2}$.</p><p data-lang="zh">$\tfrac{0}{0}$ 型：用法则得 $\lim \dfrac{e^{x} - 1}{2x}$，仍为 $\tfrac{0}{0}$；再用一次得 $\lim \dfrac{e^{x}}{2} = \tfrac{1}{2}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State L'Hôpital's rule, including the forms to which it applies.</span><span data-lang="zh">陈述洛必达法则，包括它适用的形式。</span></summary>
+      <div class="sg-a"><p data-lang="en">If $\lim_{x \to a} \tfrac{f(x)}{g(x)}$ has the form $\tfrac{0}{0}$ or $\tfrac{\infty}{\infty}$, then $\lim_{x \to a} \tfrac{f(x)}{g(x)} = \lim_{x \to a} \tfrac{f'(x)}{g'(x)}$, provided the limit on the right exists. The same holds when $x \to \infty$.</p><p data-lang="zh">若 $\lim_{x \to a} \tfrac{f(x)}{g(x)}$ 为 $\tfrac{0}{0}$ 或 $\tfrac{\infty}{\infty}$ 型，则 $\lim_{x \to a} \tfrac{f(x)}{g(x)} = \lim_{x \to a} \tfrac{f'(x)}{g'(x)}$，前提是右侧极限存在。$x \to \infty$ 时同样成立。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why applying the rule to $\lim_{x \to 1} \dfrac{x^{2} + 1}{x + 1}$ gives a wrong answer, and find the correct limit.</span><span data-lang="zh">解释为何对 $\lim_{x \to 1} \dfrac{x^{2} + 1}{x + 1}$ 使用该法则会得到错误答案，并求出正确的极限。</span></summary>
+      <div class="sg-a"><p data-lang="en">Direct substitution gives $\tfrac{2}{2} = 1$, a defined value, so the form is not indeterminate and the rule does not apply. Differentiating anyway gives $\lim_{x \to 1} \tfrac{2x}{1} = 2$, which is wrong. The limit is $1$.</p><p data-lang="zh">直接代入得 $\tfrac{2}{2} = 1$，是确定的值，所以不是不定型，法则不适用。若仍然求导，会得到 $\lim_{x \to 1} \tfrac{2x}{1} = 2$，这是错的。极限为 $1$。</p></div>
     </details>
   </div>
 
@@ -1346,7 +1531,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="quiz-opt" data-idx="2">$e$</div>
       <div class="quiz-opt" data-idx="3">$\infty$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">Form $0/0$. By L'Hopital, $\lim_{x \to 0} (e^{x} - 1)/x = \lim_{x \to 0} e^{x} / 1 = e^{0} = 1$. Equivalent to the derivative of $e^{x}$ at $x = 0$.</span><span data-lang="zh">形式 $0/0$。洛必达：$\lim_{x \to 0} (e^{x} - 1)/x = \lim_{x \to 0} e^{x} / 1 = e^{0} = 1$。等同于 $e^{x}$ 在 $x = 0$ 处的导数。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Form $0/0$. By L'Hôpital, $\lim_{x \to 0} (e^{x} - 1)/x = \lim_{x \to 0} e^{x} / 1 = e^{0} = 1$. Equivalent to the derivative of $e^{x}$ at $x = 0$.</span><span data-lang="zh">形式 $0/0$。洛必达：$\lim_{x \to 0} (e^{x} - 1)/x = \lim_{x \to 0} e^{x} / 1 = e^{0} = 1$。等同于 $e^{x}$ 在 $x = 0$ 处的导数。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">Check $0/0$, then differentiate top and bottom: $(e^{x} - 1)' = e^{x}$, $(x)' = 1$. The limit is $e^{0} = 1$.</span><span data-lang="zh">先验 $0/0$，再分别求导：$(e^{x} - 1)' = e^{x}$、$(x)' = 1$。极限为 $e^{0} = 1$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
@@ -1365,7 +1550,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li>Substitute Maclaurin series into the numerator and denominator of a $\tfrac{0}{0}$ limit at $x = 0$.</li>
       <li>Identify the lowest non-zero power of $x$ in each part and divide through by it.</li>
       <li>Decide how many terms of each series to keep so that the leading behaviour survives cancellation.</li>
-      <li>Compare the series method with L'Hopital's rule and choose the quicker one.</li>
+      <li>Compare the series method with L'Hôpital's rule and choose the quicker one.</li>
     </ul>
     <ul data-lang="zh">
       <li>把麦克劳林级数代入 $x = 0$ 处 $\tfrac{0}{0}$ 型极限的分子与分母。</li>
@@ -1383,9 +1568,9 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li>Divide numerator and denominator by the lowest common power of $x$ (so the leading term in each becomes a constant).</li>
       <li>Take $x \to 0$. Only the constant terms survive.</li>
     </ol>
-    <strong>How many terms to keep.</strong> Keep enough so that the leading non-zero term in numerator and denominator both survive after cancellation. Two or three terms of each series are usually enough.
+    <strong>How many terms to keep.</strong> Keep enough so that the leading non-zero term in numerator and denominator both survive after cancellation. For the examples in this section, two or three terms of each series are enough.
     <br><br>
-    <strong>When the series method beats L'Hopital.</strong> Series shine when L'Hopital requires multiple applications (e.g. $\lim (1 - \cos x)/x^{2}$ needs two L'Hopital passes; one series substitution gives the answer immediately).
+    <strong>When the series method beats L'Hôpital.</strong> Series shine when L'Hôpital requires multiple applications (e.g. $\lim (1 - \cos x)/x^{2}$ needs two L'Hôpital passes; one series substitution gives the answer immediately).
   </div>
   <div class="cram-cheat" data-lang="zh">
     <strong>方法。</strong>对 $x = 0$ 处的 $0/0$ 极限：
@@ -1395,7 +1580,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li>分子分母同除以最低公共 $x$ 次方，使各自首项化为常数。</li>
       <li>令 $x \to 0$，只剩常数项。</li>
     </ol>
-    <strong>该保留多少项。</strong>要保留到分子分母中首个非零项在抵消后仍存在为止。每个级数保留两三项通常就够了。
+    <strong>该保留多少项。</strong>要保留到分子分母中首个非零项在抵消后仍存在为止。本节的例子中，每个级数保留两三项就够了。
     <br><br>
     <strong>级数法何时胜过洛必达。</strong>洛必达需多次重复时级数法显优。例如 $\lim (1 - \cos x)/x^{2}$ 需洛必达两次，而代入级数一次即得。
   </div>
@@ -1417,8 +1602,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="en"><strong>Take the limit.</strong> As $x \to 0$, every term with a positive power of $x$ vanishes:</p>
     <p data-lang="zh"><strong>取极限。</strong>$x \to 0$ 时，含正幂的项全部消失：</p>
     $$ \lim_{x \to 0} \frac{1 - \cos x}{x^{2}} \;=\; \frac{1}{2}. $$
-    <p data-lang="en"><strong>Comparison.</strong> The same answer comes from L'Hopital after two applications (see the "Going deeper" block in E6.5). The series method gets there in one substitution, which is why it is often the quicker route when the indeterminacy repeats.</p>
-    <p data-lang="zh"><strong>对照。</strong>洛必达两次也得同一答案（见 E6.5 的"深入探讨"）。级数法一次代入即可，因此当不定型反复出现时，它往往更快捷。</p>
+    <p data-lang="en"><strong>Comparison.</strong> The same answer comes from L'Hôpital after two applications (see Worked Example E6.5b). The series method gets there in one substitution, so it is the quicker route when the indeterminacy repeats.</p>
+    <p data-lang="zh"><strong>对照。</strong>洛必达两次也得同一答案（见例题 E6.5b）。级数法一次代入即可，因此当不定型反复出现时，它更快捷。</p>
   </div>
   </details>
 
@@ -1436,20 +1621,47 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="en"><strong>Divide top and bottom by $x^{2}$</strong>, the lowest power in both, and let $x \to 0$:</p>
     <p data-lang="zh"><strong>分子分母同除以 $x^{2}$</strong>（两者的最低次幂），再令 $x \to 0$：</p>
     $$ \lim_{x \to 0} \frac{2 + \frac{4}{3}x + \cdots}{\frac{1}{2} - \frac{x^{2}}{24} + \cdots} \;=\; \frac{2}{1/2} \;=\; 4. $$
-    <p data-lang="en"><strong>Check with L'Hopital.</strong> Twice: $\dfrac{2e^{2x} - 2}{\sin x}$ is still $\tfrac{0}{0}$, then $\dfrac{4e^{2x}}{\cos x} \to 4$. Numerically, at $x = 0.01$ the quotient is $4.027$.</p>
+    <p data-lang="en"><strong>Check with L'Hôpital.</strong> Twice: $\dfrac{2e^{2x} - 2}{\sin x}$ is still $\tfrac{0}{0}$, then $\dfrac{4e^{2x}}{\cos x} \to 4$. Numerically, at $x = 0.01$ the quotient is $4.027$.</p>
     <p data-lang="zh"><strong>用洛必达检验。</strong>两次：$\dfrac{2e^{2x} - 2}{\sin x}$ 仍为 $\tfrac{0}{0}$，再得 $\dfrac{4e^{2x}}{\cos x} \to 4$。数值上，$x = 0.01$ 时该商为 $4.027$。</p>
     <p data-lang="en"><strong>Why this works.</strong> Near $0$ each side behaves like its lowest-power term, so the limit is the ratio of the two leading coefficients, $2 \div \tfrac{1}{2}$.</p>
     <p data-lang="zh"><strong>为什么可行。</strong>在 $0$ 附近，分子分母都表现得像各自的最低次项，所以极限就是两个首项系数之比 $2 \div \tfrac{1}{2}$。</p>
   </div>
   </details>
 
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: why the leading terms decide the limit</span><span data-lang="zh">推导：为何首项决定极限</span></div>
+    <p data-lang="en"><strong>Factor out the leading terms.</strong> Suppose the series of the numerator starts with $a x^{m}$ and the series of the denominator with $b x^{k}$, where $a \ne 0$ and $b \ne 0$. Then</p>
+    <p data-lang="zh"><strong>提出首项。</strong>设分子的级数以 $a x^{m}$ 开头，分母的级数以 $b x^{k}$ 开头，其中 $a \ne 0$，$b \ne 0$。则</p>
+    $$ \frac{a x^{m} + c_{1} x^{m+1} + \cdots}{b x^{k} + d_{1} x^{k+1} + \cdots} \;=\; \frac{a x^{m}}{b x^{k}} \cdot \frac{1 + \frac{c_{1}}{a} x + \cdots}{1 + \frac{d_{1}}{b} x + \cdots}. $$
+    <p data-lang="en"><strong>The second factor tends to $1$.</strong> As $x \to 0$ every term after the $1$ in its numerator and denominator vanishes. So the limit is decided by $\tfrac{a}{b} x^{m - k}$ alone.</p>
+    <p data-lang="zh"><strong>第二个因子趋于 $1$。</strong>当 $x \to 0$ 时，它的分子、分母中 $1$ 之后的各项都趋于零。所以极限只由 $\tfrac{a}{b} x^{m - k}$ 决定。</p>
+    <p data-lang="en"><strong>Three cases.</strong> If $m = k$, the limit is $\tfrac{a}{b}$. If $m &gt; k$, the limit is $0$. If $m &lt; k$, the quotient grows without bound, so there is no finite limit.</p>
+    <p data-lang="zh"><strong>三种情形。</strong>若 $m = k$，极限为 $\tfrac{a}{b}$。若 $m &gt; k$，极限为 $0$。若 $m &lt; k$，商无限增大，没有有限极限。</p>
+    <p data-lang="en"><strong>Example.</strong> In $\dfrac{3x^{2} + x^{3}}{x^{2} - x^{4}}$ both leading powers are $x^{2}$, so the limit at $0$ is $\tfrac{3}{1} = 3$. Worked Example E6.6b is the case $a = 2$, $b = \tfrac{1}{2}$, $m = k = 2$.</p>
+    <p data-lang="zh"><strong>例。</strong>在 $\dfrac{3x^{2} + x^{3}}{x^{2} - x^{4}}$ 中，两个首项的幂都是 $x^{2}$，所以在 $0$ 处的极限为 $\tfrac{3}{1} = 3$。例题 E6.6b 就是 $a = 2$，$b = \tfrac{1}{2}$，$m = k = 2$ 的情形。</p>
+  </div>
+
+  <h3><span data-lang="en">L'Hôpital's rule or series?</span><span data-lang="zh">洛必达法则还是级数？</span></h3>
+  <p data-lang="en">The table collects the limits of this unit, each taken as $x \to 0$. The middle column shows the leading terms that the series method keeps. The last column counts how many times L'Hôpital's rule must be applied.</p>
+  <p data-lang="zh">下表汇总本单元的极限，均取 $x \to 0$。中间一列是级数法保留的首项；最后一列是洛必达法则需要使用的次数。</p>
+  <div class="table-wrap"><table>
+    <tr><th><span data-lang="en">Quotient</span><span data-lang="zh">商</span></th><th><span data-lang="en">Leading terms</span><span data-lang="zh">首项</span></th><th><span data-lang="en">Uses of the rule</span><span data-lang="zh">法则使用次数</span></th></tr>
+    <tr><td>$\dfrac{\sin x}{x}$</td><td>$\dfrac{x}{x} \to 1$</td><td>$1$</td></tr>
+    <tr><td>$\dfrac{1 - \cos x}{x^{2}}$</td><td>$\dfrac{x^{2}/2}{x^{2}} \to \tfrac{1}{2}$</td><td>$2$</td></tr>
+    <tr><td>$\dfrac{e^{2x} - 1 - 2x}{1 - \cos x}$</td><td>$\dfrac{2x^{2}}{x^{2}/2} \to 4$</td><td>$2$</td></tr>
+    <tr><td>$\dfrac{\sin x - x}{x^{3}}$</td><td>$\dfrac{-x^{3}/6}{x^{3}} \to -\tfrac{1}{6}$</td><td>$3$</td></tr>
+    <tr><td>$\dfrac{\tan x - x}{x^{3}}$</td><td>$\dfrac{x^{3}/3}{x^{3}} \to \tfrac{1}{3}$</td><td>$3$</td></tr>
+  </table></div>
+  <p data-lang="en">In every row the number of uses equals the leading power of the denominator. The series method therefore saves the most work when that power is high.</p>
+  <p data-lang="zh">每一行中，使用次数都等于分母首项的幂次。因此当这个幂次较高时，级数法省下的功夫最多。</p>
+
   <details>
     <summary><span data-lang="en">Going deeper: how many terms is enough?</span><span data-lang="zh">深入探讨：保留多少项才够？</span></summary>
     <div class="detail-body">
-      <p data-lang="en">Suppose you keep only $1 - x^{2}/2$ for $\cos x$. Then $1 - \cos x \approx x^{2}/2$ exactly, and $(1 - \cos x)/x^{2} \to 1/2$. The single dropped term $x^{4}/24$ would, after dividing by $x^{2}$, become $x^{2}/24$, which vanishes as $x \to 0$. So two terms of $\cos x$ are already enough for this problem.</p>
-      <p data-lang="zh">若 $\cos x$ 只保留 $1 - x^{2}/2$，则 $1 - \cos x \approx x^{2}/2$，从而 $(1 - \cos x)/x^{2} \to 1/2$。被舍弃的 $x^{4}/24$ 经除以 $x^{2}$ 后变为 $x^{2}/24$，$x \to 0$ 时为零。故 $\cos x$ 保留两项已够此题。</p>
-      <p data-lang="en"><strong>General principle.</strong> Keep enough terms so the leading non-zero behaviour in both numerator and denominator is captured. If a question asks for $\lim (\sin x - x)/x^{3}$, the $\sin x = x - x^{3}/6 + \cdots$ truncated at three terms gives $\sin x - x \approx -x^{3}/6$, hence the limit is $-1/6$. Two terms of $\sin x$ would have given $\sin x - x \approx 0$, which is too coarse.</p>
-      <p data-lang="zh"><strong>一般原则。</strong>保留到分子分母首个非零行为都能体现为止。若问 $\lim (\sin x - x)/x^{3}$：$\sin x = x - x^{3}/6 + \cdots$ 保留三项给 $\sin x - x \approx -x^{3}/6$，极限为 $-1/6$。只保留两项则 $\sin x - x \approx 0$，太粗。</p>
+      <p data-lang="en">Suppose you keep only $1 - x^{2}/2$ for $\cos x$. Then $1 - \cos x \approx x^{2}/2$, and $(1 - \cos x)/x^{2} \to 1/2$. The first dropped term $x^{4}/24$ would, after dividing by $x^{2}$, become $x^{2}/24$, which vanishes as $x \to 0$. So two terms of $\cos x$ are already enough for this problem.</p>
+      <p data-lang="zh">若 $\cos x$ 只保留 $1 - x^{2}/2$，则 $1 - \cos x \approx x^{2}/2$，从而 $(1 - \cos x)/x^{2} \to 1/2$。首个被舍弃的项 $x^{4}/24$ 经除以 $x^{2}$ 后变为 $x^{2}/24$，$x \to 0$ 时为零。故 $\cos x$ 保留两项已够此题。</p>
+      <p data-lang="en"><strong>General principle.</strong> Keep enough terms so the leading non-zero behaviour in both numerator and denominator is captured. If a question asks for $\lim (\sin x - x)/x^{3}$, keeping two non-zero terms of $\sin x$, $x - x^{3}/6$, gives $\sin x - x \approx -x^{3}/6$, so the limit is $-1/6$. One term ($\sin x \approx x$) would have given $\sin x - x \approx 0$, which is too coarse.</p>
+      <p data-lang="zh"><strong>一般原则。</strong>保留到分子分母首个非零行为都能体现为止。若问 $\lim (\sin x - x)/x^{3}$：保留 $\sin x$ 的两个非零项 $x - x^{3}/6$，得 $\sin x - x \approx -x^{3}/6$，极限为 $-1/6$。只保留一项（$\sin x \approx x$）则 $\sin x - x \approx 0$，太粗。</p>
     </div>
   </details>
 
@@ -1473,6 +1685,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <summary><span data-lang="en">Explain why using only $\sin x \approx x$ fails for $\lim_{x \to 0} \dfrac{\sin x - x}{x^{3}}$, and give the correct value.</span><span data-lang="zh">解释为何只用 $\sin x \approx x$ 求 $\lim_{x \to 0} \dfrac{\sin x - x}{x^{3}}$ 会失败，并给出正确值。</span></summary>
       <div class="sg-a"><p data-lang="en">With $\sin x \approx x$ the numerator becomes exactly $0$, which hides the $x^{3}$ behaviour and wrongly suggests the limit is $0$. Keeping $-\tfrac{x^{3}}{6}$ gives $\sin x - x = -\tfrac{x^{3}}{6} + \cdots$, so the limit is $-\tfrac{1}{6}$.</p><p data-lang="zh">若取 $\sin x \approx x$，分子恰好为 $0$，掩盖了 $x^{3}$ 级的行为，会错误地得出极限为 $0$。保留 $-\tfrac{x^{3}}{6}$ 后 $\sin x - x = -\tfrac{x^{3}}{6} + \cdots$，极限为 $-\tfrac{1}{6}$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Evaluate $\lim_{x \to 0} \dfrac{e^{x} - 1 - x - \frac{x^{2}}{2}}{x^{3}}$ by series and by L'Hôpital's rule, and say which method is quicker here.</span><span data-lang="zh">分别用级数与洛必达法则求 $\lim_{x \to 0} \dfrac{e^{x} - 1 - x - \frac{x^{2}}{2}}{x^{3}}$，并说明此题哪种方法更快。</span></summary>
+      <div class="sg-a"><p data-lang="en">Series: the numerator is $\tfrac{x^{3}}{6} + \tfrac{x^{4}}{24} + \cdots$, so the quotient is $\tfrac{1}{6} + \tfrac{x}{24} + \cdots \to \tfrac{1}{6}$ in one line.</p><p data-lang="zh">级数法：分子为 $\tfrac{x^{3}}{6} + \tfrac{x^{4}}{24} + \cdots$，所以商为 $\tfrac{1}{6} + \tfrac{x}{24} + \cdots \to \tfrac{1}{6}$，一行即得。</p><p data-lang="en">L'Hôpital's rule needs three uses, each on a $\tfrac{0}{0}$ form: $\dfrac{e^{x} - 1 - x}{3x^{2}}$, then $\dfrac{e^{x} - 1}{6x}$, then $\dfrac{e^{x}}{6} \to \tfrac{1}{6}$. The series method is quicker here.</p><p data-lang="zh">洛必达法则需用三次，每次都是 $\tfrac{0}{0}$ 型：$\dfrac{e^{x} - 1 - x}{3x^{2}}$，再得 $\dfrac{e^{x} - 1}{6x}$，再得 $\dfrac{e^{x}}{6} \to \tfrac{1}{6}$。此题级数法更快。</p></div>
+    </details>
   </div>
 
   <div class="quiz" data-answer="0">
@@ -1494,7 +1710,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- EXAM STRATEGY -->
 <section class="section" id="exam-strategy" data-course="hl">
   <div class="section-label"><span data-lang="en">Exam Tactics</span><span data-lang="zh">考试技巧</span></div>
-  <h2><span data-lang="en">Exam Strategy and Common Pitfalls</span><span data-lang="zh">考试策略与常见陷阱</span></h2>
+  <h2><span data-lang="en">Exam Strategy and Pitfalls</span><span data-lang="zh">考试策略与易错点</span></h2>
 
   <div class="concept-box orange">
     <strong style="color: var(--orange);"><span data-lang="en">Knowing the standard series</span><span data-lang="zh">掌握标准级数</span></strong>
@@ -1517,11 +1733,11 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="concept-box purple">
-    <strong style="color: var(--purple);"><span data-lang="en">Limits and L'Hopital</span><span data-lang="zh">极限与洛必达</span></strong>
+    <strong style="color: var(--purple);"><span data-lang="en">Limits and L'Hôpital</span><span data-lang="zh">极限与洛必达</span></strong>
     <ul style="margin-top: 8px; padding-left: 22px;">
-      <li data-lang="en"><strong>Verify the indeterminate form first.</strong> L'Hopital applies only to $0/0$ or $\infty/\infty$. State the form before differentiating; without it the method is not justified.</li>
+      <li data-lang="en"><strong>Verify the indeterminate form first.</strong> L'Hôpital applies only to $0/0$ or $\infty/\infty$. State the form before differentiating; without it the method is not justified.</li>
       <li data-lang="zh"><strong>必须先验不定型。</strong>洛必达只用于 $0/0$ 或 $\infty/\infty$。求导前先写出形式；不写则方法缺乏依据。</li>
-      <li data-lang="en"><strong>Pick the right tool.</strong> One-step indeterminacies favour L'Hopital; multi-step indeterminacies favour Maclaurin series. When iterating L'Hopital looks tedious, switch to the series method.</li>
+      <li data-lang="en"><strong>Pick the right tool.</strong> One-step indeterminacies favour L'Hôpital; multi-step indeterminacies favour Maclaurin series. When iterating L'Hôpital looks tedious, switch to the series method.</li>
       <li data-lang="zh"><strong>选对工具。</strong>单次不定型用洛必达；多次反复用级数。当洛必达需多次而显繁琐时，改用级数法作答。</li>
       <li data-lang="en"><strong>Keep enough terms in the series.</strong> Underkeeping gives $0/0$ again; overkeeping wastes algebra. The rule is "the lowest power that survives cancellation".</li>
       <li data-lang="zh"><strong>级数保留足够项。</strong>少了得 $0/0$，多了浪费代数。规则：保留至抵消后仍存在的最低幂为止。</li>
@@ -1530,8 +1746,12 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="concept-box orange">
     <strong><span data-lang="en">Exam format (HL)</span><span data-lang="zh">考试形式（HL）</span></strong>
-    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 2 hours and are each worth 30%; each has a compulsory Section A (short response) and Section B (extended response). Paper 3 (technology required, 1 hour, 20%) has two compulsory extended-response questions. The internal assessment, a mathematical exploration, is the remaining 20%. Practise the standard series, substitutions and series limits by hand with exact fractions, since Paper 1 allows no technology.</p>
-    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 2 小时，各占 30%；两份试卷都有必答的 Section A（短答）和 Section B（长答）。Paper 3（要求使用技术工具，1 小时，占 20%）有两道必答的长答题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。由于 Paper 1 不允许使用技术工具，标准级数、代换以及用级数求极限都要练到能用精确分数手算。</p>
+    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 2 hours and are each worth 30%; each has a compulsory Section A (short response) and Section B (extended response).</p>
+    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 2 小时，各占 30%；两份试卷都有必答的 Section A（短答）和 Section B（长答）。</p>
+    <p data-lang="en">Paper 3 (technology required, 20%) has two compulsory extended-response questions. The internal assessment, a mathematical exploration, is the remaining 20%.</p>
+    <p data-lang="zh">Paper 3（要求使用技术工具，占 20%）有两道必答的长答题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。</p>
+    <p data-lang="en">Practise the standard series, substitutions and series limits by hand with exact fractions, since Paper 1 allows no technology.</p>
+    <p data-lang="zh">由于 Paper 1 不允许使用技术工具，标准级数、代换以及用级数求极限都要练到能用精确分数手算。</p>
   </div>
 </section>
 
@@ -1557,8 +1777,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">General Maclaurin formula?</span><span data-lang="zh">麦克劳林通项公式？</span></div><div class="flashcard-back">$$f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!} x^{n}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Series for $e^{-x^{2}}$?</span><span data-lang="zh">$e^{-x^{2}}$ 的级数？</span></div><div class="flashcard-back">$$\sum_{n=0}^{\infty} \frac{(-1)^{n} x^{2n}}{n!}$$<span data-lang="en">Substitute $u = -x^{2}$ in $e^{u}$.</span><span data-lang="zh">在 $e^{u}$ 中代 $u = -x^{2}$。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Geometric series for $1/(1-x)$?</span><span data-lang="zh">$1/(1-x)$ 的几何级数？</span></div><div class="flashcard-back">$$\frac{1}{1-x} = \sum_{n=0}^{\infty} x^{n}$$$$|x| &lt; 1$$</div></div></div>
-    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">L'Hopital's rule statement?</span><span data-lang="zh">洛必达法则？</span></div><div class="flashcard-back"><span data-lang="en">If $0/0$ or $\infty/\infty$:</span><span data-lang="zh">若为 $0/0$ 或 $\infty/\infty$：</span>$$\lim \frac{f}{g} = \lim \frac{f'}{g'}$$</div></div></div>
-    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$\lim_{x \to 0} \sin x / x$?</span><span data-lang="zh">$\lim_{x \to 0} \sin x / x$？</span></div><div class="flashcard-back">$$1$$<span data-lang="en">By L'Hopital or by series: $\sin x = x - x^{3}/6 + \cdots$.</span><span data-lang="zh">用洛必达或级数 $\sin x = x - x^{3}/6 + \cdots$。</span></div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">L'Hôpital's rule statement?</span><span data-lang="zh">洛必达法则？</span></div><div class="flashcard-back"><span data-lang="en">If $0/0$ or $\infty/\infty$:</span><span data-lang="zh">若为 $0/0$ 或 $\infty/\infty$：</span>$$\lim \frac{f}{g} = \lim \frac{f'}{g'}$$</div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$\lim_{x \to 0} \sin x / x$?</span><span data-lang="zh">$\lim_{x \to 0} \sin x / x$？</span></div><div class="flashcard-back">$$1$$<span data-lang="en">By L'Hôpital or by series: $\sin x = x - x^{3}/6 + \cdots$.</span><span data-lang="zh">用洛必达或级数 $\sin x = x - x^{3}/6 + \cdots$。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$\lim_{x \to 0} (1 - \cos x)/x^{2}$?</span><span data-lang="zh">$\lim_{x \to 0} (1 - \cos x)/x^{2}$？</span></div><div class="flashcard-back">$$\frac{1}{2}$$<span data-lang="en">From $\cos x = 1 - x^{2}/2 + \cdots$.</span><span data-lang="zh">由 $\cos x = 1 - x^{2}/2 + \cdots$ 得。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Truncation error rule?</span><span data-lang="zh">截断误差规则？</span></div><div class="flashcard-back"><span data-lang="en">Dominated by the first omitted term: $\sim \dfrac{f^{(N+1)}(0)}{(N+1)!} x^{N+1}$.</span><span data-lang="zh">由首个被舍弃项主导：$\sim \dfrac{f^{(N+1)}(0)}{(N+1)!} x^{N+1}$。</span></div></div></div>
   </div>
@@ -1605,8 +1825,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="quiz-opt" data-idx="2">$0$</div>
       <div class="quiz-opt" data-idx="3">$-\dfrac{1}{3}$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">$\tan x = x + \tfrac{x^{3}}{3} + \tfrac{2 x^{5}}{15} + \cdots$ (this can be derived by dividing $\sin x$ by $\cos x$ as power series). So $\tan x - x = \tfrac{x^{3}}{3} + \tfrac{2 x^{5}}{15} + \cdots$. Divide by $x^{3}$: $\tfrac{1}{3} + \tfrac{2 x^{2}}{15} + \cdots \to \tfrac{1}{3}$. Verifies with L'Hopital (three applications).</span><span data-lang="zh">$\tan x = x + \tfrac{x^{3}}{3} + \tfrac{2 x^{5}}{15} + \cdots$（由 $\sin x$ 除 $\cos x$ 的幂级数得）。故 $\tan x - x = \tfrac{x^{3}}{3} + \tfrac{2 x^{5}}{15} + \cdots$。除以 $x^{3}$：$\tfrac{1}{3} + \tfrac{2 x^{2}}{15} + \cdots \to \tfrac{1}{3}$。洛必达三次亦可验证。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">Either expand $\tan x = x + x^{3}/3 + \cdots$ and divide by $x^{3}$, or apply L'Hopital three times. Both give $1/3$.</span><span data-lang="zh">要么展开 $\tan x = x + x^{3}/3 + \cdots$ 后除以 $x^{3}$，要么洛必达三次。均得 $1/3$。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">$\tan x = x + \tfrac{x^{3}}{3} + \tfrac{2 x^{5}}{15} + \cdots$ (this can be derived by dividing $\sin x$ by $\cos x$ as power series). So $\tan x - x = \tfrac{x^{3}}{3} + \tfrac{2 x^{5}}{15} + \cdots$. Divide by $x^{3}$: $\tfrac{1}{3} + \tfrac{2 x^{2}}{15} + \cdots \to \tfrac{1}{3}$. Verifies with L'Hôpital (three applications).</span><span data-lang="zh">$\tan x = x + \tfrac{x^{3}}{3} + \tfrac{2 x^{5}}{15} + \cdots$（由 $\sin x$ 除 $\cos x$ 的幂级数得）。故 $\tan x - x = \tfrac{x^{3}}{3} + \tfrac{2 x^{5}}{15} + \cdots$。除以 $x^{3}$：$\tfrac{1}{3} + \tfrac{2 x^{2}}{15} + \cdots \to \tfrac{1}{3}$。洛必达三次亦可验证。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Either expand $\tan x = x + x^{3}/3 + \cdots$ and divide by $x^{3}$, or apply L'Hôpital three times. Both give $1/3$.</span><span data-lang="zh">要么展开 $\tan x = x + x^{3}/3 + \cdots$ 后除以 $x^{3}$，要么洛必达三次。均得 $1/3$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
@@ -1631,8 +1851,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="quiz-opt" data-idx="2">$0$</div>
       <div class="quiz-opt" data-idx="3">$\dfrac{1}{2}$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">Replace $\sin x$ in the denominator by its leading term $x$ (valid because $\sin x / x \to 1$): denominator $x^{2} \sin x \sim x^{3}$. The numerator $x - \sin x = x - (x - x^{3}/6 + \cdots) = x^{3}/6 - \cdots$. Hence the limit is $(x^{3}/6) / x^{3} = 1/6$. Confirms via three applications of L'Hopital.</span><span data-lang="zh">把分母中的 $\sin x$ 替为首项 $x$（由 $\sin x / x \to 1$ 合法）：分母 $x^{2} \sin x \sim x^{3}$。分子 $x - \sin x = x - (x - x^{3}/6 + \cdots) = x^{3}/6 - \cdots$。极限为 $(x^{3}/6) / x^{3} = 1/6$。洛必达三次亦得同结果。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">Use the series $\sin x = x - x^{3}/6 + \cdots$. Numerator $\sim x^{3}/6$, denominator $\sim x^{3}$. Ratio $\to 1/6$. L'Hopital reaches the same answer after three applications.</span><span data-lang="zh">用级数 $\sin x = x - x^{3}/6 + \cdots$。分子 $\sim x^{3}/6$、分母 $\sim x^{3}$。比 $\to 1/6$。洛必达三次同果。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Replace $\sin x$ in the denominator by its leading term $x$ (valid because $\sin x / x \to 1$): denominator $x^{2} \sin x \sim x^{3}$. The numerator $x - \sin x = x - (x - x^{3}/6 + \cdots) = x^{3}/6 - \cdots$. Hence the limit is $(x^{3}/6) / x^{3} = 1/6$. Confirms via three applications of L'Hôpital.</span><span data-lang="zh">把分母中的 $\sin x$ 替为首项 $x$（由 $\sin x / x \to 1$ 合法）：分母 $x^{2} \sin x \sim x^{3}$。分子 $x - \sin x = x - (x - x^{3}/6 + \cdots) = x^{3}/6 - \cdots$。极限为 $(x^{3}/6) / x^{3} = 1/6$。洛必达三次亦得同结果。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Use the series $\sin x = x - x^{3}/6 + \cdots$. Numerator $\sim x^{3}/6$, denominator $\sim x^{3}$. Ratio $\to 1/6$. L'Hôpital reaches the same answer after three applications.</span><span data-lang="zh">用级数 $\sin x = x - x^{3}/6 + \cdots$。分子 $\sim x^{3}/6$、分母 $\sim x^{3}$。比 $\to 1/6$。洛必达三次同果。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 </section>
@@ -1660,10 +1880,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Integrate a power series term by term, fixing the constant of integration by evaluating at $x = 0$</span><span data-lang="zh">逐项积分幂级数，用 $x = 0$ 定积分常数</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Find the Maclaurin series of the solution of a differential equation by repeated differentiation</span><span data-lang="zh">通过反复求导求微分方程解的麦克劳林级数</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Truncate a Maclaurin series to compute a numerical approximation and estimate the error from the first omitted term</span><span data-lang="zh">截断麦克劳林级数算数值近似，并用首个被舍弃项估计误差</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">State and apply L'Hopital's rule, verifying the indeterminate form first</span><span data-lang="zh">陈述并应用洛必达法则，事先验证不定型</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply L'Hopital's rule repeatedly when the new ratio is still indeterminate</span><span data-lang="zh">当新比仍为不定型时反复使用洛必达</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">State and apply L'Hôpital's rule, verifying the indeterminate form first</span><span data-lang="zh">陈述并应用洛必达法则，事先验证不定型</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply L'Hôpital's rule repeatedly when the new ratio is still indeterminate</span><span data-lang="zh">当新比仍为不定型时反复使用洛必达</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Evaluate a $0/0$ limit by substituting Maclaurin series for numerator and denominator</span><span data-lang="zh">通过代入分子分母的麦克劳林级数算 $0/0$ 极限</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Decide when the series method beats L'Hopital (multi-step indeterminacies)</span><span data-lang="zh">判断何时级数法胜过洛必达（多次不定型）</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Decide when the series method beats L'Hôpital (multi-step indeterminacies)</span><span data-lang="zh">判断何时级数法胜过洛必达（多次不定型）</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Keep enough series terms so the leading non-zero behaviour survives cancellation in the limit</span><span data-lang="zh">保留足够级数项使主导非零行为在极限中存留</span></li>
   </ul>
 </section>
@@ -1700,7 +1920,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <section class="section" id="how-to-use" data-course="hl">
   <div class="section-label"><span data-lang="en">Read me first</span><span data-lang="zh">先读这里</span></div>
   <h2><span data-lang="en">How to use this guide</span><span data-lang="zh">本指南使用说明</span></h2>
-  <p><span data-lang="en">Every section in Unit E6 carries the <span class="hl-flag">HL</span> flag. Maclaurin series is an HL-only super-topic; SL students do not see it. The unit reads in two passes: first memorise the five standard series in E6.1, then learn the three derivation techniques (E6.2, E6.3) and the two application techniques (E6.4, E6.6) that build on them. L'Hopital's rule (E6.5) is the classical alternative to E6.6 and is treated in parallel.</span><span data-lang="zh">E6 全单元都带 <span class="hl-flag">HL</span> 标记。麦克劳林级数为 HL 专属，SL 不涉及。本单元按两遍阅读：先把 E6.1 的五个标准级数背熟，再掌握三种推导技巧（E6.2、E6.3）和两种应用技巧（E6.4、E6.6）。洛必达法则（E6.5）作为 E6.6 的经典替代，并列处理。</span></p>
+  <p><span data-lang="en">Every section in Unit E6 carries the <span class="hl-flag">HL</span> flag. Maclaurin series is an HL-only super-topic; SL students do not see it.</span><span data-lang="zh">E6 全单元都带 <span class="hl-flag">HL</span> 标记。麦克劳林级数为 HL 专属，SL 不涉及。</span></p>
+  <p><span data-lang="en">The unit reads in two passes. First memorise the five standard series in E6.1. Then learn the three derivation techniques (E6.2, E6.3) and the two application techniques (E6.4, E6.6) that build on them. L'Hôpital's rule (E6.5) is the classical alternative to E6.6 and is treated in parallel.</span><span data-lang="zh">本单元按两遍阅读。先把 E6.1 的五个标准级数背熟，再掌握三种推导技巧（E6.2、E6.3）和两种应用技巧（E6.4、E6.6）。洛必达法则（E6.5）作为 E6.6 的经典替代，并列处理。</span></p>
 
   <div class="two-col">
     <div class="card">
@@ -1710,7 +1931,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     </div>
     <div class="card">
       <div class="card-header"><div class="card-icon icon-purple">★</div><div class="card-title"><span data-lang="en">If you are going for a 7</span><span data-lang="zh">如果你目标是 7 分</span></div></div>
-      <p style="font-size: 0.95rem;" data-lang="en">For each standard series, know its radius of convergence and the conditions on $x$ for the equality to hold. For L'Hopital, justify the indeterminate form ($0/0$ or $\infty/\infty$) before differentiating top and bottom. For limits via series, keep enough terms so that the leading non-zero behaviour survives after cancellation.</p>
+      <p style="font-size: 0.95rem;" data-lang="en">For each standard series, know its radius of convergence and the conditions on $x$ for the equality to hold. For L'Hôpital, justify the indeterminate form ($0/0$ or $\infty/\infty$) before differentiating top and bottom. For limits via series, keep enough terms so that the leading non-zero behaviour survives after cancellation.</p>
       <p style="font-size: 0.95rem;" data-lang="zh">每个标准级数都要记住收敛半径与等式成立的 $x$ 条件。用洛必达前，必须先论证不定型（$0/0$ 或 $\infty/\infty$）。用级数求极限时，保留的项数要足够，使主导的非零行为在抵消后仍然存在。</p>
     </div>
   </div>
@@ -2094,6 +2315,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -2165,10 +2392,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();

@@ -408,20 +408,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -450,8 +458,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <style id="sg-figure-css">
@@ -465,7 +473,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -486,8 +494,18 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
+</style>
+<meta name="dingrui:courses" content="hl,sl">
+<style id="course-variant-css">
+/* course_variant.py: one guide, several course views (rag/COURSE_VARIANTS.md) */
+html[data-course="hl"] [data-course]:not([data-course~="hl"]) { display: none !important; }
+html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !important; }
+.course-flag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
+  padding: 1px 7px; margin-left: 6px; border-radius: 999px; vertical-align: middle;
+  border: 1px solid var(--accent); color: var(--accent); }
+#courseToggle [data-course-label][hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -503,6 +521,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <span class="score-badge zero" id="scoreBadge">0 / 0</span>
     <button class="nav-btn" id="tocToggle" onclick="toggleSidebar()"><span data-lang="en">Contents</span><span data-lang="zh">目录</span></button>
     <button class="nav-btn" id="langToggle" onclick="toggleLang()" title="Switch language / 切换语言"><span data-lang="en">中文</span><span data-lang="zh">EN</span></button>
+    <button class="nav-btn" id="courseToggle" onclick="toggleCourse()" title="Switch course view / 切换课程版本"><span data-course-label="hl"><span data-lang="en">HL</span><span data-lang="zh">HL</span></span><span data-course-label="sl" hidden><span data-lang="en">SL</span><span data-lang="zh">SL</span></span></button>
     <button class="nav-btn" id="themeToggle" onclick="toggleTheme()"><span data-lang="en">Dark</span><span data-lang="zh">深色</span></button>
   </div>
 </nav>
@@ -528,13 +547,33 @@ body.lang-zh       [data-lang="en"] { display: none; }
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">6 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">26 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
+        <a class="sidebar-course-link" href="Unit_A1_Representation_of_Functions.html"><span data-lang="en">Unit A1: Representation of Functions</span><span data-lang="zh">单元 A1：函数的表示</span></a>
+        <a class="sidebar-course-link" href="Unit_A2_Polynomial_Models.html"><span data-lang="en">Unit A2: Polynomial Models</span><span data-lang="zh">单元 A2：多项式模型</span></a>
+        <a class="sidebar-course-link" href="Unit_A3_Functions_with_Asymptotes.html"><span data-lang="en">Unit A3: Functions with Asymptotes</span><span data-lang="zh">单元 A3：带渐近线的函数</span></a>
+        <a class="sidebar-course-link" href="Unit_A4_Trigonometric_Functions.html"><span data-lang="en">Unit A4: Trigonometric Functions</span><span data-lang="zh">单元 A4：三角函数</span></a>
+        <a class="sidebar-course-link" href="Unit_A5_Piecewise_Functions.html"><span data-lang="en">Unit A5: Piecewise Functions</span><span data-lang="zh">单元 A5：分段函数</span></a>
+        <a class="sidebar-course-link" href="Unit_A6_Transformations_of_Graphs.html"><span data-lang="en">Unit A6: Transformations of Graphs</span><span data-lang="zh">单元 A6：图像变换</span></a>
+        <a class="sidebar-course-link" href="Unit_B1_Approximation_and_Error.html"><span data-lang="en">Unit B1: Approximation and Error</span><span data-lang="zh">单元 B1：近似与误差</span></a>
+        <a class="sidebar-course-link" href="Unit_B2_Sequences_and_Series.html"><span data-lang="en">Unit B2: Sequences and Series</span><span data-lang="zh">单元 B2：数列与级数</span></a>
         <a class="sidebar-course-link" href="Unit_B3_Financial_Mathematics.html"><span data-lang="en">Unit B3: Financial Mathematics</span><span data-lang="zh">单元 B3：金融数学</span></a>
+        <a class="sidebar-course-link" href="Unit_B4_Exponentials_and_Logarithms.html"><span data-lang="en">Unit B4: Exponentials and Logarithms</span><span data-lang="zh">单元 B4：指数与对数</span></a>
         <a class="sidebar-course-link" href="Unit_B5_Matrices_and_Markov_Chains.html"><span data-lang="en">Unit B5: Matrices and Markov Chains</span><span data-lang="zh">单元 B5：矩阵与马尔可夫链</span></a>
         <a class="sidebar-course-link sidebar-course-link--current" href="Unit_C1_Straight_Lines_and_Voronoi_Diagrams.html" aria-current="page"><span data-lang="en">Unit C1: Straight Line Geometry</span><span data-lang="zh">单元 C1：直线几何</span></a>
+        <a class="sidebar-course-link" href="Unit_C2_Surface_Areas_Volumes_and_Circles.html"><span data-lang="en">Unit C2: Surface Areas, Volumes and Circles</span><span data-lang="zh">单元 C2：表面积、体积与圆</span></a>
+        <a class="sidebar-course-link" href="Unit_C3_Trigonometry_and_Applications.html"><span data-lang="en">Unit C3: Trigonometry and its Applications</span><span data-lang="zh">单元 C3：三角学及其应用</span></a>
+        <a class="sidebar-course-link" href="Unit_C4_Vectors_and_Kinematics.html"><span data-lang="en">Unit C4: Vectors and Kinematics</span><span data-lang="zh">单元 C4：向量与运动学</span></a>
         <a class="sidebar-course-link" href="Unit_C5_Graph_Theory.html"><span data-lang="en">Unit C5: Graph Theory</span><span data-lang="zh">单元 C5：图论</span></a>
+        <a class="sidebar-course-link" href="Unit_D1_Univariate_Data_and_Sampling.html"><span data-lang="en">Unit D1: Univariate Data and Sampling</span><span data-lang="zh">单元 D1：单变量数据与抽样</span></a>
+        <a class="sidebar-course-link" href="Unit_D2_Bivariate_Data.html"><span data-lang="en">Unit D2: Bivariate Data</span><span data-lang="zh">单元 D2：双变量数据</span></a>
+        <a class="sidebar-course-link" href="Unit_D3_Probability.html"><span data-lang="en">Unit D3: Probability</span><span data-lang="zh">单元 D3：概率</span></a>
+        <a class="sidebar-course-link" href="Unit_D4_Probability_Distributions.html"><span data-lang="en">Unit D4: Probability Distributions</span><span data-lang="zh">单元 D4：概率分布</span></a>
         <a class="sidebar-course-link" href="Unit_D5_Inferential_Statistics.html"><span data-lang="en">Unit D5: Inferential Statistics</span><span data-lang="zh">单元 D5：推断统计</span></a>
+        <a class="sidebar-course-link" href="Unit_E1_Differential_Calculus_Principles.html"><span data-lang="en">Unit E1: Principles of Differential Calculus</span><span data-lang="zh">单元 E1：微分学原理</span></a>
+        <a class="sidebar-course-link" href="Unit_E2_Differentiation_Techniques.html"><span data-lang="en">Unit E2: Differentiation Techniques</span><span data-lang="zh">单元 E2：微分技巧</span></a>
+        <a class="sidebar-course-link" href="Unit_E3_Integration_Techniques.html"><span data-lang="en">Unit E3: Integration Techniques</span><span data-lang="zh">单元 E3：积分技巧</span></a>
+        <a class="sidebar-course-link" href="Unit_E4_Calculus_Problem_Solving.html"><span data-lang="en">Unit E4: Calculus Problem Solving</span><span data-lang="zh">单元 E4：微积分解决问题</span></a>
         <a class="sidebar-course-link" href="Unit_E5_Differential_Equations_and_Modelling.html"><span data-lang="en">Unit E5: Differential Equations and Modelling</span><span data-lang="zh">单元 E5：微分方程与建模</span></a>
       </div>
     </details>
@@ -549,8 +588,12 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <div class="hero-overline">IB Mathematics: Applications &amp; Interpretation HL · 鼎睿学苑</div>
   <h1><span data-lang="en">Unit C1: Straight Line Geometry</span><span data-lang="zh">单元 C1：直线几何</span></h1>
   <p class="hero-sub">
-    <span data-lang="en">Straight lines are the tool, Voronoi diagrams are the application. This unit builds the line skills a Voronoi diagram needs (gradient, the three forms of a line, parallel and perpendicular gradients, midpoints and distance), turns them into perpendicular bisectors, and then uses bisectors to split a map into the regions closest to each site: constructing the diagram, adding a site, estimating by nearest neighbour and placing a facility as far as possible from every site.</span>
-    <span data-lang="zh">直线是工具，Voronoi 图是应用。本单元先建立 Voronoi 图所需的直线技能（斜率、直线方程的三种形式、平行与垂直的斜率关系、中点与距离），再由此得到垂直平分线，最后用垂直平分线把地图划分为距各站点最近的区域：作图、添加站点、最近邻估计，以及把设施放在离所有站点尽可能远的位置。</span>
+    <span data-lang="en">Straight lines are the tool, Voronoi diagrams are the application. This unit builds the line skills a Voronoi diagram needs (gradient, the three forms of a line, parallel and perpendicular gradients, midpoints and distance) and turns them into perpendicular bisectors.</span>
+    <span data-lang="zh">直线是工具，Voronoi 图是应用。本单元先建立 Voronoi 图所需的直线技能（斜率、直线方程的三种形式、平行与垂直的斜率关系、中点与距离），再由此得到垂直平分线。</span>
+  </p>
+  <p class="hero-sub">
+    <span data-lang="en">Bisectors then split a map into the regions closest to each site: constructing the diagram, adding a site, estimating by nearest neighbour and placing a facility as far as possible from its nearest site.</span>
+    <span data-lang="zh">最后用垂直平分线把地图划分为距各站点最近的区域：作图、添加站点、最近邻估计，以及把设施放在离最近站点尽可能远的位置。</span>
   </p>
   <div class="hero-meta">
     <span class="chip chip-maroon">IB Math AI HL · SL 2.1 / 3.5 / 3.6</span>
@@ -597,17 +640,30 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <h3><span data-lang="en">Gradient</span><span data-lang="zh">斜率</span></h3>
   <div class="cram-cheat" data-lang="en">
     <strong>Definition.</strong> The gradient of the line through $(x_1, y_1)$ and $(x_2, y_2)$, with $x_1 \neq x_2$, is
-    $$ m \;=\; \frac{y_2 - y_1}{x_2 - x_1} \;=\; \frac{\text{change in } y}{\text{change in } x}. $$
-    <strong>Why it is one number for the whole line.</strong> Any two points on the same line form a right-angled "step" with the line as hypotenuse, and all these steps are similar triangles, so rise divided by run is the same wherever you measure it. That constant is the rate of change: $y$ increases by $m$ for every increase of $1$ in $x$.
+    $$ m \;=\; \frac{y_2 - y_1}{x_2 - x_1} \;=\; \frac{\Delta y}{\Delta x}, $$
+    where $\Delta y$ is the change in $y$ (the rise) and $\Delta x$ is the change in $x$ (the run). The gradient is one number for the whole line (see the box below), and it is the rate of change: $y$ increases by $m$ for every increase of $1$ in $x$.
     <br><br>
     <strong>Signs and special cases.</strong> $m &gt; 0$: the line rises from left to right; $m &lt; 0$: it falls; $m = 0$: horizontal line $y = k$. A vertical line $x = k$ has $x_2 - x_1 = 0$, so its gradient is undefined.
   </div>
   <div class="cram-cheat" data-lang="zh">
     <strong>定义。</strong>过 $(x_1, y_1)$ 与 $(x_2, y_2)$（$x_1 \neq x_2$）的直线的斜率为
-    $$ m \;=\; \frac{y_2 - y_1}{x_2 - x_1} \;=\; \frac{\text{change in } y}{\text{change in } x}. $$
-    <strong>为何整条直线只有一个斜率。</strong>同一直线上任取两点，都构成一个以直线为斜边的直角"台阶"；这些台阶彼此相似，所以无论在哪里量，"升高 ÷ 前进"都相同。这个常数就是变化率（<code>rate of change</code>）：$x$ 每增加 $1$，$y$ 增加 $m$。
+    $$ m \;=\; \frac{y_2 - y_1}{x_2 - x_1} \;=\; \frac{\Delta y}{\Delta x}, $$
+    其中 $\Delta y$ 是 $y$ 的变化量（升高，<code>rise</code>），$\Delta x$ 是 $x$ 的变化量（前进，<code>run</code>）。整条直线只有一个斜率（见下框），它就是变化率（<code>rate of change</code>）：$x$ 每增加 $1$，$y$ 增加 $m$。
     <br><br>
     <strong>符号与特殊情形。</strong>$m &gt; 0$：直线从左到右上升；$m &lt; 0$：下降；$m = 0$：水平线 $y = k$。竖直线 $x = k$ 的 $x_2 - x_1 = 0$，所以斜率无定义（<code>undefined</code>）。
+  </div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: why a line has one gradient</span><span data-lang="zh">第一性原理：为何一条直线只有一个斜率</span></div>
+    <p data-lang="en">Any two points on the same line form a right-angled "step" with the line as hypotenuse: a horizontal run, then a vertical rise.</p>
+    <p data-lang="zh">同一直线上任取两点，都构成一个以直线为斜边的直角"台阶"：先水平前进，再竖直升高。</p>
+    <p data-lang="en">Draw a second step between two other points of the line. Both steps have a right angle, and the line meets the two parallel runs at equal corresponding angles, so the two triangles are similar.</p>
+    <p data-lang="zh">在直线上另取两点，再画一个台阶。两个台阶都有直角，而直线与两条平行的水平边所成的同位角相等，所以两个三角形相似（<code>similar triangles</code>）。</p>
+    <p data-lang="en">Corresponding sides of similar triangles are in the same ratio, so rise divided by run is the same wherever you measure it:</p>
+    <p data-lang="zh">相似三角形的对应边成比例，所以无论在哪里量，"升高 ÷ 前进"都相同：</p>
+    $$ \frac{y_2 - y_1}{x_2 - x_1} \;=\; \frac{y_4 - y_3}{x_4 - x_3}. $$
+    <p data-lang="en">That common value is the gradient $m$, the constant rate of change of the line. When the step falls, the rise is negative and so is $m$. For a vertical line the run is $0$, no ratio exists, and the gradient is undefined.</p>
+    <p data-lang="zh">这个共同的值就是斜率 $m$，即直线不变的变化率。台阶下降时升高为负，$m$ 也为负。竖直线的前进量为 $0$，比值不存在，所以斜率无定义。</p>
   </div>
 
   <h3><span data-lang="en">Three forms of the equation</span><span data-lang="zh">直线方程的三种形式</span></h3>
@@ -622,7 +678,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <p data-lang="en">The point-gradient form is just the gradient definition rearranged: a point $(x, y)$ is on the line through $(x_1, y_1)$ with gradient $m$ when $\dfrac{y - y_1}{x - x_1} = m$, and multiplying by $x - x_1$ gives $y - y_1 = m(x - x_1)$ (which also includes the point $(x_1, y_1)$ itself). From the general form, $by = -ax - d$, so when $b \neq 0$ the gradient is $-\dfrac{a}{b}$ and the $y$-intercept is $-\dfrac{d}{b}$.</p>
   <p data-lang="zh">点斜式只是斜率定义的变形：点 $(x, y)$ 在过 $(x_1, y_1)$、斜率为 $m$ 的直线上，当 $\dfrac{y - y_1}{x - x_1} = m$；两边乘以 $x - x_1$ 得 $y - y_1 = m(x - x_1)$（该式也包含点 $(x_1, y_1)$ 本身）。由一般式得 $by = -ax - d$，所以 $b \neq 0$ 时斜率为 $-\dfrac{a}{b}$，$y$ 截距为 $-\dfrac{d}{b}$。</p>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.1: the line through two points, in all three forms</span><span data-lang="zh">C1.1 例题：过两点的直线（三种形式）</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.1: the line through two points, in all three forms [By hand · GDC check]</span><span data-lang="zh">C1.1 例题：过两点的直线（三种形式）［手算 · GDC 验算］</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Find the equation of the line through $P(2, -1)$ and $Q(6, 7)$. Give it in gradient-intercept form and in the form $ax + by + d = 0$ with $a, b, d \in \mathbb{Z}$.</span><span data-lang="zh">求过 $P(2, -1)$ 与 $Q(6, 7)$ 的直线方程，分别写成斜截式与 $ax + by + d = 0$（$a, b, d \in \mathbb{Z}$）的形式。</span></p>
   </div>
@@ -635,16 +691,19 @@ body.lang-zh       [data-lang="en"] { display: none; }
     $$ y - (-1) \;=\; 2(x - 2) \quad\Longrightarrow\quad y + 1 \;=\; 2x - 4 \quad\Longrightarrow\quad y \;=\; 2x - 5. $$
     <p data-lang="en"><strong>Step 3. General form.</strong> Move every term to one side: $2x - y - 5 = 0$, so $a = 2$, $b = -1$, $d = -5$.</p>
     <p data-lang="zh"><strong>第 3 步：一般式。</strong>把各项移到一边：$2x - y - 5 = 0$，即 $a = 2$、$b = -1$、$d = -5$。</p>
-    <p data-lang="en"><strong>Check with $Q$.</strong> $2(6) - 5 = 7$, so $Q$ is on the line. <strong>With technology:</strong> entering the two points as lists and running linear regression on the GDC returns $a = 2$, $b = -5$ (two points fit a line exactly); this confirms the algebra but the working above is what shows the method.</p>
-    <p data-lang="zh"><strong>用 $Q$ 检验。</strong>$2(6) - 5 = 7$，所以 $Q$ 在直线上。<strong>使用技术工具：</strong>把两点输入 GDC 列表并做线性回归，得 $a = 2$、$b = -5$（两点恰好确定一条直线）；这能确认代数结果，但上面的过程才体现方法。</p>
+    <p data-lang="en"><strong>Check with $Q$.</strong> $2(6) - 5 = 7$, so $Q$ is on the line.</p>
+    <p data-lang="zh"><strong>用 $Q$ 检验。</strong>$2(6) - 5 = 7$，所以 $Q$ 在直线上。</p>
+    <p data-lang="en"><strong>With technology:</strong> entering the two points as lists and running linear regression on the GDC (TI-84 Plus CE: STAT, CALC, LinReg(ax+b); Casio fx-CG50: STAT &gt; CALC (F2) &gt; REG (F3) &gt; X (F1) &gt; ax+b) returns $a = 2$, $b = -5$ (two points fit a line exactly); this confirms the algebra but the working above is what shows the method.</p>
+    <p data-lang="zh"><strong>使用技术工具：</strong>把两点输入 GDC 列表并做线性回归（TI-84 Plus CE：STAT、CALC、LinReg(ax+b)；Casio fx-CG50：STAT &gt; CALC (F2) &gt; REG (F3) &gt; X (F1) &gt; ax+b），得 $a = 2$、$b = -5$（两点恰好确定一条直线）；这能确认代数结果，但上面的过程才体现方法。</p>
     <p data-lang="en"><strong>Why this works.</strong> The gradient is the same between any two points of a line, so one point and $m$ pin the line down; using $Q$ instead of $P$ in Step 2 gives the same equation.</p>
     <p data-lang="zh"><strong>原理。</strong>直线上任意两点之间的斜率都相同，所以一点加上 $m$ 就确定了直线；第 2 步改用 $Q$ 代替 $P$ 也得到同一方程。</p>
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.1b: a linear cost model in context</span><span data-lang="zh">C1.1b 例题：情境中的线性费用模型</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.1b: a linear cost model in context [By hand]</span><span data-lang="zh">C1.1b 例题：情境中的线性费用模型［手算］</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">A phone plan charges a fixed monthly fee plus a constant amount per minute. A month with $60$ minutes costs $18$ dollars and a month with $140$ minutes costs $30$ dollars. (a) Find the cost $C$ dollars as a function of the time $t$ minutes. (b) Interpret the gradient and the $C$-intercept. (c) Write the model in the form $at + bC + d = 0$ with integer coefficients. (d) Predict the cost of $200$ minutes.</span><span data-lang="zh">某手机套餐每月收固定月费，另按分钟收固定单价。通话 $60$ 分钟的月份费用 $18$ 美元，通话 $140$ 分钟的月份费用 $30$ 美元。(a) 把费用 $C$（美元）写成时间 $t$（分钟）的函数。(b) 解释斜率与 $C$ 截距。(c) 把模型写成整数系数的 $at + bC + d = 0$。(d) 预测 $200$ 分钟的费用。</span></p>
+    <p><span data-lang="en">A phone plan charges a fixed monthly fee plus a constant amount per minute. A month with $60$ minutes costs $18$ dollars and a month with $140$ minutes costs $30$ dollars.</span><span data-lang="zh">某手机套餐每月收固定月费，另按分钟收固定单价。通话 $60$ 分钟的月份费用 $18$ 美元，通话 $140$ 分钟的月份费用 $30$ 美元。</span></p>
+    <p><span data-lang="en">(a) Find the cost $C$ dollars as a function of the time $t$ minutes. (b) Interpret the gradient and the $C$-intercept. (c) Write the model in the form $at + bC + d = 0$ with integer coefficients. (d) Predict the cost of $200$ minutes.</span><span data-lang="zh">(a) 把费用 $C$（美元）写成时间 $t$（分钟）的函数。(b) 解释斜率与 $C$ 截距。(c) 把模型写成整数系数的 $at + bC + d = 0$。(d) 预测 $200$ 分钟的费用。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>(a)</strong> The two data points are $(60, 18)$ and $(140, 30)$.</p>
@@ -666,15 +725,25 @@ body.lang-zh       [data-lang="en"] { display: none; }
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Read the requested form before you finish. "In the form $ax + by + d = 0$ where $a, b, d \in \mathbb{Z}$" means clear every fraction and decimal (multiply through) and put all terms on one side; leaving $y = 2x - 5$ or $y = 0.15t + 9$ is an incomplete answer to that instruction. Use the GDC to check a line (graph it, or test both given points), but write the gradient calculation and the substitution so the method is visible.</p>
-    <p data-lang="zh">完成前先看清题目要求的形式。"写成 $ax + by + d = 0$，其中 $a, b, d \in \mathbb{Z}$"意味着要消去所有分数与小数（整体相乘），并把各项移到一边；只写 $y = 2x - 5$ 或 $y = 0.15t + 9$ 对这一要求来说是不完整的答案。可以用 GDC 检验直线（作图，或代入两个已知点），但斜率计算与代入过程要写出来，让方法清楚可见。</p>
+    <p data-lang="en">Read the requested form before you finish. "In the form $ax + by + d = 0$ where $a, b, d \in \mathbb{Z}$" means clear every fraction and decimal (multiply through) and put all terms on one side; leaving $y = 2x - 5$ or $y = 0.15t + 9$ is an incomplete answer to that instruction.</p>
+    <p data-lang="zh">完成前先看清题目要求的形式。"写成 $ax + by + d = 0$，其中 $a, b, d \in \mathbb{Z}$"意味着要消去所有分数与小数（整体相乘），并把各项移到一边；只写 $y = 2x - 5$ 或 $y = 0.15t + 9$ 对这一要求来说是不完整的答案。</p>
+    <p data-lang="en">Use the GDC to check a line (graph it, or test both given points), but write the gradient calculation and the substitution so the method is visible.</p>
+    <p data-lang="zh">可以用 GDC 检验直线（作图，或代入两个已知点），但斜率计算与代入过程要写出来，让方法清楚可见。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
+      <summary><span data-lang="en">State the gradient-intercept, point-gradient and general forms of the equation of a straight line.</span><span data-lang="zh">写出直线方程的斜截式、点斜式与一般式。</span></summary>
+      <div class="sg-a"><p data-lang="en">Gradient-intercept: $y = mx + c$. Point-gradient: $y - y_1 = m(x - x_1)$. General: $ax + by + d = 0$.</p><p data-lang="zh">斜截式：$y = mx + c$。点斜式：$y - y_1 = m(x - x_1)$。一般式：$ax + by + d = 0$。</p></div>
+    </details>
+    <details class="sg-q">
       <summary><span data-lang="en">Find the gradient of the line through $(-3, 4)$ and $(5, -2)$.</span><span data-lang="zh">求过 $(-3, 4)$ 与 $(5, -2)$ 的直线的斜率。</span></summary>
       <div class="sg-a"><p data-lang="en">$m = \dfrac{-2 - 4}{5 - (-3)} = \dfrac{-6}{8} = -\dfrac{3}{4}$. The line falls from left to right.</p><p data-lang="zh">$m = \dfrac{-2 - 4}{5 - (-3)} = \dfrac{-6}{8} = -\dfrac{3}{4}$。直线从左到右下降。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Find the equation of the line through $(-2, 3)$ with gradient $4$, in gradient-intercept form.</span><span data-lang="zh">求过 $(-2, 3)$、斜率为 $4$ 的直线方程，写成斜截式。</span></summary>
+      <div class="sg-a"><p data-lang="en">Point-gradient form: $y - 3 = 4(x + 2)$, so $y = 4x + 8 + 3 = 4x + 11$. Check: $4(-2) + 11 = 3$.</p><p data-lang="zh">点斜式：$y - 3 = 4(x + 2)$，所以 $y = 4x + 8 + 3 = 4x + 11$。检验：$4(-2) + 11 = 3$。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">Write $y = \tfrac{2}{3}x - 4$ in the form $ax + by + d = 0$ with integer coefficients.</span><span data-lang="zh">把 $y = \tfrac{2}{3}x - 4$ 写成整数系数的 $ax + by + d = 0$。</span></summary>
@@ -716,8 +785,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <strong>Parallel lines.</strong> Parallel lines rise by the same amount per unit across, so they have equal gradients: $m_1 = m_2$. (Two vertical lines are also parallel; their gradients are undefined.)
     <br><br>
     <strong>Perpendicular lines.</strong> Rotating a line through $90^{\circ}$ turns a step of "$1$ across, $m$ up" into a step of "$m$ back, $1$ up", whose gradient is $\dfrac{1}{-m} = -\dfrac{1}{m}$. So if two non-vertical lines are perpendicular, then
-    $$ m_1 \times m_2 \;=\; -1, \qquad\text{that is}\qquad m_2 \;=\; -\frac{1}{m_1}, $$
-    and conversely, two lines whose gradients multiply to $-1$ are perpendicular. The exception: a horizontal line ($m = 0$) is perpendicular to a vertical line (no gradient), and no product can be formed.
+    $$ m_1 \times m_2 \;=\; -1, \qquad m_2 \;=\; -\frac{1}{m_1}, $$
+    so each gradient is the negative reciprocal of the other. Conversely, two lines whose gradients multiply to $-1$ are perpendicular (proof in the box below). The exception: a horizontal line ($m = 0$) is perpendicular to a vertical line (no gradient), and no product can be formed.
     <br><br>
     <strong>Midpoint and distance.</strong> For $A(x_1, y_1)$ and $B(x_2, y_2)$:
     $$ M \;=\; \left( \frac{x_1 + x_2}{2},\; \frac{y_1 + y_2}{2} \right), \qquad AB \;=\; \sqrt{(x_2 - x_1)^{2} + (y_2 - y_1)^{2}}. $$
@@ -727,15 +796,31 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <strong>平行线。</strong>平行线每向右一个单位升高相同的量，所以斜率相等：$m_1 = m_2$。（两条竖直线也平行，它们的斜率无定义。）
     <br><br>
     <strong>垂直线。</strong>把直线旋转 $90^{\circ}$，"右移 $1$、上升 $m$"的台阶变成"左移 $m$、上升 $1$"，其斜率为 $\dfrac{1}{-m} = -\dfrac{1}{m}$。所以两条非竖直直线垂直时
-    $$ m_1 \times m_2 \;=\; -1, \qquad\text{that is}\qquad m_2 \;=\; -\frac{1}{m_1}, $$
-    反过来，斜率之积为 $-1$ 的两条直线互相垂直。例外：水平线（$m = 0$）与竖直线（无斜率）垂直，此时无法构成乘积。
+    $$ m_1 \times m_2 \;=\; -1, \qquad m_2 \;=\; -\frac{1}{m_1}, $$
+    即两斜率互为负倒数（<code>negative reciprocal</code>）。反过来，斜率之积为 $-1$ 的两条直线互相垂直（证明见下框）。例外：水平线（$m = 0$）与竖直线（无斜率）垂直，此时无法构成乘积。
     <br><br>
     <strong>中点与距离。</strong>对 $A(x_1, y_1)$ 与 $B(x_2, y_2)$：
     $$ M \;=\; \left( \frac{x_1 + x_2}{2},\; \frac{y_1 + y_2}{2} \right), \qquad AB \;=\; \sqrt{(x_2 - x_1)^{2} + (y_2 - y_1)^{2}}. $$
     中点是坐标的平均；距离是对水平与竖直变化量使用勾股定理。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.2: parallel and perpendicular lines through a point</span><span data-lang="zh">C1.2 例题：过定点的平行线与垂直线</span></summary>
+  <h3><span data-lang="en">Proof of the perpendicular condition</span><span data-lang="zh">垂直条件的证明</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: why perpendicular gradients multiply to minus one</span><span data-lang="zh">第一性原理：为何垂直直线的斜率之积为负一</span></div>
+    <p data-lang="en">Take a line with gradient $m \neq 0$. From any point on it, the step "$1$ across, $m$ up" lands on the line again.</p>
+    <p data-lang="zh">取斜率为 $m \neq 0$ 的直线。从线上任一点出发，"右移 $1$、上升 $m$"的台阶又落在这条直线上。</p>
+    <p data-lang="en">Rotate that step through $90^{\circ}$ anticlockwise about its starting point. A quarter turn sends "across" to "up" and "up" to "back", so "$1$ across" becomes "$1$ up" and "$m$ up" becomes "$m$ back".</p>
+    <p data-lang="zh">把这个台阶绕起点逆时针旋转 $90^{\circ}$。四分之一圈把"向右"变成"向上"，把"向上"变成"向左"，所以"右移 $1$"变成"上升 $1$"，"上升 $m$"变成"左移 $m$"。</p>
+    <p data-lang="en">The rotated line rises $1$ while it moves $-m$ across, so its gradient and the product of the two gradients are</p>
+    <p data-lang="zh">旋转后的直线在水平移动 $-m$ 时上升 $1$，所以它的斜率以及两斜率之积为</p>
+    $$ m_2 \;=\; \frac{1}{-m} \;=\; -\frac{1}{m}, \qquad m \times m_2 \;=\; m \times \left(-\frac{1}{m}\right) \;=\; -1. $$
+    <p data-lang="en">Conversely, if $m_1 \times m_2 = -1$, then $m_2 = -\dfrac{1}{m_1}$, the gradient of the rotated line. Equal gradients mean parallel lines, so the second line is parallel to the rotated one and therefore perpendicular to the first.</p>
+    <p data-lang="zh">反过来，若 $m_1 \times m_2 = -1$，则 $m_2 = -\dfrac{1}{m_1}$，正是旋转后直线的斜率。斜率相等的直线互相平行，所以第二条直线与旋转后的直线平行，因而垂直于第一条直线。</p>
+    <p data-lang="en">The argument needs $m \neq 0$: a horizontal line rotates to a vertical line, which has no gradient, so that pair is the exception to the product rule.</p>
+    <p data-lang="zh">这个论证要求 $m \neq 0$：水平线旋转后是竖直线，没有斜率，所以这一对直线是乘积法则的例外。</p>
+  </div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.2: parallel and perpendicular lines through a point [By hand · GDC check]</span><span data-lang="zh">C1.2 例题：过定点的平行线与垂直线［手算 · GDC 验算］</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">The line $L$ has equation $y = 3x - 2$. (a) Find the line parallel to $L$ through $(1, 5)$. (b) Find the line perpendicular to $L$ through $(6, 1)$, in the form $ax + by + d = 0$. (c) Find where the line in (b) meets $L$.</span><span data-lang="zh">直线 $L$ 的方程为 $y = 3x - 2$。(a) 求过 $(1, 5)$ 且平行于 $L$ 的直线。(b) 求过 $(6, 1)$ 且垂直于 $L$ 的直线，写成 $ax + by + d = 0$。(c) 求 (b) 中直线与 $L$ 的交点。</span></p>
   </div>
@@ -745,14 +830,16 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="en"><strong>(b)</strong> Perpendicular, so $m = -\dfrac{1}{3}$ (check: $3 \times \left(-\dfrac{1}{3}\right) = -1$).</p>
     <p data-lang="zh"><strong>(b)</strong> 垂直，所以 $m = -\dfrac{1}{3}$（检验：$3 \times \left(-\dfrac{1}{3}\right) = -1$）。</p>
     $$ y - 1 \;=\; -\tfrac{1}{3}(x - 6) \;\Longrightarrow\; 3y - 3 \;=\; -x + 6 \;\Longrightarrow\; x + 3y - 9 \;=\; 0. $$
-    <p data-lang="en"><strong>(c)</strong> Substitute $y = 3x - 2$: $x + 3(3x - 2) - 9 = 0$, so $10x - 15 = 0$, $x = 1.5$ and $y = 3(1.5) - 2 = 2.5$. The lines meet at $(1.5, 2.5)$. <strong>With technology:</strong> graph both lines and use the intersection tool, or enter the system $3x - y = 2$, $x + 3y = 9$ in the simultaneous-equation solver.</p>
-    <p data-lang="zh"><strong>(c)</strong> 代入 $y = 3x - 2$：$x + 3(3x - 2) - 9 = 0$，所以 $10x - 15 = 0$，$x = 1.5$，$y = 3(1.5) - 2 = 2.5$。两直线交于 $(1.5, 2.5)$。<strong>使用技术工具：</strong>画出两条直线并用求交点功能，或在联立方程求解器中输入 $3x - y = 2$、$x + 3y = 9$。</p>
+    <p data-lang="en"><strong>(c)</strong> Substitute $y = 3x - 2$: $x + 3(3x - 2) - 9 = 0$, so $10x - 15 = 0$, $x = 1.5$ and $y = 3(1.5) - 2 = 2.5$. The lines meet at $(1.5, 2.5)$.</p>
+    <p data-lang="zh"><strong>(c)</strong> 代入 $y = 3x - 2$：$x + 3(3x - 2) - 9 = 0$，所以 $10x - 15 = 0$，$x = 1.5$，$y = 3(1.5) - 2 = 2.5$。两直线交于 $(1.5, 2.5)$。</p>
+    <p data-lang="en"><strong>With technology (GDC check):</strong> graph both lines and use the intersection tool (TI-84 Plus CE: 2nd, TRACE, intersect; Casio fx-CG50: G-Solv, ISCT), or enter the system $3x - y = 2$, $x + 3y = 9$ in the simultaneous-equation solver (TI-84 Plus CE: PlySmlt2 app; Casio fx-CG50: EQUA, SIMUL). Either route gives $x = 1.5$, $y = 2.5$.</p>
+    <p data-lang="zh"><strong>使用技术工具（GDC 验算）：</strong>画出两条直线并用求交点功能（TI-84 Plus CE：2nd、TRACE、intersect；Casio fx-CG50：G-Solv、ISCT），或在联立方程求解器中输入 $3x - y = 2$、$x + 3y = 9$（TI-84 Plus CE：PlySmlt2 应用；Casio fx-CG50：EQUA、SIMUL）。两种方法都得到 $x = 1.5$、$y = 2.5$。</p>
     <p data-lang="en"><strong>Why this works.</strong> Only the gradient decides direction, so "parallel" or "perpendicular" fixes $m$, and the given point fixes the line. The point $(1.5, 2.5)$ is the foot of the perpendicular from $(6, 1)$ to $L$.</p>
     <p data-lang="zh"><strong>原理。</strong>方向只由斜率决定，所以"平行"或"垂直"确定 $m$，已知点再确定直线。点 $(1.5, 2.5)$ 是从 $(6, 1)$ 向 $L$ 所作垂线的垂足。</p>
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.2b: a right angle, side lengths and a midpoint</span><span data-lang="zh">C1.2b 例题：直角、边长与中点</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.2b: a right angle, side lengths and a midpoint [By hand]</span><span data-lang="zh">C1.2b 例题：直角、边长与中点［手算］</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Triangle $ABC$ has vertices $A(1, 1)$, $B(5, 3)$ and $C(3, 7)$. (a) Show that angle $ABC$ is a right angle. (b) Find $AB$, $BC$ and $AC$. (c) Find the midpoint $M$ of $AC$ and show that $M$ is the same distance from $A$, $B$ and $C$.</span><span data-lang="zh">三角形 $ABC$ 的顶点为 $A(1, 1)$、$B(5, 3)$、$C(3, 7)$。(a) 证明角 $ABC$ 是直角。(b) 求 $AB$、$BC$、$AC$。(c) 求 $AC$ 的中点 $M$，并证明 $M$ 到 $A$、$B$、$C$ 的距离相等。</span></p>
   </div>
@@ -773,12 +860,18 @@ body.lang-zh       [data-lang="en"] { display: none; }
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">For "show that" a right angle exists, write both gradients and the product $m_1 \times m_2 = -1$ as the final line; a sketch alone, or a GDC graph that looks square, is not a reason. For a perpendicular gradient, flip and change sign in one step ($\tfrac{2}{5} \to -\tfrac{5}{2}$) and check that the product is $-1$. Keep surds such as $\sqrt{20}$ exact while working and round at the end.</p>
-    <p data-lang="zh">遇到"证明（<code>show that</code>）存在直角"时，写出两个斜率，并以 $m_1 \times m_2 = -1$ 作为最后一行；只有草图，或 GDC 图像"看起来是直角"都不算理由。求垂直斜率时一步完成"取倒数并变号"（$\tfrac{2}{5} \to -\tfrac{5}{2}$），并检验乘积是否为 $-1$。计算过程中保留 $\sqrt{20}$ 这类根式的精确值，最后再取近似。</p>
+    <p data-lang="en">For "show that" a right angle exists, write both gradients and the product $m_1 \times m_2 = -1$ as the final line; a sketch alone, or a GDC graph that looks square, is not a reason.</p>
+    <p data-lang="zh">遇到"证明（<code>show that</code>）存在直角"时，写出两个斜率，并以 $m_1 \times m_2 = -1$ 作为最后一行；只有草图，或 GDC 图像"看起来是直角"都不算理由。</p>
+    <p data-lang="en">For a perpendicular gradient, flip and change sign in one step ($\tfrac{2}{5} \to -\tfrac{5}{2}$) and check that the product is $-1$. Keep surds such as $\sqrt{20}$ exact while working and round at the end.</p>
+    <p data-lang="zh">求垂直斜率时一步完成"取倒数并变号"（$\tfrac{2}{5} \to -\tfrac{5}{2}$），并检验乘积是否为 $-1$。计算过程中保留 $\sqrt{20}$ 这类根式的精确值，最后再取近似。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the gradient of any line parallel to $3x - 6y + 1 = 0$.</span><span data-lang="zh">写出与 $3x - 6y + 1 = 0$ 平行的任一直线的斜率。</span></summary>
+      <div class="sg-a"><p data-lang="en">Rearrange: $6y = 3x + 1$, so $y = \tfrac{1}{2}x + \tfrac{1}{6}$ and the gradient is $\tfrac{1}{2}$. Parallel lines have equal gradients, so every parallel line has gradient $\tfrac{1}{2}$.</p><p data-lang="zh">变形：$6y = 3x + 1$，所以 $y = \tfrac{1}{2}x + \tfrac{1}{6}$，斜率为 $\tfrac{1}{2}$。平行线斜率相等，所以每条平行线的斜率都是 $\tfrac{1}{2}$。</p></div>
+    </details>
     <details class="sg-q">
       <summary><span data-lang="en">State the gradient of any line perpendicular to $2x + 5y - 7 = 0$.</span><span data-lang="zh">写出与 $2x + 5y - 7 = 0$ 垂直的任一直线的斜率。</span></summary>
       <div class="sg-a"><p data-lang="en">The given line has $y = -\tfrac{2}{5}x + \tfrac{7}{5}$, gradient $-\tfrac{2}{5}$. The perpendicular gradient is $\tfrac{5}{2}$, since $-\tfrac{2}{5} \times \tfrac{5}{2} = -1$.</p><p data-lang="zh">已知直线为 $y = -\tfrac{2}{5}x + \tfrac{7}{5}$，斜率 $-\tfrac{2}{5}$。垂直斜率为 $\tfrac{5}{2}$，因为 $-\tfrac{2}{5} \times \tfrac{5}{2} = -1$。</p></div>
@@ -790,6 +883,10 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <details class="sg-q">
       <summary><span data-lang="en">Show that $y = 4x + 1$ and $x + 4y = 8$ are perpendicular, and find their point of intersection.</span><span data-lang="zh">证明 $y = 4x + 1$ 与 $x + 4y = 8$ 互相垂直，并求交点。</span></summary>
       <div class="sg-a"><p data-lang="en">The second line is $y = -\tfrac{1}{4}x + 2$, gradient $-\tfrac{1}{4}$, and $4 \times \left(-\tfrac{1}{4}\right) = -1$, so they are perpendicular. Substitute: $x + 4(4x + 1) = 8$, so $17x = 4$, $x = \tfrac{4}{17}$ and $y = \tfrac{16}{17} + 1 = \tfrac{33}{17}$. Check: $\tfrac{4}{17} + \tfrac{132}{17} = \tfrac{136}{17} = 8$. The point is $\left(\tfrac{4}{17}, \tfrac{33}{17}\right) \approx (0.235, 1.94)$.</p><p data-lang="zh">第二条直线为 $y = -\tfrac{1}{4}x + 2$，斜率 $-\tfrac{1}{4}$，且 $4 \times \left(-\tfrac{1}{4}\right) = -1$，所以互相垂直。代入：$x + 4(4x + 1) = 8$，所以 $17x = 4$，$x = \tfrac{4}{17}$，$y = \tfrac{16}{17} + 1 = \tfrac{33}{17}$。检验：$\tfrac{4}{17} + \tfrac{132}{17} = \tfrac{136}{17} = 8$。交点为 $\left(\tfrac{4}{17}, \tfrac{33}{17}\right) \approx (0.235, 1.94)$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Triangle $PQR$ has vertices $P(0, 0)$, $Q(6, 2)$ and $R(2, 5)$. Deduce whether it has a right angle.</span><span data-lang="zh">三角形 $PQR$ 的顶点为 $P(0, 0)$、$Q(6, 2)$、$R(2, 5)$。推断它是否有直角。</span></summary>
+      <div class="sg-a"><p data-lang="en">Gradients: $m_{PQ} = \tfrac{2}{6} = \tfrac{1}{3}$, $m_{QR} = \tfrac{5 - 2}{2 - 6} = -\tfrac{3}{4}$, $m_{PR} = \tfrac{5}{2}$. No side is vertical or horizontal, so test each pair of gradients.</p><p data-lang="zh">斜率：$m_{PQ} = \tfrac{2}{6} = \tfrac{1}{3}$，$m_{QR} = \tfrac{5 - 2}{2 - 6} = -\tfrac{3}{4}$，$m_{PR} = \tfrac{5}{2}$。没有竖直或水平的边，所以检验每一对斜率。</p><p data-lang="en">The products are $-\tfrac{1}{4}$, $\tfrac{5}{6}$ and $-\tfrac{15}{8}$. None equals $-1$, so no two sides are perpendicular and the triangle has no right angle. Check with lengths: $PQ^{2} = 40$, $QR^{2} = 25$, $PR^{2} = 29$, and $25 + 29 \neq 40$.</p><p data-lang="zh">三个乘积为 $-\tfrac{1}{4}$、$\tfrac{5}{6}$、$-\tfrac{15}{8}$，都不等于 $-1$，所以没有两条边互相垂直，三角形没有直角。用边长检验：$PQ^{2} = 40$，$QR^{2} = 25$，$PR^{2} = 29$，且 $25 + 29 \neq 40$。</p></div>
     </details>
   </div>
 </section>
@@ -848,13 +945,25 @@ body.lang-zh       [data-lang="en"] { display: none; }
   </div>
 
   <h3><span data-lang="en">Deriving the equation from $PA = PB$</span><span data-lang="zh">由 $PA = PB$ 推导方程</span></h3>
-  <p data-lang="en">For $P(x, y)$, $A(x_1, y_1)$ and $B(x_2, y_2)$, square both distances so the roots disappear:</p>
-  <p data-lang="zh">对 $P(x, y)$、$A(x_1, y_1)$、$B(x_2, y_2)$，把两段距离都平方以去掉根号：</p>
-  $$ (x - x_1)^{2} + (y - y_1)^{2} \;=\; (x - x_2)^{2} + (y - y_2)^{2}. $$
-  <p data-lang="en">Expanding, $x^{2}$ and $y^{2}$ appear on both sides and cancel, leaving an equation of the form $ax + by + d = 0$. That is the algebraic reason the set of equidistant points is a straight line. Worked Example C1.3 does this with numbers and gets the same line as the midpoint method.</p>
-  <p data-lang="zh">展开后两边都有 $x^{2}$ 与 $y^{2}$，相互抵消，剩下形如 $ax + by + d = 0$ 的方程。这就是"等距点的集合是一条直线"的代数原因。C1.3 例题用具体数字推导，得到与中点法相同的直线。</p>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: the bisector as the set of equidistant points</span><span data-lang="zh">推导：垂直平分线是等距点的集合</span></div>
+    <p data-lang="en">For $P(x, y)$, $A(x_1, y_1)$ and $B(x_2, y_2)$, square both distances so the roots disappear:</p>
+    <p data-lang="zh">对 $P(x, y)$、$A(x_1, y_1)$、$B(x_2, y_2)$，把两段距离都平方以去掉根号：</p>
+    $$ (x - x_1)^{2} + (y - y_1)^{2} \;=\; (x - x_2)^{2} + (y - y_2)^{2}. $$
+    <p data-lang="en">Expanding, $x^{2}$ and $y^{2}$ appear on both sides and cancel, leaving an equation of the form $ax + by + d = 0$. That is the algebraic reason the set of equidistant points is a straight line.</p>
+    <p data-lang="zh">展开后两边都有 $x^{2}$ 与 $y^{2}$，相互抵消，剩下形如 $ax + by + d = 0$ 的方程。这就是"等距点的集合是一条直线"的代数原因。</p>
+    <p data-lang="en">Collecting the remaining terms gives the line explicitly:</p>
+    <p data-lang="zh">整理剩下的各项，得到这条直线的具体方程：</p>
+    $$ 2(x_2 - x_1)\,x \;+\; 2(y_2 - y_1)\,y \;=\; x_2^{2} + y_2^{2} - x_1^{2} - y_1^{2}. $$
+    <p data-lang="en">It is perpendicular to $AB$. When $AB$ is neither horizontal nor vertical, its gradient is $-\dfrac{x_2 - x_1}{y_2 - y_1}$, the negative reciprocal of $m_{AB} = \dfrac{y_2 - y_1}{x_2 - x_1}$.</p>
+    <p data-lang="zh">它与 $AB$ 垂直。当 $AB$ 既不水平也不竖直时，它的斜率为 $-\dfrac{x_2 - x_1}{y_2 - y_1}$，是 $m_{AB} = \dfrac{y_2 - y_1}{x_2 - x_1}$ 的负倒数。</p>
+    <p data-lang="en">It passes through the midpoint. Substituting $\left(\dfrac{x_1 + x_2}{2}, \dfrac{y_1 + y_2}{2}\right)$ makes the left side $(x_2^{2} - x_1^{2}) + (y_2^{2} - y_1^{2})$, which is the right side.</p>
+    <p data-lang="zh">它经过中点。代入 $\left(\dfrac{x_1 + x_2}{2}, \dfrac{y_1 + y_2}{2}\right)$，左边成为 $(x_2^{2} - x_1^{2}) + (y_2^{2} - y_1^{2})$，正好等于右边。</p>
+    <p data-lang="en">So the equidistant set and the line through the midpoint perpendicular to $AB$ are the same line. Worked Example C1.3 does this with numbers and gets the same line as the midpoint method.</p>
+    <p data-lang="zh">所以等距点的集合与"过中点且垂直于 $AB$ 的直线"是同一条直线。C1.3 例题用具体数字推导，得到与中点法相同的直线。</p>
+  </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.3: one perpendicular bisector, two methods</span><span data-lang="zh">C1.3 例题：一条垂直平分线，两种方法</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.3: one perpendicular bisector, two methods [By hand]</span><span data-lang="zh">C1.3 例题：一条垂直平分线，两种方法［手算］</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Find the perpendicular bisector of $A(1, 1)$ and $C(8, 8)$ (a) by the midpoint method, (b) from $PA = PC$. (c) Verify that $(5, 4)$ is equidistant from $A$ and $C$.</span><span data-lang="zh">求 $A(1, 1)$ 与 $C(8, 8)$ 的垂直平分线：(a) 用中点法；(b) 由 $PA = PC$ 推导。(c) 验证 $(5, 4)$ 到 $A$、$C$ 等距。</span></p>
   </div>
@@ -874,7 +983,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.3b: the point equidistant from three points</span><span data-lang="zh">C1.3b 例题：到三点等距的点</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.3b: the point equidistant from three points [By hand · GDC check]</span><span data-lang="zh">C1.3b 例题：到三点等距的点［手算 · GDC 验算］</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Three towns are at $A(1, 1)$, $B(11, 1)$ and $C(8, 8)$ (units: km). (a) Find the perpendicular bisector of $BC$ in the form $ax + by + d = 0$. (b) Find the point equidistant from all three towns and its distance from each.</span><span data-lang="zh">三个城镇位于 $A(1, 1)$、$B(11, 1)$、$C(8, 8)$（单位：km）。(a) 求 $BC$ 的垂直平分线，写成 $ax + by + d = 0$。(b) 求到三镇等距的点，以及它到各镇的距离。</span></p>
   </div>
@@ -884,9 +993,13 @@ body.lang-zh       [data-lang="en"] { display: none; }
     $$ y - 4.5 \;=\; \tfrac{3}{7}(x - 9.5) \;\overset{\times 14}{\Longrightarrow}\; 14y - 63 \;=\; 6x - 57 \;\Longrightarrow\; 3x - 7y + 3 \;=\; 0. $$
     <p data-lang="en"><strong>(b)</strong> A point equidistant from $A$, $B$ and $C$ lies on the bisector of $AC$ (from C1.3: $x + y = 9$) and on the bisector of $BC$. Solve $y = 9 - x$ with $3x - 7y + 3 = 0$: $3x - 63 + 7x + 3 = 0$, so $10x = 60$, $x = 6$ and $y = 3$. The point is $(6, 3)$.</p>
     <p data-lang="zh"><strong>(b)</strong> 到 $A$、$B$、$C$ 等距的点既在 $AC$ 的垂直平分线上（由 C1.3：$x + y = 9$），又在 $BC$ 的垂直平分线上。把 $y = 9 - x$ 代入 $3x - 7y + 3 = 0$：$3x - 63 + 7x + 3 = 0$，所以 $10x = 60$，$x = 6$，$y = 3$。该点为 $(6, 3)$。</p>
-    $$ \text{to } A: \sqrt{5^{2} + 2^{2}} = \sqrt{29}, \quad \text{to } B: \sqrt{(-5)^{2} + 2^{2}} = \sqrt{29}, \quad \text{to } C: \sqrt{2^{2} + 5^{2}} = \sqrt{29} \;\approx\; 5.39 \text{ km}. $$
-    <p data-lang="en"><strong>Check with the third bisector.</strong> $AB$ is horizontal with midpoint $(6, 1)$, so its bisector is $x = 6$, which also passes through $(6, 3)$: the three bisectors meet at one point. <strong>With technology:</strong> the GDC simultaneous-equation solver with $x + y = 9$ and $3x - 7y = -3$ returns $x = 6$, $y = 3$.</p>
-    <p data-lang="zh"><strong>用第三条垂直平分线检验。</strong>$AB$ 水平，中点 $(6, 1)$，所以其垂直平分线为 $x = 6$，也经过 $(6, 3)$：三条垂直平分线交于一点。<strong>使用技术工具：</strong>在 GDC 联立方程求解器中输入 $x + y = 9$ 与 $3x - 7y = -3$，得 $x = 6$、$y = 3$。</p>
+    <p data-lang="en">Write $d_A$, $d_B$ and $d_C$ for the distances, in km, from $(6, 3)$ to the three towns:</p>
+    <p data-lang="zh">用 $d_A$、$d_B$、$d_C$ 表示 $(6, 3)$ 到三个城镇的距离（单位：km）：</p>
+    $$ d_A = \sqrt{5^{2} + 2^{2}} = \sqrt{29}, \quad d_B = \sqrt{(-5)^{2} + 2^{2}} = \sqrt{29}, \quad d_C = \sqrt{2^{2} + 5^{2}} = \sqrt{29} \;\approx\; 5.39. $$
+    <p data-lang="en"><strong>Check with the third bisector.</strong> $AB$ is horizontal with midpoint $(6, 1)$, so its bisector is $x = 6$, which also passes through $(6, 3)$: the three bisectors meet at one point.</p>
+    <p data-lang="zh"><strong>用第三条垂直平分线检验。</strong>$AB$ 水平，中点 $(6, 1)$，所以其垂直平分线为 $x = 6$，也经过 $(6, 3)$：三条垂直平分线交于一点。</p>
+    <p data-lang="en"><strong>With technology (GDC check):</strong> in the simultaneous-equation solver (TI-84 Plus CE: PlySmlt2 app; Casio fx-CG50: EQUA, SIMUL), enter $x + y = 9$ and $3x - 7y = -3$; it returns $x = 6$, $y = 3$.</p>
+    <p data-lang="zh"><strong>使用技术工具（GDC 验算）：</strong>在联立方程求解器中（TI-84 Plus CE：PlySmlt2 应用；Casio fx-CG50：EQUA、SIMUL）输入 $x + y = 9$ 与 $3x - 7y = -3$，得 $x = 6$、$y = 3$。</p>
     <p data-lang="en"><strong>Why this works.</strong> Being on the bisector of $AC$ gives $PA = PC$, and being on the bisector of $BC$ gives $PB = PC$, so $PA = PB = PC$. This point, $(6, 3)$, becomes a Voronoi vertex in the next section.</p>
     <p data-lang="zh"><strong>原理。</strong>在 $AC$ 的垂直平分线上得 $PA = PC$，在 $BC$ 的垂直平分线上得 $PB = PC$，所以 $PA = PB = PC$。这个点 $(6, 3)$ 在下一节会成为 Voronoi 顶点。</p>
   </div>
@@ -899,12 +1012,22 @@ body.lang-zh       [data-lang="en"] { display: none; }
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Write the three ingredients as separate lines (midpoint, gradient of the segment, perpendicular gradient) before the equation, so each step can be followed. When two bisectors must be intersected, solve with the GDC and still state the two equations you entered. If a question says "show that the point is equidistant", compute all the distances (or squared distances) and state that they are equal.</p>
-    <p data-lang="zh">在写方程之前，把三个要素分行写出（中点、线段斜率、垂直斜率），让每一步都能被看清。需要求两条垂直平分线的交点时，用 GDC 求解，同时写出输入的两个方程。若题目要求"证明该点等距"，就算出所有距离（或距离的平方），并明确写出它们相等。</p>
+    <p data-lang="en">Write the three ingredients as separate lines (midpoint, gradient of the segment, perpendicular gradient) before the equation, so each step can be followed.</p>
+    <p data-lang="zh">在写方程之前，把三个要素分行写出（中点、线段斜率、垂直斜率），让每一步都能被看清。</p>
+    <p data-lang="en">When two bisectors must be intersected, solve with the GDC and still state the two equations you entered. If a question says "show that the point is equidistant", compute all the distances (or squared distances) and state that they are equal.</p>
+    <p data-lang="zh">需要求两条垂直平分线的交点时，用 GDC 求解，同时写出输入的两个方程。若题目要求"证明该点等距"，就算出所有距离（或距离的平方），并明确写出它们相等。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">Define the perpendicular bisector of a line segment $AB$.</span><span data-lang="zh">给出线段 $AB$ 的垂直平分线的定义。</span></summary>
+      <div class="sg-a"><p data-lang="en">It is the line that passes through the midpoint of $AB$ and is perpendicular to $AB$.</p><p data-lang="zh">它是经过 $AB$ 的中点、且与 $AB$ 垂直的直线。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why every point on the perpendicular bisector of $AB$ is equidistant from $A$ and $B$, and why every point equidistant from $A$ and $B$ lies on it.</span><span data-lang="zh">解释为何 $AB$ 的垂直平分线上的每一点到 $A$、$B$ 等距，以及为何到 $A$、$B$ 等距的每一点都在其上。</span></summary>
+      <div class="sg-a"><p data-lang="en">Let $M$ be the midpoint of $AB$. For $P$ on the bisector, triangles $PMA$ and $PMB$ share the side $PM$, have $MA = MB$ and a right angle at $M$, so they are congruent and $PA = PB$.</p><p data-lang="zh">设 $M$ 为 $AB$ 的中点。对垂直平分线上的点 $P$，三角形 $PMA$ 与 $PMB$ 有公共边 $PM$，$MA = MB$，且 $M$ 处为直角，所以两者全等，$PA = PB$。</p><p data-lang="en">Conversely, if $PA = PB$ and $P$ is not $M$, triangle $PAB$ is isosceles, so the line from $P$ to the midpoint $M$ of its base is perpendicular to $AB$. That line is the bisector, so $P$ lies on it (and $M$ itself is on it too).</p><p data-lang="zh">反过来，若 $PA = PB$ 且 $P$ 不是 $M$，则三角形 $PAB$ 是等腰三角形，从 $P$ 到底边中点 $M$ 的连线垂直于 $AB$。这条连线就是垂直平分线，所以 $P$ 在其上（$M$ 本身也在其上）。</p></div>
+    </details>
     <details class="sg-q">
       <summary><span data-lang="en">Find the perpendicular bisector of $(2, 5)$ and $(6, 1)$, and check one point on it.</span><span data-lang="zh">求 $(2, 5)$ 与 $(6, 1)$ 的垂直平分线，并检验其上一点。</span></summary>
       <div class="sg-a"><p data-lang="en">Midpoint $(4, 3)$; gradient $\tfrac{1 - 5}{6 - 2} = -1$, so the perpendicular gradient is $1$: $y - 3 = x - 4$, that is $y = x - 1$. Check $(0, -1)$: distance squared to $(2, 5)$ is $4 + 36 = 40$, to $(6, 1)$ is $36 + 4 = 40$. Equal.</p><p data-lang="zh">中点 $(4, 3)$；斜率 $\tfrac{1 - 5}{6 - 2} = -1$，所以垂直斜率为 $1$：$y - 3 = x - 4$，即 $y = x - 1$。检验 $(0, -1)$：到 $(2, 5)$ 的距离平方为 $4 + 36 = 40$，到 $(6, 1)$ 为 $36 + 4 = 40$。相等。</p></div>
@@ -961,8 +1084,27 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <li><strong>顶点（<code>vertex</code>）：</strong>三条（或更多）边的交汇点。它到三个（或更多）站点等距，所以是这些站点的垂直平分线的交点。</li>
     </ul>
   </div>
-  <p data-lang="en"><strong>Why edges are bisector pieces.</strong> A point moves from the cell of $A$ into the cell of $B$ exactly where it stops being closer to $A$ and starts being closer to $B$, that is where $PA = PB$. By Topic C1.3 that set is the perpendicular bisector of $AB$. Only part of the bisector is an edge: beyond the edge's end, some third site is closer than both $A$ and $B$.</p>
-  <p data-lang="zh"><strong>为何边是垂直平分线的一部分。</strong>一个点从 $A$ 的单元进入 $B$ 的单元，恰好发生在它不再离 $A$ 更近、开始离 $B$ 更近的地方，即 $PA = PB$ 处。由 C1.3，这个集合就是 $AB$ 的垂直平分线。只有其中一部分是边：越过边的端点后，会有第三个站点比 $A$、$B$ 都更近。</p>
+  <p data-lang="en"><strong>Why edges are bisector pieces.</strong> A point moves from the cell of $A$ into the cell of $B$ exactly where it stops being closer to $A$ and starts being closer to $B$, that is where $PA = PB$. By Topic C1.3 that set is the perpendicular bisector of $AB$.</p>
+  <p data-lang="zh"><strong>为何边是垂直平分线的一部分。</strong>一个点从 $A$ 的单元进入 $B$ 的单元，恰好发生在它不再离 $A$ 更近、开始离 $B$ 更近的地方，即 $PA = PB$ 处。由 C1.3，这个集合就是 $AB$ 的垂直平分线。</p>
+  <p data-lang="en">Only part of the bisector is an edge: beyond the edge's end, some third site is closer than both $A$ and $B$.</p>
+  <p data-lang="zh">只有其中一部分是边：越过边的端点后，会有第三个站点比 $A$、$B$ 都更近。</p>
+
+  <h3><span data-lang="en">Where the diagrams come from</span><span data-lang="zh">Voronoi 图的由来</span></h3>
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: Dirichlet, Voronoi and a cholera map</span><span data-lang="zh">历史：狄利克雷、沃罗诺伊与一张霍乱地图</span></div>
+    <p data-lang="en">Splitting space into the regions nearest to given points is older than its name. Peter Gustav Lejeune Dirichlet used such regions in 1850 in his work on quadratic forms, which is why they are also called Dirichlet tessellations.</p>
+    <p data-lang="zh">把空间划分为"离哪个给定点最近"的区域，这个想法比它的名字更早。狄利克雷（Peter Gustav Lejeune Dirichlet）在 1850 年研究二次型（<code>quadratic forms</code>）时就用到了这种区域，所以它们也称为狄利克雷镶嵌（<code>Dirichlet tessellation</code>）。</p>
+    <p data-lang="en">Georgy Voronoi studied the general case, in any number of dimensions, in 1908, and the diagrams now carry his name.</p>
+    <p data-lang="zh">沃罗诺伊（Georgy Voronoi）在 1908 年研究了任意维数的一般情形，这种图如今以他的名字命名。</p>
+    <p data-lang="en">In 1854 John Snow mapped the cholera deaths around a water pump in Broad Street, London, and argued that the outbreak came from that pump's water.</p>
+    <p data-lang="zh">1854 年，斯诺（John Snow）把伦敦宽街（<code>Broad Street</code>）一台水泵周围的霍乱死亡病例画在地图上，并论证这次疫情来自这台水泵的水。</p>
+    <p data-lang="en">Later writers have read his map as an early Voronoi-style diagram, noting that most of the deaths were among people living closer to that pump than to any other, although Snow himself drew a boundary of equal walking distance to the pump on a later (1855) version of the map.</p>
+    <p data-lang="zh">后人把他的地图解读为早期的 Voronoi 式图，并指出大多数死者住在离这台水泵比离其他水泵都更近的地方，尽管斯诺本人在地图的后来版本（1855 年）上画出了到这台水泵步行距离相等的边界。</p>
+    <p data-lang="en">The Voronoi reading is theirs: Snow wrote decades before Voronoi, and did not describe his map in these terms.</p>
+    <p data-lang="zh">Voronoi 式的解读来自后人：斯诺的工作比沃罗诺伊早几十年，他本人并没有用这种方式描述自己的地图。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Voronoi_diagram" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Voronoi diagram</span><span data-lang="zh">维基百科：Voronoi diagram（Voronoi 图）</span></a></p>
+    <p><a href="https://en.wikipedia.org/wiki/1854_Broad_Street_cholera_outbreak" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: 1854 Broad Street cholera outbreak</span><span data-lang="zh">维基百科：1854 Broad Street cholera outbreak（1854 年宽街霍乱疫情）</span></a></p>
+  </div>
 
   <h3><span data-lang="en">Constructing the diagram</span><span data-lang="zh">作图步骤</span></h3>
   <ol class="sg-steps" data-lang="en">
@@ -978,7 +1120,21 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <li>每条边在区域边界（或另一个顶点）处截止，然后用站点名称标出各单元。</li>
   </ol>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.4: the Voronoi diagram of three towns</span><span data-lang="zh">C1.4 例题：三个城镇的 Voronoi 图</span></summary>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: why a vertex is equidistant from three sites</span><span data-lang="zh">第一性原理：为何顶点到三个站点等距</span></div>
+    <p data-lang="en">Let $V$ be the point where the edges between the cells of $A$, $B$ and $C$ meet. $V$ is on the $AB$ edge, so $VA = VB$, and on the $BC$ edge, so $VB = VC$.</p>
+    <p data-lang="zh">设 $V$ 是 $A$、$B$、$C$ 三个单元之间的边的交汇点。$V$ 在 $AB$ 边上，所以 $VA = VB$；又在 $BC$ 边上，所以 $VB = VC$。</p>
+    <p data-lang="en">Then $VA = VC$ too, so $V$ also lies on the perpendicular bisector of $AC$. This is why the three bisectors of three sites meet at one point. (If the three sites lie on one straight line, the bisectors are parallel and there is no vertex.)</p>
+    <p data-lang="zh">于是 $VA = VC$，所以 $V$ 也在 $AC$ 的垂直平分线上。这就是三个站点的三条垂直平分线交于一点的原因。（若三个站点共线，垂直平分线互相平行，没有顶点。）</p>
+    <p data-lang="en">So $V$ is the centre of the circle through $A$, $B$ and $C$, with radius $VA$; geometry calls this point the circumcentre of triangle $ABC$.</p>
+    <p data-lang="zh">所以 $V$ 是经过 $A$、$B$、$C$ 的圆的圆心，半径为 $VA$；几何中称这个点为三角形 $ABC$ 的外心（<code>circumcentre</code>）。</p>
+    <p data-lang="en">No other site can lie inside that circle. If a site $D$ had $VD &lt; VA$, then $A$, $B$ and $C$ would not be the nearest sites to $V$, so $V$ could not be where their cells meet.</p>
+    <p data-lang="zh">圆内不可能有其他站点。若某站点 $D$ 满足 $VD &lt; VA$，那么 $A$、$B$、$C$ 就不是离 $V$ 最近的站点，$V$ 也就不可能是它们的单元的交汇点。</p>
+    <p data-lang="en">This gives the test for a vertex: equal distances to its three sites, and a larger distance to every other site.</p>
+    <p data-lang="zh">由此得到判断顶点的方法：到它的三个站点距离相等，到其他每个站点的距离都更大。</p>
+  </div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.4: the Voronoi diagram of three towns [By hand]</span><span data-lang="zh">C1.4 例题：三个城镇的 Voronoi 图［手算］</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">The towns $A(1, 1)$, $B(11, 1)$ and $C(8, 8)$ lie in the district $0 \le x \le 12$, $0 \le y \le 10$ (units: km). Find the vertex and the equation and endpoints of each edge of the Voronoi diagram.</span><span data-lang="zh">城镇 $A(1, 1)$、$B(11, 1)$、$C(8, 8)$ 位于区域 $0 \le x \le 12$、$0 \le y \le 10$（单位：km）。求 Voronoi 图的顶点，以及每条边的方程与端点。</span></p>
   </div>
@@ -1018,14 +1174,11 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <line class="grid" x1="154.0" y1="105.1" x2="154.0" y2="326.0"/>
       <line class="grid" x1="184.0" y1="26.0" x2="184.0" y2="326.0"/>
       <line class="grid" x1="214.0" y1="26.0" x2="214.0" y2="326.0"/>
-      <line class="grid" x1="244.0" y1="26.0" x2="244.0" y2="147.1"/>
-      <line class="grid" x1="244.0" y1="165.1" x2="244.0" y2="301.6"/>
+      <line class="grid" x1="244.0" y1="26.0" x2="244.0" y2="301.6"/>
       <line class="grid" x1="244.0" y1="319.6" x2="244.0" y2="326.0"/>
-      <line class="grid" x1="274.0" y1="26.0" x2="274.0" y2="147.1"/>
-      <line class="grid" x1="274.0" y1="165.1" x2="274.0" y2="326.0"/>
+      <line class="grid" x1="274.0" y1="26.0" x2="274.0" y2="326.0"/>
       <line class="grid" x1="304.0" y1="26.0" x2="304.0" y2="43.6"/>
-      <line class="grid" x1="304.0" y1="61.6" x2="304.0" y2="147.1"/>
-      <line class="grid" x1="304.0" y1="165.1" x2="304.0" y2="326.0"/>
+      <line class="grid" x1="304.0" y1="61.6" x2="304.0" y2="326.0"/>
       <line class="grid" x1="334.0" y1="26.0" x2="334.0" y2="43.6"/>
       <line class="grid" x1="334.0" y1="61.6" x2="334.0" y2="241.6"/>
       <line class="grid" x1="334.0" y1="259.6" x2="334.0" y2="326.0"/>
@@ -1080,8 +1233,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <text class="mut" data-lang="zh" x="28.0" y="90.5" text-anchor="end">8</text>
       <text class="mut" data-lang="en" x="28.0" y="30.5" text-anchor="end">10</text>
       <text class="mut" data-lang="zh" x="28.0" y="30.5" text-anchor="end">10</text>
-      <text class="lbl" data-lang="en" x="71.5" y="312.5">A</text>
-      <text class="lbl" data-lang="zh" x="71.5" y="312.5">A</text>
+      <text class="lbl" data-lang="en" x="44.0" y="290.5">A</text>
+      <text class="lbl" data-lang="zh" x="44.0" y="290.5">A</text>
       <text class="lbl" data-lang="en" x="343.0" y="312.5">B</text>
       <text class="lbl" data-lang="zh" x="343.0" y="312.5">B</text>
       <text class="lbl" data-lang="en" x="281.5" y="105.5">C</text>
@@ -1098,13 +1251,13 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <text class="mut c1t" data-lang="zh" x="221.5" y="314.0">x = 6</text>
       <text class="mut c1t" data-lang="en" x="103.0" y="99.5">x + y = 9</text>
       <text class="mut c1t" data-lang="zh" x="103.0" y="99.5">x + y = 9</text>
-      <text class="mut c1t" data-lang="en" x="232.0" y="159.5">3x − 7y + 3 = 0</text>
-      <text class="mut c1t" data-lang="zh" x="232.0" y="159.5">3x − 7y + 3 = 0</text>
+      <text class="mut c1t" data-lang="en" x="282.0" y="224.0">3x − 7y + 3 = 0</text>
+      <text class="mut c1t" data-lang="zh" x="282.0" y="224.0">3x − 7y + 3 = 0</text>
     </svg>
     <figcaption><span data-lang="en">Figure 1. The Voronoi diagram of $A(1, 1)$, $B(11, 1)$ and $C(8, 8)$, drawn to scale on a $1$ km grid ($0 \le x \le 12$, $0 \le y \le 10$). Solid lines are the edges; dashed lines are the discarded halves of the same three perpendicular bisectors. All three bisectors pass through the vertex $V(6, 3)$, which is $\sqrt{29} \approx 5.39$ km from each site. Read off which cell a point lies in to name its nearest town.</span><span data-lang="zh">图 1. $A(1, 1)$、$B(11, 1)$、$C(8, 8)$ 的 Voronoi 图，按比例画在 $1$ km 网格上（$0 \le x \le 12$，$0 \le y \le 10$）。实线是边；虚线是同样三条垂直平分线被擦去的一半。三条垂直平分线都经过顶点 $V(6, 3)$，它到每个站点的距离都是 $\sqrt{29} \approx 5.39$ km。看一个点落在哪个单元，就能说出离它最近的城镇。</span></figcaption>
   </figure>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.4b: three sites at a right angle</span><span data-lang="zh">C1.4b 例题：构成直角的三个站点</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.4b: three sites at a right angle [By hand]</span><span data-lang="zh">C1.4b 例题：构成直角的三个站点［手算］</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Sites $P(0, 0)$, $Q(6, 0)$ and $R(0, 4)$. Find the vertex of the Voronoi diagram, the three edge equations, and verify that the vertex is equidistant from the sites.</span><span data-lang="zh">站点 $P(0, 0)$、$Q(6, 0)$、$R(0, 4)$。求 Voronoi 图的顶点、三条边的方程，并验证顶点到各站点等距。</span></p>
   </div>
@@ -1122,8 +1275,10 @@ body.lang-zh       [data-lang="en"] { display: none; }
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">When you complete a diagram on a printed grid, use a ruler and check each edge two ways: it is perpendicular to the segment joining its two sites, and it passes through that segment's midpoint. To justify that a point is a vertex, give the three equal distances and one sentence saying every other site is farther away. For a missing edge, name its two sites first ("this edge separates the cells of $B$ and $C$"), then find their bisector.</p>
-    <p data-lang="zh">在印好的网格上补全 Voronoi 图时，用直尺，并从两方面检查每条边：它与连接其两个站点的线段垂直，并且经过该线段的中点。要说明某点是顶点，写出三个相等的距离，并用一句话说明其他站点都更远。求缺失的边时，先说出它的两个站点（"这条边分隔 $B$ 与 $C$ 的单元"），再求它们的垂直平分线。</p>
+    <p data-lang="en">When you complete a diagram on a printed grid, use a ruler and check each edge two ways: it is perpendicular to the segment joining its two sites, and it passes through that segment's midpoint.</p>
+    <p data-lang="zh">在印好的网格上补全 Voronoi 图时，用直尺，并从两方面检查每条边：它与连接其两个站点的线段垂直，并且经过该线段的中点。</p>
+    <p data-lang="en">To justify that a point is a vertex, give the three equal distances and one sentence saying every other site is farther away. For a missing edge, name its two sites first ("this edge separates the cells of $B$ and $C$"), then find their bisector.</p>
+    <p data-lang="zh">要说明某点是顶点，写出三个相等的距离，并用一句话说明其他站点都更远。求缺失的边时，先说出它的两个站点（"这条边分隔 $B$ 与 $C$ 的单元"），再求它们的垂直平分线。</p>
   </div>
 
   <div class="sg-check">
@@ -1133,12 +1288,20 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <div class="sg-a"><p data-lang="en">The cell of a site is the set of all points in the region that are closer to that site than to any other site.</p><p data-lang="zh">一个站点的单元是区域中离该站点比离其他任何站点都更近的所有点的集合。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">Explain why a Voronoi edge between the cells of $A$ and $B$ lies on the perpendicular bisector of $AB$, but is usually only part of it.</span><span data-lang="zh">解释为何 $A$、$B$ 两单元之间的 Voronoi 边在 $AB$ 的垂直平分线上，但通常只是其中一部分。</span></summary>
+      <summary><span data-lang="en">Define the sites, the edges and the vertices of a Voronoi diagram.</span><span data-lang="zh">给出 Voronoi 图的站点、边与顶点的定义。</span></summary>
+      <div class="sg-a"><p data-lang="en">The sites are the given points. An edge is a boundary between two neighbouring cells: its points are equidistant from those two sites and no closer to any other site. A vertex is a point where three or more edges meet: it is equidistant from three or more sites.</p><p data-lang="zh">站点是给定的点。边是两个相邻单元的分界：其上的点到这两个站点等距，且不比它们更靠近其他站点。顶点是三条或更多条边的交汇点：它到三个或更多站点等距。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why a Voronoi edge between the cells of $A$ and $B$ lies on the perpendicular bisector of $AB$, but in general is only part of it.</span><span data-lang="zh">解释为何 $A$、$B$ 两单元之间的 Voronoi 边在 $AB$ 的垂直平分线上，但一般只是其中一部分。</span></summary>
       <div class="sg-a"><p data-lang="en">Points on the edge are equidistant from $A$ and $B$, and the set of such points is the perpendicular bisector of $AB$. But on part of that bisector some other site is closer than $A$ and $B$, and there the points belong to that other site's cell, so the edge stops at a vertex or at the region boundary.</p><p data-lang="zh">边上的点到 $A$、$B$ 等距，而这样的点的集合就是 $AB$ 的垂直平分线。但在这条垂直平分线的某些部分，另有站点比 $A$、$B$ 更近，那里的点属于那个站点的单元，所以边在顶点或区域边界处截止。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">Sites are at $(0, 0)$, $(4, 0)$ and $(0, 6)$. Find the Voronoi vertex and its distance from each site.</span><span data-lang="zh">站点位于 $(0, 0)$、$(4, 0)$、$(0, 6)$。求 Voronoi 顶点及其到各站点的距离。</span></summary>
       <div class="sg-a"><p data-lang="en">Bisectors of the horizontal and vertical pairs: $x = 2$ and $y = 3$, so the vertex is $(2, 3)$ (the midpoint of the hypotenuse from $(4, 0)$ to $(0, 6)$). Distances: $\sqrt{2^{2} + 3^{2}} = \sqrt{13}$ to $(0, 0)$, $\sqrt{(-2)^{2} + 3^{2}} = \sqrt{13}$ to $(4, 0)$, $\sqrt{2^{2} + (-3)^{2}} = \sqrt{13}$ to $(0, 6)$, about $3.61$.</p><p data-lang="zh">水平一对与竖直一对的垂直平分线为 $x = 2$ 与 $y = 3$，所以顶点为 $(2, 3)$（从 $(4, 0)$ 到 $(0, 6)$ 的斜边的中点）。距离：到 $(0, 0)$ 为 $\sqrt{2^{2} + 3^{2}} = \sqrt{13}$，到 $(4, 0)$ 为 $\sqrt{(-2)^{2} + 3^{2}} = \sqrt{13}$，到 $(0, 6)$ 为 $\sqrt{2^{2} + (-3)^{2}} = \sqrt{13}$，约 $3.61$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Four sites are $P(0, 0)$, $Q(8, 0)$, $R(0, 6)$ and $S(8, 8)$ in the region $0 \le x \le 8$, $0 \le y \le 8$. Construct the Voronoi diagram, giving the equation and endpoints of each edge, and verify that each vertex is a genuine vertex.</span><span data-lang="zh">四个站点为 $P(0, 0)$、$Q(8, 0)$、$R(0, 6)$、$S(8, 8)$，区域为 $0 \le x \le 8$、$0 \le y \le 8$。作出 Voronoi 图，写出每条边的方程与端点，并验证每个顶点确实是顶点。</span></summary>
+      <div class="sg-a"><p data-lang="en"><strong>Vertex of $P$, $Q$, $R$.</strong> The bisectors $x = 4$ (of $PQ$) and $y = 3$ (of $PR$) meet at $V_1(4, 3)$. It is $5$ from $P$, $Q$ and $R$, and $\sqrt{41} \approx 6.40$ from $S$, so it is a genuine vertex.</p><p data-lang="zh"><strong>$P$、$Q$、$R$ 的顶点。</strong>垂直平分线 $x = 4$（$PQ$ 的）与 $y = 3$（$PR$ 的）交于 $V_1(4, 3)$。它到 $P$、$Q$、$R$ 都是 $5$，到 $S$ 为 $\sqrt{41} \approx 6.40$，所以确实是顶点。</p><p data-lang="en"><strong>Vertex of $Q$, $R$, $S$.</strong> The bisector of $QS$ is $y = 4$. For $RS$: midpoint $(4, 7)$, gradient $\tfrac{1}{4}$, perpendicular gradient $-4$, so $y = -4x + 23$. They meet at $V_2(4.75, 4)$.</p><p data-lang="zh"><strong>$Q$、$R$、$S$ 的顶点。</strong>$QS$ 的垂直平分线为 $y = 4$。$RS$：中点 $(4, 7)$，斜率 $\tfrac{1}{4}$，垂直斜率 $-4$，所以 $y = -4x + 23$。两线交于 $V_2(4.75, 4)$。</p><p data-lang="en">The squared distances from $V_2$ are $\tfrac{425}{16}$ to $Q$, $R$ and $S$ (distance $\approx 5.15$) and $\tfrac{617}{16}$ to $P$ (distance $\approx 6.21$). $P$ is farther, so $V_2$ is a genuine vertex.</p><p data-lang="zh">$V_2$ 的距离平方：到 $Q$、$R$、$S$ 都是 $\tfrac{425}{16}$（距离 $\approx 5.15$），到 $P$ 为 $\tfrac{617}{16}$（距离 $\approx 6.21$）。$P$ 更远，所以 $V_2$ 确实是顶点。</p><p data-lang="en"><strong>Edges.</strong> $PQ$: $x = 4$ from $(4, 3)$ to $(4, 0)$. $PR$: $y = 3$ from $(4, 3)$ to $(0, 3)$. $QR$: $4x - 3y = 7$ from $(4, 3)$ to $(4.75, 4)$. $QS$: $y = 4$ from $(4.75, 4)$ to $(8, 4)$. $RS$: $y = -4x + 23$ from $(4.75, 4)$ to $(3.75, 8)$.</p><p data-lang="zh"><strong>边。</strong>$PQ$：$x = 4$，从 $(4, 3)$ 到 $(4, 0)$。$PR$：$y = 3$，从 $(4, 3)$ 到 $(0, 3)$。$QR$：$4x - 3y = 7$，从 $(4, 3)$ 到 $(4.75, 4)$。$QS$：$y = 4$，从 $(4.75, 4)$ 到 $(8, 4)$。$RS$：$y = -4x + 23$，从 $(4.75, 4)$ 到 $(3.75, 8)$。</p><p data-lang="en">Check: the bisector of $QR$ (midpoint $(4, 3)$, perpendicular gradient $\tfrac{4}{3}$) passes through both vertices, since $4(4) - 3(3) = 7$ and $4(4.75) - 3(4) = 7$. The sites $P$ and $S$ share no edge.</p><p data-lang="zh">检验：$QR$ 的垂直平分线（中点 $(4, 3)$，垂直斜率 $\tfrac{4}{3}$）经过两个顶点，因为 $4(4) - 3(3) = 7$，$4(4.75) - 3(4) = 7$。站点 $P$ 与 $S$ 之间没有公共边。</p></div>
     </details>
   </div>
 </section>
@@ -1186,7 +1349,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <li>擦去现在位于新单元内的所有旧边；新边界与旧边的交点就是新的顶点。</li>
   </ol>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.5: adding a fourth town</span><span data-lang="zh">C1.5 例题：加入第四个城镇</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.5: adding a fourth town [By hand]</span><span data-lang="zh">C1.5 例题：加入第四个城镇［手算］</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">A new town $D(1, 7)$ is added to the diagram of Worked Example C1.4 ($A(1, 1)$, $B(11, 1)$, $C(8, 8)$, region $0 \le x \le 12$, $0 \le y \le 10$). Update the Voronoi diagram, giving the equations of the new edges and the new vertex.</span><span data-lang="zh">在 C1.4 例题的 Voronoi 图（$A(1, 1)$、$B(11, 1)$、$C(8, 8)$，区域 $0 \le x \le 12$、$0 \le y \le 10$）中加入新城镇 $D(1, 7)$。更新 Voronoi 图，写出新边的方程与新顶点。</span></p>
   </div>
@@ -1197,8 +1360,10 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>第 2 步：$A$ 与 $D$ 的垂直平分线。</strong>$AD$ 竖直，中点 $(1, 4)$，所以垂直平分线为 $y = 4$。在 $A$ 的单元内，它从边界点 $(0, 4)$ 延伸到边 $AC$（$x + y = 9$），交于 $x = 5$ 处：点 $(5, 4)$。</p>
     <p data-lang="en"><strong>Step 3. Cross into the cell of $C$.</strong> Bisector of $C$ and $D$: midpoint $(4.5, 7.5)$, $m_{CD} = \dfrac{8 - 7}{8 - 1} = \dfrac{1}{7}$, perpendicular gradient $-7$: $y - 7.5 = -7(x - 4.5)$, that is $7x + y = 39$. It passes through $(5, 4)$ (since $35 + 4 = 39$) and runs up to the top boundary $y = 10$ at $x = \tfrac{29}{7} \approx 4.14$.</p>
     <p data-lang="zh"><strong>第 3 步：进入 $C$ 的单元。</strong>$C$ 与 $D$ 的垂直平分线：中点 $(4.5, 7.5)$，$m_{CD} = \dfrac{8 - 7}{8 - 1} = \dfrac{1}{7}$，垂直斜率 $-7$：$y - 7.5 = -7(x - 4.5)$，即 $7x + y = 39$。它经过 $(5, 4)$（因为 $35 + 4 = 39$），向上延伸到上边界 $y = 10$，此时 $x = \tfrac{29}{7} \approx 4.14$。</p>
-    <p data-lang="en"><strong>Step 4. Erase and check.</strong> The old $AC$ edge from $(5, 4)$ to $(0, 9)$ is now inside the cell of $D$ (at $(0, 9)$, $D$ is $\sqrt{5}$ away while $A$ and $C$ are $\sqrt{65}$ away), so erase it. The new vertex $V_1(5, 4)$ is $5$ km from $A$, $C$ and $D$ ($16 + 9 = 25$, $9 + 16 = 25$, $16 + 9 = 25$) and $\sqrt{45} \approx 6.71$ km from $B$, so it is a genuine vertex. The old vertex $V_2(6, 3)$ survives: $D$ is $\sqrt{41} \approx 6.40$ km from it, farther than $\sqrt{29}$.</p>
-    <p data-lang="zh"><strong>第 4 步：擦除并检验。</strong>旧 $AC$ 边从 $(5, 4)$ 到 $(0, 9)$ 的部分现在位于 $D$ 的单元内（在 $(0, 9)$，$D$ 距离 $\sqrt{5}$，而 $A$、$C$ 距离 $\sqrt{65}$），所以擦去。新顶点 $V_1(5, 4)$ 到 $A$、$C$、$D$ 都是 $5$ km（$16 + 9 = 25$，$9 + 16 = 25$，$16 + 9 = 25$），到 $B$ 为 $\sqrt{45} \approx 6.71$ km，所以确实是顶点。旧顶点 $V_2(6, 3)$ 保留：$D$ 到它的距离为 $\sqrt{41} \approx 6.40$ km，大于 $\sqrt{29}$。</p>
+    <p data-lang="en"><strong>Step 4. Erase and check.</strong> The old $AC$ edge from $(5, 4)$ to $(0, 9)$ is now inside the cell of $D$ (at $(0, 9)$, $D$ is $\sqrt{5}$ away while $A$ and $C$ are $\sqrt{65}$ away), so erase it.</p>
+    <p data-lang="zh"><strong>第 4 步：擦除并检验。</strong>旧 $AC$ 边从 $(5, 4)$ 到 $(0, 9)$ 的部分现在位于 $D$ 的单元内（在 $(0, 9)$，$D$ 距离 $\sqrt{5}$，而 $A$、$C$ 距离 $\sqrt{65}$），所以擦去。</p>
+    <p data-lang="en">The new vertex $V_1(5, 4)$ is $5$ km from $A$, $C$ and $D$ ($16 + 9 = 25$, $9 + 16 = 25$, $16 + 9 = 25$) and $\sqrt{45} \approx 6.71$ km from $B$, so it is a genuine vertex. The old vertex $V_2(6, 3)$ survives: $D$ is $\sqrt{41} \approx 6.40$ km from it, farther than $\sqrt{29}$.</p>
+    <p data-lang="zh">新顶点 $V_1(5, 4)$ 到 $A$、$C$、$D$ 都是 $5$ km（$16 + 9 = 25$，$9 + 16 = 25$，$16 + 9 = 25$），到 $B$ 为 $\sqrt{45} \approx 6.71$ km，所以确实是顶点。旧顶点 $V_2(6, 3)$ 保留：$D$ 到它的距离为 $\sqrt{41} \approx 6.40$ km，大于 $\sqrt{29}$。</p>
     <p data-lang="en"><strong>Why this works.</strong> Points that switch to $D$ were closest to $A$ or $C$ before, so only those two cells change; the cell of $B$ is untouched. The cell of $D$ is the quadrilateral with corners $(0, 4)$, $(5, 4)$, $(\tfrac{29}{7}, 10)$ and $(0, 10)$.</p>
     <p data-lang="zh"><strong>原理。</strong>改归 $D$ 的点原本最靠近 $A$ 或 $C$，所以只有这两个单元改变；$B$ 的单元不受影响。$D$ 的单元是以 $(0, 4)$、$(5, 4)$、$(\tfrac{29}{7}, 10)$、$(0, 10)$ 为顶点的四边形。</p>
   </div>
@@ -1220,17 +1385,13 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <line class="grid" x1="214.0" y1="26.0" x2="214.0" y2="64.6"/>
       <line class="grid" x1="214.0" y1="82.6" x2="214.0" y2="326.0"/>
       <line class="grid" x1="244.0" y1="26.0" x2="244.0" y2="64.6"/>
-      <line class="grid" x1="244.0" y1="82.6" x2="244.0" y2="153.1"/>
-      <line class="grid" x1="244.0" y1="171.1" x2="244.0" y2="301.6"/>
+      <line class="grid" x1="244.0" y1="82.6" x2="244.0" y2="301.6"/>
       <line class="grid" x1="244.0" y1="319.6" x2="244.0" y2="326.0"/>
-      <line class="grid" x1="274.0" y1="26.0" x2="274.0" y2="153.1"/>
-      <line class="grid" x1="274.0" y1="171.1" x2="274.0" y2="326.0"/>
+      <line class="grid" x1="274.0" y1="26.0" x2="274.0" y2="326.0"/>
       <line class="grid" x1="304.0" y1="26.0" x2="304.0" y2="43.6"/>
-      <line class="grid" x1="304.0" y1="61.6" x2="304.0" y2="153.1"/>
-      <line class="grid" x1="304.0" y1="171.1" x2="304.0" y2="326.0"/>
+      <line class="grid" x1="304.0" y1="61.6" x2="304.0" y2="326.0"/>
       <line class="grid" x1="334.0" y1="26.0" x2="334.0" y2="43.6"/>
-      <line class="grid" x1="334.0" y1="61.6" x2="334.0" y2="153.1"/>
-      <line class="grid" x1="334.0" y1="171.1" x2="334.0" y2="241.6"/>
+      <line class="grid" x1="334.0" y1="61.6" x2="334.0" y2="241.6"/>
       <line class="grid" x1="334.0" y1="259.6" x2="334.0" y2="326.0"/>
       <line class="grid" x1="364.0" y1="26.0" x2="364.0" y2="241.6"/>
       <line class="grid" x1="364.0" y1="259.6" x2="364.0" y2="326.0"/>
@@ -1284,8 +1445,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <text class="mut" data-lang="zh" x="28.0" y="90.5" text-anchor="end">8</text>
       <text class="mut" data-lang="en" x="28.0" y="30.5" text-anchor="end">10</text>
       <text class="mut" data-lang="zh" x="28.0" y="30.5" text-anchor="end">10</text>
-      <text class="lbl" data-lang="en" x="71.5" y="312.5">A</text>
-      <text class="lbl" data-lang="zh" x="71.5" y="312.5">A</text>
+      <text class="lbl" data-lang="en" x="44.0" y="290.5">A</text>
+      <text class="lbl" data-lang="zh" x="44.0" y="290.5">A</text>
       <text class="lbl" data-lang="en" x="343.0" y="312.5">B</text>
       <text class="lbl" data-lang="zh" x="343.0" y="312.5">B</text>
       <text class="lbl" data-lang="en" x="281.5" y="105.5">C</text>
@@ -1310,17 +1471,21 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <text class="mut c1t" data-lang="zh" x="176.5" y="77.0">7x + y = 39</text>
       <text class="mut c1t" data-lang="en" x="221.5" y="314.0">x = 6</text>
       <text class="mut c1t" data-lang="zh" x="221.5" y="314.0">x = 6</text>
-      <text class="mut c1t" data-lang="en" x="244.0" y="165.5">3x − 7y + 3 = 0</text>
-      <text class="mut c1t" data-lang="zh" x="244.0" y="165.5">3x − 7y + 3 = 0</text>
+      <text class="mut c1t" data-lang="en" x="282.0" y="224.0">3x − 7y + 3 = 0</text>
+      <text class="mut c1t" data-lang="zh" x="282.0" y="224.0">3x − 7y + 3 = 0</text>
     </svg>
     <figcaption><span data-lang="en">Figure 2. The diagram after adding $D(1, 7)$, to scale on the same $1$ km grid. New edges: $y = 4$ (between $A$ and $D$) and $7x + y = 39$ (between $C$ and $D$). The thin dashed segment is the part of the old $AC$ edge that now lies in the cell of $D$ and is erased. Vertices: $V_1(5, 4)$, equidistant from $A$, $C$, $D$, and $V_2(6, 3)$, equidistant from $A$, $B$, $C$; the short edge $V_1V_2$ is what remains of the $AC$ edge.</span><span data-lang="zh">图 2. 加入 $D(1, 7)$ 后的图，按比例画在同一 $1$ km 网格上。新边：$y = 4$（$A$ 与 $D$ 之间）与 $7x + y = 39$（$C$ 与 $D$ 之间）。细虚线是旧 $AC$ 边中现位于 $D$ 的单元内、需要擦去的部分。顶点：$V_1(5, 4)$ 到 $A$、$C$、$D$ 等距，$V_2(6, 3)$ 到 $A$、$B$、$C$ 等距；短边 $V_1V_2$ 是 $AC$ 边剩下的部分。</span></figcaption>
   </figure>
 
   <h3><span data-lang="en">Nearest-neighbour interpolation</span><span data-lang="zh">最近邻插值</span></h3>
-  <p data-lang="en"><strong>Definition.</strong> Nearest-neighbour interpolation estimates an unknown value at a point (rainfall, temperature, price) by the value measured at the nearest site, that is the site of the cell containing the point. <strong>Mechanism:</strong> the Voronoi diagram does the "which site is nearest" work once, so every estimate is just "read the cell". <strong>Limitation:</strong> the estimate is constant across a cell and jumps at the edges, and it ignores every site except one; two points either side of an edge, $10$ m apart, can get very different estimates.</p>
-  <p data-lang="zh"><strong>定义。</strong>最近邻插值用最近站点（即包含该点的单元的站点）测得的数值，来估计某点的未知值（降雨量、气温、价格）。<strong>机制：</strong>Voronoi 图一次性完成"哪个站点最近"的判断，所以每次估计只需"看单元"。<strong>局限：</strong>估计值在整个单元内不变、在边上跳变，并且只用了一个站点；一条边两侧相距 $10$ m 的两点，估计值可能差别很大。</p>
+  <p data-lang="en"><strong>Definition.</strong> Nearest-neighbour interpolation estimates an unknown value at a point (rainfall, temperature, price) by the value measured at the nearest site, that is the site of the cell containing the point.</p>
+  <p data-lang="zh"><strong>定义。</strong>最近邻插值用最近站点（即包含该点的单元的站点）测得的数值，来估计某点的未知值（降雨量、气温、价格）。</p>
+  <p data-lang="en"><strong>Mechanism:</strong> the Voronoi diagram does the "which site is nearest" work once, so every estimate is just "read the cell".</p>
+  <p data-lang="zh"><strong>机制：</strong>Voronoi 图一次性完成"哪个站点最近"的判断，所以每次估计只需"看单元"。</p>
+  <p data-lang="en"><strong>Limitation:</strong> the estimate is constant across a cell and jumps at the edges, and it ignores every site except one; two points either side of an edge, $10$ m apart, can get very different estimates.</p>
+  <p data-lang="zh"><strong>局限：</strong>估计值在整个单元内不变、在边上跳变，并且只用了一个站点；一条边两侧相距 $10$ m 的两点，估计值可能差别很大。</p>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.5b: estimating rainfall by nearest neighbour</span><span data-lang="zh">C1.5b 例题：用最近邻估计降雨量</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.5b: estimating rainfall by nearest neighbour [By hand]</span><span data-lang="zh">C1.5b 例题：用最近邻估计降雨量［手算］</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Weather stations at the four towns of Figure 2 record annual rainfall: $A$ $820$ mm, $B$ $640$ mm, $C$ $710$ mm, $D$ $905$ mm. Use nearest-neighbour interpolation to estimate the rainfall at $P(9, 6)$ and at $Q(3, 5)$.</span><span data-lang="zh">图 2 中四个城镇的气象站记录了年降雨量：$A$ $820$ mm，$B$ $640$ mm，$C$ $710$ mm，$D$ $905$ mm。用最近邻插值估计 $P(9, 6)$ 与 $Q(3, 5)$ 的降雨量。</span></p>
   </div>
@@ -1329,30 +1494,47 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>$P(9, 6)$。</strong>距离平方：$A$ $64 + 25 = 89$，$B$ $4 + 25 = 29$，$C$ $1 + 4 = 5$，$D$ $64 + 1 = 65$。最近的是 $C$，所以估计值为 $710$ mm。从图上看：$P$ 在 $BC$ 边上方（$3(9) - 7(6) + 3 = -12 &lt; 0$，与 $C$ 同号：$24 - 56 + 3 = -29$），所以在 $C$ 的单元内。</p>
     <p data-lang="en"><strong>$Q(3, 5)$.</strong> Squared distances: $A$ $4 + 16 = 20$, $B$ $64 + 16 = 80$, $C$ $25 + 9 = 34$, $D$ $4 + 4 = 8$. Nearest is $D$, so the estimate is $905$ mm. On the diagram: $Q$ is above $y = 4$ and $7(3) + 5 = 26 &lt; 39$, on the same side of $7x + y = 39$ as $D$, so it is in the cell of $D$.</p>
     <p data-lang="zh"><strong>$Q(3, 5)$。</strong>距离平方：$A$ $4 + 16 = 20$，$B$ $64 + 16 = 80$，$C$ $25 + 9 = 34$，$D$ $4 + 4 = 8$。最近的是 $D$，所以估计值为 $905$ mm。从图上看：$Q$ 在 $y = 4$ 上方，且 $7(3) + 5 = 26 &lt; 39$，与 $D$ 位于 $7x + y = 39$ 的同一侧，所以在 $D$ 的单元内。</p>
-    <p data-lang="en"><strong>Why this works.</strong> Being in a site's cell is exactly what "that site is nearest" means. Comparing squared distances avoids square roots and gives the same order. Notice that $Q$ was in the cell of $A$ before $D$ was added, so the estimate there changed from $820$ mm to $905$ mm: adding a site changes estimates only inside its new cell.</p>
-    <p data-lang="zh"><strong>原理。</strong>位于某站点的单元内，正是"该站点最近"的含义。比较距离的平方可以免去开方，且大小顺序不变。注意：加入 $D$ 之前 $Q$ 在 $A$ 的单元内，所以那里的估计值从 $820$ mm 变为 $905$ mm：添加站点只会改变其新单元内的估计值。</p>
+    <p data-lang="en"><strong>Why this works.</strong> Being in a site's cell is exactly what "that site is nearest" means. Comparing squared distances avoids square roots and gives the same order.</p>
+    <p data-lang="zh"><strong>原理。</strong>位于某站点的单元内，正是"该站点最近"的含义。比较距离的平方可以免去开方，且大小顺序不变。</p>
+    <p data-lang="en">Notice that $Q$ was in the cell of $A$ before $D$ was added, so the estimate there changed from $820$ mm to $905$ mm: adding a site changes estimates only inside its new cell.</p>
+    <p data-lang="zh">注意：加入 $D$ 之前 $Q$ 在 $A$ 的单元内，所以那里的估计值从 $820$ mm 变为 $905$ mm：添加站点只会改变其新单元内的估计值。</p>
   </div>
   </details>
 
   <h3><span data-lang="en">The largest empty circle (toxic waste dump) problem</span><span data-lang="zh">最大空圆（有毒废物场选址）问题</span></h3>
-  <p data-lang="en"><strong>The problem.</strong> Place a facility nobody wants nearby (a toxic waste dump, a noisy airport) at the point of the region that is as far as possible from its nearest site. Equivalently, find the largest circle whose centre is in the region and which has no site inside it: the centre is the location and the radius is the distance to the nearest site.</p>
-  <p data-lang="zh"><strong>问题。</strong>要把没人愿意靠近的设施（有毒废物场、嘈杂的机场）放在区域内离最近站点尽可能远的位置。等价地：找一个圆心在区域内、圆内不含任何站点的最大的圆（最大空圆）：圆心就是选址，半径就是到最近站点的距离。</p>
-  <p data-lang="en"><strong>Why the answer is at a vertex or on the boundary.</strong> Suppose a point $X$ is inside the cell of $S$, not on an edge or on the region boundary. Moving $X$ a little directly away from $S$ keeps it in the same cell and increases its distance to $S$, which is its nearest site, so $X$ was not the best point. So the best point lies on an edge or on the boundary. On an edge between $S$ and $T$, moving along the edge away from the midpoint of $ST$ increases the distance to both, so the best point on an edge is at one of its ends: a Voronoi vertex, or where the edge meets the region boundary. Along the boundary inside one cell, the distance to the site is largest at an end of that stretch: a corner of the region or an edge meeting the boundary. The candidates are therefore:</p>
-  <p data-lang="zh"><strong>为何答案在顶点或边界上。</strong>设点 $X$ 在 $S$ 的单元内部，不在边上也不在区域边界上。把 $X$ 沿背离 $S$ 的方向稍微移动，它仍在同一单元内，而到 $S$（它的最近站点）的距离增大，所以 $X$ 不是最优点。因此最优点在某条边上或区域边界上。在 $S$ 与 $T$ 之间的边上，沿边背离 $ST$ 的中点移动会使到两者的距离同时增大，所以边上的最优点在边的端点：Voronoi 顶点，或边与区域边界的交点。在区域边界上位于同一单元的一段里，到站点的距离在这一段的端点处最大：区域的角点，或边与边界的交点。因此候选点是：</p>
-  <ul class="sg-list" data-lang="en">
-    <li>every Voronoi vertex inside the region;</li>
-    <li>every point where an edge meets the region boundary;</li>
-    <li>every corner of the region.</li>
-  </ul>
-  <ul class="sg-list" data-lang="zh">
-    <li>区域内的每个 Voronoi 顶点；</li>
-    <li>每条边与区域边界的交点；</li>
-    <li>区域的每个角点。</li>
-  </ul>
-  <p data-lang="en">If the question only allows locations at vertices (a common simplification), compare the vertices alone; otherwise the boundary candidates must be checked too.</p>
-  <p data-lang="zh">若题目只允许把设施放在顶点（常见的简化），就只比较顶点；否则还必须检查边界上的候选点。</p>
+  <p data-lang="en"><strong>The problem.</strong> Place a facility nobody wants nearby (a toxic waste dump, a noisy airport) at the point of the region that is as far as possible from its nearest site.</p>
+  <p data-lang="zh"><strong>问题。</strong>要把没人愿意靠近的设施（有毒废物场、嘈杂的机场）放在区域内离最近站点尽可能远的位置。</p>
+  <p data-lang="en">Equivalently, find the largest circle whose centre is in the region and which has no site inside it: the centre is the location and the radius is the distance to the nearest site.</p>
+  <p data-lang="zh">等价地：找一个圆心在区域内、圆内不含任何站点的最大的圆（最大空圆）：圆心就是选址，半径就是到最近站点的距离。</p>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: why the answer is at a vertex or on the boundary</span><span data-lang="zh">第一性原理：为何答案在顶点或边界上</span></div>
+    <p data-lang="en"><strong>Inside a cell.</strong> Suppose a point $X$ is inside the cell of $S$, not on an edge or on the region boundary. Moving $X$ a little directly away from $S$ keeps it in the same cell and increases its distance to $S$, which is its nearest site, so $X$ was not the best point.</p>
+    <p data-lang="zh"><strong>单元内部。</strong>设点 $X$ 在 $S$ 的单元内部，不在边上也不在区域边界上。把 $X$ 沿背离 $S$ 的方向稍微移动，它仍在同一单元内，而到 $S$（它的最近站点）的距离增大，所以 $X$ 不是最优点。</p>
+    <p data-lang="en">So the best point lies on an edge or on the boundary.</p>
+    <p data-lang="zh">因此最优点在某条边上或区域边界上。</p>
+    <p data-lang="en"><strong>On an edge.</strong> A point on the bisector of $ST$ at distance $h$ from the midpoint of $ST$ is, by Pythagoras, at distance $\sqrt{\left(\tfrac{1}{2}ST\right)^{2} + h^{2}}$ from both $S$ and $T$.</p>
+    <p data-lang="zh"><strong>边上。</strong>在 $ST$ 的垂直平分线上、离 $ST$ 中点距离为 $h$ 的点，由勾股定理，到 $S$ 与 $T$ 的距离都是 $\sqrt{\left(\tfrac{1}{2}ST\right)^{2} + h^{2}}$。</p>
+    <p data-lang="en">So on an edge between $S$ and $T$, moving along the edge away from the midpoint of $ST$ increases the distance to both. The best point on an edge is at one of its ends: a Voronoi vertex, or where the edge meets the region boundary.</p>
+    <p data-lang="zh">所以在 $S$ 与 $T$ 之间的边上，沿边背离 $ST$ 的中点移动会使到两者的距离同时增大。边上的最优点在边的端点：Voronoi 顶点，或边与区域边界的交点。</p>
+    <p data-lang="en"><strong>On the boundary.</strong> Along a straight piece of the boundary inside one cell, the distance to the site is largest at an end of that stretch: a corner of the region or an edge meeting the boundary.</p>
+    <p data-lang="zh"><strong>边界上。</strong>在区域边界上位于同一单元的一段直线里，到站点的距离在这一段的端点处最大：区域的角点，或边与边界的交点。</p>
+    <p data-lang="en">The candidates are therefore:</p>
+    <p data-lang="zh">因此候选点是：</p>
+    <ul class="sg-list" data-lang="en">
+      <li>every Voronoi vertex inside the region;</li>
+      <li>every point where an edge meets the region boundary;</li>
+      <li>every corner of the region.</li>
+    </ul>
+    <ul class="sg-list" data-lang="zh">
+      <li>区域内的每个 Voronoi 顶点；</li>
+      <li>每条边与区域边界的交点；</li>
+      <li>区域的每个角点。</li>
+    </ul>
+  </div>
+  <p data-lang="en">If the question restricts the location to vertices, compare the vertices alone; otherwise the boundary candidates must be checked too.</p>
+  <p data-lang="zh">若题目把选址限制在顶点，就只比较顶点；否则还必须检查边界上的候选点。</p>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.5c: locating the toxic waste dump</span><span data-lang="zh">C1.5c 例题：确定有毒废物场的位置</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.5c: locating the toxic waste dump [By hand]</span><span data-lang="zh">C1.5c 例题：确定有毒废物场的位置［手算］</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">A toxic waste dump is to be built in the district of Figure 2 ($0 \le x \le 12$, $0 \le y \le 10$) as far as possible from the nearest of the four towns. Find its location and its distance from the nearest town.</span><span data-lang="zh">要在图 2 的区域（$0 \le x \le 12$，$0 \le y \le 10$）内建一个有毒废物场，并使它离四个城镇中最近的一个尽可能远。求其位置及到最近城镇的距离。</span></p>
   </div>
@@ -1377,8 +1559,12 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>第 2 步：取最大值。</strong>最大距离为 $\sqrt{29} \approx 5.39$ km，在 $V_2(6, 3)$ 处。把废物场建在 $(6, 3)$：它到 $A$、$B$、$C$ 都是 $5.39$ km，到 $D$ 为 $\sqrt{41} \approx 6.40$ km。</p>
     <p data-lang="en"><strong>Sample arithmetic.</strong> $(12, \tfrac{39}{7})$ to $B(11, 1)$: $1^{2} + \left(\tfrac{32}{7}\right)^{2} = \tfrac{49 + 1024}{49} = \tfrac{1073}{49}$. $(\tfrac{29}{7}, 10)$ to $D(1, 7)$: $\left(\tfrac{22}{7}\right)^{2} + 3^{2} = \tfrac{484 + 441}{49} = \tfrac{925}{49}$.</p>
     <p data-lang="zh"><strong>计算示例。</strong>$(12, \tfrac{39}{7})$ 到 $B(11, 1)$：$1^{2} + \left(\tfrac{32}{7}\right)^{2} = \tfrac{49 + 1024}{49} = \tfrac{1073}{49}$。$(\tfrac{29}{7}, 10)$ 到 $D(1, 7)$：$\left(\tfrac{22}{7}\right)^{2} + 3^{2} = \tfrac{484 + 441}{49} = \tfrac{925}{49}$。</p>
-    <p data-lang="en"><strong>Why this works.</strong> The candidates list every place a maximum can occur, so the largest of them is the answer. The circle of radius $\sqrt{29}$ centred at $(6, 3)$ passes through $A$, $B$ and $C$ and has no town inside it (Figure 3). Part of the circle lies outside the district; that does not matter, because only the dump itself must be inside. In context: the model uses straight-line distance and treats towns as points; roads, wind direction and population size are ignored.</p>
-    <p data-lang="zh"><strong>原理。</strong>候选点列出了最大值可能出现的所有位置，所以其中最大者就是答案。以 $(6, 3)$ 为圆心、半径 $\sqrt{29}$ 的圆经过 $A$、$B$、$C$，圆内没有城镇（图 3）。圆的一部分在区域之外；这没有关系，因为只要求废物场本身在区域内。结合情境：模型用直线距离并把城镇看作点，忽略了道路、风向与人口规模。</p>
+    <p data-lang="en"><strong>Why this works.</strong> The candidates list every place a maximum can occur, so the largest of them is the answer.</p>
+    <p data-lang="zh"><strong>原理。</strong>候选点列出了最大值可能出现的所有位置，所以其中最大者就是答案。</p>
+    <p data-lang="en">The circle of radius $\sqrt{29}$ centred at $(6, 3)$ passes through $A$, $B$ and $C$ and has no town inside it (Figure 3). Part of the circle lies outside the district; that does not matter, because only the dump itself must be inside.</p>
+    <p data-lang="zh">以 $(6, 3)$ 为圆心、半径 $\sqrt{29}$ 的圆经过 $A$、$B$、$C$，圆内没有城镇（图 3）。圆的一部分在区域之外；这没有关系，因为只要求废物场本身在区域内。</p>
+    <p data-lang="en">In context: the model uses straight-line distance and treats towns as points; roads, wind direction and population size are ignored.</p>
+    <p data-lang="zh">结合情境：模型用直线距离并把城镇看作点，忽略了道路、风向与人口规模。</p>
   </div>
   </details>
 
@@ -1467,6 +1653,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <figcaption><span data-lang="en">Figure 3. The same four-town diagram with the largest empty circle, to scale. The centre is the vertex $V_2(6, 3)$ and the radius is $\sqrt{29} \approx 5.39$ km: $A$, $B$ and $C$ lie on the circle and no town lies inside it. $V_1(5, 4)$ gives only $5$ km, and the best boundary point, $(6, 0)$, gives $\sqrt{26} \approx 5.10$ km. The circle may extend beyond the district; only its centre must be inside.</span><span data-lang="zh">图 3. 同一四城镇 Voronoi 图及最大空圆，按比例绘制。圆心为顶点 $V_2(6, 3)$，半径为 $\sqrt{29} \approx 5.39$ km：$A$、$B$、$C$ 在圆上，圆内没有城镇。$V_1(5, 4)$ 只给出 $5$ km，最好的边界点 $(6, 0)$ 给出 $\sqrt{26} \approx 5.10$ km。圆可以超出区域，只要求圆心在区域内。</span></figcaption>
   </figure>
 
+  <h3><span data-lang="en">Traps in largest empty circle problems</span><span data-lang="zh">最大空圆问题中的陷阱</span></h3>
   <div class="concept-box red">
     <strong><span data-lang="en">Common Mistake: checking only the vertices</span><span data-lang="zh">常见错误：只检查顶点</span></strong>
     <span data-lang="en">With only the three towns $A$, $B$, $C$ (Figure 1), the single vertex $(6, 3)$ is $\sqrt{29} \approx 5.39$ km from its towns, but the corner $(0, 10)$ is $\sqrt{68} \approx 8.25$ km from its nearest town $C$, and the edge point $(0, 9)$ is $\sqrt{65} \approx 8.06$ km from $A$ and $C$. Unless the question restricts the location to vertices, a corner or a boundary point can win.</span><span data-lang="zh">只有 $A$、$B$、$C$ 三个城镇时（图 1），唯一的顶点 $(6, 3)$ 离这些城镇 $\sqrt{29} \approx 5.39$ km，但角点 $(0, 10)$ 离最近的城镇 $C$ 有 $\sqrt{68} \approx 8.25$ km，边上的点 $(0, 9)$ 离 $A$、$C$ 有 $\sqrt{65} \approx 8.06$ km。除非题目把选址限制在顶点，否则角点或边界点可能更优。</span>
@@ -1474,8 +1661,10 @@ body.lang-zh       [data-lang="en"] { display: none; }
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">For a toxic waste dump question, set the work out as a table: candidate, the sites it is equidistant from, distance. Read the question for the allowed locations ("at a vertex", "within the region") before deciding which candidates to include, and state the final location with its distance and units. When adding a site, say which cell the new site lies in and name each bisector you draw ("bisector of $C$ and $D$"), so the construction can be followed.</p>
-    <p data-lang="zh">遇到有毒废物场选址题，把过程列成表格：候选点、它到哪些站点等距、距离。先读清题目允许的位置（"在顶点处"、"在区域内"）再决定纳入哪些候选点，最后写出选址、距离和单位。添加站点时，说明新站点位于哪个单元，并说出所画的每条垂直平分线（"$C$ 与 $D$ 的垂直平分线"），让作图过程可以被看懂。</p>
+    <p data-lang="en">For a toxic waste dump question, set the work out as a table: candidate, the sites it is equidistant from, distance. Read the question for the allowed locations ("at a vertex", "within the region") before deciding which candidates to include, and state the final location with its distance and units.</p>
+    <p data-lang="zh">遇到有毒废物场选址题，把过程列成表格：候选点、它到哪些站点等距、距离。先读清题目允许的位置（"在顶点处"、"在区域内"）再决定纳入哪些候选点，最后写出选址、距离和单位。</p>
+    <p data-lang="en">When adding a site, say which cell the new site lies in and name each bisector you draw ("bisector of $C$ and $D$"), so the construction can be followed.</p>
+    <p data-lang="zh">添加站点时，说明新站点位于哪个单元，并说出所画的每条垂直平分线（"$C$ 与 $D$ 的垂直平分线"），让作图过程可以被看懂。</p>
   </div>
 
   <div class="sg-check">
@@ -1485,12 +1674,16 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <div class="sg-a"><p data-lang="en">Squared distances: $C$ $4 + 0 = 4$, $B$ $1 + 49 = 50$, $D$ $81 + 1 = 82$, $A$ $81 + 49 = 130$. Nearest is $C$, so the estimate is $710$ mm.</p><p data-lang="zh">距离平方：$C$ $4 + 0 = 4$，$B$ $1 + 49 = 50$，$D$ $81 + 1 = 82$，$A$ $81 + 49 = 130$。最近的是 $C$，所以估计值为 $710$ mm。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">Explain why the centre of the largest empty circle cannot be a point strictly inside a cell (not on an edge or on the region boundary).</span><span data-lang="zh">解释为何最大空圆的圆心不可能是某单元内部的点（不在边上，也不在区域边界上）。</span></summary>
-      <div class="sg-a"><p data-lang="en">Inside the cell of $S$, the nearest site is $S$. Moving the point a little directly away from $S$ keeps it inside the same cell and increases its distance from $S$, so the distance to the nearest site increases. A point that can be improved this way is not the maximum, so the maximum is on an edge or on the boundary.</p><p data-lang="zh">在 $S$ 的单元内部，最近站点是 $S$。把该点沿背离 $S$ 的方向稍微移动，它仍在同一单元内，而到 $S$ 的距离增大，即到最近站点的距离增大。能这样改进的点不是最大值点，所以最大值在边上或边界上。</p></div>
+      <summary><span data-lang="en">Explain why the centre of the largest empty circle cannot be a point strictly inside a cell (not on an edge or on the region boundary), and why a centre on an edge must be at one of the edge's ends.</span><span data-lang="zh">解释为何最大空圆的圆心不可能是某单元内部的点（不在边上，也不在区域边界上），以及为何在边上的圆心必须位于边的端点。</span></summary>
+      <div class="sg-a"><p data-lang="en">Inside the cell of $S$, the nearest site is $S$. Moving the point a little directly away from $S$ keeps it inside the same cell and increases its distance from $S$, so the distance to the nearest site increases.</p><p data-lang="zh">在 $S$ 的单元内部，最近站点是 $S$。把该点沿背离 $S$ 的方向稍微移动，它仍在同一单元内，而到 $S$ 的距离增大，即到最近站点的距离增大。</p><p data-lang="en">A point that can be improved this way is not the maximum, so the maximum is on an edge or on the boundary.</p><p data-lang="zh">能这样改进的点不是最大值点，所以最大值在边上或边界上。</p><p data-lang="en">On an edge between $S$ and $T$, a point at distance $h$ from the midpoint of $ST$ is $\sqrt{\left(\tfrac{1}{2}ST\right)^{2} + h^{2}}$ from both sites. This grows as $h$ grows, so along the edge the distance is largest at an endpoint: a Voronoi vertex or a point where the edge meets the region boundary.</p><p data-lang="zh">在 $S$ 与 $T$ 之间的边上，离 $ST$ 中点距离为 $h$ 的点到两个站点的距离都是 $\sqrt{\left(\tfrac{1}{2}ST\right)^{2} + h^{2}}$。它随 $h$ 增大而增大，所以沿这条边，距离在端点处最大：Voronoi 顶点，或边与区域边界的交点。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">A new well is to be added at $(10, 9)$ to the four-town diagram. In which existing cell does it lie, and which bisector do you draw first?</span><span data-lang="zh">要在四城镇的图中加入新水井 $(10, 9)$。它位于哪个现有单元？首先画哪条垂直平分线？</span></summary>
       <div class="sg-a"><p data-lang="en">Squared distances from $(10, 9)$: $C$ $4 + 1 = 5$, $B$ $1 + 64 = 65$, $D$ $81 + 4 = 85$, $A$ $81 + 64 = 145$. It lies in the cell of $C$, so start with the perpendicular bisector of $(10, 9)$ and $C(8, 8)$: midpoint $(9, 8.5)$, gradient of the segment $\tfrac{1}{2}$, perpendicular gradient $-2$, giving $y = -2x + 26.5$.</p><p data-lang="zh">$(10, 9)$ 的距离平方：$C$ $4 + 1 = 5$，$B$ $1 + 64 = 65$，$D$ $81 + 4 = 85$，$A$ $81 + 64 = 145$。它位于 $C$ 的单元内，所以先画 $(10, 9)$ 与 $C(8, 8)$ 的垂直平分线：中点 $(9, 8.5)$，线段斜率 $\tfrac{1}{2}$，垂直斜率 $-2$，得 $y = -2x + 26.5$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">In Worked Example C1.5b the estimate at $Q(3, 5)$ is $905$ mm. Comment on one limitation of this nearest-neighbour estimate.</span><span data-lang="zh">在 C1.5b 例题中，$Q(3, 5)$ 的估计值为 $905$ mm。评论这个最近邻估计的一个局限。</span></summary>
+      <div class="sg-a"><p data-lang="en">It uses station $D$ only and ignores the other three. The estimate is constant across the cell of $D$ and jumps at its edges: the point $(3, 3.9)$, just below the edge $y = 4$, gets $820$ mm from $A$, although it is only $0.2$ km from $(3, 4.1)$, which gets $905$ mm.</p><p data-lang="zh">它只用了气象站 $D$，忽略了其他三个。估计值在 $D$ 的单元内不变、在边上跳变：边 $y = 4$ 正下方的点 $(3, 3.9)$ 由 $A$ 得到 $820$ mm，而它与得到 $905$ mm 的 $(3, 4.1)$ 只相距 $0.2$ km。</p><p data-lang="en">Real rainfall changes gradually and depends on height and terrain, not only on straight-line distance, so the value at $Q$ is a rough estimate.</p><p data-lang="zh">实际降雨量是逐渐变化的，并且与海拔和地形有关，而不只取决于直线距离，所以 $Q$ 处的数值只是粗略估计。</p></div>
     </details>
   </div>
 </section>
@@ -1500,12 +1693,31 @@ body.lang-zh       [data-lang="en"] { display: none; }
 <!-- EXAM STRATEGY -->
 <section class="section" id="exam-strategy">
   <div class="section-label"><span data-lang="en">Exam Tactics</span><span data-lang="zh">考试技巧</span></div>
-  <h2><span data-lang="en">Exam Strategy and Common Pitfalls</span><span data-lang="zh">考试策略与常见陷阱</span></h2>
+  <h2><span data-lang="en">Exam Strategy and Pitfalls</span><span data-lang="zh">考试策略与陷阱</span></h2>
 
-  <div class="concept-box">
-    <strong><span data-lang="en">Exam format (AI HL and AI SL)</span><span data-lang="zh">考试形式（AI HL 与 AI SL）</span></strong>
-    <p data-lang="en"><strong>HL:</strong> Paper 1 (2 hours, 30%) has compulsory short-response questions; Paper 2 (2 hours, 30%) has compulsory extended-response questions; Paper 3 (20%) has two compulsory extended-response problems. The internal assessment, a mathematical exploration, is the other 20%. <strong>SL:</strong> Papers 1 and 2 only, each 1 hour 30 minutes and 40%; there is no Paper 3; the exploration is 20%. Technology (a GDC) is required on Papers 1, 2 and 3 at HL and on both papers at SL. This unit is the same for both levels.</p>
-    <p data-lang="zh"><strong>HL：</strong>Paper 1（2 小时，30%）为必答的短答题；Paper 2（2 小时，30%）为必答的长答题；Paper 3（20%）含两道必答的长答题。内部评估（<code>internal assessment</code>，数学探究 <code>exploration</code>）占其余 20%。<strong>SL：</strong>只有 Paper 1 与 Paper 2，各 1 小时 30 分钟、各占 40%；没有 Paper 3；数学探究占 20%。HL 的 Paper 1、2、3 与 SL 的两份试卷都必须使用技术工具（GDC）。本单元对两个级别相同。</p>
+  <div class="concept-box" data-course="hl">
+    <strong><span data-lang="en">Exam format (AI HL)</span><span data-lang="zh">考试形式（AI HL）</span></strong>
+    <ul class="sg-list" data-lang="en">
+      <li><strong>Paper 1</strong> (2 hours, 30%): compulsory short-response questions.</li>
+      <li><strong>Paper 2</strong> (2 hours, 30%): compulsory extended-response questions.</li>
+      <li><strong>Paper 3</strong> (20%): two compulsory extended-response problems.</li>
+      <li><strong>Internal assessment</strong>: a mathematical exploration, the other 20%.</li>
+    </ul>
+    <ul class="sg-list" data-lang="zh">
+      <li><strong>Paper 1</strong>（2 小时，30%）：必答的短答题。</li>
+      <li><strong>Paper 2</strong>（2 小时，30%）：必答的长答题。</li>
+      <li><strong>Paper 3</strong>（20%）：两道必答的长答题。</li>
+      <li><strong>内部评估</strong>（<code>internal assessment</code>）：数学探究（<code>mathematical exploration</code>），占其余 20%。</li>
+    </ul>
+    <p data-lang="en">Technology (a GDC) is required on Papers 1, 2 and 3. The teaching in this unit is the same at SL and HL.</p>
+    <p data-lang="zh">Paper 1、2、3 都必须使用技术工具（GDC）。本单元的教学内容对 SL 与 HL 相同。</p>
+  </div>
+  <div class="concept-box" data-course="sl">
+    <strong><span data-lang="en">Exam format (AI SL)</span><span data-lang="zh">考试形式（AI SL）</span></strong>
+    <p data-lang="en">SL has Papers 1 and 2 only, each lasting 1 hour 30 minutes and each worth 40%; there is no Paper 3 at SL. The internal assessment, a mathematical exploration, is the other 20%.</p>
+    <p data-lang="zh">SL 只有 Paper 1 和 Paper 2，各 1 小时 30 分钟，各占 40%；SL 没有 Paper 3。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。</p>
+    <p data-lang="en">Technology (a GDC) is required on both papers. The teaching in this unit is the same at SL and HL.</p>
+    <p data-lang="zh">两份试卷都必须使用技术工具（GDC）。本单元的教学内容对 SL 与 HL 相同。</p>
   </div>
 
   <div class="concept-box orange">
@@ -1576,6 +1788,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
 <section class="section" id="unit-quiz">
   <div class="section-label"><span data-lang="en">Mixed Practice</span><span data-lang="zh">综合练习</span></div>
   <h2><span data-lang="en">Unit C1 Practice Quiz</span><span data-lang="zh">单元 C1 练习测验</span></h2>
+  <h3><span data-lang="en">Questions 1 to 3: lines and bisectors</span><span data-lang="zh">第 1 至 3 题：直线与垂直平分线</span></h3>
 
   <div class="quiz" data-answer="0">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">The gradient of the line $4x - 2y + 7 = 0$ is:</span><span data-lang="zh">直线 $4x - 2y + 7 = 0$ 的斜率为：</span></div><div class="quiz-number">Q1</div></div>
@@ -1616,6 +1829,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
+  <h3><span data-lang="en">Questions 4 to 6: Voronoi diagrams</span><span data-lang="zh">第 4 至 6 题：Voronoi 图</span></h3>
   <div class="quiz" data-answer="2">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Sites are at $P(0, 0)$, $Q(8, 0)$ and $R(0, 6)$. The vertex of their Voronoi diagram is:</span><span data-lang="zh">站点位于 $P(0, 0)$、$Q(8, 0)$、$R(0, 6)$。它们的 Voronoi 图的顶点为：</span></div><div class="quiz-number">Q4</div></div>
     <div class="quiz-options">
@@ -1700,7 +1914,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <section class="section" id="how-to-use">
   <div class="section-label"><span data-lang="en">Read me first</span><span data-lang="zh">先读这里</span></div>
   <h2><span data-lang="en">How to use this guide</span><span data-lang="zh">本指南使用说明</span></h2>
-  <p><span data-lang="en">C1 is a construction unit: almost every question reduces to "find a midpoint, find a perpendicular gradient, write a line, intersect two lines". Sections C1.1 and C1.2 give the line skills, C1.3 turns them into perpendicular bisectors, and C1.4 and C1.5 use bisectors to build and apply Voronoi diagrams. The same three towns run through C1.3 to C1.5, so the numbers carry over from one section to the next.</span><span data-lang="zh">C1 是作图型单元：几乎每道题都可化为"求中点、求垂直斜率、写直线、求两线交点"。C1.1 与 C1.2 提供直线技能，C1.3 把它们变成垂直平分线，C1.4 与 C1.5 用垂直平分线构造并应用 Voronoi 图。C1.3 到 C1.5 贯穿同样的三个城镇，数字在各节之间可以直接沿用。</span></p>
+  <p><span data-lang="en">C1 is a construction unit built from four moves: find a midpoint, find a perpendicular gradient, write a line, intersect two lines. Sections C1.1 and C1.2 give the line skills, C1.3 turns them into perpendicular bisectors, and C1.4 and C1.5 use bisectors to build and apply Voronoi diagrams.</span><span data-lang="zh">C1 是作图型单元，由四个步骤构成："求中点、求垂直斜率、写直线、求两线交点"。C1.1 与 C1.2 提供直线技能，C1.3 把它们变成垂直平分线，C1.4 与 C1.5 用垂直平分线构造并应用 Voronoi 图。</span></p>
+  <p><span data-lang="en">The same three towns run through C1.3 to C1.5, so the numbers carry over from one section to the next.</span><span data-lang="zh">C1.3 到 C1.5 贯穿同样的三个城镇，数字在各节之间可以直接沿用。</span></p>
 
   <div class="two-col">
     <div class="card">
@@ -1717,7 +1932,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
 
   <div class="concept-box">
     <strong><span data-lang="en">SL and HL coverage</span><span data-lang="zh">SL 与 HL 覆盖范围</span></strong>
-    <span data-lang="en">Every section of Unit C1 is common to SL and HL (2021 syllabus codes SL 2.1, SL 3.5 and SL 3.6), so this page has a single view for both levels. Straight lines are taught here as far as perpendicular bisectors and Voronoi diagrams need them.</span><span data-lang="zh">C1 单元的每一节都是 SL 与 HL 共同内容（2021 大纲代码 SL 2.1、SL 3.5、SL 3.6），因此本页对两个级别只有一个视图。直线部分讲到垂直平分线与 Voronoi 图所需的程度为止。</span>
+    <span data-lang="en">Every section of Unit C1 is common to SL and HL (2021 syllabus codes SL 2.1, SL 3.5 and SL 3.6), so the SL and HL views of this page teach the same content; only the exam-format note differs. Straight lines are taught here as far as perpendicular bisectors and Voronoi diagrams need them.</span><span data-lang="zh">C1 单元的每一节都是 SL 与 HL 共同内容（2021 大纲代码 SL 2.1、SL 3.5、SL 3.6），因此本页的 SL 与 HL 视图教学内容相同，只有考试形式说明不同。直线部分讲到垂直平分线与 Voronoi 图所需的程度为止。</span>
   </div>
 </section>
   </div>
@@ -1735,11 +1950,11 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <span class="unit-nav__title"><span data-lang="en">Unit B5: Matrices and Markov Chains</span><span data-lang="zh">单元 B5：矩阵与马尔可夫链</span></span>
     </span>
   </a>
-  <a class="unit-nav__link unit-nav__link--next" href="Unit_C5_Graph_Theory.html">
+  <a class="unit-nav__link unit-nav__link--next" href="Unit_C2_Surface_Areas_Volumes_and_Circles.html">
     <span class="unit-nav__arrow" aria-hidden="true">&rarr;</span>
     <span class="unit-nav__body">
       <span class="unit-nav__hint"><span data-lang="en">Next unit</span><span data-lang="zh">下一单元</span></span>
-      <span class="unit-nav__title"><span data-lang="en">Unit C5: Graph Theory</span><span data-lang="zh">单元 C5：图论</span></span>
+      <span class="unit-nav__title"><span data-lang="en">Unit C2: Surface Areas, Volumes and Circles</span><span data-lang="zh">单元 C2：表面积、体积与圆</span></span>
     </span>
   </a>
 </nav>
@@ -2080,6 +2295,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -2151,10 +2372,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();
@@ -2245,6 +2506,55 @@ body.dr-locked{overflow:hidden;}
   }
   if(document.readyState!=="loading") applyGate();
   else document.addEventListener("DOMContentLoaded", applyGate);
+})();
+</script>
+<script id="course-variant-js">
+/* course_variant.py: course view from ?course=, cycled by #courseToggle; links keep the view */
+(function () {
+  var meta = document.querySelector('meta[name="dingrui:courses"]');
+  if (!meta) return;
+  var codes = meta.getAttribute('content').split(',');
+  var root = document.documentElement;
+  function shownIn(el, c) {
+    var n = el.closest('[data-course]');
+    while (n) {
+      if ((' ' + n.getAttribute('data-course') + ' ').indexOf(' ' + c + ' ') < 0) return false;
+      n = n.parentElement ? n.parentElement.closest('[data-course]') : null;
+    }
+    return true;
+  }
+  function setCourse(c) {
+    if (codes.indexOf(c) < 0) c = codes[0];
+    root.setAttribute('data-course', c);
+    document.querySelectorAll('#courseToggle [data-course-label]').forEach(function (s) {
+      s.hidden = s.getAttribute('data-course-label') !== c;
+    });
+    document.querySelectorAll('.sidebar a[href^="#"]').forEach(function (a) {
+      var t = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+      a.style.display = (t && !shownIn(t, c)) ? 'none' : '';
+    });
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/\.html(\?|#|$)/.test(h) || /^[a-z]+:/i.test(h)) return;
+      try {
+        var u = new URL(h, location.href);
+        if (c === codes[0]) u.searchParams.delete('course'); else u.searchParams.set('course', c);
+        a.setAttribute('href', h.split(/[?#]/)[0] + u.search + u.hash);
+      } catch (e) {}
+    });
+    try {
+      var here = new URL(location.href);
+      if (c === codes[0]) here.searchParams.delete('course'); else here.searchParams.set('course', c);
+      history.replaceState(null, '', here.pathname + here.search + here.hash);
+    } catch (e) {}
+  }
+  window.toggleCourse = function () {
+    var cur = root.getAttribute('data-course');
+    setCourse(codes[(codes.indexOf(cur) + 1) % codes.length]);
+  };
+  var q = null;
+  try { q = new URLSearchParams(location.search).get('course'); } catch (e) {}
+  setCourse(q || codes[0]);
 })();
 </script>
 </body>

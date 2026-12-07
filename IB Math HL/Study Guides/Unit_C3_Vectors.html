@@ -407,20 +407,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -449,8 +457,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <meta name="dingrui:courses" content="hl,sl">
@@ -474,7 +482,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -495,7 +503,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -539,7 +547,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">23 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">22 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
         <a class="sidebar-course-link" href="Unit_A1_Sequences_and_Series.html"><span data-lang="en">Unit A1: Sequences &amp; Series</span><span data-lang="zh">单元 A1：数列与级数</span></a>
         <a class="sidebar-course-link" href="Unit_A2_Exponents_and_Logarithms.html"><span data-lang="en">Unit A2: Exponents &amp; Logarithms</span><span data-lang="zh">单元 A2：指数与对数</span></a>
@@ -551,7 +559,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
         <a class="sidebar-course-link" href="Unit_B3_Functions_with_Asymptotes.html"><span data-lang="en">Unit B3: Functions with Asymptotes</span><span data-lang="zh">单元 B3：含渐近线的函数</span></a>
         <a class="sidebar-course-link" href="Unit_B4_Trigonometric_Functions.html"><span data-lang="en">Unit B4: Trigonometric Functions</span><span data-lang="zh">单元 B4：三角函数</span></a>
         <a class="sidebar-course-link" href="Unit_B5_Transformations_of_Graphs_and_Functions.html"><span data-lang="en">Unit B5: Transformations of Graphs and Functions</span><span data-lang="zh">单元 B5：图像与函数的变换</span></a>
-        <a class="sidebar-course-link" href="https://www.dingruischolars.com/signup?utm_source=notes&utm_medium=crosslink_lock&utm_campaign=ib_math_hl&utm_content=unit_c3_vectors__gated_en"><span data-lang="en">Unit C: Geometry</span><span data-lang="zh">单元 C：几何</span></a>
         <a class="sidebar-course-link" href="Unit_C1_Surface_Areas_Volumes_Circles.html"><span data-lang="en">Unit C1: Surface Areas, Volumes and Measurement in Circles</span><span data-lang="zh">单元 C1：表面积、体积与圆的度量</span></a>
         <a class="sidebar-course-link" href="Unit_C2_Trigonometry_Applications.html"><span data-lang="en">Unit C2: Trigonometry and its Applications</span><span data-lang="zh">单元 C2：三角学及其应用</span></a>
         <a class="sidebar-course-link sidebar-course-link--current" href="Unit_C3_Vectors.html" aria-current="page"><span data-lang="en">Unit C3: Vectors</span><span data-lang="zh">单元 C3：向量</span></a>
@@ -577,11 +584,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="hero-overline">IB Mathematics: Analysis &amp; Approaches HL · 鼎睿学苑</div>
   <h1><span data-lang="en">Unit C3: Vectors</span><span data-lang="zh">单元 C3：向量</span></h1>
   <p class="hero-sub">
-    <span data-lang="en">The geometry of arrows in space. Vectors carry both magnitude and direction, and the algebra that operates on them (addition, scalar multiplication, dot product, cross product) translates classical Euclidean geometry into coordinates that a calculator can handle. The HL syllabus uses vectors for lines, planes, and distances in three dimensions. Every section follows the same arc: define the operation in components, prove the geometric meaning, then apply to a canonical exam set-up.</span><span data-lang="zh">本单元研究"空间中的箭头"的几何。向量同时携带大小与方向，作用于其上的代数（加法、数乘、点积、叉积）把欧氏几何译成计算器能处理的坐标。HL 大纲用向量处理三维空间中的直线、平面与距离。每节的叙事都遵循同一弧线：先以分量定义运算，再证其几何意义，最后应用到一类典型考题。</span>
+    <span data-lang="en">The geometry of arrows in space. Vectors carry magnitude and direction. Their algebra (addition, scalar multiplication, dot product, cross product) turns Euclidean geometry into coordinates. The HL syllabus uses vectors for lines, planes and distances in three dimensions. Each section defines an operation in components, proves its geometric meaning, then applies it to a standard exam set-up.</span><span data-lang="zh">本单元研究"空间中的箭头"的几何。向量同时携带大小与方向，作用于其上的代数（加法、数乘、点积、叉积）把欧氏几何译成计算器能处理的坐标。HL 大纲用向量处理三维空间中的直线、平面与距离。每节的叙事都遵循同一弧线：先以分量定义运算，再证其几何意义，最后应用到一类典型考题。</span>
   </p>
   <div class="hero-meta">
     <span class="chip chip-maroon">IB AA HL · AHL 3.12 to 3.18</span>
-    <span class="chip chip-purple"><span data-lang="en">6 Concepts · Entire unit</span><span data-lang="zh">6 个核心概念 · 全单元</span></span>
     <span class="chip chip-gold"><span data-lang="en">HL-only</span><span data-lang="zh">仅 HL</span></span>
   </div>
 </section>
@@ -670,8 +676,12 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <details>
     <summary><span data-lang="en">Going deeper: why magnitude is a Pythagorean sum</span><span data-lang="zh">深入：为何模长是勾股和</span></summary>
     <div class="detail-body">
-      <p data-lang="en">In two dimensions, the segment from the origin to $(a_1, a_2)$ is the hypotenuse of a right triangle with legs $a_1$ and $a_2$, so its length is $\sqrt{a_1^{2} + a_2^{2}}$ by Pythagoras. In three dimensions, apply Pythagoras twice: first in the $xy$-plane to get the projection length $\sqrt{a_1^{2} + a_2^{2}}$, then in the plane containing that projection and the $z$-axis to combine with $a_3$. The result is $\sqrt{(a_1^{2} + a_2^{2}) + a_3^{2}}$, which is the formula above. The pattern extends to $n$ dimensions: the magnitude of $(a_1, \dots, a_n)$ is $\sqrt{a_1^{2} + \cdots + a_n^{2}}$, which is the definition of the Euclidean norm.</p>
-      <p data-lang="zh">二维时，从原点到 $(a_1, a_2)$ 的线段是腿长 $a_1$ 与 $a_2$ 的直角三角形的斜边，由勾股定理其长度为 $\sqrt{a_1^{2} + a_2^{2}}$。三维时连用两次勾股：先在 $xy$ 平面得投影长度 $\sqrt{a_1^{2} + a_2^{2}}$，再在含该投影与 $z$ 轴的平面中与 $a_3$ 合成，结果为 $\sqrt{(a_1^{2} + a_2^{2}) + a_3^{2}}$，即上面公式。此模式推广到 $n$ 维：$(a_1, \dots, a_n)$ 的模长为 $\sqrt{a_1^{2} + \cdots + a_n^{2}}$，即欧氏范数的定义。</p>
+      <p data-lang="en">In two dimensions, the segment from the origin to $(a_1, a_2)$ is the hypotenuse of a right triangle with legs $a_1$ and $a_2$, so its length is $\sqrt{a_1^{2} + a_2^{2}}$ by Pythagoras.</p>
+      <p data-lang="zh">二维时，从原点到 $(a_1, a_2)$ 的线段是腿长 $a_1$ 与 $a_2$ 的直角三角形的斜边，由勾股定理其长度为 $\sqrt{a_1^{2} + a_2^{2}}$。</p>
+      <p data-lang="en">In three dimensions, apply Pythagoras twice: first in the $xy$-plane to get the projection length $\sqrt{a_1^{2} + a_2^{2}}$, then in the plane containing that projection and the $z$-axis to combine with $a_3$. The result is $\sqrt{(a_1^{2} + a_2^{2}) + a_3^{2}}$, which is the formula above.</p>
+      <p data-lang="zh">三维时连用两次勾股：先在 $xy$ 平面得投影长度 $\sqrt{a_1^{2} + a_2^{2}}$，再在含该投影与 $z$ 轴的平面中与 $a_3$ 合成，结果为 $\sqrt{(a_1^{2} + a_2^{2}) + a_3^{2}}$，即上面公式。</p>
+      <p data-lang="en">The pattern extends to $n$ dimensions: the magnitude of $(a_1, \dots, a_n)$ is $\sqrt{a_1^{2} + \cdots + a_n^{2}}$, which is the definition of the Euclidean norm.</p>
+      <p data-lang="zh">此模式推广到 $n$ 维：$(a_1, \dots, a_n)$ 的模长为 $\sqrt{a_1^{2} + \cdots + a_n^{2}}$，即欧氏范数的定义。</p>
     </div>
   </details>
 
@@ -693,7 +703,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="concept-box red">
-    <strong><span data-lang="en">Common Mistake: start minus end</span><span data-lang="zh">常见错误：起点减终点</span></strong>
+    <strong><span data-lang="en">Pitfall: start minus end</span><span data-lang="zh">陷阱：起点减终点</span></strong>
     <p data-lang="en">Writing $\overrightarrow{AB} = \mathbf{a} - \mathbf{b}$ reverses the direction. The magnitude is unchanged, so the slip stays hidden until a later step (a line equation, a ratio point) uses the direction. Say "end minus start" each time you form a displacement.</p>
     <p data-lang="zh">写成 $\overrightarrow{AB} = \mathbf{a} - \mathbf{b}$ 会把方向弄反。模长不变，所以这个错误会一直隐藏，直到后面的步骤（直线方程、定比分点）用到方向才暴露。每次构造位移时都默念"终点减起点"。</p>
   </div>
@@ -729,6 +739,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">For $A(3, -1, 2)$ and $B(5, 3, -2)$, find the midpoint $M$ of $AB$ and the distance $AB$.</span><span data-lang="zh">对 $A(3, -1, 2)$ 与 $B(5, 3, -2)$，求 $AB$ 的中点 $M$ 与距离 $AB$。</span></summary>
       <div class="sg-a"><p data-lang="en">$\mathbf{m} = \tfrac{1}{2}(\mathbf{a} + \mathbf{b}) = \tfrac{1}{2}(8, 2, 0) = (4, 1, 0)$. $\overrightarrow{AB} = (2, 4, -4)$, so $AB = \sqrt{4 + 16 + 16} = \sqrt{36} = 6$.</p><p data-lang="zh">$\mathbf{m} = \tfrac{1}{2}(\mathbf{a} + \mathbf{b}) = \tfrac{1}{2}(8, 2, 0) = (4, 1, 0)$。$\overrightarrow{AB} = (2, 4, -4)$，所以 $AB = \sqrt{4 + 16 + 16} = \sqrt{36} = 6$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">For $A(2, -1, 3)$ and $B(5, 1, 0)$, state the position vector $\mathbf{a}$ of $A$ in $\mathbf{i}, \mathbf{j}, \mathbf{k}$ form, and find $\overrightarrow{AB}$ as a column vector.</span><span data-lang="zh">对 $A(2, -1, 3)$ 与 $B(5, 1, 0)$，写出 $A$ 的位置向量 $\mathbf{a}$（用 $\mathbf{i}, \mathbf{j}, \mathbf{k}$ 形式），并把 $\overrightarrow{AB}$ 写成列向量。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\mathbf{a} = \overrightarrow{OA} = 2\mathbf{i} - \mathbf{j} + 3\mathbf{k}$: the arrow from the origin to $A$, whose components are the coordinates of $A$. End minus start: $\overrightarrow{AB} = \mathbf{b} - \mathbf{a} = \begin{pmatrix} 3 \\ 2 \\ -3 \end{pmatrix}$.</p><p data-lang="zh">$\mathbf{a} = \overrightarrow{OA} = 2\mathbf{i} - \mathbf{j} + 3\mathbf{k}$：从原点指向 $A$ 的箭头，其分量就是 $A$ 的坐标。终点减起点：$\overrightarrow{AB} = \mathbf{b} - \mathbf{a} = \begin{pmatrix} 3 \\ 2 \\ -3 \end{pmatrix}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Given $\mathbf{a} = 2\mathbf{i} - \mathbf{j} + 3\mathbf{k}$ and $\mathbf{b} = \mathbf{i} + 4\mathbf{j} - 2\mathbf{k}$, calculate $2\mathbf{a} - 3\mathbf{b}$.</span><span data-lang="zh">已知 $\mathbf{a} = 2\mathbf{i} - \mathbf{j} + 3\mathbf{k}$，$\mathbf{b} = \mathbf{i} + 4\mathbf{j} - 2\mathbf{k}$，计算 $2\mathbf{a} - 3\mathbf{b}$。</span></summary>
+      <div class="sg-a"><p data-lang="en">Scale, then subtract component by component: $2\mathbf{a} = 4\mathbf{i} - 2\mathbf{j} + 6\mathbf{k}$ and $3\mathbf{b} = 3\mathbf{i} + 12\mathbf{j} - 6\mathbf{k}$, so $2\mathbf{a} - 3\mathbf{b} = \mathbf{i} - 14\mathbf{j} + 12\mathbf{k}$.</p><p data-lang="zh">先数乘，再逐分量相减：$2\mathbf{a} = 4\mathbf{i} - 2\mathbf{j} + 6\mathbf{k}$，$3\mathbf{b} = 3\mathbf{i} + 12\mathbf{j} - 6\mathbf{k}$，所以 $2\mathbf{a} - 3\mathbf{b} = \mathbf{i} - 14\mathbf{j} + 12\mathbf{k}$。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">Are the points $P(1, 0, 2)$, $Q(2, 3, 3)$ and $R(4, 9, 6)$ collinear? Justify your answer.</span><span data-lang="zh">点 $P(1, 0, 2)$、$Q(2, 3, 3)$、$R(4, 9, 6)$ 是否共线？说明理由。</span></summary>
@@ -817,16 +835,18 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: why both dot-product formulas agree</span><span data-lang="zh">深入：两种点积公式为何一致</span></summary>
-    <div class="detail-body">
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the dot product from the cosine rule</span><span data-lang="zh">第一性原理：由余弦定理推出点积</span></div>
+      <p data-lang="en">Draw $\mathbf{u}$ and $\mathbf{v}$ from the same point, with angle $\theta$ between them. The third side of the triangle joins their tips, and as a vector it is $\mathbf{u} - \mathbf{v}$.</p>
+      <p data-lang="zh">把 $\mathbf{u}$ 与 $\mathbf{v}$ 画成从同一点出发，夹角为 $\theta$。三角形的第三边连接两者的终点，作为向量它就是 $\mathbf{u} - \mathbf{v}$。</p>
       <p data-lang="en">Start with the law of cosines applied to the triangle with sides $\mathbf{u}$, $\mathbf{v}$, $\mathbf{u} - \mathbf{v}$:</p>
       <p data-lang="zh">对三边为 $\mathbf{u}$、$\mathbf{v}$、$\mathbf{u} - \mathbf{v}$ 的三角形使用余弦定理：</p>
       $$ |\mathbf{u} - \mathbf{v}|^{2} \;=\; |\mathbf{u}|^{2} + |\mathbf{v}|^{2} - 2 |\mathbf{u}|\,|\mathbf{v}|\,\cos\theta. $$
       <p data-lang="en">Expand the left side in components: $|\mathbf{u} - \mathbf{v}|^{2} = (u_1 - v_1)^{2} + (u_2 - v_2)^{2} + (u_3 - v_3)^{2} = |\mathbf{u}|^{2} + |\mathbf{v}|^{2} - 2(u_1 v_1 + u_2 v_2 + u_3 v_3)$. Comparing the two expressions and cancelling gives $u_1 v_1 + u_2 v_2 + u_3 v_3 = |\mathbf{u}|\,|\mathbf{v}|\,\cos\theta$, which is the identity of the two formulas.</p>
       <p data-lang="zh">把左边按分量展开：$|\mathbf{u} - \mathbf{v}|^{2} = (u_1 - v_1)^{2} + (u_2 - v_2)^{2} + (u_3 - v_3)^{2} = |\mathbf{u}|^{2} + |\mathbf{v}|^{2} - 2(u_1 v_1 + u_2 v_2 + u_3 v_3)$。与上式相比并消去同类项，得 $u_1 v_1 + u_2 v_2 + u_3 v_3 = |\mathbf{u}|\,|\mathbf{v}|\,\cos\theta$，即两种公式等价。</p>
-    </div>
-  </details>
+      <p data-lang="en"><strong>Check with Worked Example C3.2.</strong> $\mathbf{u} - \mathbf{v} = (-1, 1, 2)$, so $|\mathbf{u} - \mathbf{v}|^{2} = 6$, and the cosine rule side is $9 + 5 - 2(4) = 6$.</p>
+      <p data-lang="zh"><strong>用例题 C3.2 验证。</strong>$\mathbf{u} - \mathbf{v} = (-1, 1, 2)$，所以 $|\mathbf{u} - \mathbf{v}|^{2} = 6$，而余弦定理一侧为 $9 + 5 - 2(4) = 6$。</p>
+  </div>
 
   <div class="quiz" data-answer="0">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">For which value of $k$ are the vectors $(1, k, 2)$ and $(3, -1, k)$ perpendicular?</span><span data-lang="zh">$k$ 取何值时，向量 $(1, k, 2)$ 与 $(3, -1, k)$ 垂直？</span></div><div class="quiz-number">C3.2 · Q1</div></div>
@@ -910,7 +930,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="concept-box red">
-    <strong><span data-lang="en">Common Mistake: cancelling a dot product</span><span data-lang="zh">常见错误：约去点积</span></strong>
+    <strong><span data-lang="en">Pitfall: cancelling a dot product</span><span data-lang="zh">陷阱：约去点积</span></strong>
     <p data-lang="en">$\mathbf{u} \cdot \mathbf{v} = \mathbf{u} \cdot \mathbf{w}$ does not imply $\mathbf{v} = \mathbf{w}$. With $\mathbf{u} = (1, 0, 0)$, $\mathbf{v} = (0, 1, 0)$ and $\mathbf{w} = (0, 0, 1)$, both products are $0$ but $\mathbf{v} \ne \mathbf{w}$. It only gives $\mathbf{u} \cdot (\mathbf{v} - \mathbf{w}) = 0$, so $\mathbf{u} \perp (\mathbf{v} - \mathbf{w})$ or $\mathbf{v} = \mathbf{w}$. The scalar product is a number, so there is no "dividing by $\mathbf{u}$".</p>
     <p data-lang="zh">由 $\mathbf{u} \cdot \mathbf{v} = \mathbf{u} \cdot \mathbf{w}$ 推不出 $\mathbf{v} = \mathbf{w}$。取 $\mathbf{u} = (1, 0, 0)$、$\mathbf{v} = (0, 1, 0)$、$\mathbf{w} = (0, 0, 1)$，两个点积都是 $0$，但 $\mathbf{v} \ne \mathbf{w}$。它只能给出 $\mathbf{u} \cdot (\mathbf{v} - \mathbf{w}) = 0$，即 $\mathbf{u} \perp (\mathbf{v} - \mathbf{w})$ 或 $\mathbf{v} = \mathbf{w}$。标量积是一个数，不存在"除以 $\mathbf{u}$"这种运算。</p>
   </div>
@@ -932,6 +952,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="sg-a"><p data-lang="en">The dot product is $-1 + 0 + 0 = -1$ and both magnitudes are $\sqrt{2}$, so $\cos\theta = \tfrac{-1}{2}$ and $\theta = 120^{\circ}$ (that is, $\tfrac{2\pi}{3}$). The negative dot product signals the obtuse angle.</p><p data-lang="zh">点积为 $-1 + 0 + 0 = -1$，两个模长都是 $\sqrt{2}$，所以 $\cos\theta = \tfrac{-1}{2}$，$\theta = 120^{\circ}$（即 $\tfrac{2\pi}{3}$）。点积为负说明夹角为钝角。</p></div>
     </details>
     <details class="sg-q">
+      <summary><span data-lang="en">Without finding any angle, deduce whether the angle between $(3, 1, -2)$ and $(1, 2, 2)$ is acute, right or obtuse. Do the same for $(3, 1, -2)$ and $(-1, 1, 1)$.</span><span data-lang="zh">不求角度，推断 $(3, 1, -2)$ 与 $(1, 2, 2)$ 的夹角是锐角、直角还是钝角。再对 $(3, 1, -2)$ 与 $(-1, 1, 1)$ 做同样的判断。</span></summary>
+      <div class="sg-a"><p data-lang="en">$(3, 1, -2) \cdot (1, 2, 2) = 3 + 2 - 4 = 1 &gt; 0$, so the angle is acute. $(3, 1, -2) \cdot (-1, 1, 1) = -3 + 1 - 2 = -4 &lt; 0$, so that angle is obtuse. Only the sign of the scalar product is needed, because the magnitudes are positive.</p><p data-lang="zh">$(3, 1, -2) \cdot (1, 2, 2) = 3 + 2 - 4 = 1 &gt; 0$，所以夹角为锐角。$(3, 1, -2) \cdot (-1, 1, 1) = -3 + 1 - 2 = -4 &lt; 0$，所以这个夹角为钝角。只需要看标量积的符号，因为模长都是正数。</p></div>
+    </details>
+    <details class="sg-q">
       <summary><span data-lang="en">Given $|\mathbf{u}| = 3$, $|\mathbf{v}| = 4$ and $\mathbf{u} \cdot \mathbf{v} = 2$, find $|\mathbf{u} + \mathbf{v}|$.</span><span data-lang="zh">已知 $|\mathbf{u}| = 3$、$|\mathbf{v}| = 4$、$\mathbf{u} \cdot \mathbf{v} = 2$，求 $|\mathbf{u} + \mathbf{v}|$。</span></summary>
       <div class="sg-a"><p data-lang="en">$|\mathbf{u} + \mathbf{v}|^{2} = |\mathbf{u}|^{2} + 2\,\mathbf{u} \cdot \mathbf{v} + |\mathbf{v}|^{2} = 9 + 4 + 16 = 29$, so $|\mathbf{u} + \mathbf{v}| = \sqrt{29}$. No components are needed: the properties of the scalar product do all the work.</p><p data-lang="zh">$|\mathbf{u} + \mathbf{v}|^{2} = |\mathbf{u}|^{2} + 2\,\mathbf{u} \cdot \mathbf{v} + |\mathbf{v}|^{2} = 9 + 4 + 16 = 29$，所以 $|\mathbf{u} + \mathbf{v}| = \sqrt{29}$。不需要分量：标量积的性质完成了全部工作。</p></div>
     </details>
@@ -949,14 +973,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
     <ul data-lang="en">
       <li>Write the vector equation of a line $\mathbf{r} = \mathbf{a} + \lambda\mathbf{d}$ from a point and a direction vector, or from two points.</li>
-      <li>Convert between the vector form and the parametric form of a line.</li>
+      <li>Convert between the vector, parametric and Cartesian forms of a line.</li>
       <li>Determine whether a given point lies on a given line.</li>
       <li>Calculate the acute angle between two lines from their direction vectors.</li>
       <li>Interpret $\mathbf{r} = \mathbf{r}_0 + t\mathbf{v}$ as motion with constant velocity, and calculate speed and position.</li>
     </ul>
     <ul data-lang="zh">
       <li>由一点与方向向量（<code>direction vector</code>），或由两点，写出（<code>write down</code>）直线的向量方程 $\mathbf{r} = \mathbf{a} + \lambda\mathbf{d}$。</li>
-      <li>在直线的向量式与参数式（<code>parametric form</code>）之间互相转换。</li>
+      <li>在直线的向量式、参数式（<code>parametric form</code>）与直角坐标式（<code>Cartesian form</code>）之间互相转换。</li>
       <li>判断（<code>determine</code>）给定点是否在给定直线上。</li>
       <li>由方向向量计算（<code>calculate</code>）两直线所成的锐角。</li>
       <li>把 $\mathbf{r} = \mathbf{r}_0 + t\mathbf{v}$ 解释为匀速运动，并计算速率与位置。</li>
@@ -1052,7 +1076,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <text x="170" y="166" text-anchor="end">λ = 1</text>
       <text x="103.9" y="140.1" text-anchor="middle">P(5, 0, 5), λ = 2</text>
       <text class="c2t" x="224" y="126" text-anchor="middle">d</text>
-      <text class="c3t" x="239.4" y="171.6" text-anchor="start">a</text>
+      <text class="c3t" x="233.4" y="171.6" text-anchor="start">a</text>
       <text class="c1t" x="291" y="130" text-anchor="start">r = a + λd</text>
     </svg>
     <figcaption><span data-lang="en">Figure 2. The line of Worked Example C3.3, $\mathbf{r} = (1, 2, 3) + \lambda(2, -1, 1)$, in cavalier oblique projection: the $y$-axis is horizontal, the $z$-axis vertical, and the $x$-axis is drawn at $45^{\circ}$ at full scale, so one unit has the same drawn length on all three axes. The position vector $\mathbf{a}$ (dashed) reaches the line at $A$; the direction vector $\mathbf{d}$ is one step along it, from $A$ to $(3, 1, 4)$. Read off that $\lambda = 0, 1, 2$ give equally spaced points, ending at $P(5, 0, 5)$ on the $xz$-plane. The dashed drops show the heights $z = 3$ at $A$ and $z = 5$ at $P$.</span><span data-lang="zh">图 2. 例题 C3.3 的直线 $\mathbf{r} = (1, 2, 3) + \lambda(2, -1, 1)$，采用斜等测（<code>cavalier oblique</code>）投影：$y$ 轴水平，$z$ 轴竖直，$x$ 轴画成 $45^{\circ}$ 且不缩短，因此一个单位在三条轴上的画长相同。位置向量 $\mathbf{a}$（虚线）到达直线上的点 $A$；方向向量 $\mathbf{d}$ 是沿直线从 $A$ 到 $(3, 1, 4)$ 的一步。可以读出 $\lambda = 0, 1, 2$ 给出等间距的点，最后到达 $xz$ 平面上的 $P(5, 0, 5)$。虚线垂足表示 $A$ 处高度 $z = 3$、$P$ 处高度 $z = 5$。</span></figcaption>
@@ -1060,8 +1084,35 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="concept-box orange">
     <strong><span data-lang="en">Reading the result of the test</span><span data-lang="zh">如何解读检验结果</span></strong>
-    <span data-lang="en">If one value of $\lambda$ satisfies all three parametric equations, the point is on the line. If the three equations give different $\lambda$ values, the point is not on the line. The usual slip is to solve one equation, find a $\lambda$ and stop: a single component that disagrees is enough to rule the point out, so always check the other two.</span><span data-lang="zh">若同一个 $\lambda$ 同时满足三个参数方程，该点在直线上。若三个方程给出不同的 $\lambda$，该点不在直线上。常见的失误是只解一个方程、求出 $\lambda$ 就停下：只要有一个分量不符就能排除该点，所以一定要检验另外两个分量。</span>
+    <span data-lang="en">If one value of $\lambda$ satisfies all three parametric equations, the point is on the line. If the three equations give different $\lambda$ values, the point is not on the line. Do not solve one equation, find a $\lambda$ and stop: a single component that disagrees is enough to rule the point out, so always check the other two.</span><span data-lang="zh">若同一个 $\lambda$ 同时满足三个参数方程，该点在直线上。若三个方程给出不同的 $\lambda$，该点不在直线上。不要只解一个方程、求出 $\lambda$ 就停下：只要有一个分量不符就能排除该点，所以一定要检验另外两个分量。</span>
   </div>
+
+  <h3><span data-lang="en">Three forms of a line</span><span data-lang="zh">直线的三种形式</span></h3>
+
+  <p data-lang="en">The same line can be written in three forms. Each form carries the same two pieces of information: a point $(a_1, a_2, a_3)$ on the line and a direction $(d_1, d_2, d_3)$.</p>
+  <p data-lang="zh">同一条直线可以写成三种形式。每种形式携带的信息相同：直线上的一点 $(a_1, a_2, a_3)$ 与一个方向 $(d_1, d_2, d_3)$。</p>
+  <div class="table-wrap" data-lang="en">
+    <table>
+      <thead><tr><th>Form</th><th>Equation</th><th>When to use it</th></tr></thead>
+      <tbody>
+        <tr><td>Vector</td><td>$\mathbf{r} = \mathbf{a} + \lambda\mathbf{d}$</td><td>Setting up a line from a point and a direction, or from two points; motion with constant velocity.</td></tr>
+        <tr><td>Parametric</td><td>$x = a_1 + \lambda d_1$, $y = a_2 + \lambda d_2$, $z = a_3 + \lambda d_3$</td><td>Testing a point, intersecting two lines, substituting into the equation of a plane.</td></tr>
+        <tr><td>Cartesian</td><td>$\dfrac{x - a_1}{d_1} = \dfrac{y - a_2}{d_2} = \dfrac{z - a_3}{d_3}$</td><td>Reading off a point and a direction at a glance. It needs every $d_i \ne 0$.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap" data-lang="zh">
+    <table>
+      <thead><tr><th>形式</th><th>方程</th><th>适用场合</th></tr></thead>
+      <tbody>
+        <tr><td>向量式</td><td>$\mathbf{r} = \mathbf{a} + \lambda\mathbf{d}$</td><td>由一点与方向，或由两点建立直线；匀速运动问题。</td></tr>
+        <tr><td>参数式</td><td>$x = a_1 + \lambda d_1$, $y = a_2 + \lambda d_2$, $z = a_3 + \lambda d_3$</td><td>检验一个点、求两直线的交点、代入平面方程。</td></tr>
+        <tr><td>直角坐标式（<code>Cartesian</code>）</td><td>$\dfrac{x - a_1}{d_1} = \dfrac{y - a_2}{d_2} = \dfrac{z - a_3}{d_3}$</td><td>一眼读出一点与方向。要求每个 $d_i \ne 0$。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p data-lang="en"><strong>Converting.</strong> In the Cartesian form each fraction equals $\lambda$. Set each one equal to $\lambda$ and solve for $x$, $y$ and $z$ to get the parametric form. The numerators give the point and the denominators give the direction. If one $d_i = 0$, that coordinate is constant and is written as a separate equation, such as $x = 4$.</p>
+  <p data-lang="zh"><strong>形式互换。</strong>直角坐标式中每个分式都等于 $\lambda$。令每个分式等于 $\lambda$，解出 $x$、$y$、$z$，就得到参数式。分子给出点，分母给出方向。若某个 $d_i = 0$，对应坐标是常数，要单独写成一个方程，例如 $x = 4$。</p>
 
   <h3><span data-lang="en">Angle between two lines and motion along a line</span><span data-lang="zh">两直线的夹角与沿直线的运动</span></h3>
 
@@ -1074,7 +1125,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="concept-box red">
-    <strong><span data-lang="en">Common Mistake: using position vectors in the angle formula</span><span data-lang="zh">常见错误：在夹角公式中用位置向量</span></strong>
+    <strong><span data-lang="en">Pitfall: using position vectors in the angle formula</span><span data-lang="zh">陷阱：在夹角公式中用位置向量</span></strong>
     <p data-lang="en">For $L_1: \mathbf{r} = (2, 0, 1) + \lambda(2, 3, -2)$ the direction is $(2, 3, -2)$; the point $(2, 0, 1)$ plays no part in the angle. Feeding position vectors into the formula gives the angle between two arrows from the origin, which has nothing to do with the lines.</p>
     <p data-lang="zh">对 $L_1: \mathbf{r} = (2, 0, 1) + \lambda(2, 3, -2)$，方向是 $(2, 3, -2)$；点 $(2, 0, 1)$ 与夹角无关。把位置向量代入公式，求出的是从原点出发的两个箭头的夹角，与这两条直线毫无关系。</p>
   </div>
@@ -1114,8 +1165,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">A line has infinitely many correct vector equations: any point on it with any nonzero multiple of the direction. If your equation looks different from the one in a later part of the question, test it (the given point satisfies yours, and the directions are parallel) instead of assuming one is wrong. Always write "$\mathbf{r} =$" in front: $(1, 2, 3) + \lambda(2, -1, 1)$ on its own is an expression, not an equation.</p>
-    <p data-lang="zh">一条直线有无数个正确的向量方程：直线上的任一点配上方向向量的任一非零倍数都可以。若你的方程与题目后面小问给出的方程看起来不同，先检验（给出的点满足你的方程，且方向平行），不要直接认定其中一个是错的。前面一定要写"$\mathbf{r} =$"：单独的 $(1, 2, 3) + \lambda(2, -1, 1)$ 只是表达式，不是方程。</p>
+    <p data-lang="en">A line has infinitely many correct vector equations: any point on it with any nonzero multiple of the direction.</p>
+    <p data-lang="zh">一条直线有无数个正确的向量方程：直线上的任一点配上方向向量的任一非零倍数都可以。</p>
+    <p data-lang="en">If your equation looks different from the one in a later part of the question, test it (the given point satisfies yours, and the directions are parallel) instead of assuming one is wrong. Always write "$\mathbf{r} =$" in front: $(1, 2, 3) + \lambda(2, -1, 1)$ on its own is an expression, not an equation.</p>
+    <p data-lang="zh">若你的方程与题目后面小问给出的方程看起来不同，先检验（给出的点满足你的方程，且方向平行），不要直接认定其中一个是错的。前面一定要写"$\mathbf{r} =$"：单独的 $(1, 2, 3) + \lambda(2, -1, 1)$ 只是表达式，不是方程。</p>
   </div>
 
   <div class="sg-check">
@@ -1127,6 +1180,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">Does the point $(5, 1, 5)$ lie on $\mathbf{r} = (1, 2, 3) + \lambda(2, -1, 1)$?</span><span data-lang="zh">点 $(5, 1, 5)$ 是否在 $\mathbf{r} = (1, 2, 3) + \lambda(2, -1, 1)$ 上？</span></summary>
       <div class="sg-a"><p data-lang="en">From $x$: $1 + 2\lambda = 5$, so $\lambda = 2$. Then $y = 2 - 2 = 0 \ne 1$. The $y$-component disagrees, so the point is not on the line (compare $(5, 0, 5)$ in Worked Example C3.3, which is).</p><p data-lang="zh">由 $x$：$1 + 2\lambda = 5$，得 $\lambda = 2$。此时 $y = 2 - 2 = 0 \ne 1$。$y$ 分量不符，所以该点不在直线上（对比例题 C3.3 中的 $(5, 0, 5)$，它在直线上）。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Convert the line $\dfrac{x - 1}{2} = \dfrac{y + 3}{-1} = \dfrac{z}{4}$ to vector form and find its point at $\lambda = 1$. Then convert the line of Worked Example C3.3 to Cartesian form.</span><span data-lang="zh">把直线 $\dfrac{x - 1}{2} = \dfrac{y + 3}{-1} = \dfrac{z}{4}$ 化为向量式，并求 $\lambda = 1$ 时的点。再把例题 C3.3 的直线化为直角坐标式。</span></summary>
+      <div class="sg-a"><p data-lang="en">Set each fraction equal to $\lambda$: $x = 1 + 2\lambda$, $y = -3 - \lambda$, $z = 4\lambda$. So $\mathbf{r} = (1, -3, 0) + \lambda(2, -1, 4)$, and $\lambda = 1$ gives $(3, -4, 4)$.</p><p data-lang="zh">令每个分式等于 $\lambda$：$x = 1 + 2\lambda$，$y = -3 - \lambda$，$z = 4\lambda$。所以 $\mathbf{r} = (1, -3, 0) + \lambda(2, -1, 4)$，$\lambda = 1$ 时得 $(3, -4, 4)$。</p><p data-lang="en">The line of Worked Example C3.3 has point $(1, 2, 3)$ and direction $(2, -1, 1)$, so its Cartesian form is $\dfrac{x - 1}{2} = \dfrac{y - 2}{-1} = \dfrac{z - 3}{1}$.</p><p data-lang="zh">例题 C3.3 的直线过点 $(1, 2, 3)$，方向为 $(2, -1, 1)$，所以其直角坐标式为 $\dfrac{x - 1}{2} = \dfrac{y - 2}{-1} = \dfrac{z - 3}{1}$。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">Find the acute angle between lines with direction vectors $(2, 1, -2)$ and $(3, 0, 4)$.</span><span data-lang="zh">求方向向量分别为 $(2, 1, -2)$ 与 $(3, 0, 4)$ 的两直线所成的锐角。</span></summary>
@@ -1180,7 +1237,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li><strong>Parallel.</strong> Direction vectors are scalar multiples of each other. Either the lines coincide (same line, infinitely many common points) or they share no points.</li>
       <li><strong>Skew.</strong> The lines are neither parallel nor intersecting. They live in different parallel planes; no common point exists. Skew is the case that has no analogue in two dimensions.</li>
     </ul>
-    <strong>The procedure.</strong> Set the parametric equations of the two lines equal (using <em>different</em> parameter names, typically $\lambda$ and $\mu$). This gives three equations in two unknowns. Solve two of them; substitute into the third.
+    <strong>The procedure.</strong> Set the parametric equations of the two lines equal (using <em>different</em> parameter names, for example $\lambda$ and $\mu$). This gives three equations in two unknowns. Solve two of them; substitute into the third.
     <ul style="margin: 6px 0 0 22px; font-size: 0.94rem;">
       <li>If all three are simultaneously satisfied: <strong>intersecting</strong>. Substitute back to find the common point.</li>
       <li>If no $(\lambda, \mu)$ satisfies all three: lines are <strong>skew</strong> (assuming non-parallel directions) or <strong>parallel without coincidence</strong> (parallel directions).</li>
@@ -1193,7 +1250,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li><strong>平行。</strong>方向向量互为数乘。要么重合（同一直线、无穷多公共点），要么无公共点。</li>
       <li><strong>异面。</strong>既不平行也不相交。两直线落在两个平行平面内，无公共点。异面是二维所没有的情形。</li>
     </ul>
-    <strong>判定流程。</strong>把两直线的参数方程相等（参数取<em>不同</em>字母，常用 $\lambda$ 与 $\mu$）。得三式两未知。取其中两式解出，代入第三式验证。
+    <strong>判定流程。</strong>把两直线的参数方程相等（参数取<em>不同</em>字母，例如 $\lambda$ 与 $\mu$）。得三式两未知。取其中两式解出，代入第三式验证。
     <ul style="margin: 6px 0 0 22px; font-size: 0.94rem;">
       <li>若三式同时成立：<strong>相交</strong>，回代求公共点。</li>
       <li>若无 $(\lambda, \mu)$ 使三式同时成立：方向不平行则<strong>异面</strong>；方向平行则<strong>平行不重合</strong>。</li>
@@ -1220,8 +1277,12 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <details>
     <summary><span data-lang="en">Going deeper: why "two of three" is the right verification rule</span><span data-lang="zh">深入：为何用"三式中取两式"验证</span></summary>
     <div class="detail-body">
-      <p data-lang="en">Two parametric lines in three dimensions give a system of three linear equations in two unknowns $(\lambda, \mu)$. Generically, three equations in two unknowns are overdetermined: two independent equations among them determine $(\lambda, \mu)$ uniquely, and the remaining equation acts as a consistency check. If the third holds, the lines meet at that $(\lambda, \mu)$; if it fails, the system is inconsistent and there is no common point. The "two of three" procedure is the cleanest version of this argument, and it is easy to set out line by line.</p>
-      <p data-lang="zh">三维空间中两条参数直线给出三式两未知 $(\lambda, \mu)$ 的线性方程组。三式两未知一般属"超定"：其中两个独立的方程可唯一确定 $(\lambda, \mu)$，剩下的一式则是相容性的验证。若第三式成立，两直线在该 $(\lambda, \mu)$ 处相交；若失败则方程组不一致，无公共点。"取两式解、第三式验"是上述论证最简洁的写法，也便于逐行写清楚。</p>
+      <p data-lang="en">Two parametric lines in three dimensions give a system of three linear equations in two unknowns $(\lambda, \mu)$. Generically, three equations in two unknowns are overdetermined: two independent equations among them determine $(\lambda, \mu)$ uniquely, and the remaining equation acts as a consistency check.</p>
+      <p data-lang="zh">三维空间中两条参数直线给出三式两未知 $(\lambda, \mu)$ 的线性方程组。三式两未知一般属"超定"：其中两个独立的方程可唯一确定 $(\lambda, \mu)$，剩下的一式则是相容性的验证。</p>
+      <p data-lang="en">If the third holds, the lines meet at that $(\lambda, \mu)$; if it fails, the system is inconsistent and there is no common point.</p>
+      <p data-lang="zh">若第三式成立，两直线在该 $(\lambda, \mu)$ 处相交；若失败则方程组不一致，无公共点。</p>
+      <p data-lang="en">The "two of three" procedure is the cleanest version of this argument, and it is easy to set out line by line.</p>
+      <p data-lang="zh">"取两式解、第三式验"是上述论证最简洁的写法，也便于逐行写清楚。</p>
     </div>
   </details>
 
@@ -1229,12 +1290,41 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="concept-box">
     <strong><span data-lang="en">When the directions are parallel</span><span data-lang="zh">方向平行时</span></strong>
-    <p data-lang="en">If $\mathbf{d}_2 = k\,\mathbf{d}_1$, the lines are parallel, and one test decides the rest: take the known point of $L_2$ and check whether it lies on $L_1$. If it does, the lines are <strong>coincident</strong> (two equations for the same line, infinitely many common points). If it does not, they are distinct <strong>parallel lines</strong> with no common point. Solving for $\lambda$ and $\mu$ cannot finish this case on its own, because parallel directions make the system either inconsistent or dependent.</p>
-    <p data-lang="zh">若 $\mathbf{d}_2 = k\,\mathbf{d}_1$，两直线平行，剩下的只需一次检验：取 $L_2$ 上的已知点，检查它是否在 $L_1$ 上。若在，两直线<strong>重合</strong>（<code>coincident</code>，同一条直线的两个方程，有无穷多公共点）。若不在，它们是不同的<strong>平行直线</strong>（<code>parallel lines</code>），没有公共点。仅靠解 $\lambda$ 与 $\mu$ 无法单独完成这种情形，因为方向平行时方程组要么不相容，要么相关。</p>
+    <p data-lang="en">If $\mathbf{d}_2 = k\,\mathbf{d}_1$, the lines are parallel, and one test decides the rest: take the known point of $L_2$ and check whether it lies on $L_1$.</p>
+    <p data-lang="zh">若 $\mathbf{d}_2 = k\,\mathbf{d}_1$，两直线平行，剩下的只需一次检验：取 $L_2$ 上的已知点，检查它是否在 $L_1$ 上。</p>
+    <p data-lang="en">If it does, the lines are <strong>coincident</strong> (two equations for the same line, infinitely many common points). If it does not, they are distinct <strong>parallel lines</strong> with no common point.</p>
+    <p data-lang="zh">若在，两直线<strong>重合</strong>（<code>coincident</code>，同一条直线的两个方程，有无穷多公共点）。若不在，它们是不同的<strong>平行直线</strong>（<code>parallel lines</code>），没有公共点。</p>
+    <p data-lang="en">Solving for $\lambda$ and $\mu$ cannot finish this case on its own, because parallel directions make the system either inconsistent or dependent.</p>
+    <p data-lang="zh">仅靠解 $\lambda$ 与 $\mu$ 无法单独完成这种情形，因为方向平行时方程组要么不相容，要么相关。</p>
+  </div>
+
+  <p data-lang="en"><strong>Two tests settle every case.</strong> First compare the direction vectors, then solve the three component equations. The table lists the four outcomes.</p>
+  <p data-lang="zh"><strong>两项检验即可判定所有情形。</strong>先比较方向向量，再解三个分量方程。下表列出四种结果。</p>
+  <div class="table-wrap" data-lang="en">
+    <table>
+      <thead><tr><th>Case</th><th>Direction vectors</th><th>The three equations</th><th>Common points</th></tr></thead>
+      <tbody>
+        <tr><td>Intersecting</td><td>Not parallel</td><td>One pair $(\lambda, \mu)$ satisfies all three</td><td>Exactly one</td></tr>
+        <tr><td>Skew</td><td>Not parallel</td><td>No solution: the values from two equations fail the third</td><td>None</td></tr>
+        <tr><td>Parallel, distinct</td><td>Parallel: $\mathbf{d}_2 = k\,\mathbf{d}_1$</td><td>No solution</td><td>None</td></tr>
+        <tr><td>Coincident</td><td>Parallel: $\mathbf{d}_2 = k\,\mathbf{d}_1$</td><td>Infinitely many solutions</td><td>Every point</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap" data-lang="zh">
+    <table>
+      <thead><tr><th>情形</th><th>方向向量</th><th>三个方程</th><th>公共点</th></tr></thead>
+      <tbody>
+        <tr><td>相交</td><td>不平行</td><td>有一组 $(\lambda, \mu)$ 满足全部三式</td><td>恰好一个</td></tr>
+        <tr><td>异面（<code>skew</code>）</td><td>不平行</td><td>无解：由两式求出的值不满足第三式</td><td>没有</td></tr>
+        <tr><td>平行且不重合</td><td>平行：$\mathbf{d}_2 = k\,\mathbf{d}_1$</td><td>无解</td><td>没有</td></tr>
+        <tr><td>重合（<code>coincident</code>）</td><td>平行：$\mathbf{d}_2 = k\,\mathbf{d}_1$</td><td>无穷多解</td><td>所有点</td></tr>
+      </tbody>
+    </table>
   </div>
 
   <div class="concept-box red">
-    <strong><span data-lang="en">Common Mistake: "not parallel, so they intersect"</span><span data-lang="zh">常见错误："不平行，所以相交"</span></strong>
+    <strong><span data-lang="en">Pitfall: "not parallel, so they intersect"</span><span data-lang="zh">陷阱："不平行，所以相交"</span></strong>
     <p data-lang="en">In a plane, two non-parallel lines always meet. In three dimensions they may be skew, as in Worked Example C3.4. Non-parallel directions only tell you the lines are not parallel; the third equation decides between intersecting and skew.</p>
     <p data-lang="zh">在平面内，两条不平行的直线一定相交。在三维空间中它们可能异面，如例题 C3.4。方向不平行只说明两直线不平行；是相交还是异面要由第三个方程判定。</p>
   </div>
@@ -1262,8 +1352,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">To show that lines are skew, state both facts in words: the direction vectors are not scalar multiples, so the lines are not parallel; and the values of $\lambda$ and $\mu$ from two equations fail the third, so the lines do not meet. Either fact alone is an incomplete answer. Give the two lines different parameter letters from the first line of working.</p>
-    <p data-lang="zh">证明两直线异面时，两条事实都要用文字写出：方向向量不成倍数，所以不平行；由两个方程求出的 $\lambda$ 与 $\mu$ 不满足第三个方程，所以不相交。只写其中一条是不完整的答案。从第一行演算起就给两条直线用不同的参数字母。</p>
+    <p data-lang="en">To show that lines are skew, state both facts in words: the direction vectors are not scalar multiples, so the lines are not parallel; and the values of $\lambda$ and $\mu$ from two equations fail the third, so the lines do not meet.</p>
+    <p data-lang="zh">证明两直线异面时，两条事实都要用文字写出：方向向量不成倍数，所以不平行；由两个方程求出的 $\lambda$ 与 $\mu$ 不满足第三个方程，所以不相交。</p>
+    <p data-lang="en">Either fact alone is an incomplete answer. Give the two lines different parameter letters from the first line of working.</p>
+    <p data-lang="zh">只写其中一条是不完整的答案。从第一行演算起就给两条直线用不同的参数字母。</p>
   </div>
 
   <div class="sg-check">
@@ -1274,7 +1366,15 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">Explain why two non-parallel lines in a plane must meet, but two non-parallel lines in space need not.</span><span data-lang="zh">解释为什么平面内两条不平行的直线必然相交，而空间中两条不平行的直线不一定相交。</span></summary>
-      <div class="sg-a"><p data-lang="en">In a plane, equating the lines gives two equations in $\lambda$ and $\mu$, and non-parallel directions make that system solvable with a unique solution. In space there are three equations in the same two unknowns; two of them fix $\lambda$ and $\mu$, and the third can fail. When it fails the lines are skew: they pass over each other at different heights.</p><p data-lang="zh">在平面内，两直线相等给出关于 $\lambda$ 与 $\mu$ 的两个方程，方向不平行保证方程组有唯一解。在空间中，同样两个未知数要满足三个方程；其中两个确定 $\lambda$ 与 $\mu$，第三个可能不成立。不成立时两直线异面：它们在不同的高度上交错而过。</p></div>
+      <div class="sg-a"><p data-lang="en">In a plane, equating the lines gives two equations in $\lambda$ and $\mu$, and non-parallel directions make that system solvable with a unique solution.</p><p data-lang="zh">在平面内，两直线相等给出关于 $\lambda$ 与 $\mu$ 的两个方程，方向不平行保证方程组有唯一解。</p><p data-lang="en">In space there are three equations in the same two unknowns; two of them fix $\lambda$ and $\mu$, and the third can fail. When it fails the lines are skew: they pass over each other at different heights.</p><p data-lang="zh">在空间中，同样两个未知数要满足三个方程；其中两个确定 $\lambda$ 与 $\mu$，第三个可能不成立。不成立时两直线异面：它们在不同的高度上交错而过。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why two lines with parallel direction vectors are either coincident or distinct parallel lines, and how testing one point decides which.</span><span data-lang="zh">解释为什么方向向量平行的两条直线要么重合，要么是不同的平行直线，以及检验一个点如何判定是哪一种。</span></summary>
+      <div class="sg-a"><p data-lang="en">Parallel direction vectors fix only the direction of each line, not where it sits. If a point of $L_2$ lies on $L_1$, the two lines pass through a common point in the same direction, so they are the same line: coincident.</p><p data-lang="zh">方向向量平行只确定了每条直线的方向，没有确定它的位置。若 $L_2$ 上的一点在 $L_1$ 上，两条直线经过同一点且方向相同，所以是同一条直线：重合。</p><p data-lang="en">If that point is not on $L_1$, the lines share no point at all, because one common point together with the same direction would make them the same line. They are distinct parallel lines.</p><p data-lang="zh">若该点不在 $L_1$ 上，两直线就没有任何公共点，因为只要有一个公共点，再加上方向相同，它们就是同一条直线。所以它们是不同的平行直线。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Show that $L_1: \mathbf{r} = (1, 2, 0) + \lambda(1, 0, 1)$ and $L_2: \mathbf{r} = (0, 1, 3) + \mu(2, 1, 0)$ are skew.</span><span data-lang="zh">证明 $L_1: \mathbf{r} = (1, 2, 0) + \lambda(1, 0, 1)$ 与 $L_2: \mathbf{r} = (0, 1, 3) + \mu(2, 1, 0)$ 异面。</span></summary>
+      <div class="sg-a"><p data-lang="en">Not parallel. $(1, 0, 1)$ and $(2, 1, 0)$ are not scalar multiples, because $(2, 1, 0) = k(1, 0, 1)$ would need $1 = 0 \cdot k$ in the second component, which no $k$ satisfies.</p><p data-lang="zh">不平行。$(1, 0, 1)$ 与 $(2, 1, 0)$ 不成倍数，因为若 $(2, 1, 0) = k(1, 0, 1)$，第二分量需要 $1 = 0 \cdot k$，没有 $k$ 能满足。</p><p data-lang="en">Do not meet: the equations are $1 + \lambda = 2\mu$, $2 = 1 + \mu$ and $\lambda = 3$. The $y$-equation gives $\mu = 1$, and then the $x$-equation gives $\lambda = 1$. The $z$-equation needs $\lambda = 3$, but $1 \ne 3$, so no common point exists. Not parallel and not intersecting: the lines are skew.</p><p data-lang="zh">不相交：方程为 $1 + \lambda = 2\mu$，$2 = 1 + \mu$，$\lambda = 3$。由 $y$ 方程得 $\mu = 1$，再由 $x$ 方程得 $\lambda = 1$。$z$ 方程要求 $\lambda = 3$，但 $1 \ne 3$，所以没有公共点。既不平行也不相交：两直线异面。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">Find the point of intersection of $L_1: \mathbf{r} = (0, 1, 1) + \lambda(1, 1, 0)$ and $L_2: \mathbf{r} = (2, 0, 4) + \mu(0, 1, -1)$.</span><span data-lang="zh">求 $L_1: \mathbf{r} = (0, 1, 1) + \lambda(1, 1, 0)$ 与 $L_2: \mathbf{r} = (2, 0, 4) + \mu(0, 1, -1)$ 的交点。</span></summary>
@@ -1341,7 +1441,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li>模长：$|\mathbf{u} \times \mathbf{v}| = |\mathbf{u}|\,|\mathbf{v}|\,\sin\theta$，$\theta$ 为夹角。</li>
       <li>$|\mathbf{u} \times \mathbf{v}|$ 等于以 $\mathbf{u}, \mathbf{v}$ 为邻边的<strong>平行四边形面积</strong>。同邻边的三角形面积为 $\tfrac{1}{2} |\mathbf{u} \times \mathbf{v}|$。</li>
     </ul>
-    <strong>常用性质。</strong>反交换律（$\mathbf{u} \times \mathbf{v} = - \mathbf{v} \times \mathbf{u}$）。对加法分配。$\mathbf{u} \times \mathbf{u} = \mathbf{0}$。两非零向量平行当且仅当 $\mathbf{u} \times \mathbf{v} = \mathbf{0}$。
+    <strong>有用的性质。</strong>反交换律（$\mathbf{u} \times \mathbf{v} = - \mathbf{v} \times \mathbf{u}$）。对加法分配。$\mathbf{u} \times \mathbf{u} = \mathbf{0}$。两非零向量平行当且仅当 $\mathbf{u} \times \mathbf{v} = \mathbf{0}$。
   </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example C3.5a: basis vectors</span><span data-lang="zh">C3.5a 例题：基向量</span></summary>
@@ -1373,19 +1473,97 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     $$ \bigl| \overrightarrow{AB} \times \overrightarrow{AC} \bigr| \;=\; \sqrt{9 + 0 + 9} \;=\; \sqrt{18} \;=\; 3 \sqrt{2}. $$
     <p data-lang="en"><strong>Triangle area.</strong> Half the parallelogram area:</p>
     <p data-lang="zh"><strong>三角形面积。</strong>等于平行四边形面积的一半：</p>
-    $$ \text{Area} \;=\; \tfrac{1}{2} \cdot 3 \sqrt{2} \;=\; \tfrac{3 \sqrt{2}}{2}. $$
+    $$ \tfrac{1}{2} \bigl| \overrightarrow{AB} \times \overrightarrow{AC} \bigr| \;=\; \tfrac{1}{2} \cdot 3 \sqrt{2} \;=\; \tfrac{3 \sqrt{2}}{2}. $$
   </div>
   </details>
+
+  <h3><span data-lang="en">Why the length of a cross product is an area</span><span data-lang="zh">叉积的长度为何是面积</span></h3>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the length of a cross product is an area</span><span data-lang="zh">第一性原理：叉积的长度是面积</span></div>
+    <p data-lang="en"><strong>Perpendicular to both.</strong> Take the scalar product of $\mathbf{u}$ with the component formula for $\mathbf{u} \times \mathbf{v}$:</p>
+    <p data-lang="zh"><strong>同时垂直于两者。</strong>把 $\mathbf{u}$ 与 $\mathbf{u} \times \mathbf{v}$ 的分量公式做标量积：</p>
+    $$ u_1(u_2 v_3 - u_3 v_2) + u_2(u_3 v_1 - u_1 v_3) + u_3(u_1 v_2 - u_2 v_1) \;=\; 0. $$
+    <p data-lang="en">Every term cancels with another, so $\mathbf{u} \cdot (\mathbf{u} \times \mathbf{v}) = 0$. The same expansion gives $\mathbf{v} \cdot (\mathbf{u} \times \mathbf{v}) = 0$.</p>
+    <p data-lang="zh">每一项都与另一项相消，所以 $\mathbf{u} \cdot (\mathbf{u} \times \mathbf{v}) = 0$。同样的展开给出 $\mathbf{v} \cdot (\mathbf{u} \times \mathbf{v}) = 0$。</p>
+    <p data-lang="en"><strong>The length.</strong> Expand both sides of the next identity in components. On the right, the terms with matching indices cancel, and each remaining pair of indices gives $(u_i v_j - u_j v_i)^{2}$, which is one squared component of $\mathbf{u} \times \mathbf{v}$:</p>
+    <p data-lang="zh"><strong>长度。</strong>把下面恒等式两边按分量展开。右边下标相同的项相消，其余每对下标给出 $(u_i v_j - u_j v_i)^{2}$，这正是 $\mathbf{u} \times \mathbf{v}$ 的一个分量的平方：</p>
+    $$ |\mathbf{u} \times \mathbf{v}|^{2} \;=\; |\mathbf{u}|^{2}|\mathbf{v}|^{2} - (\mathbf{u} \cdot \mathbf{v})^{2} \;=\; |\mathbf{u}|^{2}|\mathbf{v}|^{2}(1 - \cos^{2}\theta) \;=\; |\mathbf{u}|^{2}|\mathbf{v}|^{2}\sin^{2}\theta. $$
+    <p data-lang="en">Since $0 \le \theta \le \pi$, $\sin\theta \ge 0$, and taking square roots gives $|\mathbf{u} \times \mathbf{v}| = |\mathbf{u}|\,|\mathbf{v}|\sin\theta$.</p>
+    <p data-lang="zh">由于 $0 \le \theta \le \pi$，$\sin\theta \ge 0$，两边开方得 $|\mathbf{u} \times \mathbf{v}| = |\mathbf{u}|\,|\mathbf{v}|\sin\theta$。</p>
+    <p data-lang="en"><strong>Why that is an area.</strong> In the parallelogram with sides $\mathbf{u}$ and $\mathbf{v}$, take $|\mathbf{u}|$ as the base. The height is the perpendicular distance from the tip of $\mathbf{v}$ to the line of $\mathbf{u}$, which is $|\mathbf{v}|\sin\theta$. So the area, base times height, is $|\mathbf{u}|\,|\mathbf{v}|\sin\theta = |\mathbf{u} \times \mathbf{v}|$. A triangle with the same two sides is half of it.</p>
+    <p data-lang="zh"><strong>为什么是面积。</strong>在以 $\mathbf{u}$、$\mathbf{v}$ 为邻边的平行四边形中，取 $|\mathbf{u}|$ 为底。高是 $\mathbf{v}$ 的终点到 $\mathbf{u}$ 所在直线的垂直距离，即 $|\mathbf{v}|\sin\theta$。所以面积（底乘高）为 $|\mathbf{u}|\,|\mathbf{v}|\sin\theta = |\mathbf{u} \times \mathbf{v}|$。同两边的三角形面积是它的一半。</p>
+    <p data-lang="en"><strong>Check with Worked Example C3.5b.</strong> $|\overrightarrow{AB}|^{2} = 3$, $|\overrightarrow{AC}|^{2} = 6$ and $\overrightarrow{AB} \cdot \overrightarrow{AC} = 0$, so $|\overrightarrow{AB} \times \overrightarrow{AC}|^{2} = 18$, matching $(3, 0, 3)$.</p>
+    <p data-lang="zh"><strong>用例题 C3.5b 验证。</strong>$|\overrightarrow{AB}|^{2} = 3$，$|\overrightarrow{AC}|^{2} = 6$，$\overrightarrow{AB} \cdot \overrightarrow{AC} = 0$，所以 $|\overrightarrow{AB} \times \overrightarrow{AC}|^{2} = 18$，与 $(3, 0, 3)$ 相符。</p>
+  </div>
+
+  <h3><span data-lang="en">Seeing the area and the direction</span><span data-lang="zh">看见面积与方向</span></h3>
+
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 440 312" role="img" aria-label="Cavalier oblique sketch of the parallelogram spanned by a = (2, 1, 0) and b = (0, 2, 0) in the xy-plane. Base |b| = 2, height 2, so the area is 4. The vector product a x b = (0, 0, 4) points straight up, perpendicular to both a and b, and its length 4 equals the area.">
+    <line class="ax" x1="70.0" y1="112.0" x2="41.7" y2="140.3"/>
+    <polyline class="ax" points="43.9,134.0 41.7,140.3 48.0,138.1"/>
+    <line class="ax" x1="70.0" y1="112.0" x2="110.0" y2="112.0"/>
+    <polyline class="ax" points="104.0,114.9 110.0,112.0 104.0,109.1"/>
+    <line class="ax" x1="70.0" y1="112.0" x2="70.0" y2="72.0"/>
+    <polyline class="ax" points="72.9,78.0 70.0,72.0 67.1,78.0"/>
+    <text class="mut" x="35.7" y="152.3" text-anchor="end">x</text>
+    <text class="mut" x="117.0" y="116.0" text-anchor="start">y</text>
+    <text class="mut" x="77.0" y="76.0" text-anchor="start">z</text>
+    <polygon class="fill1" points="200.0,228.0 183.4,284.6 263.4,284.6 280.0,228.0"/>
+    <line class="ax thin" x1="183.4" y1="284.6" x2="263.4" y2="284.6"/>
+    <line class="ax thin" x1="280.0" y1="228.0" x2="263.4" y2="284.6"/>
+    <line class="ax dash thin" x1="183.4" y1="284.6" x2="240.0" y2="228.0"/>
+    <path class="ax thin" d="M 234.3 233.7 L 242.3 233.7 L 248.0 228.0"/>
+    <line class="c1" x1="200.0" y1="228.0" x2="183.4" y2="284.6"/>
+    <polyline class="c1" points="182.1,276.4 183.4,284.6 189.0,278.4"/>
+    <line class="c2" x1="200.0" y1="228.0" x2="280.0" y2="228.0"/>
+    <polyline class="c2" points="272.5,231.6 280.0,228.0 272.5,224.4"/>
+    <line class="c3" x1="200.0" y1="228.0" x2="200.0" y2="68.0"/>
+    <polyline class="c3" points="203.6,75.5 200.0,68.0 196.4,75.5"/>
+    <path class="ax thin" d="M 200.0 218.0 L 210.0 218.0 L 210.0 228.0"/>
+    <circle class="dot" cx="200.0" cy="228.0" r="3.5"/>
+    <text x="192.0" y="232.0" text-anchor="end">O</text>
+    <text class="c1t" x="175.4" y="302.6" text-anchor="middle">a = (2, 1, 0)</text>
+    <text class="c2t" x="288.0" y="232.0" text-anchor="start">b = (0, 2, 0)</text>
+    <text class="c3t" x="210.0" y="78.0" text-anchor="start">a × b = (0, 0, 4)</text>
+    <text class="c3t" x="210.0" y="96.0" text-anchor="start">|a × b| = 4</text>
+    <text class="mut" x="225.7" y="268.3" text-anchor="start">h = 2</text>
+    <text class="lbl" data-lang="en" x="283.4" y="290.6" text-anchor="start">area = 2 × 2 = 4</text><text class="lbl" data-lang="zh" x="283.4" y="290.6" text-anchor="start">面积 = 2 × 2 = 4</text>
+    <text class="mut" data-lang="en" x="283.4" y="270.6" text-anchor="start">parallelogram</text><text class="mut" data-lang="zh" x="283.4" y="270.6" text-anchor="start">平行四边形</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 3. The parallelogram spanned by $\mathbf{a} = (2, 1, 0)$ and $\mathbf{b} = (0, 2, 0)$, drawn in the same cavalier oblique projection as Figure 2 (the small axes at the top left show the directions). It lies in the $xy$-plane. Its base is $|\mathbf{b}| = 2$ and its height (dashed, from the tip of $\mathbf{a}$ to the line of $\mathbf{b}$) is $2$, so its area is $4$. The vector product $\mathbf{a} \times \mathbf{b} = (0, 0, 4)$ points straight up, perpendicular to both sides, and its length $4$ is that area. The projection draws the right angle at the foot of the height as a slanted corner; in space it is $90^{\circ}$. Reversing the order gives $\mathbf{b} \times \mathbf{a} = (0, 0, -4)$, which points straight down.</span><span data-lang="zh">图 3. 由 $\mathbf{a} = (2, 1, 0)$ 与 $\mathbf{b} = (0, 2, 0)$ 张成的平行四边形，采用与图 2 相同的斜等测（<code>cavalier oblique</code>）投影（左上角的小坐标轴标出方向）。它位于 $xy$ 平面内。底为 $|\mathbf{b}| = 2$，高（虚线，从 $\mathbf{a}$ 的终点到 $\mathbf{b}$ 所在直线）为 $2$，所以面积为 $4$。向量积 $\mathbf{a} \times \mathbf{b} = (0, 0, 4)$ 竖直向上，同时垂直于两条边，它的长度 $4$ 正是这个面积。投影把高的垂足处的直角画成斜角；在空间中它是 $90^{\circ}$。交换顺序得 $\mathbf{b} \times \mathbf{a} = (0, 0, -4)$，竖直向下。</span></figcaption>
+  </figure>
+
+
+  <div class="concept-box">
+    <strong><span data-lang="en">The right-hand rule</span><span data-lang="zh">右手法则</span></strong>
+    <p data-lang="en">Point the fingers of your right hand along $\mathbf{u}$ and curl them towards $\mathbf{v}$ through the angle $\theta$ (less than $180^{\circ}$). Your thumb then points along $\mathbf{u} \times \mathbf{v}$. In Figure 3 the fingers curl from $\mathbf{a}$ towards $\mathbf{b}$ and the thumb points up, which matches the positive $z$-component of $(0, 0, 4)$.</p>
+    <p data-lang="zh">右手四指指向 $\mathbf{u}$，并经过夹角 $\theta$（小于 $180^{\circ}$）弯向 $\mathbf{v}$，拇指所指就是 $\mathbf{u} \times \mathbf{v}$ 的方向。图 3 中四指从 $\mathbf{a}$ 弯向 $\mathbf{b}$，拇指向上，与 $(0, 0, 4)$ 的 $z$ 分量为正一致。</p>
+  </div>
 
   <div class="concept-box red">
     <strong style="color: var(--red);"><span data-lang="en">Pitfall: order matters</span><span data-lang="zh">陷阱：顺序影响方向</span></strong>
     <span data-lang="en">The cross product is anticommutative: $\mathbf{u} \times \mathbf{v} = -(\mathbf{v} \times \mathbf{u})$. The two results have the same magnitude (and so give the same area), but they point in opposite directions. When using the cross product to find a normal vector to a plane, either direction is acceptable, but be consistent within a single problem.</span><span data-lang="zh">叉积满足反交换律：$\mathbf{u} \times \mathbf{v} = -(\mathbf{v} \times \mathbf{u})$。两者模长相同（面积一致）但方向相反。用叉积求平面法向量时，两个方向都合法，但同一题内须保持一致。</span>
   </div>
 
+  <h3><span data-lang="en">Where the dot and cross products came from</span><span data-lang="zh">点积与叉积的由来</span></h3>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: from quaternions to vector analysis</span><span data-lang="zh">历史：从四元数到向量分析</span></div>
+    <p data-lang="en">Hermann Grassmann's <em>Die lineale Ausdehnungslehre</em> (1844) built an algebra of directed quantities in any number of dimensions, with products related to the two in this unit. The book was hard to read and found few readers at the time.</p>
+    <p data-lang="zh">赫尔曼·格拉斯曼（Hermann Grassmann）的《线性扩张论》（<em>Die lineale Ausdehnungslehre</em>，1844 年）建立了任意维数中有向量的代数，其中的乘法与本单元的两种积相关。这本书很难读，当时读者寥寥。</p>
+    <p data-lang="en">In 1843 William Rowan Hamilton found the quaternions, numbers of the form $a + b\mathbf{i} + c\mathbf{j} + d\mathbf{k}$ with $\mathbf{i}^{2} = \mathbf{j}^{2} = \mathbf{k}^{2} = \mathbf{i}\mathbf{j}\mathbf{k} = -1$. Hamilton is credited with the words scalar and vector in their modern sense. Multiply two quaternions with zero real part: the scalar part of the product is minus the dot product, and the vector part is the cross product.</p>
+    <p data-lang="zh">1843 年，威廉·罗恩·哈密顿（William Rowan Hamilton）发现了四元数（<code>quaternions</code>），即形如 $a + b\mathbf{i} + c\mathbf{j} + d\mathbf{k}$、满足 $\mathbf{i}^{2} = \mathbf{j}^{2} = \mathbf{k}^{2} = \mathbf{i}\mathbf{j}\mathbf{k} = -1$ 的数。一般认为"标量"（<code>scalar</code>）与"向量"（<code>vector</code>）的现代含义出自哈密顿。把两个实部为零的四元数相乘：乘积的标量部分等于点积的相反数，向量部分等于叉积。</p>
+    <p data-lang="en">In the 1880s Josiah Willard Gibbs at Yale and Oliver Heaviside in Britain, working independently, used these two parts as separate operations for physics: the dot product and the cross product. Gibbs circulated his vector analysis notes privately. A 1901 textbook by Edwin Bidwell Wilson, based on Gibbs's lectures, helped spread the notation $\mathbf{u} \cdot \mathbf{v}$ and $\mathbf{u} \times \mathbf{v}$ used in this guide.</p>
+    <p data-lang="zh">19 世纪 80 年代，耶鲁大学的约西亚·威拉德·吉布斯（Josiah Willard Gibbs）与英国的奥利弗·亥维赛（Oliver Heaviside）各自独立地把这两部分作为两种单独的运算用于物理学：点积与叉积。吉布斯私下分发他的向量分析讲义。埃德温·比德韦尔·威尔逊（Edwin Bidwell Wilson）在 1901 年出版了一本根据吉布斯讲课内容写成的教科书，帮助推广了本指南所用的记号 $\mathbf{u} \cdot \mathbf{v}$ 与 $\mathbf{u} \times \mathbf{v}$。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Euclidean_vector" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Euclidean vector (includes a history section)</span><span data-lang="zh">维基百科：Euclidean vector（欧几里得向量，含历史部分）</span></a></p>
+    <p><a href="https://en.wikipedia.org/wiki/Quaternion" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Quaternion</span><span data-lang="zh">维基百科：Quaternion（四元数）</span></a></p>  </div>
+
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Check every vector product by taking its scalar product with each original vector: both must be $0$. In Worked Example C3.5b, $(3, 0, 3) \cdot (1, 1, -1) = 3 + 0 - 3 = 0$ and $(3, 0, 3) \cdot (-1, 2, 1) = -3 + 0 + 3 = 0$. The middle component is where sign slips happen, so write the determinant layout out in full rather than working it in your head.</p>
-    <p data-lang="zh">每算出一个向量积，都与两个原向量分别做标量积检验：两个结果都必须是 $0$。例题 C3.5b 中，$(3, 0, 3) \cdot (1, 1, -1) = 3 + 0 - 3 = 0$，$(3, 0, 3) \cdot (-1, 2, 1) = -3 + 0 + 3 = 0$。符号错误多出在中间分量，所以要把行列式排列完整写出，不要心算。</p>
+    <p data-lang="en">Check every vector product by taking its scalar product with each original vector: both must be $0$. In Worked Example C3.5b, $(3, 0, 3) \cdot (1, 1, -1) = 3 + 0 - 3 = 0$ and $(3, 0, 3) \cdot (-1, 2, 1) = -3 + 0 + 3 = 0$. The middle component carries an extra minus sign, so write the determinant layout out in full rather than working it in your head.</p>
+    <p data-lang="zh">每算出一个向量积，都与两个原向量分别做标量积检验：两个结果都必须是 $0$。例题 C3.5b 中，$(3, 0, 3) \cdot (1, 1, -1) = 3 + 0 - 3 = 0$，$(3, 0, 3) \cdot (-1, 2, 1) = -3 + 0 + 3 = 0$。中间分量带有一个额外的负号，所以要把行列式排列完整写出，不要心算。</p>
   </div>
 
   <div class="sg-check">
@@ -1397,6 +1575,18 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">Find the area of the triangle with vertices $O(0, 0, 0)$, $P(2, 0, 0)$ and $Q(0, 3, 4)$.</span><span data-lang="zh">求顶点为 $O(0, 0, 0)$、$P(2, 0, 0)$、$Q(0, 3, 4)$ 的三角形面积。</span></summary>
       <div class="sg-a"><p data-lang="en">$\overrightarrow{OP} \times \overrightarrow{OQ} = \bigl((0)(4) - (0)(3), \; (0)(0) - (2)(4), \; (2)(3) - (0)(0)\bigr) = (0, -8, 6)$, with magnitude $\sqrt{64 + 36} = 10$. The triangle is half the parallelogram: area $= 5$. (Check: $OP = 2$ and $OQ = 5$ are perpendicular, so the area is $\tfrac{1}{2}(2)(5) = 5$.)</p><p data-lang="zh">$\overrightarrow{OP} \times \overrightarrow{OQ} = \bigl((0)(4) - (0)(3), \; (0)(0) - (2)(4), \; (2)(3) - (0)(0)\bigr) = (0, -8, 6)$，模长 $\sqrt{64 + 36} = 10$。三角形面积是平行四边形的一半：面积 $= 5$。（验证：$OP = 2$ 与 $OQ = 5$ 互相垂直，面积为 $\tfrac{1}{2}(2)(5) = 5$。）</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Given $\mathbf{u} \times \mathbf{v} = (1, -2, 5)$, state the angle that $\mathbf{u} \times \mathbf{v}$ makes with $\mathbf{u}$ and with $\mathbf{v}$. Then write down $\mathbf{v} \times \mathbf{u}$ and $\mathbf{u} \times \mathbf{u}$.</span><span data-lang="zh">已知 $\mathbf{u} \times \mathbf{v} = (1, -2, 5)$，写出 $\mathbf{u} \times \mathbf{v}$ 与 $\mathbf{u}$、与 $\mathbf{v}$ 所成的角。再写出 $\mathbf{v} \times \mathbf{u}$ 与 $\mathbf{u} \times \mathbf{u}$。</span></summary>
+      <div class="sg-a"><p data-lang="en">The vector product is perpendicular to both vectors, so each angle is $90^{\circ}$. By anti-commutativity, $\mathbf{v} \times \mathbf{u} = -(1, -2, 5) = (-1, 2, -5)$. A vector makes angle $0$ with itself and $\sin 0 = 0$, so $\mathbf{u} \times \mathbf{u} = \mathbf{0}$.</p><p data-lang="zh">向量积同时垂直于两个向量，所以两个角都是 $90^{\circ}$。由反交换律，$\mathbf{v} \times \mathbf{u} = -(1, -2, 5) = (-1, 2, -5)$。向量与自身的夹角为 $0$，而 $\sin 0 = 0$，所以 $\mathbf{u} \times \mathbf{u} = \mathbf{0}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Use the vector product to deduce whether $(2, -1, 3)$ and $(-4, 2, -6)$ are parallel, and whether $(2, -1, 3)$ and $(1, 2, 0)$ are parallel.</span><span data-lang="zh">用向量积推断 $(2, -1, 3)$ 与 $(-4, 2, -6)$ 是否平行，以及 $(2, -1, 3)$ 与 $(1, 2, 0)$ 是否平行。</span></summary>
+      <div class="sg-a"><p data-lang="en">$(2, -1, 3) \times (-4, 2, -6) = \bigl((-1)(-6) - (3)(2), \; (3)(-4) - (2)(-6), \; (2)(2) - (-1)(-4)\bigr) = (0, 0, 0)$. Both vectors are nonzero, so they are parallel; indeed $(-4, 2, -6) = -2(2, -1, 3)$.</p><p data-lang="zh">$(2, -1, 3) \times (-4, 2, -6) = \bigl((-1)(-6) - (3)(2), \; (3)(-4) - (2)(-6), \; (2)(2) - (-1)(-4)\bigr) = (0, 0, 0)$。两个向量都非零，所以平行；事实上 $(-4, 2, -6) = -2(2, -1, 3)$。</p><p data-lang="en">$(2, -1, 3) \times (1, 2, 0) = (-6, 3, 5) \ne \mathbf{0}$, so the second pair is not parallel.</p><p data-lang="zh">$(2, -1, 3) \times (1, 2, 0) = (-6, 3, 5) \ne \mathbf{0}$，所以第二对不平行。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">In Figure 3, use the right-hand rule to state whether $\mathbf{b} \times \mathbf{a}$ points up or down. Check with the components.</span><span data-lang="zh">在图 3 中，用右手法则写出 $\mathbf{b} \times \mathbf{a}$ 指向上方还是下方，并用分量验证。</span></summary>
+      <div class="sg-a"><p data-lang="en">Fingers along $\mathbf{b}$, curling towards $\mathbf{a}$: the thumb points down. The components agree: $\mathbf{b} \times \mathbf{a} = -(\mathbf{a} \times \mathbf{b}) = (0, 0, -4)$, with a negative $z$-component.</p><p data-lang="zh">四指沿 $\mathbf{b}$，弯向 $\mathbf{a}$：拇指向下。分量也一致：$\mathbf{b} \times \mathbf{a} = -(\mathbf{a} \times \mathbf{b}) = (0, 0, -4)$，$z$ 分量为负。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">Given $|\mathbf{u}| = 2$, $|\mathbf{v}| = 5$ and $\mathbf{u} \cdot \mathbf{v} = 6$, find $|\mathbf{u} \times \mathbf{v}|$.</span><span data-lang="zh">已知 $|\mathbf{u}| = 2$、$|\mathbf{v}| = 5$、$\mathbf{u} \cdot \mathbf{v} = 6$，求 $|\mathbf{u} \times \mathbf{v}|$。</span></summary>
@@ -1456,8 +1646,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     $$ \mathbf{r} \;=\; \mathbf{a} + \lambda \mathbf{u} + \mu \mathbf{v}, \qquad \lambda, \mu \in \mathbb{R}. $$
     <strong>Finding a normal from a plane through three points.</strong> Form two edge vectors $\overrightarrow{AB}$ and $\overrightarrow{AC}$; their cross product $\overrightarrow{AB} \times \overrightarrow{AC}$ is normal to the plane. Then $d = \mathbf{a} \cdot \mathbf{n}$ using any of the three known points.
     <br><br>
-    <strong>Distance from a point to a plane.</strong> For point $P$ and plane $a x + b y + c z = d$:
-    $$ \text{dist}(P, \text{plane}) \;=\; \frac{|a x_P + b y_P + c z_P - d|}{\sqrt{a^{2} + b^{2} + c^{2}}}. $$
+    <strong>Distance from a point to a plane.</strong> For point $P$ and plane $a x + b y + c z = d$, the distance is
+    $$ \frac{|a x_P + b y_P + c z_P - d|}{\sqrt{a^{2} + b^{2} + c^{2}}}. $$
   </div>
   <div class="cram-cheat" data-lang="zh">
     <strong>标量（法向量）式。</strong>平面由其上一点 $\mathbf{a}$ 与一法向量 $\mathbf{n}$ 决定：
@@ -1470,8 +1660,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     $$ \mathbf{r} \;=\; \mathbf{a} + \lambda \mathbf{u} + \mu \mathbf{v}, \qquad \lambda, \mu \in \mathbb{R}. $$
     <strong>由三点求法向量。</strong>构造两条边向量 $\overrightarrow{AB}$、$\overrightarrow{AC}$；其叉积 $\overrightarrow{AB} \times \overrightarrow{AC}$ 即为法向量。再用任一已知点求 $d = \mathbf{a} \cdot \mathbf{n}$。
     <br><br>
-    <strong>点到平面的距离。</strong>点 $P$ 到平面 $a x + b y + c z = d$ 的距离：
-    $$ \text{dist}(P, \text{plane}) \;=\; \frac{|a x_P + b y_P + c z_P - d|}{\sqrt{a^{2} + b^{2} + c^{2}}}. $$
+    <strong>点到平面的距离。</strong>点 $P$ 到平面 $a x + b y + c z = d$ 的距离为
+    $$ \frac{|a x_P + b y_P + c z_P - d|}{\sqrt{a^{2} + b^{2} + c^{2}}}. $$
   </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example C3.6: plane through three points</span><span data-lang="zh">C3.6 例题：过三点的平面</span></summary>
@@ -1494,7 +1684,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     $$ x + z \;=\; 2. $$
     <p data-lang="en"><strong>Step 4. Distance from origin.</strong> With $(x_P, y_P, z_P) = (0, 0, 0)$, $a = 1, b = 0, c = 1, d = 2$:</p>
     <p data-lang="zh"><strong>第 4 步：原点到平面的距离。</strong>$(x_P, y_P, z_P) = (0, 0, 0)$，$a = 1, b = 0, c = 1, d = 2$：</p>
-    $$ \text{dist} \;=\; \frac{|0 + 0 + 0 - 2|}{\sqrt{1 + 0 + 1}} \;=\; \frac{2}{\sqrt{2}} \;=\; \sqrt{2}. $$
+    $$ \frac{|0 + 0 + 0 - 2|}{\sqrt{1 + 0 + 1}} \;=\; \frac{2}{\sqrt{2}} \;=\; \sqrt{2}. $$
     <p data-lang="en"><strong>Verification.</strong> Test that each of $A, B, C$ satisfies the equation: $A: 1 + 1 = 2$ ✓; $B: 2 + 0 = 2$ ✓; $C: 0 + 2 = 2$ ✓.</p>
     <p data-lang="zh"><strong>验证。</strong>把 $A, B, C$ 三点逐一代入方程：$A: 1 + 1 = 2$ ✓；$B: 2 + 0 = 2$ ✓；$C: 0 + 2 = 2$ ✓。</p>
   </div>
@@ -1503,30 +1693,87 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <details>
     <summary><span data-lang="en">Going deeper: why the distance formula is what it is</span><span data-lang="zh">深入：点到平面距离公式的来由</span></summary>
     <div class="detail-body">
-      <p data-lang="en">Take a point $P$ and a plane with unit normal $\hat{\mathbf{n}} = \mathbf{n} / |\mathbf{n}|$ and known point $\mathbf{a}$. The signed distance from $P$ to the plane is the scalar projection of $\overrightarrow{aP} = P - \mathbf{a}$ onto $\hat{\mathbf{n}}$:</p>
-      <p data-lang="zh">取点 $P$ 与平面（单位法向量 $\hat{\mathbf{n}} = \mathbf{n} / |\mathbf{n}|$、面上已知点 $\mathbf{a}$）。$P$ 到平面的带符号距离即为 $\overrightarrow{aP} = P - \mathbf{a}$ 在 $\hat{\mathbf{n}}$ 上的标量投影：</p>
-      $$ \text{signed dist} \;=\; (P - \mathbf{a}) \cdot \hat{\mathbf{n}} \;=\; \frac{(P - \mathbf{a}) \cdot \mathbf{n}}{|\mathbf{n}|} \;=\; \frac{\mathbf{n} \cdot P - \mathbf{n} \cdot \mathbf{a}}{|\mathbf{n}|}. $$
-      <p data-lang="en">Writing $\mathbf{n} = (a, b, c)$ and $\mathbf{n} \cdot \mathbf{a} = d$ recovers the formula in the cram-cheat. The absolute value drops the sign, leaving the unsigned distance.</p>
-      <p data-lang="zh">代 $\mathbf{n} = (a, b, c)$、$\mathbf{n} \cdot \mathbf{a} = d$ 即得 cheat-sheet 中的公式。绝对值去掉符号，得无向距离。</p>
+      <p data-lang="en">Take a point $P$ with position vector $\mathbf{p}$, and a plane with normal $\mathbf{n}$ through a known point $A$ with position vector $\mathbf{a}$. The signed distance $D$ from $P$ to the plane is the scalar projection of $\overrightarrow{AP} = \mathbf{p} - \mathbf{a}$ onto the unit normal $\hat{\mathbf{n}} = \mathbf{n} / |\mathbf{n}|$:</p>
+      <p data-lang="zh">取位置向量为 $\mathbf{p}$ 的点 $P$，以及法向量为 $\mathbf{n}$、经过位置向量为 $\mathbf{a}$ 的已知点 $A$ 的平面。$P$ 到平面的带符号距离 $D$ 就是 $\overrightarrow{AP} = \mathbf{p} - \mathbf{a}$ 在单位法向量 $\hat{\mathbf{n}} = \mathbf{n} / |\mathbf{n}|$ 上的标量投影：</p>
+      $$ D \;=\; (\mathbf{p} - \mathbf{a}) \cdot \hat{\mathbf{n}} \;=\; \frac{(\mathbf{p} - \mathbf{a}) \cdot \mathbf{n}}{|\mathbf{n}|} \;=\; \frac{\mathbf{p} \cdot \mathbf{n} - \mathbf{a} \cdot \mathbf{n}}{|\mathbf{n}|}. $$
+      <p data-lang="en">Writing $\mathbf{n} = (a, b, c)$, $\mathbf{p} = (x_P, y_P, z_P)$ and $\mathbf{a} \cdot \mathbf{n} = d$ recovers the formula in the summary box. The absolute value drops the sign, leaving the distance.</p>
+      <p data-lang="zh">代入 $\mathbf{n} = (a, b, c)$、$\mathbf{p} = (x_P, y_P, z_P)$、$\mathbf{a} \cdot \mathbf{n} = d$，即得上面总结框中的公式。取绝对值去掉符号，就得到距离。</p>
     </div>
   </details>
+
+  <h3><span data-lang="en">Three forms of a plane</span><span data-lang="zh">平面的三种形式</span></h3>
+
+  <div class="table-wrap" data-lang="en">
+    <table>
+      <thead><tr><th>Form</th><th>Equation</th><th>What you need</th></tr></thead>
+      <tbody>
+        <tr><td>Vector (normal) form</td><td>$\mathbf{r} \cdot \mathbf{n} = \mathbf{a} \cdot \mathbf{n}$</td><td>A point $\mathbf{a}$ on the plane and a normal $\mathbf{n}$.</td></tr>
+        <tr><td>Cartesian form</td><td>$ax + by + cz = d$</td><td>The normal $(a, b, c)$ and the constant $d = \mathbf{a} \cdot \mathbf{n}$.</td></tr>
+        <tr><td>Parametric form</td><td>$\mathbf{r} = \mathbf{a} + \lambda\mathbf{u} + \mu\mathbf{v}$</td><td>A point and two non-parallel directions that lie in the plane.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap" data-lang="zh">
+    <table>
+      <thead><tr><th>形式</th><th>方程</th><th>所需条件</th></tr></thead>
+      <tbody>
+        <tr><td>向量（法向量）式</td><td>$\mathbf{r} \cdot \mathbf{n} = \mathbf{a} \cdot \mathbf{n}$</td><td>面上一点 $\mathbf{a}$ 与一个法向量 $\mathbf{n}$。</td></tr>
+        <tr><td>直角坐标式</td><td>$ax + by + cz = d$</td><td>法向量 $(a, b, c)$ 与常数 $d = \mathbf{a} \cdot \mathbf{n}$。</td></tr>
+        <tr><td>参数式</td><td>$\mathbf{r} = \mathbf{a} + \lambda\mathbf{u} + \mu\mathbf{v}$</td><td>一点与面内两个不平行的方向。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p data-lang="en"><strong>Converting.</strong> From parametric to normal form, take $\mathbf{n} = \mathbf{u} \times \mathbf{v}$ and then $d = \mathbf{a} \cdot \mathbf{n}$. From Cartesian to parametric form, find three points of the plane that are not on one line, and use two edge vectors between them as $\mathbf{u}$ and $\mathbf{v}$.</p>
+  <p data-lang="zh"><strong>形式互换。</strong>由参数式化为法向量式：取 $\mathbf{n} = \mathbf{u} \times \mathbf{v}$，再求 $d = \mathbf{a} \cdot \mathbf{n}$。由直角坐标式化为参数式：在平面上找三个不共线的点，用它们之间的两条边向量作为 $\mathbf{u}$ 与 $\mathbf{v}$。</p>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the normal form of a plane</span><span data-lang="zh">第一性原理：平面的法向量方程</span></div>
+    <p data-lang="en">The plane through the point $A$ (position vector $\mathbf{a}$) with nonzero normal $\mathbf{n}$ is, by definition, the set of points $R$ whose displacement from $A$ is perpendicular to $\mathbf{n}$. When $R = A$ the displacement is $\mathbf{0}$, and its scalar product with $\mathbf{n}$ is $0$ as well.</p>
+    <p data-lang="zh">经过点 $A$（位置向量 $\mathbf{a}$）、法向量为非零向量 $\mathbf{n}$ 的平面，按定义就是这样一些点的集合：点 $R$ 相对于 $A$ 的位移垂直于 $\mathbf{n}$。当 $R = A$ 时位移为 $\mathbf{0}$，它与 $\mathbf{n}$ 的标量积同样为 $0$。</p>
+    <p data-lang="en">Write $\mathbf{r}$ for the position vector of $R$. The displacement is $\overrightarrow{AR} = \mathbf{r} - \mathbf{a}$, and perpendicular means a zero scalar product. The distributive law then rearranges the condition:</p>
+    <p data-lang="zh">记 $R$ 的位置向量为 $\mathbf{r}$。位移为 $\overrightarrow{AR} = \mathbf{r} - \mathbf{a}$，垂直就是标量积为零。再用分配律整理条件：</p>
+    $$ (\mathbf{r} - \mathbf{a}) \cdot \mathbf{n} \;=\; 0 \quad\Longleftrightarrow\quad \mathbf{r} \cdot \mathbf{n} \;=\; \mathbf{a} \cdot \mathbf{n}. $$
+    <p data-lang="en">With $\mathbf{r} = (x, y, z)$ and $\mathbf{n} = (a, b, c)$, the left side becomes $ax + by + cz$ and the right side is the constant $d = \mathbf{a} \cdot \mathbf{n}$. This is why the coefficients of the Cartesian form are a normal vector.</p>
+    <p data-lang="zh">令 $\mathbf{r} = (x, y, z)$、$\mathbf{n} = (a, b, c)$，左边化为 $ax + by + cz$，右边是常数 $d = \mathbf{a} \cdot \mathbf{n}$。这就是直角坐标式的系数构成法向量的原因。</p>
+    <p data-lang="en"><strong>Check with Worked Example C3.6.</strong> $\mathbf{n} = (1, 0, 1)$ and $A(1, 0, 1)$ give $\mathbf{a} \cdot \mathbf{n} = 2$, so $x + z = 2$. For $B(2, 1, 0)$, $(\mathbf{b} - \mathbf{a}) \cdot \mathbf{n} = (1, 1, -1) \cdot (1, 0, 1) = 0$, so $B$ is in the plane.</p>
+    <p data-lang="zh"><strong>用例题 C3.6 验证。</strong>$\mathbf{n} = (1, 0, 1)$ 与 $A(1, 0, 1)$ 给出 $\mathbf{a} \cdot \mathbf{n} = 2$，所以 $x + z = 2$。对 $B(2, 1, 0)$，$(\mathbf{b} - \mathbf{a}) \cdot \mathbf{n} = (1, 1, -1) \cdot (1, 0, 1) = 0$，所以 $B$ 在平面内。</p>
+  </div>
 
   <h3><span data-lang="en">Angles and intersections: lines and planes</span><span data-lang="zh">角与交：直线与平面</span></h3>
 
   <div class="concept-box">
     <strong><span data-lang="en">Line and plane</span><span data-lang="zh">直线与平面</span></strong>
-    <p data-lang="en">Substitute the parametric equations of the line into the Cartesian equation of the plane. This gives one equation in $\lambda$. A unique solution means the line cuts the plane at one point. A false statement such as $0 = 3$ means the line is parallel to the plane and never meets it. An identity such as $0 = 0$ means the line lies in the plane. A quick pre-test: $\mathbf{d} \cdot \mathbf{n} = 0$ means the line is parallel to the plane or lies in it.</p>
-    <p data-lang="zh">把直线的参数方程代入平面的直角坐标方程，得到关于 $\lambda$ 的一个方程。有唯一解：直线与平面交于一点。得到 $0 = 3$ 这类矛盾：直线与平面平行，永不相交。得到 $0 = 0$ 这类恒等式：直线在平面内。快速预判：$\mathbf{d} \cdot \mathbf{n} = 0$ 说明直线与平面平行或在平面内。</p>
+    <p data-lang="en">Substitute the parametric equations of the line into the Cartesian equation of the plane. This gives one equation in $\lambda$.</p>
+    <p data-lang="zh">把直线的参数方程代入平面的直角坐标方程，得到关于 $\lambda$ 的一个方程。</p>
+    <p data-lang="en">A unique solution means the line cuts the plane at one point. A false statement such as $0 = 3$ means the line is parallel to the plane and never meets it. An identity such as $0 = 0$ means the line lies in the plane.</p>
+    <p data-lang="zh">有唯一解：直线与平面交于一点。得到 $0 = 3$ 这类矛盾：直线与平面平行，永不相交。得到 $0 = 0$ 这类恒等式：直线在平面内。</p>
+    <p data-lang="en">A quick pre-test: $\mathbf{d} \cdot \mathbf{n} = 0$ means the line is parallel to the plane or lies in it.</p>
+    <p data-lang="zh">快速预判：$\mathbf{d} \cdot \mathbf{n} = 0$ 说明直线与平面平行或在平面内。</p>
     <p data-lang="en"><strong>Angle between a line and a plane.</strong> It is the angle $\varphi$ between the line and its shadow in the plane. The normal makes the angle $90^{\circ} - \varphi$ with the line, so $\sin\varphi = \dfrac{|\mathbf{d} \cdot \mathbf{n}|}{|\mathbf{d}|\,|\mathbf{n}|}$.</p>
     <p data-lang="zh"><strong>直线与平面的夹角。</strong>它是直线与其在平面内投影之间的夹角 $\varphi$。法向量与直线的夹角为 $90^{\circ} - \varphi$，所以 $\sin\varphi = \dfrac{|\mathbf{d} \cdot \mathbf{n}|}{|\mathbf{d}|\,|\mathbf{n}|}$。</p>
     <p data-lang="en"><strong>Two planes.</strong> The angle between two planes is the acute angle between their normals: $\cos\theta = \dfrac{|\mathbf{n}_1 \cdot \mathbf{n}_2|}{|\mathbf{n}_1|\,|\mathbf{n}_2|}$. The intersection of two non-parallel planes is a line. Its direction $\mathbf{n}_1 \times \mathbf{n}_2$ is perpendicular to both normals, so it lies in both planes; find one point on it by setting one variable (for example $z = 0$) and solving the two plane equations.</p>
     <p data-lang="zh"><strong>两个平面。</strong>两平面的夹角是它们法向量所成的锐角：$\cos\theta = \dfrac{|\mathbf{n}_1 \cdot \mathbf{n}_2|}{|\mathbf{n}_1|\,|\mathbf{n}_2|}$。两个不平行平面的交线是一条直线。其方向 $\mathbf{n}_1 \times \mathbf{n}_2$ 同时垂直于两个法向量，因此位于两个平面内；令某个变量为定值（如 $z = 0$），解两个平面方程即可求出交线上的一点。</p>
-    <p data-lang="en"><strong>Three planes.</strong> Solve the three Cartesian equations as a system. A unique solution is a single common point; infinitely many solutions mean the planes share a line; an inconsistent system means no point lies on all three.</p>
-    <p data-lang="zh"><strong>三个平面。</strong>把三个直角坐标方程联立求解。唯一解：只有一个公共点；无穷多解：三平面有一条公共直线；方程组不相容：没有点同时在三个平面上。</p>
+    <p data-lang="en"><strong>Three planes.</strong> Solve the three Cartesian equations as a system. A unique solution is a single common point; infinitely many solutions mean the planes share a line (or all coincide); an inconsistent system means no point lies on all three.</p>
+    <p data-lang="zh"><strong>三个平面。</strong>把三个直角坐标方程联立求解。唯一解：只有一个公共点；无穷多解：三平面有一条公共直线（或三个平面重合）；方程组不相容：没有点同时在三个平面上。</p>
+  </div>
+
+  <h3><span data-lang="en">Why the angle with a plane uses sine</span><span data-lang="zh">线面角为何用正弦</span></h3>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the angle between a line and a plane</span><span data-lang="zh">第一性原理：直线与平面的夹角</span></div>
+    <p data-lang="en">Let a line with direction $\mathbf{d}$ meet the plane at $X$, and let $\varphi$ be the angle between the line and its shadow (its perpendicular projection) in the plane. Draw the normal line through $X$, and let $\alpha$ be the acute angle between the given line and that normal line.</p>
+    <p data-lang="zh">设方向为 $\mathbf{d}$ 的直线与平面交于 $X$，$\varphi$ 是直线与其在平面内的投影（垂直投影）之间的夹角。过 $X$ 作法线，设 $\alpha$ 为该直线与法线所成的锐角。</p>
+    <p data-lang="en">The line, its shadow and the normal line all lie in one plane through $X$, and the normal line is perpendicular to the shadow. So the angles fit together into a right angle: $\alpha + \varphi = 90^{\circ}$. The cosine formula gives $\alpha$, so</p>
+    <p data-lang="zh">直线、它的投影和法线都在过 $X$ 的同一个平面内，而法线垂直于投影。所以两个角拼成一个直角：$\alpha + \varphi = 90^{\circ}$。余弦公式给出 $\alpha$，于是</p>
+    $$ \sin\varphi \;=\; \cos(90^{\circ} - \varphi) \;=\; \cos\alpha \;=\; \frac{|\mathbf{d} \cdot \mathbf{n}|}{|\mathbf{d}|\,|\mathbf{n}|}. $$
+    <p data-lang="en"><strong>Limiting cases.</strong> If $\mathbf{d}$ is parallel to $\mathbf{n}$, the line is perpendicular to the plane: $\sin\varphi = 1$ and $\varphi = 90^{\circ}$. If $\mathbf{d} \cdot \mathbf{n} = 0$, then $\varphi = 0$: the line is parallel to the plane or lies in it.</p>
+    <p data-lang="zh"><strong>极限情形。</strong>若 $\mathbf{d}$ 与 $\mathbf{n}$ 平行，直线垂直于平面：$\sin\varphi = 1$，$\varphi = 90^{\circ}$。若 $\mathbf{d} \cdot \mathbf{n} = 0$，则 $\varphi = 0$：直线与平面平行或在平面内。</p>
+    <p data-lang="en"><strong>Check with Worked Example C3.6b.</strong> There $\cos\alpha = \tfrac{3}{\sqrt{12}} = \tfrac{\sqrt{3}}{2}$, so the line makes $\alpha = 30^{\circ}$ with the normal and $90^{\circ} - 30^{\circ} = 60^{\circ}$ with the plane.</p>
+    <p data-lang="zh"><strong>用例题 C3.6b 验证。</strong>该题中 $\cos\alpha = \tfrac{3}{\sqrt{12}} = \tfrac{\sqrt{3}}{2}$，所以直线与法线成 $\alpha = 30^{\circ}$，与平面成 $90^{\circ} - 30^{\circ} = 60^{\circ}$。</p>
   </div>
 
   <div class="concept-box red">
-    <strong><span data-lang="en">Common Mistake: cosine for a line and a plane</span><span data-lang="zh">常见错误：线面角用余弦</span></strong>
+    <strong><span data-lang="en">Pitfall: cosine for a line and a plane</span><span data-lang="zh">陷阱：线面角用余弦</span></strong>
     <p data-lang="en">Putting $\mathbf{d}$ and $\mathbf{n}$ into the cosine formula gives the angle between the line and the normal, which is $90^{\circ} - \varphi$, not the angle with the plane. Use sine, or subtract your cosine answer from $90^{\circ}$.</p>
     <p data-lang="zh">把 $\mathbf{d}$ 与 $\mathbf{n}$ 代入余弦公式，得到的是直线与法向量的夹角 $90^{\circ} - \varphi$，而不是线面角。要用正弦，或者用 $90^{\circ}$ 减去余弦公式的结果。</p>
   </div>
@@ -1570,8 +1817,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Before any formula, write which vectors you are using: "$\mathbf{d} = \ldots$, $\mathbf{n} = \ldots$". For a line and a plane use sine; for two planes use the normals and cosine. State the result in words ("the angle between $L$ and $\Pi$ is $60^{\circ}$"). After finding a line of intersection, substitute a second point of it (such as $t = 1$) into both plane equations: it is a quick check that catches a wrong cross product.</p>
-    <p data-lang="zh">套用任何公式之前，先写明所用的向量："$\mathbf{d} = \ldots$，$\mathbf{n} = \ldots$"。线面角用正弦；两平面夹角用法向量和余弦。用文字写出结论（"$L$ 与 $\Pi$ 的夹角为 $60^{\circ}$"）。求出交线后，再取交线上的第二个点（如 $t = 1$）代入两个平面方程：这能快速发现算错的叉积。</p>
+    <p data-lang="en">Before any formula, write which vectors you are using: "$\mathbf{d} = \ldots$, $\mathbf{n} = \ldots$". For a line and a plane use sine; for two planes use the normals and cosine.</p>
+    <p data-lang="zh">套用任何公式之前，先写明所用的向量："$\mathbf{d} = \ldots$，$\mathbf{n} = \ldots$"。线面角用正弦；两平面夹角用法向量和余弦。</p>
+    <p data-lang="en">State the result in words ("the angle between $L$ and $\Pi$ is $60^{\circ}$"). After finding a line of intersection, substitute a second point of it (such as $t = 1$) into both plane equations: it is a quick check that catches a wrong cross product.</p>
+    <p data-lang="zh">用文字写出结论（"$L$ 与 $\Pi$ 的夹角为 $60^{\circ}$"）。求出交线后，再取交线上的第二个点（如 $t = 1$）代入两个平面方程：这能快速发现算错的叉积。</p>
   </div>
 
   <div class="sg-check">
@@ -1589,6 +1838,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="sg-a"><p data-lang="en">Subtract the second equation from the first: $2y = 4$, so $y = 2$. Then $x + z = 4$ and $2x + z = 5$ give $x = 1$, $z = 3$. The planes meet at the single point $(1, 2, 3)$. Check: $1 + 2 + 3 = 6$, $1 - 2 + 3 = 2$, $2 + 3 = 5$.</p><p data-lang="zh">第一式减第二式：$2y = 4$，$y = 2$。再由 $x + z = 4$ 与 $2x + z = 5$ 得 $x = 1$，$z = 3$。三平面交于唯一一点 $(1, 2, 3)$。验证：$1 + 2 + 3 = 6$，$1 - 2 + 3 = 2$，$2 + 3 = 5$。</p></div>
     </details>
     <details class="sg-q">
+      <summary><span data-lang="en">Show that the line $\mathbf{r} = (1, 0, 0) + \lambda(1, 1, -1)$ is parallel to the plane $x + z = 2$ and does not meet it.</span><span data-lang="zh">证明直线 $\mathbf{r} = (1, 0, 0) + \lambda(1, 1, -1)$ 与平面 $x + z = 2$ 平行且不相交。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\mathbf{d} \cdot \mathbf{n} = (1, 1, -1) \cdot (1, 0, 1) = 0$, so the line is parallel to the plane or lies in it. Substitute $x = 1 + \lambda$ and $z = -\lambda$: $x + z = 1$ for every $\lambda$, so the plane equation becomes $1 = 2$, which is false. The line is parallel to the plane and never meets it.</p><p data-lang="zh">$\mathbf{d} \cdot \mathbf{n} = (1, 1, -1) \cdot (1, 0, 1) = 0$，所以直线与平面平行或在平面内。代入 $x = 1 + \lambda$、$z = -\lambda$：对任意 $\lambda$ 都有 $x + z = 1$，平面方程变成 $1 = 2$，不成立。所以直线与平面平行，永不相交。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A plane passes through $A(1, 0, 1)$ and contains the directions $(1, 1, -1)$ and $(0, 1, 0)$. Write its equation in parametric form, in the form $\mathbf{r} \cdot \mathbf{n} = \mathbf{a} \cdot \mathbf{n}$, and in Cartesian form.</span><span data-lang="zh">一个平面经过 $A(1, 0, 1)$，并含方向 $(1, 1, -1)$ 与 $(0, 1, 0)$。写出它的参数式、形如 $\mathbf{r} \cdot \mathbf{n} = \mathbf{a} \cdot \mathbf{n}$ 的方程以及直角坐标式。</span></summary>
+      <div class="sg-a"><p data-lang="en">Parametric: $\mathbf{r} = (1, 0, 1) + \lambda(1, 1, -1) + \mu(0, 1, 0)$. Normal: $(1, 1, -1) \times (0, 1, 0) = \bigl((1)(0) - (-1)(1), \; (-1)(0) - (1)(0), \; (1)(1) - (1)(0)\bigr) = (1, 0, 1)$, and $\mathbf{a} \cdot \mathbf{n} = 1 + 0 + 1 = 2$, so $\mathbf{r} \cdot (1, 0, 1) = 2$.</p><p data-lang="zh">参数式：$\mathbf{r} = (1, 0, 1) + \lambda(1, 1, -1) + \mu(0, 1, 0)$。法向量：$(1, 1, -1) \times (0, 1, 0) = \bigl((1)(0) - (-1)(1), \; (-1)(0) - (1)(0), \; (1)(1) - (1)(0)\bigr) = (1, 0, 1)$，$\mathbf{a} \cdot \mathbf{n} = 1 + 0 + 1 = 2$，所以 $\mathbf{r} \cdot (1, 0, 1) = 2$。</p><p data-lang="en">Cartesian: $x + z = 2$, the plane of Worked Example C3.6. Check with three points of the parametric form: $(1, 0, 1)$, $(2, 1, 0)$ and $(1, 1, 1)$ all satisfy $x + z = 2$.</p><p data-lang="zh">直角坐标式：$x + z = 2$，即例题 C3.6 的平面。用参数式中的三个点验证：$(1, 0, 1)$、$(2, 1, 0)$、$(1, 1, 1)$ 都满足 $x + z = 2$。</p></div>
+    </details>
+    <details class="sg-q">
       <summary><span data-lang="en">Find the distance from $P(3, 1, 2)$ to the plane $2x - y + 2z = 3$.</span><span data-lang="zh">求点 $P(3, 1, 2)$ 到平面 $2x - y + 2z = 3$ 的距离。</span></summary>
       <div class="sg-a"><p data-lang="en">$\dfrac{|2(3) - 1 + 2(2) - 3|}{\sqrt{4 + 1 + 4}} = \dfrac{|6 - 1 + 4 - 3|}{3} = \dfrac{6}{3} = 2$.</p><p data-lang="zh">$\dfrac{|2(3) - 1 + 2(2) - 3|}{\sqrt{4 + 1 + 4}} = \dfrac{|6 - 1 + 4 - 3|}{3} = \dfrac{6}{3} = 2$。</p></div>
     </details>
@@ -1602,7 +1859,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="quiz-opt" data-idx="2">$(2, 1, 3)$</div>
       <div class="quiz-opt" data-idx="3">$(2, -1, -3)$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">Read the coefficients of $x, y, z$ directly: $(2, -1, 3)$. Any nonzero scalar multiple (including $(-2, 1, -3)$) is also a valid normal vector, but the question asks for one normal, and $(2, -1, 3)$ is the canonical reading.</span><span data-lang="zh">$x, y, z$ 的系数直接给出法向量 $(2, -1, 3)$。其任一非零数乘（包括 $(-2, 1, -3)$）也是合法的法向量，但题目只求一个法向量，$(2, -1, 3)$ 是最直接的读法。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Read the coefficients of $x, y, z$ directly: $(2, -1, 3)$. Any nonzero scalar multiple (including $(-2, 1, -3)$) is also a valid normal vector, but the question asks for one normal, and $(2, -1, 3)$ is the direct reading.</span><span data-lang="zh">$x, y, z$ 的系数直接给出法向量 $(2, -1, 3)$。其任一非零数乘（包括 $(-2, 1, -3)$）也是合法的法向量，但题目只求一个法向量，$(2, -1, 3)$ 是最直接的读法。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">In $a x + b y + c z = d$, the normal vector is $(a, b, c)$. Read the coefficients directly: $(2, -1, 3)$.</span><span data-lang="zh">$a x + b y + c z = d$ 中，法向量即 $(a, b, c)$。直接读系数：$(2, -1, 3)$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
@@ -1613,15 +1870,15 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- EXAM STRATEGY -->
 <section class="section" id="exam-strategy" data-course="hl">
   <div class="section-label"><span data-lang="en">Exam Tactics</span><span data-lang="zh">考试技巧</span></div>
-  <h2><span data-lang="en">Exam Strategy and Common Pitfalls</span><span data-lang="zh">考试策略与常见陷阱</span></h2>
+  <h2><span data-lang="en">Exam Strategy and Pitfalls</span><span data-lang="zh">考试策略与陷阱</span></h2>
 
   <div class="concept-box orange">
     <strong style="color: var(--orange);"><span data-lang="en">Setting up lines and planes</span><span data-lang="zh">建立直线与平面</span></strong>
     <ul style="margin-top: 8px; padding-left: 22px;">
       <li data-lang="en"><strong>State which point and which direction you are using.</strong> For a line, write "point $\mathbf{a}$, direction $\mathbf{d}$" so your method is clear. For a plane, name the point and the normal vector before writing the equation.</li>
       <li data-lang="zh"><strong>明示所用的点与方向。</strong>直线题写出"点 $\mathbf{a}$、方向 $\mathbf{d}$"，让方法一目了然。平面题先点名"点 + 法向量"，再写方程。</li>
-      <li data-lang="en"><strong>Use different parameter letters for different lines.</strong> $L_1$ uses $\lambda$, $L_2$ uses $\mu$. Reusing the same letter is the canonical slip when checking for intersections.</li>
-      <li data-lang="zh"><strong>不同直线用不同参数字母。</strong>$L_1$ 用 $\lambda$、$L_2$ 用 $\mu$。求交点时若两线复用同一字母，是最容易出现的代数错。</li>
+      <li data-lang="en"><strong>Use different parameter letters for different lines.</strong> $L_1$ uses $\lambda$, $L_2$ uses $\mu$. Reusing one letter forces both lines to reach the common point at the same parameter value, so a real intersection can be missed.</li>
+      <li data-lang="zh"><strong>不同直线用不同参数字母。</strong>$L_1$ 用 $\lambda$、$L_2$ 用 $\mu$。若两线复用同一字母，就等于要求两条直线在同一参数值处到达公共点，真实的交点可能因此被漏掉。</li>
     </ul>
   </div>
 
@@ -1649,8 +1906,12 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="concept-box orange">
     <strong><span data-lang="en">Exam format (HL)</span><span data-lang="zh">考试形式（HL）</span></strong>
-    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 2 hours and are each worth 30%; each has a compulsory Section A (short response) and Section B (extended response). Paper 3 (technology required, 1 hour, 20%) has two compulsory extended-response questions. The internal assessment, a mathematical exploration, is the remaining 20%. Practise scalar and vector products, and the plane-through-three-points routine, by hand with exact values, since Paper 1 allows no technology.</p>
-    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 2 小时，各占 30%；两份试卷都有必答的 Section A（短答）和 Section B（长答）。Paper 3（要求使用技术工具，1 小时，占 20%）有两道必答的长答题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。由于 Paper 1 不允许使用技术工具，标量积、向量积以及"过三点求平面"的流程都要练到能用精确值手算。</p>
+    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 2 hours and are each worth 30%. Each has a compulsory Section A (short response) and Section B (extended response).</p>
+    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 2 小时，各占 30%。两份试卷都有必答的 Section A（短答）和 Section B（长答）。</p>
+    <p data-lang="en">Paper 3 (technology required, 20%) has two compulsory extended-response questions. The internal assessment, a mathematical exploration, is the remaining 20%.</p>
+    <p data-lang="zh">Paper 3（要求使用技术工具，占 20%）有两道必答的长答题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。</p>
+    <p data-lang="en">Practise scalar and vector products, and the plane-through-three-points routine, by hand with exact values, since Paper 1 allows no technology.</p>
+    <p data-lang="zh">由于 Paper 1 不允许使用技术工具，标量积、向量积以及"过三点求平面"的流程都要练到能用精确值手算。</p>
   </div>
 </section>
 
@@ -1724,7 +1985,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="quiz-opt" data-idx="2">$(1, 2, 4)$</div>
       <div class="quiz-opt" data-idx="3">$(3, -2, 5)$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">Parametric: $(x, y, z) = (\lambda, 1 - \lambda, 2 + 2\lambda)$. With $\lambda = 2$: $(2, -1, 6)$, matching option 0. The other options fail at least one component.</span><span data-lang="zh">参数式：$(x, y, z) = (\lambda, 1 - \lambda, 2 + 2\lambda)$。$\lambda = 2$ 时得 $(2, -1, 6)$，与选项 0 相符。其它选项至少一个分量不符。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Parametric: $(x, y, z) = (\lambda, 1 - \lambda, 2 + 2\lambda)$. With $\lambda = 2$: $(2, -1, 6)$, matching the first option. The other options fail at least one component.</span><span data-lang="zh">参数式：$(x, y, z) = (\lambda, 1 - \lambda, 2 + 2\lambda)$。$\lambda = 2$ 时得 $(2, -1, 6)$，与第一个选项相符。其它选项至少一个分量不符。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">Write the parametric equations and try $\lambda = 2$. The result is $(2, -1, 6)$.</span><span data-lang="zh">写出参数式，尝试 $\lambda = 2$。结果为 $(2, -1, 6)$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
@@ -1817,7 +2078,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <section class="section" id="how-to-use" data-course="hl">
   <div class="section-label"><span data-lang="en">Read me first</span><span data-lang="zh">先读这里</span></div>
   <h2><span data-lang="en">How to use this guide</span><span data-lang="zh">本指南使用说明</span></h2>
-  <p><span data-lang="en">C3 is one of four units in this course (with A4, E5 and E6) that are entirely HL only. Vectors are additional higher level content (AHL 3.12 to 3.18), so Standard Level students do not study them and every section here is HL material. An extended question can chain several sub-topics in one task (find a line, intersect it with a plane, measure an angle), so practise the whole chain, not only single steps.</span><span data-lang="zh">C3 是本课程中四个完全属于 HL 的单元之一（另外三个是 A4、E5、E6）。向量属于高级附加内容（AHL 3.12 至 3.18），标准水平（SL）的学生不学，因此本单元每一节都是 HL 内容。一道长题可以把多个子主题串在一起（求一条直线，与一个平面相交，再求夹角），所以要练完整的链条，而不只是单个步骤。</span></p>
+  <p><span data-lang="en">C3 is one of four units in this course (with A4, E5 and E6) that are entirely HL only. Vectors are additional higher level content (AHL 3.12 to 3.18), so Standard Level students do not study them and every section here is HL material.</span><span data-lang="zh">C3 是本课程中四个完全属于 HL 的单元之一（另外三个是 A4、E5、E6）。向量属于高级附加内容（AHL 3.12 至 3.18），标准水平（SL）的学生不学，因此本单元每一节都是 HL 内容。</span></p>
+  <p><span data-lang="en">An extended question can chain several sub-topics in one task (find a line, intersect it with a plane, measure an angle), so practise the whole chain, not only single steps.</span><span data-lang="zh">一道长题可以把多个子主题串在一起（求一条直线，与一个平面相交，再求夹角），所以要练完整的链条，而不只是单个步骤。</span></p>
 
   <div class="two-col">
     <div class="card">
@@ -2217,6 +2479,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -2288,10 +2556,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();

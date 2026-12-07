@@ -405,6 +405,109 @@ body.lang-zh       [data-lang="en"] { display: none; }
 }
 </style>
 <!-- END toc-course-nav-css -->
+<style id="sg-textbook-css">
+/* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
+/* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
+   U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
+  --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
+  --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
+  --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
+.sg-objectives { border-top: 4px solid var(--accent); }
+.sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
+.sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
+.sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
+.sg-objectives ul { margin: 0; padding-left: 1.2em; }
+.sg-objectives li { margin: 4px 0; }
+.sg-examtip p { margin: 0; }
+.sg-check details.sg-q { margin: 8px 0; box-shadow: none; }
+.sg-check details.sg-q summary { font-weight: 600; }
+.sg-check { counter-reset: sg-q; }
+.sg-check details.sg-q { counter-increment: sg-q; }
+.sg-check details.sg-q > summary { align-items: baseline; }
+.sg-check details.sg-q > summary::before { order: -2; }
+.sg-check details.sg-q > summary::after { content: counter(sg-q) "."; order: -1; flex: none; }
+.sg-check .sg-a { padding: 12px 16px; font-size: 0.95rem; color: var(--sg-text); }
+.sg-check .sg-a p { margin: 0 0 6px; }
+/* Shared rules that replace per-element inline styles in older guides (systemized 2026-11-05):
+   a concept-box title takes its box's colour; a formula-box variant colours its top border;
+   .sg-list / .sg-steps space lists inside boxes. Use classes, not style="", in new content. */
+.concept-box > strong:first-child { color: var(--accent); }
+.concept-box.red > strong:first-child { color: var(--red); }
+.concept-box.green > strong:first-child { color: var(--green); }
+.concept-box.orange > strong:first-child { color: var(--orange); }
+.concept-box.purple > strong:first-child { color: var(--purple); }
+.concept-box.gold > strong:first-child { color: var(--sg-gold); }
+.formula-box.red { border-top-color: var(--red); }
+.formula-box.green { border-top-color: var(--green); }
+.formula-box.orange { border-top-color: var(--orange); }
+.formula-box.purple { border-top-color: var(--purple); }
+.formula-box.gold { border-top-color: var(--sg-gold); }
+.sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
+.sg-steps { margin-left: 24px; line-height: 1.8; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
+  .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
+</style>
+<meta name="dingrui:courses" content="hl,sl">
+<style id="course-variant-css">
+/* course_variant.py: one guide, several course views (rag/COURSE_VARIANTS.md) */
+html[data-course="hl"] [data-course]:not([data-course~="hl"]) { display: none !important; }
+html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !important; }
+.course-flag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
+  padding: 1px 7px; margin-left: 6px; border-radius: 999px; vertical-align: middle;
+  border: 1px solid var(--accent); color: var(--accent); }
+#courseToggle [data-course-label][hidden] { display: none; }
+</style>
+<style id="sg-figure-css">
+/* Textbook figures (scripts/sg_textbook_components.py; gate: min_figures in the rubric) */
+/* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
+   U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
+.sg-fig {
+  --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
+  --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
+  --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
+  --sg-radius: var(--radius, 12px); }
+.sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
+  border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
+.sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
+.sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
+.sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
+.sg-fig .c1 { stroke: var(--accent); stroke-width: 2.4; fill: none; }
+.sg-fig .c2 { stroke: var(--pop); stroke-width: 2.4; fill: none; }
+.sg-fig .c3 { stroke: var(--green); stroke-width: 2.4; fill: none; }
+.sg-fig .c4 { stroke: var(--orange); stroke-width: 2.4; fill: none; }
+.sg-fig .fill1 { fill: var(--accent); opacity: 0.18; stroke: none; }
+.sg-fig .fill2 { fill: var(--pop); opacity: 0.18; stroke: none; }
+.sg-fig .fill3 { fill: var(--green); opacity: 0.18; stroke: none; }
+.sg-fig .dash { stroke-dasharray: 6 4; }
+.sg-fig .thin { stroke-width: 1.2; }
+.sg-fig .arrow { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
+.sg-fig .box { stroke: var(--sg-text); stroke-width: 1.4; fill: var(--sg-bg); }
+.sg-fig .dot { fill: var(--sg-text); stroke: none; }
+.sg-fig text { font-family: var(--font-body); font-size: 13px; fill: var(--sg-text); }
+.sg-fig .mut { fill: var(--text-secondary); font-size: 12px; }
+.sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
+.sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
+.sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
+@media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
+</style>
 </head>
 <body>
 
@@ -419,6 +522,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <span class="score-badge zero" id="scoreBadge">0 / 0</span>
     <button class="nav-btn" id="tocToggle" onclick="toggleSidebar()"><span data-lang="en">Contents</span><span data-lang="zh">目录</span></button>
     <button class="nav-btn" id="langToggle" onclick="toggleLang()" title="Switch language / 切换语言"><span data-lang="en">中文</span><span data-lang="zh">EN</span></button>
+    <button class="nav-btn" id="courseToggle" onclick="toggleCourse()" title="Switch course view / 切换课程版本"><span data-course-label="hl"><span data-lang="en">HL</span><span data-lang="zh">HL</span></span><span data-course-label="sl" hidden><span data-lang="en">SL</span><span data-lang="zh">SL</span></span></button>
     <button class="nav-btn" id="themeToggle" onclick="toggleTheme()"><span data-lang="en">Dark</span><span data-lang="zh">深色</span></button>
   </div>
 </nav>
@@ -450,8 +554,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
         <a class="sidebar-course-link" href="Unit_A1_Kinematics.html"><span data-lang="en">Unit A1: Kinematics</span><span data-lang="zh">单元 A1：运动学</span></a>
         <a class="sidebar-course-link" href="Unit_A2_Forces_and_Momentum.html"><span data-lang="en">Unit A2: Forces and momentum</span><span data-lang="zh">单元 A2：力与动量</span></a>
         <a class="sidebar-course-link" href="Unit_A3_Work_Energy_and_Power.html"><span data-lang="en">Unit A3: Work, energy and power</span><span data-lang="zh">单元 A3：功、能量与功率</span></a>
-        <a class="sidebar-course-link" href="Unit_A4_Rigid_Body_Mechanics.html"><span data-lang="en">Unit A4: Rigid body mechanics</span><span data-lang="zh">单元 A4：刚体力学HLonly</span></a>
-        <a class="sidebar-course-link" href="Unit_A5_Galilean_and_Special_Relativity.html"><span data-lang="en">Unit A5: Galilean and special relativity</span><span data-lang="zh">单元 A5：伽利略与狭义相对论HLonly</span></a>
+        <a class="sidebar-course-link" href="Unit_A4_Rigid_Body_Mechanics.html"><span data-lang="en">Unit A4: Rigid body mechanics</span><span data-lang="zh">单元 A4：刚体力学（仅 HL）</span></a>
+        <a class="sidebar-course-link" href="Unit_A5_Galilean_and_Special_Relativity.html"><span data-lang="en">Unit A5: Galilean and special relativity</span><span data-lang="zh">单元 A5：伽利略与狭义相对论（仅 HL）</span></a>
         <a class="sidebar-course-link" href="Unit_B1_Thermal_Energy_Transfers.html"><span data-lang="en">Unit B1: Thermal energy transfers</span><span data-lang="zh">单元 B1：热能传递</span></a>
         <a class="sidebar-course-link sidebar-course-link--current" href="Unit_B2_Greenhouse_Effect.html" aria-current="page"><span data-lang="en">Unit B2: Greenhouse effect</span><span data-lang="zh">单元 B2：温室效应</span></a>
         <a class="sidebar-course-link" href="Unit_B3_Gas_Laws.html"><span data-lang="en">Unit B3: Gas laws</span><span data-lang="zh">单元 B3：气体定律</span></a>
@@ -467,7 +571,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
         <a class="sidebar-course-link" href="Unit_D3_Motion_in_Electromagnetic_Fields.html"><span data-lang="en">Unit D3: Motion in electromagnetic fields</span><span data-lang="zh">单元 D3：电磁场中的运动</span></a>
         <a class="sidebar-course-link" href="Unit_D4_Induction.html"><span data-lang="en">Unit D4: Induction</span><span data-lang="zh">单元 D4：电磁感应</span></a>
         <a class="sidebar-course-link" href="Unit_E1_Structure_of_the_Atom.html"><span data-lang="en">Unit E1: Structure of the atom</span><span data-lang="zh">单元 E1：原子结构</span></a>
-        <a class="sidebar-course-link" href="Unit_E2_Quantum_Physics.html"><span data-lang="en">Unit E2: Quantum physics</span><span data-lang="zh">单元 E2：量子物理HLonly</span></a>
+        <a class="sidebar-course-link" href="Unit_E2_Quantum_Physics.html"><span data-lang="en">Unit E2: Quantum physics</span><span data-lang="zh">单元 E2：量子物理（仅 HL）</span></a>
         <a class="sidebar-course-link" href="Unit_E3_Radioactive_Decay.html"><span data-lang="en">Unit E3: Radioactive decay</span><span data-lang="zh">单元 E3：放射性衰变</span></a>
         <a class="sidebar-course-link" href="Unit_E4_Fission.html"><span data-lang="en">Unit E4: Fission</span><span data-lang="zh">单元 E4：核裂变</span></a>
         <a class="sidebar-course-link" href="Unit_E5_Fusion_and_Stars.html"><span data-lang="en">Unit E5: Fusion and stars</span><span data-lang="zh">单元 E5：聚变与恒星</span></a>
@@ -483,12 +587,15 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <div class="hero-overline">IB Physics HL · 鼎睿学苑</div>
   <h1><span data-lang="en">Unit B.2: Greenhouse Effect</span><span data-lang="zh">单元 B.2：温室效应</span></h1>
   <p class="hero-sub">
-    <span data-lang="en">A super-topic of Theme B "The particulate nature of matter" that applies thermal-radiation physics to a whole planet. The solar constant and inverse-square law, the incident power intercepted by a planet's cross-section, albedo and emissivity, the Stefan-Boltzmann law applied to a grey body, the planetary energy-balance model and its equilibrium temperature, the molecular resonance that lets greenhouse gases absorb outgoing infrared, and the enhanced greenhouse effect. This unit links radiation physics to climate, and is examined on both Paper 1 (MC + data) and Paper 2.</span><span data-lang="zh">主题 B"物质的粒子本质"下的一个超级专题，把热辐射物理应用到整颗行星。太阳常数与平方反比定律、行星横截面截获的入射功率、反照率与发射率、应用于灰体的斯特藩-玻尔兹曼定律、行星能量平衡模型及其平衡温度、使温室气体能够吸收外逸红外的分子共振，以及增强温室效应。本单元把辐射物理与气候联系起来，Paper 1（选择题+数据题）与 Paper 2 都会考。</span>
+    <span data-lang="en">A super-topic of Theme B "The particulate nature of matter" that applies thermal-radiation physics to a whole planet: the solar constant, the power intercepted by a planet's cross-section and the mean intensity $S/4$, albedo and emissivity, the Stefan-Boltzmann law for a grey body, the energy-balance model and its equilibrium temperature, greenhouse gases and molecular resonance, and the enhanced greenhouse effect.</span><span data-lang="zh">主题 B"物质的粒子本质"下的一个超级专题，把热辐射物理应用到整颗行星：太阳常数、行星横截面截获的功率与平均强度 $S/4$、反照率与发射率、灰体的斯特藩-玻尔兹曼定律、能量平衡模型及其平衡温度、温室气体与分子共振，以及增强温室效应。</span>
+  </p>
+  <p class="hero-sub">
+    <span data-lang="en">B.2 is the same for SL and HL. It links radiation physics to climate.</span><span data-lang="zh">B.2 的内容对 SL 与 HL 完全相同。它把辐射物理与气候联系起来。</span>
   </p>
   <div class="hero-meta">
     <span class="chip chip-maroon">IB Physics · Theme B.2 · First Assessment 2025</span>
-    <span class="chip chip-green">Papers 1 · 2</span>
-    <span class="chip chip-purple"><span data-lang="en">6 Topics · SL + HL</span><span data-lang="zh">6 个核心专题 · SL + HL</span></span>
+    <span class="chip chip-green"><span data-lang="en">SL + HL common</span><span data-lang="zh">SL 与 HL 共同内容</span></span>
+    <span class="chip chip-purple"><span data-lang="en">6 Topics</span><span data-lang="zh">6 个核心专题</span></span>
   </div>
 </section>
 
@@ -509,26 +616,48 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <div class="section-label"><span data-lang="en">Topic B2.1 · Solar Constant & Intensity</span><span data-lang="zh">Topic B2.1 · 太阳常数与强度</span></div>
   <h2><span data-lang="en">Solar Constant, Intensity, and Incident Power</span><span data-lang="zh">太阳常数、强度与入射功率</span> <span class="ib-ref">B.2 SL+HL</span></h2>
 
-  <div class="cram-cheat" data-lang="en">
-    <strong>Intensity (radiant flux).</strong> Power per unit area normal to the radiation. A point (or spherical) source of total power $P$ spreads it over a sphere of radius $d$. From the data booklet, <code>I = P / (4πd²)</code>:
-    $$ I = \frac{P}{4 \pi d^{2}}. $$
-    <strong>Inverse-square law.</strong> Intensity falls as $1/d^{2}$: double the distance, quarter the intensity. Units $\mathrm{W\,m^{-2}}$.
-    <strong>Solar constant $S$.</strong> The intensity of solar radiation at the top of Earth's atmosphere (mean Sun–Earth distance), $S \approx 1.36 \times 10^{3}\ \mathrm{W\,m^{-2}}$.
-    <strong>Incident power on a planet.</strong> A planet of radius $r$ presents a circular cross-section (a disc) of area $\pi r^{2}$ to the incoming parallel rays, so the power it intercepts is
-    $$ P_{\text{in}} = S \, \pi r^{2}. $$
-  </div>
-  <div class="cram-cheat" data-lang="zh">
-    <strong>强度（辐射通量）。</strong>单位面积上、与辐射方向垂直的功率。总功率为 $P$ 的点（或球）源把功率铺展到半径为 $d$ 的球面上。由数据手册，<code>I = P / (4πd²)</code>：
-    $$ I = \frac{P}{4 \pi d^{2}}. $$
-    <strong>平方反比定律。</strong>强度随 $1/d^{2}$ 衰减：距离加倍，强度变四分之一。单位 $\mathrm{W\,m^{-2}}$。
-    <strong>太阳常数 $S$。</strong>地球大气层顶（日地平均距离处）的太阳辐射强度，$S \approx 1.36 \times 10^{3}\ \mathrm{W\,m^{-2}}$。
-    <strong>行星上的入射功率。</strong>半径为 $r$ 的行星，对平行入射光线呈现一个面积为 $\pi r^{2}$ 的圆形横截面（圆盘），因此它截获的功率为
-    $$ P_{\text{in}} = S \, \pi r^{2}. $$
+  <div class="sg-objectives">
+    <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
+    <ul data-lang="en">
+      <li>Calculate the intensity of radiation from a source of known power using the inverse-square law.</li>
+      <li>State the meaning and approximate value of the solar constant $S$.</li>
+      <li>Calculate the power a planet intercepts from the area of its cross-section, $\pi r^{2}$.</li>
+      <li>Derive the mean intensity $S/4$ received over the whole surface of a planet, and use it.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li>用平方反比定律，由已知功率的辐射源计算（<code>calculate</code>）辐射强度。</li>
+      <li>说出（<code>state</code>）太阳常数 $S$ 的含义及其近似值。</li>
+      <li>由行星横截面积 $\pi r^{2}$ 计算（<code>calculate</code>）行星截获的功率。</li>
+      <li>推导（<code>derive</code>）行星整个表面接收的平均强度 $S/4$，并加以使用。</li>
+    </ul>
   </div>
 
+  <div class="cram-cheat" data-lang="en">
+    <strong>Intensity (radiant flux).</strong> Power per unit area normal to the radiation. A point (or spherical) source of total power $P$ spreads it over a sphere of radius $d$, <code>I = P / (4πd²)</code>:
+    $$ I = \frac{P}{4 \pi d^{2}}. $$
+    <strong>Inverse-square law.</strong> Intensity falls as $1/d^{2}$: double the distance, quarter the intensity. Units $\mathrm{W\,m^{-2}}$.
+    <strong>Solar constant $S$.</strong> The intensity of solar radiation at the top of Earth's atmosphere (mean Sun-Earth distance), $S \approx 1.36 \times 10^{3}\ \mathrm{W\,m^{-2}}$ (often quoted as $1361\ \mathrm{W\,m^{-2}}$).
+    <strong>Incident power on a planet.</strong> A planet of radius $r$ presents a circular cross-section (a disc) of area $\pi r^{2}$ to the incoming parallel rays, so the power it intercepts is
+    $$ P_{\text{in}} = S \, \pi r^{2}. $$
+    <strong>Mean intensity over the surface.</strong> Spread over the whole surface area $4 \pi r^{2}$, this gives an average of $S/4 \approx 340\ \mathrm{W\,m^{-2}}$.
+  </div>
+  <div class="cram-cheat" data-lang="zh">
+    <strong>强度（辐射通量）。</strong>单位面积上、与辐射方向垂直的功率。总功率为 $P$ 的点（或球）源把功率铺展到半径为 $d$ 的球面上，<code>I = P / (4πd²)</code>：
+    $$ I = \frac{P}{4 \pi d^{2}}. $$
+    <strong>平方反比定律。</strong>强度随 $1/d^{2}$ 衰减：距离加倍，强度变为四分之一。单位 $\mathrm{W\,m^{-2}}$。
+    <strong>太阳常数 $S$。</strong>地球大气层顶（日地平均距离处）的太阳辐射强度，$S \approx 1.36 \times 10^{3}\ \mathrm{W\,m^{-2}}$（常取 $1361\ \mathrm{W\,m^{-2}}$）。
+    <strong>行星上的入射功率。</strong>半径为 $r$ 的行星，对平行入射光线呈现一个面积为 $\pi r^{2}$ 的圆形横截面（圆盘），因此它截获的功率为
+    $$ P_{\text{in}} = S \, \pi r^{2}. $$
+    <strong>表面平均强度。</strong>把它分摊到整个表面积 $4 \pi r^{2}$ 上，平均为 $S/4 \approx 340\ \mathrm{W\,m^{-2}}$。
+  </div>
+
+  <h3><span data-lang="en">The solar constant from the Sun's power</span><span data-lang="zh">由太阳功率求太阳常数</span></h3>
+  <p data-lang="en">The Sun radiates almost equally in all directions. At Earth's distance, that power is spread over a huge sphere, so only a small intensity reaches us. That intensity, measured above the atmosphere, is the solar constant.</p>
+  <p data-lang="zh">太阳几乎向各个方向均匀辐射。到达地球距离处，这些功率分布在一个巨大的球面上，所以到达我们这里的强度很小。在大气层之上测得的这个强度就是太阳常数（<code>solar constant</code>）。</p>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B2.1a: Solar constant from the Sun's luminosity</span><span data-lang="zh">例题 B2.1a：由太阳光度求太阳常数</span></summary>
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Worked Example B2.1 (solar constant from the Sun's luminosity)</span><span data-lang="zh">B2.1 例题（由太阳光度求太阳常数）</span></div>
-    <p><span data-lang="en">The Sun radiates with total power (luminosity) $P = 3.85 \times 10^{26}\ \mathrm{W}$. The mean Sun–Earth distance is $d = 1.50 \times 10^{11}\ \mathrm{m}$. Find the solar constant $S$, and then the total power intercepted by Earth (radius $r = 6.37 \times 10^{6}\ \mathrm{m}$).</span><span data-lang="zh">太阳以总功率（光度）$P = 3.85 \times 10^{26}\ \mathrm{W}$ 辐射。日地平均距离 $d = 1.50 \times 10^{11}\ \mathrm{m}$。求太阳常数 $S$，再求地球（半径 $r = 6.37 \times 10^{6}\ \mathrm{m}$）截获的总功率。</span></p>
+    <p><span data-lang="en">The Sun radiates with total power (luminosity) $P = 3.85 \times 10^{26}\ \mathrm{W}$. The mean Sun-Earth distance is $d = 1.50 \times 10^{11}\ \mathrm{m}$. Find the solar constant $S$, and then the total power intercepted by Earth (radius $r = 6.37 \times 10^{6}\ \mathrm{m}$).</span><span data-lang="zh">太阳以总功率（光度）$P = 3.85 \times 10^{26}\ \mathrm{W}$ 辐射。日地平均距离 $d = 1.50 \times 10^{11}\ \mathrm{m}$。求太阳常数 $S$，再求地球（半径 $r = 6.37 \times 10^{6}\ \mathrm{m}$）截获的总功率。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Identify.</strong> Treat the Sun as a point source; the relevant relation is the inverse-square intensity <code>I = P / (4πd²)</code>.</p>
@@ -540,19 +669,9 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>计算。</strong>分母为 $4 \pi (2.25 \times 10^{22}) = 2.83 \times 10^{23}$，故 $S = 3.85 \times 10^{26} / 2.83 \times 10^{23} \approx 1.36 \times 10^{3}\ \mathrm{W\,m^{-2}}$。</p>
     <p data-lang="en"><strong>Intercepted power.</strong> Earth intercepts over its disc $\pi r^{2}$: $P_{\text{in}} = S \pi r^{2} = (1.36 \times 10^{3}) \pi (6.37 \times 10^{6})^{2} \approx 1.73 \times 10^{17}\ \mathrm{W}$.</p>
     <p data-lang="zh"><strong>截获功率。</strong>地球以圆盘 $\pi r^{2}$ 截获：$P_{\text{in}} = S \pi r^{2} = (1.36 \times 10^{3}) \pi (6.37 \times 10^{6})^{2} \approx 1.73 \times 10^{17}\ \mathrm{W}$。</p>
-    <p data-lang="en"><strong>Evaluate.</strong> The recovered $S \approx 1.36\ \mathrm{kW\,m^{-2}}$ matches the accepted value. Note we used the disc area $\pi r^{2}$, not the surface area $4 \pi r^{2}$ — only the cross-section faces the Sun.</p>
-    <p data-lang="zh"><strong>评估。</strong>所得 $S \approx 1.36\ \mathrm{kW\,m^{-2}}$ 与公认值吻合。注意此处用的是圆盘面积 $\pi r^{2}$，而非表面积 $4 \pi r^{2}$——只有横截面正对太阳。</p>
+    <p data-lang="en"><strong>Evaluate.</strong> The recovered $S \approx 1.36\ \mathrm{kW\,m^{-2}}$ matches the accepted value. Note that we used the disc area $\pi r^{2}$, not the surface area $4 \pi r^{2}$: only the cross-section faces the Sun.</p>
+    <p data-lang="zh"><strong>评估。</strong>所得 $S \approx 1.36\ \mathrm{kW\,m^{-2}}$ 与公认值吻合。注意此处用的是圆盘面积 $\pi r^{2}$，而非表面积 $4 \pi r^{2}$：只有横截面正对太阳。</p>
   </div>
-
-  <details>
-    <summary><span data-lang="en">Going deeper: why $\pi r^{2}$ and not $4 \pi r^{2}$ for the incident power</span><span data-lang="zh">深入：入射功率为何用 $\pi r^{2}$ 而非 $4 \pi r^{2}$</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Sunlight arrives as a beam of effectively parallel rays. The amount of that beam a sphere captures equals the area of the sphere's shadow — its silhouette — which is a disc of area $\pi r^{2}$. The illuminated hemisphere has area $2 \pi r^{2}$, but rays hit it at varying angles; the perpendicular projection of that lit hemisphere onto a plane is exactly the disc $\pi r^{2}$. So:</p>
-      <p data-lang="zh">阳光以一束近似平行的光线到达。球体捕获其中多少，等于球体阴影（轮廓）的面积，即面积为 $\pi r^{2}$ 的圆盘。被照亮的半球面积为 $2 \pi r^{2}$，但光线以不同角度入射；被照半球向平面的垂直投影恰好是圆盘 $\pi r^{2}$。所以：</p>
-      $$ P_{\text{in}} = S \times (\text{cross-section}) = S \, \pi r^{2}. $$
-      <p data-lang="en">By contrast, the planet radiates from its <em>entire</em> surface $4 \pi r^{2}$ (it is warm all over, day and night). The ratio of these two areas, $\dfrac{\pi r^{2}}{4 \pi r^{2}} = \dfrac{1}{4}$, is the famous factor of $4$ that appears in the equilibrium-temperature derivation in Section B2.4.</p>
-      <p data-lang="zh">相比之下，行星从它<em>整个</em>表面 $4 \pi r^{2}$ 辐射（昼夜各处都有温度）。这两个面积之比 $\dfrac{\pi r^{2}}{4 \pi r^{2}} = \dfrac{1}{4}$，正是 B2.4 节平衡温度推导中出现的著名因子 $4$。</p>
-    </div>
   </details>
 
   <div class="quiz" data-answer="1">
@@ -568,6 +687,38 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
+  <h3><span data-lang="en">The disc intercepts, the sphere shares: the factor of four</span><span data-lang="zh">圆盘截获、球面分摊：因子 4</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: why the mean intensity is a quarter of the solar constant</span><span data-lang="zh">第一性原理：为什么平均强度是太阳常数的四分之一</span></div>
+    <p data-lang="en"><strong>Principle.</strong> Sunlight arrives as a beam of effectively parallel rays. The amount of that beam a sphere captures equals the area of the sphere's shadow, its silhouette. That silhouette is a disc of area $\pi r^{2}$.</p>
+    <p data-lang="zh"><strong>原理。</strong>阳光以一束近似平行的光线到达。球体捕获其中多少，等于球体阴影（轮廓）的面积。这个轮廓是面积为 $\pi r^{2}$ 的圆盘。</p>
+    <p data-lang="en">The illuminated hemisphere has area $2 \pi r^{2}$, but rays hit it at varying angles. The perpendicular projection of that lit hemisphere onto a plane is exactly the disc $\pi r^{2}$. So the intercepted power is</p>
+    <p data-lang="zh">被照亮的半球面积为 $2 \pi r^{2}$，但光线以不同角度入射。被照半球向平面的垂直投影恰好是圆盘 $\pi r^{2}$。所以截获的功率为</p>
+    $$ P_{\text{in}} = S \, \pi r^{2}. $$
+    <p data-lang="en">By contrast, the planet rotates, so over a day this power is shared out over its <em>entire</em> surface, $4 \pi r^{2}$. The mean intensity over the whole surface is the power divided by that area:</p>
+    <p data-lang="zh">相比之下，行星在自转，所以一天之中这份功率被分摊到它<em>整个</em>表面 $4 \pi r^{2}$ 上。整个表面上的平均强度等于功率除以这个面积：</p>
+    $$ \bar{I} = \frac{S \, \pi r^{2}}{4 \pi r^{2}} = \frac{S}{4}. $$
+    <p data-lang="en">The radius cancels, so the result holds for any planet. For Earth, $S/4 = 1361/4 \approx 340\ \mathrm{W\,m^{-2}}$. The same area ratio, $\pi r^{2} / 4 \pi r^{2} = 1/4$, reappears in the equilibrium temperature of Section B2.4, because the planet also radiates from its whole surface.</p>
+    <p data-lang="zh">半径相消，所以结论对任何行星都成立。对地球，$S/4 = 1361/4 \approx 340\ \mathrm{W\,m^{-2}}$。同样的面积之比 $\pi r^{2} / 4 \pi r^{2} = 1/4$ 会在 B2.4 节的平衡温度中再次出现，因为行星同样从整个表面向外辐射。</p>
+  </div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B2.1b: Mean intensity at Earth and at Mars</span><span data-lang="zh">例题 B2.1b：地球与火星上的平均强度</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">Take $S = 1361\ \mathrm{W\,m^{-2}}$ at Earth ($1.00\ \mathrm{AU}$). Mars orbits at a mean distance of $1.52\ \mathrm{AU}$. Find the mean intensity over the whole surface of each planet.</span><span data-lang="zh">取地球处（$1.00\ \mathrm{AU}$）$S = 1361\ \mathrm{W\,m^{-2}}$。火星轨道的平均距离为 $1.52\ \mathrm{AU}$。求两颗行星整个表面上的平均强度。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> The intensity at Mars follows from the inverse-square law. Then the mean over each surface is a quarter of the intensity arriving there.</p>
+    <p data-lang="zh"><strong>识别。</strong>火星处的强度由平方反比定律求出。每颗行星表面的平均强度是到达那里的强度的四分之一。</p>
+    <p data-lang="en"><strong>Set up.</strong> Intensity scales as $1/d^{2}$, so</p>
+    <p data-lang="zh"><strong>列式。</strong>强度按 $1/d^{2}$ 变化，故</p>
+    $$ S_{\mathrm{M}} = S \left( \frac{1.00}{1.52} \right)^{2} = \frac{1361}{2.31} \approx 589\ \mathrm{W\,m^{-2}}. $$
+    <p data-lang="en"><strong>Execute.</strong> Earth: $S/4 = 1361/4 \approx 340\ \mathrm{W\,m^{-2}}$. Mars: $S_{\mathrm{M}}/4 = 589/4 \approx 147\ \mathrm{W\,m^{-2}}$.</p>
+    <p data-lang="zh"><strong>计算。</strong>地球：$S/4 = 1361/4 \approx 340\ \mathrm{W\,m^{-2}}$。火星：$S_{\mathrm{M}}/4 = 589/4 \approx 147\ \mathrm{W\,m^{-2}}$。</p>
+    <p data-lang="en"><strong>Evaluate.</strong> Check Earth another way: $P_{\text{in}} / 4 \pi r^{2} = 1.73 \times 10^{17} / 5.10 \times 10^{14} \approx 340\ \mathrm{W\,m^{-2}}$, the same answer. Mars receives well under half of Earth's mean intensity, which is one reason it is colder (Worked Example B2.4b).</p>
+    <p data-lang="zh"><strong>评估。</strong>用另一种方法检验地球：$P_{\text{in}} / 4 \pi r^{2} = 1.73 \times 10^{17} / 5.10 \times 10^{14} \approx 340\ \mathrm{W\,m^{-2}}$，结果相同。火星接收的平均强度远不到地球的一半，这是它更冷的原因之一（例题 B2.4b）。</p>
+  </div>
+  </details>
+
   <div class="quiz" data-answer="2">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">For a planet of radius $r$ bathed in parallel sunlight of intensity $S$, the power it intercepts is:</span><span data-lang="zh">半径为 $r$ 的行星沐浴在强度为 $S$ 的平行阳光中，它截获的功率为：</span></div><div class="quiz-number">B2.1 · Q2</div></div>
     <div class="quiz-options">
@@ -580,6 +731,32 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <div class="quiz-explain wrong-exp"><span data-lang="en">Incoming power uses the disc area $\pi r^{2}$, not the full surface $4 \pi r^{2}$ (the surface area is for the outgoing radiation).</span><span data-lang="zh">入射功率用圆盘面积 $\pi r^{2}$，不是整个表面 $4 \pi r^{2}$（表面积用于外逸辐射）。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
+
+  <div class="sg-examtip">
+    <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
+    <p data-lang="en">Before you substitute, decide which area the question needs. Power intercepted from the Sun uses the disc $\pi r^{2}$; an average over the planet's surface uses $4 \pi r^{2}$, which turns $S$ into $S/4$. When a question gives a distance in $\mathrm{AU}$, scale with the ratio $(d_{1}/d_{2})^{2}$ instead of converting to metres.</p>
+    <p data-lang="zh">代入之前，先判断题目需要哪个面积。从太阳截获的功率用圆盘 $\pi r^{2}$；对行星表面取平均则用 $4 \pi r^{2}$，这会把 $S$ 变成 $S/4$。若题目给出以 $\mathrm{AU}$ 为单位的距离，直接用比值 $(d_{1}/d_{2})^{2}$ 缩放，不必换算成米。</p>
+  </div>
+
+  <div class="sg-check">
+    <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">Venus orbits at $0.723\ \mathrm{AU}$. Using $S = 1361\ \mathrm{W\,m^{-2}}$ at $1.00\ \mathrm{AU}$, calculate the intensity of sunlight at Venus and the mean intensity over its surface.</span><span data-lang="zh">金星轨道距离为 $0.723\ \mathrm{AU}$。取 $1.00\ \mathrm{AU}$ 处 $S = 1361\ \mathrm{W\,m^{-2}}$，计算金星处的阳光强度及其表面平均强度。</span></summary>
+      <div class="sg-a"><p data-lang="en">$S_{\mathrm{V}} = 1361 / 0.723^{2} \approx 2.60 \times 10^{3}\ \mathrm{W\,m^{-2}}$. The mean over the surface is $S_{\mathrm{V}}/4 \approx 651\ \mathrm{W\,m^{-2}}$.</p><p data-lang="zh">$S_{\mathrm{V}} = 1361 / 0.723^{2} \approx 2.60 \times 10^{3}\ \mathrm{W\,m^{-2}}$。表面平均值为 $S_{\mathrm{V}}/4 \approx 651\ \mathrm{W\,m^{-2}}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State what the solar constant is, and explain why it is measured at the top of the atmosphere rather than at the ground.</span><span data-lang="zh">说出太阳常数是什么，并解释为什么它在大气层顶而不是在地面测量。</span></summary>
+      <div class="sg-a"><p data-lang="en">It is the intensity of the Sun's radiation, about $1.36 \times 10^{3}\ \mathrm{W\,m^{-2}}$, on a surface facing the Sun at Earth's mean distance. At the ground, clouds, gases and scattering remove a variable part of the beam, so the value there would change with place and weather.</p><p data-lang="zh">它是在日地平均距离处、正对太阳的面上测得的太阳辐射强度，约为 $1.36 \times 10^{3}\ \mathrm{W\,m^{-2}}$。在地面上，云、气体和散射会去掉光束中数量不定的一部分，所以那里的数值会随地点和天气而变。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Using $S = 1361\ \mathrm{W\,m^{-2}}$ and $r = 6.37 \times 10^{6}\ \mathrm{m}$, calculate the total solar power intercepted by Earth.</span><span data-lang="zh">取 $S = 1361\ \mathrm{W\,m^{-2}}$、$r = 6.37 \times 10^{6}\ \mathrm{m}$，计算地球截获的太阳总功率。</span></summary>
+      <div class="sg-a"><p data-lang="en">$P_{\text{in}} = S \pi r^{2} = 1361 \times \pi (6.37 \times 10^{6})^{2} \approx 1.73 \times 10^{17}\ \mathrm{W}$. The cross-sectional area $\pi r^{2}$ is used because only the disc facing the Sun blocks the beam.</p><p data-lang="zh">$P_{\text{in}} = S \pi r^{2} = 1361 \times \pi (6.37 \times 10^{6})^{2} \approx 1.73 \times 10^{17}\ \mathrm{W}$。用横截面积 $\pi r^{2}$，因为只有正对太阳的圆盘挡住了光束。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A student divides the intercepted power by the area of the sunlit hemisphere, $2 \pi r^{2}$, and calls the result the mean intensity over the planet. Explain the error.</span><span data-lang="zh">某学生把截获功率除以被照半球的面积 $2 \pi r^{2}$，并把结果称为行星上的平均强度。解释其错误。</span></summary>
+      <div class="sg-a"><p data-lang="en">The planet rotates, so over a day the intercepted power is shared over the whole surface $4 \pi r^{2}$, night side included. The mean over the planet is $S \pi r^{2} / 4 \pi r^{2} = S/4$, not $S/2$.</p><p data-lang="zh">行星在自转，所以一天之中截获的功率分摊到包括夜半球在内的整个表面 $4 \pi r^{2}$ 上。行星上的平均值为 $S \pi r^{2} / 4 \pi r^{2} = S/4$，而不是 $S/2$。</p></div>
+    </details>
+  </div>
 </section>
 
 <hr class="sep">
@@ -588,24 +765,41 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <div class="section-label"><span data-lang="en">Topic B2.2 · Albedo</span><span data-lang="zh">Topic B2.2 · 反照率</span></div>
   <h2><span data-lang="en">Albedo: the Fraction Reflected</span><span data-lang="zh">反照率：被反射的比例</span> <span class="ib-ref">B.2 SL+HL</span></h2>
 
-  <div class="cram-cheat" data-lang="en">
-    <strong>Albedo $\alpha$.</strong> The dimensionless ratio of reflected (scattered back) power to incident power. From the data booklet, <code>albedo = (total scattered power) / (total incident power)</code>:
-    $$ \alpha = \frac{P_{\text{reflected}}}{P_{\text{incident}}}, \qquad 0 \le \alpha \le 1. $$
-    <strong>Consequences.</strong> A fraction $\alpha$ is reflected; the remaining fraction $(1 - \alpha)$ is absorbed. So absorbed power is
-    $$ P_{\text{abs}} = (1 - \alpha) \, P_{\text{in}} = (1 - \alpha) S \, \pi r^{2}. $$
-    <strong>Typical values.</strong> Fresh snow/ice $\approx 0.8$–$0.9$; thick cloud $\approx 0.6$–$0.7$; desert sand $\approx 0.4$; ocean (overhead Sun) $\approx 0.06$; Earth as a whole $\approx 0.30$. High albedo = bright/reflective; low albedo = dark/absorbing.
-  </div>
-  <div class="cram-cheat" data-lang="zh">
-    <strong>反照率 $\alpha$。</strong>反射（散射回去）功率与入射功率之比，无量纲。由数据手册，<code>albedo = (total scattered power) / (total incident power)</code>：
-    $$ \alpha = \frac{P_{\text{reflected}}}{P_{\text{incident}}}, \qquad 0 \le \alpha \le 1. $$
-    <strong>推论。</strong>比例 $\alpha$ 被反射；剩下的 $(1 - \alpha)$ 被吸收。故吸收功率为
-    $$ P_{\text{abs}} = (1 - \alpha) \, P_{\text{in}} = (1 - \alpha) S \, \pi r^{2}. $$
-    <strong>典型值。</strong>新鲜雪/冰 $\approx 0.8$–$0.9$；厚云 $\approx 0.6$–$0.7$；沙漠沙 $\approx 0.4$；海洋（太阳当头）$\approx 0.06$；整个地球 $\approx 0.30$。高反照率＝明亮/反射强；低反照率＝深色/吸收强。
+  <div class="sg-objectives">
+    <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
+    <ul data-lang="en">
+      <li>Define albedo as the total scattered power divided by the total incident power.</li>
+      <li>Calculate the reflected and absorbed power from the albedo and the incident power.</li>
+      <li>Explain why Earth's albedo varies from day to day and with latitude, including the effect of cloud cover and of snow and ice.</li>
+      <li>Describe the ice-albedo feedback in terms of the absorbed fraction $1 - \alpha$.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li>把反照率定义（<code>define</code>）为总散射功率除以总入射功率。</li>
+      <li>由反照率和入射功率计算（<code>calculate</code>）反射功率与吸收功率。</li>
+      <li>解释（<code>explain</code>）地球反照率为何逐日变化、随纬度变化，包括云量以及冰雪的影响。</li>
+      <li>用被吸收比例 $1 - \alpha$ 描述（<code>describe</code>）冰-反照率反馈。</li>
+    </ul>
   </div>
 
+  <div class="cram-cheat" data-lang="en">
+    <strong>Albedo $\alpha$.</strong> The dimensionless ratio of the total scattered (reflected) power to the total incident power on a surface or planet, <code>albedo = (total scattered power) / (total incident power)</code>:
+    $$ \alpha = \frac{P_{\text{scattered}}}{P_{\text{incident}}}, \qquad 0 \le \alpha \le 1. $$
+    <strong>Consequences.</strong> A fraction $\alpha$ is reflected; the remaining fraction $(1 - \alpha)$ is absorbed. So the absorbed power is
+    $$ P_{\text{abs}} = (1 - \alpha) \, P_{\text{in}} = (1 - \alpha) S \, \pi r^{2}. $$
+    <strong>Bright and dark.</strong> High albedo means a bright, reflective surface; low albedo means a dark, absorbing one. Earth as a whole has $\alpha \approx 0.30$.
+  </div>
+  <div class="cram-cheat" data-lang="zh">
+    <strong>反照率 $\alpha$。</strong>某表面或行星的总散射（反射）功率与总入射功率之比，无量纲，<code>albedo = (total scattered power) / (total incident power)</code>：
+    $$ \alpha = \frac{P_{\text{scattered}}}{P_{\text{incident}}}, \qquad 0 \le \alpha \le 1. $$
+    <strong>推论。</strong>比例 $\alpha$ 被反射；剩下的 $(1 - \alpha)$ 被吸收。故吸收功率为
+    $$ P_{\text{abs}} = (1 - \alpha) \, P_{\text{in}} = (1 - \alpha) S \, \pi r^{2}. $$
+    <strong>明与暗。</strong>反照率高表示表面明亮、反射强；反照率低表示表面深暗、吸收强。整个地球的 $\alpha \approx 0.30$。
+  </div>
+
+  <h3><span data-lang="en">Reflected and absorbed power</span><span data-lang="zh">反射功率与吸收功率</span></h3>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B2.2a: Power absorbed by Earth</span><span data-lang="zh">例题 B2.2a：地球吸收的功率</span></summary>
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Worked Example B2.2 (power absorbed by Earth)</span><span data-lang="zh">B2.2 例题（地球吸收的功率）</span></div>
-    <p><span data-lang="en">Earth has albedo $\alpha = 0.30$ and intercepts solar power $P_{\text{in}} = 1.73 \times 10^{17}\ \mathrm{W}$ (from B2.1). What power is reflected, and what power is absorbed?</span><span data-lang="zh">地球反照率 $\alpha = 0.30$，截获太阳功率 $P_{\text{in}} = 1.73 \times 10^{17}\ \mathrm{W}$（来自 B2.1）。求被反射的功率与被吸收的功率。</span></p>
+    <p><span data-lang="en">Earth has albedo $\alpha = 0.30$ and intercepts solar power $P_{\text{in}} = 1.73 \times 10^{17}\ \mathrm{W}$ (Worked Example B2.1a). What power is reflected, and what power is absorbed?</span><span data-lang="zh">地球反照率 $\alpha = 0.30$，截获太阳功率 $P_{\text{in}} = 1.73 \times 10^{17}\ \mathrm{W}$（例题 B2.1a）。求被反射的功率与被吸收的功率。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Identify.</strong> Albedo splits incident power into a reflected fraction $\alpha$ and an absorbed fraction $(1 - \alpha)$.</p>
@@ -614,18 +808,9 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>反射。</strong>$P_{\text{ref}} = \alpha P_{\text{in}} = 0.30 \times 1.73 \times 10^{17} \approx 5.2 \times 10^{16}\ \mathrm{W}$。</p>
     <p data-lang="en"><strong>Absorbed.</strong> $P_{\text{abs}} = (1 - \alpha) P_{\text{in}} = 0.70 \times 1.73 \times 10^{17} \approx 1.2 \times 10^{17}\ \mathrm{W}$.</p>
     <p data-lang="zh"><strong>吸收。</strong>$P_{\text{abs}} = (1 - \alpha) P_{\text{in}} = 0.70 \times 1.73 \times 10^{17} \approx 1.2 \times 10^{17}\ \mathrm{W}$。</p>
-    <p data-lang="en"><strong>Evaluate.</strong> Roughly $30\%$ of intercepted sunlight is bounced straight back to space and never heats the planet; only the absorbed $70\%$ enters the energy balance of Section B2.4.</p>
-    <p data-lang="zh"><strong>评估。</strong>约 $30\%$ 的截获阳光直接被弹回太空、根本不加热行星；只有被吸收的 $70\%$ 进入 B2.4 节的能量平衡。</p>
+    <p data-lang="en"><strong>Evaluate.</strong> Roughly $30\%$ of intercepted sunlight is sent straight back to space and never heats the planet; only the absorbed $70\%$ enters the energy balance of Section B2.4.</p>
+    <p data-lang="zh"><strong>评估。</strong>约 $30\%$ 的截获阳光直接被送回太空，根本不加热行星；只有被吸收的 $70\%$ 进入 B2.4 节的能量平衡。</p>
   </div>
-
-  <details>
-    <summary><span data-lang="en">Going deeper: the ice–albedo feedback</span><span data-lang="zh">深入：冰-反照率反馈</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Albedo is not a fixed constant — it depends on the planet's surface, which itself depends on temperature. This creates a positive feedback loop:</p>
-      <p data-lang="zh">反照率不是固定常数——它取决于行星表面，而表面又取决于温度。这构成一个正反馈循环：</p>
-      <p data-lang="en">Warming melts ice and snow (high $\alpha \approx 0.85$), exposing darker ocean and land (low $\alpha \approx 0.1$). Lower planetary albedo means more sunlight absorbed, which causes more warming, which melts more ice. The reverse runs during glaciation. The IB syllabus expects you to <em>describe</em> this qualitatively: a change in $\alpha$ shifts the energy balance and hence the equilibrium temperature.</p>
-      <p data-lang="zh">升温融化冰雪（高 $\alpha \approx 0.85$），露出较暗的海洋与陆地（低 $\alpha \approx 0.1$）。行星反照率降低意味着吸收更多阳光，导致进一步升温，融化更多冰。冰期时该过程反向进行。IB 大纲要求你能<em>定性描述</em>这一点：$\alpha$ 的变化会改变能量平衡，从而改变平衡温度。</p>
-    </div>
   </details>
 
   <div class="quiz" data-answer="2">
@@ -641,6 +826,55 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
+  <h3><span data-lang="en">Why Earth's albedo is not a fixed number</span><span data-lang="zh">为什么地球的反照率不是定值</span></h3>
+  <p data-lang="en">The value $0.30$ is an average over the whole planet and over time. The albedo of any one region changes, for three main reasons.</p>
+  <p data-lang="zh">数值 $0.30$ 是对整个行星、对一段时间取的平均。任何一个区域的反照率都会变化，主要有三个原因。</p>
+  <ul class="sg-list" data-lang="en">
+    <li><strong>Cloud formations.</strong> Thick cloud reflects much more sunlight than the ocean or land beneath it. Cloud cover changes from day to day, so the albedo of a region varies daily.</li>
+    <li><strong>Latitude.</strong> Near the poles, snow and ice cover much of the surface and reflect strongly. The Sun is also low in the sky there, and water reflects more of the light that strikes it at a grazing angle.</li>
+    <li><strong>Season.</strong> Snow cover grows in winter and shrinks in summer, and sea ice spreads and retreats, so the albedo at middle and high latitudes changes through the year.</li>
+  </ul>
+  <ul class="sg-list" data-lang="zh">
+    <li><strong>云的形成。</strong>厚云反射的阳光远多于其下方的海洋或陆地。云量（<code>cloud cover</code>）逐日变化，所以一个区域的反照率每天都在变。</li>
+    <li><strong>纬度。</strong>在两极附近，冰雪覆盖了大部分地表，反射很强。那里的太阳高度也低，而水面对以掠射角入射的光反射得更多。</li>
+    <li><strong>季节。</strong>积雪冬增夏减，海冰扩张又退缩，所以中高纬度的反照率随一年中的时间而变。</li>
+  </ul>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Surface</span><span data-lang="zh">表面</span></th><th><span data-lang="en">Approximate albedo</span><span data-lang="zh">近似反照率</span></th><th><span data-lang="en">Why</span><span data-lang="zh">原因</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Fresh snow or ice</span><span data-lang="zh">新雪或冰</span></td><td><span data-lang="en">$0.8$ to $0.9$</span><span data-lang="zh">$0.8$ 至 $0.9$</span></td><td><span data-lang="en">Many ice-crystal surfaces scatter almost all visible light</span><span data-lang="zh">大量冰晶表面散射了几乎全部可见光</span></td></tr>
+      <tr><td><span data-lang="en">Thick cloud</span><span data-lang="zh">厚云</span></td><td><span data-lang="en">$0.6$ to $0.7$</span><span data-lang="zh">$0.6$ 至 $0.7$</span></td><td><span data-lang="en">Water droplets scatter light back upward</span><span data-lang="zh">水滴把光向上散射回去</span></td></tr>
+      <tr><td><span data-lang="en">Desert sand</span><span data-lang="zh">沙漠沙地</span></td><td>$\approx 0.4$</td><td><span data-lang="en">Pale, dry grains</span><span data-lang="zh">颜色浅、干燥的沙粒</span></td></tr>
+      <tr><td><span data-lang="en">Ocean (average)</span><span data-lang="zh">海洋（平均）</span></td><td>$\approx 0.06$</td><td><span data-lang="en">Light enters the water and is absorbed</span><span data-lang="zh">光进入水中并被吸收</span></td></tr>
+      <tr><td><span data-lang="en">Earth as a whole</span><span data-lang="zh">整个地球</span></td><td>$\approx 0.30$</td><td><span data-lang="en">Average of clouds, oceans, land and ice</span><span data-lang="zh">云、海洋、陆地与冰的平均</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B2.2b: Albedo on a clear day and a cloudy day</span><span data-lang="zh">例题 B2.2b：晴天与阴天的反照率</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">On a clear day, a satellite finds that a region receives a total incident power of $5.0 \times 10^{14}\ \mathrm{W}$ and scatters $1.5 \times 10^{14}\ \mathrm{W}$ back to space. On the next day thick cloud covers the region, and the scattered power rises to $2.5 \times 10^{14}\ \mathrm{W}$ for the same incident power. Find the albedo on each day and the change in absorbed power.</span><span data-lang="zh">晴天时，卫星测得某区域接收的总入射功率为 $5.0 \times 10^{14}\ \mathrm{W}$，向太空散射 $1.5 \times 10^{14}\ \mathrm{W}$。第二天厚云覆盖该区域，入射功率不变，散射功率升到 $2.5 \times 10^{14}\ \mathrm{W}$。求两天的反照率及吸收功率的变化。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> Albedo is total scattered power over total incident power. The absorbed power is the incident power minus the scattered power.</p>
+    <p data-lang="zh"><strong>识别。</strong>反照率等于总散射功率除以总入射功率。吸收功率等于入射功率减去散射功率。</p>
+    <p data-lang="en"><strong>Execute.</strong></p>
+    <p data-lang="zh"><strong>计算。</strong></p>
+    $$ \alpha_{1} = \frac{1.5 \times 10^{14}}{5.0 \times 10^{14}} = 0.30, \qquad \alpha_{2} = \frac{2.5 \times 10^{14}}{5.0 \times 10^{14}} = 0.50. $$
+    $$ P_{\text{abs},1} = 3.5 \times 10^{14}\ \mathrm{W}, \qquad P_{\text{abs},2} = 2.5 \times 10^{14}\ \mathrm{W}. $$
+    <p data-lang="en"><strong>Evaluate.</strong> The cloud cover cuts the absorbed power by $1.0 \times 10^{14}\ \mathrm{W}$, about $29\%$ of the clear-day value. This is why a region's albedo, and the energy it absorbs, can change from one day to the next.</p>
+    <p data-lang="zh"><strong>评估。</strong>云层使吸收功率减少 $1.0 \times 10^{14}\ \mathrm{W}$，约为晴天值的 $29\%$。这就是一个区域的反照率及其吸收的能量会逐日变化的原因。</p>
+  </div>
+  </details>
+
+  <h3><span data-lang="en">The ice-albedo feedback</span><span data-lang="zh">冰-反照率反馈</span></h3>
+  <p data-lang="en">Albedo is not a fixed constant: it depends on the planet's surface, which itself depends on temperature. This creates a positive feedback loop.</p>
+  <p data-lang="zh">反照率不是固定常数：它取决于行星表面，而表面又取决于温度。这构成一个正反馈循环。</p>
+  <p data-lang="en">Warming melts ice and snow (high $\alpha \approx 0.85$), exposing darker ocean and land (low $\alpha \approx 0.1$). Lower planetary albedo means more sunlight absorbed, which causes more warming, which melts more ice. The reverse runs during glaciation.</p>
+  <p data-lang="zh">升温融化冰雪（高 $\alpha \approx 0.85$），露出较暗的海洋与陆地（低 $\alpha \approx 0.1$）。行星反照率降低意味着吸收更多阳光，导致进一步升温，融化更多冰。冰期时该过程反向进行。</p>
+  <p data-lang="en">Describe it qualitatively: a change in $\alpha$ changes the absorbed fraction $1 - \alpha$, which shifts the energy balance and hence the equilibrium temperature.</p>
+  <p data-lang="zh">定性地描述它：$\alpha$ 的变化改变被吸收比例 $1 - \alpha$，从而移动能量平衡，进而改变平衡温度。</p>
+
   <div class="quiz" data-answer="0">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">If a region of bright sea-ice melts to expose dark open ocean, the local albedo and the sunlight absorbed there will:</span><span data-lang="zh">若一片明亮的海冰融化、露出深色开阔海面，该处的局部反照率与被吸收的阳光将：</span></div><div class="quiz-number">B2.2 · Q2</div></div>
     <div class="quiz-options">
@@ -649,9 +883,39 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <div class="quiz-opt" data-idx="2"><span data-lang="en">Albedo decreases; absorbed sunlight decreases</span><span data-lang="zh">反照率减小；吸收的阳光减少</span></div>
       <div class="quiz-opt" data-idx="3"><span data-lang="en">Both stay the same</span><span data-lang="zh">两者都不变</span></div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">Dark ocean reflects far less than bright ice, so $\alpha$ drops. A smaller $\alpha$ means a larger absorbed fraction $(1 - \alpha)$, so more sunlight is absorbed — the ice–albedo feedback.</span><span data-lang="zh">深色海面比明亮冰面反射少得多，故 $\alpha$ 下降。$\alpha$ 越小，被吸收比例 $(1 - \alpha)$ 越大，吸收的阳光越多——即冰-反照率反馈。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Dark ocean reflects far less than bright ice, so $\alpha$ drops. A smaller $\alpha$ means a larger absorbed fraction $(1 - \alpha)$, so more sunlight is absorbed: the ice-albedo feedback.</span><span data-lang="zh">深色海面比明亮冰面反射少得多，故 $\alpha$ 下降。$\alpha$ 越小，被吸收比例 $(1 - \alpha)$ 越大，吸收的阳光越多：即冰-反照率反馈。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">Dark surfaces have low albedo. Lower $\alpha$ raises the absorbed fraction $(1 - \alpha)$.</span><span data-lang="zh">深色表面反照率低。$\alpha$ 越低，被吸收比例 $(1 - \alpha)$ 越大。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
+  </div>
+
+  <div class="sg-examtip">
+    <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
+    <p data-lang="en">Albedo is the reflected fraction, so the absorbed power always carries the factor $(1 - \alpha)$. Multiplying by $\alpha$ gives the reflected power instead. When asked why albedo varies, name a cause and its direction: more cloud or more snow and ice raises $\alpha$; open water or dark land lowers it.</p>
+    <p data-lang="zh">反照率是被反射的比例，所以吸收功率总带有因子 $(1 - \alpha)$。乘以 $\alpha$ 得到的是反射功率。被问到反照率为何变化时，要说出原因及其方向：云更多或冰雪更多使 $\alpha$ 增大；开阔水面或深色陆地使它减小。</p>
+  </div>
+
+  <div class="sg-check">
+    <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">Describe the ice-albedo feedback that follows a small warming of the polar regions, referring to the absorbed fraction $1 - \alpha$.</span><span data-lang="zh">参照被吸收比例 $1 - \alpha$，描述极地小幅升温之后出现的冰-反照率反馈。</span></summary>
+      <div class="sg-a"><p data-lang="en">Warming melts some snow and ice (high $\alpha$), exposing darker ocean and land (low $\alpha$). The albedo falls, so the absorbed fraction $1 - \alpha$ rises and more sunlight is absorbed. That causes more warming, which melts more ice: a positive feedback.</p><p data-lang="zh">升温融化部分冰雪（$\alpha$ 高），露出较暗的海洋和陆地（$\alpha$ 低）。反照率下降，被吸收比例 $1 - \alpha$ 增大，吸收的阳光增多。这又引起进一步升温，融化更多冰：这是正反馈。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A surface receives $1.2 \times 10^{3}\ \mathrm{W}$ of incident power and scatters $3.6 \times 10^{2}\ \mathrm{W}$. Calculate its albedo.</span><span data-lang="zh">某表面接收入射功率 $1.2 \times 10^{3}\ \mathrm{W}$，散射 $3.6 \times 10^{2}\ \mathrm{W}$。计算其反照率。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\alpha = 3.6 \times 10^{2} / 1.2 \times 10^{3} = 0.30$. Albedo has no unit because it is a ratio of two powers.</p><p data-lang="zh">$\alpha = 3.6 \times 10^{2} / 1.2 \times 10^{3} = 0.30$。反照率是两个功率之比，所以没有单位。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Sunlight of intensity $600\ \mathrm{W\,m^{-2}}$ falls on fresh snow of albedo $0.85$. Calculate the power absorbed per square metre.</span><span data-lang="zh">强度为 $600\ \mathrm{W\,m^{-2}}$ 的阳光照在反照率为 $0.85$ 的新雪上。计算每平方米吸收的功率。</span></summary>
+      <div class="sg-a"><p data-lang="en">The absorbed fraction is $1 - 0.85 = 0.15$, so the absorbed power is $0.15 \times 600 = 90\ \mathrm{W\,m^{-2}}$.</p><p data-lang="zh">被吸收比例为 $1 - 0.85 = 0.15$，所以吸收功率为 $0.15 \times 600 = 90\ \mathrm{W\,m^{-2}}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why the albedo measured over a tropical ocean region can change from one day to the next.</span><span data-lang="zh">解释为什么在热带海洋区域测得的反照率会逐日变化。</span></summary>
+      <div class="sg-a"><p data-lang="en">The ocean itself has a low albedo, but clouds have a high one. The amount of cloud over the region changes from day to day, so the fraction of sunlight scattered back to space, the albedo, changes too.</p><p data-lang="zh">海洋本身反照率低，而云的反照率高。该区域上空的云量逐日变化，所以散射回太空的阳光比例（即反照率）也随之变化。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Suggest two reasons why the albedo of polar regions is higher than that of equatorial oceans.</span><span data-lang="zh">提出两条理由，说明为什么极地地区的反照率高于赤道海洋。</span></summary>
+      <div class="sg-a"><p data-lang="en">Polar regions are largely covered by snow and ice, which scatter most visible light. The Sun is also low in the polar sky, and surfaces such as water reflect more light arriving at a grazing angle.</p><p data-lang="zh">极地大部分被冰雪覆盖，冰雪散射了大部分可见光。极地天空中太阳的高度也低，而水面等表面对以掠射角到达的光反射得更多。</p></div>
+    </details>
   </div>
 </section>
 
@@ -659,12 +923,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 
 <section class="section" id="s-b2-3">
   <div class="section-label"><span data-lang="en">Topic B2.3 · Emissivity & Black-body Radiation</span><span data-lang="zh">Topic B2.3 · 发射率与黑体辐射</span></div>
-  <h2><span data-lang="en">Emissivity, Black Bodies, and Stefan–Boltzmann</span><span data-lang="zh">发射率、黑体与斯特藩-玻尔兹曼</span> <span class="ib-ref">B.2 SL+HL</span></h2>
+  <h2><span data-lang="en">Emissivity, Black Bodies, and Stefan-Boltzmann</span><span data-lang="zh">发射率、黑体与斯特藩-玻尔兹曼</span> <span class="ib-ref">B.2 SL+HL</span></h2>
+
+  <div class="sg-objectives">
+    <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
+    <ul data-lang="en">
+      <li>Describe a black body as a perfect absorber and the most efficient emitter at a given temperature.</li>
+      <li>Define emissivity as the power radiated per unit area by a body divided by that radiated by a black body at the same temperature.</li>
+      <li>Calculate the power radiated by a grey body with $P = e \sigma A T^{4}$, and determine an emissivity from measured data.</li>
+      <li>Deduce how the equilibrium temperature of a planet depends on its emissivity.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li>把黑体描述（<code>describe</code>）为理想吸收体，以及给定温度下效率最高的辐射体。</li>
+      <li>把发射率定义（<code>define</code>）为物体单位面积辐射的功率除以同温度黑体单位面积辐射的功率。</li>
+      <li>用 $P = e \sigma A T^{4}$ 计算（<code>calculate</code>）灰体辐射的功率，并由测量数据确定（<code>determine</code>）发射率。</li>
+      <li>推断（<code>deduce</code>）行星的平衡温度如何取决于其发射率。</li>
+    </ul>
+  </div>
 
   <div class="cram-cheat" data-lang="en">
-    <strong>Black body.</strong> An idealised object that absorbs <em>all</em> incident radiation (reflects none) and is the most efficient possible emitter at every wavelength. From the data booklet, the power it radiates is given by the Stefan–Boltzmann law <code>L = σ A T⁴</code>:
+    <strong>Black body.</strong> An idealised object that absorbs <em>all</em> incident radiation (reflects none) and is the most efficient possible emitter at every wavelength. The power it radiates is given by the Stefan-Boltzmann law <code>P = σ A T⁴</code>:
     $$ P_{\text{bb}} = \sigma A T^{4}, \qquad \sigma = 5.67 \times 10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}. $$
-    <strong>Emissivity $e$.</strong> The dimensionless ratio of the power radiated by a real ("grey") body to that radiated by a black body at the same temperature, <code>emissivity = (power radiated per unit area) / (σT⁴)</code>:
+    <strong>Emissivity $e$.</strong> The dimensionless ratio of the power radiated per unit area by a real ("grey") body to that radiated by a black body at the same temperature, <code>emissivity = (power radiated per unit area) / (σT⁴)</code>:
     $$ e = \frac{P_{\text{real}}}{P_{\text{bb}}}, \qquad 0 \le e \le 1. $$
     A perfect black body has $e = 1$; real surfaces have $e < 1$.
     <strong>Grey body radiated power.</strong>
@@ -673,9 +953,9 @@ body.lang-zh       [data-lang="en"] { display: none; }
     $$ P_{\text{out}} = e \, \sigma \, 4 \pi r^{2} \, T^{4}. $$
   </div>
   <div class="cram-cheat" data-lang="zh">
-    <strong>黑体。</strong>理想化物体，吸收<em>全部</em>入射辐射（不反射），并在每个波长都是可能最高效的辐射体。由数据手册，其辐射功率由斯特藩-玻尔兹曼定律给出 <code>L = σ A T⁴</code>：
+    <strong>黑体。</strong>理想化物体，吸收<em>全部</em>入射辐射（不反射），并在每个波长都是可能最高效的辐射体。其辐射功率由斯特藩-玻尔兹曼定律给出 <code>P = σ A T⁴</code>：
     $$ P_{\text{bb}} = \sigma A T^{4}, \qquad \sigma = 5.67 \times 10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}. $$
-    <strong>发射率 $e$。</strong>真实（"灰"）体辐射功率与同温度黑体辐射功率之比，无量纲，<code>emissivity = (power radiated per unit area) / (σT⁴)</code>：
+    <strong>发射率 $e$。</strong>真实（"灰"）体单位面积辐射的功率与同温度黑体单位面积辐射的功率之比，无量纲，<code>emissivity = (power radiated per unit area) / (σT⁴)</code>：
     $$ e = \frac{P_{\text{real}}}{P_{\text{bb}}}, \qquad 0 \le e \le 1. $$
     理想黑体 $e = 1$；真实表面 $e < 1$。
     <strong>灰体辐射功率。</strong>
@@ -684,33 +964,41 @@ body.lang-zh       [data-lang="en"] { display: none; }
     $$ P_{\text{out}} = e \, \sigma \, 4 \pi r^{2} \, T^{4}. $$
   </div>
 
+  <h3><span data-lang="en">Radiated power of a grey body</span><span data-lang="zh">灰体的辐射功率</span></h3>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B2.3a: Radiated power of a grey planet</span><span data-lang="zh">例题 B2.3a：灰体行星的辐射功率</span></summary>
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Worked Example B2.3 (radiated power of a grey planet)</span><span data-lang="zh">B2.3 例题（灰体行星的辐射功率）</span></div>
-    <p><span data-lang="en">A planet of radius $r = 6.37 \times 10^{6}\ \mathrm{m}$ has surface temperature $T = 288\ \mathrm{K}$ and emissivity $e = 0.62$. Find the total power it radiates. Take $\sigma = 5.67 \times 10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$.</span><span data-lang="zh">半径 $r = 6.37 \times 10^{6}\ \mathrm{m}$ 的行星，表面温度 $T = 288\ \mathrm{K}$，发射率 $e = 0.62$。求它辐射的总功率。取 $\sigma = 5.67 \times 10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$。</span></p>
+    <p><span data-lang="en">A planet of radius $r = 6.37 \times 10^{6}\ \mathrm{m}$ has surface temperature $T = 288\ \mathrm{K}$ and emissivity $e = 0.61$. Find the total power it radiates. Take $\sigma = 5.67 \times 10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$.</span><span data-lang="zh">半径 $r = 6.37 \times 10^{6}\ \mathrm{m}$ 的行星，表面温度 $T = 288\ \mathrm{K}$，发射率 $e = 0.61$。求它辐射的总功率。取 $\sigma = 5.67 \times 10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$。</span></p>
   </div>
   <div class="worked-solution">
-    <p data-lang="en"><strong>Identify.</strong> Use the grey-body form of Stefan–Boltzmann over the full surface area $A = 4 \pi r^{2}$.</p>
-    <p data-lang="zh"><strong>识别。</strong>对整个表面积 $A = 4 \pi r^{2}$ 使用斯特藩-玻尔兹曼的灰体形式。</p>
+    <p data-lang="en"><strong>Identify.</strong> Use the grey-body form of Stefan-Boltzmann over the full surface area $A = 4 \pi r^{2}$.</p>
+    <p data-lang="zh"><strong>识别。</strong>对整个表面积 $A = 4 \pi r^{2}$ 使用斯特藩-玻尔兹曼定律的灰体形式。</p>
     <p data-lang="en"><strong>Surface area.</strong> $A = 4 \pi (6.37 \times 10^{6})^{2} \approx 5.10 \times 10^{14}\ \mathrm{m^{2}}$.</p>
     <p data-lang="zh"><strong>表面积。</strong>$A = 4 \pi (6.37 \times 10^{6})^{2} \approx 5.10 \times 10^{14}\ \mathrm{m^{2}}$。</p>
     <p data-lang="en"><strong>Execute.</strong> $T^{4} = 288^{4} \approx 6.88 \times 10^{9}\ \mathrm{K^{4}}$. Then</p>
     <p data-lang="zh"><strong>计算。</strong>$T^{4} = 288^{4} \approx 6.88 \times 10^{9}\ \mathrm{K^{4}}$。于是</p>
-    $$ P_{\text{out}} = e \sigma A T^{4} = (0.62)(5.67 \times 10^{-8})(5.10 \times 10^{14})(6.88 \times 10^{9}). $$
+    $$ P_{\text{out}} = e \sigma A T^{4} = (0.61)(5.67 \times 10^{-8})(5.10 \times 10^{14})(6.88 \times 10^{9}). $$
     <p data-lang="en">This gives $P_{\text{out}} \approx 1.2 \times 10^{17}\ \mathrm{W}$.</p>
     <p data-lang="zh">得 $P_{\text{out}} \approx 1.2 \times 10^{17}\ \mathrm{W}$。</p>
-    <p data-lang="en"><strong>Evaluate.</strong> This output power matches the absorbed power of Section B2.2 ($\approx 1.2 \times 10^{17}\ \mathrm{W}$) — exactly the balance condition that fixes $T$. The emissivity $e = 0.62$ (below $1$) reflects the atmosphere's reduced efficiency at radiating to space.</p>
-    <p data-lang="zh"><strong>评估。</strong>该输出功率与 B2.2 节的吸收功率（$\approx 1.2 \times 10^{17}\ \mathrm{W}$）相符——正是确定 $T$ 的平衡条件。发射率 $e = 0.62$（小于 $1$）反映了大气向太空辐射的效率被削弱。</p>
+    <p data-lang="en"><strong>Evaluate.</strong> This output power matches the absorbed power of Worked Example B2.2a ($\approx 1.2 \times 10^{17}\ \mathrm{W}$): that is the balance condition that fixes $T$. In this simple model, the emissivity below $1$ stands for the atmosphere's effect: it reduces how efficiently the planet radiates to space.</p>
+    <p data-lang="zh"><strong>评估。</strong>该输出功率与例题 B2.2a 的吸收功率（$\approx 1.2 \times 10^{17}\ \mathrm{W}$）相符：这正是确定 $T$ 的平衡条件。在这个简单模型里，小于 $1$ 的发射率代表大气的作用：它降低了行星向太空辐射的效率。</p>
   </div>
+  </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: emissivity, absorptivity, and Kirchhoff's law</span><span data-lang="zh">深入：发射率、吸收率与基尔霍夫定律</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Kirchhoff's law of thermal radiation states that, at a given wavelength and temperature, a body's emissivity equals its absorptivity: a good absorber is a good emitter. A perfect black body absorbs everything ($\alpha_{\text{abs}} = 1$) and so also emits maximally ($e = 1$). A "grey body" has $e < 1$ and the same factor applies across all wavelengths, which is why we can pull a single constant $e$ out of the Stefan–Boltzmann integral:</p>
-      <p data-lang="zh">基尔霍夫热辐射定律指出：在给定波长与温度下，物体的发射率等于其吸收率——好的吸收体也是好的辐射体。理想黑体吸收一切（$\alpha_{\text{abs}} = 1$），故也以最大功率辐射（$e = 1$）。"灰体"的 $e < 1$ 且对所有波长取同一因子，因此我们可以把单一常数 $e$ 从斯特藩-玻尔兹曼积分中提出来：</p>
-      $$ P = e \int_{0}^{\infty} (\text{black-body spectral power})\, d\lambda = e \, \sigma A T^{4}. $$
-      <p data-lang="en">Real planets are not grey at all wavelengths — they absorb strongly in the visible (where the Sun peaks) yet emit in the infrared (where they peak). This wavelength selectivity is precisely what makes the greenhouse effect possible, and is treated in Section B2.5.</p>
-      <p data-lang="zh">真实行星并非在所有波长都是灰体——它们在可见光（太阳峰值处）强烈吸收，却在红外（自身峰值处）发射。正是这种波长选择性使温室效应成为可能，详见 B2.5 节。</p>
-    </div>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B2.3b: Emissivity from a measurement</span><span data-lang="zh">例题 B2.3b：由测量求发射率</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">A metal plate of surface area $0.020\ \mathrm{m^{2}}$ is held at $500\ \mathrm{K}$. It radiates a total power of $50\ \mathrm{W}$. Determine its emissivity.</span><span data-lang="zh">表面积为 $0.020\ \mathrm{m^{2}}$ 的金属板保持在 $500\ \mathrm{K}$，辐射的总功率为 $50\ \mathrm{W}$。确定它的发射率。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> Emissivity compares the real power with the power a black body of the same area and temperature would radiate.</p>
+    <p data-lang="zh"><strong>识别。</strong>发射率把真实功率与同面积、同温度黑体会辐射的功率相比较。</p>
+    <p data-lang="en"><strong>Set up.</strong> The black-body power is</p>
+    <p data-lang="zh"><strong>列式。</strong>黑体功率为</p>
+    $$ P_{\text{bb}} = \sigma A T^{4} = (5.67 \times 10^{-8})(0.020)(500)^{4} \approx 70.9\ \mathrm{W}. $$
+    <p data-lang="en"><strong>Execute.</strong> $e = P_{\text{real}} / P_{\text{bb}} = 50 / 70.9 \approx 0.71$.</p>
+    <p data-lang="zh"><strong>计算。</strong>$e = P_{\text{real}} / P_{\text{bb}} = 50 / 70.9 \approx 0.71$。</p>
+    <p data-lang="en"><strong>Evaluate.</strong> The answer lies between $0$ and $1$, as every emissivity must. A value above $1$ would mean an arithmetic slip, often a temperature left in degrees Celsius.</p>
+    <p data-lang="zh"><strong>评估。</strong>答案介于 $0$ 与 $1$ 之间，任何发射率都必须如此。若结果大于 $1$，说明计算有误，常见原因是温度仍用摄氏度。</p>
+  </div>
   </details>
 
   <div class="quiz" data-answer="3">
@@ -721,9 +1009,23 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <div class="quiz-opt" data-idx="2"><span data-lang="en">$8\times$ as large</span><span data-lang="zh">原来的 $8$ 倍</span></div>
       <div class="quiz-opt" data-idx="3"><span data-lang="en">$16\times$ as large</span><span data-lang="zh">原来的 $16$ 倍</span></div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">By Stefan–Boltzmann, $P \propto T^{4}$. Doubling $T$ multiplies $P$ by $2^{4} = 16$.</span><span data-lang="zh">由斯特藩-玻尔兹曼，$P \propto T^{4}$。$T$ 加倍使 $P$ 乘以 $2^{4} = 16$。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">Stefan–Boltzmann gives $P \propto T^{4}$, so the factor is $2^{4} = 16$, not $2$ or $4$.</span><span data-lang="zh">斯特藩-玻尔兹曼给出 $P \propto T^{4}$，因子是 $2^{4} = 16$，不是 $2$ 或 $4$。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">By Stefan-Boltzmann, $P \propto T^{4}$. Doubling $T$ multiplies $P$ by $2^{4} = 16$.</span><span data-lang="zh">由斯特藩-玻尔兹曼定律，$P \propto T^{4}$。$T$ 加倍使 $P$ 乘以 $2^{4} = 16$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Stefan-Boltzmann gives $P \propto T^{4}$, so the factor is $2^{4} = 16$, not $2$ or $4$.</span><span data-lang="zh">斯特藩-玻尔兹曼定律给出 $P \propto T^{4}$，因子是 $2^{4} = 16$，不是 $2$ 或 $4$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
+  </div>
+
+  <h3><span data-lang="en">How emissivity sets the equilibrium temperature</span><span data-lang="zh">发射率如何决定平衡温度</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: a poorer emitter must run hotter</span><span data-lang="zh">第一性原理：辐射能力越差，温度必须越高</span></div>
+    <p data-lang="en"><strong>Principle.</strong> At a steady temperature, a planet radiates exactly the power it absorbs. Per square metre of its surface, the absorbed power is a fixed amount $P_{\text{abs}}$ set by the Sun and the albedo.</p>
+    <p data-lang="zh"><strong>原理。</strong>在稳定温度下，行星辐射的功率恰好等于它吸收的功率。按其表面每平方米计，吸收功率是由太阳和反照率决定的定值 $P_{\text{abs}}$。</p>
+    <p data-lang="en">The emitted power per square metre is $e \sigma T^{4}$. Setting the two equal and solving for $T$:</p>
+    <p data-lang="zh">每平方米发射的功率为 $e \sigma T^{4}$。令两者相等并解出 $T$：</p>
+    $$ e \sigma T^{4} = P_{\text{abs}} \quad \Longrightarrow \quad T = \left( \frac{P_{\text{abs}}}{e \sigma} \right)^{1/4} \propto e^{-1/4}. $$
+    <p data-lang="en">A smaller $e$ means each square metre radiates less at a given $T$. To shed the same absorbed power, the planet must settle at a higher $T$.</p>
+    <p data-lang="zh">$e$ 越小，在给定 $T$ 下每平方米辐射得越少。要散出同样的吸收功率，行星必须在更高的 $T$ 处稳定下来。</p>
+    <p data-lang="en">Check the size of the effect. Lowering $e$ from $1$ to $0.61$ multiplies $T$ by $0.61^{-1/4} \approx 1.13$, which raises $255\ \mathrm{K}$ to about $288\ \mathrm{K}$ (Figure 2 in Section B2.4).</p>
+    <p data-lang="zh">检验效应的大小。把 $e$ 从 $1$ 降到 $0.61$，$T$ 乘以 $0.61^{-1/4} \approx 1.13$，即把 $255\ \mathrm{K}$ 提高到约 $288\ \mathrm{K}$（见 B2.4 节图 2）。</p>
   </div>
 
   <div class="quiz" data-answer="1">
@@ -738,6 +1040,44 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <div class="quiz-explain wrong-exp"><span data-lang="en">Emissivity enters $P = e\sigma A T^{4}$ linearly (unlike $T$, which is to the fourth power). Halving $e$ halves $P$.</span><span data-lang="zh">发射率在 $P = e\sigma A T^{4}$ 中以一次方进入（不同于四次方的 $T$）。$e$ 减半则 $P$ 减半。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
+
+  <details>
+    <summary><span data-lang="en">Going deeper: emissivity, absorptivity, and Kirchhoff's law</span><span data-lang="zh">深入：发射率、吸收率与基尔霍夫定律</span></summary>
+    <div class="detail-body">
+      <p data-lang="en">Kirchhoff's law of thermal radiation states that, at a given wavelength and temperature, a body's emissivity equals its absorptivity: a good absorber is a good emitter. A perfect black body absorbs everything (absorptivity $1$) and so also emits maximally ($e = 1$).</p>
+      <p data-lang="zh">基尔霍夫热辐射定律指出：在给定波长与温度下，物体的发射率等于其吸收率，即好的吸收体也是好的辐射体。理想黑体吸收一切（吸收率为 $1$），故也以最大功率辐射（$e = 1$）。</p>
+      <p data-lang="en">A "grey body" has $e < 1$, with the same factor at all wavelengths. That is why a single constant $e$ multiplies the black-body result: $P = e \, \sigma A T^{4}$.</p>
+      <p data-lang="zh">"灰体"的 $e < 1$，且对所有波长取同一因子。这就是为什么可以用单一常数 $e$ 乘以黑体结果：$P = e \, \sigma A T^{4}$。</p>
+      <p data-lang="en">Real atmospheres are not grey at all wavelengths. The atmosphere is largely transparent to the incoming visible light (where the Sun's emission peaks) but absorbs much of the outgoing infrared (where the surface's emission peaks). This wavelength selectivity is what causes the greenhouse effect; see Section B2.5.</p>
+      <p data-lang="zh">真实大气并非在所有波长都是灰体。大气对入射的可见光（太阳辐射峰值处）大致透明，却吸收大部分外逸的红外（地表辐射峰值处）。正是这种波长选择性造成了温室效应；见 B2.5 节。</p>
+    </div>
+  </details>
+
+  <div class="sg-examtip">
+    <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
+    <p data-lang="en">Convert every temperature to kelvin before raising it to the fourth power: $T^{4}$ in degrees Celsius gives a meaningless answer. Check that any emissivity you calculate lies between $0$ and $1$. When a question changes only $e$ or only $T$, use ratios: $P \propto e$ and $P \propto T^{4}$.</p>
+    <p data-lang="zh">把温度取四次方之前，先全部换算成开尔文：用摄氏度计算 $T^{4}$ 得出的结果毫无意义。检查你算出的发射率是否介于 $0$ 与 $1$ 之间。当题目只改变 $e$ 或只改变 $T$ 时，用比值：$P \propto e$，$P \propto T^{4}$。</p>
+  </div>
+
+  <div class="sg-check">
+    <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">Describe what is meant by a black body.</span><span data-lang="zh">描述黑体的含义。</span></summary>
+      <div class="sg-a"><p data-lang="en">A black body is an idealised object that absorbs all the radiation falling on it, reflecting none. At any given temperature it also emits the greatest possible power per unit area, so its emissivity is $1$.</p><p data-lang="zh">黑体是一种理想化物体，吸收照到它上面的全部辐射，不反射任何辐射。在任一给定温度下，它单位面积发射的功率也是可能的最大值，所以它的发射率为 $1$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Calculate the power radiated by $1.0\ \mathrm{m^{2}}$ of a black body at $300\ \mathrm{K}$, and by the same area of a surface with $e = 0.90$ at the same temperature.</span><span data-lang="zh">计算 $1.0\ \mathrm{m^{2}}$、温度 $300\ \mathrm{K}$ 的黑体辐射的功率，以及同温度下同面积、$e = 0.90$ 的表面辐射的功率。</span></summary>
+      <div class="sg-a"><p data-lang="en">Black body: $P = \sigma A T^{4} = (5.67 \times 10^{-8})(1.0)(300)^{4} \approx 459\ \mathrm{W}$. Grey surface: $0.90 \times 459 \approx 413\ \mathrm{W}$.</p><p data-lang="zh">黑体：$P = \sigma A T^{4} = (5.67 \times 10^{-8})(1.0)(300)^{4} \approx 459\ \mathrm{W}$。灰体表面：$0.90 \times 459 \approx 413\ \mathrm{W}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A surface at $300\ \mathrm{K}$ radiates $200\ \mathrm{W}$ per square metre. Determine its emissivity.</span><span data-lang="zh">某表面在 $300\ \mathrm{K}$ 时每平方米辐射 $200\ \mathrm{W}$。确定它的发射率。</span></summary>
+      <div class="sg-a"><p data-lang="en">A black body at $300\ \mathrm{K}$ radiates $\sigma T^{4} \approx 459\ \mathrm{W\,m^{-2}}$, so $e = 200 / 459 \approx 0.44$.</p><p data-lang="zh">$300\ \mathrm{K}$ 的黑体每平方米辐射 $\sigma T^{4} \approx 459\ \mathrm{W\,m^{-2}}$，所以 $e = 200 / 459 \approx 0.44$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A planet's effective emissivity falls while the power it absorbs stays the same. Deduce what happens to its equilibrium temperature, and why.</span><span data-lang="zh">某行星的有效发射率下降，而它吸收的功率不变。推断其平衡温度如何变化，并说明原因。</span></summary>
+      <div class="sg-a"><p data-lang="en">It rises. At the old temperature the planet now radiates less than it absorbs, so it warms. It settles where $e \sigma T^{4}$ again equals the absorbed power per square metre, and since $T \propto e^{-1/4}$, a smaller $e$ gives a larger $T$.</p><p data-lang="zh">升高。在原来的温度下，行星辐射的功率小于吸收的功率，于是升温。它在 $e \sigma T^{4}$ 再次等于每平方米吸收功率处稳定下来；由于 $T \propto e^{-1/4}$，$e$ 越小 $T$ 越大。</p></div>
+    </details>
+  </div>
 </section>
 
 <hr class="sep">
@@ -745,6 +1085,24 @@ body.lang-zh       [data-lang="en"] { display: none; }
 <section class="section" id="s-b2-4">
   <div class="section-label"><span data-lang="en">Topic B2.4 · Planetary Energy Balance</span><span data-lang="zh">Topic B2.4 · 行星能量平衡</span></div>
   <h2><span data-lang="en">Energy Balance and Equilibrium Temperature</span><span data-lang="zh">能量平衡与平衡温度</span> <span class="ib-ref">B.2 SL+HL</span></h2>
+
+  <div class="sg-objectives">
+    <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
+    <ul data-lang="en">
+      <li>Apply conservation of energy to a planet: at equilibrium, the absorbed power equals the emitted power.</li>
+      <li>Derive the equilibrium temperature $T = \left[ (1 - \alpha) S / (4 e \sigma) \right]^{1/4}$ and calculate it for given data.</li>
+      <li>Calculate Earth's equilibrium temperature with no atmosphere (about $255\ \mathrm{K}$) and compare it with the observed mean surface temperature (about $288\ \mathrm{K}$).</li>
+      <li>Explain why a planet whose absorbed and emitted powers differ warms or cools until they match.</li>
+      <li>Deduce the effect on the equilibrium temperature of a change in $S$, $\alpha$ or $e$.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li>把能量守恒应用（<code>apply</code>）于行星：平衡时吸收功率等于发射功率。</li>
+      <li>推导（<code>derive</code>）平衡温度 $T = \left[ (1 - \alpha) S / (4 e \sigma) \right]^{1/4}$，并对给定数据进行计算（<code>calculate</code>）。</li>
+      <li>计算（<code>calculate</code>）无大气时地球的平衡温度（约 $255\ \mathrm{K}$），并与实测平均地表温度（约 $288\ \mathrm{K}$）比较（<code>compare</code>）。</li>
+      <li>解释（<code>explain</code>）吸收功率与发射功率不相等的行星为何会升温或降温，直到两者相等。</li>
+      <li>推断（<code>deduce</code>）$S$、$\alpha$ 或 $e$ 的变化对平衡温度的影响。</li>
+    </ul>
+  </div>
 
   <div class="cram-cheat" data-lang="en">
     <strong>Equilibrium condition.</strong> A planet is at a steady temperature when the power it absorbs equals the power it radiates:
@@ -765,8 +1123,57 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <strong>关键解读。</strong>$S$ 增大或 $\alpha$ 减小都会使 $T$ 升高。$e$ 增大反而<em>降低</em> $T$（更好的辐射体在平衡时更凉）。因子 $4$ 来自几何：以 $\pi r^{2}$ 截获、从 $4 \pi r^{2}$ 辐射。
   </div>
 
+  <h3><span data-lang="en">The energy-balance model</span><span data-lang="zh">能量平衡模型</span></h3>
+  <p data-lang="en">The simplest model treats Earth as a single surface with no atmosphere, at one uniform temperature. Energy is conserved: every watt absorbed must either raise the temperature or be radiated away. Figure 1 shows the budget, averaged over the whole surface.</p>
+  <p data-lang="zh">最简单的模型把地球看作一个没有大气、温度处处相同的单一表面。能量守恒：每吸收一瓦功率，要么使温度升高，要么被辐射出去。图 1 给出了按整个表面平均的能量收支。</p>
+
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 440 290" role="img" aria-label="Energy-balance diagram for Earth with no atmosphere, values in watts per square metre averaged over the whole surface. Incoming sunlight of 340 arrives from above. 102 of it, the fraction 0.30 set by the albedo, is reflected back to space and 238 is absorbed by the surface. The surface emits 238 as infrared. Incoming 340 equals 102 plus 238, and absorbed 238 equals emitted 238, so the temperature is steady at about 255 kelvin.">
+    <rect class="fill2" x="10.0" y="222.0" width="420.0" height="40.0" rx="0.0"/>
+    <line class="ax" x1="10.0" y1="222.0" x2="430.0" y2="222.0"/>
+    <text class="lbl" data-lang="en" x="220.0" y="248.0" text-anchor="middle">Earth&#x27;s surface (no atmosphere)</text><text class="lbl" data-lang="zh" x="220.0" y="248.0" text-anchor="middle">地球表面（无大气模型）</text>
+    <line class="c1" x1="60.0" y1="58.0" x2="118.0" y2="220.0"/>
+    <polyline class="c1" points="112.1,214.2 118.0,220.0 118.9,211.7"/>
+    <text class="c1t" data-lang="en" x="56.0" y="30.0" text-anchor="start">incoming sunlight</text><text class="c1t" data-lang="zh" x="56.0" y="30.0" text-anchor="start">入射阳光</text>
+    <text class="c1t" data-lang="en" x="56.0" y="46.0" text-anchor="start">S/4 = 340</text><text class="c1t" data-lang="zh" x="56.0" y="46.0" text-anchor="start">S/4 = 340</text>
+    <line class="c2" x1="128.0" y1="220.0" x2="186.0" y2="92.0"/>
+    <polyline class="c2" points="186.2,100.3 186.0,92.0 179.6,97.3"/>
+    <text class="c2t" data-lang="en" x="160.0" y="66.0" text-anchor="start">reflected</text><text class="c2t" data-lang="zh" x="160.0" y="66.0" text-anchor="start">反射</text>
+    <text class="c2t" data-lang="en" x="160.0" y="82.0" text-anchor="start">0.30 × 340 = 102</text><text class="c2t" data-lang="zh" x="160.0" y="82.0" text-anchor="start">0.30 × 340 = 102</text>
+    <line class="c4" x1="123.0" y1="188.0" x2="123.0" y2="230.0"/>
+    <polyline class="c4" points="119.4,222.5 123.0,230.0 126.6,222.5"/>
+    <text class="c4t" data-lang="en" x="150.0" y="196.0" text-anchor="start">absorbed</text><text class="c4t" data-lang="zh" x="150.0" y="196.0" text-anchor="start">吸收</text>
+    <text class="c4t" data-lang="en" x="150.0" y="212.0" text-anchor="start">0.70 × 340 = 238</text><text class="c4t" data-lang="zh" x="150.0" y="212.0" text-anchor="start">0.70 × 340 = 238</text>
+    <line class="c3 dash" x1="372.0" y1="220.0" x2="372.0" y2="58.0"/>
+    <polyline class="c3 dash" points="375.6,65.5 372.0,58.0 368.4,65.5"/>
+    <text class="c3t" data-lang="en" x="372.0" y="30.0" text-anchor="middle">emitted infrared</text><text class="c3t" data-lang="zh" x="372.0" y="30.0" text-anchor="middle">发射红外</text>
+    <text class="c3t" data-lang="en" x="372.0" y="46.0" text-anchor="middle">σT⁴ = 238</text><text class="c3t" data-lang="zh" x="372.0" y="46.0" text-anchor="middle">σT⁴ = 238</text>
+    <text class="lbl" data-lang="en" x="272.0" y="120.0" text-anchor="middle">in: 102 + 238 = 340</text><text class="lbl" data-lang="zh" x="272.0" y="120.0" text-anchor="middle">入射：102 + 238 = 340</text>
+    <text class="lbl" data-lang="en" x="272.0" y="140.0" text-anchor="middle">absorbed 238 = emitted 238</text><text class="lbl" data-lang="zh" x="272.0" y="140.0" text-anchor="middle">吸收 238 = 发射 238</text>
+    <text class="lbl" data-lang="en" x="272.0" y="160.0" text-anchor="middle">so T ≈ 255 K</text><text class="lbl" data-lang="zh" x="272.0" y="160.0" text-anchor="middle">故 T ≈ 255 K</text>
+    <text class="mut" data-lang="en" x="272.0" y="182.0" text-anchor="middle">all values in W m⁻²</text><text class="mut" data-lang="zh" x="272.0" y="182.0" text-anchor="middle">单位均为 W m⁻²</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 1. Energy balance for an Earth with no atmosphere, averaged over the whole surface (values in $\mathrm{W\,m^{-2}}$). Of the incoming $S/4 = 340$, the albedo $0.30$ sends $102$ back to space and the surface absorbs $238$. Read off the two sums: $102 + 238 = 340$ for the incoming sunlight, and absorbed $238$ = emitted $238$ at equilibrium, which fixes $T \approx 255\ \mathrm{K}$ (Worked Example B2.4a).</span><span data-lang="zh">图 1. 无大气地球的能量平衡，按整个表面取平均（单位 $\mathrm{W\,m^{-2}}$）。入射的 $S/4 = 340$ 中，反照率 $0.30$ 把 $102$ 送回太空，地表吸收 $238$。从图上读出两个等式：入射阳光 $102 + 238 = 340$；平衡时吸收 $238$ = 发射 $238$，由此确定 $T \approx 255\ \mathrm{K}$（例题 B2.4a）。</span></figcaption>
+  </figure>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: Earth's temperature with no atmosphere</span><span data-lang="zh">第一性原理：无大气时地球的温度</span></div>
+    <p data-lang="en"><strong>Principle.</strong> At a steady temperature, the power absorbed equals the power emitted. Start from that balance for the whole planet:</p>
+    <p data-lang="zh"><strong>原理。</strong>温度稳定时，吸收功率等于发射功率。对整个行星从这一平衡出发：</p>
+    $$ (1 - \alpha) S \, \pi r^{2} = e \, \sigma \, 4 \pi r^{2} \, T^{4}. $$
+    <p data-lang="en">The left side is the absorbed power; the right side is the emitted power. Both sides carry the planet's area, so the radius cancels: the equilibrium temperature does not depend on the planet's size. Dividing by $4 \pi r^{2}$:</p>
+    <p data-lang="zh">左边是吸收功率，右边是发射功率。两边都含行星的面积，所以半径相消：平衡温度与行星大小无关。两边除以 $4 \pi r^{2}$：</p>
+    $$ \frac{(1 - \alpha) S}{4} = e \, \sigma \, T^{4} \quad \Longrightarrow \quad T = \left[ \frac{(1 - \alpha) S}{4 e \sigma} \right]^{1/4}. $$
+    <p data-lang="en">With no atmosphere, treat the surface as a black body, $e = 1$. Take $S = 1361\ \mathrm{W\,m^{-2}}$ and $\alpha = 0.30$. The absorbed power per square metre is $(0.70)(1361)/4 \approx 238\ \mathrm{W\,m^{-2}}$, so</p>
+    <p data-lang="zh">没有大气时，把地表视为黑体，$e = 1$。取 $S = 1361\ \mathrm{W\,m^{-2}}$、$\alpha = 0.30$。每平方米吸收功率为 $(0.70)(1361)/4 \approx 238\ \mathrm{W\,m^{-2}}$，所以</p>
+    $$ T = \left( \frac{238}{5.67 \times 10^{-8}} \right)^{1/4} = (4.20 \times 10^{9})^{1/4} \approx 255\ \mathrm{K}. $$
+    <p data-lang="en">The lone factor of $4$ in the denominator is the disc-to-sphere area ratio. Forgetting it overestimates $T$ by a factor of $4^{1/4} \approx 1.41$, turning $255\ \mathrm{K}$ into a wrong $360\ \mathrm{K}$.</p>
+    <p data-lang="zh">分母中孤立的因子 $4$ 即圆盘与球面的面积之比。漏掉它会把 $T$ 高估 $4^{1/4} \approx 1.41$ 倍，把 $255\ \mathrm{K}$ 算成错误的 $360\ \mathrm{K}$。</p>
+  </div>
+
+  <h3><span data-lang="en">Worked examples: equilibrium temperatures</span><span data-lang="zh">例题：平衡温度</span></h3>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B2.4a: Earth's equilibrium temperature</span><span data-lang="zh">例题 B2.4a：地球的平衡温度</span></summary>
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Worked Example B2.4 (Earth's equilibrium temperature)</span><span data-lang="zh">B2.4 例题（地球平衡温度）</span></div>
     <p><span data-lang="en">Take $S = 1.36 \times 10^{3}\ \mathrm{W\,m^{-2}}$, $\alpha = 0.30$, $\sigma = 5.67 \times 10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$. (a) Find the equilibrium temperature treating Earth as a black body ($e = 1$). (b) The observed mean surface temperature is $288\ \mathrm{K}$. Comment.</span><span data-lang="zh">取 $S = 1.36 \times 10^{3}\ \mathrm{W\,m^{-2}}$、$\alpha = 0.30$、$\sigma = 5.67 \times 10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$。(a) 把地球当作黑体（$e = 1$）求平衡温度。(b) 实测平均地表温度为 $288\ \mathrm{K}$，请评论。</span></p>
   </div>
   <div class="worked-solution">
@@ -775,29 +1182,75 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="en"><strong>Set up the bracket.</strong></p>
     <p data-lang="zh"><strong>列出方括号内的式子。</strong></p>
     $$ \frac{(1 - 0.30)(1.36 \times 10^{3})}{4 (1)(5.67 \times 10^{-8})} = \frac{952}{2.268 \times 10^{-7}} \approx 4.20 \times 10^{9}. $$
-    <p data-lang="en"><strong>Execute.</strong> $T = (4.20 \times 10^{9})^{1/4} \approx 255\ \mathrm{K}$ (about $-18\ ^\circ\mathrm{C}$).</p>
-    <p data-lang="zh"><strong>计算。</strong>$T = (4.20 \times 10^{9})^{1/4} \approx 255\ \mathrm{K}$（约 $-18\ ^\circ\mathrm{C}$）。</p>
-    <p data-lang="en"><strong>(b) Comment.</strong> The black-body model predicts $255\ \mathrm{K}$, but the real surface is $288\ \mathrm{K}$ — about $33\ \mathrm{K}$ warmer. The gap is the natural greenhouse effect: the atmosphere traps outgoing infrared, raising the surface temperature above the bare radiative-balance value.</p>
-    <p data-lang="zh"><strong>(b) 评论。</strong>黑体模型预测 $255\ \mathrm{K}$，但真实地表为 $288\ \mathrm{K}$——约高 $33\ \mathrm{K}$。这一差距即自然温室效应：大气捕获外逸红外，使地表温度高于纯辐射平衡值。</p>
-    <p data-lang="en"><strong>Evaluate.</strong> Equivalently, modelling Earth as a grey body with $e \approx 0.62$ instead reproduces $288\ \mathrm{K}$ directly — the lowered emissivity is how the greenhouse effect enters the energy-balance equation.</p>
-    <p data-lang="zh"><strong>评估。</strong>等价地，把地球建模为发射率 $e \approx 0.62$ 的灰体，可直接得到 $288\ \mathrm{K}$——降低的发射率正是温室效应进入能量平衡方程的方式。</p>
+    <p data-lang="en"><strong>Execute.</strong> $T = (4.20 \times 10^{9})^{1/4} \approx 255\ \mathrm{K}$ (about $-18\,{}^{\circ}\mathrm{C}$).</p>
+    <p data-lang="zh"><strong>计算。</strong>$T = (4.20 \times 10^{9})^{1/4} \approx 255\ \mathrm{K}$（约 $-18\,{}^{\circ}\mathrm{C}$）。</p>
+    <p data-lang="en"><strong>(b) Comment.</strong> The black-body model predicts $255\ \mathrm{K}$, but the real surface is about $288\ \mathrm{K}$, roughly $33\ \mathrm{K}$ warmer. The gap is the natural greenhouse effect: the atmosphere absorbs outgoing infrared, raising the surface temperature above the bare radiative-balance value.</p>
+    <p data-lang="zh"><strong>(b) 评论。</strong>黑体模型预测 $255\ \mathrm{K}$，但真实地表约为 $288\ \mathrm{K}$，约高 $33\ \mathrm{K}$。这一差距就是自然温室效应：大气吸收外逸红外，使地表温度高于纯辐射平衡值。</p>
+    <p data-lang="en"><strong>Evaluate.</strong> Modelling Earth instead as a grey body with $e \approx 0.61$ reproduces $288\ \mathrm{K}$ (Figure 2). In this model, the lowered emissivity is how the greenhouse effect enters the energy-balance equation.</p>
+    <p data-lang="zh"><strong>评估。</strong>改为把地球建模为发射率 $e \approx 0.61$ 的灰体，就能得到 $288\ \mathrm{K}$（图 2）。在这个模型中，降低的发射率正是温室效应进入能量平衡方程的方式。</p>
   </div>
+  </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: deriving $T$ from $(1-\alpha) S \pi r^{2} = e \sigma 4 \pi r^{2} T^{4}$</span><span data-lang="zh">深入：从 $(1-\alpha) S \pi r^{2} = e \sigma 4 \pi r^{2} T^{4}$ 推导 $T$</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Start from the balance of intercepted-and-absorbed power against emitted power:</p>
-      <p data-lang="zh">从"截获并吸收的功率"与"发射功率"的平衡出发：</p>
-      $$ \underbrace{(1 - \alpha) S \, \pi r^{2}}_{\text{absorbed}} = \underbrace{e \, \sigma \, 4 \pi r^{2} \, T^{4}}_{\text{emitted}}. $$
-      <p data-lang="en">Both sides carry a factor $\pi r^{2}$, so the planet's radius cancels — equilibrium temperature is independent of size:</p>
-      <p data-lang="zh">两边都含因子 $\pi r^{2}$，故行星半径相消——平衡温度与大小无关：</p>
-      $$ (1 - \alpha) S = 4 \, e \, \sigma \, T^{4}. $$
-      <p data-lang="en">Isolate $T^{4}$ and take the fourth root:</p>
-      <p data-lang="zh">解出 $T^{4}$ 再开四次方：</p>
-      $$ T^{4} = \frac{(1 - \alpha) S}{4 e \sigma} \quad \Longrightarrow \quad T = \left[ \frac{(1 - \alpha) S}{4 e \sigma} \right]^{1/4}. $$
-      <p data-lang="en">The lone factor of $4$ in the denominator is the disc-to-sphere area ratio. A common exam slip is to forget it, which overestimates $T$ by a factor of $4^{1/4} \approx 1.41$ — turning $255\ \mathrm{K}$ into a wrong $360\ \mathrm{K}$. Always keep the $4$.</p>
-      <p data-lang="zh">分母中孤立的因子 $4$ 即圆盘与球面的面积之比。常见考试失误是把它漏掉，这会把 $T$ 高估 $4^{1/4} \approx 1.41$ 倍——把 $255\ \mathrm{K}$ 算成错误的 $360\ \mathrm{K}$。务必保留这个 $4$。</p>
-    </div>
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 440 270" role="img" aria-label="Graph of power emitted per square metre against surface temperature from 200 to 310 kelvin. The upper curve is a black body, emissivity 1, following sigma T to the fourth. The lower curve has emissivity 0.61. A horizontal dashed line marks the absorbed 238 watts per square metre. It meets the black-body curve at 255 kelvin and the emissivity 0.61 curve at 288 kelvin.">
+    <line class="ax" x1="48.0" y1="232.0" x2="416.0" y2="232.0"/>
+    <polyline class="ax" points="408.5,235.6 416.0,232.0 408.5,228.4"/>
+    <line class="ax" x1="48.0" y1="232.0" x2="48.0" y2="26.0"/>
+    <polyline class="ax" points="51.6,33.5 48.0,26.0 44.4,33.5"/>
+    <text class="lbl" data-lang="en" x="232.0" y="264.0" text-anchor="middle">T / K</text><text class="lbl" data-lang="zh" x="232.0" y="264.0" text-anchor="middle">T / K</text>
+    <text class="lbl" data-lang="en" x="42.0" y="18.0" text-anchor="start">emitted power per m² / W m⁻²</text><text class="lbl" data-lang="zh" x="42.0" y="18.0" text-anchor="start">单位面积发射功率 / W m⁻²</text>
+    <line class="ax" x1="48.0" y1="228.5" x2="48.0" y2="235.5"/>
+    <text class="mut" data-lang="en" x="48.0" y="247.0" text-anchor="middle">200</text><text class="mut" data-lang="zh" x="48.0" y="247.0" text-anchor="middle">200</text>
+    <line class="ax" x1="114.9" y1="228.5" x2="114.9" y2="235.5"/>
+    <text class="mut" data-lang="en" x="114.9" y="247.0" text-anchor="middle">220</text><text class="mut" data-lang="zh" x="114.9" y="247.0" text-anchor="middle">220</text>
+    <line class="ax" x1="181.8" y1="228.5" x2="181.8" y2="235.5"/>
+    <text class="mut" data-lang="en" x="181.8" y="247.0" text-anchor="middle">240</text><text class="mut" data-lang="zh" x="181.8" y="247.0" text-anchor="middle">240</text>
+    <line class="ax" x1="230.4" y1="228.5" x2="230.4" y2="235.5"/>
+    <text class="mut" data-lang="en" x="230.4" y="247.0" text-anchor="middle">255</text><text class="mut" data-lang="zh" x="230.4" y="247.0" text-anchor="middle">255</text>
+    <line class="ax" x1="342.4" y1="228.5" x2="342.4" y2="235.5"/>
+    <text class="mut" data-lang="en" x="342.4" y="247.0" text-anchor="middle">288</text><text class="mut" data-lang="zh" x="342.4" y="247.0" text-anchor="middle">288</text>
+    <line class="ax" x1="382.6" y1="228.5" x2="382.6" y2="235.5"/>
+    <text class="mut" data-lang="en" x="382.6" y="247.0" text-anchor="middle">300</text><text class="mut" data-lang="zh" x="382.6" y="247.0" text-anchor="middle">300</text>
+    <line class="ax" x1="44.5" y1="232.0" x2="51.5" y2="232.0"/>
+    <line class="ax" x1="44.5" y1="194.6" x2="51.5" y2="194.6"/>
+    <text class="mut" data-lang="en" x="41.0" y="198.6" text-anchor="end">100</text><text class="mut" data-lang="zh" x="41.0" y="198.6" text-anchor="end">100</text>
+    <line class="ax" x1="44.5" y1="157.1" x2="51.5" y2="157.1"/>
+    <text class="mut" data-lang="en" x="41.0" y="161.1" text-anchor="end">200</text><text class="mut" data-lang="zh" x="41.0" y="161.1" text-anchor="end">200</text>
+    <line class="ax" x1="44.5" y1="119.6" x2="51.5" y2="119.6"/>
+    <text class="mut" data-lang="en" x="41.0" y="123.6" text-anchor="end">300</text><text class="mut" data-lang="zh" x="41.0" y="123.6" text-anchor="end">300</text>
+    <line class="ax" x1="44.5" y1="82.2" x2="51.5" y2="82.2"/>
+    <text class="mut" data-lang="en" x="41.0" y="86.2" text-anchor="end">400</text><text class="mut" data-lang="zh" x="41.0" y="86.2" text-anchor="end">400</text>
+    <line class="ax" x1="44.5" y1="44.7" x2="51.5" y2="44.7"/>
+    <text class="mut" data-lang="en" x="41.0" y="48.7" text-anchor="end">500</text><text class="mut" data-lang="zh" x="41.0" y="48.7" text-anchor="end">500</text>
+    <path class="c1" d="M 48.00,198.02 L 50.96,197.42 L 53.91,196.80 L 56.87,196.18 L 59.82,195.56 L 62.78,194.92 L 65.73,194.27 L 68.69,193.62 L 71.64,192.96 L 74.60,192.29 L 77.55,191.61 L 80.51,190.92 L 83.46,190.22 L 86.42,189.52 L 89.37,188.81 L 92.33,188.08 L 95.28,187.35 L 98.24,186.61 L 101.19,185.86 L 104.15,185.10 L 107.10,184.33 L 110.06,183.55 L 113.01,182.76 L 115.97,181.96 L 118.92,181.16 L 121.88,180.34 L 124.83,179.51 L 127.79,178.68 L 130.74,177.83 L 133.70,176.97 L 136.65,176.11 L 139.61,175.23 L 142.56,174.34 L 145.52,173.44 L 148.48,172.54 L 151.43,171.62 L 154.39,170.69 L 157.34,169.75 L 160.30,168.80 L 163.25,167.84 L 166.21,166.86 L 169.16,165.88 L 172.12,164.89 L 175.07,163.88 L 178.03,162.86 L 180.98,161.83 L 183.94,160.79 L 186.89,159.74 L 189.85,158.68 L 192.80,157.61 L 195.76,156.52 L 198.71,155.42 L 201.67,154.31 L 204.62,153.19 L 207.58,152.05 L 210.53,150.91 L 213.49,149.75 L 216.44,148.58 L 219.40,147.39 L 222.35,146.20 L 225.31,144.99 L 228.26,143.77 L 231.22,142.53 L 234.17,141.29 L 237.13,140.03 L 240.08,138.75 L 243.04,137.47 L 246.00,136.17 L 248.95,134.85 L 251.91,133.53 L 254.86,132.19 L 257.82,130.83 L 260.77,129.47 L 263.73,128.08 L 266.68,126.69 L 269.64,125.28 L 272.59,123.86 L 275.55,122.42 L 278.50,120.97 L 281.46,119.50 L 284.41,118.02 L 287.37,116.53 L 290.32,115.02 L 293.28,113.49 L 296.23,111.95 L 299.19,110.40 L 302.14,108.83 L 305.10,107.24 L 308.05,105.64 L 311.01,104.03 L 313.96,102.40 L 316.92,100.75 L 319.87,99.09 L 322.83,97.41 L 325.78,95.72 L 328.74,94.01 L 331.69,92.28 L 334.65,90.54 L 337.60,88.78 L 340.56,87.01 L 343.52,85.22 L 346.47,83.41 L 349.43,81.59 L 352.38,79.75 L 355.34,77.89 L 358.29,76.02 L 361.25,74.13 L 364.20,72.22 L 367.16,70.29 L 370.11,68.35 L 373.07,66.39 L 376.02,64.41 L 378.98,62.42 L 381.93,60.40 L 384.89,58.37 L 387.84,56.32 L 390.80,54.25 L 393.75,52.17 L 396.71,50.07 L 399.66,47.94 L 402.62,45.80"/>
+    <path class="c2" d="M 48.00,211.27 L 51.07,210.89 L 54.13,210.50 L 57.20,210.11 L 60.27,209.71 L 63.33,209.31 L 66.40,208.90 L 69.47,208.48 L 72.53,208.06 L 75.60,207.64 L 78.67,207.20 L 81.73,206.77 L 84.80,206.32 L 87.87,205.87 L 90.93,205.42 L 94.00,204.96 L 97.07,204.49 L 100.13,204.02 L 103.20,203.54 L 106.27,203.05 L 109.33,202.56 L 112.40,202.07 L 115.47,201.56 L 118.53,201.05 L 121.60,200.53 L 124.67,200.01 L 127.73,199.48 L 130.80,198.95 L 133.87,198.40 L 136.93,197.85 L 140.00,197.30 L 143.07,196.74 L 146.13,196.17 L 149.20,195.59 L 152.27,195.01 L 155.33,194.42 L 158.40,193.82 L 161.47,193.22 L 164.53,192.60 L 167.60,191.98 L 170.67,191.36 L 173.73,190.73 L 176.80,190.08 L 179.87,189.44 L 182.93,188.78 L 186.00,188.12 L 189.07,187.45 L 192.13,186.77 L 195.20,186.08 L 198.27,185.39 L 201.33,184.69 L 204.40,183.98 L 207.47,183.26 L 210.53,182.53 L 213.60,181.80 L 216.67,181.06 L 219.73,180.31 L 222.80,179.55 L 225.87,178.78 L 228.93,178.01 L 232.00,177.23 L 235.07,176.43 L 238.13,175.63 L 241.20,174.82 L 244.27,174.01 L 247.33,173.18 L 250.40,172.34 L 253.47,171.50 L 256.53,170.65 L 259.60,169.79 L 262.67,168.91 L 265.73,168.03 L 268.80,167.14 L 271.87,166.25 L 274.93,165.34 L 278.00,164.42 L 281.07,163.49 L 284.13,162.56 L 287.20,161.61 L 290.27,160.66 L 293.33,159.69 L 296.40,158.72 L 299.47,157.73 L 302.53,156.74 L 305.60,155.73 L 308.67,154.72 L 311.73,153.69 L 314.80,152.66 L 317.87,151.61 L 320.93,150.56 L 324.00,149.49 L 327.07,148.42 L 330.13,147.33 L 333.20,146.23 L 336.27,145.13 L 339.33,144.01 L 342.40,142.88 L 345.47,141.74 L 348.53,140.59 L 351.60,139.42 L 354.67,138.25 L 357.73,137.07 L 360.80,135.87 L 363.87,134.67 L 366.93,133.45 L 370.00,132.22 L 373.07,130.98 L 376.13,129.73 L 379.20,128.46 L 382.27,127.19 L 385.33,125.90 L 388.40,124.60 L 391.47,123.29 L 394.53,121.97 L 397.60,120.63 L 400.67,119.28 L 403.73,117.92 L 406.80,116.55 L 409.87,115.17 L 412.93,113.77 L 416.00,112.36"/>
+    <line class="c3 dash" x1="48.0" y1="142.9" x2="416.0" y2="142.9"/>
+    <line class="grid dash" x1="230.4" y1="232.0" x2="230.4" y2="142.9"/>
+    <line class="grid dash" x1="342.4" y1="232.0" x2="342.4" y2="142.9"/>
+    <circle class="dot" cx="230.4" cy="142.9" r="4.0"/>
+    <circle class="dot" cx="342.4" cy="142.9" r="4.0"/>
+    <text class="c3t" data-lang="en" x="61.4" y="137.6" text-anchor="start">absorbed 238</text><text class="c3t" data-lang="zh" x="61.4" y="137.6" text-anchor="start">吸收 238</text>
+    <text class="c1t" data-lang="en" x="255.4" y="56.0" text-anchor="end">black body, e = 1</text><text class="c1t" data-lang="zh" x="255.4" y="56.0" text-anchor="end">黑体，e = 1</text>
+    <text class="c2t" data-lang="en" x="402.6" y="97.2" text-anchor="end">e = 0.61</text><text class="c2t" data-lang="zh" x="402.6" y="97.2" text-anchor="end">e = 0.61</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 2. Power emitted per square metre against temperature, $e\sigma T^{4}$, for a black body ($e = 1$) and for $e = 0.61$. Equilibrium is where a curve meets the absorbed $238\ \mathrm{W\,m^{-2}}$ (dashed line). The black body balances at $255\ \mathrm{K}$; the curve with $e = 0.61$ balances at $288\ \mathrm{K}$, the observed mean surface temperature. Both temperatures are labelled on the axis.</span><span data-lang="zh">图 2. 单位面积发射功率 $e\sigma T^{4}$ 随温度变化的图像：黑体（$e = 1$）与 $e = 0.61$ 两条曲线。曲线与吸收的 $238\ \mathrm{W\,m^{-2}}$（虚线）的交点即平衡点。黑体在 $255\ \mathrm{K}$ 平衡；$e = 0.61$ 的曲线在 $288\ \mathrm{K}$ 平衡，即实测的平均地表温度。两个温度都标在横轴上。</span></figcaption>
+  </figure>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B2.4b: Equilibrium temperature of Mars</span><span data-lang="zh">例题 B2.4b：火星的平衡温度</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">Sunlight at Mars has intensity $589\ \mathrm{W\,m^{-2}}$ (Worked Example B2.1b). Take the albedo of Mars as $0.25$ and treat it as a black body. Calculate its equilibrium temperature.</span><span data-lang="zh">火星处阳光强度为 $589\ \mathrm{W\,m^{-2}}$（例题 B2.1b）。取火星反照率为 $0.25$，并把它视为黑体。计算它的平衡温度。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> Balance the absorbed power per square metre, $(1 - \alpha) S/4$, against the emitted power per square metre, $\sigma T^{4}$.</p>
+    <p data-lang="zh"><strong>识别。</strong>让每平方米吸收功率 $(1 - \alpha) S/4$ 与每平方米发射功率 $\sigma T^{4}$ 相平衡。</p>
+    <p data-lang="en"><strong>Set up.</strong> Absorbed per square metre: $(1 - 0.25)(589)/4 \approx 110\ \mathrm{W\,m^{-2}}$.</p>
+    <p data-lang="zh"><strong>列式。</strong>每平方米吸收：$(1 - 0.25)(589)/4 \approx 110\ \mathrm{W\,m^{-2}}$。</p>
+    <p data-lang="en"><strong>Execute.</strong></p>
+    <p data-lang="zh"><strong>计算。</strong></p>
+    $$ T = \left( \frac{110.4}{5.67 \times 10^{-8}} \right)^{1/4} = (1.95 \times 10^{9})^{1/4} \approx 210\ \mathrm{K}. $$
+    <p data-lang="en"><strong>Evaluate.</strong> Mars is much colder than Earth's $255\ \mathrm{K}$ model value, mainly because the intensity there is lower. Since $T \propto S^{1/4}$, the drop in $S$ to about $0.43$ of Earth's value lowers $T$ only by a factor of about $0.81$.</p>
+    <p data-lang="zh"><strong>评估。</strong>火星比地球的模型值 $255\ \mathrm{K}$ 冷得多，主要因为那里的强度较低。由于 $T \propto S^{1/4}$，$S$ 降到地球值的约 $0.43$，只使 $T$ 降为约 $0.81$ 倍。</p>
+  </div>
   </details>
 
   <div class="quiz" data-answer="2">
@@ -813,6 +1266,30 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
+  <h3><span data-lang="en">Why the balance is reached and kept</span><span data-lang="zh">平衡为何会达到并保持</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the energy-balance condition</span><span data-lang="zh">第一性原理：能量平衡条件</span></div>
+    <p data-lang="en"><strong>Principle.</strong> Conservation of energy: the net power into the planet equals the rate at which its stored thermal energy changes.</p>
+    <p data-lang="zh"><strong>原理。</strong>能量守恒：输入行星的净功率等于其储存的内能的变化率。</p>
+    $$ P_{\text{net}} = P_{\text{in}} - P_{\text{out}}. $$
+    <p data-lang="en">If $P_{\text{net}} &gt; 0$, the planet gains energy and warms. If $P_{\text{net}} &lt; 0$, it loses energy and cools. Only when $P_{\text{net}} = 0$ does the temperature stay constant: that is the equilibrium condition $P_{\text{in}} = P_{\text{out}}$.</p>
+    <p data-lang="zh">若 $P_{\text{net}} &gt; 0$，行星获得能量而升温；若 $P_{\text{net}} &lt; 0$，它失去能量而降温。只有当 $P_{\text{net}} = 0$ 时温度才保持不变：这就是平衡条件 $P_{\text{in}} = P_{\text{out}}$。</p>
+    <p data-lang="en">The balance is stable because $P_{\text{out}}$ grows with $T^{4}$. Take the model of Figure 1, which absorbs $238\ \mathrm{W\,m^{-2}}$. At $250\ \mathrm{K}$ it emits $\sigma T^{4} \approx 221\ \mathrm{W\,m^{-2}}$, less than it absorbs, so it warms. At $260\ \mathrm{K}$ it emits about $259\ \mathrm{W\,m^{-2}}$, more than it absorbs, so it cools.</p>
+    <p data-lang="zh">这一平衡是稳定的，因为 $P_{\text{out}}$ 随 $T^{4}$ 增大。以图 1 的模型为例，它吸收 $238\ \mathrm{W\,m^{-2}}$。在 $250\ \mathrm{K}$ 时它发射 $\sigma T^{4} \approx 221\ \mathrm{W\,m^{-2}}$，少于吸收，所以升温；在 $260\ \mathrm{K}$ 时它发射约 $259\ \mathrm{W\,m^{-2}}$，多于吸收，所以降温。</p>
+    <p data-lang="en">Either way the temperature moves toward $255\ \mathrm{K}$, where the two powers match.</p>
+    <p data-lang="zh">无论哪种情况，温度都会趋向两功率相等的 $255\ \mathrm{K}$。</p>
+  </div>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Change</span><span data-lang="zh">变化</span></th><th><span data-lang="en">Side of the balance it acts on</span><span data-lang="zh">作用于平衡的哪一边</span></th><th><span data-lang="en">Effect on equilibrium temperature</span><span data-lang="zh">对平衡温度的影响</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Larger solar constant $S$</span><span data-lang="zh">太阳常数 $S$ 增大</span></td><td><span data-lang="en">Absorbed power rises</span><span data-lang="zh">吸收功率增大</span></td><td><span data-lang="en">Rises, $T \propto S^{1/4}$</span><span data-lang="zh">升高，$T \propto S^{1/4}$</span></td></tr>
+      <tr><td><span data-lang="en">Larger albedo $\alpha$</span><span data-lang="zh">反照率 $\alpha$ 增大</span></td><td><span data-lang="en">Absorbed power falls</span><span data-lang="zh">吸收功率减小</span></td><td><span data-lang="en">Falls, $T \propto (1 - \alpha)^{1/4}$</span><span data-lang="zh">降低，$T \propto (1 - \alpha)^{1/4}$</span></td></tr>
+      <tr><td><span data-lang="en">Larger emissivity $e$</span><span data-lang="zh">发射率 $e$ 增大</span></td><td><span data-lang="en">Emitted power at a given temperature rises</span><span data-lang="zh">给定温度下的发射功率增大</span></td><td><span data-lang="en">Falls, $T \propto e^{-1/4}$</span><span data-lang="zh">降低，$T \propto e^{-1/4}$</span></td></tr>
+      <tr><td><span data-lang="en">Larger planet radius $r$</span><span data-lang="zh">行星半径 $r$ 增大</span></td><td><span data-lang="en">Both sides rise in the same ratio</span><span data-lang="zh">两边按同一比例增大</span></td><td><span data-lang="en">No change</span><span data-lang="zh">不变</span></td></tr>
+    </tbody>
+  </table></div>
+
   <div class="quiz" data-answer="0">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Using $T = [(1-\alpha)S/(4e\sigma)]^{1/4}$, increasing a planet's albedo $\alpha$ (all else fixed) makes the equilibrium temperature:</span><span data-lang="zh">用 $T = [(1-\alpha)S/(4e\sigma)]^{1/4}$，在其他量不变时增大行星反照率 $\alpha$，平衡温度将：</span></div><div class="quiz-number">B2.4 · Q2</div></div>
     <div class="quiz-options">
@@ -825,6 +1302,36 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <div class="quiz-explain wrong-exp"><span data-lang="en">Higher albedo means more sunlight reflected and less absorbed. With less absorbed power, the planet balances at a lower temperature.</span><span data-lang="zh">反照率越高，反射越多、吸收越少。吸收功率减少，行星在更低温度处平衡。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
+
+  <div class="sg-examtip">
+    <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
+    <p data-lang="en">Write the balance in words first ("power absorbed = power emitted"), then substitute: $(1 - \alpha) S \pi r^{2}$ on one side and $e \sigma 4 \pi r^{2} T^{4}$ on the other. Keep the factor $4$, divide before taking the fourth root, and give $T$ in kelvin.</p>
+    <p data-lang="zh">先用文字写出平衡关系（"吸收功率 = 发射功率"），再代入：一边是 $(1 - \alpha) S \pi r^{2}$，另一边是 $e \sigma 4 \pi r^{2} T^{4}$。保留因子 $4$，先相除再开四次方，$T$ 用开尔文表示。</p>
+  </div>
+
+  <div class="sg-check">
+    <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">A planet receives $S = 900\ \mathrm{W\,m^{-2}}$ and has albedo $0.20$. Treating it as a black body, calculate its equilibrium temperature.</span><span data-lang="zh">某行星接收 $S = 900\ \mathrm{W\,m^{-2}}$，反照率为 $0.20$。把它视为黑体，计算其平衡温度。</span></summary>
+      <div class="sg-a"><p data-lang="en">Absorbed per square metre: $(0.80)(900)/4 = 180\ \mathrm{W\,m^{-2}}$. Then $T = (180 / 5.67 \times 10^{-8})^{1/4} = (3.17 \times 10^{9})^{1/4} \approx 237\ \mathrm{K}$.</p><p data-lang="zh">每平方米吸收：$(0.80)(900)/4 = 180\ \mathrm{W\,m^{-2}}$。于是 $T = (180 / 5.67 \times 10^{-8})^{1/4} = (3.17 \times 10^{9})^{1/4} \approx 237\ \mathrm{K}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A black-body planet absorbs $238\ \mathrm{W\,m^{-2}}$ but its surface is momentarily at $250\ \mathrm{K}$. Explain what happens to its temperature.</span><span data-lang="zh">某黑体行星吸收 $238\ \mathrm{W\,m^{-2}}$，但其表面某一时刻的温度为 $250\ \mathrm{K}$。解释其温度将如何变化。</span></summary>
+      <div class="sg-a"><p data-lang="en">At $250\ \mathrm{K}$ it emits $\sigma T^{4} \approx 221\ \mathrm{W\,m^{-2}}$, less than the $238\ \mathrm{W\,m^{-2}}$ it absorbs. The net power is positive, so it warms. As $T$ rises the emitted power rises with $T^{4}$, and the warming stops at about $255\ \mathrm{K}$, where the two are equal.</p><p data-lang="zh">在 $250\ \mathrm{K}$ 时它发射 $\sigma T^{4} \approx 221\ \mathrm{W\,m^{-2}}$，少于吸收的 $238\ \mathrm{W\,m^{-2}}$。净功率为正，所以升温。随着 $T$ 升高，发射功率按 $T^{4}$ 增大，升温在两者相等的约 $255\ \mathrm{K}$ 处停止。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">The solar constant rises by $1.0\%$ with $\alpha$ and $e$ unchanged. Estimate the change in a $288\ \mathrm{K}$ equilibrium temperature.</span><span data-lang="zh">太阳常数增大 $1.0\%$，$\alpha$ 与 $e$ 不变。估计 $288\ \mathrm{K}$ 的平衡温度的变化。</span></summary>
+      <div class="sg-a"><p data-lang="en">$T \propto S^{1/4}$, so $T_{2} = 288 \times 1.010^{1/4} \approx 288 \times 1.0025 \approx 288.7\ \mathrm{K}$: a rise of about $0.7\ \mathrm{K}$.</p><p data-lang="zh">$T \propto S^{1/4}$，故 $T_{2} = 288 \times 1.010^{1/4} \approx 288 \times 1.0025 \approx 288.7\ \mathrm{K}$：约升高 $0.7\ \mathrm{K}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A grey planet at equilibrium has $e = 0.61$ and $T = 288\ \mathrm{K}$. Its emissivity rises to $0.64$ with $S$ and $\alpha$ unchanged. Deduce its new equilibrium temperature.</span><span data-lang="zh">某灰体行星平衡时 $e = 0.61$、$T = 288\ \mathrm{K}$。其发射率升到 $0.64$，$S$ 与 $\alpha$ 不变。推断它新的平衡温度。</span></summary>
+      <div class="sg-a"><p data-lang="en">$T \propto e^{-1/4}$, so $T_{2} = 288 \times (0.61/0.64)^{1/4} \approx 288 \times 0.988 \approx 285\ \mathrm{K}$. A better emitter balances at a lower temperature.</p><p data-lang="zh">$T \propto e^{-1/4}$，故 $T_{2} = 288 \times (0.61/0.64)^{1/4} \approx 288 \times 0.988 \approx 285\ \mathrm{K}$。辐射能力更强的行星在更低的温度处达到平衡。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why the equilibrium temperature of a planet does not depend on its radius.</span><span data-lang="zh">解释为什么行星的平衡温度与其半径无关。</span></summary>
+      <div class="sg-a"><p data-lang="en">The absorbed power is proportional to $\pi r^{2}$ and the emitted power to $4 \pi r^{2}$. Both scale with $r^{2}$, so $r$ cancels from the balance and only $S$, $\alpha$ and $e$ remain.</p><p data-lang="zh">吸收功率正比于 $\pi r^{2}$，发射功率正比于 $4 \pi r^{2}$。两者都随 $r^{2}$ 变化，所以 $r$ 从平衡式中相消，只剩下 $S$、$\alpha$ 和 $e$。</p></div>
+    </details>
+  </div>
 </section>
 
 <hr class="sep">
@@ -833,23 +1340,81 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <div class="section-label"><span data-lang="en">Topic B2.5 · Greenhouse Gases & IR Absorption</span><span data-lang="zh">Topic B2.5 · 温室气体与红外吸收</span></div>
   <h2><span data-lang="en">Greenhouse Gases and Molecular Resonance</span><span data-lang="zh">温室气体与分子共振</span> <span class="ib-ref">B.2 SL+HL</span></h2>
 
-  <div class="cram-cheat" data-lang="en">
-    <strong>The four IB greenhouse gases.</strong> Carbon dioxide $\mathrm{CO_2}$, methane $\mathrm{CH_4}$, water vapour $\mathrm{H_2O}$, and nitrous oxide $\mathrm{N_2O}$. (Water vapour is the most abundant; $\mathrm{CO_2}$ is the key human-controlled one.)
-    <strong>Why they trap heat.</strong> The Sun's radiation peaks in the <em>visible</em>; these gases are largely transparent to it, so sunlight reaches the surface. The warm surface re-radiates in the <em>infrared</em> (IR). Greenhouse gases <em>absorb</em> this outgoing IR and re-emit it in all directions, sending part of it back down — the trapping.
-    <strong>Molecular resonance.</strong> A molecule absorbs an IR photon strongly when the photon's frequency matches a natural <em>vibrational</em> frequency of the molecule (resonance):
-    $$ E_{\text{photon}} = h f = \Delta E_{\text{vib}}. $$
-    Only molecules with vibrational modes that change the dipole moment (i.e. $\mathrm{CO_2}$, $\mathrm{H_2O}$, $\mathrm{CH_4}$, $\mathrm{N_2O}$, which bend/stretch asymmetrically) absorb IR. Symmetric diatomics $\mathrm{N_2}$ and $\mathrm{O_2}$ do not, so they are not greenhouse gases.
-  </div>
-  <div class="cram-cheat" data-lang="zh">
-    <strong>IB 四种温室气体。</strong>二氧化碳 $\mathrm{CO_2}$、甲烷 $\mathrm{CH_4}$、水蒸气 $\mathrm{H_2O}$、一氧化二氮 $\mathrm{N_2O}$。（水蒸气含量最高；$\mathrm{CO_2}$ 是人类可控的关键一种。）
-    <strong>为何捕获热量。</strong>太阳辐射峰值在<em>可见光</em>；这些气体对其大致透明，故阳光抵达地表。温暖的地表以<em>红外（IR）</em>再辐射。温室气体<em>吸收</em>这些外逸红外并向各方向再辐射，把一部分送回地面——即捕获。
-    <strong>分子共振。</strong>当光子频率与分子某个固有<em>振动</em>频率匹配（共振）时，分子强烈吸收红外光子：
-    $$ E_{\text{photon}} = h f = \Delta E_{\text{vib}}. $$
-    只有振动模式会改变偶极矩的分子（即 $\mathrm{CO_2}$、$\mathrm{H_2O}$、$\mathrm{CH_4}$、$\mathrm{N_2O}$，会不对称地弯曲/伸缩）才吸收红外。对称双原子分子 $\mathrm{N_2}$ 与 $\mathrm{O_2}$ 不吸收，故不是温室气体。
+  <div class="sg-objectives">
+    <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
+    <ul data-lang="en">
+      <li>State the main greenhouse gases: methane, water vapour, carbon dioxide and nitrous oxide.</li>
+      <li>Outline natural and human sources of each of these gases.</li>
+      <li>Explain why sunlight passes through the atmosphere while the infrared emitted by the surface is absorbed, using the peak wavelengths of the two spectra.</li>
+      <li>Explain infrared absorption in terms of molecular energy levels (resonance with a vibrational mode), and calculate the energy of a resonant photon.</li>
+      <li>Explain how re-emission in all directions returns part of the absorbed energy to the surface.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li>说出（<code>state</code>）主要温室气体：甲烷、水蒸气、二氧化碳与一氧化二氮。</li>
+      <li>概述（<code>outline</code>）每种气体的自然来源与人为来源。</li>
+      <li>用两种光谱的峰值波长解释（<code>explain</code>）为什么阳光能穿过大气，而地表发出的红外会被吸收。</li>
+      <li>用分子能级（与某个振动模式共振）解释（<code>explain</code>）红外吸收，并计算（<code>calculate</code>）共振光子的能量。</li>
+      <li>解释（<code>explain</code>）向所有方向的再辐射如何把一部分吸收的能量送回地表。</li>
+    </ul>
   </div>
 
+  <div class="cram-cheat" data-lang="en">
+    <strong>The four main greenhouse gases.</strong> Carbon dioxide $\mathrm{CO_2}$, methane $\mathrm{CH_4}$, water vapour $\mathrm{H_2O}$, and nitrous oxide $\mathrm{N_2O}$. (Water vapour is the most abundant; $\mathrm{CO_2}$ is the main one released by human activity.)
+    <strong>Why they trap energy.</strong> The Sun's radiation peaks in the <em>visible</em>; these gases are largely transparent to it, so sunlight reaches the surface. The warm surface radiates in the <em>infrared</em> (IR). Greenhouse gases <em>absorb</em> this outgoing IR and re-emit it in all directions, sending part of it back down.
+    <strong>Molecular resonance.</strong> A molecule absorbs an IR photon strongly when the photon's frequency matches a natural <em>vibrational</em> frequency of the molecule (resonance), so the photon energy equals the gap between two molecular energy levels:
+    $$ E_{\text{photon}} = h f = \Delta E_{\text{vib}}. $$
+    Only molecules with vibrational modes that change the dipole moment absorb IR ($\mathrm{CO_2}$, $\mathrm{H_2O}$, $\mathrm{CH_4}$, $\mathrm{N_2O}$, which bend or stretch asymmetrically). Symmetric diatomics $\mathrm{N_2}$ and $\mathrm{O_2}$ do not, so they are not greenhouse gases.
+  </div>
+  <div class="cram-cheat" data-lang="zh">
+    <strong>四种主要温室气体。</strong>二氧化碳 $\mathrm{CO_2}$、甲烷 $\mathrm{CH_4}$、水蒸气 $\mathrm{H_2O}$、一氧化二氮 $\mathrm{N_2O}$。（水蒸气含量最高；$\mathrm{CO_2}$ 是人类活动排放的主要温室气体。）
+    <strong>为何捕获能量。</strong>太阳辐射峰值在<em>可见光</em>；这些气体对其大致透明，故阳光抵达地表。温暖的地表以<em>红外（IR）</em>辐射。温室气体<em>吸收</em>这些外逸红外并向各方向再辐射，把一部分送回地面。
+    <strong>分子共振。</strong>当光子频率与分子某个固有<em>振动</em>频率匹配（共振）时，分子强烈吸收红外光子，此时光子能量等于两个分子能级之差：
+    $$ E_{\text{photon}} = h f = \Delta E_{\text{vib}}. $$
+    只有振动模式会改变偶极矩的分子才吸收红外（$\mathrm{CO_2}$、$\mathrm{H_2O}$、$\mathrm{CH_4}$、$\mathrm{N_2O}$，会不对称地弯曲或伸缩）。对称双原子分子 $\mathrm{N_2}$ 与 $\mathrm{O_2}$ 不吸收，故不是温室气体。
+  </div>
+
+  <h3><span data-lang="en">The main greenhouse gases and their sources</span><span data-lang="zh">主要温室气体及其来源</span></h3>
+  <p data-lang="en">A greenhouse gas is a gas in the atmosphere that absorbs infrared radiation. Each of the four main ones has natural sources, and human activity adds to most of them.</p>
+  <p data-lang="zh">温室气体（<code>greenhouse gas</code>）是大气中能吸收红外辐射的气体。四种主要温室气体都有自然来源，人类活动又增加了其中大多数。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Gas</span><span data-lang="zh">气体</span></th><th><span data-lang="en">Natural sources</span><span data-lang="zh">自然来源</span></th><th><span data-lang="en">Human sources</span><span data-lang="zh">人为来源</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Carbon dioxide</span><span data-lang="zh">二氧化碳</span> $\mathrm{CO_2}$</td><td><span data-lang="en">Respiration, decay of dead organisms, volcanoes, wildfires, release from the oceans</span><span data-lang="zh">呼吸作用、生物遗体的分解、火山、野火、海洋释放</span></td><td><span data-lang="en">Burning fossil fuels, deforestation, cement production</span><span data-lang="zh">燃烧化石燃料、毁林、水泥生产</span></td></tr>
+      <tr><td><span data-lang="en">Methane</span><span data-lang="zh">甲烷</span> $\mathrm{CH_4}$</td><td><span data-lang="en">Wetlands, termites, natural gas seeping from rocks</span><span data-lang="zh">湿地、白蚁、从岩层中渗出的天然气</span></td><td><span data-lang="en">Cattle and other livestock, rice paddies, landfill sites, leaks from coal, oil and gas extraction</span><span data-lang="zh">牛等牲畜、稻田、垃圾填埋场、煤炭与油气开采中的泄漏</span></td></tr>
+      <tr><td><span data-lang="en">Water vapour</span><span data-lang="zh">水蒸气</span> $\mathrm{H_2O}$</td><td><span data-lang="en">Evaporation from oceans and lakes, transpiration from plants</span><span data-lang="zh">海洋与湖泊的蒸发、植物的蒸腾</span></td><td><span data-lang="en">Little directly (irrigation, combustion). Its amount is set mainly by temperature: warmer air holds more</span><span data-lang="zh">直接排放很少（灌溉、燃烧）。其含量主要由温度决定：空气越暖，容纳的水汽越多</span></td></tr>
+      <tr><td><span data-lang="en">Nitrous oxide</span><span data-lang="zh">一氧化二氮</span> $\mathrm{N_2O}$</td><td><span data-lang="en">Bacteria in soils and oceans</span><span data-lang="zh">土壤和海洋中的细菌</span></td><td><span data-lang="en">Nitrogen fertilisers in farming, some industrial processes, burning fuels</span><span data-lang="zh">农业中的氮肥、某些工业过程、燃料燃烧</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3><span data-lang="en">Sunlight in, infrared out</span><span data-lang="zh">阳光进来，红外出去</span></h3>
+  <p data-lang="en">The Sun and the Earth emit at very different wavelengths, because their temperatures are very different. Wien's displacement law, $\lambda_{\max} T = 2.9 \times 10^{-3}\ \mathrm{m\,K}$ (Unit B1), puts the two peaks in different parts of the spectrum.</p>
+  <p data-lang="zh">太阳和地球辐射的波长差别很大，因为它们的温度差别很大。维恩位移定律 $\lambda_{\max} T = 2.9 \times 10^{-3}\ \mathrm{m\,K}$（单元 B1）把两个峰值放在光谱的不同区域。</p>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B2.5a: Peak wavelengths of the Sun and the Earth</span><span data-lang="zh">例题 B2.5a：太阳与地球的峰值波长</span></summary>
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Worked Example B2.5 (resonant photon energy)</span><span data-lang="zh">B2.5 例题（共振光子能量）</span></div>
+    <p><span data-lang="en">The Sun's surface is at about $5800\ \mathrm{K}$ and Earth's surface at about $288\ \mathrm{K}$. Find the peak wavelength of each spectrum and explain why greenhouse gases absorb one but not the other.</span><span data-lang="zh">太阳表面约为 $5800\ \mathrm{K}$，地球表面约为 $288\ \mathrm{K}$。求两种光谱的峰值波长，并解释为什么温室气体吸收其中一种而不吸收另一种。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> Use Wien's displacement law, $\lambda_{\max} = 2.9 \times 10^{-3} / T$.</p>
+    <p data-lang="zh"><strong>识别。</strong>用维恩位移定律 $\lambda_{\max} = 2.9 \times 10^{-3} / T$。</p>
+    <p data-lang="en"><strong>Execute.</strong></p>
+    <p data-lang="zh"><strong>计算。</strong></p>
+    $$ \lambda_{\max,\mathrm{Sun}} = \frac{2.9 \times 10^{-3}}{5800} = 5.0 \times 10^{-7}\ \mathrm{m}, \qquad \lambda_{\max,\mathrm{Earth}} = \frac{2.9 \times 10^{-3}}{288} \approx 1.0 \times 10^{-5}\ \mathrm{m}. $$
+    <p data-lang="en"><strong>Interpret.</strong> The Sun peaks at $500\ \mathrm{nm}$, in the visible. The Earth peaks near $10\ \mathrm{\mu m}$, in the infrared, about $20$ times longer.</p>
+    <p data-lang="zh"><strong>解释。</strong>太阳的峰值在 $500\ \mathrm{nm}$，属于可见光。地球的峰值约在 $10\ \mathrm{\mu m}$，属于红外，长约 $20$ 倍。</p>
+    <p data-lang="en"><strong>Evaluate.</strong> Greenhouse gases have no strong absorption for visible light, so most sunlight reaches the surface. Their vibrational energy gaps match infrared photons, so they absorb much of the radiation the surface emits.</p>
+    <p data-lang="zh"><strong>评估。</strong>温室气体对可见光没有强吸收，所以大部分阳光能到达地表。它们的振动能级差与红外光子相匹配，所以会吸收地表辐射中的很大一部分。</p>
+  </div>
+  </details>
+
+  <h3><span data-lang="en">Molecular energy levels and resonance</span><span data-lang="zh">分子能级与共振</span></h3>
+  <p data-lang="en">The atoms in a molecule are joined by bonds that behave a little like springs, so the molecule can vibrate. Its vibrational energy can only take certain values: the molecule has discrete vibrational energy levels.</p>
+  <p data-lang="zh">分子中的原子由化学键相连，化学键的行为有点像弹簧，所以分子可以振动。它的振动能量只能取某些特定值：分子具有分立的振动能级。</p>
+  <p data-lang="en">A photon is absorbed when its energy $hf$ exactly matches the gap between two levels. Equivalently, its frequency matches a natural frequency of vibration of the molecule. This is resonance: the oscillating electric field of the radiation drives the vibration at its natural frequency.</p>
+  <p data-lang="zh">当光子能量 $hf$ 恰好等于两个能级之差时，光子被吸收。等价地说，光子频率与分子振动的某个固有频率相匹配。这就是共振（<code>resonance</code>）：辐射的振荡电场以固有频率驱动分子振动。</p>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B2.5b: Resonant photon energy</span><span data-lang="zh">例题 B2.5b：共振光子的能量</span></summary>
+  <div class="formula-box">
     <p><span data-lang="en">A vibrational mode of a $\mathrm{CO_2}$ molecule absorbs infrared at wavelength $\lambda = 15\ \mathrm{\mu m}$. Find the photon frequency and energy, and explain what "resonance" means here. Take $c = 3.0 \times 10^{8}\ \mathrm{m\,s^{-1}}$, $h = 6.63 \times 10^{-34}\ \mathrm{J\,s}$.</span><span data-lang="zh">$\mathrm{CO_2}$ 分子的某振动模式在波长 $\lambda = 15\ \mathrm{\mu m}$ 处吸收红外。求光子频率与能量，并解释此处"共振"的含义。取 $c = 3.0 \times 10^{8}\ \mathrm{m\,s^{-1}}$、$h = 6.63 \times 10^{-34}\ \mathrm{J\,s}$。</span></p>
   </div>
   <div class="worked-solution">
@@ -859,42 +1424,31 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <p data-lang="zh"><strong>频率。</strong>$f = c / \lambda = (3.0 \times 10^{8}) / (15 \times 10^{-6}) = 2.0 \times 10^{13}\ \mathrm{Hz}$。</p>
     <p data-lang="en"><strong>Energy.</strong> $E = h f = (6.63 \times 10^{-34})(2.0 \times 10^{13}) \approx 1.3 \times 10^{-20}\ \mathrm{J}$ (about $0.083\ \mathrm{eV}$).</p>
     <p data-lang="zh"><strong>能量。</strong>$E = h f = (6.63 \times 10^{-34})(2.0 \times 10^{13}) \approx 1.3 \times 10^{-20}\ \mathrm{J}$（约 $0.083\ \mathrm{eV}$）。</p>
-    <p data-lang="en"><strong>Resonance.</strong> Absorption is strong because $h f$ exactly matches the energy gap $\Delta E_{\text{vib}}$ between vibrational states of the $\mathrm{CO_2}$ molecule. Photons of nearby but mismatched frequencies pass through; only resonant photons are efficiently absorbed.</p>
-    <p data-lang="zh"><strong>共振。</strong>吸收之所以强，是因为 $h f$ 恰好匹配 $\mathrm{CO_2}$ 分子振动态之间的能隙 $\Delta E_{\text{vib}}$。频率邻近但不匹配的光子会穿过；只有共振光子被高效吸收。</p>
-    <p data-lang="en"><strong>Evaluate.</strong> Earth's thermal emission peaks near $10\ \mathrm{\mu m}$, squarely in the IR band where $\mathrm{CO_2}$ and $\mathrm{H_2O}$ absorb — which is exactly why these gases intercept so much of the outgoing radiation.</p>
-    <p data-lang="zh"><strong>评估。</strong>地球热辐射峰值约在 $10\ \mathrm{\mu m}$，正落在 $\mathrm{CO_2}$ 与 $\mathrm{H_2O}$ 吸收的红外波段——这正是这些气体能拦截大量外逸辐射的原因。</p>
+    <p data-lang="en"><strong>Resonance.</strong> Absorption is strong because $h f$ matches the energy gap $\Delta E_{\text{vib}}$ between vibrational states of the $\mathrm{CO_2}$ molecule. Photons of mismatched frequencies pass through; only resonant photons are efficiently absorbed.</p>
+    <p data-lang="zh"><strong>共振。</strong>吸收之所以强，是因为 $h f$ 与 $\mathrm{CO_2}$ 分子振动态之间的能隙 $\Delta E_{\text{vib}}$ 相匹配。频率不匹配的光子会穿过；只有共振光子被高效吸收。</p>
+    <p data-lang="en"><strong>Evaluate.</strong> Earth's thermal emission peaks near $10\ \mathrm{\mu m}$ (Worked Example B2.5a), in the infrared region where $\mathrm{CO_2}$ and $\mathrm{H_2O}$ absorb. That is why these gases intercept so much of the outgoing radiation.</p>
+    <p data-lang="zh"><strong>评估。</strong>地球热辐射峰值约在 $10\ \mathrm{\mu m}$（例题 B2.5a），落在 $\mathrm{CO_2}$ 与 $\mathrm{H_2O}$ 吸收的红外区域。这就是这些气体能拦截大量外逸辐射的原因。</p>
   </div>
-
-  <details>
-    <summary><span data-lang="en">Going deeper: vibrational modes and the dipole rule</span><span data-lang="zh">深入：振动模式与偶极规则</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">A molecule can absorb an IR photon only if the vibration it excites changes the molecule's electric dipole moment, because an oscillating dipole is what couples to the oscillating electric field of the light. Compare:</p>
-      <p data-lang="zh">分子只有当被激发的振动会改变其电偶极矩时，才能吸收红外光子，因为正是振荡的偶极子与光的振荡电场耦合。比较：</p>
-      <ul style="margin: 6px 0 0 22px;">
-        <li data-lang="en">$\mathrm{N_2}$, $\mathrm{O_2}$: symmetric diatomics. Their single stretch keeps zero dipole at all times — IR-inactive, not greenhouse gases.</li>
-        <li data-lang="zh">$\mathrm{N_2}$、$\mathrm{O_2}$：对称双原子分子。它们唯一的伸缩始终保持零偶极——红外非活性，不是温室气体。</li>
-        <li data-lang="en">$\mathrm{CO_2}$: linear and symmetric, yet its bending mode and asymmetric stretch <em>do</em> create a transient dipole — IR-active at those modes.</li>
-        <li data-lang="zh">$\mathrm{CO_2}$：线形且对称，但其弯曲模式与不对称伸缩<em>确实</em>产生瞬时偶极——在这些模式上红外活性。</li>
-        <li data-lang="en">$\mathrm{H_2O}$, $\mathrm{CH_4}$, $\mathrm{N_2O}$: bent or low-symmetry; multiple IR-active modes, strong absorbers.</li>
-        <li data-lang="zh">$\mathrm{H_2O}$、$\mathrm{CH_4}$、$\mathrm{N_2O}$：弯曲或低对称；多个红外活性模式，强吸收体。</li>
-      </ul>
-      <p data-lang="en">Molecule for molecule, $\mathrm{CH_4}$ and $\mathrm{N_2O}$ are far stronger absorbers than $\mathrm{CO_2}$, but their atmospheric concentrations are much lower, so $\mathrm{CO_2}$ still dominates the human-caused forcing.</p>
-      <p data-lang="zh">就单个分子而言，$\mathrm{CH_4}$ 与 $\mathrm{N_2O}$ 是远强于 $\mathrm{CO_2}$ 的吸收体，但它们的大气浓度低得多，故 $\mathrm{CO_2}$ 仍主导人为强迫。</p>
-    </div>
   </details>
 
   <div class="quiz" data-answer="3">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Which gas is <em>not</em> one of the four greenhouse gases named in the IB syllabus?</span><span data-lang="zh">下列哪种气体<em>不属于</em> IB 大纲所列四种温室气体？</span></div><div class="quiz-number">B2.5 · Q1</div></div>
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Which gas is <em>not</em> one of the four main greenhouse gases?</span><span data-lang="zh">下列哪种气体<em>不属于</em>四种主要温室气体？</span></div><div class="quiz-number">B2.5 · Q1</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$\mathrm{CO_2}$</div>
       <div class="quiz-opt" data-idx="1">$\mathrm{CH_4}$</div>
       <div class="quiz-opt" data-idx="2">$\mathrm{N_2O}$</div>
       <div class="quiz-opt" data-idx="3">$\mathrm{O_2}$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">The IB four are $\mathrm{CO_2}$, $\mathrm{CH_4}$, $\mathrm{H_2O}$, $\mathrm{N_2O}$. Oxygen $\mathrm{O_2}$ is a symmetric diatomic with no IR-active mode, so it is not a greenhouse gas.</span><span data-lang="zh">IB 四种为 $\mathrm{CO_2}$、$\mathrm{CH_4}$、$\mathrm{H_2O}$、$\mathrm{N_2O}$。氧气 $\mathrm{O_2}$ 是对称双原子、无红外活性模式，故不是温室气体。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">Symmetric diatomics ($\mathrm{O_2}$, $\mathrm{N_2}$) have no IR-active vibration and are not greenhouse gases. The named four are $\mathrm{CO_2}$, $\mathrm{CH_4}$, $\mathrm{H_2O}$, $\mathrm{N_2O}$.</span><span data-lang="zh">对称双原子（$\mathrm{O_2}$、$\mathrm{N_2}$）无红外活性振动，不是温室气体。所列四种为 $\mathrm{CO_2}$、$\mathrm{CH_4}$、$\mathrm{H_2O}$、$\mathrm{N_2O}$。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">The four main greenhouse gases are $\mathrm{CO_2}$, $\mathrm{CH_4}$, $\mathrm{H_2O}$, $\mathrm{N_2O}$. Oxygen $\mathrm{O_2}$ is a symmetric diatomic with no IR-active mode, so it is not a greenhouse gas.</span><span data-lang="zh">四种主要温室气体为 $\mathrm{CO_2}$、$\mathrm{CH_4}$、$\mathrm{H_2O}$、$\mathrm{N_2O}$。氧气 $\mathrm{O_2}$ 是对称双原子、无红外活性模式，故不是温室气体。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Symmetric diatomics ($\mathrm{O_2}$, $\mathrm{N_2}$) have no IR-active vibration and are not greenhouse gases. The main four are $\mathrm{CO_2}$, $\mathrm{CH_4}$, $\mathrm{H_2O}$, $\mathrm{N_2O}$.</span><span data-lang="zh">对称双原子（$\mathrm{O_2}$、$\mathrm{N_2}$）无红外活性振动，不是温室气体。主要的四种为 $\mathrm{CO_2}$、$\mathrm{CH_4}$、$\mathrm{H_2O}$、$\mathrm{N_2O}$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
+
+  <h3><span data-lang="en">Re-emission in all directions</span><span data-lang="zh">向所有方向再辐射</span></h3>
+  <p data-lang="en">An excited molecule soon loses its extra energy, either by emitting an infrared photon or by colliding with other molecules and warming the air. The emitted photon can travel in any direction, so the re-emission is spread over all directions.</p>
+  <p data-lang="zh">受激分子很快失去多余的能量：要么发射一个红外光子，要么与其他分子碰撞而使空气升温。发射出的光子可以朝任何方向传播，所以再辐射分布在所有方向上。</p>
+  <p data-lang="en">Part of this infrared goes back down and is absorbed by the surface. The surface therefore receives energy from the atmosphere as well as from the Sun, and settles at a higher temperature than it would with no atmosphere. This is the greenhouse effect.</p>
+  <p data-lang="zh">这些红外辐射中有一部分向下返回并被地表吸收。于是地表除了从太阳、还从大气获得能量，并在比无大气时更高的温度处稳定下来。这就是温室效应（<code>greenhouse effect</code>）。</p>
 
   <div class="quiz" data-answer="1">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Greenhouse gases warm the surface mainly because they:</span><span data-lang="zh">温室气体使地表变暖，主要是因为它们：</span></div><div class="quiz-number">B2.5 · Q2</div></div>
@@ -904,9 +1458,59 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <div class="quiz-opt" data-idx="2"><span data-lang="en">Increase the Sun's luminosity</span><span data-lang="zh">增大太阳的光度</span></div>
       <div class="quiz-opt" data-idx="3"><span data-lang="en">Lower the planet's albedo for visible light</span><span data-lang="zh">降低行星对可见光的反照率</span></div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">They are transparent to incoming visible light but resonantly absorb the surface's outgoing IR, then re-radiate in all directions — sending part back down and warming the surface.</span><span data-lang="zh">它们对入射可见光透明，却共振吸收地表外逸的红外，再向各方向辐射——把一部分送回地面，使地表升温。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">They are transparent to incoming visible light but resonantly absorb the surface's outgoing IR, then re-radiate in all directions, sending part back down and warming the surface.</span><span data-lang="zh">它们对入射可见光透明，却共振吸收地表外逸的红外，再向各方向辐射，把一部分送回地面，使地表升温。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">The mechanism is IR absorption and re-emission of <em>outgoing</em> radiation, not reflection of incoming sunlight nor any change to the Sun.</span><span data-lang="zh">机理是对<em>外逸</em>辐射的红外吸收与再辐射，不是反射入射阳光，也与太阳无关。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
+  </div>
+
+  <details>
+    <summary><span data-lang="en">Going deeper: vibrational modes and the dipole rule</span><span data-lang="zh">深入：振动模式与偶极规则</span></summary>
+    <div class="detail-body">
+      <p data-lang="en">A molecule can absorb an IR photon only if the vibration it excites changes the molecule's electric dipole moment, because an oscillating dipole is what couples to the oscillating electric field of the light. Compare:</p>
+      <p data-lang="zh">分子只有当被激发的振动会改变其电偶极矩时，才能吸收红外光子，因为正是振荡的偶极子与光的振荡电场耦合。比较：</p>
+      <ul class="sg-list">
+        <li data-lang="en">$\mathrm{N_2}$, $\mathrm{O_2}$: symmetric diatomics. Their single stretch keeps zero dipole at all times, so they are IR-inactive and not greenhouse gases.</li>
+        <li data-lang="zh">$\mathrm{N_2}$、$\mathrm{O_2}$：对称双原子分子。它们唯一的伸缩振动始终保持零偶极，所以红外非活性，不是温室气体。</li>
+        <li data-lang="en">$\mathrm{CO_2}$: linear and symmetric, yet its bending mode and asymmetric stretch <em>do</em> create a changing dipole, so it is IR-active at those modes.</li>
+        <li data-lang="zh">$\mathrm{CO_2}$：线形且对称，但其弯曲模式与不对称伸缩<em>确实</em>产生变化的偶极，所以在这些模式上红外活性。</li>
+        <li data-lang="en">$\mathrm{H_2O}$ (bent) and $\mathrm{N_2O}$ (linear but unsymmetrical): several of their vibrations change the dipole, so they have IR-active modes.</li>
+        <li data-lang="zh">$\mathrm{H_2O}$（弯曲形）与 $\mathrm{N_2O}$（线形但不对称）：它们的多种振动会改变偶极，所以具有红外活性模式。</li>
+        <li data-lang="en">$\mathrm{CH_4}$: tetrahedral and highly symmetric, yet its asymmetric stretch and bend <em>do</em> change the dipole, so it is IR-active at those modes.</li>
+        <li data-lang="zh">$\mathrm{CH_4}$：正四面体形、高度对称，但其不对称伸缩与弯曲<em>确实</em>改变偶极，所以在这些模式上红外活性。</li>
+      </ul>
+      <p data-lang="en">Molecule for molecule, $\mathrm{CH_4}$ and $\mathrm{N_2O}$ absorb more strongly than $\mathrm{CO_2}$, but their concentrations in the atmosphere are much lower.</p>
+      <p data-lang="zh">就单个分子而言，$\mathrm{CH_4}$ 与 $\mathrm{N_2O}$ 的吸收比 $\mathrm{CO_2}$ 更强，但它们在大气中的浓度低得多。</p>
+    </div>
+  </details>
+
+  <div class="sg-examtip">
+    <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
+    <p data-lang="en">For "explain the greenhouse effect", give the whole chain in order: short-wavelength sunlight passes through the atmosphere; the surface absorbs it and emits infrared; greenhouse gases absorb the infrared by resonance with a molecular vibration; they re-emit it in all directions; part returns to the surface, which warms. Missing any link leaves the explanation incomplete.</p>
+    <p data-lang="zh">回答"解释温室效应"时，按顺序写出整条链：短波阳光穿过大气；地表吸收后发出红外；温室气体通过与分子振动共振吸收红外；再向所有方向辐射；一部分回到地表，使地表升温。缺少任何一环，解释都不完整。</p>
+  </div>
+
+  <div class="sg-check">
+    <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">For methane and for nitrous oxide, state one natural source and one human source.</span><span data-lang="zh">分别写出甲烷和一氧化二氮的一个自然来源和一个人为来源。</span></summary>
+      <div class="sg-a"><p data-lang="en">Methane: natural, wetlands (or termites); human, livestock such as cattle (or rice paddies, landfill sites, leaks from gas extraction). Nitrous oxide: natural, bacteria in soils and oceans; human, nitrogen fertilisers in farming.</p><p data-lang="zh">甲烷：自然来源为湿地（或白蚁）；人为来源为牛等牲畜（或稻田、垃圾填埋场、天然气开采中的泄漏）。一氧化二氮：自然来源为土壤和海洋中的细菌；人为来源为农业中的氮肥。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State one natural and one human source of carbon dioxide. Then explain why human activity changes the amount of water vapour in the air mainly through temperature rather than by direct emission.</span><span data-lang="zh">写出二氧化碳的一个自然来源和一个人为来源。再解释为什么人类活动主要通过温度、而不是直接排放来改变空气中水蒸气的含量。</span></summary>
+      <div class="sg-a"><p data-lang="en">Carbon dioxide: natural, respiration (or decay, volcanoes, release from the oceans); human, burning fossil fuels (or deforestation, cement production). Water vapour: evaporation from the oceans supplies far more than humans emit directly, and the amount the air can hold rises with temperature. So human activity changes it mainly by warming the planet through other greenhouse gases.</p><p data-lang="zh">二氧化碳：自然来源为呼吸作用（或分解、火山、海洋释放）；人为来源为燃烧化石燃料（或毁林、水泥生产）。水蒸气：海洋蒸发提供的水汽远多于人类的直接排放，而空气能容纳的水汽随温度升高而增加。所以人类活动主要是通过其他温室气体使地球升温来改变它的含量。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Water vapour absorbs infrared strongly at a wavelength of $6.3\ \mathrm{\mu m}$. Calculate the energy of a photon at this wavelength. Take $c = 3.0 \times 10^{8}\ \mathrm{m\,s^{-1}}$ and $h = 6.63 \times 10^{-34}\ \mathrm{J\,s}$.</span><span data-lang="zh">水蒸气在波长 $6.3\ \mathrm{\mu m}$ 处强烈吸收红外。计算该波长光子的能量。取 $c = 3.0 \times 10^{8}\ \mathrm{m\,s^{-1}}$、$h = 6.63 \times 10^{-34}\ \mathrm{J\,s}$。</span></summary>
+      <div class="sg-a"><p data-lang="en">$f = c/\lambda = 3.0 \times 10^{8} / 6.3 \times 10^{-6} \approx 4.8 \times 10^{13}\ \mathrm{Hz}$, so $E = hf \approx 3.2 \times 10^{-20}\ \mathrm{J}$. This matches a gap between vibrational energy levels of the water molecule.</p><p data-lang="zh">$f = c/\lambda = 3.0 \times 10^{8} / 6.3 \times 10^{-6} \approx 4.8 \times 10^{13}\ \mathrm{Hz}$，故 $E = hf \approx 3.2 \times 10^{-20}\ \mathrm{J}$。它与水分子振动能级之间的一个能隙相匹配。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why the atmosphere is largely transparent to sunlight but absorbs much of the radiation emitted by Earth's surface.</span><span data-lang="zh">解释为什么大气对阳光大致透明，却会吸收地表发出的大部分辐射。</span></summary>
+      <div class="sg-a"><p data-lang="en">The hot Sun emits mainly visible light (peak near $500\ \mathrm{nm}$), whose photons do not match the vibrational energy gaps of greenhouse molecules. The cool surface emits infrared (peak near $10\ \mathrm{\mu m}$), whose photon energies do match those gaps, so it is absorbed by resonance.</p><p data-lang="zh">炽热的太阳主要发出可见光（峰值约 $500\ \mathrm{nm}$），其光子与温室气体分子的振动能隙不匹配。较冷的地表发出红外（峰值约 $10\ \mathrm{\mu m}$），其光子能量与这些能隙相匹配，所以通过共振被吸收。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A greenhouse gas absorbs infrared from the surface. Explain why re-emission in all directions warms the surface.</span><span data-lang="zh">某温室气体吸收来自地表的红外。解释为什么向所有方向的再辐射会使地表升温。</span></summary>
+      <div class="sg-a"><p data-lang="en">The molecules re-emit in all directions, so part of the infrared heads back down instead of escaping to space. The surface absorbs this extra power as well as sunlight, so it must reach a higher temperature before it emits as much as it absorbs.</p><p data-lang="zh">分子向所有方向再辐射，所以一部分红外向下返回，而不是逃逸到太空。地表除了阳光，还吸收这部分额外功率，所以它必须达到更高的温度，才能发射出与吸收相等的功率。</p></div>
+    </details>
   </div>
 </section>
 
@@ -916,46 +1520,78 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <div class="section-label"><span data-lang="en">Topic B2.6 · Enhanced Greenhouse Effect</span><span data-lang="zh">Topic B2.6 · 增强温室效应</span></div>
   <h2><span data-lang="en">The Enhanced Greenhouse Effect</span><span data-lang="zh">增强温室效应</span> <span class="ib-ref">B.2 SL+HL</span></h2>
 
+  <div class="sg-objectives">
+    <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
+    <ul data-lang="en">
+      <li>Distinguish the natural greenhouse effect from the enhanced greenhouse effect.</li>
+      <li>Identify human activities, including burning fossil fuels, that increase greenhouse gas concentrations.</li>
+      <li>Explain, using the energy-balance model, why an increase in greenhouse gas concentration leads to a higher equilibrium temperature.</li>
+      <li>Calculate the new equilibrium temperature when the effective emissivity or the absorbed power changes.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li>区分（<code>distinguish</code>）自然温室效应与增强温室效应。</li>
+      <li>指出（<code>identify</code>）会提高温室气体浓度的人类活动，包括燃烧化石燃料。</li>
+      <li>用能量平衡模型解释（<code>explain</code>）温室气体浓度增加为何导致更高的平衡温度。</li>
+      <li>当有效发射率或吸收功率改变时，计算（<code>calculate</code>）新的平衡温度。</li>
+    </ul>
+  </div>
+
   <div class="cram-cheat" data-lang="en">
-    <strong>Natural vs enhanced.</strong> The <em>natural</em> greenhouse effect is the $\approx 33\ \mathrm{K}$ of warming that makes Earth habitable ($255\ \mathrm{K} \to 288\ \mathrm{K}$). The <em>enhanced</em> greenhouse effect is the <em>additional</em> warming caused by human activity raising greenhouse-gas concentrations (chiefly $\mathrm{CO_2}$ from burning fossil fuels, plus $\mathrm{CH_4}$ and $\mathrm{N_2O}$).
-    <strong>Energy-balance picture.</strong> More greenhouse gas means more outgoing IR is absorbed and re-emitted downward — equivalently, the planet's effective emissivity $e$ to space falls. With $e$ lowered, $T = [(1-\alpha)S/(4e\sigma)]^{1/4}$ rises until balance is restored at a higher surface temperature.
+    <strong>Natural vs enhanced.</strong> The <em>natural</em> greenhouse effect is the roughly $33\ \mathrm{K}$ of warming that makes Earth habitable ($255\ \mathrm{K} \to 288\ \mathrm{K}$). The <em>enhanced</em> greenhouse effect is the <em>additional</em> warming caused by human activity raising greenhouse gas concentrations (chiefly $\mathrm{CO_2}$ from burning fossil fuels, plus $\mathrm{CH_4}$ and $\mathrm{N_2O}$).
+    <strong>Energy-balance picture.</strong> More greenhouse gas means more outgoing IR is absorbed and re-emitted downward; equivalently, the planet's effective emissivity $e$ to space falls. With $e$ lowered, $T = [(1-\alpha)S/(4e\sigma)]^{1/4}$ rises until balance is restored at a higher surface temperature.
     <strong>The imbalance.</strong> During the transition, $P_{\text{out}} < P_{\text{in}}$: the planet absorbs more than it radiates, so it warms until $P_{\text{out}}$ climbs back to equal $P_{\text{in}}$ at the new, higher $T$.
-    <strong>Consequences.</strong> Rising mean surface temperatures; melting ice (and ice–albedo feedback); thermal expansion of oceans and sea-level rise; shifts in climate and weather patterns.
+    <strong>Consequences.</strong> Rising mean surface temperatures; melting ice (and the ice-albedo feedback); thermal expansion of the oceans and sea-level rise; shifts in climate and weather patterns.
   </div>
   <div class="cram-cheat" data-lang="zh">
     <strong>自然与增强。</strong><em>自然</em>温室效应是约 $33\ \mathrm{K}$ 的升温，使地球宜居（$255\ \mathrm{K} \to 288\ \mathrm{K}$）。<em>增强</em>温室效应是人类活动提高温室气体浓度（主要是燃烧化石燃料产生的 $\mathrm{CO_2}$，加上 $\mathrm{CH_4}$ 与 $\mathrm{N_2O}$）所致的<em>额外</em>升温。
-    <strong>能量平衡图景。</strong>温室气体越多，越多外逸红外被吸收并向下再辐射——等价地，行星向太空的有效发射率 $e$ 下降。$e$ 降低后，$T = [(1-\alpha)S/(4e\sigma)]^{1/4}$ 升高，直到在更高的地表温度处重新平衡。
+    <strong>能量平衡图景。</strong>温室气体越多，越多外逸红外被吸收并向下再辐射；等价地说，行星向太空的有效发射率 $e$ 下降。$e$ 降低后，$T = [(1-\alpha)S/(4e\sigma)]^{1/4}$ 升高，直到在更高的地表温度处重新平衡。
     <strong>失衡过程。</strong>在过渡期 $P_{\text{out}} < P_{\text{in}}$：行星吸收多于辐射，于是升温，直到 $P_{\text{out}}$ 回升、在新的更高 $T$ 处与 $P_{\text{in}}$ 相等。
-    <strong>后果。</strong>平均地表温度上升；冰融化（及冰-反照率反馈）；海洋热膨胀与海平面上升；气候与天气格局改变。
+    <strong>后果。</strong>平均地表温度上升；冰融化（及冰-反照率反馈）；海水热膨胀与海平面上升；气候与天气格局改变。
   </div>
 
+  <h3><span data-lang="en">How human activity augments the greenhouse effect</span><span data-lang="zh">人类活动如何增强温室效应</span></h3>
+  <p data-lang="en">The enhanced greenhouse effect is the extra warming that results when human activity raises the concentration of greenhouse gases above their natural levels. The main activities are:</p>
+  <p data-lang="zh">增强温室效应（<code>enhanced greenhouse effect</code>）是人类活动使温室气体浓度高于自然水平而造成的额外升温。主要的人类活动有：</p>
+  <ul class="sg-list" data-lang="en">
+    <li><strong>Burning fossil fuels</strong> (coal, oil and natural gas) for electricity, transport and industry, which releases carbon dioxide and some nitrous oxide.</li>
+    <li><strong>Deforestation</strong>, which releases stored carbon and removes trees that would take carbon dioxide out of the air.</li>
+    <li><strong>Agriculture</strong>: livestock and rice paddies release methane; nitrogen fertilisers release nitrous oxide.</li>
+    <li><strong>Landfill and fossil-fuel extraction</strong>, which release methane.</li>
+  </ul>
+  <ul class="sg-list" data-lang="zh">
+    <li><strong>燃烧化石燃料</strong>（煤、石油、天然气）用于发电、交通和工业，释放二氧化碳和一些一氧化二氮。</li>
+    <li><strong>毁林</strong>，释放储存的碳，并去掉本可从空气中吸收二氧化碳的树木。</li>
+    <li><strong>农业</strong>：牲畜和稻田释放甲烷；氮肥释放一氧化二氮。</li>
+    <li><strong>垃圾填埋与化石燃料开采</strong>，释放甲烷。</li>
+  </ul>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: from Fourier to Arrhenius</span><span data-lang="zh">历史：从傅里叶到阿伦尼乌斯</span></div>
+    <p data-lang="en">In 1824 the French mathematician Joseph Fourier argued that the atmosphere keeps Earth warmer than it would otherwise be, by letting sunlight in more easily than it lets the "dark heat" from the ground out. He is often credited as the first to describe what is now called the greenhouse effect.</p>
+    <p data-lang="zh">1824 年，法国数学家约瑟夫·傅里叶（<code>Joseph Fourier</code>）提出：大气让阳光进入比让地面的"暗热"出去更容易，因而使地球比没有大气时更暖。他常被认为是最早描述今天所说的温室效应的人。</p>
+    <p data-lang="en">From 1859, the Irish physicist John Tyndall measured in the laboratory how much radiant heat different gases absorb. He found that water vapour and carbon dioxide absorb strongly, while oxygen and nitrogen absorb almost none.</p>
+    <p data-lang="zh">从 1859 年起，爱尔兰物理学家约翰·丁达尔（<code>John Tyndall</code>）在实验室中测量了不同气体对辐射热的吸收。他发现水蒸气和二氧化碳吸收很强，而氧气和氮气几乎不吸收。</p>
+    <p data-lang="en">In 1896 the Swedish chemist Svante Arrhenius made one of the first calculations of how much Earth's surface temperature would change if the amount of carbon dioxide in the air changed.</p>
+    <p data-lang="zh">1896 年，瑞典化学家斯万特·阿伦尼乌斯（<code>Svante Arrhenius</code>）做出了这方面最早的计算之一：估算空气中二氧化碳含量变化时，地表温度会改变多少。</p>
+    <p><a href="https://en.wikipedia.org/wiki/History_of_climate_change_science" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: History of climate change science</span><span data-lang="zh">维基百科：History of climate change science（气候变化科学史）</span></a></p>
+  </div>
+
+  <h3><span data-lang="en">The energy-balance model of the enhanced effect</span><span data-lang="zh">增强效应的能量平衡模型</span></h3>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B2.6a: Warming from a lowered emissivity</span><span data-lang="zh">例题 B2.6a：发射率降低导致的升温</span></summary>
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Worked Example B2.6 (warming from a lowered emissivity)</span><span data-lang="zh">B2.6 例题（发射率降低导致的升温）</span></div>
-    <p><span data-lang="en">Model Earth as a grey body. With emissivity $e_{1} = 0.62$ the equilibrium temperature is $288\ \mathrm{K}$. A rise in greenhouse-gas concentration lowers the effective emissivity to $e_{2} = 0.60$. Estimate the new equilibrium temperature (hold $\alpha$ and $S$ fixed).</span><span data-lang="zh">把地球建模为灰体。发射率 $e_{1} = 0.62$ 时平衡温度为 $288\ \mathrm{K}$。温室气体浓度上升使有效发射率降到 $e_{2} = 0.60$。估计新的平衡温度（$\alpha$ 与 $S$ 保持不变）。</span></p>
+    <p><span data-lang="en">Model Earth as a grey body. With emissivity $e_{1} = 0.61$ the equilibrium temperature is $288\ \mathrm{K}$. A rise in greenhouse gas concentration lowers the effective emissivity to $e_{2} = 0.59$. Estimate the new equilibrium temperature (hold $\alpha$ and $S$ fixed).</span><span data-lang="zh">把地球建模为灰体。发射率 $e_{1} = 0.61$ 时平衡温度为 $288\ \mathrm{K}$。温室气体浓度上升使有效发射率降到 $e_{2} = 0.59$。估计新的平衡温度（$\alpha$ 与 $S$ 保持不变）。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Identify.</strong> Since $T \propto e^{-1/4}$ when $\alpha$ and $S$ are fixed, take a ratio rather than recomputing from scratch.</p>
     <p data-lang="zh"><strong>识别。</strong>当 $\alpha$ 与 $S$ 固定时 $T \propto e^{-1/4}$，故取比值而非从头重算。</p>
     <p data-lang="en"><strong>Set up the ratio.</strong></p>
     <p data-lang="zh"><strong>列出比值。</strong></p>
-    $$ \frac{T_{2}}{T_{1}} = \left( \frac{e_{1}}{e_{2}} \right)^{1/4} = \left( \frac{0.62}{0.60} \right)^{1/4}. $$
-    <p data-lang="en"><strong>Execute.</strong> $0.62 / 0.60 = 1.0333$, and $1.0333^{1/4} \approx 1.0082$. So $T_{2} = 288 \times 1.0082 \approx 290.4\ \mathrm{K}$.</p>
-    <p data-lang="zh"><strong>计算。</strong>$0.62 / 0.60 = 1.0333$，$1.0333^{1/4} \approx 1.0082$。故 $T_{2} = 288 \times 1.0082 \approx 290.4\ \mathrm{K}$。</p>
-    <p data-lang="en"><strong>Evaluate.</strong> A small drop in emissivity ($0.62 \to 0.60$) raises the equilibrium temperature by about $2.4\ \mathrm{K}$ — illustrating how a modest change in atmospheric composition produces a measurable, persistent warming. During the adjustment $P_{\text{out}} < P_{\text{in}}$ until the surface reaches the new $T_{2}$.</p>
-    <p data-lang="zh"><strong>评估。</strong>发射率小幅下降（$0.62 \to 0.60$）使平衡温度升高约 $2.4\ \mathrm{K}$——说明大气成分的适度变化即可产生可测、持续的升温。调整期间 $P_{\text{out}} < P_{\text{in}}$，直到地表达到新的 $T_{2}$。</p>
+    $$ \frac{T_{2}}{T_{1}} = \left( \frac{e_{1}}{e_{2}} \right)^{1/4} = \left( \frac{0.61}{0.59} \right)^{1/4}. $$
+    <p data-lang="en"><strong>Execute.</strong> $0.61 / 0.59 = 1.0339$, and $1.0339^{1/4} \approx 1.0084$. So $T_{2} = 288 \times 1.0084 \approx 290.4\ \mathrm{K}$.</p>
+    <p data-lang="zh"><strong>计算。</strong>$0.61 / 0.59 = 1.0339$，$1.0339^{1/4} \approx 1.0084$。故 $T_{2} = 288 \times 1.0084 \approx 290.4\ \mathrm{K}$。</p>
+    <p data-lang="en"><strong>Evaluate.</strong> A small drop in emissivity ($0.61 \to 0.59$) raises the equilibrium temperature by about $2.4\ \mathrm{K}$ in this model. A modest change in atmospheric composition can therefore produce a lasting warming. During the adjustment $P_{\text{out}} < P_{\text{in}}$ until the surface reaches the new $T_{2}$.</p>
+    <p data-lang="zh"><strong>评估。</strong>在这个模型中，发射率小幅下降（$0.61 \to 0.59$）使平衡温度升高约 $2.4\ \mathrm{K}$。因此大气成分的适度变化就能造成持续的升温。调整期间 $P_{\text{out}} < P_{\text{in}}$，直到地表达到新的 $T_{2}$。</p>
   </div>
-
-  <details>
-    <summary><span data-lang="en">Going deeper: how the energy balance shifts and re-settles</span><span data-lang="zh">深入：能量平衡如何移动并重新稳定</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Before the change, the planet sits in balance: $(1-\alpha)S\pi r^{2} = e_{1}\sigma 4\pi r^{2}T_{1}^{4}$. Now add greenhouse gas, lowering the effective emissivity to $e_{2} < e_{1}$ while $T$ is momentarily still $T_{1}$. The instantaneous outgoing power drops to</p>
-      <p data-lang="zh">变化前行星处于平衡：$(1-\alpha)S\pi r^{2} = e_{1}\sigma 4\pi r^{2}T_{1}^{4}$。现在加入温室气体，把有效发射率降到 $e_{2} < e_{1}$，而 $T$ 瞬间仍为 $T_{1}$。此刻外逸功率降为</p>
-      $$ P_{\text{out}} = e_{2}\,\sigma\,4\pi r^{2}\,T_{1}^{4} \;<\; P_{\text{in}}. $$
-      <p data-lang="en">There is now an energy imbalance $P_{\text{in}} - P_{\text{out}} > 0$. The surplus is absorbed, the surface warms, and because $P_{\text{out}} \propto T^{4}$, the outgoing power climbs steeply as $T$ rises. Warming continues until $P_{\text{out}}$ once again equals $P_{\text{in}}$, at the new equilibrium $T_{2} = T_{1}(e_{1}/e_{2})^{1/4} > T_{1}$.</p>
-      <p data-lang="zh">此时存在能量失衡 $P_{\text{in}} - P_{\text{out}} > 0$。盈余被吸收，地表升温，又因 $P_{\text{out}} \propto T^{4}$，随 $T$ 上升外逸功率陡增。升温持续到 $P_{\text{out}}$ 再次等于 $P_{\text{in}}$，即新平衡 $T_{2} = T_{1}(e_{1}/e_{2})^{1/4} > T_{1}$。</p>
-      <p data-lang="en">This is the essential physics of the enhanced greenhouse effect: a forced reduction in the planet's emissivity to space, met by a compensating rise in temperature. Feedbacks (ice–albedo, water-vapour amplification) can make the real shift larger than this single-step estimate.</p>
-      <p data-lang="zh">这就是增强温室效应的核心物理：行星向太空发射率被强迫降低，靠温度的补偿性升高来抵消。反馈机制（冰-反照率、水汽放大）可能使真实变化大于这一单步估计。</p>
-    </div>
   </details>
 
   <div class="quiz" data-answer="2">
@@ -963,16 +1599,33 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0"><span data-lang="en">The natural warming that keeps Earth habitable</span><span data-lang="zh">使地球宜居的自然升温</span></div>
       <div class="quiz-opt" data-idx="1"><span data-lang="en">A hole forming in the ozone layer</span><span data-lang="zh">臭氧层出现空洞</span></div>
-      <div class="quiz-opt" data-idx="2"><span data-lang="en">Extra warming from human-raised greenhouse-gas concentrations</span><span data-lang="zh">人为提高温室气体浓度所致的额外升温</span></div>
+      <div class="quiz-opt" data-idx="2"><span data-lang="en">Extra warming from human-raised greenhouse gas concentrations</span><span data-lang="zh">人为提高温室气体浓度所致的额外升温</span></div>
       <div class="quiz-opt" data-idx="3"><span data-lang="en">An increase in the solar constant $S$</span><span data-lang="zh">太阳常数 $S$ 的增大</span></div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">The enhanced effect is the additional warming beyond the natural baseline, caused by human activity (mainly $\mathrm{CO_2}$) raising greenhouse-gas concentrations.</span><span data-lang="zh">增强效应是在自然基线之上的额外升温，由人类活动（主要是 $\mathrm{CO_2}$）提高温室气体浓度所致。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">The enhanced effect is the additional warming beyond the natural baseline, caused by human activity (mainly $\mathrm{CO_2}$) raising greenhouse gas concentrations.</span><span data-lang="zh">增强效应是在自然基线之上的额外升温，由人类活动（主要是 $\mathrm{CO_2}$）提高温室气体浓度所致。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">"Enhanced" refers specifically to the human-caused increment above the natural greenhouse effect, not ozone depletion or any change in the Sun.</span><span data-lang="zh">"增强"特指在自然温室效应之上、由人类造成的增量，与臭氧损耗或太阳变化无关。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B2.6b: The energy imbalance and the new balance</span><span data-lang="zh">例题 B2.6b：能量失衡与新的平衡</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">In the grey-body model, Earth absorbs and emits $238\ \mathrm{W\,m^{-2}}$ at $288\ \mathrm{K}$. Extra greenhouse gas reduces the power emitted at $288\ \mathrm{K}$ to $234\ \mathrm{W\,m^{-2}}$, while the absorbed power stays at $238\ \mathrm{W\,m^{-2}}$. Earth's surface area is $5.10 \times 10^{14}\ \mathrm{m^{2}}$. (a) Find the total power imbalance. (b) Estimate the new equilibrium temperature.</span><span data-lang="zh">在灰体模型中，地球在 $288\ \mathrm{K}$ 时吸收并发射 $238\ \mathrm{W\,m^{-2}}$。额外的温室气体使 $288\ \mathrm{K}$ 时的发射功率降到 $234\ \mathrm{W\,m^{-2}}$，而吸收功率仍为 $238\ \mathrm{W\,m^{-2}}$。地球表面积为 $5.10 \times 10^{14}\ \mathrm{m^{2}}$。(a) 求总功率失衡。(b) 估计新的平衡温度。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> The imbalance is absorbed minus emitted power. At the new balance the emitted power must return to $238\ \mathrm{W\,m^{-2}}$, and the emitted power grows as $T^{4}$.</p>
+    <p data-lang="zh"><strong>识别。</strong>失衡等于吸收功率减去发射功率。在新的平衡下，发射功率必须回到 $238\ \mathrm{W\,m^{-2}}$，而发射功率随 $T^{4}$ 增大。</p>
+    <p data-lang="en"><strong>(a) Execute.</strong> Per square metre, $238 - 234 = 4\ \mathrm{W\,m^{-2}}$. Over the whole surface, $4 \times 5.10 \times 10^{14} \approx 2.0 \times 10^{15}\ \mathrm{W}$ more is absorbed than emitted, so the planet warms.</p>
+    <p data-lang="zh"><strong>(a) 计算。</strong>每平方米 $238 - 234 = 4\ \mathrm{W\,m^{-2}}$。对整个表面，吸收比发射多 $4 \times 5.10 \times 10^{14} \approx 2.0 \times 10^{15}\ \mathrm{W}$，所以行星升温。</p>
+    <p data-lang="en"><strong>(b) Execute.</strong> The emitted power at a fixed emissivity scales as $T^{4}$, so</p>
+    <p data-lang="zh"><strong>(b) 计算。</strong>发射率不变时，发射功率按 $T^{4}$ 变化，所以</p>
+    $$ T_{2} = 288 \left( \frac{238}{234} \right)^{1/4} \approx 288 \times 1.0042 \approx 289.2\ \mathrm{K}. $$
+    <p data-lang="en"><strong>Evaluate.</strong> A $4\ \mathrm{W\,m^{-2}}$ imbalance, under $2\%$ of the absorbed power, needs only about $1.2\ \mathrm{K}$ of warming to be removed, because $P_{\text{out}}$ rises steeply with $T$.</p>
+    <p data-lang="zh"><strong>评估。</strong>$4\ \mathrm{W\,m^{-2}}$ 的失衡还不到吸收功率的 $2\%$，只需升温约 $1.2\ \mathrm{K}$ 即可消除，因为 $P_{\text{out}}$ 随 $T$ 陡增。</p>
+  </div>
+  </details>
+
   <div class="quiz" data-answer="0">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Immediately after greenhouse-gas concentration rises (before the planet re-warms), the energy balance is:</span><span data-lang="zh">温室气体浓度上升后立刻（行星尚未重新升温前），能量平衡为：</span></div><div class="quiz-number">B2.6 · Q2</div></div>
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Immediately after greenhouse gas concentration rises (before the planet re-warms), the energy balance is:</span><span data-lang="zh">温室气体浓度上升后立刻（行星尚未重新升温前），能量平衡为：</span></div><div class="quiz-number">B2.6 · Q2</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0"><span data-lang="en">$P_{\text{out}} < P_{\text{in}}$, so the planet warms</span><span data-lang="zh">$P_{\text{out}} < P_{\text{in}}$，故行星升温</span></div>
       <div class="quiz-opt" data-idx="1"><span data-lang="en">$P_{\text{out}} > P_{\text{in}}$, so the planet cools</span><span data-lang="zh">$P_{\text{out}} > P_{\text{in}}$，故行星降温</span></div>
@@ -983,6 +1636,50 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <div class="quiz-explain wrong-exp"><span data-lang="en">Lowered emissivity reduces $P_{\text{out}}$ while $P_{\text{in}}$ is unchanged, giving $P_{\text{out}} < P_{\text{in}}$ and net warming. The Sun does not change.</span><span data-lang="zh">发射率降低使 $P_{\text{out}}$ 减小而 $P_{\text{in}}$ 不变，得 $P_{\text{out}} < P_{\text{in}}$、净升温。太阳并未改变。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
+
+  <details>
+    <summary><span data-lang="en">Going deeper: how the energy balance shifts and re-settles</span><span data-lang="zh">深入：能量平衡如何移动并重新稳定</span></summary>
+    <div class="detail-body">
+      <p data-lang="en">Before the change, the planet sits in balance: $(1-\alpha)S\pi r^{2} = e_{1}\sigma 4\pi r^{2}T_{1}^{4}$. Now add greenhouse gas, lowering the effective emissivity to $e_{2} < e_{1}$ while $T$ is momentarily still $T_{1}$. The instantaneous outgoing power drops to</p>
+      <p data-lang="zh">变化前行星处于平衡：$(1-\alpha)S\pi r^{2} = e_{1}\sigma 4\pi r^{2}T_{1}^{4}$。现在加入温室气体，把有效发射率降到 $e_{2} < e_{1}$，而 $T$ 瞬间仍为 $T_{1}$。此刻外逸功率降为</p>
+      $$ P_{\text{out}} = e_{2}\,\sigma\,4\pi r^{2}\,T_{1}^{4} \;<\; P_{\text{in}}. $$
+      <p data-lang="en">There is now an energy imbalance $P_{\text{in}} - P_{\text{out}} > 0$. The surplus is absorbed and the surface warms. Because $P_{\text{out}} \propto T^{4}$, the outgoing power climbs steeply as $T$ rises.</p>
+      <p data-lang="zh">此时存在能量失衡 $P_{\text{in}} - P_{\text{out}} > 0$。盈余被吸收，地表升温。由于 $P_{\text{out}} \propto T^{4}$，随 $T$ 上升外逸功率陡增。</p>
+      <p data-lang="en">Warming continues until $P_{\text{out}}$ once again equals $P_{\text{in}}$, at the new equilibrium $T_{2} = T_{1}(e_{1}/e_{2})^{1/4} > T_{1}$.</p>
+      <p data-lang="zh">升温持续到 $P_{\text{out}}$ 再次等于 $P_{\text{in}}$，即新平衡 $T_{2} = T_{1}(e_{1}/e_{2})^{1/4} > T_{1}$。</p>
+      <p data-lang="en">This is the essential physics of the enhanced greenhouse effect: a forced reduction in the planet's emissivity to space, met by a compensating rise in temperature. Feedbacks (ice-albedo, water-vapour amplification) can make the real shift larger than this single-step estimate.</p>
+      <p data-lang="zh">这就是增强温室效应的核心物理：行星向太空的发射率被强迫降低，靠温度的补偿性升高来抵消。反馈机制（冰-反照率、水汽放大）可能使真实变化大于这一单步估计。</p>
+    </div>
+  </details>
+
+  <div class="sg-examtip">
+    <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
+    <p data-lang="en">Keep "natural" and "enhanced" separate. The natural greenhouse effect explains why Earth is about $288\ \mathrm{K}$ rather than $255\ \mathrm{K}$; the enhanced effect is the extra warming from human increases in greenhouse gas concentration. For a "change" question, use a ratio such as $T_{2}/T_{1} = (e_{1}/e_{2})^{1/4}$, and state the direction of the imbalance ($P_{\text{out}} < P_{\text{in}}$) that drives the warming.</p>
+    <p data-lang="zh">把"自然"和"增强"分开。自然温室效应解释了地球为何约为 $288\ \mathrm{K}$ 而不是 $255\ \mathrm{K}$；增强效应是人类提高温室气体浓度造成的额外升温。遇到"变化"类题目，用比值例如 $T_{2}/T_{1} = (e_{1}/e_{2})^{1/4}$，并说明驱动升温的失衡方向（$P_{\text{out}} < P_{\text{in}}$）。</p>
+  </div>
+
+  <div class="sg-check">
+    <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">Distinguish between the natural greenhouse effect and the enhanced greenhouse effect.</span><span data-lang="zh">区分自然温室效应与增强温室效应。</span></summary>
+      <div class="sg-a"><p data-lang="en">The natural greenhouse effect is the warming caused by greenhouse gases that occur naturally in the atmosphere; it raises Earth's surface from about $255\ \mathrm{K}$ to about $288\ \mathrm{K}$. The enhanced greenhouse effect is the additional warming caused by human activity raising the concentrations of these gases.</p><p data-lang="zh">自然温室效应是大气中天然存在的温室气体造成的升温；它使地表从约 $255\ \mathrm{K}$ 升到约 $288\ \mathrm{K}$。增强温室效应是人类活动提高这些气体浓度所造成的额外升温。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Identify two human activities that increase greenhouse gas concentrations, naming the gas each one releases.</span><span data-lang="zh">指出两种会提高温室气体浓度的人类活动，并写出各自释放的气体。</span></summary>
+      <div class="sg-a"><p data-lang="en">Any two of: burning fossil fuels (carbon dioxide); deforestation (carbon dioxide); keeping livestock or growing rice (methane); using nitrogen fertilisers (nitrous oxide); landfill sites (methane).</p><p data-lang="zh">任选两项：燃烧化石燃料（二氧化碳）；毁林（二氧化碳）；饲养牲畜或种植水稻（甲烷）；使用氮肥（一氧化二氮）；垃圾填埋场（甲烷）。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Melting ice lowers a planet's albedo so that its absorbed power rises by $2.0\%$, with $e$ unchanged. Calculate the new equilibrium temperature, starting from $288\ \mathrm{K}$.</span><span data-lang="zh">冰的融化降低了某行星的反照率，使其吸收功率增大 $2.0\%$，$e$ 不变。从 $288\ \mathrm{K}$ 出发，计算新的平衡温度。</span></summary>
+      <div class="sg-a"><p data-lang="en">The emitted power must also rise by $2.0\%$, and it scales as $T^{4}$, so $T_{2} = 288 \times 1.020^{1/4} \approx 288 \times 1.0050 \approx 289.4\ \mathrm{K}$, about $1.4\ \mathrm{K}$ warmer.</p><p data-lang="zh">发射功率也必须增大 $2.0\%$，而它按 $T^{4}$ 变化，所以 $T_{2} = 288 \times 1.020^{1/4} \approx 288 \times 1.0050 \approx 289.4\ \mathrm{K}$，约升高 $1.4\ \mathrm{K}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">After greenhouse gas concentration rises, explain why the planet does not keep warming forever.</span><span data-lang="zh">温室气体浓度上升后，解释行星为什么不会无限地升温下去。</span></summary>
+      <div class="sg-a"><p data-lang="en">As the planet warms, its emitted power rises as $T^{4}$. Once the emitted power has risen to equal the absorbed power, the net power is zero and the temperature stops changing, at a new, higher equilibrium value.</p><p data-lang="zh">行星升温时，其发射功率按 $T^{4}$ 增大。当发射功率增大到等于吸收功率时，净功率为零，温度不再变化，停在一个新的、更高的平衡值上。</p></div>
+    </details>
+  </div>
+
+  <p data-lang="en">Further reading: the free OpenStax textbook <a href="https://openstax.org/details/books/college-physics-2e" target="_blank" rel="noopener">College Physics 2e</a> covers radiation, the Stefan-Boltzmann law and the greenhouse effect in its chapter on heat and heat transfer methods.</p>
+  <p data-lang="zh">延伸阅读：免费的 OpenStax 教材 <a href="https://openstax.org/details/books/college-physics-2e" target="_blank" rel="noopener">College Physics 2e</a> 在"热与传热方式"一章中讲解了辐射、斯特藩-玻尔兹曼定律与温室效应。</p>
 </section>
 
 <hr class="sep">
@@ -991,41 +1688,51 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <div class="section-label"><span data-lang="en">Exam Tactics</span><span data-lang="zh">考试技巧</span></div>
   <h2><span data-lang="en">Exam Strategy and Common Pitfalls</span><span data-lang="zh">考试策略与常见陷阱</span></h2>
 
+  <div class="concept-box" data-course="sl">
+    <strong><span data-lang="en">Exam format: SL</span><span data-lang="zh">考试形式：SL</span></strong>
+    <span data-lang="en">IB Physics SL (first assessment 2025): Paper 1 (1 h 30 min; Paper 1A multiple choice and Paper 1B data-based and experimental questions) is 36% of the grade. Paper 2 (1 h 30 min; short-answer and extended-response questions) is 44%. The internal assessment (scientific investigation) is 20%. B.2 content is the same for SL and HL.</span><span data-lang="zh">IB 物理 SL（2025 年首考）：试卷 1（1 小时 30 分钟；<code>Paper 1A</code> 选择题与 <code>Paper 1B</code> 数据与实验题）占总成绩 36%；试卷 2（1 小时 30 分钟；简答题与论述题）占 44%；内部评估（科学探究，<code>internal assessment</code>）占 20%。B.2 的内容对 SL 与 HL 完全相同。</span>
+  </div>
+  <div class="concept-box" data-course="hl">
+    <strong><span data-lang="en">Exam format: HL</span><span data-lang="zh">考试形式：HL</span></strong>
+    <span data-lang="en">IB Physics HL (first assessment 2025): Paper 1 (2 h; Paper 1A multiple choice and Paper 1B data-based and experimental questions) is 36% of the grade. Paper 2 (2 h 30 min; short-answer and extended-response questions) is 44%. The internal assessment (scientific investigation) is 20%. B.2 content is the same for SL and HL.</span><span data-lang="zh">IB 物理 HL（2025 年首考）：试卷 1（2 小时；<code>Paper 1A</code> 选择题与 <code>Paper 1B</code> 数据与实验题）占总成绩 36%；试卷 2（2 小时 30 分钟；简答题与论述题）占 44%；内部评估（科学探究，<code>internal assessment</code>）占 20%。B.2 的内容对 SL 与 HL 完全相同。</span>
+  </div>
+
   <div class="concept-box orange">
-    <strong style="color: var(--orange);"><span data-lang="en">Geometry: $\pi r^{2}$ in, $4 \pi r^{2}$ out</span><span data-lang="zh">几何：入射 $\pi r^{2}$、出射 $4 \pi r^{2}$</span></strong>
-    <ul style="margin-top: 8px; padding-left: 22px;">
+    <strong><span data-lang="en">Geometry: the disc in, the sphere out</span><span data-lang="zh">几何：圆盘进，球面出</span></strong>
+    <ul class="sg-list">
       <li data-lang="en"><strong>Power intercepted from the Sun uses the cross-section $\pi r^{2}$.</strong> The planet only blocks parallel rays over its silhouette.</li>
       <li data-lang="zh"><strong>从太阳截获的功率用横截面 $\pi r^{2}$。</strong>行星只在其轮廓范围内挡住平行光线。</li>
-      <li data-lang="en"><strong>Power radiated uses the full surface $4 \pi r^{2}$.</strong> The whole warm sphere emits. This mismatch is the factor of $4$.</li>
-      <li data-lang="zh"><strong>辐射功率用整个表面 $4 \pi r^{2}$。</strong>整个温暖球面都发射。这一不匹配即因子 $4$。</li>
+      <li data-lang="en"><strong>Power radiated uses the full surface $4 \pi r^{2}$.</strong> The whole warm sphere emits. This mismatch is the factor of $4$, and the reason the mean intensity is $S/4$.</li>
+      <li data-lang="zh"><strong>辐射功率用整个表面 $4 \pi r^{2}$。</strong>整个温暖球面都发射。这一不匹配即因子 $4$，也是平均强度为 $S/4$ 的原因。</li>
     </ul>
   </div>
 
-  <div class="concept-box" style="border-left-color: var(--accent);">
-    <strong style="color: var(--accent);"><span data-lang="en">Don't drop the $4$ or the fourth root</span><span data-lang="zh">别漏掉 $4$ 或四次方根</span></strong>
-    <ul style="margin-top: 8px; padding-left: 22px;">
-      <li data-lang="en"><strong>Equilibrium temperature is $T = [(1-\alpha)S/(4e\sigma)]^{1/4}$.</strong> Forgetting the $4$ over-predicts $T$ by $\approx 41\%$.</li>
+  <div class="concept-box">
+    <strong><span data-lang="en">Keep the factor of four and the fourth root</span><span data-lang="zh">保留因子 4 与四次方根</span></strong>
+    <ul class="sg-list">
+      <li data-lang="en"><strong>Equilibrium temperature is $T = [(1-\alpha)S/(4e\sigma)]^{1/4}$.</strong> Forgetting the $4$ over-predicts $T$ by about $41\%$.</li>
       <li data-lang="zh"><strong>平衡温度为 $T = [(1-\alpha)S/(4e\sigma)]^{1/4}$。</strong>漏掉 $4$ 会把 $T$ 高估约 $41\%$。</li>
-      <li data-lang="en"><strong>Always work in kelvin.</strong> Stefan–Boltzmann uses absolute temperature; a celsius slip is an instant zero on the calculation.</li>
-      <li data-lang="zh"><strong>始终用开尔文。</strong>斯特藩-玻尔兹曼用绝对温度；用摄氏度立刻丢掉该计算分。</li>
+      <li data-lang="en"><strong>Always work in kelvin.</strong> Stefan-Boltzmann uses absolute temperature; a temperature left in degrees Celsius makes the whole calculation wrong.</li>
+      <li data-lang="zh"><strong>始终用开尔文。</strong>斯特藩-玻尔兹曼定律用绝对温度；温度若仍用摄氏度，整个计算都会出错。</li>
     </ul>
   </div>
 
+  <h3><span data-lang="en">Topic by topic</span><span data-lang="zh">分专题提醒</span></h3>
   <div class="concept-box purple">
-    <strong style="color: var(--purple);"><span data-lang="en">Definitions: albedo vs emissivity</span><span data-lang="zh">定义：反照率与发射率</span></strong>
-    <ul style="margin-top: 8px; padding-left: 22px;">
-      <li data-lang="en"><strong>Albedo $\alpha$ acts on incoming sunlight (visible); absorbed fraction is $1 - \alpha$.</strong> Emissivity $e$ acts on outgoing radiation (IR).</li>
+    <strong><span data-lang="en">Definitions: albedo and emissivity</span><span data-lang="zh">定义：反照率与发射率</span></strong>
+    <ul class="sg-list">
+      <li data-lang="en"><strong>Albedo $\alpha$ acts on incoming sunlight (visible); the absorbed fraction is $1 - \alpha$.</strong> Emissivity $e$ acts on outgoing radiation (infrared).</li>
       <li data-lang="zh"><strong>反照率 $\alpha$ 作用于入射阳光（可见光）；被吸收比例为 $1 - \alpha$。</strong>发射率 $e$ 作用于外逸辐射（红外）。</li>
-      <li data-lang="en"><strong>Higher $\alpha$ cools; higher $e$ also cools.</strong> They enter the balance on opposite sides — keep them straight.</li>
-      <li data-lang="zh"><strong>$\alpha$ 越高越凉；$e$ 越高也越凉。</strong>它们分别进入平衡的两边——别弄混。</li>
+      <li data-lang="en"><strong>Higher $\alpha$ cools; higher $e$ also cools.</strong> They enter the balance on opposite sides, so keep them straight.</li>
+      <li data-lang="zh"><strong>$\alpha$ 越高越凉；$e$ 越高也越凉。</strong>它们分别进入平衡的两边，别弄混。</li>
     </ul>
   </div>
 
   <div class="concept-box green">
-    <strong style="color: var(--green);"><span data-lang="en">Explain-in-words questions (Paper 2)</span><span data-lang="zh">文字解释题（Paper 2）</span></strong>
-    <ul style="margin-top: 8px; padding-left: 22px;">
-      <li data-lang="en"><strong>"Explain the greenhouse effect" wants the chain:</strong> visible sunlight transmitted to surface $\to$ surface re-emits IR $\to$ greenhouse gases resonantly absorb IR $\to$ re-emit downward $\to$ surface warms.</li>
-      <li data-lang="zh"><strong>"解释温室效应"要写出链条：</strong>可见阳光透射到地表 $\to$ 地表再辐射红外 $\to$ 温室气体共振吸收红外 $\to$ 向下再辐射 $\to$ 地表升温。</li>
+    <strong><span data-lang="en">Explain-in-words questions</span><span data-lang="zh">文字解释题</span></strong>
+    <ul class="sg-list">
+      <li data-lang="en"><strong>"Explain the greenhouse effect" needs the chain:</strong> visible sunlight transmitted to the surface $\to$ surface emits IR $\to$ greenhouse gases resonantly absorb IR $\to$ re-emit in all directions, partly downward $\to$ surface warms.</li>
+      <li data-lang="zh"><strong>"解释温室效应"需要写出链条：</strong>可见阳光透射到地表 $\to$ 地表发出红外 $\to$ 温室气体共振吸收红外 $\to$ 向所有方向再辐射，一部分向下 $\to$ 地表升温。</li>
       <li data-lang="en"><strong>"Why is $\mathrm{N_2}$ not a greenhouse gas?"</strong> Because its symmetric vibration produces no changing dipole moment, so it cannot absorb IR.</li>
       <li data-lang="zh"><strong>"为何 $\mathrm{N_2}$ 不是温室气体？"</strong>因为其对称振动不产生变化的偶极矩，故不能吸收红外。</li>
     </ul>
@@ -1038,7 +1745,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <div class="section-label"><span data-lang="en">Active Recall</span><span data-lang="zh">主动回忆</span></div>
   <h2><span data-lang="en">Flashcards</span><span data-lang="zh">闪卡</span></h2>
   <div class="flashcard-toolbar">
-    <div id="fcCount"><span data-lang="en">0 / 12 flipped</span><span data-lang="zh">已翻 0 / 12</span></div>
+    <div id="fcCount"><span data-lang="en">0 / 14 flipped</span><span data-lang="zh">已翻 0 / 14</span></div>
     <div>
       <button onclick="shuffleFlashcards()"><span data-lang="en">Shuffle</span><span data-lang="zh">打乱</span></button>
       <button onclick="resetFlashcards()"><span data-lang="en">Reset</span><span data-lang="zh">重置</span></button>
@@ -1047,10 +1754,12 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <div class="flashcard-grid" id="flashcardGrid">
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Intensity from a point source?</span><span data-lang="zh">点源的强度？</span></div><div class="flashcard-back">$$I = \frac{P}{4 \pi d^{2}}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Power a planet intercepts?</span><span data-lang="zh">行星截获的功率？</span></div><div class="flashcard-back">$$P_{\text{in}} = S \, \pi r^{2}$$</div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Mean intensity over a planet's whole surface?</span><span data-lang="zh">行星整个表面上的平均强度？</span></div><div class="flashcard-back">$$\bar{I} = \frac{S \, \pi r^{2}}{4 \pi r^{2}} = \frac{S}{4}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Solar constant $S$?</span><span data-lang="zh">太阳常数 $S$？</span></div><div class="flashcard-back"><span data-lang="en">Solar intensity at top of atmosphere; $\approx 1.36 \times 10^{3}\ \mathrm{W\,m^{-2}}$.</span><span data-lang="zh">大气层顶的太阳强度；$\approx 1.36 \times 10^{3}\ \mathrm{W\,m^{-2}}$。</span></div></div></div>
-    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Albedo $\alpha$ definition?</span><span data-lang="zh">反照率 $\alpha$ 定义？</span></div><div class="flashcard-back">$$\alpha = \frac{P_{\text{reflected}}}{P_{\text{incident}}}$$</div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Albedo $\alpha$ definition?</span><span data-lang="zh">反照率 $\alpha$ 定义？</span></div><div class="flashcard-back">$$\alpha = \frac{P_{\text{scattered}}}{P_{\text{incident}}}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Absorbed fraction?</span><span data-lang="zh">被吸收比例？</span></div><div class="flashcard-back">$$1 - \alpha$$</div></div></div>
-    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Stefan–Boltzmann (black body)?</span><span data-lang="zh">斯特藩-玻尔兹曼（黑体）？</span></div><div class="flashcard-back">$$P = \sigma A T^{4}$$</div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">What makes Earth's albedo vary?</span><span data-lang="zh">什么使地球的反照率变化？</span></div><div class="flashcard-back"><span data-lang="en">Cloud cover (day to day), latitude (snow, ice, low Sun) and season.</span><span data-lang="zh">云量（逐日）、纬度（冰雪、太阳高度低）和季节。</span></div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Stefan-Boltzmann (black body)?</span><span data-lang="zh">斯特藩-玻尔兹曼（黑体）？</span></div><div class="flashcard-back">$$P = \sigma A T^{4}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Emissivity $e$?</span><span data-lang="zh">发射率 $e$？</span></div><div class="flashcard-back"><span data-lang="en">Radiated power as a fraction of a black body's; $0 \le e \le 1$.</span><span data-lang="zh">辐射功率占黑体的比例；$0 \le e \le 1$。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Power radiated by a grey planet?</span><span data-lang="zh">灰体行星辐射的功率？</span></div><div class="flashcard-back">$$P_{\text{out}} = e \, \sigma \, 4 \pi r^{2} \, T^{4}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Energy-balance equation?</span><span data-lang="zh">能量平衡方程？</span></div><div class="flashcard-back">$$(1-\alpha) S \pi r^{2} = e \sigma 4 \pi r^{2} T^{4}$$</div></div></div>
@@ -1066,16 +1775,16 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <div class="section-label"><span data-lang="en">Mixed Practice</span><span data-lang="zh">综合练习</span></div>
   <h2><span data-lang="en">Unit B.2 Practice Quiz</span><span data-lang="zh">单元 B.2 练习测验</span></h2>
 
-  <div class="quiz" data-answer="2">
+  <div class="quiz" data-answer="1">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A star has luminosity $4.0 \times 10^{27}\ \mathrm{W}$. The intensity of its radiation at a distance of $2.0 \times 10^{11}\ \mathrm{m}$ is closest to:</span><span data-lang="zh">某恒星光度为 $4.0 \times 10^{27}\ \mathrm{W}$。在距离 $2.0 \times 10^{11}\ \mathrm{m}$ 处其辐射强度最接近：</span></div><div class="quiz-number">Q1</div></div>
     <div class="quiz-options">
-      <div class="quiz-opt" data-idx="0">$1.6 \times 10^{2}\ \mathrm{W\,m^{-2}}$</div>
-      <div class="quiz-opt" data-idx="1">$1.0 \times 10^{3}\ \mathrm{W\,m^{-2}}$</div>
-      <div class="quiz-opt" data-idx="2">$8.0 \times 10^{3}\ \mathrm{W\,m^{-2}}$</div>
-      <div class="quiz-opt" data-idx="3">$3.2 \times 10^{4}\ \mathrm{W\,m^{-2}}$</div>
+      <div class="quiz-opt" data-idx="0">$2.0 \times 10^{3}\ \mathrm{W\,m^{-2}}$</div>
+      <div class="quiz-opt" data-idx="1">$8.0 \times 10^{3}\ \mathrm{W\,m^{-2}}$</div>
+      <div class="quiz-opt" data-idx="2">$3.2 \times 10^{4}\ \mathrm{W\,m^{-2}}$</div>
+      <div class="quiz-opt" data-idx="3">$1.0 \times 10^{5}\ \mathrm{W\,m^{-2}}$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">$I = P/(4\pi d^{2}) = 4.0\times10^{27} / [4\pi(2.0\times10^{11})^{2}] = 4.0\times10^{27} / (5.03\times10^{23}) \approx 8.0\times10^{3}\ \mathrm{W\,m^{-2}}$.</span><span data-lang="zh">$I = P/(4\pi d^{2}) = 4.0\times10^{27} / [4\pi(2.0\times10^{11})^{2}] \approx 8.0\times10^{3}\ \mathrm{W\,m^{-2}}$。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">Apply $I = P/(4\pi d^{2})$. Square the distance and include the $4\pi$.</span><span data-lang="zh">用 $I = P/(4\pi d^{2})$。距离要平方，并乘上 $4\pi$。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">$I = P/(4\pi d^{2}) = 4.0\times10^{27} / [4\pi(2.0\times10^{11})^{2}] = 4.0\times10^{27} / (5.03\times10^{23}) \approx 8.0\times10^{3}\ \mathrm{W\,m^{-2}}$.</span><span data-lang="zh">$I = P/(4\pi d^{2}) = 4.0\times10^{27} / [4\pi(2.0\times10^{11})^{2}] = 4.0\times10^{27} / (5.03\times10^{23}) \approx 8.0\times10^{3}\ \mathrm{W\,m^{-2}}$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Apply $I = P/(4\pi d^{2})$. Using $\pi d^{2}$ gives $3.2 \times 10^{4}$; leaving out $4\pi$ gives $1.0 \times 10^{5}$; dividing by a further $4$ gives $2.0 \times 10^{3}$.</span><span data-lang="zh">用 $I = P/(4\pi d^{2})$。用 $\pi d^{2}$ 会得 $3.2 \times 10^{4}$；漏掉 $4\pi$ 会得 $1.0 \times 10^{5}$；再多除一个 $4$ 会得 $2.0 \times 10^{3}$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
@@ -1095,13 +1804,13 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <div class="quiz" data-answer="0">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A black-body planet ($e = 1$) absorbs solar intensity such that $(1-\alpha)S = 1.0 \times 10^{3}\ \mathrm{W\,m^{-2}}$. Its equilibrium temperature (use $T = [(1-\alpha)S/(4\sigma)]^{1/4}$, $\sigma = 5.67\times10^{-8}$) is closest to:</span><span data-lang="zh">黑体行星（$e = 1$）吸收太阳强度使 $(1-\alpha)S = 1.0 \times 10^{3}\ \mathrm{W\,m^{-2}}$。其平衡温度（用 $T = [(1-\alpha)S/(4\sigma)]^{1/4}$，$\sigma = 5.67\times10^{-8}$）最接近：</span></div><div class="quiz-number">Q3</div></div>
     <div class="quiz-options">
-      <div class="quiz-opt" data-idx="0">$257\ \mathrm{K}$</div>
-      <div class="quiz-opt" data-idx="1">$331\ \mathrm{K}$</div>
+      <div class="quiz-opt" data-idx="0">$258\ \mathrm{K}$</div>
+      <div class="quiz-opt" data-idx="1">$364\ \mathrm{K}$</div>
       <div class="quiz-opt" data-idx="2">$182\ \mathrm{K}$</div>
-      <div class="quiz-opt" data-idx="3">$455\ \mathrm{K}$</div>
+      <div class="quiz-opt" data-idx="3">$4.4 \times 10^{9}\ \mathrm{K}$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">$T^{4} = (1.0\times10^{3})/(4 \times 5.67\times10^{-8}) = 4.41\times10^{9}$, so $T = (4.41\times10^{9})^{1/4} \approx 257\ \mathrm{K}$.</span><span data-lang="zh">$T^{4} = (1.0\times10^{3})/(4 \times 5.67\times10^{-8}) = 4.41\times10^{9}$，故 $T \approx 257\ \mathrm{K}$。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">Keep the factor $4$ in the denominator, divide, then take the fourth root. Omitting the $4$ gives the wrong $331\ \mathrm{K}$.</span><span data-lang="zh">分母保留因子 $4$，相除后开四次方。漏掉 $4$ 会得到错误的 $331\ \mathrm{K}$。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">$T^{4} = (1.0\times10^{3})/(4 \times 5.67\times10^{-8}) = 4.41\times10^{9}$, so $T = (4.41\times10^{9})^{1/4} \approx 258\ \mathrm{K}$.</span><span data-lang="zh">$T^{4} = (1.0\times10^{3})/(4 \times 5.67\times10^{-8}) = 4.41\times10^{9}$，故 $T = (4.41\times10^{9})^{1/4} \approx 258\ \mathrm{K}$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Keep the factor $4$ in the denominator, divide, then take the fourth root. Omitting the $4$ gives the wrong $364\ \mathrm{K}$; an extra factor of $4$ gives $182\ \mathrm{K}$; forgetting the fourth root leaves $T^{4}$.</span><span data-lang="zh">分母保留因子 $4$，相除后开四次方。漏掉 $4$ 会得到错误的 $364\ \mathrm{K}$；多乘一个 $4$ 会得 $182\ \mathrm{K}$；忘记开四次方则停留在 $T^{4}$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
@@ -1139,17 +1848,20 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <h2><span data-lang="en">Readiness Checklist</span><span data-lang="zh">备考清单</span></h2>
   <p data-lang="en">Tick each item when you can do it cold, without notes, on your first attempt.</p>
   <p data-lang="zh">每一条都要"裸做"做对（不看笔记、一次过）才打勾。</p>
-  <div id="checkProgress" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; font-weight: 600;"><span data-lang="en">0 / 12 mastered</span><span data-lang="zh">已掌握 0 / 12</span></div>
+  <div id="checkProgress" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; font-weight: 600;"><span data-lang="en">0 / 15 mastered</span><span data-lang="zh">已掌握 0 / 15</span></div>
   <ul class="checklist" id="checklistUl">
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply $I = P/(4\pi d^{2})$ and the inverse-square law to compute intensity at any distance</span><span data-lang="zh">用 $I = P/(4\pi d^{2})$ 与平方反比定律求任意距离处的强度</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">State the solar constant $S$ and find the power a planet intercepts via $S \pi r^{2}$</span><span data-lang="zh">说出太阳常数 $S$ 并用 $S \pi r^{2}$ 求行星截获的功率</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Explain why incoming power uses $\pi r^{2}$ but outgoing power uses $4 \pi r^{2}$</span><span data-lang="zh">解释入射功率为何用 $\pi r^{2}$、出射功率为何用 $4 \pi r^{2}$</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Derive the mean intensity $S/4$ over a planet's surface and use it</span><span data-lang="zh">推导行星表面上的平均强度 $S/4$ 并加以使用</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Define albedo $\alpha$ and compute the absorbed power $(1-\alpha) S \pi r^{2}$</span><span data-lang="zh">定义反照率 $\alpha$ 并计算吸收功率 $(1-\alpha) S \pi r^{2}$</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Explain how cloud cover, latitude and season make Earth's albedo vary</span><span data-lang="zh">解释云量、纬度和季节如何使地球的反照率变化</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Distinguish a black body ($e = 1$) from a grey body ($e < 1$) and define emissivity</span><span data-lang="zh">区分黑体（$e = 1$）与灰体（$e < 1$）并定义发射率</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply Stefan–Boltzmann $P = e \sigma A T^{4}$ to a planet's full surface in kelvin</span><span data-lang="zh">对行星整个表面用开尔文应用斯特藩-玻尔兹曼 $P = e \sigma A T^{4}$</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply Stefan-Boltzmann $P = e \sigma A T^{4}$ to a planet's full surface in kelvin</span><span data-lang="zh">对行星整个表面用开尔文应用斯特藩-玻尔兹曼 $P = e \sigma A T^{4}$</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Set up and solve the energy balance $(1-\alpha) S \pi r^{2} = e \sigma 4 \pi r^{2} T^{4}$</span><span data-lang="zh">列出并求解能量平衡 $(1-\alpha) S \pi r^{2} = e \sigma 4 \pi r^{2} T^{4}$</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Derive and use $T = [(1-\alpha)S/(4e\sigma)]^{1/4}$ without dropping the $4$</span><span data-lang="zh">推导并使用 $T = [(1-\alpha)S/(4e\sigma)]^{1/4}$，且不漏掉 $4$</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Name the four greenhouse gases ($\mathrm{CO_2}, \mathrm{CH_4}, \mathrm{H_2O}, \mathrm{N_2O}$)</span><span data-lang="zh">说出四种温室气体（$\mathrm{CO_2}, \mathrm{CH_4}, \mathrm{H_2O}, \mathrm{N_2O}$）</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Name the four main greenhouse gases ($\mathrm{CO_2}, \mathrm{CH_4}, \mathrm{H_2O}, \mathrm{N_2O}$)</span><span data-lang="zh">说出四种主要温室气体（$\mathrm{CO_2}, \mathrm{CH_4}, \mathrm{H_2O}, \mathrm{N_2O}$）</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Give a natural and a human source of each main greenhouse gas</span><span data-lang="zh">说出每种主要温室气体的一个自然来源和一个人为来源</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Explain molecular resonance ($hf = \Delta E_{\text{vib}}$) and why symmetric diatomics are IR-inactive</span><span data-lang="zh">解释分子共振（$hf = \Delta E_{\text{vib}}$）以及对称双原子为何红外非活性</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Explain the greenhouse mechanism: visible in, IR out, gases absorb and re-emit IR downward</span><span data-lang="zh">解释温室机理：可见光进、红外出、气体吸收红外并向下再辐射</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Distinguish natural from enhanced greenhouse effect and describe the energy-balance shift</span><span data-lang="zh">区分自然与增强温室效应，并描述能量平衡的移动</span></li>
@@ -1161,8 +1873,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <div class="section-label" data-lang="zh">下一步</div>
   <h2><span data-lang="en">IB Paper-Style Practice</span><span data-lang="zh">IB 试卷风格练习</span></h2>
   <div style="background:var(--accent-light);border-left:4px solid var(--accent);border-radius:var(--radius);padding:20px 24px;margin:12px 0;">
-    <p data-lang="en" style="margin-bottom:16px;">B.2 Practice and Solutions are on the roadmap, to ship under <code>Practice Questions/Unit_B2_*.html</code> with the bilingual built-in pattern.</p>
-    <p data-lang="zh" style="margin-bottom:16px;">B.2 配套 Practice 与 Solutions 在排期，上线后位于 <code>Practice Questions/Unit_B2_*.html</code>。</p>
+    <p data-lang="en" style="margin-bottom:16px;">B.2 practice questions and their worked solutions are linked under "This unit" at the end of this page.</p>
+    <p data-lang="zh" style="margin-bottom:16px;">B.2 配套练习题及其详细解答，见本页末尾"本单元"一栏的链接。</p>
   </div>
 </section>
 
@@ -1182,7 +1894,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <section class="section" id="how-to-use">
   <div class="section-label"><span data-lang="en">Read me first</span><span data-lang="zh">先读这里</span></div>
   <h2><span data-lang="en">How to use this guide</span><span data-lang="zh">本指南使用说明</span></h2>
-  <p><span data-lang="en">B.2 is a "one model, many numbers" unit. Almost every quantitative question is a variation of a single energy-balance equation: power in (from the Sun, reduced by albedo) equals power out (radiated by the planet). The marks come from getting the geometry right — a disc of area $\pi r^{2}$ intercepts sunlight, but the whole sphere of area $4 \pi r^{2}$ radiates — and from quoting the data-booklet relations cleanly. The conceptual marks come from explaining molecular resonance and the enhanced greenhouse effect in words.</span><span data-lang="zh">B.2 是"一个模型、许多数字"的单元。几乎每道定量题都是同一条能量平衡方程的变形：输入功率（来自太阳，被反照率削减）等于输出功率（行星辐射出去）。分数来自把几何关系弄对——面积 $\pi r^{2}$ 的圆盘截获阳光，而整个面积 $4 \pi r^{2}$ 的球面向外辐射——以及干净地引用数据手册中的关系式。概念分来自用文字解释分子共振与增强温室效应。</span></p>
+  <p><span data-lang="en">B.2 is a "one model, many numbers" unit. Almost every quantitative question is a variation of a single energy-balance equation: power in (from the Sun, reduced by albedo) equals power out (radiated by the planet).</span><span data-lang="zh">B.2 是"一个模型、许多数字"的单元。几乎每道定量题都是同一条能量平衡方程的变形：输入功率（来自太阳，被反照率削减）等于输出功率（行星辐射出去）。</span></p>
+  <p><span data-lang="en">Get the geometry right: a disc of area $\pi r^{2}$ intercepts sunlight, but the whole sphere of area $4 \pi r^{2}$ radiates. The descriptive questions ask you to explain molecular resonance and the enhanced greenhouse effect in words.</span><span data-lang="zh">要把几何关系弄对：面积为 $\pi r^{2}$ 的圆盘截获阳光，而面积为 $4 \pi r^{2}$ 的整个球面向外辐射。描述性题目要求你用文字解释分子共振与增强温室效应。</span></p>
   <div class="two-col">
     <div class="card">
       <div class="card-header"><div class="card-icon icon-orange">!</div><div class="card-title"><span data-lang="en">If you are cramming</span><span data-lang="zh">如果你在临阵磨枪</span></div></div>
@@ -1196,8 +1909,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
     </div>
   </div>
   <div class="concept-box purple">
-    <strong style="color: var(--purple);"><span data-lang="en">SL / HL note</span><span data-lang="zh">SL / HL 说明</span></strong>
-    <span data-lang="en">Super-topic B.2 is common to SL and HL — there is no HL-only extension within this unit. The "going deeper" derivations below (the full equilibrium-temperature algebra and the resonance treatment) are recommended for any student aiming above a 5, regardless of level. The <span class="hl-flag">HL</span> chip is not used in this unit.</span><span data-lang="zh">超级专题 B.2 为 SL 与 HL 共有——本单元内没有仅 HL 的扩展内容。下文的"深入"推导（完整的平衡温度代数与共振处理）建议任何目标在 5 分以上的学生掌握，与级别无关。本单元不使用 <span class="hl-flag">HL</span> 标记。</span>
+    <strong><span data-lang="en">SL and HL</span><span data-lang="zh">SL 与 HL</span></strong>
+    <span data-lang="en">B.2 is common to SL and HL: every topic here is in both courses. The SL/HL button changes only the exam-format note in Exam Strategy. Boxes marked "Going deeper" are optional enrichment for both courses.</span><span data-lang="zh">B.2 是 SL 与 HL 的共同内容：这里的每个专题两门课都要学。SL/HL 按钮只改变考试策略中的考试形式说明。标为"深入"的框是两门课都可选读的拓展内容。</span>
   </div>
 </section>
   </div>
@@ -1486,6 +2199,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -1557,10 +2276,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();
@@ -1651,6 +2410,55 @@ body.dr-locked{overflow:hidden;}
   }
   if(document.readyState!=="loading") applyGate();
   else document.addEventListener("DOMContentLoaded", applyGate);
+})();
+</script>
+<script id="course-variant-js">
+/* course_variant.py: course view from ?course=, cycled by #courseToggle; links keep the view */
+(function () {
+  var meta = document.querySelector('meta[name="dingrui:courses"]');
+  if (!meta) return;
+  var codes = meta.getAttribute('content').split(',');
+  var root = document.documentElement;
+  function shownIn(el, c) {
+    var n = el.closest('[data-course]');
+    while (n) {
+      if ((' ' + n.getAttribute('data-course') + ' ').indexOf(' ' + c + ' ') < 0) return false;
+      n = n.parentElement ? n.parentElement.closest('[data-course]') : null;
+    }
+    return true;
+  }
+  function setCourse(c) {
+    if (codes.indexOf(c) < 0) c = codes[0];
+    root.setAttribute('data-course', c);
+    document.querySelectorAll('#courseToggle [data-course-label]').forEach(function (s) {
+      s.hidden = s.getAttribute('data-course-label') !== c;
+    });
+    document.querySelectorAll('.sidebar a[href^="#"]').forEach(function (a) {
+      var t = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+      a.style.display = (t && !shownIn(t, c)) ? 'none' : '';
+    });
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/\.html(\?|#|$)/.test(h) || /^[a-z]+:/i.test(h)) return;
+      try {
+        var u = new URL(h, location.href);
+        if (c === codes[0]) u.searchParams.delete('course'); else u.searchParams.set('course', c);
+        a.setAttribute('href', h.split(/[?#]/)[0] + u.search + u.hash);
+      } catch (e) {}
+    });
+    try {
+      var here = new URL(location.href);
+      if (c === codes[0]) here.searchParams.delete('course'); else here.searchParams.set('course', c);
+      history.replaceState(null, '', here.pathname + here.search + here.hash);
+    } catch (e) {}
+  }
+  window.toggleCourse = function () {
+    var cur = root.getAttribute('data-course');
+    setCourse(codes[(codes.indexOf(cur) + 1) % codes.length]);
+  };
+  var q = null;
+  try { q = new URLSearchParams(location.search).get('course'); } catch (e) {}
+  setCourse(q || codes[0]);
 })();
 </script>
 </body>

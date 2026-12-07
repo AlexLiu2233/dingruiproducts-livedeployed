@@ -14,20 +14,21 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | AP CSA | 11 | 5 | 16 |
 | AP CSP | 15 | 6 | 21 |
 | AP Calculus | 9 | 21 | 30 |
-| AP Physics | 9 | 13 | 22 |
+| AP Physics | 9 | 15 | 24 |
+| AP Physics C E&M | 18 | 12 | 30 |
 | AP Statistics | 18 | 30 | 48 |
 | High School Biology | 9 | 27 | 36 |
 | High School Chemistry | 9 | 33 | 42 |
 | High School Computer Science | 9 | 30 | 39 |
 | High School Math | 9 | 36 | 45 |
 | High School Physics | 9 | 27 | 36 |
-| IB Chemistry HL | 11 | 9 | 20 |
-| IB Math AI HL | 3 | 3 | 6 |
-| IB Math HL | 9 | 57 | 66 |
-| IB Physics HL | 9 | 63 | 72 |
+| IB Chemistry HL | 12 | 18 | 30 |
+| IB Math AI HL | 4 | 23 | 27 |
+| IB Math HL | 10 | 57 | 67 |
+| IB Physics HL | 10 | 63 | 73 |
 | SAT Math | 3 | 1 | 4 |
 | University Calculus | 36 | 60 | 96 |
-| **Grand total** | **181** | **422** | **603** |
+| **Grand total** | **203** | **465** | **668** |
 
 ## Legend
 
@@ -291,6 +292,90 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | Product | Type | Tier |
 |---|---|---|
 | Unit 8: Fluids | Study Guide | 🔒 Unlockable |
+| 1, Unit 8: Fluids, AP-Style Practice | Practice Questions | 🔒 Unlockable |
+| 1, Unit 8: Fluids, Solutions | Solutions | 🔒 Unlockable |
+
+## AP Physics C E&M
+
+### Unit 8: Electric Charges, Fields, and Gauss's Law
+
+| Product | Type | Tier |
+|---|---|---|
+| [Unit 8: Electric Charges, Fields, and Gauss's Law](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Study%20Guides/Unit_8_Electric_Charges_Fields_and_Gauss_Law.html) | Study Guide | 🆓 Free preview |
+| [AP Physics C: Electricity and Magnetism, Unit 8: Electric Charges, Fields, and Gauss's Law, AP-Style Practice](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/Unit_8_Electric_Charges_Fields_and_Gauss_Law_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
+| [AP Physics C: Electricity and Magnetism, Unit 8: Electric Charges, Fields, and Gauss's Law, Solutions](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/Solutions/Unit_8_Electric_Charges_Fields_and_Gauss_Law_Solutions.html) | Solutions | 🆓 Free preview |
+
+### Unit 9: Electric Potential
+
+| Product | Type | Tier |
+|---|---|---|
+| [Unit 9: Electric Potential](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Study%20Guides/Unit_9_Electric_Potential.html) | Study Guide | 🆓 Free preview |
+| [AP Physics C: Electricity and Magnetism, Unit 9: Electric Potential, AP-Style Practice](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/Unit_9_Electric_Potential_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
+| [AP Physics C: Electricity and Magnetism, Unit 9: Electric Potential, Solutions](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/Solutions/Unit_9_Electric_Potential_Solutions.html) | Solutions | 🆓 Free preview |
+
+### Unit 10: Conductors and Capacitors
+
+| Product | Type | Tier |
+|---|---|---|
+| [Unit 10: Conductors and Capacitors](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Study%20Guides/Unit_10_Conductors_and_Capacitors.html) | Study Guide | 🆓 Free preview |
+| [AP Physics C: Electricity and Magnetism, Unit 10: Conductors and Capacitors, AP-Style Practice](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/Unit_10_Conductors_and_Capacitors_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
+| [AP Physics C: Electricity and Magnetism, Unit 10: Conductors and Capacitors, Solutions](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/Solutions/Unit_10_Conductors_and_Capacitors_Solutions.html) | Solutions | 🆓 Free preview |
+
+### Unit 11: Electric Circuits
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit 11: Electric Circuits | Study Guide | 🔒 Unlockable |
+| AP Physics C: Electricity and Magnetism, Unit 11: Electric Circuits, AP-Style Practice | Practice Questions | 🔒 Unlockable |
+| AP Physics C: Electricity and Magnetism, Unit 11: Electric Circuits, Solutions | Solutions | 🔒 Unlockable |
+
+### Unit 12: Magnetic Fields and Electromagnetism
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit 12: Magnetic Fields and Electromagnetism | Study Guide | 🔒 Unlockable |
+| Chapter 12: Magnetic Fields and Electromagnetism, AP-Style Practice | Practice Questions | 🔒 Unlockable |
+| AP Physics C: Electricity and Magnetism, Unit 12: Magnetic Fields and Electromagnetism, Solutions | Solutions | 🔒 Unlockable |
+
+### Unit 13: Electromagnetic Induction
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit 13: Electromagnetic Induction | Study Guide | 🔒 Unlockable |
+| AP Physics C: Electricity and Magnetism, Unit 13: Electromagnetic Induction, AP-Style Practice | Practice Questions | 🔒 Unlockable |
+| AP Physics C: Electricity and Magnetism, Unit 13: Electromagnetic Induction, Solutions | Solutions | 🔒 Unlockable |
+
+### Unit 9: Thermodynamics
+
+| Product | Type | Tier |
+|---|---|---|
+| [Unit 9: Thermodynamics](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Study%20Guides/P2_Unit_9_Thermodynamics.html) | Study Guide | 🆓 Free preview |
+| [AP Physics 2, Unit 9: Thermodynamics, AP-Style Practice](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/P2_Unit_9_Thermodynamics_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
+| [AP Physics 2, Unit 9: Thermodynamics, Solutions](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/Solutions/P2_Unit_9_Thermodynamics_Solutions.html) | Solutions | 🆓 Free preview |
+
+### Unit 13: Geometric Optics
+
+| Product | Type | Tier |
+|---|---|---|
+| [Unit 13: Geometric Optics](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Study%20Guides/P2_Unit_13_Geometric_Optics.html) | Study Guide | 🆓 Free preview |
+| [AP Physics 2, Unit 13: Geometric Optics, AP-Style Practice](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/P2_Unit_13_Geometric_Optics_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
+| [AP Physics 2, Unit 13: Geometric Optics, Solutions](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/Solutions/P2_Unit_13_Geometric_Optics_Solutions.html) | Solutions | 🆓 Free preview |
+
+### Unit 14: Waves, Sound, and Physical Optics
+
+| Product | Type | Tier |
+|---|---|---|
+| [Unit 14: Waves, Sound, and Physical Optics](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Study%20Guides/P2_Unit_14_Waves_Sound_and_Physical_Optics.html) | Study Guide | 🆓 Free preview |
+| [AP Physics 2, Unit 14: Waves, Sound, and Physical Optics, AP-Style Practice](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/P2_Unit_14_Waves_Sound_and_Physical_Optics_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
+| [AP Physics 2, Unit 14: Waves, Sound, and Physical Optics, Solutions](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/Solutions/P2_Unit_14_Waves_Sound_and_Physical_Optics_Solutions.html) | Solutions | 🆓 Free preview |
+
+### Unit 15: Modern Physics
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit 15: Modern Physics | Study Guide | 🔒 Unlockable |
+| AP Physics 2, Unit 15: Modern Physics, AP-Style Practice | Practice Questions | 🔒 Unlockable |
+| AP Physics 2, Unit 15: Modern Physics, Solutions | Solutions | 🔒 Unlockable |
 
 ## AP Statistics
 
@@ -959,6 +1044,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Reactivity 2: How Much, How Fast, How Far — IB-Style Practice (2.2 Focus)](https://notes.dingruischolars.com/IB%20Chemistry%20HL/Practice%20Questions/Reactivity_2_How_Much_How_Fast_How_Far_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Reactivity 2: How Much, How Fast, How Far — Challenge Solutions (2.2 Focus, 2.1 Cross-overs)](https://notes.dingruischolars.com/IB%20Chemistry%20HL/Practice%20Questions/Solutions/Reactivity_2_How_Much_How_Fast_How_Far_Challenge_Solutions.html) | Solutions | 🆓 Free preview |
 | [Reactivity 2: How Much, How Fast, How Far — Solutions (2.2 Focus)](https://notes.dingruischolars.com/IB%20Chemistry%20HL/Practice%20Questions/Solutions/Reactivity_2_How_Much_How_Fast_How_Far_Solutions.html) | Solutions | 🆓 Free preview |
+| [IB Chemistry HL](https://notes.dingruischolars.com/IB%20Chemistry%20HL/Runners/ibchem-r2-maxwell-boltzmann.html) | Code Runner | 🆓 Free preview |
 
 ### Reactivity 3: Mechanisms of Chemical Change
 
@@ -992,7 +1078,79 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | Structure 3: Classification of Matter — IB-Style Practice | Practice Questions | 🔒 Unlockable |
 | Structure 3 Classification of Matter Solutions | Solutions | 🔒 Unlockable |
 
+### Tools 1: Experimental Techniques
+
+| Product | Type | Tier |
+|---|---|---|
+| Tools 1: Experimental Techniques | Study Guide | 🔒 Unlockable |
+| Tool 1: Experimental Techniques — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Tool 1: Experimental Techniques — Solutions | Solutions | 🔒 Unlockable |
+
+### Tools 2: Technology
+
+| Product | Type | Tier |
+|---|---|---|
+| Tools 2: Technology | Study Guide | 🔒 Unlockable |
+| Tool 2: Technology — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Tool 2: Technology — Solutions | Solutions | 🔒 Unlockable |
+
+### Tools 3: Mathematics
+
+| Product | Type | Tier |
+|---|---|---|
+| Tools 3: Mathematics | Study Guide | 🔒 Unlockable |
+| Tool 3: Mathematics — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Tool 3: Mathematics — Solutions | Solutions | 🔒 Unlockable |
+
 ## IB Math AI HL
+
+### Unit A1: Representation of Functions
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit A1: Representation of Functions | Study Guide | 🔒 Unlockable |
+
+### Unit A2: Polynomial Models
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit A2: Polynomial Models | Study Guide | 🔒 Unlockable |
+
+### Unit A3: Functions with Asymptotes
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit A3: Functions with Asymptotes | Study Guide | 🔒 Unlockable |
+
+### Unit A4: Trigonometric Functions
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit A4: Trigonometric Functions | Study Guide | 🔒 Unlockable |
+
+### Unit A5: Piecewise Functions
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit A5: Piecewise Functions | Study Guide | 🔒 Unlockable |
+
+### Unit A6: Transformations of Graphs
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit A6: Transformations of Graphs | Study Guide | 🔒 Unlockable |
+
+### Unit B1: Approximation and Error
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit B1: Approximation and Error | Study Guide | 🔒 Unlockable |
+
+### Unit B2: Sequences and Series
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit B2: Sequences and Series | Study Guide | 🔒 Unlockable |
 
 ### Unit B3: Financial Mathematics
 
@@ -1000,11 +1158,18 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 |---|---|---|
 | Unit B3: Financial Mathematics | Study Guide | 🔒 Unlockable |
 
+### Unit B4: Exponentials and Logarithms
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit B4: Exponentials and Logarithms | Study Guide | 🔒 Unlockable |
+
 ### Unit B5: Matrices and Markov Chains
 
 | Product | Type | Tier |
 |---|---|---|
 | [Unit B5: Matrices and Markov Chains](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Study%20Guides/Unit_B5_Matrices_and_Markov_Chains.html) | Study Guide | 🆓 Free preview |
+| [IB Math AI HL](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Runners/ibmath-ai-b5-markov-explorer.html) | Code Runner | 🆓 Free preview |
 
 ### Unit C1: Straight Line Geometry
 
@@ -1012,17 +1177,83 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 |---|---|---|
 | Unit C1: Straight Line Geometry | Study Guide | 🔒 Unlockable |
 
+### Unit C2: Surface Areas, Volumes and Circles
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit C2: Surface Areas, Volumes and Circles | Study Guide | 🔒 Unlockable |
+
+### Unit C3: Trigonometry and its Applications
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit C3: Trigonometry and its Applications | Study Guide | 🔒 Unlockable |
+
+### Unit C4: Vectors and Kinematics
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit C4: Vectors and Kinematics | Study Guide | 🔒 Unlockable |
+
 ### Unit C5: Graph Theory
 
 | Product | Type | Tier |
 |---|---|---|
 | [Unit C5: Graph Theory](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Study%20Guides/Unit_C5_Graph_Theory.html) | Study Guide | 🆓 Free preview |
 
+### Unit D1: Univariate Data and Sampling
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit D1: Univariate Data and Sampling | Study Guide | 🔒 Unlockable |
+
+### Unit D2: Bivariate Data
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit D2: Bivariate Data | Study Guide | 🔒 Unlockable |
+
+### Unit D3: Probability
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit D3: Probability | Study Guide | 🔒 Unlockable |
+
+### Unit D4: Probability Distributions
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit D4: Probability Distributions | Study Guide | 🔒 Unlockable |
+
 ### Unit D5: Inferential Statistics
 
 | Product | Type | Tier |
 |---|---|---|
 | [Unit D5: Inferential Statistics](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Study%20Guides/Unit_D5_Inferential_Statistics.html) | Study Guide | 🆓 Free preview |
+
+### Unit E1: Principles of Differential Calculus
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit E1: Principles of Differential Calculus | Study Guide | 🔒 Unlockable |
+
+### Unit E2: Differentiation Techniques
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit E2: Differentiation Techniques | Study Guide | 🔒 Unlockable |
+
+### Unit E3: Integration Techniques
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit E3: Integration Techniques | Study Guide | 🔒 Unlockable |
+
+### Unit E4: Calculus Problem Solving
+
+| Product | Type | Tier |
+|---|---|---|
+| Unit E4: Calculus Problem Solving | Study Guide | 🔒 Unlockable |
 
 ### Unit E5: Differential Equations and Modelling
 
@@ -1039,6 +1270,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit A1: Sequences & Series](https://notes.dingruischolars.com/IB%20Math%20HL/Study%20Guides/Unit_A1_Sequences_and_Series.html) | Study Guide | 🆓 Free preview |
 | [Unit A1: Sequences & Series — IB-Style Practice](https://notes.dingruischolars.com/IB%20Math%20HL/Practice%20Questions/Unit_A1_Sequences_and_Series_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit A1: Sequences & Series — Solutions](https://notes.dingruischolars.com/IB%20Math%20HL/Practice%20Questions/Solutions/Unit_A1_Sequences_and_Series_Solutions.html) | Solutions | 🆓 Free preview |
+| [IB Math AA HL](https://notes.dingruischolars.com/IB%20Math%20HL/Runners/ibmath-aa-a1-series-convergence.html) | Code Runner | 🆓 Free preview |
 
 ### Unit A2: Exponents & Logarithms
 
@@ -1217,6 +1449,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit A1: Kinematics](https://notes.dingruischolars.com/IB%20Physics%20HL/Study%20Guides/Unit_A1_Kinematics.html) | Study Guide | 🆓 Free preview |
 | [Unit A1: Kinematics — IB-Style Practice](https://notes.dingruischolars.com/IB%20Physics%20HL/Practice%20Questions/Unit_A1_Kinematics_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit A1: Kinematics — Solutions](https://notes.dingruischolars.com/IB%20Physics%20HL/Practice%20Questions/Solutions/Unit_A1_Kinematics_Solutions.html) | Solutions | 🆓 Free preview |
+| [IB Physics HL](https://notes.dingruischolars.com/IB%20Physics%20HL/Runners/ibphys-a1-motion-graphs.html) | Code Runner | 🆓 Free preview |
 
 ### Unit A2: Forces and momentum
 

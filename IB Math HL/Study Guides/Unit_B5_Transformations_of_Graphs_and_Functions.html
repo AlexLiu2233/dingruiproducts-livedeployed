@@ -407,20 +407,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -449,8 +457,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <meta name="dingrui:courses" content="hl,sl">
@@ -474,7 +482,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -495,7 +503,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -530,8 +538,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <a href="#s-b5-2"><span data-lang="en">B5.2 Horizontal translations</span><span data-lang="zh">B5.2 横向平移</span></a>
   <a href="#s-b5-3"><span data-lang="en">B5.3 Vertical and horizontal stretches</span><span data-lang="zh">B5.3 纵向与横向伸缩</span></a>
   <a href="#s-b5-4"><span data-lang="en">B5.4 Reflections</span><span data-lang="zh">B5.4 反射</span></a>
-  <a href="#s-b5-5"><span data-lang="en">B5.5 Absolute-value transformations (HL)</span><span data-lang="zh">B5.5 绝对值变换（HL）</span></a>
-  <a href="#s-b5-6"><span data-lang="en">B5.6 Reciprocal $1/f(x)$ (HL)</span><span data-lang="zh">B5.6 倒数函数 $1/f(x)$（HL）</span></a>
+  <a href="#s-b5-5" data-course="hl"><span data-lang="en">B5.5 Absolute-value transformations (HL)</span><span data-lang="zh">B5.5 绝对值变换（HL）</span></a>
+  <a href="#s-b5-6" data-course="hl"><span data-lang="en">B5.6 Reciprocal $1/f(x)$ (HL)</span><span data-lang="zh">B5.6 倒数函数 $1/f(x)$（HL）</span></a>
   <a href="#exam-strategy"><span data-lang="en">Exam Strategy</span><span data-lang="zh">考试策略</span></a>
   <a href="#flashcards"><span data-lang="en">Flashcards</span><span data-lang="zh">闪卡</span></a>
   <a href="#unit-quiz"><span data-lang="en">Practice Quiz</span><span data-lang="zh">练习测验</span></a>
@@ -539,7 +547,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">23 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">22 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
         <a class="sidebar-course-link" href="Unit_A1_Sequences_and_Series.html"><span data-lang="en">Unit A1: Sequences &amp; Series</span><span data-lang="zh">单元 A1：数列与级数</span></a>
         <a class="sidebar-course-link" href="Unit_A2_Exponents_and_Logarithms.html"><span data-lang="en">Unit A2: Exponents &amp; Logarithms</span><span data-lang="zh">单元 A2：指数与对数</span></a>
@@ -551,7 +559,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
         <a class="sidebar-course-link" href="Unit_B3_Functions_with_Asymptotes.html"><span data-lang="en">Unit B3: Functions with Asymptotes</span><span data-lang="zh">单元 B3：含渐近线的函数</span></a>
         <a class="sidebar-course-link" href="Unit_B4_Trigonometric_Functions.html"><span data-lang="en">Unit B4: Trigonometric Functions</span><span data-lang="zh">单元 B4：三角函数</span></a>
         <a class="sidebar-course-link sidebar-course-link--current" href="Unit_B5_Transformations_of_Graphs_and_Functions.html" aria-current="page"><span data-lang="en">Unit B5: Transformations of Graphs and Functions</span><span data-lang="zh">单元 B5：图像与函数的变换</span></a>
-        <a class="sidebar-course-link" href="https://www.dingruischolars.com/signup?utm_source=notes&utm_medium=crosslink_lock&utm_campaign=ib_math_hl&utm_content=unit_b5_transformations_of_graphs_and_functions__gated_en"><span data-lang="en">Unit C: Geometry</span><span data-lang="zh">单元 C：几何</span></a>
         <a class="sidebar-course-link" href="Unit_C1_Surface_Areas_Volumes_Circles.html"><span data-lang="en">Unit C1: Surface Areas, Volumes and Measurement in Circles</span><span data-lang="zh">单元 C1：表面积、体积与圆的度量</span></a>
         <a class="sidebar-course-link" href="Unit_C2_Trigonometry_Applications.html"><span data-lang="en">Unit C2: Trigonometry and its Applications</span><span data-lang="zh">单元 C2：三角学及其应用</span></a>
         <a class="sidebar-course-link" href="Unit_C3_Vectors.html"><span data-lang="en">Unit C3: Vectors</span><span data-lang="zh">单元 C3：向量</span></a>
@@ -577,12 +584,19 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="hero-overline">IB Mathematics: Analysis &amp; Approaches HL · 鼎睿学苑</div>
   <h1><span data-lang="en">Unit B5: Transformations of<br>Graphs and Functions</span><span data-lang="zh">单元 B5：图像与函数的变换</span></h1>
   <p class="hero-sub">
-    <span data-lang="en">Functions are rarely studied in isolation. A new graph is often nothing more than a familiar one shifted, stretched, reflected, or composed under absolute value or reciprocal. This unit catalogues the standard moves: vertical and horizontal translation, vertical and horizontal stretch (or compression), reflection in either axis, and at HL the absolute-value and reciprocal transformations. The pattern is mechanical once the algebra is read with care: every change to the input acts on the $x$-coordinates in the opposite sense, and every change to the output acts on the $y$-coordinates in the direct sense.</span><span data-lang="zh">函数很少孤立出现。新图像往往不过是熟悉图像经过平移、伸缩、反射，或在 HL 阶段再经过绝对值与倒数变换之后的结果。本单元梳理各种标准变换：纵向与横向平移、纵向与横向伸缩、关于两坐标轴的反射，以及 HL 才学的绝对值变换与倒数变换。规律一旦理清便相当机械：对输入的任何改动按相反方向作用于 $x$ 坐标，对输出的任何改动按相同方向作用于 $y$ 坐标。</span>
+    <span data-lang="en">A new graph can be a familiar one that has been shifted, stretched or reflected. This unit catalogues those standard moves: vertical and horizontal translations, vertical and horizontal stretches (or compressions), and reflections in either axis.</span><span data-lang="zh">新图像可以是熟悉图像经过平移、伸缩或反射之后的结果。本单元梳理这些标准变换：纵向与横向平移、纵向与横向伸缩（或压缩），以及关于两坐标轴的反射。</span>
+  </p>
+  <p class="hero-sub">
+    <span data-lang="en">The pattern is mechanical once the algebra is read with care: every change to the input acts on the $x$-coordinates in the opposite sense, and every change to the output acts on the $y$-coordinates in the direct sense.</span><span data-lang="zh">规律一旦理清便相当机械：对输入的任何改动按相反方向作用于 $x$ 坐标，对输出的任何改动按相同方向作用于 $y$ 坐标。</span>
+  </p>
+  <p class="hero-sub" data-course="hl">
+    <span data-lang="en">The HL view adds the absolute-value transformations and the reciprocal transformation (AHL 2.16).</span><span data-lang="zh">HL 视图还包括绝对值变换与倒数变换（AHL 2.16）。</span>
   </p>
   <div class="hero-meta">
     <span class="chip chip-maroon" data-course="hl">IB AA HL · Topic 2.11 / 2.16</span>
     <span class="chip chip-maroon" data-course="sl">IB AA SL · Topic 2.11</span>
-    <span class="chip chip-purple"><span data-lang="en">6 Concepts · SL + HL mix</span><span data-lang="zh">6 个核心概念 · SL + HL 混合</span></span>
+    <span class="chip chip-purple" data-course="hl"><span data-lang="en">SL core + HL extension</span><span data-lang="zh">SL 核心 + HL 拓展</span></span>
+    <span class="chip chip-purple" data-course="sl"><span data-lang="en">SL core</span><span data-lang="zh">SL 核心</span></span>
   </div>
 </section>
 
@@ -639,7 +653,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <strong>对定义域和值域的影响。</strong>定义域不变。值域整体平移 $k$：若 $f$ 的值域为 $[m, M]$，则 $f + k$ 的值域为 $[m + k, M + k]$。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.1: shifted parabola</span><span data-lang="zh">B5.1 例题：平移的抛物线</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.1: shifted parabola [Paper 1 · No Calc]</span><span data-lang="zh">B5.1 例题：平移的抛物线 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Starting from $y = x^{2}$, sketch $y = x^{2} - 3$. State the vertex, the range, and the $x$-intercepts of the new graph.</span><span data-lang="zh">由 $y = x^{2}$ 画出 $y = x^{2} - 3$。写出新图像的顶点、值域与 $x$ 截距。</span></p>
   </div>
@@ -655,7 +669,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.1b: translated exponential</span><span data-lang="zh">B5.1b 例题：平移后的指数函数</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.1b: translated exponential [Paper 1 · No Calc]</span><span data-lang="zh">B5.1b 例题：平移后的指数函数 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Let $f(x) = 2^{x}$. The graph of $g$ is the graph of $f$ translated by the vector $\binom{0}{-4}$. Write down $g(x)$, then state the horizontal asymptote, the range and both intercepts of the graph of $g$.</span><span data-lang="zh">设 $f(x) = 2^{x}$。$g$ 的图像是 $f$ 的图像按向量 $\binom{0}{-4}$ 平移所得。写出 $g(x)$，再写出 $g$ 的图像的水平渐近线、值域与两个截距。</span></p>
   </div>
@@ -675,16 +689,31 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: why every $y$-coordinate increases by exactly $k$</span><span data-lang="zh">深入：为何每个 $y$ 坐标恰好增加 $k$</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Take a point $(a, b)$ on the graph of $y = f(x)$, so $b = f(a)$. The transformed equation is $y = f(x) + k$. Evaluating at $x = a$ gives $y = f(a) + k = b + k$. The new graph therefore passes through $(a, b + k)$ for every original point $(a, b)$. The $x$-coordinate is preserved, the $y$-coordinate increases by $k$, and the figure as a whole rises by $k$.</p>
-      <p data-lang="zh">设 $(a, b)$ 是 $y = f(x)$ 的图像上一点，即 $b = f(a)$。变换后方程 $y = f(x) + k$ 在 $x = a$ 处取值 $y = f(a) + k = b + k$。新图像因此过点 $(a, b + k)$。$x$ 坐标不变，$y$ 坐标加 $k$，整张图上升 $k$。</p>
-    </div>
-  </details>
+  <h3><span data-lang="en">Why the rule works</span><span data-lang="zh">规则为何成立</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: why every output rises by the same amount</span><span data-lang="zh">推导：为何每个输出都增加同样的量</span></div>
+    <p data-lang="en">Take a point $(a, b)$ on the graph of $y = f(x)$, so $b = f(a)$. The transformed equation is $y = f(x) + k$.</p>
+    <p data-lang="zh">设 $(a, b)$ 是 $y = f(x)$ 的图像上一点，即 $b = f(a)$。变换后的方程为 $y = f(x) + k$。</p>
+    <p data-lang="en">Evaluating at $x = a$ gives $y = f(a) + k = b + k$. The new graph therefore passes through $(a, b + k)$ for every original point $(a, b)$.</p>
+    <p data-lang="zh">在 $x = a$ 处取值得 $y = f(a) + k = b + k$。因此对原图上每个点 $(a, b)$，新图像都经过 $(a, b + k)$。</p>
+    <p data-lang="en">The $x$-coordinate is preserved, the $y$-coordinate increases by $k$, and the figure as a whole rises by $k$.</p>
+    <p data-lang="zh">$x$ 坐标不变，$y$ 坐标加 $k$，整张图上升 $k$。</p>
+  </div>
 
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: equations that draw curves</span><span data-lang="zh">历史：能画出曲线的方程</span></div>
+    <p data-lang="en">Around 1350, Nicole Oresme pictured a changing quantity, such as a speed, as a row of vertical lengths standing on a base line. Scholars of his time studied such changing qualities under the name "latitude of forms", and his pictures are an early step towards the graph.</p>
+    <p data-lang="zh">约 1350 年，尼科尔·奥雷姆（Nicole Oresme）把一个变化的量（例如速度）画成立在一条底线上的一排竖直线段。当时的学者把这类变化的性质称为"形态幅度"（<code>latitude of forms</code>），他的图示是走向函数图像的早期一步。</p>
+    <p data-lang="en">In 1637, René Descartes published <em>La Géométrie</em> as an appendix to his <em>Discourse on the Method</em>. It showed how an equation in two unknowns describes a curve, the idea behind every graph in this unit. Pierre de Fermat reached similar ideas independently in the same decade.</p>
+    <p data-lang="zh">1637 年，笛卡儿（René Descartes）把《几何学》（<em>La Géométrie</em>）作为《方法论》（<em>Discourse on the Method</em>）的附录出版。书中说明含两个未知数的方程如何描述一条曲线，这正是本单元每张图像背后的思想。费马（Pierre de Fermat）在同一个十年里独立得到了相似的思想。</p>
+    <p data-lang="en">Describing a new graph as a translation, stretch or reflection of an old one is a teaching framework that came much later; no single author is credited with it.</p>
+    <p data-lang="zh">把新图像描述为旧图像的平移、伸缩或反射，是晚得多才形成的教学框架，并不归功于某一位作者。</p>
+    <p><a href="https://en.wikipedia.org/wiki/La_G%C3%A9om%C3%A9trie" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: La Géométrie</span><span data-lang="zh">维基百科：La Géométrie（《几何学》）</span></a> · <a href="https://en.wikipedia.org/wiki/Nicole_Oresme" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Nicole Oresme</span><span data-lang="zh">维基百科：Nicole Oresme（奥雷姆）</span></a> · <a href="https://openstax.org/details/books/precalculus-2e" target="_blank" rel="noopener"><span data-lang="en">OpenStax: Precalculus 2e (free textbook)</span><span data-lang="zh">OpenStax：Precalculus 2e（免费教材）</span></a></p>
+  </div>
+
+  <h3><span data-lang="en">Inside or outside the bracket</span><span data-lang="zh">括号内还是括号外</span></h3>
   <div class="concept-box red">
-    <strong style="color: var(--red);"><span data-lang="en">Pitfall: $+ k$ inside versus outside</span><span data-lang="zh">陷阱：括号内外的 $+ k$</span></strong>
+    <strong><span data-lang="en">Pitfall: a constant inside or outside the bracket</span><span data-lang="zh">陷阱：常数在括号内还是括号外</span></strong>
     <span data-lang="en">$y = f(x) + k$ is a <em>vertical</em> shift. $y = f(x + k)$ is a <em>horizontal</em> shift. The $+ k$ outside the function is vertical (up by $k$); the $+ k$ inside the function is horizontal (left by $k$, opposite sign). Before moving anything, check which side of the bracket the constant is on.</span><span data-lang="zh">$y = f(x) + k$ 是<em>纵向</em>平移，$y = f(x + k)$ 是<em>横向</em>平移。括号外的 $+ k$ 表示向上平移 $k$；括号内的 $+ k$ 表示向左平移 $k$（符号相反）。动手前先看常数在括号内还是括号外。</span>
   </div>
 
@@ -703,8 +732,12 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">When a translation is given as a column vector, the top entry is the horizontal move and the bottom entry the vertical move: $\binom{0}{-4}$ means $y = f(x) - 4$. After sketching, label the image of every labelled point of the original graph with its new coordinates, and move any horizontal asymptote with the curve: a translated curve still drawn approaching $y = 0$ is an incorrect sketch. Describe the move with its direction, for example &quot;translation 4 units down&quot;.</p>
-    <p data-lang="zh">平移以列向量给出时，上面一项是横向移动，下面一项是纵向移动：$\binom{0}{-4}$ 表示 $y = f(x) - 4$。画完后，把原图每个已标注点的像连同新坐标标出，并让水平渐近线随曲线一起移动：平移后的曲线若仍画成趋近 $y = 0$，就是错误的草图。描述变换时写明方向，例如 &quot;<code>translation 4 units down</code>&quot;（向下平移 4 个单位）。</p>
+    <p data-lang="en">When a translation is given as a column vector, the top entry is the horizontal move and the bottom entry the vertical move: $\binom{0}{-4}$ means $y = f(x) - 4$.</p>
+    <p data-lang="zh">平移以列向量给出时，上面一项是横向移动，下面一项是纵向移动：$\binom{0}{-4}$ 表示 $y = f(x) - 4$。</p>
+    <p data-lang="en">After sketching, label the image of every labelled point of the original graph with its new coordinates. Move any horizontal asymptote with the curve: a translated curve still drawn approaching $y = 0$ is an incorrect sketch.</p>
+    <p data-lang="zh">画完后，把原图每个已标注点的像连同新坐标标出。让水平渐近线随曲线一起移动：平移后的曲线若仍画成趋近 $y = 0$，就是错误的草图。</p>
+    <p data-lang="en">Describe the move with its direction, for example &quot;translation 4 units down&quot;.</p>
+    <p data-lang="zh">描述变换时写明方向，例如 &quot;<code>translation 4 units down</code>&quot;（向下平移 4 个单位）。</p>
   </div>
 
   <div class="sg-check">
@@ -752,24 +785,29 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="cram-cheat" data-lang="en">
     <strong>The rule.</strong> If $y = f(x)$ has graph $G$, then
     $$ y \;=\; f(x - h) $$
-    has graph $G$ translated <strong>right by $h$</strong> if $h &gt; 0$, and <strong>left by $|h|$</strong> if $h &lt; 0$. The sign convention is the opposite of what most students expect: subtracting from the input shifts to the right.
+    has graph $G$ translated <strong>right by $h$</strong> if $h &gt; 0$, and <strong>left by $|h|$</strong> if $h &lt; 0$. The sign looks reversed: subtracting $h$ from the input shifts the graph to the right.
     <br><br>
     <strong>Effect on domain and range.</strong> Range is unchanged. Domain shifts by $h$: if $f$ has domain $[a, b]$, then $f(x - h)$ has domain $[a + h, b + h]$.
   </div>
   <div class="cram-cheat" data-lang="zh">
     <strong>规则。</strong>设 $y = f(x)$ 的图像为 $G$，则
     $$ y \;=\; f(x - h) $$
-    的图像是 $G$ <strong>向右平移 $h$ 个单位</strong>（$h &gt; 0$）或 <strong>向左平移 $|h|$ 个单位</strong>（$h &lt; 0$）。符号方向恰与多数学生的直觉相反：输入减去一个量，图像向右移。
+    的图像是 $G$ <strong>向右平移 $h$ 个单位</strong>（$h &gt; 0$）或 <strong>向左平移 $|h|$ 个单位</strong>（$h &lt; 0$）。符号看起来是反的：输入减去 $h$，图像向右移。
     <br><br>
     <strong>对定义域和值域的影响。</strong>值域不变。定义域整体平移 $h$：若 $f$ 的定义域为 $[a, b]$，则 $f(x - h)$ 的定义域为 $[a + h, b + h]$。
   </div>
 
-  <div class="concept-box orange">
-    <strong style="color: var(--orange);"><span data-lang="en">Why the sign is opposite</span><span data-lang="zh">为何符号方向相反</span></strong>
-    <span data-lang="en">The new graph passes through the point where the new input $x - h$ equals the original input $x'$. Solving $x - h = x'$ gives $x = x' + h$, so the point originally at $x'$ now sits at $x' + h$, that is, $h$ units to the right. The minus sign in $f(x - h)$ becomes a plus sign in the geometric shift.</span><span data-lang="zh">新图像经过的那一点须使新输入 $x - h$ 等于原输入 $x'$。由 $x - h = x'$ 解出 $x = x' + h$，即原本位于 $x'$ 的点如今位于 $x' + h$，恰好向右移 $h$ 个单位。$f(x - h)$ 中的减号在几何平移上反而成了加号。</span>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: why a minus sign inside moves the graph right</span><span data-lang="zh">推导：为何括号内的减号使图像右移</span></div>
+    <p data-lang="en">Let $(p, q)$ be any point on $y = f(x)$, so $f(p) = q$. Look for the $x$-value at which the new graph $y = f(x - h)$ has the same height $q$.</p>
+    <p data-lang="zh">设 $(p, q)$ 是 $y = f(x)$ 上任意一点，即 $f(p) = q$。找出新图像 $y = f(x - h)$ 在哪个 $x$ 处取同样的高度 $q$。</p>
+    <p data-lang="en">That needs $f(x - h) = f(p)$, which holds when $x - h = p$, that is, $x = p + h$. So $(p, q)$ maps to $(p + h, q)$: when $h &gt; 0$, every point moves $h$ units to the right.</p>
+    <p data-lang="zh">这要求 $f(x - h) = f(p)$，当 $x - h = p$ 即 $x = p + h$ 时成立。所以 $(p, q)$ 映到 $(p + h, q)$：$h &gt; 0$ 时每个点都向右移 $h$ 个单位。</p>
+    <p data-lang="en">Check with $f(x) = x^{2}$ and $h = 3$: the vertex $(0, 0)$ should move to $(3, 0)$, and indeed $(3 - 3)^{2} = 0$. The minus sign in $f(x - h)$ becomes a plus sign in the geometric shift.</p>
+    <p data-lang="zh">用 $f(x) = x^{2}$、$h = 3$ 检验：顶点 $(0, 0)$ 应移到 $(3, 0)$，而 $(3 - 3)^{2} = 0$ 确实成立。$f(x - h)$ 中的减号在几何平移上成了加号。</p>
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.2: shifted parabola</span><span data-lang="zh">B5.2 例题：横向平移的抛物线</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.2: shifted parabola [Paper 1 · No Calc]</span><span data-lang="zh">B5.2 例题：横向平移的抛物线 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Sketch $y = (x - 2)^{2}$ starting from $y = x^{2}$. State the vertex and the axis of symmetry.</span><span data-lang="zh">由 $y = x^{2}$ 画出 $y = (x - 2)^{2}$。写出顶点与对称轴。</span></p>
   </div>
@@ -798,16 +836,16 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.2b: effect on domain</span><span data-lang="zh">B5.2b 例题：对定义域的影响</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.2b: effect on domain [Paper 1 · No Calc]</span><span data-lang="zh">B5.2b 例题：对定义域的影响 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">$f(x) = \sqrt{x}$ has domain $[0, \infty)$. State the domain of $g(x) = f(x + 3)$.</span><span data-lang="zh">$f(x) = \sqrt{x}$ 的定义域为 $[0, \infty)$。求 $g(x) = f(x + 3)$ 的定义域。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Identify $h$.</strong> Write $f(x+3) = f(x - (-3))$, so $h = -3$: a shift $3$ units to the left.</p>
     <p data-lang="zh"><strong>识别 $h$。</strong>把 $f(x+3)$ 写作 $f(x - (-3))$，故 $h = -3$：向左平移 $3$ 个单位。</p>
-    <p data-lang="en"><strong>Shift the domain by $h$.</strong> Using the domain rule $[a,b] \to [a+h, b+h]$ with $a=0$, $b=\infty$, $h=-3$:</p>
-    <p data-lang="zh"><strong>把定义域平移 $h$。</strong>用定义域规则 $[a,b] \to [a+h, b+h]$，代入 $a=0$、$b=\infty$、$h=-3$：</p>
-    $$ \text{domain of } g \;=\; [0 + (-3), \infty) \;=\; [-3, \infty). $$
+    <p data-lang="en"><strong>Shift the domain by $h$.</strong> Using the domain rule $[a,b] \to [a+h, b+h]$ with $a=0$, $b=\infty$, $h=-3$, the domain of $g$ is:</p>
+    <p data-lang="zh"><strong>把定义域平移 $h$。</strong>用定义域规则 $[a,b] \to [a+h, b+h]$，代入 $a=0$、$b=\infty$、$h=-3$，$g$ 的定义域为：</p>
+    $$ [0 + (-3), \infty) \;=\; [-3, \infty). $$
     <p data-lang="en"><strong>Direct check.</strong> $g(x) = \sqrt{x+3}$ requires $x + 3 \ge 0$, i.e. $x \ge -3$. This matches the shifted domain exactly: the algebra and the transformation rule agree.</p>
     <p data-lang="zh"><strong>直接验证。</strong>$g(x) = \sqrt{x+3}$ 要求 $x + 3 \ge 0$，即 $x \ge -3$。与平移后的定义域完全吻合：代数计算与变换规则一致。</p>
   </div>
@@ -815,8 +853,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">For a translation by $\binom{h}{k}$, replace $x$ by $x - h$ and add $k$: the vector $\binom{-2}{5}$ applied to $y = x^{2}$ gives $y = (x + 2)^{2} + 5$, not $y = (x - 2)^{2} + 5$. Before moving on, check one point: the image of $(0, 0)$ is $(-2, 5)$, and $(-2 + 2)^{2} + 5 = 5$ confirms it. In words, always give the direction (&quot;2 units to the left&quot;); &quot;a horizontal translation of 2&quot; does not say which way.</p>
-    <p data-lang="zh">按 $\binom{h}{k}$ 平移时，把 $x$ 换成 $x - h$ 再加 $k$：向量 $\binom{-2}{5}$ 作用于 $y = x^{2}$ 得 $y = (x + 2)^{2} + 5$，而不是 $y = (x - 2)^{2} + 5$。写完后验一个点：$(0, 0)$ 的像是 $(-2, 5)$，$(-2 + 2)^{2} + 5 = 5$ 得到确认。用文字描述时务必写出方向（&quot;<code>2 units to the left</code>&quot;，向左 2 个单位）；只写&quot;横向平移 2&quot;没有说明方向。</p>
+    <p data-lang="en">For a translation by $\binom{h}{k}$, replace $x$ by $x - h$ and add $k$: the vector $\binom{-2}{5}$ applied to $y = x^{2}$ gives $y = (x + 2)^{2} + 5$, not $y = (x - 2)^{2} + 5$.</p>
+    <p data-lang="zh">按 $\binom{h}{k}$ 平移时，把 $x$ 换成 $x - h$ 再加 $k$：向量 $\binom{-2}{5}$ 作用于 $y = x^{2}$ 得 $y = (x + 2)^{2} + 5$，而不是 $y = (x - 2)^{2} + 5$。</p>
+    <p data-lang="en">Before moving on, check one point: the image of $(0, 0)$ is $(-2, 5)$, and $(-2 + 2)^{2} + 5 = 5$ confirms it. In words, always give the direction (&quot;2 units to the left&quot;); &quot;a horizontal translation of 2&quot; does not say which way.</p>
+    <p data-lang="zh">写完后验一个点：$(0, 0)$ 的像是 $(-2, 5)$，$(-2 + 2)^{2} + 5 = 5$ 得到确认。用文字描述时务必写出方向（&quot;<code>2 units to the left</code>&quot;，向左 2 个单位）；只写&quot;横向平移 2&quot;没有说明方向。</p>
   </div>
 
   <div class="sg-check">
@@ -832,6 +872,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">The graph of $y = f(x)$ has a vertical asymptote $x = 2$ and an $x$-intercept $(-3, 0)$. Find the vertical asymptote and the $x$-intercept of the graph of $y = f(x + 4)$.</span><span data-lang="zh">$y = f(x)$ 的图像有竖直渐近线 $x = 2$ 与 $x$ 轴截距 $(-3, 0)$。求 $y = f(x + 4)$ 的图像的竖直渐近线与 $x$ 轴截距。</span></summary>
       <div class="sg-a"><p data-lang="en">$f(x + 4)$ is a translation $4$ units to the left, so every $x$-value decreases by $4$: the asymptote becomes $x = 2 - 4 = -2$ and the intercept becomes $(-3 - 4, 0) = (-7, 0)$. Check: at $x = -7$ the input is $-7 + 4 = -3$, an old zero.</p><p data-lang="zh">$f(x + 4)$ 是向左平移 $4$ 个单位，每个 $x$ 值减 $4$：渐近线变为 $x = 2 - 4 = -2$，截距变为 $(-3 - 4, 0) = (-7, 0)$。验证：$x = -7$ 时输入为 $-7 + 4 = -3$，正是原来的零点。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain, using the vertex of $y = x^{2}$, why $y = (x - 3)^{2}$ is a translation $3$ units to the right and not to the left.</span><span data-lang="zh">利用 $y = x^{2}$ 的顶点，解释为何 $y = (x - 3)^{2}$ 是向右而不是向左平移 $3$ 个单位。</span></summary>
+      <div class="sg-a"><p data-lang="en">The vertex of $y = x^{2}$ is where the bracket is $0$. For $y = (x - 3)^{2}$ the bracket $x - 3$ is $0$ when $x = 3$, so the vertex is $(3, 0)$, three units to the right of $(0, 0)$. A move to the left would need the bracket to vanish at $x = -3$, which is $y = (x + 3)^{2}$.</p><p data-lang="zh">$y = x^{2}$ 的顶点在括号为 $0$ 处。对 $y = (x - 3)^{2}$，括号 $x - 3$ 在 $x = 3$ 时为 $0$，所以顶点是 $(3, 0)$，在 $(0, 0)$ 右侧三个单位。向左平移则要求括号在 $x = -3$ 处为零，那是 $y = (x + 3)^{2}$。</p></div>
     </details>
   </div>
 </section>
@@ -880,9 +924,17 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     把 $G$ <strong>横向拉伸 $1/|b|$ 倍</strong>（$|b| &gt; 1$ 时 $1/|b| &lt; 1$，即压缩）。若 $b &lt; 0$ 还要关于 $y$ 轴反射。每个 $x$ 坐标除以 $b$，$y$ 坐标不变。
   </div>
 
-  <div class="concept-box orange">
-    <strong style="color: var(--orange);"><span data-lang="en">The asymmetry: $a$ acts directly, $b$ acts reciprocally</span><span data-lang="zh">不对称：$a$ 直接作用，$b$ 取倒数作用</span></strong>
-    <span data-lang="en">Vertical stretch factor is exactly $a$. Horizontal stretch factor is $1/b$, not $b$. The reason is the same as the sign flip for horizontal translations: to undo the input transformation, you must solve $b x = x'$ for $x$, giving $x = x' / b$. So a point originally at $x'$ now sits at $x' / b$, that is, scaled by $1/b$.</span><span data-lang="zh">纵向伸缩系数恰为 $a$。横向伸缩系数是 $1/b$，而非 $b$。原因与横向平移的"符号反转"同理：要倒推输入变换，须由 $b x = x'$ 解出 $x = x' / b$，故原在 $x'$ 的点如今位于 $x' / b$，即按 $1/b$ 缩放。</span>
+  <h3><span data-lang="en">Why the horizontal factor is a reciprocal</span><span data-lang="zh">横向系数为何取倒数</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: why the horizontal scale factor is the reciprocal</span><span data-lang="zh">推导：为何横向比例系数取倒数</span></div>
+    <p data-lang="en">Let $(p, q)$ lie on $y = f(x)$, so $f(p) = q$. On $y = f(bx)$ the same height $q$ is reached where $bx = p$, that is, at $x = \dfrac{p}{b}$.</p>
+    <p data-lang="zh">设 $(p, q)$ 在 $y = f(x)$ 上，即 $f(p) = q$。在 $y = f(bx)$ 上，同样的高度 $q$ 在 $bx = p$ 处取到，即 $x = \dfrac{p}{b}$。</p>
+    <p data-lang="en">So $(p, q)$ maps to $\left(\dfrac{p}{b}, q\right)$: every $x$-coordinate is multiplied by $\dfrac{1}{b}$, a horizontal stretch with scale factor $\dfrac{1}{b}$. With $b = 2$ the graph is squeezed towards the $y$-axis, not pulled away from it.</p>
+    <p data-lang="zh">所以 $(p, q)$ 映到 $\left(\dfrac{p}{b}, q\right)$：每个 $x$ 坐标乘以 $\dfrac{1}{b}$，即比例系数为 $\dfrac{1}{b}$ 的横向伸缩。$b = 2$ 时图像向 $y$ 轴压缩，而不是被拉远。</p>
+    <p data-lang="en">Compare $y = a f(x)$: the output is multiplied by $a$ after $f$ acts, so $(p, q)$ maps to $(p, aq)$ and the vertical scale factor is $a$ itself. The reason for the reciprocal is the same as for the sign flip in a horizontal translation: undoing the change to the input means solving $bx = p$.</p>
+    <p data-lang="zh">对比 $y = a f(x)$：输出在 $f$ 作用之后乘以 $a$，所以 $(p, q)$ 映到 $(p, aq)$，纵向比例系数就是 $a$ 本身。取倒数的原因与横向平移的符号反转相同：撤销对输入的改动，就是解 $bx = p$。</p>
+    <p data-lang="en">Check with Figure 1: $f(x) = 4x - x^{2}$ has maximum $(2, 4)$, and $f(2x)$ reaches the height $4$ where $2x = 2$, at $(1, 4)$.</p>
+    <p data-lang="zh">用图 1 检验：$f(x) = 4x - x^{2}$ 的最大值点为 $(2, 4)$，而 $f(2x)$ 在 $2x = 2$ 处达到高度 $4$，即 $(1, 4)$。</p>
   </div>
 
   <figure class="sg-fig" role="group">
@@ -909,8 +961,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <text class="mut" data-lang="zh" x="148.0" y="313.0" text-anchor="middle">1</text>
       <text class="mut" data-lang="en" x="260.0" y="313.0" text-anchor="middle">3</text>
       <text class="mut" data-lang="zh" x="260.0" y="313.0" text-anchor="middle">3</text>
-      <text class="mut" data-lang="en" x="316.0" y="313.0" text-anchor="middle">4</text>
-      <text class="mut" data-lang="zh" x="316.0" y="313.0" text-anchor="middle">4</text>
       <text class="mut" data-lang="en" x="87.0" y="246.0" text-anchor="end">1</text>
       <text class="mut" data-lang="zh" x="87.0" y="246.0" text-anchor="end">1</text>
       <text class="mut" data-lang="en" x="87.0" y="190.0" text-anchor="end">2</text>
@@ -932,8 +982,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <text class="lbl c1t" data-lang="zh" x="210.0" y="66.0">(2, 4)</text>
       <text class="lbl c3t" data-lang="en" x="142.0" y="66.0" text-anchor="end">(1, 4)</text>
       <text class="lbl c3t" data-lang="zh" x="142.0" y="66.0" text-anchor="end">(1, 4)</text>
-      <text class="lbl c2t" data-lang="en" x="204.0" y="177.0" text-anchor="middle">(2, 2)</text>
-      <text class="lbl c2t" data-lang="zh" x="204.0" y="177.0" text-anchor="middle">(2, 2)</text>
+      <text class="lbl c2t" data-lang="en" x="212.0" y="177.0">(2, 2)</text>
+      <text class="lbl c2t" data-lang="zh" x="212.0" y="177.0">(2, 2)</text>
       <line class="c1" x1="268.4" y1="32.0" x2="290.4" y2="32.0"/>
       <text class="lbl c1t" data-lang="en" x="296.4" y="36.0">y = f(x)</text>
       <text class="lbl c1t" data-lang="zh" x="296.4" y="36.0">y = f(x)</text>
@@ -947,7 +997,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <figcaption><span data-lang="en">Figure 1. Two stretches of $f(x) = 4x - x^{2}$, drawn with equal scales on both axes. The vertical stretch $y = \tfrac{1}{2} f(x)$ (scale factor $\tfrac{1}{2}$) halves every $y$-coordinate: the maximum $(2, 4)$ moves to $(2, 2)$ and the $x$-intercepts $0$ and $4$ stay fixed. The horizontal stretch $y = f(2x)$ (scale factor $\tfrac{1}{2}$) halves every $x$-coordinate: the maximum moves to $(1, 4)$, the intercept $4$ moves to $2$, and the height is unchanged.</span><span data-lang="zh">图 1. $f(x) = 4x - x^{2}$ 的两种伸缩，两坐标轴比例相同。纵向伸缩 $y = \tfrac{1}{2} f(x)$（比例系数 $\tfrac{1}{2}$）把每个 $y$ 坐标减半：最大值点 $(2, 4)$ 移到 $(2, 2)$，$x$ 轴截距 $0$ 与 $4$ 不动。横向伸缩 $y = f(2x)$（比例系数 $\tfrac{1}{2}$）把每个 $x$ 坐标减半：最大值点移到 $(1, 4)$，截距 $4$ 移到 $2$，高度不变。</span></figcaption>
   </figure>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.3: stretching a sine curve</span><span data-lang="zh">B5.3 例题：正弦曲线的伸缩</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.3: stretching a sine curve [Paper 1 · No Calc]</span><span data-lang="zh">B5.3 例题：正弦曲线的伸缩 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Starting from $y = \sin x$, describe in turn the graphs of (a) $y = 3 \sin x$, (b) $y = \sin(2 x)$, and (c) $y = 3 \sin(2 x)$. State the amplitude and period of each.</span><span data-lang="zh">由 $y = \sin x$ 出发，依次描述 (a) $y = 3 \sin x$、(b) $y = \sin(2 x)$、(c) $y = 3 \sin(2 x)$ 的图像，并写出各自的振幅与周期。</span></p>
   </div>
@@ -974,7 +1024,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.3b: negative $b$: stretch and reflection together</span><span data-lang="zh">B5.3b 例题：$b$ 为负：伸缩与反射同时发生</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.3b: negative $b$: stretch and reflection together [Paper 1 · No Calc]</span><span data-lang="zh">B5.3b 例题：$b$ 为负：伸缩与反射同时发生 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Describe the transformation of $y = f(x)$ that produces $y = f(-2x)$.</span><span data-lang="zh">描述把 $y = f(x)$ 变为 $y = f(-2x)$ 的变换。</span></p>
   </div>
@@ -992,8 +1042,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Give the scale factor of a horizontal stretch as the reciprocal: $y = f(3x)$ is a horizontal stretch with scale factor $\tfrac{1}{3}$, and calling it &quot;a horizontal stretch by 3&quot; describes a different graph. Name the direction with the factor, for example &quot;vertical stretch, scale factor 2&quot;. Check the answer with an invariant point: under a vertical stretch the $x$-intercepts do not move, and under a horizontal stretch the $y$-intercept does not move.</p>
-    <p data-lang="zh">横向伸缩的比例系数要写倒数：$y = f(3x)$ 是比例系数为 $\tfrac{1}{3}$ 的横向伸缩，写成&quot;横向伸缩 3 倍&quot;描述的是另一张图。写出方向和系数，例如 &quot;<code>vertical stretch, scale factor 2</code>&quot;。用不变点检查：纵向伸缩时 $x$ 轴截距不动，横向伸缩时 $y$ 轴截距不动。</p>
+    <p data-lang="en">Give the scale factor of a horizontal stretch as the reciprocal: $y = f(3x)$ is a horizontal stretch with scale factor $\tfrac{1}{3}$, and calling it &quot;a horizontal stretch by 3&quot; describes a different graph.</p>
+    <p data-lang="zh">横向伸缩的比例系数要写倒数：$y = f(3x)$ 是比例系数为 $\tfrac{1}{3}$ 的横向伸缩，写成&quot;横向伸缩 3 倍&quot;描述的是另一张图。</p>
+    <p data-lang="en">Name the direction with the factor, for example &quot;vertical stretch, scale factor 2&quot;. Check the answer with an invariant point: under a vertical stretch the $x$-intercepts do not move, and under a horizontal stretch the $y$-intercept does not move.</p>
+    <p data-lang="zh">写出方向和系数，例如 &quot;<code>vertical stretch, scale factor 2</code>&quot;（纵向伸缩，比例系数 2）。用不变点检查：纵向伸缩时 $x$ 轴截距不动，横向伸缩时 $y$ 轴截距不动。</p>
   </div>
 
   <div class="sg-check">
@@ -1009,6 +1061,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">Describe two stretches that map $y = \sin x$ onto $y = 4 \sin(3x)$, and state the amplitude and the period of the new graph.</span><span data-lang="zh">描述把 $y = \sin x$ 变为 $y = 4 \sin(3x)$ 的两个伸缩，并写出新图像的振幅与周期。</span></summary>
       <div class="sg-a"><p data-lang="en">A vertical stretch with scale factor $4$ and a horizontal stretch with scale factor $\tfrac{1}{3}$ (in either order, since they act on different coordinates). The amplitude is $4$ and the period is $\dfrac{2\pi}{3}$.</p><p data-lang="zh">比例系数 $4$ 的纵向伸缩与比例系数 $\tfrac{1}{3}$ 的横向伸缩（顺序任意，因为二者作用于不同坐标）。振幅为 $4$，周期为 $\dfrac{2\pi}{3}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">For $y = f(4x)$, identify the invariant points, and explain why the scale factor is $\tfrac{1}{4}$ and not $4$.</span><span data-lang="zh">对 $y = f(4x)$，指出不变点，并解释为何比例系数是 $\tfrac{1}{4}$ 而不是 $4$。</span></summary>
+      <div class="sg-a"><p data-lang="en">The new graph reaches each height $q$ where $4x = p$, at $x = \tfrac{p}{4}$, so $(p, q)$ maps to $(\tfrac{p}{4}, q)$: every $x$-coordinate is multiplied by $\tfrac{1}{4}$. A point stays put only when $\tfrac{p}{4} = p$, that is, $p = 0$. The invariant point is the $y$-intercept $(0, f(0))$.</p><p data-lang="zh">新图像在 $4x = p$ 即 $x = \tfrac{p}{4}$ 处达到每个高度 $q$，所以 $(p, q)$ 映到 $(\tfrac{p}{4}, q)$：每个 $x$ 坐标乘以 $\tfrac{1}{4}$。只有当 $\tfrac{p}{4} = p$ 即 $p = 0$ 时点才不动。不变点是 $y$ 轴截距 $(0, f(0))$。</p></div>
     </details>
   </div>
 </section>
@@ -1063,7 +1119,21 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <strong>复合变换。</strong>括号内的变换作用于 $x$，括号外的作用于 $y$；两组互不影响，先做哪一组都可以。括号内要按<em>相反</em>顺序撤销对 $x$ 的运算：对 $y = f(b(x - h))$，先以比例系数 $\tfrac{1}{b}$ 横向伸缩，再平移 $h$。括号外按运算顺序：对 $y = a f(x) + k$，先以比例系数 $a$ 纵向伸缩，再平移 $k$。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.4: composite transformation</span><span data-lang="zh">B5.4 例题：复合变换</span></summary>
+  <p data-lang="en">Table 1 collects the six basic moves. Each row gives the image of a general point $(p, q)$ and the points that do not move. Rows 3 and 4 assume $a &gt; 0$ and $b &gt; 0$; a negative factor adds the reflection in row 5 or row 6.</p>
+  <p data-lang="zh">表 1 汇总六种基本变换。每一行给出一般点 $(p, q)$ 的像以及不动的点。第 3、4 行假设 $a &gt; 0$、$b &gt; 0$；系数为负时还要加上第 5 行或第 6 行的反射。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Equation</span><span data-lang="zh">方程</span></th><th><span data-lang="en">Transformation</span><span data-lang="zh">变换</span></th><th><span data-lang="en">Image of the point</span><span data-lang="zh">点的像</span></th><th><span data-lang="en">Invariant points</span><span data-lang="zh">不变点</span></th></tr></thead>
+    <tbody>
+      <tr><td>$y = f(x) + k$</td><td><span data-lang="en">Vertical translation by $k$ (up if $k &gt; 0$)</span><span data-lang="zh">纵向平移 $k$（$k &gt; 0$ 向上）</span></td><td>$(p, q + k)$</td><td><span data-lang="en">None if $k \ne 0$</span><span data-lang="zh">$k \ne 0$ 时没有</span></td></tr>
+      <tr><td>$y = f(x - h)$</td><td><span data-lang="en">Horizontal translation by $h$ (right if $h &gt; 0$)</span><span data-lang="zh">横向平移 $h$（$h &gt; 0$ 向右）</span></td><td>$(p + h, q)$</td><td><span data-lang="en">None if $h \ne 0$</span><span data-lang="zh">$h \ne 0$ 时没有</span></td></tr>
+      <tr><td>$y = a f(x)$</td><td><span data-lang="en">Vertical stretch, scale factor $a$</span><span data-lang="zh">纵向伸缩，比例系数 $a$</span></td><td>$(p, aq)$</td><td><span data-lang="en">Points on the $x$-axis</span><span data-lang="zh">$x$ 轴上的点</span></td></tr>
+      <tr><td>$y = f(bx)$</td><td><span data-lang="en">Horizontal stretch, scale factor $\tfrac{1}{b}$</span><span data-lang="zh">横向伸缩，比例系数 $\tfrac{1}{b}$</span></td><td>$\left(\tfrac{p}{b}, q\right)$</td><td><span data-lang="en">Points on the $y$-axis</span><span data-lang="zh">$y$ 轴上的点</span></td></tr>
+      <tr><td>$y = -f(x)$</td><td><span data-lang="en">Reflection in the $x$-axis</span><span data-lang="zh">关于 $x$ 轴反射</span></td><td>$(p, -q)$</td><td><span data-lang="en">Points on the $x$-axis</span><span data-lang="zh">$x$ 轴上的点</span></td></tr>
+      <tr><td>$y = f(-x)$</td><td><span data-lang="en">Reflection in the $y$-axis</span><span data-lang="zh">关于 $y$ 轴反射</span></td><td>$(-p, q)$</td><td><span data-lang="en">Points on the $y$-axis</span><span data-lang="zh">$y$ 轴上的点</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.4: composite transformation [Paper 1 · No Calc]</span><span data-lang="zh">B5.4 例题：复合变换 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Given $y = f(x)$, describe the sequence of transformations that produces $y = 2 f(x - 3) + 1$.</span><span data-lang="zh">已知 $y = f(x)$，描述把它变为 $y = 2 f(x - 3) + 1$ 的变换序列。</span></p>
   </div>
@@ -1072,7 +1142,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="zh"><strong>由内而外读代数。</strong>$f$ 的自变量是 $x - 3$，故横向变换是"向右平移 $3$"。$f$ 外侧先乘以 $2$ 再加 $1$，故纵向变换依次为"纵向拉伸 $2$ 倍"与"向上平移 $1$"。</p>
     <p data-lang="en"><strong>Sequence.</strong> Start with $y = f(x)$:</p>
     <p data-lang="zh"><strong>序列。</strong>从 $y = f(x)$ 出发：</p>
-    <ol style="margin: 6px 0 12px 22px; font-size: 0.96rem;">
+    <ol class="sg-steps">
       <li data-lang="en">Translate right by $3$: $y = f(x - 3)$.</li>
       <li data-lang="zh">向右平移 $3$：$y = f(x - 3)$。</li>
       <li data-lang="en">Stretch vertically by factor $2$: $y = 2 f(x - 3)$.</li>
@@ -1166,15 +1236,34 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <figcaption><span data-lang="en">Figure 2. $y = \sqrt{x}$ and $y = 2\sqrt{x - 1} + 3$, drawn with equal scales on both axes. Each dashed arrow joins a point to its image under $(p, q) \mapsto (p + 1, \; 2q + 3)$: $(0, 0) \mapsto (1, 3)$, $(1, 1) \mapsto (2, 5)$ and $(4, 2) \mapsto (5, 7)$. The endpoint moves from $(0, 0)$ to $(1, 3)$, so the domain becomes $x \ge 1$ and the range $y \ge 3$.</span><span data-lang="zh">图 2. $y = \sqrt{x}$ 与 $y = 2\sqrt{x - 1} + 3$，两坐标轴比例相同。每条虚线箭头把一个点连到它在 $(p, q) \mapsto (p + 1, \; 2q + 3)$ 下的像：$(0, 0) \mapsto (1, 3)$，$(1, 1) \mapsto (2, 5)$，$(4, 2) \mapsto (5, 7)$。端点由 $(0, 0)$ 移到 $(1, 3)$，故定义域变为 $x \ge 1$，值域变为 $y \ge 3$。</span></figcaption>
   </figure>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: why inside-out for the input, outside-in for the output</span><span data-lang="zh">深入：输入侧"由内而外"，输出侧"由外向内"</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Consider $y = a f(b(x - h)) + k$. To find the new $x$-coordinate of an original point at $x = x_{0}$, set $b(x - h) = x_{0}$ and solve: $x = \dfrac{x_{0}}{b} + h$. Inside the bracket, $x$ is first reduced by $h$ and then multiplied by $b$; the graph undoes these operations in the reverse order, so $x_{0}$ is first divided by $b$ (the stretch with scale factor $\tfrac{1}{b}$) and then increased by $h$ (the translation). Doing the translation first would give $\dfrac{x_{0} + h}{b}$, a different point. On the output side the new $y$-coordinate is $a y_{0} + k$, which follows the order of operations: multiply first, add second, so the vertical stretch comes before the vertical translation.</p>
-      <p data-lang="zh">考虑 $y = a f(b(x - h)) + k$。要确定新的 $x$ 坐标（对应原本位于 $x = x_{0}$ 的点），解 $b(x - h) = x_{0}$ 得 $x = \dfrac{x_{0}}{b} + h$。括号内，$x$ 先减 $h$ 再乘 $b$；图像按相反顺序撤销这些运算，所以 $x_{0}$ 先除以 $b$（比例系数 $\tfrac{1}{b}$ 的伸缩），再加 $h$（平移）。若先平移，得到的是 $\dfrac{x_{0} + h}{b}$，是另一个点。输出侧的新 $y$ 坐标为 $a y_{0} + k$，按运算顺序先乘后加，故纵向伸缩在纵向平移之前。</p>
-    </div>
-  </details>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: the order of a composite, with a counterexample</span><span data-lang="zh">推导：复合变换的顺序（附反例）</span></div>
+    <p data-lang="en">Consider $y = a f(b(x - h)) + k$ and an original point $(x_{0}, y_{0})$, so $f(x_{0}) = y_{0}$. The new graph reaches the height $a y_{0} + k$ where $b(x - h) = x_{0}$.</p>
+    <p data-lang="zh">考虑 $y = a f(b(x - h)) + k$ 与原图上的点 $(x_{0}, y_{0})$，即 $f(x_{0}) = y_{0}$。新图像在 $b(x - h) = x_{0}$ 处达到高度 $a y_{0} + k$。</p>
+    <p data-lang="en">Solving gives $x = \dfrac{x_{0}}{b} + h$. Inside the bracket, $x$ is first reduced by $h$ and then multiplied by $b$. The graph undoes these operations in the reverse order: $x_{0}$ is first divided by $b$ (the stretch with scale factor $\tfrac{1}{b}$) and then increased by $h$ (the translation).</p>
+    <p data-lang="zh">解得 $x = \dfrac{x_{0}}{b} + h$。括号内，$x$ 先减 $h$ 再乘 $b$。图像按相反顺序撤销这些运算：$x_{0}$ 先除以 $b$（比例系数 $\tfrac{1}{b}$ 的伸缩），再加 $h$（平移）。</p>
+    <p data-lang="en">On the output side the new $y$-coordinate is $a y_{0} + k$, which follows the order of operations: multiply first, add second. So the vertical stretch comes before the vertical translation.</p>
+    <p data-lang="zh">输出侧的新 $y$ 坐标为 $a y_{0} + k$，按运算顺序先乘后加，故纵向伸缩在纵向平移之前。</p>
+    <p data-lang="en">Counterexample to the other order: take $f(x) = x^{2}$, $b = 2$, $h = 3$ and the point $(4, 16)$. Stretch, then translate: $x = \tfrac{4}{2} + 3 = 5$, and $(2(5 - 3))^{2} = 16$, so $(5, 16)$ lies on $y = f(2(x - 3))$.</p>
+    <p data-lang="zh">另一种顺序的反例：取 $f(x) = x^{2}$、$b = 2$、$h = 3$ 与点 $(4, 16)$。先伸缩后平移：$x = \tfrac{4}{2} + 3 = 5$，且 $(2(5 - 3))^{2} = 16$，所以 $(5, 16)$ 在 $y = f(2(x - 3))$ 上。</p>
+    <p data-lang="en">Translate, then stretch: $x = \tfrac{4 + 3}{2} = 3.5$, but $(2(3.5 - 3))^{2} = 1 \ne 16$. Doing the translation first gives $\dfrac{x_{0} + h}{b}$, a different point, so that order describes a different graph.</p>
+    <p data-lang="zh">先平移后伸缩：$x = \tfrac{4 + 3}{2} = 3.5$，但 $(2(3.5 - 3))^{2} = 1 \ne 16$。先平移得到的是 $\dfrac{x_{0} + h}{b}$，是另一个点，所以这种顺序描述的是另一张图。</p>
+  </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.4b: why the order matters</span><span data-lang="zh">B5.4b 例题：顺序为何重要</span></summary>
+  <p data-lang="en">Table 2 lists valid orders for the composites in this unit. Within one direction the order is fixed by the algebra; the vertical group and the horizontal group may be done in either order.</p>
+  <p data-lang="zh">表 2 列出本单元中复合变换的正确顺序。同一方向内的顺序由代数式决定；纵向一组与横向一组之间先做哪组都可以。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Equation</span><span data-lang="zh">方程</span></th><th><span data-lang="en">Valid order of moves</span><span data-lang="zh">正确的变换顺序</span></th><th><span data-lang="en">Image of the point</span><span data-lang="zh">点的像</span></th></tr></thead>
+    <tbody>
+      <tr><td>$y = a f(x) + k$</td><td><span data-lang="en">Vertical stretch with scale factor $a$, then translate $k$ up</span><span data-lang="zh">先以比例系数 $a$ 纵向伸缩，再向上平移 $k$</span></td><td>$(p, aq + k)$</td></tr>
+      <tr><td>$y = a\bigl(f(x) + k\bigr)$</td><td><span data-lang="en">Translate $k$ up, then vertical stretch with scale factor $a$</span><span data-lang="zh">先向上平移 $k$，再以比例系数 $a$ 纵向伸缩</span></td><td>$(p, a(q + k))$</td></tr>
+      <tr><td>$y = f(b(x - h))$</td><td><span data-lang="en">Horizontal stretch with scale factor $\tfrac{1}{b}$, then translate $h$ right</span><span data-lang="zh">先以比例系数 $\tfrac{1}{b}$ 横向伸缩，再向右平移 $h$</span></td><td>$\left(\tfrac{p}{b} + h, q\right)$</td></tr>
+      <tr><td>$y = f(bx - c)$</td><td><span data-lang="en">Translate $c$ right, then horizontal stretch with scale factor $\tfrac{1}{b}$</span><span data-lang="zh">先向右平移 $c$，再以比例系数 $\tfrac{1}{b}$ 横向伸缩</span></td><td>$\left(\tfrac{p + c}{b}, q\right)$</td></tr>
+      <tr><td>$y = -f(x) + k$</td><td><span data-lang="en">Reflect in the $x$-axis, then translate $k$ up</span><span data-lang="zh">先关于 $x$ 轴反射，再向上平移 $k$</span></td><td>$(p, k - q)$</td></tr>
+    </tbody>
+  </table></div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.4b: why the order matters [Paper 1 · No Calc]</span><span data-lang="zh">B5.4b 例题：顺序为何重要 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">(a) The graph of $y = f(x)$ is translated $3$ units up and then stretched vertically with scale factor $2$. Write the equation of the result, compare it with doing the stretch first, and check both with $f(x) = x^{2}$ and the point $(1, 1)$. (b) Give two valid orders for the horizontal moves in $y = f(2x - 6)$.</span><span data-lang="zh">(a) 把 $y = f(x)$ 的图像先向上平移 $3$ 个单位，再以比例系数 $2$ 纵向伸缩。写出结果的方程，与先伸缩的情形比较，并用 $f(x) = x^{2}$ 及点 $(1, 1)$ 验证两者。(b) 给出 $y = f(2x - 6)$ 中横向变换的两种正确顺序。</span></p>
   </div>
@@ -1207,12 +1296,18 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
+  <h3><span data-lang="en">Writing a composite in an answer</span><span data-lang="zh">在解答中写出复合变换</span></h3>
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">For a composite, write the sequence as numbered steps, each with its type, direction and size (&quot;1. translation 1 unit right; 2. vertical stretch, scale factor 2; 3. translation 3 units up&quot;), then check the final equation by mapping one point: $(4, 2)$ on $y = \sqrt{x}$ must land on $(5, 7)$ on $y = 2\sqrt{x - 1} + 3$. A list that puts the vertical translation before the vertical stretch describes a different graph unless the translation is changed to $\tfrac{3}{2}$, because $2\bigl(\sqrt{x - 1} + \tfrac{3}{2}\bigr) = 2\sqrt{x - 1} + 3$.</p>
-    <p data-lang="zh">复合变换要分步编号写出，每步写明类型、方向与大小（&quot;1. 向右平移 1 个单位；2. 纵向伸缩，比例系数 2；3. 向上平移 3 个单位&quot;），再映射一个点检查最终方程：$y = \sqrt{x}$ 上的 $(4, 2)$ 必须落在 $y = 2\sqrt{x - 1} + 3$ 上的 $(5, 7)$。若把纵向平移放在纵向伸缩之前，除非平移量改为 $\tfrac{3}{2}$，否则描述的是另一张图，因为 $2\bigl(\sqrt{x - 1} + \tfrac{3}{2}\bigr) = 2\sqrt{x - 1} + 3$。</p>
+    <p data-lang="en">For a composite, write the sequence as numbered steps, each with its type, direction and size (&quot;1. translation 1 unit right; 2. vertical stretch, scale factor 2; 3. translation 3 units up&quot;).</p>
+    <p data-lang="zh">复合变换要分步编号写出，每步写明类型、方向与大小（&quot;1. 向右平移 1 个单位；2. 纵向伸缩，比例系数 2；3. 向上平移 3 个单位&quot;）。</p>
+    <p data-lang="en">Then check the final equation by mapping one point: $(4, 2)$ on $y = \sqrt{x}$ must land on $(5, 7)$ on $y = 2\sqrt{x - 1} + 3$.</p>
+    <p data-lang="zh">再映射一个点检查最终方程：$y = \sqrt{x}$ 上的 $(4, 2)$ 必须落在 $y = 2\sqrt{x - 1} + 3$ 上的 $(5, 7)$。</p>
+    <p data-lang="en">A list that puts the vertical translation before the vertical stretch describes a different graph unless the translation is changed to $\tfrac{3}{2}$, because $2\bigl(\sqrt{x - 1} + \tfrac{3}{2}\bigr) = 2\sqrt{x - 1} + 3$.</p>
+    <p data-lang="zh">若把纵向平移放在纵向伸缩之前，除非平移量改为 $\tfrac{3}{2}$，否则描述的是另一张图，因为 $2\bigl(\sqrt{x - 1} + \tfrac{3}{2}\bigr) = 2\sqrt{x - 1} + 3$。</p>
   </div>
 
+  <h3><span data-lang="en">Self-check: reflections and composites</span><span data-lang="zh">自测：反射与复合变换</span></h3>
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
@@ -1226,6 +1321,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">The point $(2, -1)$ lies on $y = f(x)$. Find its image on $y = 3 f(2x - 4) + 1$.</span><span data-lang="zh">点 $(2, -1)$ 在 $y = f(x)$ 上。求它在 $y = 3 f(2x - 4) + 1$ 上的像。</span></summary>
       <div class="sg-a"><p data-lang="en">Horizontal: the new $x$ satisfies $2x - 4 = 2$, so $x = 3$ (equivalently $f(2(x - 2))$: halve $2$ to get $1$, then add $2$). Vertical: $y = 3(-1) + 1 = -2$. The image is $(3, -2)$. Check: $3 f(2 \times 3 - 4) + 1 = 3 f(2) + 1 = -2$.</p><p data-lang="zh">横向：新的 $x$ 满足 $2x - 4 = 2$，故 $x = 3$（等价地写成 $f(2(x - 2))$：$2$ 减半得 $1$，再加 $2$）。纵向：$y = 3(-1) + 1 = -2$。像为 $(3, -2)$。验证：$3 f(2 \times 3 - 4) + 1 = 3 f(2) + 1 = -2$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Let $f(x) = x^{2} - 4x$. Identify the invariant points of the graph of $f$ under a reflection in the $x$-axis and under a reflection in the $y$-axis.</span><span data-lang="zh">设 $f(x) = x^{2} - 4x$。指出 $f$ 的图像在关于 $x$ 轴反射与关于 $y$ 轴反射下的不变点。</span></summary>
+      <div class="sg-a"><p data-lang="en">Under $y = -f(x)$, a point $(p, q)$ is fixed when $q = -q$, so $q = 0$: the zeros of $f$. Since $x^{2} - 4x = x(x - 4)$, these are $(0, 0)$ and $(4, 0)$. Under $y = f(-x)$, a point is fixed when $p = -p$, so $p = 0$: only the $y$-intercept $(0, f(0)) = (0, 0)$.</p><p data-lang="zh">在 $y = -f(x)$ 下，点 $(p, q)$ 不动的条件是 $q = -q$，即 $q = 0$：也就是 $f$ 的零点。由 $x^{2} - 4x = x(x - 4)$，它们是 $(0, 0)$ 与 $(4, 0)$。在 $y = f(-x)$ 下，点不动的条件是 $p = -p$，即 $p = 0$：只有 $y$ 轴截距 $(0, f(0)) = (0, 0)$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">The graph of $y = f(x)$ passes through $(-2, 0)$, $(0, 4)$ and $(2, 0)$, with a maximum at $(0, 4)$. Sketch $y = -f(x - 1) + 2$, labelling the images of the three points.</span><span data-lang="zh">$y = f(x)$ 的图像经过 $(-2, 0)$、$(0, 4)$ 与 $(2, 0)$，并在 $(0, 4)$ 处取最大值。画出 $y = -f(x - 1) + 2$，并标出这三个点的像。</span></summary>
+      <div class="sg-a"><p data-lang="en">Each point maps by $(p, q) \mapsto (p + 1, \, 2 - q)$: reflect in the $x$-axis, then move $1$ right and $2$ up. So $(-2, 0) \mapsto (-1, 2)$, $(0, 4) \mapsto (1, -2)$ and $(2, 0) \mapsto (3, 2)$. The sketch is the original shape turned upside down, with a minimum at $(1, -2)$ and passing through $(-1, 2)$ and $(3, 2)$.</p><p data-lang="zh">每个点按 $(p, q) \mapsto (p + 1, \, 2 - q)$ 映射：先关于 $x$ 轴反射，再向右移 $1$、向上移 $2$。于是 $(-2, 0) \mapsto (-1, 2)$，$(0, 4) \mapsto (1, -2)$，$(2, 0) \mapsto (3, 2)$。草图是原图形上下翻转后的样子，最小值点为 $(1, -2)$，并经过 $(-1, 2)$ 与 $(3, 2)$。</p></div>
     </details>
   </div>
 </section>
@@ -1364,7 +1467,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <figcaption><span data-lang="en">Figure 3. $f(x) = x^{2} - 2x - 3 = (x + 1)(x - 3)$ (dashed) under the two absolute-value transformations, drawn with equal scales. Left: $y = |f(x)|$ reflects the part between the zeros $-1$ and $3$ in the $x$-axis, so the minimum $(1, -4)$ becomes a maximum $(1, 4)$ and corners appear at $(-1, 0)$ and $(3, 0)$. Right: $y = f(|x|)$ keeps the part with $x \ge 0$ and reflects it in the $y$-axis, giving minima at $(\pm 1, -4)$, zeros at $\pm 3$ and a corner at $(0, -3)$; the original zero $-1$ is lost.</span><span data-lang="zh">图 3. $f(x) = x^{2} - 2x - 3 = (x + 1)(x - 3)$（虚线）在两种绝对值变换下的图像，两坐标轴比例相同。左：$y = |f(x)|$ 把两零点 $-1$ 与 $3$ 之间的部分关于 $x$ 轴反射，最小值点 $(1, -4)$ 变为最大值点 $(1, 4)$，并在 $(-1, 0)$ 与 $(3, 0)$ 出现尖点。右：$y = f(|x|)$ 保留 $x \ge 0$ 的部分并关于 $y$ 轴反射，得到最小值点 $(\pm 1, -4)$、零点 $\pm 3$ 以及 $(0, -3)$ 处的尖点；原零点 $-1$ 消失。</span></figcaption>
   </figure>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.5a: $y = |x^{2} - 4|$</span><span data-lang="zh">B5.5a 例题：$y = |x^{2} - 4|$</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.5a: $y = |x^{2} - 4|$ [Paper 1 · No Calc]</span><span data-lang="zh">B5.5a 例题：$y = |x^{2} - 4|$ [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Sketch the graph of $y = |x^{2} - 4|$, indicating the zeros, the corners, and the local maximum produced by the absolute-value fold.</span><span data-lang="zh">画出 $y = |x^{2} - 4|$ 的图像，标出零点、尖点以及绝对值翻折后产生的局部极大值。</span></p>
   </div>
@@ -1378,7 +1481,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.5b: $y = (|x| - 2)^{2}$</span><span data-lang="zh">B5.5b 例题：$y = (|x| - 2)^{2}$</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.5b: $y = (|x| - 2)^{2}$ [Paper 1 · No Calc]</span><span data-lang="zh">B5.5b 例题：$y = (|x| - 2)^{2}$ [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Sketch the graph of $y = (|x| - 2)^{2}$, contrasting it with the unrelated graph of $y = (x - 2)^{2}$.</span><span data-lang="zh">画出 $y = (|x| - 2)^{2}$ 的图像，并与 $y = (x - 2)^{2}$ 作对照。</span></p>
   </div>
@@ -1394,8 +1497,9 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
+  <h3><span data-lang="en">Output or input: telling the two apart</span><span data-lang="zh">输出还是输入：区分两种绝对值</span></h3>
   <div class="concept-box red">
-    <strong style="color: var(--red);"><span data-lang="en">Pitfall: $|f(x)|$ versus $f(|x|)$</span><span data-lang="zh">陷阱：$|f(x)|$ 与 $f(|x|)$</span></strong>
+    <strong><span data-lang="en">Pitfall: absolute value of the output or of the input</span><span data-lang="zh">陷阱：对输出还是对输入取绝对值</span></strong>
     <span data-lang="en">$|f(x)|$ folds the part below the $x$-axis upward; the graph is always non-negative. $f(|x|)$ throws away the left half of $f$ and replaces it with a mirror of the right half; the graph is always even. They are different transformations: before sketching, decide whether the absolute value acts on the output or on the input.</span><span data-lang="zh">$|f(x)|$ 把 $x$ 轴下方的部分上翻，图像恒非负。$f(|x|)$ 丢弃 $f$ 的左半，用右半的镜像替之，图像恒为偶函数。两者迥异：动笔前先判断绝对值作用于输出还是输入。</span>
   </div>
 
@@ -1414,8 +1518,12 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Draw the original curve lightly or dashed and the transformed curve boldly on the same axes. For $|f(x)|$, mark the zeros of $f$ first: where $f$ crosses zero with a non-zero gradient, the new graph has a sharp corner (a V shape), not a smooth turn; where $f$ is flat as it crosses, as $y = x^{3}$ is at $x = 0$, the new graph stays smooth there. For $f(|x|)$, mark $(0, f(0))$ and draw the right half, then mirror it; a left half that is not the mirror image of the right half is an incorrect sketch.</p>
-    <p data-lang="zh">在同一坐标系中用细线或虚线画原曲线，用粗线画变换后的曲线。画 $|f(x)|$ 时先标出 $f$ 的零点：$f$ 以非零斜率（<code>non-zero gradient</code>）穿过零点时，新图像在那里有尖角（V 形），而不是光滑转弯；若 $f$ 穿过零点时是平的，例如 $y = x^{3}$ 在 $x = 0$ 处，新图像在那里仍然光滑。画 $f(|x|)$ 时先标出 $(0, f(0))$，画好右半再镜像；左半若不是右半的镜像，就是错误的草图。</p>
+    <p data-lang="en">Draw the original curve lightly or dashed and the transformed curve boldly on the same axes.</p>
+    <p data-lang="zh">在同一坐标系中用细线或虚线画原曲线，用粗线画变换后的曲线。</p>
+    <p data-lang="en">For $|f(x)|$, mark the zeros of $f$ first. Where $f$ crosses zero with a non-zero gradient, the new graph has a sharp corner (a V shape), not a smooth turn. Where $f$ is flat as it crosses, as $y = x^{3}$ is at $x = 0$, the new graph stays smooth there.</p>
+    <p data-lang="zh">画 $|f(x)|$ 时先标出 $f$ 的零点。$f$ 以非零斜率（<code>non-zero gradient</code>）穿过零点时，新图像在那里有尖角（V 形），而不是光滑转弯。若 $f$ 穿过零点时是平的，例如 $y = x^{3}$ 在 $x = 0$ 处，新图像在那里仍然光滑。</p>
+    <p data-lang="en">For $f(|x|)$, mark $(0, f(0))$ and draw the right half, then mirror it; a left half that is not the mirror image of the right half is an incorrect sketch.</p>
+    <p data-lang="zh">画 $f(|x|)$ 时先标出 $(0, f(0))$，画好右半再镜像；左半若不是右半的镜像，就是错误的草图。</p>
   </div>
 
   <div class="sg-check">
@@ -1432,6 +1540,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <summary><span data-lang="en">Solve $|x^{2} - 4| = 3$, and use the graph from Worked Example B5.5a to explain why there are four solutions.</span><span data-lang="zh">解 $|x^{2} - 4| = 3$，并用例题 B5.5a 的图像解释为何有四个解。</span></summary>
       <div class="sg-a"><p data-lang="en">Either $x^{2} - 4 = 3$, giving $x = \pm \sqrt{7}$, or $x^{2} - 4 = -3$, giving $x = \pm 1$. The line $y = 3$ lies below the top of the bump $(0, 4)$, so it meets the bump twice and the two outer arms once each: four points.</p><p data-lang="zh">要么 $x^{2} - 4 = 3$，得 $x = \pm \sqrt{7}$；要么 $x^{2} - 4 = -3$，得 $x = \pm 1$。直线 $y = 3$ 低于鼓包顶点 $(0, 4)$，所以与鼓包交两次，与两侧外臂各交一次，共四个交点。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why the graph of $y = |f(x)|$ never lies below the $x$-axis, and why the graph of $y = f(|x|)$ is symmetric about the $y$-axis.</span><span data-lang="zh">解释为何 $y = |f(x)|$ 的图像从不位于 $x$ 轴下方，以及为何 $y = f(|x|)$ 的图像关于 $y$ 轴对称。</span></summary>
+      <div class="sg-a"><p data-lang="en">$|f(x)|$ is the absolute value of a real number, so $|f(x)| \ge 0$ for every $x$ in the domain. For $g(x) = f(|x|)$, $g(-x) = f(|-x|) = f(|x|) = g(x)$, so whenever $(x, y)$ is on the graph, $(-x, y)$ is too: the function is even and its graph is symmetric about the $y$-axis.</p><p data-lang="zh">$|f(x)|$ 是一个实数的绝对值，所以对定义域内每个 $x$ 都有 $|f(x)| \ge 0$。对 $g(x) = f(|x|)$，有 $g(-x) = f(|-x|) = f(|x|) = g(x)$，所以只要 $(x, y)$ 在图像上，$(-x, y)$ 也在：该函数是偶函数，图像关于 $y$ 轴对称。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1439,7 +1551,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
 <!-- B5.6 RECIPROCAL FUNCTION -->
 <section class="section" id="s-b5-6" data-course="hl">
-  <div class="section-label"><span data-lang="en">Topic B5.6 · Reciprocal Function $1/f(x)$</span><span data-lang="zh">Topic B5.6 · 倒数函数 $1/f(x)$</span></div>
+  <div class="section-label"><span data-lang="en">Topic B5.6 · Reciprocal Graphs</span><span data-lang="zh">Topic B5.6 · 倒数图像</span></div>
   <h2><span data-lang="en">The Reciprocal Function $1/f(x)$</span><span data-lang="zh">倒数函数 $1/f(x)$</span> <span class="hl-flag">HL</span> <span class="ib-ref">AHL 2.16</span></h2>
 
   <div class="sg-objectives">
@@ -1462,7 +1574,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="cram-cheat" data-lang="en">
     <strong>The four landmarks of $y = 1/f(x)$.</strong>
-    <ul style="margin: 6px 0 0 22px; font-size: 0.94rem;">
+    <ul class="sg-list">
       <li><strong>Zeros of $f$ become vertical asymptotes of $1/f$.</strong> If $f(a) = 0$, then $1/f(x) \to \pm \infty$ as $x \to a$.</li>
       <li><strong>Maxima of $f$ become minima of $1/f$, and vice versa.</strong> Large $|f|$ corresponds to small $|1/f|$. (Local extrema swap "type" only when $f$ does not vanish there.)</li>
       <li><strong>The horizontal asymptote $y = 0$ appears as $|f(x)| \to \infty$.</strong> If $f \to \pm \infty$, then $1/f \to 0$.</li>
@@ -1472,7 +1584,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   <div class="cram-cheat" data-lang="zh">
     <strong>$y = 1/f(x)$ 的四个地标。</strong>
-    <ul style="margin: 6px 0 0 22px; font-size: 0.94rem;">
+    <ul class="sg-list">
       <li><strong>$f$ 的零点变为 $1/f$ 的竖直渐近线。</strong>若 $f(a) = 0$，则当 $x \to a$ 时 $1/f(x) \to \pm \infty$。</li>
       <li><strong>$f$ 的极大变 $1/f$ 的极小，反之亦然。</strong>$|f|$ 越大对应 $|1/f|$ 越小（前提是该处 $f$ 不为零）。</li>
       <li><strong>$|f(x)| \to \infty$ 处出现水平渐近线 $y = 0$。</strong>$f \to \pm \infty$ 时 $1/f \to 0$。</li>
@@ -1481,7 +1593,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <strong>符号保持。</strong>在两者都有定义的 $x$ 处，$f$ 与 $1/f$ 同号。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.6: sketching $y = 1/(x^{2} - 1)$</span><span data-lang="zh">B5.6 例题：画 $y = 1/(x^{2} - 1)$</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.6: sketching $y = 1/(x^{2} - 1)$ [Paper 1 · No Calc]</span><span data-lang="zh">B5.6 例题：画 $y = 1/(x^{2} - 1)$ [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Given $f(x) = x^{2} - 1$, sketch $y = 1/f(x) = 1/(x^{2} - 1)$. Identify the vertical asymptotes, the horizontal asymptote, the local extremum, and the points where $f$ and $1/f$ cross.</span><span data-lang="zh">设 $f(x) = x^{2} - 1$，画出 $y = 1/f(x) = 1/(x^{2} - 1)$。指出竖直渐近线、水平渐近线、局部极值与 $f$ 和 $1/f$ 相交的点。</span></p>
   </div>
@@ -1501,7 +1613,51 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.6b: a quadratic with no zeros</span><span data-lang="zh">B5.6b 例题：没有零点的二次函数</span></summary>
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 400 400" role="img" aria-label="Graphs of y = x squared minus 1 and y = 1 over (x squared minus 1) on equal scales. Vertical asymptotes x = -1 and x = 1, horizontal asymptote y = 0. The curves meet at (0, -1), (root 2, 1) and (minus root 2, 1)">
+    <line class="grid" x1="20.0" y1="380.0" x2="20.0" y2="20.0"/>
+    <line class="grid" x1="20.0" y1="380.0" x2="380.0" y2="380.0"/>
+    <line class="grid" x1="80.0" y1="380.0" x2="80.0" y2="20.0"/>
+    <line class="grid" x1="20.0" y1="320.0" x2="380.0" y2="320.0"/>
+    <line class="grid" x1="140.0" y1="380.0" x2="140.0" y2="20.0"/>
+    <line class="grid" x1="20.0" y1="260.0" x2="380.0" y2="260.0"/>
+    <line class="grid" x1="260.0" y1="380.0" x2="260.0" y2="20.0"/>
+    <line class="grid" x1="20.0" y1="140.0" x2="380.0" y2="140.0"/>
+    <line class="grid" x1="320.0" y1="380.0" x2="320.0" y2="20.0"/>
+    <line class="grid" x1="20.0" y1="80.0" x2="380.0" y2="80.0"/>
+    <line class="grid" x1="380.0" y1="380.0" x2="380.0" y2="20.0"/>
+    <line class="grid" x1="20.0" y1="20.0" x2="380.0" y2="20.0"/>
+    <line class="ax" x1="20.0" y1="200.0" x2="380.0" y2="200.0"/>
+    <line class="ax" x1="200.0" y1="380.0" x2="200.0" y2="20.0"/>
+    <text class="lbl" data-lang="en" x="378.0" y="216.0" text-anchor="end">x</text><text class="lbl" data-lang="zh" x="378.0" y="216.0" text-anchor="end">x</text>
+    <text class="lbl" data-lang="en" x="208.0" y="56.0" text-anchor="start">y</text><text class="lbl" data-lang="zh" x="208.0" y="56.0" text-anchor="start">y</text>
+    <text class="mut" data-lang="en" x="80.0" y="215.0" text-anchor="middle">−2</text><text class="mut" data-lang="zh" x="80.0" y="215.0" text-anchor="middle">−2</text>
+    <text class="mut" data-lang="en" x="320.0" y="215.0" text-anchor="middle">2</text><text class="mut" data-lang="zh" x="320.0" y="215.0" text-anchor="middle">2</text>
+    <text class="mut" data-lang="en" x="194.0" y="324.0" text-anchor="end">−2</text><text class="mut" data-lang="zh" x="194.0" y="324.0" text-anchor="end">−2</text>
+    <text class="mut" data-lang="en" x="194.0" y="144.0" text-anchor="end">1</text><text class="mut" data-lang="zh" x="194.0" y="144.0" text-anchor="end">1</text>
+    <text class="mut" data-lang="en" x="194.0" y="84.0" text-anchor="end">2</text><text class="mut" data-lang="zh" x="194.0" y="84.0" text-anchor="end">2</text>
+    <line class="c4 dash thin" x1="140.0" y1="380.0" x2="140.0" y2="20.0"/>
+    <line class="c4 dash thin" x1="260.0" y1="380.0" x2="260.0" y2="20.0"/>
+    <text class="mut c4t" data-lang="en" x="144.2" y="36.8" text-anchor="start">x = −1</text><text class="mut c4t" data-lang="zh" x="144.2" y="36.8" text-anchor="start">x = −1</text>
+    <text class="mut c4t" data-lang="en" x="255.8" y="36.8" text-anchor="end">x = 1</text><text class="mut c4t" data-lang="zh" x="255.8" y="36.8" text-anchor="end">x = 1</text>
+    <path class="c1" d="M 80.00,20.00 L 81.50,25.96 L 83.00,31.85 L 84.50,37.66 L 86.00,43.40 L 87.50,49.06 L 89.00,54.65 L 90.50,60.16 L 92.00,65.60 L 93.50,70.96 L 95.00,76.25 L 96.50,81.46 L 98.00,86.60 L 99.50,91.66 L 101.00,96.65 L 102.50,101.56 L 104.00,106.40 L 105.50,111.16 L 107.00,115.85 L 108.50,120.46 L 110.00,125.00 L 111.50,129.46 L 113.00,133.85 L 114.50,138.16 L 116.00,142.40 L 117.50,146.56 L 119.00,150.65 L 120.50,154.66 L 122.00,158.60 L 123.50,162.46 L 125.00,166.25 L 126.50,169.96 L 128.00,173.60 L 129.50,177.16 L 131.00,180.65 L 132.50,184.06 L 134.00,187.40 L 135.50,190.66 L 137.00,193.85 L 138.50,196.96 L 140.00,200.00 L 141.50,202.96 L 143.00,205.85 L 144.50,208.66 L 146.00,211.40 L 147.50,214.06 L 149.00,216.65 L 150.50,219.16 L 152.00,221.60 L 153.50,223.96 L 155.00,226.25 L 156.50,228.46 L 158.00,230.60 L 159.50,232.66 L 161.00,234.65 L 162.50,236.56 L 164.00,238.40 L 165.50,240.16 L 167.00,241.85 L 168.50,243.46 L 170.00,245.00 L 171.50,246.46 L 173.00,247.85 L 174.50,249.16 L 176.00,250.40 L 177.50,251.56 L 179.00,252.65 L 180.50,253.66 L 182.00,254.60 L 183.50,255.46 L 185.00,256.25 L 186.50,256.96 L 188.00,257.60 L 189.50,258.16 L 191.00,258.65 L 192.50,259.06 L 194.00,259.40 L 195.50,259.66 L 197.00,259.85 L 198.50,259.96 L 200.00,260.00 L 201.50,259.96 L 203.00,259.85 L 204.50,259.66 L 206.00,259.40 L 207.50,259.06 L 209.00,258.65 L 210.50,258.16 L 212.00,257.60 L 213.50,256.96 L 215.00,256.25 L 216.50,255.46 L 218.00,254.60 L 219.50,253.66 L 221.00,252.65 L 222.50,251.56 L 224.00,250.40 L 225.50,249.16 L 227.00,247.85 L 228.50,246.46 L 230.00,245.00 L 231.50,243.46 L 233.00,241.85 L 234.50,240.16 L 236.00,238.40 L 237.50,236.56 L 239.00,234.65 L 240.50,232.66 L 242.00,230.60 L 243.50,228.46 L 245.00,226.25 L 246.50,223.96 L 248.00,221.60 L 249.50,219.16 L 251.00,216.65 L 252.50,214.06 L 254.00,211.40 L 255.50,208.66 L 257.00,205.85 L 258.50,202.96 L 260.00,200.00 L 261.50,196.96 L 263.00,193.85 L 264.50,190.66 L 266.00,187.40 L 267.50,184.06 L 269.00,180.65 L 270.50,177.16 L 272.00,173.60 L 273.50,169.96 L 275.00,166.25 L 276.50,162.46 L 278.00,158.60 L 279.50,154.66 L 281.00,150.65 L 282.50,146.56 L 284.00,142.40 L 285.50,138.16 L 287.00,133.85 L 288.50,129.46 L 290.00,125.00 L 291.50,120.46 L 293.00,115.85 L 294.50,111.16 L 296.00,106.40 L 297.50,101.56 L 299.00,96.65 L 300.50,91.66 L 302.00,86.60 L 303.50,81.46 L 305.00,76.25 L 306.50,70.96 L 308.00,65.60 L 309.50,60.16 L 311.00,54.65 L 312.50,49.06 L 314.00,43.40 L 315.50,37.66 L 317.00,31.85 L 318.50,25.96 L 320.00,20.00"/>
+    <path class="c2" d="M 20.00,192.50 L 21.38,192.37 L 22.77,192.23 L 24.15,192.09 L 25.54,191.95 L 26.92,191.80 L 28.30,191.65 L 29.69,191.50 L 31.07,191.34 L 32.46,191.17 L 33.84,191.00 L 35.22,190.83 L 36.61,190.65 L 37.99,190.46 L 39.38,190.27 L 40.76,190.07 L 42.14,189.87 L 43.53,189.66 L 44.91,189.44 L 46.30,189.21 L 47.68,188.98 L 49.06,188.74 L 50.45,188.49 L 51.83,188.23 L 53.22,187.96 L 54.60,187.69 L 55.98,187.40 L 57.37,187.10 L 58.75,186.79 L 60.14,186.47 L 61.52,186.13 L 62.90,185.79 L 64.29,185.42 L 65.67,185.05 L 67.06,184.65 L 68.44,184.24 L 69.82,183.82 L 71.21,183.37 L 72.59,182.90 L 73.98,182.41 L 75.36,181.90 L 76.74,181.37 L 78.13,180.81 L 79.51,180.22 L 80.89,179.60 L 82.28,178.94 L 83.66,178.26 L 85.05,177.53 L 86.43,176.77 L 87.81,175.96 L 89.20,175.11 L 90.58,174.20 L 91.97,173.24 L 93.35,172.22 L 94.73,171.13 L 96.12,169.96 L 97.50,168.72 L 98.89,167.39 L 100.27,165.96 L 101.65,164.43 L 103.04,162.77 L 104.42,160.98 L 105.81,159.03 L 107.19,156.92 L 108.57,154.61 L 109.96,152.08 L 111.34,149.30 L 112.73,146.22 L 114.11,142.81 L 115.49,139.00 L 116.88,134.73 L 118.26,129.89 L 119.65,124.39 L 121.03,118.07 L 122.41,110.73 L 123.80,102.12 L 125.18,91.88 L 126.57,79.50 L 127.95,64.25 L 129.33,45.02 L 130.72,20.00"/>
+    <path class="c2" d="M 151.01,380.00 L 152.23,363.82 L 153.46,350.63 L 154.68,339.67 L 155.91,330.43 L 157.13,322.55 L 158.36,315.76 L 159.58,309.84 L 160.81,304.65 L 162.03,300.07 L 163.26,296.00 L 164.48,292.37 L 165.71,289.11 L 166.93,286.18 L 168.16,283.53 L 169.38,281.13 L 170.61,278.95 L 171.83,276.96 L 173.06,275.16 L 174.28,273.51 L 175.51,272.00 L 176.73,270.62 L 177.95,269.36 L 179.18,268.21 L 180.40,267.16 L 181.63,266.21 L 182.85,265.34 L 184.08,264.55 L 185.30,263.83 L 186.53,263.19 L 187.75,262.61 L 188.98,262.10 L 190.20,261.64 L 191.43,261.25 L 192.65,260.91 L 193.88,260.63 L 195.10,260.40 L 196.33,260.23 L 197.55,260.10 L 198.78,260.03 L 200.00,260.00 L 201.22,260.03 L 202.45,260.10 L 203.67,260.23 L 204.90,260.40 L 206.12,260.63 L 207.35,260.91 L 208.57,261.25 L 209.80,261.64 L 211.02,262.10 L 212.25,262.61 L 213.47,263.19 L 214.70,263.83 L 215.92,264.55 L 217.15,265.34 L 218.37,266.21 L 219.60,267.16 L 220.82,268.21 L 222.05,269.36 L 223.27,270.62 L 224.49,272.00 L 225.72,273.51 L 226.94,275.16 L 228.17,276.96 L 229.39,278.95 L 230.62,281.13 L 231.84,283.53 L 233.07,286.18 L 234.29,289.11 L 235.52,292.37 L 236.74,296.00 L 237.97,300.07 L 239.19,304.65 L 240.42,309.84 L 241.64,315.76 L 242.87,322.55 L 244.09,330.43 L 245.32,339.67 L 246.54,350.63 L 247.77,363.82 L 248.99,380.00"/>
+    <path class="c2" d="M 269.28,20.00 L 270.67,45.02 L 272.05,64.25 L 273.43,79.50 L 274.82,91.88 L 276.20,102.12 L 277.59,110.73 L 278.97,118.07 L 280.35,124.39 L 281.74,129.89 L 283.12,134.73 L 284.51,139.00 L 285.89,142.81 L 287.27,146.22 L 288.66,149.30 L 290.04,152.08 L 291.43,154.61 L 292.81,156.92 L 294.19,159.03 L 295.58,160.98 L 296.96,162.77 L 298.35,164.43 L 299.73,165.96 L 301.11,167.39 L 302.50,168.72 L 303.88,169.96 L 305.27,171.13 L 306.65,172.22 L 308.03,173.24 L 309.42,174.20 L 310.80,175.11 L 312.19,175.96 L 313.57,176.77 L 314.95,177.53 L 316.34,178.26 L 317.72,178.94 L 319.11,179.60 L 320.49,180.22 L 321.87,180.81 L 323.26,181.37 L 324.64,181.90 L 326.02,182.41 L 327.41,182.90 L 328.79,183.37 L 330.18,183.82 L 331.56,184.24 L 332.94,184.65 L 334.33,185.05 L 335.71,185.42 L 337.10,185.79 L 338.48,186.13 L 339.86,186.47 L 341.25,186.79 L 342.63,187.10 L 344.02,187.40 L 345.40,187.69 L 346.78,187.96 L 348.17,188.23 L 349.55,188.49 L 350.94,188.74 L 352.32,188.98 L 353.70,189.21 L 355.09,189.44 L 356.47,189.66 L 357.86,189.87 L 359.24,190.07 L 360.62,190.27 L 362.01,190.46 L 363.39,190.65 L 364.78,190.83 L 366.16,191.00 L 367.54,191.17 L 368.93,191.34 L 370.31,191.50 L 371.70,191.65 L 373.08,191.80 L 374.46,191.95 L 375.85,192.09 L 377.23,192.23 L 378.62,192.37 L 380.00,192.50"/>
+    <circle class="dot" cx="115.2" cy="140.0" r="3.5"/>
+    <circle class="dot" cx="200.0" cy="260.0" r="3.5"/>
+    <circle class="dot" cx="284.9" cy="140.0" r="3.5"/>
+    <text class="mut" data-lang="en" x="305.0" y="132.8" text-anchor="start">(√2, 1)</text><text class="mut" data-lang="zh" x="305.0" y="132.8" text-anchor="start">(√2, 1)</text>
+    <text class="mut" data-lang="en" x="95.0" y="132.8" text-anchor="end">(−√2, 1)</text><text class="mut" data-lang="zh" x="95.0" y="132.8" text-anchor="end">(−√2, 1)</text>
+    <line class="c1" x1="29.0" y1="338.0" x2="53.0" y2="338.0"/>
+    <text class="lbl c1t" data-lang="en" x="59.0" y="342.0">y = x<tspan baseline-shift="super" font-size="9">2</tspan> − 1</text><text class="lbl c1t" data-lang="zh" x="59.0" y="342.0">y = x<tspan baseline-shift="super" font-size="9">2</tspan> − 1</text>
+    <line class="c2" x1="281.0" y1="338.0" x2="305.0" y2="338.0"/>
+    <text class="lbl c2t" data-lang="en" x="311.0" y="342.0" text-anchor="start">y = 1/f(x)</text><text class="lbl c2t" data-lang="zh" x="311.0" y="342.0" text-anchor="start">y = 1/f(x)</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 4. $f(x) = x^{2} - 1$ and $y = \dfrac{1}{f(x)}$, drawn with equal scales. The zeros $x = \pm 1$ of $f$ become the dashed vertical asymptotes, and the $x$-axis is the horizontal asymptote $y = 0$. The minimum $(0, -1)$ of $f$ is a maximum of $\dfrac{1}{f}$, and the curves also meet where $f(x) = 1$, at $(\pm \sqrt{2}, 1)$. Each branch of $\dfrac{1}{f}$ lies on the same side of the $x$-axis as $f$.</span><span data-lang="zh">图 4. $f(x) = x^{2} - 1$ 与 $y = \dfrac{1}{f(x)}$，两坐标轴比例相同。$f$ 的零点 $x = \pm 1$ 成为虚线所示的竖直渐近线，$x$ 轴是水平渐近线 $y = 0$。$f$ 的最小值点 $(0, -1)$ 是 $\dfrac{1}{f}$ 的最大值点；两曲线还在 $f(x) = 1$ 处相交，即 $(\pm \sqrt{2}, 1)$。$\dfrac{1}{f}$ 的每一支都与 $f$ 位于 $x$ 轴的同一侧。</span></figcaption>
+  </figure>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example B5.6b: a quadratic with no zeros [Paper 1 · No Calc]</span><span data-lang="zh">B5.6b 例题：没有零点的二次函数 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Let $f(x) = x^{2} - 4x + 5$. Sketch $y = \dfrac{1}{f(x)}$, stating its asymptotes, its turning point, its $y$-intercept and its range.</span><span data-lang="zh">设 $f(x) = x^{2} - 4x + 5$。画出 $y = \dfrac{1}{f(x)}$，写出其渐近线、转折点、$y$ 轴截距与值域。</span></p>
   </div>
@@ -1521,16 +1677,38 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: why maxima of $f$ become minima of $1/f$ (and vice versa)</span><span data-lang="zh">深入：为何 $f$ 的极大成为 $1/f$ 的极小</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Suppose $f$ has a local maximum at $x = c$ with $f(c) = M &gt; 0$ (and $f$ does not vanish nearby). Then near $c$, the values $f(x)$ are at most $M$ and approach $M$ from below. The reciprocals $1/f(x)$ are therefore at least $1/M$ and approach $1/M$ from above. That is, $1/f$ has a local minimum of value $1/M$ at $x = c$. The same argument, applied with $f(c) = m &lt; 0$ a local minimum, shows that $1/f$ has a local maximum of value $1/m$ at $x = c$. When $f$ vanishes at the candidate extremum, $1/f$ has a vertical asymptote instead and the "extremum swap" does not apply.</p>
-      <p data-lang="zh">设 $f$ 在 $x = c$ 处有局部极大且 $f(c) = M &gt; 0$（且 $c$ 附近 $f$ 不为零）。则 $c$ 附近 $f(x) \le M$ 且从下方趋近 $M$。倒数 $1/f(x) \ge 1/M$ 且从上方趋近 $1/M$，即 $1/f$ 在 $x = c$ 处有局部极小，值为 $1/M$。同样推理用于 $f(c) = m &lt; 0$ 的局部极小，得 $1/f$ 在 $x = c$ 处有局部极大，值为 $1/m$。若候选极值点处 $f$ 为零，则 $1/f$ 改为有竖直渐近线，"极值互换"不再适用。</p>
-    </div>
-  </details>
+  <h3><span data-lang="en">Why the landmarks work</span><span data-lang="zh">地标为何成立</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: asymptotes and turning points of the reciprocal</span><span data-lang="zh">推导：倒数函数的渐近线与转折点</span></div>
+    <p data-lang="en"><strong>Vertical asymptotes.</strong> Suppose $f(a) = 0$, $f$ is continuous, and $f(x) \ne 0$ near $a$ (except at $a$ itself). Then $f(x) \to 0$ as $x \to a$. The reciprocal of a number close to $0$ is large in size, so $\left|\dfrac{1}{f(x)}\right| \to \infty$ and the line $x = a$ is a vertical asymptote of $y = \dfrac{1}{f(x)}$.</p>
+    <p data-lang="zh"><strong>竖直渐近线。</strong>设 $f(a) = 0$，$f$ 连续，且 $f(x) \ne 0$ 在 $a$ 附近成立（$a$ 本身除外）。则 $x \to a$ 时 $f(x) \to 0$。接近 $0$ 的数的倒数绝对值很大，所以 $\left|\dfrac{1}{f(x)}\right| \to \infty$，直线 $x = a$ 是 $y = \dfrac{1}{f(x)}$ 的竖直渐近线。</p>
+    <p data-lang="en"><strong>Turning points.</strong> Suppose $f$ has a local maximum at $x = c$ with $f(c) = M &gt; 0$, and $f$ does not vanish nearby. Then near $c$, the values $f(x)$ are positive, at most $M$, and approach $M$ from below.</p>
+    <p data-lang="zh"><strong>转折点。</strong>设 $f$ 在 $x = c$ 处有局部极大且 $f(c) = M &gt; 0$，且 $f$ 在附近不为零。则 $c$ 附近 $f(x)$ 为正、不超过 $M$，并从下方趋近 $M$。</p>
+    <p data-lang="en">Taking reciprocals reverses the order of positive numbers, so the values $\dfrac{1}{f(x)}$ are at least $\dfrac{1}{M}$ and approach $\dfrac{1}{M}$ from above. That is, $\dfrac{1}{f}$ has a local minimum of value $\dfrac{1}{M}$ at $x = c$.</p>
+    <p data-lang="zh">对正数取倒数会颠倒大小，所以 $\dfrac{1}{f(x)}$ 不小于 $\dfrac{1}{M}$，并从上方趋近 $\dfrac{1}{M}$。即 $\dfrac{1}{f}$ 在 $x = c$ 处有局部极小，值为 $\dfrac{1}{M}$。</p>
+    <p data-lang="en">The argument holds for any $M \ne 0$: on an interval where $f$ keeps one sign, taking reciprocals reverses order, so a negative local maximum also becomes a local minimum of $\dfrac{1}{f}$.</p>
+    <p data-lang="zh">该推理对任意 $M \ne 0$ 都成立：在 $f$ 保持同号的区间上，取倒数会颠倒大小，所以负的局部极大同样变为 $\dfrac{1}{f}$ 的局部极小。</p>
+    <p data-lang="en">The same argument applies to a local minimum $f(c) = m$ with $m \ne 0$: on an interval where $f$ keeps one sign, reciprocals reverse order, so $\dfrac{1}{f}$ has a local maximum of value $\dfrac{1}{m}$ at $x = c$. Worked Example B5.6 shows this with $m = -1$, and Worked Example B5.6b with $m = 1$.</p>
+    <p data-lang="zh">同样的推理适用于 $m \ne 0$ 的局部极小 $f(c) = m$：在 $f$ 保持同号的区间上，取倒数会颠倒大小，所以 $\dfrac{1}{f}$ 在 $x = c$ 处有局部极大，值为 $\dfrac{1}{m}$。例题 B5.6 给出 $m = -1$ 的情形，例题 B5.6b 给出 $m = 1$ 的情形。</p>
+    <p data-lang="en">When $f$ vanishes at the candidate extremum, $\dfrac{1}{f}$ has a vertical asymptote there instead, and the extremum swap does not apply.</p>
+    <p data-lang="zh">若候选极值点处 $f$ 为零，则 $\dfrac{1}{f}$ 在那里改为竖直渐近线，"极值互换"不再适用。</p>
+  </div>
 
+  <p data-lang="en">Table 3 compares the three HL transformations feature by feature.</p>
+  <p data-lang="zh">表 3 逐项比较三种 HL 变换。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Feature of the original graph</span><span data-lang="zh">原图像的特征</span></th><th><span data-lang="en">Absolute value of the output</span><span data-lang="zh">对输出取绝对值</span></th><th><span data-lang="en">Absolute value of the input</span><span data-lang="zh">对输入取绝对值</span></th><th><span data-lang="en">Reciprocal</span><span data-lang="zh">取倒数</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">A zero at $x = a$</span><span data-lang="zh">零点 $x = a$</span></td><td><span data-lang="en">Still a zero; a corner if $f$ crosses with non-zero gradient</span><span data-lang="zh">仍是零点；若 $f$ 以非零斜率穿过则成尖点</span></td><td><span data-lang="en">Kept, with its mirror $x = -a$, if $a &gt; 0$; lost if $a &lt; 0$</span><span data-lang="zh">若 $a &gt; 0$ 则保留，并多出镜像 $x = -a$；若 $a &lt; 0$ 则消失</span></td><td><span data-lang="en">Vertical asymptote $x = a$</span><span data-lang="zh">竖直渐近线 $x = a$</span></td></tr>
+      <tr><td><span data-lang="en">A local maximum $(c, M)$</span><span data-lang="zh">局部极大 $(c, M)$</span></td><td><span data-lang="en">Kept if $M &gt; 0$; becomes a local minimum $(c, -M)$ if $M &lt; 0$</span><span data-lang="zh">$M &gt; 0$ 时保留；$M &lt; 0$ 时变为局部极小 $(c, -M)$</span></td><td><span data-lang="en">Kept, with its mirror $(-c, M)$, if $c &gt; 0$; lost if $c &lt; 0$</span><span data-lang="zh">若 $c &gt; 0$ 则保留，并多出镜像 $(-c, M)$；若 $c &lt; 0$ 则消失</span></td><td><span data-lang="en">Local minimum $(c, \tfrac{1}{M})$ if $M \ne 0$</span><span data-lang="zh">$M \ne 0$ 时变为局部极小 $(c, \tfrac{1}{M})$</span></td></tr>
+      <tr><td><span data-lang="en">Negative values</span><span data-lang="zh">负值部分</span></td><td><span data-lang="en">Reflected in the $x$-axis</span><span data-lang="zh">关于 $x$ 轴反射</span></td><td><span data-lang="en">Kept only where $x \ge 0$</span><span data-lang="zh">只保留 $x \ge 0$ 的部分</span></td><td><span data-lang="en">Stay negative</span><span data-lang="zh">仍为负</span></td></tr>
+      <tr><td><span data-lang="en">Values growing without bound in size</span><span data-lang="zh">绝对值无限增大的部分</span></td><td><span data-lang="en">Still unbounded, now upwards</span><span data-lang="zh">仍无界，但都朝上</span></td><td><span data-lang="en">Left end copies the right end</span><span data-lang="zh">左端复制右端</span></td><td><span data-lang="en">Approach the asymptote $y = 0$</span><span data-lang="zh">趋近渐近线 $y = 0$</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3><span data-lang="en">Drawing each branch on the correct side</span><span data-lang="zh">把每一支画在正确的一侧</span></h3>
   <div class="concept-box red">
-    <strong style="color: var(--red);"><span data-lang="en">Pitfall: forgetting sign preservation</span><span data-lang="zh">陷阱：忽视符号保持</span></strong>
+    <strong><span data-lang="en">Pitfall: forgetting sign preservation</span><span data-lang="zh">陷阱：忽视符号保持</span></strong>
     <span data-lang="en">$1/f$ shares the sign of $f$ at every $x$ where both are defined. A student who sketches $1/f$ as a positive-only curve, or who flips the sign at every extremum, has lost track of which branches lie above the $x$-axis. Always shade or mark the sign of $f$ between consecutive zeros before drawing $1/f$.</span><span data-lang="zh">在两者均有定义之处，$1/f$ 与 $f$ 同号。把 $1/f$ 画成只在 $x$ 轴上方的曲线，或在每个极值处变号，都会丢掉"哪些分支在轴上方"。画 $1/f$ 前，先标出 $f$ 在相邻零点之间的符号。</span>
   </div>
 
@@ -1549,8 +1727,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Before drawing $y = \dfrac{1}{f(x)}$, mark on the axes: a dashed vertical asymptote at each zero of $f$, the points where $f(x) = \pm 1$ (they lie on both graphs), and the reciprocal of each turning-point value. Then draw each branch on the same side of the $x$-axis as $f$. Label the asymptotes with their equations, for example $x = -3$ and $y = 0$; a curve that crosses its own vertical asymptote, or a branch on the wrong side of the $x$-axis, is an incorrect sketch.</p>
-    <p data-lang="zh">画 $y = \dfrac{1}{f(x)}$ 之前，先在坐标系上标出：$f$ 每个零点处的竖直渐近线（虚线）、$f(x) = \pm 1$ 的点（两图都经过），以及每个转折点函数值的倒数。然后让每一支都与 $f$ 位于 $x$ 轴同一侧。用方程标注渐近线，例如 $x = -3$ 与 $y = 0$；曲线穿过自身的竖直渐近线，或某一支画在 $x$ 轴错误的一侧，都是错误的草图。</p>
+    <p data-lang="en">Before drawing $y = \dfrac{1}{f(x)}$, mark on the axes: a dashed vertical asymptote at each zero of $f$, the points where $f(x) = \pm 1$ (they lie on both graphs), and the reciprocal of each turning-point value.</p>
+    <p data-lang="zh">画 $y = \dfrac{1}{f(x)}$ 之前，先在坐标系上标出：$f$ 每个零点处的竖直渐近线（虚线）、$f(x) = \pm 1$ 的点（两图都经过），以及每个转折点函数值的倒数。</p>
+    <p data-lang="en">Then draw each branch on the same side of the $x$-axis as $f$. Label the asymptotes with their equations, for example $x = -3$ and $y = 0$; a curve that crosses its own vertical asymptote, or a branch on the wrong side of the $x$-axis, is an incorrect sketch.</p>
+    <p data-lang="zh">然后让每一支都与 $f$ 位于 $x$ 轴同一侧。用方程标注渐近线，例如 $x = -3$ 与 $y = 0$；曲线穿过自身的竖直渐近线，或某一支画在 $x$ 轴错误的一侧，都是错误的草图。</p>
   </div>
 
   <div class="sg-check">
@@ -1567,6 +1747,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <summary><span data-lang="en">Let $f(x) = x^{2} - 6x + 8$. Find the vertical asymptotes, the turning point and the invariant points of $y = \dfrac{1}{f(x)}$.</span><span data-lang="zh">设 $f(x) = x^{2} - 6x + 8$。求 $y = \dfrac{1}{f(x)}$ 的竖直渐近线、转折点与不变点。</span></summary>
       <div class="sg-a"><p data-lang="en">$f(x) = (x - 2)(x - 4)$, so the vertical asymptotes are $x = 2$ and $x = 4$. Completing the square, $f(x) = (x - 3)^{2} - 1$ has minimum $(3, -1)$, so $\dfrac{1}{f}$ has a local maximum at $(3, \tfrac{1}{-1}) = (3, -1)$. Invariant points: $f(x) = -1$ gives $x = 3$, the point $(3, -1)$; $f(x) = 1$ gives $x^{2} - 6x + 7 = 0$, so $x = 3 \pm \sqrt{2}$, the points $(3 \pm \sqrt{2}, 1)$.</p><p data-lang="zh">$f(x) = (x - 2)(x - 4)$，故竖直渐近线为 $x = 2$ 与 $x = 4$。配方得 $f(x) = (x - 3)^{2} - 1$，最小值点 $(3, -1)$，故 $\dfrac{1}{f}$ 在 $(3, \tfrac{1}{-1}) = (3, -1)$ 处有局部极大。不变点：$f(x) = -1$ 得 $x = 3$，即点 $(3, -1)$；$f(x) = 1$ 得 $x^{2} - 6x + 7 = 0$，$x = 3 \pm \sqrt{2}$，即点 $(3 \pm \sqrt{2}, 1)$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Let $f(x) = 4 - x^{2}$. Explain why $y = \dfrac{1}{f(x)}$ has a local minimum at $(0, \tfrac{1}{4})$, and state its vertical asymptotes.</span><span data-lang="zh">设 $f(x) = 4 - x^{2}$。解释为何 $y = \dfrac{1}{f(x)}$ 在 $(0, \tfrac{1}{4})$ 处有局部极小，并写出它的竖直渐近线。</span></summary>
+      <div class="sg-a"><p data-lang="en">$f$ has a local maximum $(0, 4)$ and $f(x) &gt; 0$ for $-2 &lt; x &lt; 2$. On that interval $0 &lt; f(x) \le 4$, so $\dfrac{1}{f(x)} \ge \dfrac{1}{4}$, with equality only at $x = 0$. Hence $\dfrac{1}{f}$ has a local minimum $(0, \tfrac{1}{4})$. The zeros $x = \pm 2$ of $f$ give the vertical asymptotes $x = -2$ and $x = 2$.</p><p data-lang="zh">$f$ 有局部极大 $(0, 4)$，且当 $-2 &lt; x &lt; 2$ 时 $f(x) &gt; 0$。在该区间上 $0 &lt; f(x) \le 4$，所以 $\dfrac{1}{f(x)} \ge \dfrac{1}{4}$，仅在 $x = 0$ 处取等号。因此 $\dfrac{1}{f}$ 有局部极小 $(0, \tfrac{1}{4})$。$f$ 的零点 $x = \pm 2$ 给出竖直渐近线 $x = -2$ 与 $x = 2$。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1575,10 +1759,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- EXAM STRATEGY -->
 <section class="section" id="exam-strategy">
   <div class="section-label"><span data-lang="en">Exam Tactics</span><span data-lang="zh">考试技巧</span></div>
-  <h2><span data-lang="en">Exam Strategy and Common Pitfalls</span><span data-lang="zh">考试策略与常见陷阱</span></h2>
+  <h2><span data-lang="en">Exam Strategy and Pitfalls</span><span data-lang="zh">考试策略与易错点</span></h2>
 
   <div class="concept-box orange">
-    <strong style="color: var(--orange);"><span data-lang="en">Translations and stretches</span><span data-lang="zh">平移与伸缩</span></strong>
+    <strong><span data-lang="en">Translations and stretches</span><span data-lang="zh">平移与伸缩</span></strong>
     <ul style="margin-top: 8px; padding-left: 22px;">
       <li data-lang="en"><strong>Plot the images of two anchor points.</strong> Carry labelled points of the original graph, such as an intercept or a turning point, through the transformation and label each image with its coordinates. A sketch with labelled images can be checked; a bare shape cannot.</li>
       <li data-lang="zh"><strong>标出两个锚点的像。</strong>把原图上已标注的点（如截距或转折点）随变换一起移动，并为每个像标上坐标。标有像点的草图可以核对，光秃秃的形状无法核对。</li>
@@ -1598,7 +1782,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="concept-box purple" data-course="hl">
-    <strong style="color: var(--purple);"><span data-lang="en">Absolute value and reciprocal</span><span data-lang="zh">绝对值与倒数</span> <span class="hl-flag">HL</span></strong>
+    <strong><span data-lang="en">Absolute value and reciprocal</span><span data-lang="zh">绝对值与倒数</span> <span class="hl-flag">HL</span></strong>
     <ul style="margin-top: 8px; padding-left: 22px;">
       <li data-lang="en"><strong>$|f(x)|$ folds upward; $f(|x|)$ folds leftward.</strong> One transformation acts on $y$, the other on $x$. Mark the axis of reflection on the sketch to avoid losing track.</li>
       <li data-lang="zh"><strong>$|f(x)|$ 向上翻折；$f(|x|)$ 向左翻折。</strong>前者作用于 $y$，后者作用于 $x$。在草图上标出反射轴可防迷失。</li>
@@ -1615,7 +1799,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="section-label"><span data-lang="en">Active Recall</span><span data-lang="zh">主动回忆</span></div>
   <h2><span data-lang="en">Flashcards</span><span data-lang="zh">闪卡</span></h2>
   <div class="flashcard-toolbar">
-    <div id="fcCount"><span data-lang="en">0 / 12 flipped</span><span data-lang="zh">已翻 0 / 12</span></div>
+    <div id="fcCount"><span data-lang="en">0 / 7 flipped</span><span data-lang="zh">已翻 0 / 7</span></div>
     <div>
       <button onclick="shuffleFlashcards()"><span data-lang="en">Shuffle</span><span data-lang="zh">打乱</span></button>
       <button onclick="resetFlashcards()"><span data-lang="en">Reset</span><span data-lang="zh">重置</span></button>
@@ -1629,11 +1813,18 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$y = -f(x)$?</span><span data-lang="zh">$y = -f(x)$？</span></div><div class="flashcard-back"><span data-lang="en">Reflect in the $x$-axis.</span><span data-lang="zh">关于 $x$ 轴反射。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$y = f(-x)$?</span><span data-lang="zh">$y = f(-x)$？</span></div><div class="flashcard-back"><span data-lang="en">Reflect in the $y$-axis.</span><span data-lang="zh">关于 $y$ 轴反射。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Composite order?</span><span data-lang="zh">复合顺序？</span></div><div class="flashcard-back"><span data-lang="en">For $a f(b(x - h)) + k$: stretch by $\tfrac{1}{b}$ then shift $h$ (horizontal); stretch by $a$ then shift $k$ (vertical).</span><span data-lang="zh">对 $a f(b(x - h)) + k$：横向先伸缩 $\tfrac{1}{b}$ 再平移 $h$；纵向先伸缩 $a$ 再平移 $k$。</span></div></div></div>
+  </div>
+  <div data-course="hl">
+  <h3><span data-lang="en">HL cards</span><span data-lang="zh">HL 闪卡</span></h3>
+  <p data-lang="en">Additional higher level cards, not included in the count above.</p>
+  <p data-lang="zh">HL 附加闪卡，不计入上方的计数。</p>
+  <div class="flashcard-grid">
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$y = |f(x)|$ (HL)?</span><span data-lang="zh">$y = |f(x)|$（HL）？</span></div><div class="flashcard-back"><span data-lang="en">Fold the part below $x$-axis upward; keep the rest fixed.</span><span data-lang="zh">把 $x$ 轴下方部分上翻；其余保持。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$y = f(|x|)$ (HL)?</span><span data-lang="zh">$y = f(|x|)$（HL）？</span></div><div class="flashcard-back"><span data-lang="en">Take right half of $f$; mirror it to the left half. Always even.</span><span data-lang="zh">取 $f$ 右半，镜像至左半。恒为偶函数。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$1/f$: zeros of $f$ become? (HL)</span><span data-lang="zh">$1/f$：$f$ 的零点变为？（HL）</span></div><div class="flashcard-back"><span data-lang="en">Vertical asymptotes.</span><span data-lang="zh">竖直渐近线。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$1/f$: maxima of $f$ become? (HL)</span><span data-lang="zh">$1/f$：$f$ 的极大变为？（HL）</span></div><div class="flashcard-back"><span data-lang="en">Minima of $1/f$ (and vice versa), provided $f \ne 0$ there.</span><span data-lang="zh">$1/f$ 的极小（反之亦然），前提是该处 $f \ne 0$。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$1/f$: where do $f$ and $1/f$ cross? (HL)</span><span data-lang="zh">$1/f$：$f$ 与 $1/f$ 在何处相交？（HL）</span></div><div class="flashcard-back"><span data-lang="en">At $f(x) = 1$ and $f(x) = -1$.</span><span data-lang="zh">在 $f(x) = 1$ 与 $f(x) = -1$ 处。</span></div></div></div>
+  </div>
   </div>
 </section>
 
@@ -1643,7 +1834,16 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <section class="section" id="unit-quiz">
   <div class="section-label"><span data-lang="en">Mixed Practice</span><span data-lang="zh">综合练习</span></div>
   <h2><span data-lang="en">Unit B5 Practice Quiz</span><span data-lang="zh">单元 B5 练习测验</span></h2>
+  <div data-course="sl">
+  <p data-lang="en">Three questions on translations, stretches, reflections and composite transformations.</p>
+  <p data-lang="zh">共 3 题，涵盖平移、伸缩、反射与复合变换。</p>
+  </div>
+  <div data-course="hl">
+  <p data-lang="en">Five questions. Questions 4 and 5, marked (HL), cover the HL sections B5.5 and B5.6.</p>
+  <p data-lang="zh">共 5 题。标注（HL）的第 4、5 题属于 HL 小节 B5.5 与 B5.6。</p>
+  </div>
 
+  <h3><span data-lang="en">Questions 1 to 3</span><span data-lang="zh">第 1 至 3 题</span></h3>
   <div class="quiz" data-answer="2">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">The graph of $y = f(x)$ contains the point $(4, -2)$. The graph of $y = f(x + 1) - 5$ contains the point:</span><span data-lang="zh">$y = f(x)$ 的图像过点 $(4, -2)$。$y = f(x + 1) - 5$ 的图像过点：</span></div><div class="quiz-number">Q1</div></div>
     <div class="quiz-options">
@@ -1670,8 +1870,24 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
-  <div class="quiz" data-answer="0">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) For $f(x) = x^{2} - 9$, the graph of $y = |f(x)|$ has a local maximum at:</span><span data-lang="zh">（HL）设 $f(x) = x^{2} - 9$，$y = |f(x)|$ 的局部极大位于：</span></div><div class="quiz-number">Q3</div></div>
+
+
+  <div class="quiz" data-answer="3">
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">The point $(2, 6)$ is on the graph of $y = f(x)$. The point that is guaranteed to lie on the graph of $y = -2 f(x - 1) + 4$ is:</span><span data-lang="zh">$(2, 6)$ 在 $y = f(x)$ 的图像上。下列必在 $y = -2 f(x - 1) + 4$ 上的点是：</span></div><div class="quiz-number">Q3</div></div>
+    <div class="quiz-options">
+      <div class="quiz-opt" data-idx="0">$(1, -8)$</div>
+      <div class="quiz-opt" data-idx="1">$(3, 16)$</div>
+      <div class="quiz-opt" data-idx="2">$(1, 16)$</div>
+      <div class="quiz-opt" data-idx="3">$(3, -8)$</div>
+    </div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Inside the bracket: $f(x - 1)$ shifts right by $1$, so $x = 2$ moves to $x = 3$. Outside the bracket, $y$ is multiplied by $-2$ (so $6 \to -12$) then $+4$ is added (giving $-8$). Final image: $(3, -8)$.</span><span data-lang="zh">括号内：$f(x - 1)$ 右移 $1$，故 $x = 2 \to x = 3$。括号外：$y$ 乘 $-2$（$6 \to -12$）再加 $4$（得 $-8$）。终像 $(3, -8)$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Apply the input transformation first: $x \to x + 1$, that is, $2 \to 3$. Then apply the output transformations in algebraic order: $y \to -2 y + 4$, so $6 \to -8$. Image is $(3, -8)$.</span><span data-lang="zh">先施输入变换：$x \to x + 1$，即 $2 \to 3$。再按代数顺序施输出变换：$y \to -2 y + 4$，故 $6 \to -8$。像为 $(3, -8)$。</span></div>
+    <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
+  </div>
+
+  <h3 data-course="hl"><span data-lang="en">HL questions</span><span data-lang="zh">HL 题目</span></h3>
+  <div class="quiz" data-answer="0" data-course="hl">
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) For $f(x) = x^{2} - 9$, the graph of $y = |f(x)|$ has a local maximum at:</span><span data-lang="zh">（HL）设 $f(x) = x^{2} - 9$，$y = |f(x)|$ 的局部极大位于：</span></div><div class="quiz-number">Q4</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$(0, 9)$</div>
       <div class="quiz-opt" data-idx="1">$(0, -9)$</div>
@@ -1683,8 +1899,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
-  <div class="quiz" data-answer="1">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) If $f(x) = x - 4$, then $y = 1/f(x)$ has a vertical asymptote at $x =$:</span><span data-lang="zh">（HL）设 $f(x) = x - 4$，$y = 1/f(x)$ 的竖直渐近线为 $x =$：</span></div><div class="quiz-number">Q4</div></div>
+  <div class="quiz" data-answer="1" data-course="hl">
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) If $f(x) = x - 4$, then $y = 1/f(x)$ has a vertical asymptote at $x =$:</span><span data-lang="zh">（HL）设 $f(x) = x - 4$，$y = 1/f(x)$ 的竖直渐近线为 $x =$：</span></div><div class="quiz-number">Q5</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$0$</div>
       <div class="quiz-opt" data-idx="1">$4$</div>
@@ -1693,19 +1909,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     </div>
     <div class="quiz-explain correct-exp"><span data-lang="en">Zeros of $f$ become vertical asymptotes of $1/f$. $f(x) = x - 4 = 0$ at $x = 4$, so the vertical asymptote is $x = 4$. The horizontal asymptote is $y = 0$.</span><span data-lang="zh">$f$ 的零点是 $1/f$ 的竖直渐近线。$f(x) = x - 4 = 0$ 在 $x = 4$，故竖直渐近线为 $x = 4$。水平渐近线为 $y = 0$。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">Find where $f = 0$. The denominator is $x - 4$, which vanishes at $x = 4$. That is the vertical asymptote of $1/f$.</span><span data-lang="zh">找 $f = 0$ 的点。分母 $x - 4$ 在 $x = 4$ 为零，即 $1/f$ 的竖直渐近线。</span></div>
-    <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
-  </div>
-
-  <div class="quiz" data-answer="3">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">The point $(2, 6)$ is on the graph of $y = f(x)$. The point that is guaranteed to lie on the graph of $y = -2 f(x - 1) + 4$ is:</span><span data-lang="zh">$(2, 6)$ 在 $y = f(x)$ 的图像上。下列必在 $y = -2 f(x - 1) + 4$ 上的点是：</span></div><div class="quiz-number">Q5</div></div>
-    <div class="quiz-options">
-      <div class="quiz-opt" data-idx="0">$(1, -8)$</div>
-      <div class="quiz-opt" data-idx="1">$(3, 16)$</div>
-      <div class="quiz-opt" data-idx="2">$(1, 16)$</div>
-      <div class="quiz-opt" data-idx="3">$(3, -8)$</div>
-    </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">Inside the bracket: $f(x - 1)$ shifts right by $1$, so $x = 2$ moves to $x = 3$. Outside the bracket, $y$ is multiplied by $-2$ (so $6 \to -12$) then $+4$ is added (giving $-8$). Final image: $(3, -8)$.</span><span data-lang="zh">括号内：$f(x - 1)$ 右移 $1$，故 $x = 2 \to x = 3$。括号外：$y$ 乘 $-2$（$6 \to -12$）再加 $4$（得 $-8$）。终像 $(3, -8)$。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">Apply the input transformation first: $x \to x + 1$, that is, $2 \to 3$. Then apply the output transformations in algebraic order: $y \to -2 y + 4$, so $6 \to -8$. Image is $(3, -8)$.</span><span data-lang="zh">先施输入变换：$x \to x + 1$，即 $2 \to 3$。再按代数顺序施输出变换：$y \to -2 y + 4$，故 $6 \to -8$。像为 $(3, -8)$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 </section>
@@ -1720,7 +1923,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <p data-lang="en">Tick each item when you can do it cold, without notes, on your first attempt.</p>
   <p data-lang="zh">每一条都要"裸做"做对（不看笔记、一次过）才打勾。</p>
 
-  <div id="checkProgress" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; font-weight: 600;"><span data-lang="en">0 / 13 mastered</span><span data-lang="zh">已掌握 0 / 13</span></div>
+  <div id="checkProgress" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; font-weight: 600;"><span data-lang="en">0 / 8 mastered</span><span data-lang="zh">已掌握 0 / 8</span></div>
 
   <ul class="checklist" id="checklistUl">
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">State the effect of $y = f(x) + k$ on the graph, domain, and range of $f$</span><span data-lang="zh">说出 $y = f(x) + k$ 对 $f$ 的图像、定义域、值域的影响</span></li>
@@ -1731,12 +1934,19 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Reflect a given graph in the $x$-axis ($y = -f(x)$) and in the $y$-axis ($y = f(-x)$)</span><span data-lang="zh">作 $y = -f(x)$（关于 $x$ 轴反射）与 $y = f(-x)$（关于 $y$ 轴反射）</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Read the amplitude, period, phase, and vertical shift from $y = a \sin(b(x - c)) + d$ and the cosine analogue</span><span data-lang="zh">从 $y = a \sin(b(x - c)) + d$ 与余弦类比中读出振幅、周期、相位、纵向平移</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Map a labelled point $(a, b)$ from $y = f(x)$ to its image under any composite transformation</span><span data-lang="zh">把 $y = f(x)$ 上的标注点 $(a, b)$ 在任意复合变换下映射到像</span></li>
+  </ul>
+  <div data-course="hl">
+  <h3><span data-lang="en">HL items</span><span data-lang="zh">HL 条目</span></h3>
+  <p data-lang="en">Additional higher level items, not included in the count above.</p>
+  <p data-lang="zh">HL 附加条目，不计入上方的计数。</p>
+  <ul class="checklist">
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Sketch $y = |f(x)|$ by folding the negative portion above the $x$-axis</span><span data-lang="zh">（HL）画 $y = |f(x)|$：把负值部分翻到 $x$ 轴上</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Sketch $y = f(|x|)$ by mirroring the right half about the $y$-axis</span><span data-lang="zh">（HL）画 $y = f(|x|)$：把右半关于 $y$ 轴镜像</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Distinguish $|f(x)|$ from $f(|x|)$ in worded questions and in algebra</span><span data-lang="zh">（HL）在文字题与代数中分清 $|f(x)|$ 与 $f(|x|)$</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Sketch $y = 1/f(x)$ given the zeros, extrema, and limits of $f$, with correct asymptote placement</span><span data-lang="zh">（HL）由 $f$ 的零点、极值、极限画出 $y = 1/f(x)$，渐近线位置正确</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Identify the four landmarks of $1/f$ (asymptotes, swapped extrema, $y = 0$ asymptote, fixed crossings at $f = \pm 1$)</span><span data-lang="zh">（HL）指出 $1/f$ 的四个地标（渐近线、极值互换、$y = 0$ 渐近线、$f = \pm 1$ 处不动相交）</span></li>
   </ul>
+  </div>
 </section>
 
 <!-- IB PRACTICE -->
@@ -1745,11 +1955,11 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="section-label" data-lang="zh">下一步</div>
   <h2><span data-lang="en">IB Paper-Style Practice</span><span data-lang="zh">IB 试卷风格练习</span></h2>
   <div style="background:var(--accent-light);border-left:4px solid var(--accent);border-radius:var(--radius);padding:20px 24px;margin:12px 0;">
-    <p data-lang="en" style="margin-bottom:16px;">B5 Practice and Solutions are on the roadmap. They will ship under <code>Practice Questions/Unit_B5_*.html</code> with the bilingual built-in pattern.</p>
-    <p data-lang="zh" style="margin-bottom:16px;">B5 配套的 Practice 与 Solutions 已在排期，上线后位于 <code>Practice Questions/Unit_B5_*.html</code>，采用双语内嵌格式。</p>
+    <p data-lang="en" style="margin-bottom:16px;">IB exam-style questions on this unit: short and extended response, with fully worked solutions. Use them after the in-page quiz and flashcards.</p>
+    <p data-lang="zh" style="margin-bottom:16px;">本单元的 IB 考试风格题：短答与长答，配完整解题过程。建议在做完本页测验与闪卡后再来。</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <a href="../Practice%20Questions/Unit_A2_Exponents_and_Logarithms_Practice.html" style="display:inline-block;padding:10px 22px;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;"><span data-lang="en">A2 Practice (template) →</span><span data-lang="zh">A2 练习题（模板）→</span></a>
-      <a href="../Practice%20Questions/Unit_A5_Proof_and_Algebraic_Manipulation_Practice.html" style="display:inline-block;padding:10px 22px;background:#fff;color:var(--accent);text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;border:1px solid var(--accent);"><span data-lang="en">A5 Practice (most recent) →</span><span data-lang="zh">A5 练习题（最新）→</span></a>
+      <a href="../Practice%20Questions/Unit_B5_Transformations_of_Graphs_and_Functions_Practice.html" style="display:inline-block;padding:10px 22px;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;"><span data-lang="en">Practice Questions →</span><span data-lang="zh">练习题 →</span></a>
+      <a href="../Practice%20Questions/Solutions/Unit_B5_Transformations_of_Graphs_and_Functions_Solutions.html" style="display:inline-block;padding:10px 22px;background:var(--bg-card);color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:8px;font-weight:600;font-size:.9rem;"><span data-lang="en">Worked Solutions →</span><span data-lang="zh">完整解答 →</span></a>
     </div>
   </div>
 </section>
@@ -1771,13 +1981,13 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <section class="section" id="how-to-use">
   <div class="section-label"><span data-lang="en">Read me first</span><span data-lang="zh">先读这里</span></div>
   <h2><span data-lang="en">How to use this guide</span><span data-lang="zh">本指南使用说明</span></h2>
-  <p><span data-lang="en">Transformation questions usually take one of two forms. One is a short sketch: "Given the graph of $y = f(x)$, sketch $y = 2 f(x - 3) + 1$." The other hides the transformation inside a longer modelling question, where reading $y = a \sin(b(x - c)) + d$ correctly is the crux. The structural ideas in this unit are the keys to both.</span><span data-lang="zh">变换题通常有两种形式：一种是简短的图像题（"已知 $y = f(x)$ 的图像，画出 $y = 2 f(x - 3) + 1$"）；另一种把变换藏在较长的建模题里，关键在于正确读懂 $y = a \sin(b(x - c)) + d$。本单元的核心思想对两类题都管用。</span></p>
+  <p><span data-lang="en">This guide prepares you for two kinds of transformation question. One is a short sketch: "Given the graph of $y = f(x)$, sketch $y = 2 f(x - 3) + 1$." The other hides the transformation inside a longer modelling question, where reading $y = a \sin(b(x - c)) + d$ correctly is the crux. The structural ideas in this unit are the keys to both.</span><span data-lang="zh">本指南帮你准备两类变换题：一种是简短的图像题（"已知 $y = f(x)$ 的图像，画出 $y = 2 f(x - 3) + 1$"）；另一种把变换藏在较长的建模题里，关键在于正确读懂 $y = a \sin(b(x - c)) + d$。本单元的核心思想对两类题都管用。</span></p>
 
   <div class="two-col">
     <div class="card">
       <div class="card-header"><div class="card-icon icon-orange">!</div><div class="card-title"><span data-lang="en">If you are cramming</span><span data-lang="zh">如果你在临阵磨枪</span></div></div>
-      <p style="font-size: 0.95rem;" data-lang="en">Memorise the four-row table: $f(x) + k$ shifts up, $f(x - h)$ shifts right, $a f(x)$ stretches vertically by $a$, $f(b x)$ stretches horizontally by $1/b$. Sign in $h$ and reciprocal in $b$ are the two traps. Then practise sketching $y = a \sin(b(x - c)) + d$ from $y = \sin x$ end to end.</p>
-      <p style="font-size: 0.95rem;" data-lang="zh">背熟四行表：$f(x) + k$ 上移、$f(x - h)$ 右移、$a f(x)$ 纵向拉伸 $a$ 倍、$f(b x)$ 横向拉伸 $1/b$ 倍。$h$ 的符号与 $b$ 的倒数是两个易错点。再完整画一遍 $y = \sin x$ 到 $y = a \sin(b(x - c)) + d$ 的整套变换。</p>
+      <p style="font-size: 0.95rem;" data-lang="en">Memorise the first four rows of Table 1 (section B5.4): $f(x) + k$ shifts up, $f(x - h)$ shifts right, $a f(x)$ stretches vertically by $a$, $f(b x)$ stretches horizontally by $1/b$. Sign in $h$ and reciprocal in $b$ are the two traps. Then practise sketching $y = a \sin(b(x - c)) + d$ from $y = \sin x$ end to end.</p>
+      <p style="font-size: 0.95rem;" data-lang="zh">背熟表 1（B5.4 节）的前四行：$f(x) + k$ 上移、$f(x - h)$ 右移、$a f(x)$ 纵向拉伸 $a$ 倍、$f(b x)$ 横向拉伸 $1/b$ 倍。$h$ 的符号与 $b$ 的倒数是两个易错点。再完整画一遍 $y = \sin x$ 到 $y = a \sin(b(x - c)) + d$ 的整套变换。</p>
     </div>
     <div class="card">
       <div class="card-header"><div class="card-icon icon-purple">★</div><div class="card-title"><span data-lang="en">If you are going for a 7</span><span data-lang="zh">如果你目标是 7 分</span></div></div>
@@ -1795,13 +2005,13 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="concept-box purple" data-course="hl">
-    <strong style="color: var(--purple);"><span data-lang="en">HL flag</span><span data-lang="zh">HL 标记说明</span></strong>
+    <strong><span data-lang="en">HL flag</span><span data-lang="zh">HL 标记说明</span></strong>
     <span data-lang="en">Sections B5.5 (absolute-value transformations) and B5.6 (the reciprocal function $1/f(x)$) are <span class="hl-flag">HL</span> only, drawn from AHL 2.16. Sections B5.1 to B5.4 are SL content (Topic 2.11) that HL students inherit and must master before tackling the HL pair.</span><span data-lang="zh">B5.5（绝对值变换）与 B5.6（倒数函数 $1/f(x)$）为 <span class="hl-flag">HL</span> 专属，来自 AHL 2.16。B5.1 至 B5.4 为 SL 内容（Topic 2.11），HL 学生承袭，须先稳掌握再进 HL 两节。</span>
   </div>
 
   <div class="concept-box purple" data-course="sl">
     <strong><span data-lang="en">SL view</span><span data-lang="zh">SL 视图</span></strong>
-    <span data-lang="en">You are reading the SL view: sections B5.1 to B5.4 (SL 2.11). The HL-only sections B5.5 and B5.6 (AHL 2.16) are hidden; switch to HL with the course button at the top of the page. Flashcards, quiz questions and checklist items labelled (HL) belong to those sections, and SL students can skip them.</span><span data-lang="zh">你正在阅读 SL 视图：B5.1 至 B5.4（SL 2.11）。HL 专属的 B5.5 与 B5.6（AHL 2.16）已隐藏；可用页面顶部的课程按钮切换到 HL。标有（HL）的闪卡、测验题与清单条目属于这些小节，SL 学生可以跳过。</span>
+    <span data-lang="en">You are reading the SL view: sections B5.1 to B5.4 (SL 2.11). The HL-only sections B5.5 and B5.6 (AHL 2.16) are hidden; switch to HL with the course button at the top of the page. The flashcards, quiz questions and checklist items for those sections are hidden too.</span><span data-lang="zh">你正在阅读 SL 视图：B5.1 至 B5.4（SL 2.11）。HL 专属的 B5.5 与 B5.6（AHL 2.16）已隐藏；可用页面顶部的课程按钮切换到 HL。这些小节对应的闪卡、测验题与清单条目也一并隐藏。</span>
   </div>
 </section>
   </div>
@@ -1928,18 +2138,18 @@ function updateFlashcardCount() {
   if (el) el.innerHTML = '<span data-lang="en">' + flipped + ' / ' + total + ' flipped</span><span data-lang="zh">已翻 ' + flipped + ' / ' + total + '</span>';
 }
 function resetFlashcards() {
-  document.querySelectorAll('#flashcardGrid .flashcard').forEach(c => c.classList.remove('flipped'));
+  document.querySelectorAll('#flashcards .flashcard').forEach(c => c.classList.remove('flipped'));
   updateFlashcardCount();
 }
 function shuffleFlashcards() {
-  const grid = document.getElementById('flashcardGrid');
-  if (!grid) return;
-  const cards = [...grid.children];
-  for (let i = cards.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    grid.appendChild(cards[j]);
-    [cards[i], cards[j]] = [cards[j], cards[i]];
-  }
+  document.querySelectorAll('#flashcards .flashcard-grid').forEach(grid => {
+    const cards = [...grid.children];
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      grid.appendChild(cards[j]);
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+  });
 }
 function toggleCheck(li) {
   li.classList.toggle('checked');
@@ -2184,6 +2394,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -2255,10 +2471,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();

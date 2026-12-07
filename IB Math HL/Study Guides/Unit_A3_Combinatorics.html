@@ -789,20 +789,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -831,8 +839,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <meta name="dingrui:courses" content="hl,sl">
@@ -856,7 +864,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -877,7 +885,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -921,7 +929,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">23 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">22 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
         <a class="sidebar-course-link" href="Unit_A1_Sequences_and_Series.html"><span data-lang="en">Unit A1: Sequences &amp; Series</span><span data-lang="zh">单元 A1：数列与级数</span></a>
         <a class="sidebar-course-link" href="Unit_A2_Exponents_and_Logarithms.html"><span data-lang="en">Unit A2: Exponents &amp; Logarithms</span><span data-lang="zh">单元 A2：指数与对数</span></a>
@@ -933,7 +941,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
         <a class="sidebar-course-link" href="Unit_B3_Functions_with_Asymptotes.html"><span data-lang="en">Unit B3: Functions with Asymptotes</span><span data-lang="zh">单元 B3：含渐近线的函数</span></a>
         <a class="sidebar-course-link" href="Unit_B4_Trigonometric_Functions.html"><span data-lang="en">Unit B4: Trigonometric Functions</span><span data-lang="zh">单元 B4：三角函数</span></a>
         <a class="sidebar-course-link" href="Unit_B5_Transformations_of_Graphs_and_Functions.html"><span data-lang="en">Unit B5: Transformations of Graphs and Functions</span><span data-lang="zh">单元 B5：图像与函数的变换</span></a>
-        <a class="sidebar-course-link" href="https://www.dingruischolars.com/signup?utm_source=notes&utm_medium=crosslink_lock&utm_campaign=ib_math_hl&utm_content=unit_a3_combinatorics__gated_en"><span data-lang="en">Unit C: Geometry</span><span data-lang="zh">单元 C：几何</span></a>
         <a class="sidebar-course-link" href="Unit_C1_Surface_Areas_Volumes_Circles.html"><span data-lang="en">Unit C1: Surface Areas, Volumes and Measurement in Circles</span><span data-lang="zh">单元 C1：表面积、体积与圆的度量</span></a>
         <a class="sidebar-course-link" href="Unit_C2_Trigonometry_Applications.html"><span data-lang="en">Unit C2: Trigonometry and its Applications</span><span data-lang="zh">单元 C2：三角学及其应用</span></a>
         <a class="sidebar-course-link" href="Unit_C3_Vectors.html"><span data-lang="en">Unit C3: Vectors</span><span data-lang="zh">单元 C3：向量</span></a>
@@ -963,7 +970,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </p>
   <div class="hero-meta">
     <span class="chip chip-maroon">IB AA HL · Topic 1.9–1.10</span>
-    <span class="chip chip-purple"><span data-lang="en">6 sections</span><span data-lang="zh">6 个小节</span></span>
   </div>
 </section>
 
@@ -1016,7 +1022,9 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Multiplication and Addition Rules</span><span data-lang="zh">乘法原理与加法原理</span></div>
-    $$ |\text{sequential}| = m \cdot n \qquad |\text{disjoint cases}| = |A| + |B| $$
+    $$ m \cdot n \qquad\qquad |A| + |B| $$
+    <p data-lang="en">Left: the number of ways to do step $A$ ($m$ outcomes) and then step $B$ ($n$ outcomes). Right: the number of outcomes in case $A$ or case $B$ when the two cases are disjoint.</p>
+    <p data-lang="zh">左：先做步骤 $A$（$m$ 种结果）再做步骤 $B$（$n$ 种结果）的方法数。右：情形 $A$ 与情形 $B$ 互不相交时，两种情形合起来的结果数。</p>
   </div>
 
   <div class="concept-box" data-lang="en">
@@ -1028,7 +1036,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     看连接词。<strong>"AND（且）"</strong>（先做 1 再做 2 ⋯）→ 乘。<strong>"OR（或）"</strong>（情形 1 或情形 2 ⋯，互斥）→ 加。若 "OR" 情形有重叠，用容斥原理（<code>inclusion-exclusion</code>）：$|A \cup B| = |A| + |B| - |A \cap B|$。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: License plate (multiplication)</span><span data-lang="zh">例题：车牌（乘法）</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: License plate (multiplication) [Paper 1 · No Calc]</span><span data-lang="zh">例题：车牌（乘法） [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> A plate has 3 letters followed by 4 digits. Letters can repeat; digits cannot. How many plates are possible?</p>
     <p>Letters: $26 \cdot 26 \cdot 26 = 26^3$. Digits (no repeats): $10 \cdot 9 \cdot 8 \cdot 7$. Plates are letters AND digits, so multiply:</p>
@@ -1041,20 +1049,20 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Casework (addition + multiplication)</span><span data-lang="zh">例题：分类讨论（加法 + 乘法）</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Casework (addition + multiplication) [Paper 1 · No Calc]</span><span data-lang="zh">例题：分类讨论（加法 + 乘法） [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> How many 3-digit positive integers are divisible by $5$?</p>
-    <p>Divisible by $5 \Leftrightarrow$ last digit is $0$ or $5$. These cases are disjoint, so add:</p>
+    <p>Divisible by $5$ $\Leftrightarrow$ last digit is $0$ or $5$. These cases are disjoint, so add:</p>
     <p><strong>Last digit $= 0$:</strong> first digit $\in \{1, \ldots, 9\}$ (9 choices), middle digit $\in \{0, \ldots, 9\}$ (10 choices) → $9 \cdot 10 = 90$.</p>
     <p><strong>Last digit $= 5$:</strong> same shape → $9 \cdot 10 = 90$.</p>
-    $$ \text{Total} = 90 + 90 = 180. $$
+    $$ 90 + 90 = 180. $$
   </div>
   <div class="worked-solution" data-lang="zh">
     <p><strong>题目：</strong>有多少个能被 $5$ 整除的三位正整数？</p>
     <p>被 $5$ 整除 $\Leftrightarrow$ 末位为 $0$ 或 $5$。两情形互斥，相加即可：</p>
     <p><strong>末位 $= 0$：</strong>首位 $\in \{1, \ldots, 9\}$（9 选），中位 $\in \{0, \ldots, 9\}$（10 选）→ $9 \cdot 10 = 90$。</p>
     <p><strong>末位 $= 5$：</strong>同样形式 → $9 \cdot 10 = 90$。</p>
-    $$ \text{Total} = 90 + 90 = 180. $$
+    $$ 90 + 90 = 180. $$
   </div>
   </details>
 
@@ -1084,8 +1092,10 @@ $$ 40 + 35 - 15 = 60. $$
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Write the count as a product of labelled slots before you evaluate it, for example "letters $26 \cdot 26 \cdot 26$, digits $10 \cdot 9 \cdot 8 \cdot 7$", so every choice is visible. In a casework answer, put each case and its count on its own line, say why the cases do not overlap, and only then add. Paper 1 allows no technology, so practise evaluating products such as $17\,576 \cdot 5040$ by hand.</p>
-    <p data-lang="zh">先把计数写成带标注的"格子"乘积再求值，例如"字母 $26 \cdot 26 \cdot 26$，数字 $10 \cdot 9 \cdot 8 \cdot 7$"，让每一步选择都清楚可见。分类讨论时，每种情形及其数目各占一行，说明各情形为何互不重叠（<code>mutually exclusive</code>），然后再相加。Paper 1 不允许使用技术工具（<code>no technology</code>），所以要练习手算 $17\,576 \cdot 5040$ 这类乘积。</p>
+    <p data-lang="en">Write the count as a product of labelled slots before you evaluate it, for example "letters $26 \cdot 26 \cdot 26$, digits $10 \cdot 9 \cdot 8 \cdot 7$", so every choice is visible.</p>
+    <p data-lang="zh">先把计数写成带标注的"格子"乘积再求值，例如"字母 $26 \cdot 26 \cdot 26$，数字 $10 \cdot 9 \cdot 8 \cdot 7$"，让每一步选择都清楚可见。</p>
+    <p data-lang="en">In a casework answer, put each case and its count on its own line, say why the cases do not overlap, and only then add. Paper 1 allows no technology, so practise evaluating products such as $17\,576 \cdot 5040$ by hand.</p>
+    <p data-lang="zh">分类讨论时，每种情形及其数目各占一行，说明各情形为何互不重叠（<code>mutually exclusive</code>），然后再相加。Paper 1 不允许使用技术工具（<code>no technology</code>），所以要练习手算 $17\,576 \cdot 5040$ 这类乘积。</p>
   </div>
 
   <div class="sg-check">
@@ -1167,28 +1177,27 @@ $$ 40 + 35 - 15 = 60. $$
 
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Permutation Formulas</span><span data-lang="zh">排列公式</span></div>
-    $$ {}^nP_r = \frac{n!}{(n-r)!} \quad\;\; \text{(distinct, no repeat)} $$
-    $$ n^r \quad\;\; \text{(distinct, with repeat)} $$
-    $$ \frac{n!}{n_1!\,n_2!\,\cdots\,n_k!} \quad\;\; \text{($n$ items with groups of identicals)} $$
+    $$ {}^nP_r = \frac{n!}{(n-r)!} $$
+    <p data-lang="en">Distinct items, no repetition.</p>
+    <p data-lang="zh">互异元素，不可重复。</p>
+    $$ n^r $$
+    <p data-lang="en">Distinct items, repetition allowed.</p>
+    <p data-lang="zh">互异元素，允许重复。</p>
+    $$ \frac{n!}{n_1!\,n_2!\,\cdots\,n_k!} $$
+    <p data-lang="en">All $n$ items in a row, with groups of identical copies.</p>
+    <p data-lang="zh">把全部 $n$ 个元素排成一排，其中有若干组相同元素。</p>
   </div>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: Why ${}^nP_r = n!/(n-r)!$</span><span data-lang="zh">▸ 深入：为何 ${}^nP_r = n!/(n-r)!$</span></summary>
-    <div class="detail-body">
-<div data-lang="en">
-<p>Pick the first item: $n$ ways. The second: $n - 1$ ways (one used). The $r$-th: $n - r + 1$ ways. By the multiplication rule:</p>
-$$ {}^nP_r = n \cdot (n-1) \cdot (n-2) \cdots (n-r+1). $$
-<p>Multiply numerator and denominator by $(n-r)!$:</p>
-$$ {}^nP_r = \frac{n(n-1)\cdots(n-r+1)\cdot(n-r)!}{(n-r)!} = \frac{n!}{(n-r)!}. \;\;\blacksquare $$
-</div>
-<div data-lang="zh">
-<p>第一个位置：$n$ 种选法。第二个：$n - 1$ 种（已用掉一个）。第 $r$ 个：$n - r + 1$ 种。由乘法原理：</p>
-$$ {}^nP_r = n \cdot (n-1) \cdot (n-2) \cdots (n-r+1). $$
-<p>分子分母同乘 $(n-r)!$：</p>
-$$ {}^nP_r = \frac{n(n-1)\cdots(n-r+1)\cdot(n-r)!}{(n-r)!} = \frac{n!}{(n-r)!}. \;\;\blacksquare $$
-</div>
-    </div>
-  </details>
+  <h3><span data-lang="en">First Principles: Why ${}^nP_r = \frac{n!}{(n-r)!}$</span><span data-lang="zh">第一性原理：为何 ${}^nP_r = \frac{n!}{(n-r)!}$</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: fill the positions one at a time</span><span data-lang="zh">推导：逐个位置去填</span></div>
+    <p data-lang="en">Pick the first item: $n$ ways. The second: $n - 1$ ways (one used). The $r$-th: $n - r + 1$ ways. By the multiplication rule:</p>
+    <p data-lang="zh">第一个位置：$n$ 种选法。第二个：$n - 1$ 种（已用掉一个）。第 $r$ 个：$n - r + 1$ 种。由乘法原理：</p>
+    $$ {}^nP_r = n \cdot (n-1) \cdot (n-2) \cdots (n-r+1). $$
+    <p data-lang="en">Multiply numerator and denominator by $(n-r)!$:</p>
+    <p data-lang="zh">分子分母同乘 $(n-r)!$：</p>
+    $$ {}^nP_r = \frac{n(n-1)\cdots(n-r+1)\cdot(n-r)!}{(n-r)!} = \frac{n!}{(n-r)!}. \;\;\blacksquare $$
+  </div>
 
   <div class="concept-box orange" data-lang="en">
     <strong style="color: var(--orange);">Common variants</strong>
@@ -1203,7 +1212,7 @@ $$ {}^nP_r = \frac{n(n-1)\cdots(n-r+1)\cdot(n-r)!}{(n-r)!} = \frac{n!}{(n-r)!}. 
     <strong>圆排列（<code>circular arrangement</code>）。</strong>$n$ 个互异元素围圆桌：$(n-1)!$ 种（固定一人以消除旋转对称）。若同时认为镜像相同，再除以 $2$。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Arranging with constraints</span><span data-lang="zh">例题：带约束的排列</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Arranging with constraints [Paper 1 · No Calc]</span><span data-lang="zh">例题：带约束的排列 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> In how many ways can the letters of MATHS be arranged so that M and A are adjacent?</p>
     <p>Glue MA into a single block. Now arrange 4 items (block, T, H, S): $4! = 24$. The block has 2 internal orders (MA, AM): multiply by $2$.</p>
@@ -1216,7 +1225,7 @@ $$ {}^nP_r = \frac{n(n-1)\cdots(n-r+1)\cdot(n-r)!}{(n-r)!} = \frac{n!}{(n-r)!}. 
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Identical letters</span><span data-lang="zh">例题：重复字母</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Identical letters [Paper 1 · No Calc]</span><span data-lang="zh">例题：重复字母 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> How many distinguishable arrangements of the letters in MISSISSIPPI?</p>
     <p>$11$ letters: $1$ M, $4$ I, $4$ S, $2$ P. Use the multiset formula:</p>
@@ -1247,7 +1256,7 @@ $$ {}^nP_r = \frac{n(n-1)\cdots(n-r+1)\cdot(n-r)!}{(n-r)!} = \frac{n!}{(n-r)!}. 
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">↻ Try Again</span><span data-lang="zh">↻ 重试</span></button>
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Circular arrangement with a "not adjacent" constraint</span><span data-lang="zh">例题：带"不相邻"条件的圆排列</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Circular arrangement with a "not adjacent" constraint [Paper 1 · No Calc]</span><span data-lang="zh">例题：带"不相邻"条件的圆排列 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> $6$ people sit around a round table. In how many ways can they be seated so that two specific people, Alex and Ben, are <em>not</em> next to each other?</p>
     <p>Total circular arrangements of $6$: $(6-1)! = 120$. Now count the complement, the arrangements where Alex and Ben <em>are</em> adjacent: glue them into one block, giving $5$ objects to seat in a circle, $(5-1)! = 24$ ways, times $2!$ for their internal order:</p>
@@ -1266,8 +1275,10 @@ $$ {}^nP_r = \frac{n(n-1)\cdots(n-r+1)\cdot(n-r)!}{(n-r)!} = \frac{n!}{(n-r)!}. 
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Before any formula, write one line saying whether order matters and whether items repeat: that line decides between ${}^nP_r$, $n^r$ and the identical-items formula. For a constraint, name the method ("treat M and A as one block", "total minus the arrangements where they are adjacent") and show both factors, such as $4! \cdot 2!$, rather than a bare $48$. In a circular question, say that one person is fixed to remove rotations, which is where the $(n-1)!$ comes from.</p>
-    <p data-lang="zh">套公式之前，先写一行说明"顺序是否有关、元素是否重复"：这一行决定用 ${}^nP_r$、$n^r$ 还是含相同元素的公式。遇到限制条件，写出方法名称（"把 M 和 A 看作一块""总数减去相邻的排法"），并写出两个因子，如 $4! \cdot 2!$，不要只写一个 $48$。圆排列题要说明"固定一人以消除旋转"，这正是 $(n-1)!$ 的来历。</p>
+    <p data-lang="en">Before any formula, write one line saying whether order matters and whether items repeat: that line decides between ${}^nP_r$, $n^r$ and the identical-items formula.</p>
+    <p data-lang="zh">套公式之前，先写一行说明"顺序是否有关、元素是否重复"：这一行决定用 ${}^nP_r$、$n^r$ 还是含相同元素的公式。</p>
+    <p data-lang="en">For a constraint, name the method ("treat M and A as one block", "total minus the arrangements where they are adjacent") and show both factors, such as $4! \cdot 2!$, rather than a bare $48$. In a circular question, say that one person is fixed to remove rotations, which is where the $(n-1)!$ comes from.</p>
+    <p data-lang="zh">遇到限制条件，写出方法名称（"把 M 和 A 看作一块""总数减去相邻的排法"），并写出两个因子，如 $4! \cdot 2!$，不要只写一个 $48$。圆排列题要说明"固定一人以消除旋转"，这正是 $(n-1)!$ 的来历。</p>
   </div>
 
   <div class="sg-check">
@@ -1332,6 +1343,26 @@ $$ {}^nP_r = \frac{n(n-1)\cdots(n-r+1)\cdot(n-r)!}{(n-r)!} = \frac{n!}{(n-r)!}. 
     $$ \binom{n}{r} = \frac{n!}{r!\,(n-r)!} = \frac{{}^nP_r}{r!} $$
   </div>
 
+  <h3><span data-lang="en">First Principles: Why $\binom{n}{r} = \frac{n!}{r!\,(n-r)!}$</span><span data-lang="zh">第一性原理：为何 $\binom{n}{r} = \frac{n!}{r!\,(n-r)!}$</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: count the ordered selections in two ways</span><span data-lang="zh">证明：用两种方法数有序选取</span></div>
+    <p data-lang="en">Count the ordered selections of $r$ items from $n$ distinct items in two different ways.</p>
+    <p data-lang="zh">用两种不同的方法，数"从 $n$ 个互异元素中有序地取出 $r$ 个"的方法数。</p>
+    <ul class="sg-list" data-lang="en">
+      <li><strong>Directly:</strong> there are ${}^nP_r = \frac{n!}{(n-r)!}$ of them (A3.2).</li>
+      <li><strong>In two stages:</strong> first choose which $r$ items, an unordered selection, in $\binom{n}{r}$ ways. Then put those $r$ items in order, in $r!$ ways. By the multiplication rule this gives $\binom{n}{r} \cdot r!$.</li>
+    </ul>
+    <ul class="sg-list" data-lang="zh">
+      <li><strong>直接数：</strong>共 ${}^nP_r = \frac{n!}{(n-r)!}$ 种（A3.2）。</li>
+      <li><strong>分两步数：</strong>先选出是哪 $r$ 个元素（无序选取），有 $\binom{n}{r}$ 种；再把这 $r$ 个元素排序，有 $r!$ 种。由乘法原理得 $\binom{n}{r} \cdot r!$。</li>
+    </ul>
+    <p data-lang="en">Both count the same ordered selections, so $\binom{n}{r} \cdot r! = \frac{n!}{(n-r)!}$. Each unordered selection has been counted $r!$ times, so divide by $r!$:</p>
+    <p data-lang="zh">两种方法数的是同一批有序选取，所以 $\binom{n}{r} \cdot r! = \frac{n!}{(n-r)!}$。每个无序选取都被重复数了 $r!$ 次，两边除以 $r!$：</p>
+    $$ \binom{n}{r} = \frac{n!}{r!\,(n-r)!}. \;\;\blacksquare $$
+    <p data-lang="en">For example, choose $2$ letters from $\{A, B, C, D\}$. There are ${}^4P_2 = 12$ ordered pairs, and each unordered pair such as $\{A, B\}$ appears twice ($AB$ and $BA$). So $\binom{4}{2} = 12 \div 2! = 6$.</p>
+    <p data-lang="zh">例如从 $\{A, B, C, D\}$ 中选 $2$ 个字母。有序对共 ${}^4P_2 = 12$ 个，每个无序对（如 $\{A, B\}$）都出现两次（$AB$ 与 $BA$）。所以 $\binom{4}{2} = 12 \div 2! = 6$。</p>
+  </div>
+
   <div class="concept-box green" data-lang="en">
     <strong style="color: var(--green);">Useful identities</strong>
     $$ \binom{n}{0} = \binom{n}{n} = 1 \qquad \binom{n}{1} = n \qquad \binom{n}{r} = \binom{n}{n-r} $$
@@ -1363,7 +1394,25 @@ $$ \binom{n}{n-r} = \frac{n!}{(n-r)!\,(n - (n-r))!} = \frac{n!}{(n-r)!\,r!} = \b
     </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Committee with constraint</span><span data-lang="zh">例题：带条件的委员会</span></summary>
+  <h3><span data-lang="en">Synthesis: Which Counting Tool?</span><span data-lang="zh">综合：该用哪种计数工具？</span></h3>
+  <p data-lang="en">Ask two questions first: does order matter, and can items repeat? The table links each kind of task to its count. The last two rows are the binomial theorems of A3.4 and A3.6.</p>
+  <p data-lang="zh">先问两个问题：顺序是否有关？元素能否重复？下表把每类问题与它的计数公式对应起来。最后两行是 A3.4 与 A3.6 的二项式定理。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Tool</span><span data-lang="zh">工具</span></th><th><span data-lang="en">Use it when</span><span data-lang="zh">适用情形</span></th><th><span data-lang="en">Count</span><span data-lang="zh">计数</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Multiplication rule</span><span data-lang="zh">乘法原理</span></td><td><span data-lang="en">Steps done one after another</span><span data-lang="zh">分步依次完成</span></td><td>$m \cdot n$</td></tr>
+      <tr><td><span data-lang="en">Addition rule</span><span data-lang="zh">加法原理</span></td><td><span data-lang="en">Alternative cases that cannot overlap</span><span data-lang="zh">互不重叠的可选情形</span></td><td>$|A| + |B|$</td></tr>
+      <tr><td><span data-lang="en">Arrangements with repetition</span><span data-lang="zh">可重复排列</span></td><td><span data-lang="en">Order matters; items may repeat</span><span data-lang="zh">顺序有关；可重复</span></td><td>$n^r$</td></tr>
+      <tr><td><span data-lang="en">Permutation</span><span data-lang="zh">排列（<code>permutation</code>）</span></td><td><span data-lang="en">Order matters; no repetition</span><span data-lang="zh">顺序有关；不可重复</span></td><td>${}^nP_r = \frac{n!}{(n-r)!}$</td></tr>
+      <tr><td><span data-lang="en">Identical items</span><span data-lang="zh">含相同元素</span></td><td><span data-lang="en">All $n$ in a row, some identical</span><span data-lang="zh">$n$ 个全排，部分相同</span></td><td>$\frac{n!}{n_1!\,n_2!\cdots n_k!}$</td></tr>
+      <tr><td><span data-lang="en">Circular arrangement</span><span data-lang="zh">圆排列</span></td><td><span data-lang="en">$n$ distinct items round a circle</span><span data-lang="zh">$n$ 个互异元素围成一圈</span></td><td>$(n-1)!$</td></tr>
+      <tr><td><span data-lang="en">Combination</span><span data-lang="zh">组合（<code>combination</code>）</span></td><td><span data-lang="en">Order does not matter; no repetition</span><span data-lang="zh">顺序无关；不可重复</span></td><td>$\binom{n}{r} = \frac{n!}{r!\,(n-r)!}$</td></tr>
+      <tr><td><span data-lang="en">Binomial theorem</span><span data-lang="zh">二项式定理</span></td><td><span data-lang="en">Expand $(a + b)^n$ with $n \in \mathbb{Z}^+$</span><span data-lang="zh">展开 $(a + b)^n$，$n \in \mathbb{Z}^+$</span></td><td><span data-lang="en">Finite sum of $\binom{n}{r}a^{n-r}b^{r}$</span><span data-lang="zh">$\binom{n}{r}a^{n-r}b^{r}$ 的有限和</span></td></tr>
+      <tr><td><span data-lang="en">Extended binomial</span><span data-lang="zh">推广二项式</span></td><td><span data-lang="en">Expand $(1 + x)^n$ with $n \in \mathbb{Q}$, valid for $|x| &lt; 1$</span><span data-lang="zh">展开 $(1 + x)^n$，$n \in \mathbb{Q}$，在 $|x| &lt; 1$ 时成立</span></td><td><span data-lang="en">Infinite series unless $n \in \mathbb{N}$</span><span data-lang="zh">除 $n \in \mathbb{N}$ 外为无穷级数</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Committee with constraint [Paper 1 · No Calc]</span><span data-lang="zh">例题：带条件的委员会 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> A committee of $4$ is chosen from $6$ boys and $5$ girls. How many committees have at least one girl?</p>
     <p><strong>Trick: complement.</strong> Total committees minus committees with no girls.</p>
@@ -1378,7 +1427,7 @@ $$ \binom{n}{n-r} = \frac{n!}{(n-r)!\,(n - (n-r))!} = \frac{n!}{(n-r)!\,r!} = \b
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Cards</span><span data-lang="zh">例题：扑克牌</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Cards [Paper 1 · No Calc]</span><span data-lang="zh">例题：扑克牌 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> A 5-card hand is dealt from a standard 52-card deck. How many hands contain exactly two aces?</p>
     <p>Choose 2 aces from 4: $\binom{4}{2}$. Choose the remaining 3 cards from the 48 non-aces: $\binom{48}{3}$. Multiply:</p>
@@ -1409,7 +1458,7 @@ $$ \binom{n}{n-r} = \frac{n!}{(n-r)!\,(n - (n-r))!} = \frac{n!}{(n-r)!\,r!} = \b
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">↻ Try Again</span><span data-lang="zh">↻ 重试</span></button>
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Combining two independent groups</span><span data-lang="zh">例题：两个独立群体的组合</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Combining two independent groups [Paper 1 · No Calc]</span><span data-lang="zh">例题：两个独立群体的组合 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> A team of $3$ men and $2$ women is to be formed from a pool of $7$ men and $5$ women. How many teams are possible?</p>
     <p>The two selections are independent, so choose each group with a combination, then multiply (multiplication rule):</p>
@@ -1447,6 +1496,10 @@ $$ \binom{n}{n-r} = \frac{n!}{(n-r)!\,(n - (n-r))!} = \frac{n!}{(n-r)!\,r!} = \b
     <details class="sg-q">
       <summary><span data-lang="en">Of $12$ students, $5$ are left-handed. How many groups of $4$ contain at least one left-handed student?</span><span data-lang="zh">$12$ 名学生中有 $5$ 名左撇子。至少含一名左撇子的 $4$ 人小组有多少种？</span></summary>
       <div class="sg-a"><p data-lang="en">Complement: all groups minus groups with no left-handed student. $\binom{12}{4} - \binom{7}{4} = 495 - 35 = 460$.</p><p data-lang="zh">补集：全部小组减去不含左撇子的小组。$\binom{12}{4} - \binom{7}{4} = 495 - 35 = 460$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">With the same $12$ students ($5$ left-handed, $7$ not), how many groups of $4$ contain at most one left-handed student?</span><span data-lang="zh">仍是这 $12$ 名学生（$5$ 名左撇子，$7$ 名不是），至多含一名左撇子的 $4$ 人小组有多少种？</span></summary>
+      <div class="sg-a"><p data-lang="en">"At most one" means $0$ or $1$ left-handed student: two disjoint cases, so count them directly and add (the complement, $2$ or more, has three cases). None: $\binom{7}{4} = 35$. Exactly one: $\binom{5}{1}\binom{7}{3} = 5 \cdot 35 = 175$. Total $35 + 175 = 210$.</p><p data-lang="zh">"至多一名"即 $0$ 名或 $1$ 名左撇子：两种互斥情形，直接分别计数再相加（补集"$2$ 名或以上"有三种情形）。没有左撇子：$\binom{7}{4} = 35$。恰有一名：$\binom{5}{1}\binom{7}{3} = 5 \cdot 35 = 175$。合计 $35 + 175 = 210$。</p></div>
     </details>
   </div>
 </section>
@@ -1488,7 +1541,8 @@ $$ \binom{n}{n-r} = \frac{n!}{(n-r)!\,(n - (n-r))!} = \frac{n!}{(n-r)!\,r!} = \b
   </div>
 
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Binomial Expansion ($n \in \mathbb{Z}^+$)</span><span data-lang="zh">二项展开 ($n \in \mathbb{Z}^+$)</span></div>
+    <div class="formula-label"><span data-lang="en">Binomial Expansion (positive integer power)</span><span data-lang="zh">二项展开（正整数次幂）</span></div>
+    <p><span data-lang="en">For $n \in \mathbb{Z}^+$:</span><span data-lang="zh">当 $n \in \mathbb{Z}^+$ 时：</span></p>
     $$ (a + b)^n = \sum_{r=0}^{n} \binom{n}{r} a^{n-r} b^{r} $$
     $$ = \binom{n}{0} a^n + \binom{n}{1} a^{n-1} b + \binom{n}{2} a^{n-2} b^2 + \cdots + \binom{n}{n} b^n $$
   </div>
@@ -1502,43 +1556,113 @@ $$ \binom{n}{n-r} = \frac{n!}{(n-r)!\,(n - (n-r))!} = \frac{n!}{(n-r)!\,r!} = \b
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Binomial Coefficient</span><span data-lang="zh">二项式系数</span></div>
     $$ \binom{n}{r} = {}^nC_r = \frac{n!}{r!\,(n-r)!}, \qquad 0 \le r \le n $$
+    <p data-lang="en">Here $n! = n(n-1)\cdots 2 \cdot 1$, with $0! = 1$. Read $\binom{n}{r}$ as "$n$ choose $r$": it counts the unordered choices of $r$ items from $n$ distinct items.</p>
+    <p data-lang="zh">其中 $n! = n(n-1)\cdots 2 \cdot 1$，并规定 $0! = 1$。$\binom{n}{r}$ 读作"$n$ 选 $r$"（<code>n choose r</code>）：它数的是从 $n$ 个互异元素中不计顺序地选出 $r$ 个的方法数。</p>
+    <p data-lang="en">Why the formula: picking $r$ items one at a time, in order, can be done in $n(n-1)\cdots(n-r+1)$ ways. Each unordered choice is counted $r!$ times there, once for each order, so $\binom{n}{r} = \frac{n(n-1)\cdots(n-r+1)}{r!} = \frac{n!}{r!\,(n-r)!}$. For example $\binom{4}{2} = \frac{4 \cdot 3}{2!} = \frac{12}{2} = 6$.</p>
+    <p data-lang="zh">公式的来历：按先后顺序一个一个地取 $r$ 个，共有 $n(n-1)\cdots(n-r+1)$ 种取法。其中每个不计顺序的选法都被数了 $r!$ 次（每种顺序一次），所以 $\binom{n}{r} = \frac{n(n-1)\cdots(n-r+1)}{r!} = \frac{n!}{r!\,(n-r)!}$。例如 $\binom{4}{2} = \frac{4 \cdot 3}{2!} = \frac{12}{2} = 6$。</p>
     <p><span data-lang="en">For example $\binom{5}{2} = \frac{5!}{2!\,3!} = \frac{120}{2 \cdot 6} = 10$, the third entry of row $5$ of Pascal's triangle (Section A3.5). Cancel before multiplying: $\binom{9}{4} = \frac{9 \cdot 8 \cdot 7 \cdot 6}{4 \cdot 3 \cdot 2 \cdot 1} = 126$.</span><span data-lang="zh">例如 $\binom{5}{2} = \frac{5!}{2!\,3!} = \frac{120}{2 \cdot 6} = 10$，就是帕斯卡三角第 $5$ 行的第三个数（见 A3.5 节）。先约分再相乘：$\binom{9}{4} = \frac{9 \cdot 8 \cdot 7 \cdot 6}{4 \cdot 3 \cdot 2 \cdot 1} = 126$。</span></p>
   </div>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: Combinatorial proof</span><span data-lang="zh">▸ 深入：组合证法</span></summary>
-    <div class="detail-body">
-<div data-lang="en">
-<p>$(a+b)^n$ is the product of $n$ identical factors $(a+b)$. To distribute, from each factor pick either $a$ or $b$. A term with $b^r$ requires picking $b$ from exactly $r$ of the $n$ factors; there are $\binom{n}{r}$ ways to choose which $r$, and each contributes $a^{n-r} b^r$. Sum over $r = 0, \ldots, n$:</p>
-$$ (a+b)^n = \sum_{r=0}^{n} \binom{n}{r}\, a^{n-r}\, b^{r}. \;\;\blacksquare $$
-<p>This proof <em>explains</em> the formula rather than merely deriving it. It also generalizes: the multinomial theorem follows by counting ways to split $n$ factors into $k$ groups.</p>
-</div>
-<div data-lang="zh">
-<p>$(a+b)^n$ 是 $n$ 个相同因子 $(a+b)$ 的乘积。展开时，从每个因子中选 $a$ 或选 $b$。含 $b^r$ 的项要求恰好在 $n$ 个因子中选了 $r$ 个 $b$，选出哪 $r$ 个因子的方法数为 $\binom{n}{r}$，每个选法贡献 $a^{n-r} b^r$。对 $r = 0, \ldots, n$ 求和：</p>
-$$ (a+b)^n = \sum_{r=0}^{n} \binom{n}{r}\, a^{n-r}\, b^{r}. \;\;\blacksquare $$
-<p>这个证法<em>解释</em>了公式，不只是推导。它还能推广：把 $n$ 个因子分成 $k$ 组的方法数，就给出了多项式定理（multinomial theorem）。</p>
-</div>
-    </div>
-  </details>
+  <h3><span data-lang="en">First Principles: Why the Coefficients Count Choices</span><span data-lang="zh">第一性原理：为什么系数就是选法数</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: choose which brackets supply the second term</span><span data-lang="zh">证明：选出由哪些括号提供第二项</span></div>
+    <p data-lang="en">$(a+b)^n$ is the product of $n$ identical factors $(a+b)$. To distribute, from each factor pick either $a$ or $b$.</p>
+    <p data-lang="zh">$(a+b)^n$ 是 $n$ 个相同因子 $(a+b)$ 的乘积。展开时，从每个因子中选 $a$ 或选 $b$。</p>
+    <p data-lang="en">A term with $b^r$ requires picking $b$ from exactly $r$ of the $n$ factors. There are $\binom{n}{r}$ ways to choose which $r$, and each choice contributes $a^{n-r} b^r$. Sum over $r = 0, \ldots, n$:</p>
+    <p data-lang="zh">含 $b^r$ 的项要求恰好在 $n$ 个因子中选了 $r$ 个 $b$。选出哪 $r$ 个因子的方法数为 $\binom{n}{r}$，每个选法贡献 $a^{n-r} b^r$。对 $r = 0, \ldots, n$ 求和：</p>
+    $$ (a+b)^n = \sum_{r=0}^{n} \binom{n}{r}\, a^{n-r}\, b^{r}. \;\;\blacksquare $$
+    <p data-lang="en">Figure 1 shows every choice for $n = 3$.</p>
+    <p data-lang="zh">图 1 列出了 $n = 3$ 时的全部选法。</p>
+    <p data-lang="en">This proof <em>explains</em> the formula rather than merely deriving it. It also generalizes: the multinomial theorem follows by counting ways to split $n$ factors into $k$ groups.</p>
+    <p data-lang="zh">这个证法<em>解释</em>了公式，不只是推导。它还能推广：把 $n$ 个因子分成 $k$ 组的方法数，就给出了多项式定理（<code>multinomial theorem</code>）。</p>
+  </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Coefficient of a specific power</span><span data-lang="zh">例题：求指定次幂的系数</span></summary>
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 440 290" role="img" aria-label="Choice tree for (a + b) cubed: each of three brackets gives a or b, making 8 products; 3 of them contain exactly one b">
+    <text class="mut" data-lang="en" x="8.0" y="90.0" text-anchor="start">bracket 1</text><text class="mut" data-lang="zh" x="8.0" y="90.0" text-anchor="start">第 1 个括号</text>
+    <text class="mut" data-lang="en" x="8.0" y="142.0" text-anchor="start">bracket 2</text><text class="mut" data-lang="zh" x="8.0" y="142.0" text-anchor="start">第 2 个括号</text>
+    <text class="mut" data-lang="en" x="8.0" y="194.0" text-anchor="start">bracket 3</text><text class="mut" data-lang="zh" x="8.0" y="194.0" text-anchor="start">第 3 个括号</text>
+    <line class="ax thin" x1="268.5" y1="41.0" x2="182.5" y2="77.0"/>
+    <text class="lbl" data-lang="en" x="221.3" y="52.9" text-anchor="middle">a</text><text class="lbl" data-lang="zh" x="221.3" y="52.9" text-anchor="middle">a</text>
+    <line class="ax thin" x1="268.5" y1="41.0" x2="354.5" y2="77.0"/>
+    <text class="lbl" data-lang="en" x="315.7" y="52.9" text-anchor="middle">b</text><text class="lbl" data-lang="zh" x="315.7" y="52.9" text-anchor="middle">b</text>
+    <line class="ax thin" x1="182.5" y1="93.0" x2="139.5" y2="129.0"/>
+    <text class="lbl" data-lang="en" x="153.9" y="106.6" text-anchor="middle">a</text><text class="lbl" data-lang="zh" x="153.9" y="106.6" text-anchor="middle">a</text>
+    <line class="ax thin" x1="182.5" y1="93.0" x2="225.5" y2="129.0"/>
+    <text class="lbl" data-lang="en" x="211.1" y="106.6" text-anchor="middle">b</text><text class="lbl" data-lang="zh" x="211.1" y="106.6" text-anchor="middle">b</text>
+    <line class="ax thin" x1="354.5" y1="93.0" x2="311.5" y2="129.0"/>
+    <text class="lbl" data-lang="en" x="325.9" y="106.6" text-anchor="middle">a</text><text class="lbl" data-lang="zh" x="325.9" y="106.6" text-anchor="middle">a</text>
+    <line class="ax thin" x1="354.5" y1="93.0" x2="397.5" y2="129.0"/>
+    <text class="lbl" data-lang="en" x="383.1" y="106.6" text-anchor="middle">b</text><text class="lbl" data-lang="zh" x="383.1" y="106.6" text-anchor="middle">b</text>
+    <line class="ax thin" x1="139.5" y1="145.0" x2="118.0" y2="181.0"/>
+    <text class="lbl" data-lang="en" x="119.3" y="161.4" text-anchor="middle">a</text><text class="lbl" data-lang="zh" x="119.3" y="161.4" text-anchor="middle">a</text>
+    <line class="ax thin" x1="139.5" y1="145.0" x2="161.0" y2="181.0"/>
+    <text class="lbl" data-lang="en" x="159.7" y="161.4" text-anchor="middle">b</text><text class="lbl" data-lang="zh" x="159.7" y="161.4" text-anchor="middle">b</text>
+    <line class="ax thin" x1="225.5" y1="145.0" x2="204.0" y2="181.0"/>
+    <text class="lbl" data-lang="en" x="205.3" y="161.4" text-anchor="middle">a</text><text class="lbl" data-lang="zh" x="205.3" y="161.4" text-anchor="middle">a</text>
+    <line class="ax thin" x1="225.5" y1="145.0" x2="247.0" y2="181.0"/>
+    <text class="lbl" data-lang="en" x="245.7" y="161.4" text-anchor="middle">b</text><text class="lbl" data-lang="zh" x="245.7" y="161.4" text-anchor="middle">b</text>
+    <line class="ax thin" x1="311.5" y1="145.0" x2="290.0" y2="181.0"/>
+    <text class="lbl" data-lang="en" x="291.3" y="161.4" text-anchor="middle">a</text><text class="lbl" data-lang="zh" x="291.3" y="161.4" text-anchor="middle">a</text>
+    <line class="ax thin" x1="311.5" y1="145.0" x2="333.0" y2="181.0"/>
+    <text class="lbl" data-lang="en" x="331.7" y="161.4" text-anchor="middle">b</text><text class="lbl" data-lang="zh" x="331.7" y="161.4" text-anchor="middle">b</text>
+    <line class="ax thin" x1="397.5" y1="145.0" x2="376.0" y2="181.0"/>
+    <text class="lbl" data-lang="en" x="377.3" y="161.4" text-anchor="middle">a</text><text class="lbl" data-lang="zh" x="377.3" y="161.4" text-anchor="middle">a</text>
+    <line class="ax thin" x1="397.5" y1="145.0" x2="419.0" y2="181.0"/>
+    <text class="lbl" data-lang="en" x="417.7" y="161.4" text-anchor="middle">b</text><text class="lbl" data-lang="zh" x="417.7" y="161.4" text-anchor="middle">b</text>
+    <circle class="dot" cx="268.5" cy="34.0" r="4.0"/>
+    <circle class="dot" cx="182.5" cy="86.0" r="4.0"/>
+    <circle class="dot" cx="354.5" cy="86.0" r="4.0"/>
+    <circle class="dot" cx="139.5" cy="138.0" r="4.0"/>
+    <circle class="dot" cx="225.5" cy="138.0" r="4.0"/>
+    <circle class="dot" cx="311.5" cy="138.0" r="4.0"/>
+    <circle class="dot" cx="397.5" cy="138.0" r="4.0"/>
+    <text class="mono" data-lang="en" x="118.0" y="194.0" text-anchor="middle">aaa</text><text class="mono" data-lang="zh" x="118.0" y="194.0" text-anchor="middle">aaa</text>
+    <text class="mut" data-lang="en" x="118.0" y="222.0" text-anchor="middle">0</text><text class="mut" data-lang="zh" x="118.0" y="222.0" text-anchor="middle">0</text>
+    <rect class="fill1" x="142.0" y="178.0" width="38.0" height="22.0" rx="4.0"/>
+    <rect class="c1 thin" x="142.0" y="178.0" width="38.0" height="22.0" rx="4.0"/>
+    <text class="mono" data-lang="en" x="161.0" y="194.0" text-anchor="middle">aab</text><text class="mono" data-lang="zh" x="161.0" y="194.0" text-anchor="middle">aab</text>
+    <text class="mut" data-lang="en" x="161.0" y="222.0" text-anchor="middle">1</text><text class="mut" data-lang="zh" x="161.0" y="222.0" text-anchor="middle">1</text>
+    <rect class="fill1" x="185.0" y="178.0" width="38.0" height="22.0" rx="4.0"/>
+    <rect class="c1 thin" x="185.0" y="178.0" width="38.0" height="22.0" rx="4.0"/>
+    <text class="mono" data-lang="en" x="204.0" y="194.0" text-anchor="middle">aba</text><text class="mono" data-lang="zh" x="204.0" y="194.0" text-anchor="middle">aba</text>
+    <text class="mut" data-lang="en" x="204.0" y="222.0" text-anchor="middle">1</text><text class="mut" data-lang="zh" x="204.0" y="222.0" text-anchor="middle">1</text>
+    <text class="mono" data-lang="en" x="247.0" y="194.0" text-anchor="middle">abb</text><text class="mono" data-lang="zh" x="247.0" y="194.0" text-anchor="middle">abb</text>
+    <text class="mut" data-lang="en" x="247.0" y="222.0" text-anchor="middle">2</text><text class="mut" data-lang="zh" x="247.0" y="222.0" text-anchor="middle">2</text>
+    <rect class="fill1" x="271.0" y="178.0" width="38.0" height="22.0" rx="4.0"/>
+    <rect class="c1 thin" x="271.0" y="178.0" width="38.0" height="22.0" rx="4.0"/>
+    <text class="mono" data-lang="en" x="290.0" y="194.0" text-anchor="middle">baa</text><text class="mono" data-lang="zh" x="290.0" y="194.0" text-anchor="middle">baa</text>
+    <text class="mut" data-lang="en" x="290.0" y="222.0" text-anchor="middle">1</text><text class="mut" data-lang="zh" x="290.0" y="222.0" text-anchor="middle">1</text>
+    <text class="mono" data-lang="en" x="333.0" y="194.0" text-anchor="middle">bab</text><text class="mono" data-lang="zh" x="333.0" y="194.0" text-anchor="middle">bab</text>
+    <text class="mut" data-lang="en" x="333.0" y="222.0" text-anchor="middle">2</text><text class="mut" data-lang="zh" x="333.0" y="222.0" text-anchor="middle">2</text>
+    <text class="mono" data-lang="en" x="376.0" y="194.0" text-anchor="middle">bba</text><text class="mono" data-lang="zh" x="376.0" y="194.0" text-anchor="middle">bba</text>
+    <text class="mut" data-lang="en" x="376.0" y="222.0" text-anchor="middle">2</text><text class="mut" data-lang="zh" x="376.0" y="222.0" text-anchor="middle">2</text>
+    <text class="mono" data-lang="en" x="419.0" y="194.0" text-anchor="middle">bbb</text><text class="mono" data-lang="zh" x="419.0" y="194.0" text-anchor="middle">bbb</text>
+    <text class="mut" data-lang="en" x="419.0" y="222.0" text-anchor="middle">3</text><text class="mut" data-lang="zh" x="419.0" y="222.0" text-anchor="middle">3</text>
+    <text class="mut" data-lang="en" x="8.0" y="222.0" text-anchor="start">number of b</text><text class="mut" data-lang="zh" x="8.0" y="222.0" text-anchor="start">b 的个数</text>
+    <text class="c1t" data-lang="en" x="220.0" y="262.0" text-anchor="middle">exactly one b: aab, aba, baa, so 3 = ³C₁ terms equal a²b</text><text class="c1t" data-lang="zh" x="220.0" y="262.0" text-anchor="middle">恰含一个 b：aab、aba、baa，共 3 = ³C₁ 个乘积等于 a²b</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 1. Expanding $(a + b)^3 = (a + b)(a + b)(a + b)$ means choosing $a$ or $b$ from each of the three brackets, so there are $2^3 = 8$ products. The number of $b$'s is printed under each product. Exactly one $b$ (boxed): $3$ products, each equal to $a^2b$, and $3 = \binom{3}{1}$ is the number of ways to choose which bracket gives the $b$. Grouping all eight products by their number of $b$'s gives $1, 3, 3, 1$, so $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$, which is row $3$ of Pascal's triangle.</span><span data-lang="zh">图 1。展开 $(a + b)^3 = (a + b)(a + b)(a + b)$，就是从三个括号中各选 $a$ 或 $b$，所以共有 $2^3 = 8$ 个乘积。每个乘积下方标出其中 $b$ 的个数。恰含一个 $b$ 的（加框）有 $3$ 个乘积，每个都等于 $a^2b$；而 $3 = \binom{3}{1}$ 正是选出由哪一个括号提供 $b$ 的方法数。按 $b$ 的个数把八个乘积分组，得到 $1, 3, 3, 1$，所以 $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$，这正是帕斯卡三角（<code>Pascal's triangle</code>）的第 $3$ 行。</span></figcaption>
+  </figure>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Coefficient of a specific power [Paper 1 · No Calc]</span><span data-lang="zh">例题：求指定次幂的系数 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> Find the coefficient of $x^6$ in the expansion of $\bigl(2x^2 - \tfrac{1}{x}\bigr)^9$.</p>
     <p><strong>Write the general term.</strong> Here $a = 2x^2$, $b = -1/x$, $n = 9$:</p>
     $$ T_{r+1} = \binom{9}{r}(2x^2)^{9-r}\!\left(-\tfrac{1}{x}\right)^{\!r} = \binom{9}{r}\, 2^{9-r}\,(-1)^r\, x^{2(9-r) - r} = \binom{9}{r}\, 2^{9-r}\,(-1)^r\, x^{18 - 3r}. $$
-    <p><strong>Set exponent $= 6$.</strong> $18 - 3r = 6 \Rightarrow r = 4$.</p>
-    $$ \text{Coefficient} = \binom{9}{4}\, 2^{5}\,(-1)^4 = 126 \cdot 32 \cdot 1 = 4032. $$
+    <p><strong>Set exponent $= 6$.</strong> $18 - 3r = 6 \Rightarrow r = 4$. Substitute $r = 4$ to get the coefficient:</p>
+    $$ \binom{9}{4}\, 2^{5}\,(-1)^4 = 126 \cdot 32 \cdot 1 = 4032. $$
   </div>
   <div class="worked-solution" data-lang="zh">
     <p><strong>题目：</strong>求 $\bigl(2x^2 - \tfrac{1}{x}\bigr)^9$ 展开式中 $x^6$ 的系数。</p>
     <p><strong>写出通项。</strong>此处 $a = 2x^2$，$b = -1/x$，$n = 9$：</p>
     $$ T_{r+1} = \binom{9}{r}(2x^2)^{9-r}\!\left(-\tfrac{1}{x}\right)^{\!r} = \binom{9}{r}\, 2^{9-r}\,(-1)^r\, x^{2(9-r) - r} = \binom{9}{r}\, 2^{9-r}\,(-1)^r\, x^{18 - 3r}. $$
-    <p><strong>令指数 $= 6$：</strong>$18 - 3r = 6 \Rightarrow r = 4$。</p>
-    $$ \text{Coefficient} = \binom{9}{4}\, 2^{5}\,(-1)^4 = 126 \cdot 32 \cdot 1 = 4032. $$
+    <p><strong>令指数 $= 6$：</strong>$18 - 3r = 6 \Rightarrow r = 4$。代入 $r = 4$ 得系数：</p>
+    $$ \binom{9}{4}\, 2^{5}\,(-1)^4 = 126 \cdot 32 \cdot 1 = 4032. $$
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Constant term</span><span data-lang="zh">例题：常数项</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Constant term [Paper 1 · No Calc]</span><span data-lang="zh">例题：常数项 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> Find the constant term in the expansion of $\bigl(x + \tfrac{2}{x^2}\bigr)^{12}$.</p>
     <p>$T_{r+1} = \binom{12}{r}\, x^{12 - r}\, (2/x^2)^r = \binom{12}{r}\, 2^r\, x^{12 - r - 2r} = \binom{12}{r}\, 2^r\, x^{12 - 3r}$.</p>
@@ -1562,10 +1686,27 @@ $$ (a+b)^n = \sum_{r=0}^{n} \binom{n}{r}\, a^{n-r}\, b^{r}. \;\;\blacksquare $$
     "第 5 项" 指 $T_5$，对应 $r = 4$（通项是 $T_{r+1}$）。注意区分 "第 5 项" $\ne$ "$r = 5$"。若用 $r = 5$，得到的是第 6 项，系数和次数都不同。
   </div>
 
+  <h3><span data-lang="en">Synthesis: Four Questions the General Term Answers</span><span data-lang="zh">综合：通项能回答的四类问题</span></h3>
+  <p data-lang="en">Each question below starts from $T_{r+1} = \binom{n}{r} a^{n-r} b^{r}$. Only the condition that fixes $r$ changes. The examples are the ones worked in this section.</p>
+  <p data-lang="zh">下面每类问题都从 $T_{r+1} = \binom{n}{r} a^{n-r} b^{r}$ 出发，只是确定 $r$ 的条件不同。示例都取自本节的例题与练习。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Question</span><span data-lang="zh">问题</span></th><th><span data-lang="en">Condition that fixes the index</span><span data-lang="zh">确定指标的条件</span></th><th><span data-lang="en">Example</span><span data-lang="zh">示例</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Coefficient of $x^k$</span><span data-lang="zh">$x^k$ 的系数</span></td><td><span data-lang="en">Power of $x$ in $T_{r+1}$ equals $k$</span><span data-lang="zh">$T_{r+1}$ 中 $x$ 的次数等于 $k$</span></td><td>$\left(2x^2 - \tfrac{1}{x}\right)^9$: $18 - 3r = 6$, $r = 4$, $4032$</td></tr>
+      <tr><td><span data-lang="en">Constant term</span><span data-lang="zh">常数项</span></td><td><span data-lang="en">Power of $x$ equals $0$</span><span data-lang="zh">$x$ 的次数等于 $0$</span></td><td>$\left(x + \tfrac{2}{x^2}\right)^{12}$: $12 - 3r = 0$, $r = 4$, $7920$</td></tr>
+      <tr><td><span data-lang="en">The $k$-th term</span><span data-lang="zh">第 $k$ 项</span></td><td>$r = k - 1$</td><td>$(3 - x)^7$, $k = 4$: $r = 3$, $-2835x^3$</td></tr>
+      <tr><td><span data-lang="en">Unknown constant</span><span data-lang="zh">未知常数</span></td><td><span data-lang="en">The coefficient equals the given value</span><span data-lang="zh">系数等于题目给定的值</span></td><td>$(1 + kx)^8$: $28k^2 = 252$, $k = \pm 3$</td></tr>
+    </tbody>
+  </table></div>
+
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Write the general term with every part in brackets, such as $\binom{9}{r}(2x^2)^{9-r}\left(-\tfrac{1}{x}\right)^r$, so the power of $2$ and the sign are not lost. Show the equation that fixes $r$ (for example $18 - 3r = 6$) on its own line, check that $r$ is a whole number from $0$ to $n$, and then substitute. If $r$ is not a whole number, that power does not appear and its coefficient is $0$. "Coefficient" asks for the number only; "term" asks for the number with its power of $x$.</p>
-    <p data-lang="zh">写通项时每个部分都加括号，如 $\binom{9}{r}(2x^2)^{9-r}\left(-\tfrac{1}{x}\right)^r$，以免丢掉 $2$ 的次幂和负号。把确定 $r$ 的方程（如 $18 - 3r = 6$）单独写一行，检查 $r$ 是 $0$ 到 $n$ 之间的整数，再代入。若 $r$ 不是整数，说明该次幂不出现，系数为 $0$。题目问"系数"（<code>coefficient</code>）只要数字；问"项"（<code>term</code>）则要连同 $x$ 的次幂一起写。</p>
+    <p data-lang="en">Write the general term with every part in brackets, such as $\binom{9}{r}(2x^2)^{9-r}\left(-\tfrac{1}{x}\right)^r$, so the power of $2$ and the sign are not lost.</p>
+    <p data-lang="zh">写通项时每个部分都加括号，如 $\binom{9}{r}(2x^2)^{9-r}\left(-\tfrac{1}{x}\right)^r$，以免丢掉 $2$ 的次幂和负号。</p>
+    <p data-lang="en">Show the equation that fixes $r$ (for example $18 - 3r = 6$) on its own line, check that $r$ is a whole number from $0$ to $n$, and then substitute. If $r$ is not a whole number, that power does not appear and its coefficient is $0$.</p>
+    <p data-lang="zh">把确定 $r$ 的方程（如 $18 - 3r = 6$）单独写一行，检查 $r$ 是 $0$ 到 $n$ 之间的整数，再代入。若 $r$ 不是整数，说明该次幂不出现，系数为 $0$。</p>
+    <p data-lang="en">"Coefficient" asks for the number only; "term" asks for the number with its power of $x$.</p>
+    <p data-lang="zh">题目问"系数"（<code>coefficient</code>）只要数字；问"项"（<code>term</code>）则要连同 $x$ 的次幂一起写。</p>
   </div>
 
   <div class="sg-check">
@@ -1708,17 +1849,22 @@ $$ (a+b)^n = \sum_{r=0}^{n} \binom{n}{r}\, a^{n-r}\, b^{r}. \;\;\blacksquare $$
       <text class="c1t" data-lang="en" x="220" y="250" text-anchor="middle">Pascal&#39;s rule: ⁴C₁ + ⁴C₂ = 4 + 6 = 10 = ⁵C₂</text>
       <text class="c1t" data-lang="zh" x="220" y="250" text-anchor="middle">帕斯卡法则：⁴C₁ + ⁴C₂ = 4 + 6 = 10 = ⁵C₂</text>
     </svg>
-    <figcaption><span data-lang="en">Figure 1. Pascal's triangle, rows $n = 0$ to $5$. The entry in row $n$ at position $r$ (counting from $r = 0$ at the left) is $\binom{n}{r}$. Read off: each entry is the sum of the two entries above it, as highlighted, $\binom{4}{1} + \binom{4}{2} = 4 + 6 = 10 = \binom{5}{2}$; row $5$ gives the coefficients $1, 5, 10, 10, 5, 1$ of $(a + b)^5$, and each row reads the same from both ends.</span><span data-lang="zh">图 1。帕斯卡三角第 $n = 0$ 到 $5$ 行。第 $n$ 行、位置 $r$（最左边为 $r = 0$）的数是 $\binom{n}{r}$。读图要点：每个数等于它上方两数之和，如高亮所示，$\binom{4}{1} + \binom{4}{2} = 4 + 6 = 10 = \binom{5}{2}$；第 $5$ 行给出 $(a + b)^5$ 的系数 $1, 5, 10, 10, 5, 1$，且每一行左右对称。</span></figcaption>
+    <figcaption><span data-lang="en">Figure 2. Pascal's triangle, rows $n = 0$ to $5$. The entry in row $n$ at position $r$ (counting from $r = 0$ at the left) is $\binom{n}{r}$. Read off: each entry is the sum of the two entries above it, as highlighted, $\binom{4}{1} + \binom{4}{2} = 4 + 6 = 10 = \binom{5}{2}$; row $5$ gives the coefficients $1, 5, 10, 10, 5, 1$ of $(a + b)^5$, and each row reads the same from both ends.</span><span data-lang="zh">图 2。帕斯卡三角第 $n = 0$ 到 $5$ 行。第 $n$ 行、位置 $r$（最左边为 $r = 0$）的数是 $\binom{n}{r}$。读图要点：每个数等于它上方两数之和，如高亮所示，$\binom{4}{1} + \binom{4}{2} = 4 + 6 = 10 = \binom{5}{2}$；第 $5$ 行给出 $(a + b)^5$ 的系数 $1, 5, 10, 10, 5, 1$，且每一行左右对称。</span></figcaption>
   </figure>
 
-  <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Three Identities to Memorize</span><span data-lang="zh">三条必背恒等式</span></div>
-    $$ \binom{n}{r} = \binom{n}{n-r} \quad\;\; \text{(symmetry)} $$
-    $$ \binom{n-1}{r-1} + \binom{n-1}{r} = \binom{n}{r} \quad\;\; \text{(Pascal)} $$
-    $$ \sum_{r=0}^{n} \binom{n}{r} = 2^{n} \quad\;\; \text{(row sum)} $$
-  </div>
+  <h3><span data-lang="en">Synthesis: Three Identities to Memorize</span><span data-lang="zh">综合：三条必背恒等式</span></h3>
+  <p data-lang="en">Each identity is a pattern you can see in the triangle above. The last column checks it with numbers from rows $4$ to $6$.</p>
+  <p data-lang="zh">每条恒等式都是上面三角形中看得见的规律。最后一列用第 $4$ 至 $6$ 行的数验证。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Identity</span><span data-lang="zh">恒等式</span></th><th><span data-lang="en">In the triangle</span><span data-lang="zh">在三角形中</span></th><th><span data-lang="en">Check</span><span data-lang="zh">验证</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Symmetry: $\binom{n}{r} = \binom{n}{n-r}$</span><span data-lang="zh">对称性：$\binom{n}{r} = \binom{n}{n-r}$</span></td><td><span data-lang="en">Each row reads the same from both ends</span><span data-lang="zh">每一行从两端读都一样</span></td><td>$\binom{6}{2} = \binom{6}{4} = 15$</td></tr>
+      <tr><td><span data-lang="en">Pascal's rule: $\binom{n-1}{r-1} + \binom{n-1}{r} = \binom{n}{r}$</span><span data-lang="zh">帕斯卡法则：$\binom{n-1}{r-1} + \binom{n-1}{r} = \binom{n}{r}$</span></td><td><span data-lang="en">Each entry is the sum of the two above it</span><span data-lang="zh">每个数等于它上方两数之和</span></td><td>$\binom{4}{1} + \binom{4}{2} = 4 + 6 = 10 = \binom{5}{2}$</td></tr>
+      <tr><td><span data-lang="en">Row sum: $\sum_{r=0}^{n} \binom{n}{r} = 2^{n}$</span><span data-lang="zh">行和：$\sum_{r=0}^{n} \binom{n}{r} = 2^{n}$</span></td><td><span data-lang="en">Row $n$ adds up to $2^n$</span><span data-lang="zh">第 $n$ 行之和为 $2^n$</span></td><td>$1 + 5 + 10 + 10 + 5 + 1 = 32 = 2^5$</td></tr>
+    </tbody>
+  </table></div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Expanding with a row of the triangle</span><span data-lang="zh">例题：用三角形的一行展开</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Expanding with a row of the triangle [Paper 1 · No Calc]</span><span data-lang="zh">例题：用三角形的一行展开 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> Use Pascal's triangle to expand $(2x - 3)^4$.</p>
     <p>Row $4$ is $1, 4, 6, 4, 1$. Take $a = 2x$ and $b = -3$, keeping $b$ in brackets:</p>
@@ -1739,13 +1885,14 @@ $$ (a+b)^n = \sum_{r=0}^{n} \binom{n}{r}\, a^{n-r}\, b^{r}. \;\;\blacksquare $$
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Building the next row</span><span data-lang="zh">例题：构造下一行</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Building the next row [Paper 1 · No Calc]</span><span data-lang="zh">例题：构造下一行 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> Row $6$ of Pascal's triangle is $1, 6, 15, 20, 15, 6, 1$. Write down row $7$ and hence find the coefficient of $x^3$ in $(1 + 2x)^7$.</p>
     <p>Add neighbouring pairs of row $6$ and put a $1$ at each end:</p>
     $$ 1,\; 1 + 6,\; 6 + 15,\; 15 + 20,\; 20 + 15,\; 15 + 6,\; 6 + 1,\; 1 \;=\; 1, 7, 21, 35, 35, 21, 7, 1. $$
     <p>The $x^3$ term has $r = 3$, so its coefficient uses the entry $\binom{7}{3} = 35$ (the fourth entry of row $7$):</p>
-    $$ \binom{7}{3}(2x)^3 = 35 \cdot 8x^3 = 280x^3, \quad \text{so the coefficient is } 280. $$
+    $$ \binom{7}{3}(2x)^3 = 35 \cdot 8x^3 = 280x^3. $$
+    <p>So the coefficient is $280$.</p>
     <p><strong>Why this works:</strong> Pascal's identity $\binom{7}{r} = \binom{6}{r-1} + \binom{6}{r}$ is exactly "add the two entries above", and row $7$ sums to $2^7 = 128$ as a check.</p>
   </div>
   <div class="worked-solution" data-lang="zh">
@@ -1753,63 +1900,64 @@ $$ (a+b)^n = \sum_{r=0}^{n} \binom{n}{r}\, a^{n-r}\, b^{r}. \;\;\blacksquare $$
     <p>把第 $6$ 行相邻两数相加，两端各补一个 $1$：</p>
     $$ 1,\; 1 + 6,\; 6 + 15,\; 15 + 20,\; 20 + 15,\; 15 + 6,\; 6 + 1,\; 1 \;=\; 1, 7, 21, 35, 35, 21, 7, 1. $$
     <p>$x^3$ 项对应 $r = 3$，所以系数用到 $\binom{7}{3} = 35$（第 $7$ 行的第四个数）：</p>
-    $$ \binom{7}{3}(2x)^3 = 35 \cdot 8x^3 = 280x^3, \quad \text{so the coefficient is } 280. $$
+    $$ \binom{7}{3}(2x)^3 = 35 \cdot 8x^3 = 280x^3. $$
+    <p>所以系数为 $280$。</p>
     <p><strong>为何可行：</strong>帕斯卡恒等式 $\binom{7}{r} = \binom{6}{r-1} + \binom{6}{r}$ 正是"上方两数相加"；第 $7$ 行之和为 $2^7 = 128$，可作验算。</p>
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: Combinatorial proof of Pascal's identity</span><span data-lang="zh">▸ 深入：帕斯卡恒等式的组合证</span></summary>
-    <div class="detail-body">
-<div data-lang="en">
-<p><strong>Claim:</strong> $\displaystyle \binom{n-1}{r-1} + \binom{n-1}{r} = \binom{n}{r}$.</p>
-<p><strong>Setup.</strong> Count subsets of size $r$ from $\{1, 2, \ldots, n\}$. There are $\binom{n}{r}$ of them.</p>
-<p><strong>Split by whether they contain element $n$.</strong></p>
-<ul style="margin: 8px 0 8px 22px;">
-  <li><em>Contains $n$:</em> we must pick the other $r - 1$ from the $n - 1$ remaining elements, in $\binom{n-1}{r-1}$ ways.</li>
-  <li><em>Does not contain $n$:</em> pick all $r$ from the $n - 1$ remaining elements, in $\binom{n-1}{r}$ ways.</li>
-</ul>
-<p>Every $r$-subset falls into exactly one case, so</p>
-$$ \binom{n}{r} = \binom{n-1}{r-1} + \binom{n-1}{r}. \;\;\blacksquare $$
-<p>This is the prototypical "combinatorial proof": case-splitting by a chosen element, then matching counts on both sides.</p>
-</div>
-<div data-lang="zh">
-<p><strong>命题：</strong>$\displaystyle \binom{n-1}{r-1} + \binom{n-1}{r} = \binom{n}{r}$。</p>
-<p><strong>构思：</strong>数 $\{1, 2, \ldots, n\}$ 中大小为 $r$ 的子集，共 $\binom{n}{r}$ 个。</p>
-<p><strong>按"是否含元素 $n$"分类：</strong></p>
-<ul style="margin: 8px 0 8px 22px;">
-  <li><em>含 $n$：</em>剩下的 $r - 1$ 个要从其余 $n - 1$ 个元素中选，共 $\binom{n-1}{r-1}$ 种。</li>
-  <li><em>不含 $n$：</em>$r$ 个全部从其余 $n - 1$ 个元素中选，共 $\binom{n-1}{r}$ 种。</li>
-</ul>
-<p>每个 $r$ 子集恰好落在一种情形里，故</p>
-$$ \binom{n}{r} = \binom{n-1}{r-1} + \binom{n-1}{r}. \;\;\blacksquare $$
-<p>这是最典型的"组合证法"：按某个特定元素分类，再两边数同一族对象。</p>
-</div>
-    </div>
-  </details>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: Why the row sum is $2^n$</span><span data-lang="zh">▸ 深入：为何行内之和为 $2^n$</span></summary>
-    <div class="detail-body">
-<div data-lang="en">
-<p>Set $a = b = 1$ in the binomial theorem:</p>
-$$ (1 + 1)^n = \sum_{r=0}^{n} \binom{n}{r}\, 1^{n-r}\, 1^{r} = \sum_{r=0}^{n} \binom{n}{r}. $$
-<p>The LHS is $2^n$, so the row sums to $2^n$.</p>
-<p><strong>Combinatorial reading:</strong> $\binom{n}{r}$ counts subsets of size $r$ from an $n$-element set; summing over all $r$ counts <em>all</em> subsets. There are $2^n$ subsets of an $n$-element set (each element is in or out, by the multiplication rule). Same number, two viewpoints.</p>
-</div>
-<div data-lang="zh">
-<p>在二项式定理中取 $a = b = 1$：</p>
-$$ (1 + 1)^n = \sum_{r=0}^{n} \binom{n}{r}\, 1^{n-r}\, 1^{r} = \sum_{r=0}^{n} \binom{n}{r}. $$
-<p>左边等于 $2^n$，故该行之和为 $2^n$。</p>
-<p><strong>组合视角：</strong>$\binom{n}{r}$ 数的是 $n$ 元集中大小为 $r$ 的子集；对所有 $r$ 求和数的就是<em>全部</em>子集。$n$ 元集共有 $2^n$ 个子集（每个元素"选 / 不选"，由乘法原理）。同一数，两种视角。</p>
-</div>
-    </div>
-  </details>
+  <h3><span data-lang="en">First Principles: Pascal's Rule and the Row Sum</span><span data-lang="zh">第一性原理：帕斯卡法则与行和</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: Pascal's rule by counting subsets</span><span data-lang="zh">证明：用数子集证明帕斯卡法则</span></div>
+    <p data-lang="en"><strong>Claim:</strong> $\displaystyle \binom{n-1}{r-1} + \binom{n-1}{r} = \binom{n}{r}$.</p>
+    <p data-lang="zh"><strong>命题：</strong>$\displaystyle \binom{n-1}{r-1} + \binom{n-1}{r} = \binom{n}{r}$。</p>
+    <p data-lang="en"><strong>Setup.</strong> Count subsets of size $r$ from $\{1, 2, \ldots, n\}$. There are $\binom{n}{r}$ of them. Split them by whether they contain element $n$.</p>
+    <p data-lang="zh"><strong>构思：</strong>数 $\{1, 2, \ldots, n\}$ 中大小为 $r$ 的子集，共 $\binom{n}{r}$ 个。按"是否含元素 $n$"分类。</p>
+    <ul class="sg-list" data-lang="en">
+      <li><em>Contains $n$:</em> we must pick the other $r - 1$ from the $n - 1$ remaining elements, in $\binom{n-1}{r-1}$ ways.</li>
+      <li><em>Does not contain $n$:</em> pick all $r$ from the $n - 1$ remaining elements, in $\binom{n-1}{r}$ ways.</li>
+    </ul>
+    <ul class="sg-list" data-lang="zh">
+      <li><em>含 $n$：</em>剩下的 $r - 1$ 个要从其余 $n - 1$ 个元素中选，共 $\binom{n-1}{r-1}$ 种。</li>
+      <li><em>不含 $n$：</em>$r$ 个全部从其余 $n - 1$ 个元素中选，共 $\binom{n-1}{r}$ 种。</li>
+    </ul>
+    <p data-lang="en">Every $r$-subset falls into exactly one case, so</p>
+    <p data-lang="zh">每个 $r$ 子集恰好落在一种情形里，故</p>
+    $$ \binom{n}{r} = \binom{n-1}{r-1} + \binom{n-1}{r}. \;\;\blacksquare $$
+    <p data-lang="en">This is the prototypical "combinatorial proof": case-splitting by a chosen element, then matching counts on both sides.</p>
+    <p data-lang="zh">这是最典型的"组合证法"（<code>combinatorial proof</code>）：按某个特定元素分类，再两边数同一族对象。</p>
+  </div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: why each row sums to a power of two, two ways</span><span data-lang="zh">证明：为何每行之和是 2 的幂（两种方法）</span></div>
+    <p data-lang="en"><strong>Algebra.</strong> Set $a = b = 1$ in the binomial theorem:</p>
+    <p data-lang="zh"><strong>代数法：</strong>在二项式定理中取 $a = b = 1$：</p>
+    $$ (1 + 1)^n = \sum_{r=0}^{n} \binom{n}{r}\, 1^{n-r}\, 1^{r} = \sum_{r=0}^{n} \binom{n}{r}. $$
+    <p data-lang="en">The LHS is $2^n$, so the row sums to $2^n$.</p>
+    <p data-lang="zh">左边等于 $2^n$，故该行之和为 $2^n$。</p>
+    <p data-lang="en"><strong>Counting.</strong> $\binom{n}{r}$ counts subsets of size $r$ from an $n$-element set; summing over all $r$ counts <em>all</em> subsets. Each of the $n$ elements is either in or out of a subset, so there are $2 \cdot 2 \cdots 2 = 2^n$ subsets. Same number, two viewpoints.</p>
+    <p data-lang="zh"><strong>计数法：</strong>$\binom{n}{r}$ 数的是 $n$ 元集中大小为 $r$ 的子集；对所有 $r$ 求和数的就是<em>全部</em>子集。$n$ 个元素各有"在子集中 / 不在子集中"两种可能，所以共有 $2 \cdot 2 \cdots 2 = 2^n$ 个子集。同一数，两种视角。</p>
+  </div>
+
+  <h3><span data-lang="en">Where the Triangle Comes From</span><span data-lang="zh">三角形的来历</span></h3>
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: one triangle, many discoverers</span><span data-lang="zh">历史：一个三角形，多位发现者</span></div>
+    <p data-lang="en">The triangle is named after Blaise Pascal (1623-1662). His <em>Traité du triangle arithmétique</em> was written around 1654 and published in 1665, after his death. Pascal studied its properties systematically and used them in his work on probability.</p>
+    <p data-lang="zh">这个三角形以布莱兹·帕斯卡（Blaise Pascal，1623-1662）命名。他的《算术三角形论》（<em>Traité du triangle arithmétique</em>）约写于 1654 年，在他去世后于 1665 年出版。帕斯卡系统地研究了它的性质，并用于他的概率研究。</p>
+    <p data-lang="en">The array itself is much older. In China it is called Yang Hui's triangle: Yang Hui's book of 1261 shows it and credits it to Jia Xian, who worked in the 11th century.</p>
+    <p data-lang="zh">这个数表本身要古老得多。在中国它叫"杨辉三角"：杨辉 1261 年的著作中画出了它，并说它来自 11 世纪的贾宪。</p>
+    <p data-lang="en">In Persia, al-Karaji described it around the year 1000, and it is also linked with Omar Khayyam. In India, rules for counting poetic metres, traced to Pingala and explained by the commentator Halayudha in the 10th century, lead to the same numbers. Several of these dates are approximate.</p>
+    <p data-lang="zh">在波斯，卡拉吉（al-Karaji）约在公元 1000 年前后描述过它，它也常与欧玛尔·海亚姆（Omar Khayyam）的名字联系在一起。在印度，计算诗歌格律的规则可追溯到宾伽罗（Pingala），10 世纪的注释家哈拉尤达（Halayudha）的解说也得到同样的数。其中有些年代只是大致的。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Pascal%27s_triangle" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Pascal's triangle</span><span data-lang="zh">维基百科：Pascal's triangle（帕斯卡三角）</span></a></p>
+  </div>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">When you expand with a row of the triangle, write the row you are using ("row $4$: $1, 4, 6, 4, 1$") and write every power of $a$ and $b$ before simplifying, with a negative $b$ in brackets. Finish with a quick check: substituting $x = 1$ must give the value of the original bracket. Paper 1 allows no technology, so building a row by adding pairs is faster and safer than evaluating several factorials.</p>
-    <p data-lang="zh">用三角形的一行展开时，写出所用的行（"第 $4$ 行：$1, 4, 6, 4, 1$"），先把 $a$、$b$ 的每个次幂写全再化简，负的 $b$ 放在括号里。最后快速验算：代入 $x = 1$ 必须得到原括号式的值。Paper 1 不允许使用技术工具（<code>no technology</code>），所以两两相加构造一行，比计算多个阶乘更快也更稳妥。</p>
+    <p data-lang="en">When you expand with a row of the triangle, write the row you are using ("row $4$: $1, 4, 6, 4, 1$") and write every power of $a$ and $b$ before simplifying, with a negative $b$ in brackets.</p>
+    <p data-lang="zh">用三角形的一行展开时，写出所用的行（"第 $4$ 行：$1, 4, 6, 4, 1$"），先把 $a$、$b$ 的每个次幂写全再化简，负的 $b$ 放在括号里。</p>
+    <p data-lang="en">Finish with a quick check: substituting $x = 1$ must give the value of the original bracket. Paper 1 allows no technology, so building a row by adding pairs is faster and safer than evaluating several factorials.</p>
+    <p data-lang="zh">最后快速验算：代入 $x = 1$ 必须得到原括号式的值。Paper 1 不允许使用技术工具（<code>no technology</code>），所以两两相加构造一行，比计算多个阶乘更快也更稳妥。</p>
   </div>
 
   <div class="sg-check">
@@ -1879,12 +2027,12 @@ $$ (1 + 1)^n = \sum_{r=0}^{n} \binom{n}{r}\, 1^{n-r}\, 1^{r} = \sum_{r=0}^{n} \b
   <div class="cram-cheat" data-lang="en">
     <strong>For $n \in \mathbb{Q}$ (rational, possibly negative or fractional):</strong>
     $$ (1 + x)^n = 1 + nx + \frac{n(n-1)}{2!}\,x^2 + \frac{n(n-1)(n-2)}{3!}\,x^3 + \cdots $$
-    valid for $\boxed{\,|x| < 1\,}$. The series is <strong>infinite</strong> when $n \notin \mathbb{Z}^+$. For $(a + bx)^n$, factor out $a^n$ first; convergence becomes $|x| < |a/b|$. <em>Always state the interval of validity: an expansion without it is incomplete.</em>
+    valid for $\boxed{\,|x| < 1\,}$. The series is <strong>infinite</strong> when $n$ is not a non-negative integer (negative or fractional). For $(a + bx)^n$, factor out $a^n$ first; convergence becomes $|x| < |a/b|$. <em>Always state the interval of validity: an expansion without it is incomplete.</em>
   </div>
   <div class="cram-cheat" data-lang="zh">
     <strong>当 $n \in \mathbb{Q}$（有理数，可为负或分数）时：</strong>
     $$ (1 + x)^n = 1 + nx + \frac{n(n-1)}{2!}\,x^2 + \frac{n(n-1)(n-2)}{3!}\,x^3 + \cdots $$
-    在 $\boxed{\,|x| < 1\,}$ 内成立。当 $n \notin \mathbb{Z}^+$ 时级数为<strong>无穷级数</strong>。对 $(a + bx)^n$，先把 $a^n$ 提出；收敛条件变为 $|x| < |a/b|$。<em>务必写出成立范围（<code>interval of validity</code>）：缺少它的展开式是不完整的答案。</em>
+    在 $\boxed{\,|x| < 1\,}$ 内成立。当 $n$ 不是非负整数（负数或分数）时，级数为<strong>无穷级数</strong>。对 $(a + bx)^n$，先把 $a^n$ 提出；收敛条件变为 $|x| < |a/b|$。<em>务必写出成立范围（<code>interval of validity</code>）：缺少它的展开式是不完整的答案。</em>
   </div>
 
   <div class="formula-box">
@@ -1905,25 +2053,19 @@ $$ (1 + 1)^n = \sum_{r=0}^{n} \binom{n}{r}\, 1^{n-r}\, 1^{r} = \sum_{r=0}^{n} \b
     <strong>$(1 - x)^n$。</strong>把公式里的 $x$ 替换成 $-x$；各项符号由因子 $(-x)^r = (-1)^r x^r$ 与各系数自身的符号共同决定。漏掉这个因子，符号就会出错。
   </div>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: Why the series only converges for $|x| < 1$</span><span data-lang="zh">▸ 深入：为何级数仅在 $|x| < 1$ 内收敛</span></summary>
-    <div class="detail-body">
-<div data-lang="en">
-<p>For positive-integer $n$, the binomial expansion is a finite sum (terminates at $r = n$ since $\binom{n}{r} = 0$ for $r > n$), so it converges for all $x$.</p>
-<p>For non-integer $n$, the coefficients $\binom{n}{r} = \tfrac{n(n-1)\cdots(n-r+1)}{r!}$ never vanish, so the series is genuinely infinite. Apply the ratio test:</p>
-$$ \left|\frac{T_{r+2}}{T_{r+1}}\right| = \left|\frac{(n-r)\, x}{r+1}\right| \xrightarrow{r \to \infty} |x|. $$
-<p>The series converges absolutely when $|x| &lt; 1$ and diverges when $|x| > 1$. The boundary case $|x| = 1$ depends on $n$, which is beyond this course; state the condition as "$|x| &lt; 1$".</p>
-</div>
-<div data-lang="zh">
-<p>当 $n$ 为正整数时，二项展开是<em>有限</em>和（$r > n$ 时 $\binom{n}{r} = 0$，于 $r = n$ 处自然截断），对一切 $x$ 都收敛。</p>
-<p>当 $n$ 非正整数时，$\binom{n}{r} = \tfrac{n(n-1)\cdots(n-r+1)}{r!}$ 永远不为零，级数真正是无穷的。用比值判别法（<code>ratio test</code>）：</p>
-$$ \left|\frac{T_{r+2}}{T_{r+1}}\right| = \left|\frac{(n-r)\, x}{r+1}\right| \xrightarrow{r \to \infty} |x|. $$
-<p>故 $|x| &lt; 1$ 时绝对收敛，$|x| > 1$ 时发散。边界 $|x| = 1$ 的情形取决于 $n$，超出本课程范围；条件写成 "$|x| &lt; 1$" 即可。</p>
-</div>
-    </div>
-  </details>
+  <h3><span data-lang="en">First Principles: Why the Series Needs $|x| &lt; 1$</span><span data-lang="zh">第一性原理：为何级数需要 $|x| &lt; 1$</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Validity: compare consecutive terms</span><span data-lang="zh">成立条件：比较相邻两项</span></div>
+    <p data-lang="en">For positive-integer $n$, the binomial expansion is a finite sum (it terminates at $r = n$ since $\binom{n}{r} = 0$ for $r > n$), so it is valid for all $x$.</p>
+    <p data-lang="zh">当 $n$ 为正整数时，二项展开是<em>有限</em>和（$r > n$ 时 $\binom{n}{r} = 0$，于 $r = n$ 处自然截断），对一切 $x$ 都成立。</p>
+    <p data-lang="en">When $n$ is not a non-negative integer (negative or fractional), the coefficients $\binom{n}{r} = \tfrac{n(n-1)\cdots(n-r+1)}{r!}$ never vanish, so the series is genuinely infinite. Apply the ratio test to consecutive terms:</p>
+    <p data-lang="zh">当 $n$ 不是非负整数（负数或分数）时，$\binom{n}{r} = \tfrac{n(n-1)\cdots(n-r+1)}{r!}$ 永远不为零，级数真正是无穷的。对相邻两项用比值判别法（<code>ratio test</code>）：</p>
+    $$ \left|\frac{T_{r+2}}{T_{r+1}}\right| = \left|\frac{(n-r)\, x}{r+1}\right| \xrightarrow{r \to \infty} |x|. $$
+    <p data-lang="en">So for large $r$ each term is about $|x|$ times the one before. The series converges absolutely when $|x| &lt; 1$ and diverges when $|x| > 1$. The boundary case $|x| = 1$ depends on $n$; state the condition as "$|x| &lt; 1$".</p>
+    <p data-lang="zh">所以当 $r$ 很大时，每一项约为前一项的 $|x|$ 倍。$|x| &lt; 1$ 时级数绝对收敛，$|x| > 1$ 时发散。边界 $|x| = 1$ 的情形取决于 $n$；条件写成"$|x| &lt; 1$"即可。</p>
+  </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Square root via series</span><span data-lang="zh">例题：级数法求平方根</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Square root via series [Paper 1 · No Calc]</span><span data-lang="zh">例题：级数法求平方根 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> Expand $\sqrt{1 + x}$ up to and including the $x^3$ term.</p>
     <p>$\sqrt{1+x} = (1+x)^{1/2}$. Apply the formula with $n = \tfrac{1}{2}$:</p>
@@ -1938,9 +2080,9 @@ $$ \left|\frac{T_{r+2}}{T_{r+1}}\right| = \left|\frac{(n-r)\, x}{r+1}\right| \xr
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Factor first</span><span data-lang="zh">例题：先提因式</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Factor first [Paper 1 · No Calc]</span><span data-lang="zh">例题：先提因式 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
-    <p><strong>Problem:</strong> Expand $(4 + 2x)^{-1/2}$ up to $x^2$, stating the radius of convergence.</p>
+    <p><strong>Problem:</strong> Expand $(4 + 2x)^{-1/2}$ up to $x^2$, stating the interval of validity.</p>
     <p>Factor out $4^{-1/2} = \tfrac{1}{2}$:</p>
     $$ (4 + 2x)^{-1/2} = 4^{-1/2}\!\left(1 + \tfrac{x}{2}\right)^{-1/2} = \tfrac{1}{2}\!\left(1 + \tfrac{x}{2}\right)^{-1/2}. $$
     <p>Apply the series with $n = -\tfrac{1}{2}$ and replace $x$ by $\tfrac{x}{2}$:</p>
@@ -1950,7 +2092,7 @@ $$ \left|\frac{T_{r+2}}{T_{r+1}}\right| = \left|\frac{(n-r)\, x}{r+1}\right| \xr
     <p>Convergence: $\bigl|\tfrac{x}{2}\bigr| &lt; 1 \Leftrightarrow |x| &lt; 2$.</p>
   </div>
   <div class="worked-solution" data-lang="zh">
-    <p><strong>题目：</strong>将 $(4 + 2x)^{-1/2}$ 展开到 $x^2$ 项，并写出收敛区间。</p>
+    <p><strong>题目：</strong>将 $(4 + 2x)^{-1/2}$ 展开到 $x^2$ 项，并写出成立范围（<code>interval of validity</code>）。</p>
     <p>先提 $4^{-1/2} = \tfrac{1}{2}$：</p>
     $$ (4 + 2x)^{-1/2} = 4^{-1/2}\!\left(1 + \tfrac{x}{2}\right)^{-1/2} = \tfrac{1}{2}\!\left(1 + \tfrac{x}{2}\right)^{-1/2}. $$
     <p>取 $n = -\tfrac{1}{2}$，并把公式里的 $x$ 替换为 $\tfrac{x}{2}$：</p>
@@ -2048,16 +2190,16 @@ $$ \left|\frac{T_{r+2}}{T_{r+1}}\right| = \left|\frac{(n-r)\, x}{r+1}\right| \xr
         <li data-course="hl">Why ${}^nP_r = r!\cdot\binom{n}{r}$: orderings of an unordered selection <span class="hl-flag">HL</span></li>
         <li>Pascal's identity via case-split on a chosen element</li>
         <li>Combinatorial proof of the binomial theorem (pick $b$ from $r$ factors)</li>
-        <li data-course="hl">Why the extended binomial fails for $|x| \ge 1$ (ratio test) <span class="hl-flag">HL</span></li>
-        <li data-course="hl">Complement-counting: when is $|U| - |\text{not-}A|$ faster than direct? <span class="hl-flag">HL</span></li>
+        <li data-course="hl">Why the extended binomial needs $|x| &lt; 1$ (ratio test) <span class="hl-flag">HL</span></li>
+        <li data-course="hl">Complement-counting: when is $|U| - |A'|$ faster than direct? <span class="hl-flag">HL</span></li>
       </ul>
       <ul style="margin-left: 18px; line-height: 2;" data-lang="zh">
         <li data-course="hl">何时用乘法（顺序）何时用加法（互斥） <span class="hl-flag">HL</span></li>
         <li data-course="hl">为何 ${}^nP_r = r!\cdot\binom{n}{r}$：把"无序选取"再排序 <span class="hl-flag">HL</span></li>
         <li>帕斯卡恒等式：按某元素分类</li>
         <li>二项式定理的组合证（从 $r$ 个因子中选 $b$）</li>
-        <li data-course="hl">推广二项式为何在 $|x| \ge 1$ 时失效（比值判别） <span class="hl-flag">HL</span></li>
-        <li data-course="hl">补集计数：何时 $|U| - |\text{not-}A|$ 比直接分类更快 <span class="hl-flag">HL</span></li>
+        <li data-course="hl">推广二项式为何需要 $|x| &lt; 1$（比值判别） <span class="hl-flag">HL</span></li>
+        <li data-course="hl">补集计数：何时 $|U| - |A'|$ 比直接分类更快 <span class="hl-flag">HL</span></li>
       </ul>
     </div>
   </div>
@@ -2097,13 +2239,19 @@ $$ \left|\frac{T_{r+2}}{T_{r+1}}\right| = \left|\frac{(n-r)\, x}{r+1}\right| \xr
 
   <div class="concept-box orange" data-course="hl">
     <strong><span data-lang="en">Exam format (HL)</span><span data-lang="zh">考试形式（HL）</span></strong>
-    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 2 hours and are each worth 30%; each has a compulsory Section A (short response) and Section B (extended response). Paper 3 (technology required, 1 hour, 20%) has two compulsory extended-response questions. The internal assessment, a mathematical exploration, is the remaining 20%. Practise the counting formulas and expansions in this unit by hand with exact values, since Paper 1 allows no technology.</p>
-    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 2 小时，各占 30%；两份试卷都有必答的 Section A（短答）和 Section B（长答）。Paper 3（要求使用技术工具，1 小时，占 20%）有两道必答的长答题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。由于 Paper 1 不允许使用技术工具，本单元的计数公式与展开式都要练到能用精确值手算。</p>
+    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 2 hours and are each worth 30%. Each has a compulsory Section A (short response) and Section B (extended response).</p>
+    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 2 小时，各占 30%。两份试卷都有必答的 Section A（短答）和 Section B（长答）。</p>
+    <p data-lang="en">Paper 3 (technology required, 20%) has two compulsory extended-response questions. The internal assessment, a mathematical exploration, is the remaining 20%.</p>
+    <p data-lang="zh">Paper 3（要求使用技术工具，占 20%）有两道必答的长答题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。</p>
+    <p data-lang="en">Practise the counting formulas and expansions in this unit by hand with exact values, since Paper 1 allows no technology.</p>
+    <p data-lang="zh">由于 Paper 1 不允许使用技术工具，本单元的计数公式与展开式都要练到能用精确值手算。</p>
   </div>
   <div class="concept-box orange" data-course="sl">
     <strong><span data-lang="en">Exam format (SL)</span><span data-lang="zh">考试形式（SL）</span></strong>
-    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 1 hour 30 minutes and are each worth 40%; each has a compulsory Section A (short response) and Section B (extended response). There is no Paper 3 at SL. The internal assessment, a mathematical exploration, is the remaining 20%. Practise binomial expansions and coefficients by hand with exact values, since Paper 1 allows no technology.</p>
-    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 1 小时 30 分钟，各占 40%；两份试卷都有必答的 Section A（短答）和 Section B（长答）。SL 没有 Paper 3。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。由于 Paper 1 不允许使用技术工具，二项展开式与系数都要练到能用精确值手算。</p>
+    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 1 hour 30 minutes and are each worth 40%. Each has a compulsory Section A (short response) and Section B (extended response).</p>
+    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 1 小时 30 分钟，各占 40%。两份试卷都有必答的 Section A（短答）和 Section B（长答）。</p>
+    <p data-lang="en">There is no Paper 3 at SL. The internal assessment, a mathematical exploration, is the remaining 20%. Practise binomial expansions and coefficients by hand with exact values, since Paper 1 allows no technology.</p>
+    <p data-lang="zh">SL 没有 Paper 3。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。由于 Paper 1 不允许使用技术工具，二项展开式与系数都要练到能用精确值手算。</p>
   </div>
 </section>
 
@@ -2206,6 +2354,7 @@ $$ \left|\frac{T_{r+2}}{T_{r+1}}\right| = \left|\frac{(n-r)\, x}{r+1}\right| \xr
   <h2><span data-lang="en">Unit A3: Practice Quiz</span><span data-lang="zh">单元 A3：练习测验</span></h2>
   <p style="color: var(--text-secondary); margin-bottom: 20px;"><span data-lang="en">Ten mixed-difficulty items. Your score updates in real time at the top of the page. Aim for 8/10 before exam day.</span><span data-lang="zh">十道难度不一的题。得分实时显示在页面顶部。考前目标 8/10。</span></p>
 
+  <h3><span data-lang="en">Questions 1 to 5</span><span data-lang="zh">第 1 至 5 题</span></h3>
   <div class="quiz" data-answer="2">
     <div class="quiz-header">
       <div class="quiz-q"><span data-lang="en">1. (HL) The number of ways to arrange the letters of EQUATION (no repeats) is:</span><span data-lang="zh">1. （HL）EQUATION 的字母排列（无重复）共有多少种？</span></div>
@@ -2296,6 +2445,7 @@ $$ \left|\frac{T_{r+2}}{T_{r+1}}\right| = \left|\frac{(n-r)\, x}{r+1}\right| \xr
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">↻ Try Again</span><span data-lang="zh">↻ 重试</span></button>
   </div>
 
+  <h3><span data-lang="en">Questions 6 to 10</span><span data-lang="zh">第 6 至 10 题</span></h3>
   <div class="quiz" data-answer="3">
     <div class="quiz-header">
       <div class="quiz-q"><span data-lang="en">6. The constant term in $\bigl(2x - \tfrac{3}{x^2}\bigr)^{6}$ is:</span><span data-lang="zh">6. $\bigl(2x - \tfrac{3}{x^2}\bigr)^{6}$ 展开式中的常数项为</span></div>
@@ -2409,7 +2559,7 @@ $$ \left|\frac{T_{r+2}}{T_{r+1}}\right| = \left|\frac{(n-r)\, x}{r+1}\right| \xr
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Prove the row sum is $2^n$ by both algebraic and combinatorial routes</span><span data-lang="zh">能用代数法与组合法分别证明行和为 $2^n$</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Reproduce the combinatorial proof of Pascal's identity (case-split on element $n$)</span><span data-lang="zh">能复现帕斯卡恒等式的组合证（按元素 $n$ 分类）</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Apply the extended binomial theorem to rational/negative $n$</span><span data-lang="zh">(HL) 能对有理 / 负指数 $n$ 应用推广二项式定理</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Factor $(a + bx)^n$ before applying the series; state the interval of validity</span><span data-lang="zh">(HL) 展开 $(a + bx)^n$ 前先提因式；写出收敛区间</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Factor $(a + bx)^n$ before applying the series; state the interval of validity</span><span data-lang="zh">(HL) 展开 $(a + bx)^n$ 前先提因式；写出成立范围</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Use the extended binomial to approximate roots and reciprocals</span><span data-lang="zh">(HL) 用推广二项式做开方与倒数的近似</span></li>
   </ul>
 </section>
@@ -2461,8 +2611,8 @@ $$ \left|\frac{T_{r+2}}{T_{r+1}}\right| = \left|\frac{(n-r)\, x}{r+1}\right| \xr
         <div class="card-icon icon-purple">★</div>
         <div class="card-title"><span data-lang="en">If you're going for a 7</span><span data-lang="zh">如果你目标是 7 分</span></div>
       </div>
-      <p style="font-size: 0.95rem;" data-lang="en">Open every <code>▸ Going deeper</code>. Combinatorics is the topic where the right <em>combinatorial argument</em> often beats the algebraic one, especially for Pascal's identity and the binomial theorem itself. Owning both views gives you two independent ways to check a result.</p>
-      <p style="font-size: 0.95rem;" data-lang="zh">打开每个 <code>▸ Going deeper</code>。组合数学是"<em>组合论证（combinatorial argument）</em>胜过代数推导"的典型话题，尤其是帕斯卡恒等式（<code>Pascal's identity</code>）和二项式定理本身。同时掌握两种视角，就有两种独立的方法来检验结果。</p>
+      <p style="font-size: 0.95rem;" data-lang="en">Work through every First Principles box and open every <code>▸ Going deeper</code>. Combinatorics is the topic where the right <em>combinatorial argument</em> often beats the algebraic one, especially for Pascal's identity and the binomial theorem itself. Owning both views gives you two independent ways to check a result.</p>
+      <p style="font-size: 0.95rem;" data-lang="zh">读懂每个第一性原理（<code>First Principles</code>）框，并打开每个 <code>▸ Going deeper</code>。组合数学是"<em>组合论证（combinatorial argument）</em>胜过代数推导"的典型话题，尤其是帕斯卡恒等式（<code>Pascal's identity</code>）和二项式定理本身。同时掌握两种视角，就有两种独立的方法来检验结果。</p>
     </div>
   </div>
 
@@ -2899,6 +3049,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -2970,10 +3126,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();

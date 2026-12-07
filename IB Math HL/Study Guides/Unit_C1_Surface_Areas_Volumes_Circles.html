@@ -407,20 +407,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -449,8 +457,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <meta name="dingrui:courses" content="hl,sl">
@@ -474,7 +482,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -495,7 +503,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -538,7 +546,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">23 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">22 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
         <a class="sidebar-course-link" href="Unit_A1_Sequences_and_Series.html"><span data-lang="en">Unit A1: Sequences &amp; Series</span><span data-lang="zh">单元 A1：数列与级数</span></a>
         <a class="sidebar-course-link" href="Unit_A2_Exponents_and_Logarithms.html"><span data-lang="en">Unit A2: Exponents &amp; Logarithms</span><span data-lang="zh">单元 A2：指数与对数</span></a>
@@ -550,7 +558,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
         <a class="sidebar-course-link" href="Unit_B3_Functions_with_Asymptotes.html"><span data-lang="en">Unit B3: Functions with Asymptotes</span><span data-lang="zh">单元 B3：含渐近线的函数</span></a>
         <a class="sidebar-course-link" href="Unit_B4_Trigonometric_Functions.html"><span data-lang="en">Unit B4: Trigonometric Functions</span><span data-lang="zh">单元 B4：三角函数</span></a>
         <a class="sidebar-course-link" href="Unit_B5_Transformations_of_Graphs_and_Functions.html"><span data-lang="en">Unit B5: Transformations of Graphs and Functions</span><span data-lang="zh">单元 B5：图像与函数的变换</span></a>
-        <a class="sidebar-course-link" href="https://www.dingruischolars.com/signup?utm_source=notes&utm_medium=crosslink_lock&utm_campaign=ib_math_hl&utm_content=unit_c1_surface_areas_volumes_circles__gated_en"><span data-lang="en">Unit C: Geometry</span><span data-lang="zh">单元 C：几何</span></a>
         <a class="sidebar-course-link sidebar-course-link--current" href="Unit_C1_Surface_Areas_Volumes_Circles.html" aria-current="page"><span data-lang="en">Unit C1: Surface Areas, Volumes and Measurement in Circles</span><span data-lang="zh">单元 C1：表面积、体积与圆的度量</span></a>
         <a class="sidebar-course-link" href="Unit_C2_Trigonometry_Applications.html"><span data-lang="en">Unit C2: Trigonometry and its Applications</span><span data-lang="zh">单元 C2：三角学及其应用</span></a>
         <a class="sidebar-course-link" href="Unit_C3_Vectors.html"><span data-lang="en">Unit C3: Vectors</span><span data-lang="zh">单元 C3：向量</span></a>
@@ -580,7 +587,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </p>
   <div class="hero-meta">
     <span class="chip chip-maroon">IB AA HL · Topic 3.1 / 3.4</span>
-    <span class="chip chip-purple"><span data-lang="en">5 Concepts · SL only</span><span data-lang="zh">5 个核心概念 · 仅 SL</span></span>
+    <span class="chip chip-purple"><span data-lang="en">5 Concepts · SL and HL</span><span data-lang="zh">5 个核心概念 · SL 与 HL 共同内容</span></span>
   </div>
 </section>
 
@@ -651,17 +658,18 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: why two applications of Pythagoras</span><span data-lang="zh">深入：为何要用两次勾股</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Place a right-angled box whose opposite corners are $P_{1}$ and $P_{2}$, with edges parallel to the axes. The edge lengths are $|x_{2} - x_{1}|$, $|y_{2} - y_{1}|$, and $|z_{2} - z_{1}|$. The diagonal of the bottom face has length $\sqrt{(x_{2} - x_{1})^{2} + (y_{2} - y_{1})^{2}}$ by the 2D Pythagorean theorem. The space diagonal $P_{1} P_{2}$ forms a right triangle with this face diagonal as one leg and the vertical edge as the other leg. Apply Pythagoras a second time:
-      $$ d^{2} \;=\; \bigl[(x_{2} - x_{1})^{2} + (y_{2} - y_{1})^{2}\bigr] + (z_{2} - z_{1})^{2}. $$
-      Taking the positive square root gives the formula. The proof generalises: the distance in $\mathbb{R}^{n}$ is $\sqrt{\sum_{k=1}^{n} (x_{k}^{(2)} - x_{k}^{(1)})^{2}}$.</p>
-      <p data-lang="zh">作一长方体，以 $P_{1}$、$P_{2}$ 为对顶点，棱平行于坐标轴。棱长为 $|x_{2} - x_{1}|$、$|y_{2} - y_{1}|$、$|z_{2} - z_{1}|$。由二维勾股，底面对角线长 $\sqrt{(x_{2} - x_{1})^{2} + (y_{2} - y_{1})^{2}}$。空间对角线 $P_{1} P_{2}$ 与底面对角线、铅垂棱构成直角三角形，再用一次勾股：
-      $$ d^{2} \;=\; \bigl[(x_{2} - x_{1})^{2} + (y_{2} - y_{1})^{2}\bigr] + (z_{2} - z_{1})^{2}. $$
-      取正根即得公式。该证明可推广：$\mathbb{R}^{n}$ 中距离为 $\sqrt{\sum_{k=1}^{n} (x_{k}^{(2)} - x_{k}^{(1)})^{2}}$。</p>
-    </div>
-  </details>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: why the formula is Pythagoras applied twice</span><span data-lang="zh">推导：为何公式就是两次勾股定理</span></div>
+    <p data-lang="en">Place a right-angled box whose opposite corners are $P_{1}$ and $P_{2}$, with edges parallel to the axes. The edge lengths are $|x_{2} - x_{1}|$, $|y_{2} - y_{1}|$, and $|z_{2} - z_{1}|$.</p>
+    <p data-lang="zh">作一长方体，以 $P_{1}$、$P_{2}$ 为对顶点，棱平行于坐标轴。棱长为 $|x_{2} - x_{1}|$、$|y_{2} - y_{1}|$、$|z_{2} - z_{1}|$。</p>
+    <p data-lang="en">The diagonal of the bottom face has length $\sqrt{(x_{2} - x_{1})^{2} + (y_{2} - y_{1})^{2}}$ by the 2D Pythagorean theorem. This is the first application.</p>
+    <p data-lang="zh">由二维勾股定理，底面对角线长 $\sqrt{(x_{2} - x_{1})^{2} + (y_{2} - y_{1})^{2}}$。这是第一次应用。</p>
+    <p data-lang="en">The space diagonal $P_{1} P_{2}$ forms a right triangle with this face diagonal as one leg and the vertical edge as the other leg. Apply Pythagoras a second time:</p>
+    <p data-lang="zh">空间对角线 $P_{1} P_{2}$ 与底面对角线、铅垂棱构成直角三角形，底面对角线与铅垂棱是两条直角边。再用一次勾股：</p>
+    $$ d^{2} \;=\; \bigl[(x_{2} - x_{1})^{2} + (y_{2} - y_{1})^{2}\bigr] + (z_{2} - z_{1})^{2}. $$
+    <p data-lang="en">Taking the positive square root gives the formula. The proof generalises: the distance in $\mathbb{R}^{n}$ is $\sqrt{\sum_{k=1}^{n} (x_{k}^{(2)} - x_{k}^{(1)})^{2}}$.</p>
+    <p data-lang="zh">取正根即得公式。该证明可推广：$\mathbb{R}^{n}$ 中距离为 $\sqrt{\sum_{k=1}^{n} (x_{k}^{(2)} - x_{k}^{(1)})^{2}}$。</p>
+  </div>
 
   <div class="quiz" data-answer="2">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">The distance between $(2, -1, 3)$ and $(5, 3, 3)$ is:</span><span data-lang="zh">$(2, -1, 3)$ 与 $(5, 3, 3)$ 之间的距离为：</span></div><div class="quiz-number">C1.1 · Q1</div></div>
@@ -690,6 +698,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="en"><strong>Step 3: Cancel $x^2$ (it appears on both sides) and solve the remaining linear equation.</strong></p>
     <p data-lang="zh"><strong>第 3 步：消去两边都有的 $x^2$，解剩下的线性方程。</strong></p>
     $$ -2x + 14 = -10x + 30 \;\Longrightarrow\; 8x = 16 \;\Longrightarrow\; x = 2 $$
+    <p data-lang="en"><strong>Step 4: Verify by substituting $x = 2$ back.</strong> $PA^{2} = 1 + 4 + 9 = 14$ and $PB^{2} = 9 + 4 + 1 = 14$, so $P = (2, 0, 0)$ is equidistant from $A$ and $B$.</p>
+    <p data-lang="zh"><strong>第 4 步：把 $x = 2$ 代回验证。</strong>$PA^{2} = 1 + 4 + 9 = 14$，$PB^{2} = 9 + 4 + 1 = 14$，故 $P = (2, 0, 0)$ 到 $A$、$B$ 的距离相等。</p>
     <p data-lang="en">Squaring the distance instead of working with square roots throughout is the key simplification: it turns what looks like a 3D geometry problem into ordinary algebra, and the $x^2$ terms cancelling is a reliable sign the setup is correct.</p>
     <p data-lang="zh">用距离的平方而不是全程处理平方根，是这里关键的化简技巧：它把一道看似三维几何的题目变成了普通代数；两边的 $x^2$ 项能相消，正是设置正确的可靠信号。</p>
   </div>
@@ -712,8 +722,12 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="sg-a"><p data-lang="en">Average each coordinate: $M = \bigl(\tfrac{-3 + 7}{2}, \tfrac{5 + (-1)}{2}, \tfrac{1 + 9}{2}\bigr) = (2, 2, 5)$.</p><p data-lang="zh">逐个坐标取平均：$M = \bigl(\tfrac{-3 + 7}{2}, \tfrac{5 + (-1)}{2}, \tfrac{1 + 9}{2}\bigr) = (2, 2, 5)$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">$M = (1, 4, -2)$ is the midpoint of $AB$, where $A = (-1, 2, 3)$. Find $B$ and the exact length $AB$.</span><span data-lang="zh">$M = (1, 4, -2)$ 是 $AB$ 的中点，其中 $A = (-1, 2, 3)$。求 $B$ 以及 $AB$ 的精确长度。</span></summary>
+      <summary><span data-lang="en">$M = (1, 4, -2)$ is the midpoint of $AB$, where $A = (-1, 2, 3)$. Find $B$, verify that $M$ is the midpoint of $AB$, and find the exact length $AB$.</span><span data-lang="zh">$M = (1, 4, -2)$ 是 $AB$ 的中点，其中 $A = (-1, 2, 3)$。求 $B$，验证（<code>verify</code>）$M$ 是 $AB$ 的中点，并求 $AB$ 的精确长度。</span></summary>
       <div class="sg-a"><p data-lang="en">The midpoint sits halfway, so $B = 2M - A = (2 + 1, 8 - 2, -4 - 3) = (3, 6, -7)$. Check: $\tfrac{-1 + 3}{2} = 1$, $\tfrac{2 + 6}{2} = 4$, $\tfrac{3 + (-7)}{2} = -2$. Then $AB = \sqrt{4^{2} + 4^{2} + (-10)^{2}} = \sqrt{16 + 16 + 100} = \sqrt{132} = 2\sqrt{33} \approx 11.5$.</p><p data-lang="zh">中点位于正中间，故 $B = 2M - A = (2 + 1, 8 - 2, -4 - 3) = (3, 6, -7)$。检验：$\tfrac{-1 + 3}{2} = 1$，$\tfrac{2 + 6}{2} = 4$，$\tfrac{3 + (-7)}{2} = -2$。于是 $AB = \sqrt{4^{2} + 4^{2} + (-10)^{2}} = \sqrt{16 + 16 + 100} = \sqrt{132} = 2\sqrt{33} \approx 11.5$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain, using a box with edges parallel to the axes, why the distance from $A = (1, 2, -1)$ to $B = (4, 6, 3)$ is found by applying Pythagoras' theorem twice.</span><span data-lang="zh">借助棱平行于坐标轴的长方体，解释（<code>explain</code>）为何求 $A = (1, 2, -1)$ 到 $B = (4, 6, 3)$ 的距离要用两次勾股定理。</span></summary>
+      <div class="sg-a"><p data-lang="en">The box with opposite corners $A$ and $B$ has edges $3$, $4$ and $4$. The floor diagonal is the hypotenuse of a first right triangle: $\sqrt{3^{2} + 4^{2}} = 5$.</p><p data-lang="zh">以 $A$、$B$ 为对顶点的长方体棱长为 $3$、$4$、$4$。底面对角线是第一个直角三角形的斜边：$\sqrt{3^{2} + 4^{2}} = 5$。</p><p data-lang="en">The space diagonal $AB$ is the hypotenuse of a second right triangle, with legs $5$ (the floor diagonal) and $4$ (the vertical edge): $AB = \sqrt{5^{2} + 4^{2}} = \sqrt{41}$, as in Worked Example C1.1.</p><p data-lang="zh">空间对角线 $AB$ 是第二个直角三角形的斜边，两条直角边为 $5$（底面对角线）与 $4$（铅垂棱）：$AB = \sqrt{5^{2} + 4^{2}} = \sqrt{41}$，与例题 C1.1 一致。</p></div>
     </details>
   </div>
 </section>
@@ -772,38 +786,66 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.2: sphere of radius 6 cm</span><span data-lang="zh">C1.2 例题：半径 6 cm 的球</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">Find the volume of a sphere of radius $6 \text{ cm}$, giving the answer (a) as an exact multiple of $\pi$ and (b) to three significant figures.</span><span data-lang="zh">求半径 $6 \text{ cm}$ 的球的体积，分别 (a) 以 $\pi$ 的精确倍数表示，(b) 取三位有效数字。</span></p>
+    <p><span data-lang="en">Find the volume of a sphere of radius $6 \ \mathrm{cm}$, giving the answer (a) as an exact multiple of $\pi$ and (b) to three significant figures.</span><span data-lang="zh">求半径 $6 \ \mathrm{cm}$ 的球的体积，分别 (a) 以 $\pi$ 的精确倍数表示，(b) 取三位有效数字。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Apply the sphere formula.</strong></p>
     <p data-lang="zh"><strong>套用球的体积公式。</strong></p>
-    $$ V \;=\; \tfrac{4}{3} \pi r^{3} \;=\; \tfrac{4}{3} \pi (6)^{3} \;=\; \tfrac{4}{3} \pi \cdot 216 \;=\; 288 \pi \text{ cm}^{3}. $$
-    <p data-lang="en"><strong>(a) Exact.</strong> $V = 288 \pi \text{ cm}^{3}$.</p>
-    <p data-lang="zh"><strong>(a) 精确值。</strong>$V = 288 \pi \text{ cm}^{3}$。</p>
-    <p data-lang="en"><strong>(b) Decimal.</strong> $V \approx 288 \cdot 3.14159 \approx 905 \text{ cm}^{3}$ to three significant figures.</p>
-    <p data-lang="zh"><strong>(b) 小数。</strong>$V \approx 288 \cdot 3.14159 \approx 905 \text{ cm}^{3}$（三位有效数字）。</p>
+    $$ V \;=\; \tfrac{4}{3} \pi r^{3} \;=\; \tfrac{4}{3} \pi (6)^{3} \;=\; \tfrac{4}{3} \pi \cdot 216 \;=\; 288 \pi \ \mathrm{cm}^{3}. $$
+    <p data-lang="en"><strong>(a) Exact.</strong> $V = 288 \pi \ \mathrm{cm}^{3}$.</p>
+    <p data-lang="zh"><strong>(a) 精确值。</strong>$V = 288 \pi \ \mathrm{cm}^{3}$。</p>
+    <p data-lang="en"><strong>(b) Decimal.</strong> $V \approx 288 \cdot 3.14159 \approx 905 \ \mathrm{cm}^{3}$ to three significant figures.</p>
+    <p data-lang="zh"><strong>(b) 小数。</strong>$V \approx 288 \cdot 3.14159 \approx 905 \ \mathrm{cm}^{3}$（三位有效数字）。</p>
   </div>
   </details>
 
   <details>
     <summary><span data-lang="en">Going deeper: where the cone factor $\tfrac{1}{3}$ comes from</span><span data-lang="zh">深入：圆锥的 $\tfrac{1}{3}$ 因子从何而来</span></summary>
     <div class="detail-body">
-      <p data-lang="en">A cone of radius $r$ and height $h$ can be modelled as the solid of revolution generated by rotating the line $y = (r/h) \, x$ about the $x$-axis between $x = 0$ and $x = h$. By the disk method (developed in Unit E4),
-      $$ V \;=\; \pi \int_{0}^{h} y^{2} \, dx \;=\; \pi \int_{0}^{h} \frac{r^{2}}{h^{2}} \, x^{2} \, dx \;=\; \frac{\pi r^{2}}{h^{2}} \cdot \frac{h^{3}}{3} \;=\; \frac{1}{3} \pi r^{2} h. $$
-      The factor $\tfrac{1}{3}$ comes from the antiderivative $\tfrac{x^{3}}{3}$ of $x^{2}$, which evaluated from $0$ to $h$ gives $\tfrac{h^{3}}{3}$. The same argument with the line $y = r$ (a cylinder) integrates to $\pi r^{2} h$ with no $\tfrac{1}{3}$, because $\int r^{2} \, dx = r^{2} x$.</p>
-      <p data-lang="zh">半径 $r$、高 $h$ 的圆锥可视为直线 $y = (r/h) \, x$ 绕 $x$ 轴在 $x = 0$ 到 $x = h$ 上旋转得到的立体。由圆盘法（E4 单元发展）：
-      $$ V \;=\; \pi \int_{0}^{h} y^{2} \, dx \;=\; \pi \int_{0}^{h} \frac{r^{2}}{h^{2}} \, x^{2} \, dx \;=\; \frac{\pi r^{2}}{h^{2}} \cdot \frac{h^{3}}{3} \;=\; \frac{1}{3} \pi r^{2} h. $$
-      因子 $\tfrac{1}{3}$ 来自 $x^{2}$ 的原函数 $\tfrac{x^{3}}{3}$，从 $0$ 到 $h$ 求值得 $\tfrac{h^{3}}{3}$。换成 $y = r$（圆柱）同法积出 $\pi r^{2} h$，无 $\tfrac{1}{3}$，因为 $\int r^{2} \, dx = r^{2} x$。</p>
+      <p data-lang="en">A cone of radius $r$ and height $h$ can be modelled as the solid of revolution generated by rotating the line $y = (r/h) \, x$ about the $x$-axis between $x = 0$ and $x = h$. By the disk method (HL, Unit E4),
+      $$ V \;=\; \pi \int_{0}^{h} y^{2} \, dx \;=\; \pi \int_{0}^{h} \frac{r^{2}}{h^{2}} \, x^{2} \, dx \;=\; \frac{\pi r^{2}}{h^{2}} \cdot \frac{h^{3}}{3} \;=\; \frac{1}{3} \pi r^{2} h. $$</p>
+      <p data-lang="zh">半径 $r$、高 $h$ 的圆锥可视为直线 $y = (r/h) \, x$ 绕 $x$ 轴在 $x = 0$ 到 $x = h$ 上旋转得到的立体。由圆盘法（HL，E4 单元）：
+      $$ V \;=\; \pi \int_{0}^{h} y^{2} \, dx \;=\; \pi \int_{0}^{h} \frac{r^{2}}{h^{2}} \, x^{2} \, dx \;=\; \frac{\pi r^{2}}{h^{2}} \cdot \frac{h^{3}}{3} \;=\; \frac{1}{3} \pi r^{2} h. $$</p>
+      <p data-lang="en">The factor $\tfrac{1}{3}$ comes from the antiderivative $\tfrac{x^{3}}{3}$ of $x^{2}$, which evaluated from $0$ to $h$ gives $\tfrac{h^{3}}{3}$. The same argument with the line $y = r$ (a cylinder) integrates to $\pi r^{2} h$ with no $\tfrac{1}{3}$, because $\int r^{2} \, dx = r^{2} x$.</p>
+      <p data-lang="zh">因子 $\tfrac{1}{3}$ 来自 $x^{2}$ 的原函数 $\tfrac{x^{3}}{3}$，从 $0$ 到 $h$ 求值得 $\tfrac{h^{3}}{3}$。换成 $y = r$（圆柱）同法积出 $\pi r^{2} h$，无 $\tfrac{1}{3}$，因为 $\int r^{2} \, dx = r^{2} x$。</p>
     </div>
   </details>
 
+  <h3><span data-lang="en">Why a pyramid is one third of a prism</span><span data-lang="zh">棱锥为何是棱柱的三分之一</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: three equal pyramids fill a cube</span><span data-lang="zh">推导：三个全等的棱锥拼成一个正方体</span></div>
+    <p data-lang="en">Take a cube of side $a$ and pick one top corner $P$. Three faces of the cube do not touch $P$, the bottom face among them; each is a square of side $a$.</p>
+    <p data-lang="zh">取棱长为 $a$ 的正方体，选定一个上方顶点 $P$。正方体有三个面不经过 $P$，底面就是其中之一；每个面都是边长 $a$ 的正方形。</p>
+    <p data-lang="en">Join $P$ to each of those three faces. This cuts the cube into three square-based pyramids with apex $P$. Each has base area $a^{2}$ and height $a$, because $P$ lies on the face opposite each base, a distance $a$ from it.</p>
+    <p data-lang="zh">把 $P$ 与这三个面分别相连，正方体就被切成三个以 $P$ 为顶点的正方形底棱锥。每个棱锥的底面积为 $a^{2}$，高为 $a$，因为 $P$ 位于与底面相对的那个面上，到底面的距离是 $a$。</p>
+    <p data-lang="en">A rotation of the cube about its diagonal through $P$ carries each pyramid onto the next, so the three are congruent and have equal volumes. They fill the cube without overlapping, so each has volume</p>
+    <p data-lang="zh">正方体绕过 $P$ 的体对角线旋转，可以把每个棱锥转到下一个的位置，所以三个棱锥全等、体积相等。它们恰好填满正方体且互不重叠，所以每个的体积为</p>
+    $$ V \;=\; \tfrac{1}{3} a^{3} \;=\; \tfrac{1}{3} \, (a^{2}) \, (a) \;=\; \tfrac{1}{3} B h. $$
+    <p data-lang="en">Now stretch the cube vertically by a factor $k$. Every volume is multiplied by $k$, and the pyramid on the bottom face gets height $h = ka$, so its volume is $\tfrac{1}{3} a^{3} k = \tfrac{1}{3} a^{2} h$.</p>
+    <p data-lang="zh">再把正方体沿竖直方向拉伸 $k$ 倍。每个体积都乘以 $k$，底面上那个棱锥的高变为 $h = ka$，所以它的体积为 $\tfrac{1}{3} a^{3} k = \tfrac{1}{3} a^{2} h$。</p>
+    <p data-lang="en">Cavalieri's principle (solids with equal cross-section areas at every height have equal volumes) carries $\tfrac{1}{3} B h$ to every pyramid and cone. This guide states that last step without proving it.</p>
+    <p data-lang="zh">卡瓦列里原理（<code>Cavalieri's principle</code>：在每个高度上截面面积都相等的两个立体体积相等）把 $\tfrac{1}{3} B h$ 推广到所有棱锥和圆锥。本指南只陈述这最后一步，不作证明。</p>
+  </div>
+
+  <h3><span data-lang="en">Archimedes and the sphere</span><span data-lang="zh">阿基米德与球</span></h3>
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: Archimedes and the sphere</span><span data-lang="zh">历史：阿基米德与球</span></div>
+    <p data-lang="en">Archimedes of Syracuse, writing around 225 BC in <em>On the Sphere and Cylinder</em>, showed that a sphere has two thirds of the volume of the cylinder that just encloses it. The same two thirds holds for the surface areas when the cylinder's two ends are included.</p>
+    <p data-lang="zh">叙拉古的阿基米德（Archimedes）约在公元前 225 年前后的著作《论球与圆柱》（<em>On the Sphere and Cylinder</em>）中证明：球的体积是恰好包住它的圆柱体积的三分之二。若把圆柱两端的底面也算上，表面积之比同样是三分之二。</p>
+    <p data-lang="en">Check it with this unit's formulas. The enclosing cylinder has radius $r$ and height $2r$, so its volume is $\pi r^{2}(2r) = 2\pi r^{3}$, and $\tfrac{2}{3}(2\pi r^{3}) = \tfrac{4}{3}\pi r^{3}$. Its total surface is $2\pi r^{2} + 2\pi r(2r) = 6\pi r^{2}$, and $\tfrac{2}{3}(6\pi r^{2}) = 4\pi r^{2}$.</p>
+    <p data-lang="zh">用本单元的公式验证：外切圆柱半径 $r$、高 $2r$，体积为 $\pi r^{2}(2r) = 2\pi r^{3}$，而 $\tfrac{2}{3}(2\pi r^{3}) = \tfrac{4}{3}\pi r^{3}$。它的总表面积为 $2\pi r^{2} + 2\pi r(2r) = 6\pi r^{2}$，而 $\tfrac{2}{3}(6\pi r^{2}) = 4\pi r^{2}$。</p>
+    <p data-lang="en">Ancient writers report that he asked for a sphere inside a cylinder to be marked on his tomb. The date of the work is approximate.</p>
+    <p data-lang="zh">据古代作者记载，他希望在自己的墓上刻一个圆柱内含一个球的图形。该著作的年代只是大致推定。</p>
+    <p><a href="https://en.wikipedia.org/wiki/On_the_Sphere_and_Cylinder" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: On the Sphere and Cylinder</span><span data-lang="zh">维基百科：On the Sphere and Cylinder（论球与圆柱）</span></a></p>
+  </div>
+
   <div class="concept-box red">
     <strong><span data-lang="en">Pitfall: unit cubing</span><span data-lang="zh">陷阱：单位的立方</span></strong>
-    <span data-lang="en">Volume units always carry an exponent of $3$. A radius given in cm produces a volume in $\text{cm}^{3}$; a radius given in mm produces a volume in $\text{mm}^{3}$. Converting at the end is safer than mid-calculation: $1 \text{ cm}^{3} = 1000 \text{ mm}^{3}$, not $100$.</span><span data-lang="zh">体积单位永远带三次幂。半径以 cm 给定则体积为 $\text{cm}^{3}$，以 mm 给定则为 $\text{mm}^{3}$。最后换算比中途换算更稳：$1 \text{ cm}^{3} = 1000 \text{ mm}^{3}$，不是 $100$。</span>
+    <span data-lang="en">Volume units always carry an exponent of $3$. A radius given in cm produces a volume in $\mathrm{cm}^{3}$; a radius given in mm produces a volume in $\mathrm{mm}^{3}$. Converting at the end is safer than mid-calculation: $1 \ \mathrm{cm}^{3} = 1000 \ \mathrm{mm}^{3}$, not $100$.</span><span data-lang="zh">体积单位永远带指数 $3$。半径以 cm 给定则体积为 $\mathrm{cm}^{3}$，以 mm 给定则为 $\mathrm{mm}^{3}$。最后换算比中途换算更稳：$1 \ \mathrm{cm}^{3} = 1000 \ \mathrm{mm}^{3}$，不是 $100$。</span>
   </div>
 
   <div class="quiz" data-answer="1">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A right circular cone has radius $3 \text{ cm}$ and height $7 \text{ cm}$. Its volume in $\text{cm}^{3}$ is:</span><span data-lang="zh">一正圆锥半径 $3 \text{ cm}$，高 $7 \text{ cm}$。其体积（$\text{cm}^{3}$）为：</span></div><div class="quiz-number">C1.2 · Q1</div></div>
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A right circular cone has radius $3 \ \mathrm{cm}$ and height $7 \ \mathrm{cm}$. Its volume in $\mathrm{cm}^{3}$ is:</span><span data-lang="zh">一正圆锥半径 $3 \ \mathrm{cm}$，高 $7 \ \mathrm{cm}$。其体积（$\mathrm{cm}^{3}$）为：</span></div><div class="quiz-number">C1.2 · Q1</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$63 \pi$</div>
       <div class="quiz-opt" data-idx="1">$21 \pi$</div>
@@ -817,18 +859,18 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.2b: composite solid: cylinder + hemisphere</span><span data-lang="zh">C1.2b 例题：组合体：圆柱 + 半球</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">A solid consists of a cylinder of radius $4 \text{ cm}$ and height $10 \text{ cm}$, topped with a hemisphere of the same radius. Find the total volume in terms of $\pi$.</span><span data-lang="zh">某立体由半径 $4 \text{ cm}$、高 $10 \text{ cm}$ 的圆柱，加上同半径的半球顶部组成。求总体积（以 $\pi$ 表示）。</span></p>
+    <p><span data-lang="en">A solid consists of a cylinder of radius $4 \ \mathrm{cm}$ and height $10 \ \mathrm{cm}$, topped with a hemisphere of the same radius. Find the total volume in terms of $\pi$.</span><span data-lang="zh">某立体由半径 $4 \ \mathrm{cm}$、高 $10 \ \mathrm{cm}$ 的圆柱，加上同半径的半球顶部组成。求总体积（以 $\pi$ 表示）。</span></p>
   </div>
   <div class="worked-solution">
-    <p data-lang="en"><strong>Step 1: Split into two familiar solids and compute each separately.</strong> This is the key move for any composite-solid problem: never guess a combined formula, always build it from the standard-solid list.</p>
-    <p data-lang="zh"><strong>第 1 步：拆成两个熟悉的立体，分别计算。</strong>这是处理任何组合体问题的关键一步：绝不要凭空猜一个合并公式，而是从标准立体清单出发逐一搭建。</p>
-    $$ V_{\text{cylinder}} = \pi r^2 h = \pi (4)^2(10) = 160\pi $$
-    <p data-lang="en"><strong>Step 2: Hemisphere volume is half a sphere.</strong></p>
-    <p data-lang="zh"><strong>第 2 步：半球体积是球体积的一半。</strong></p>
-    $$ V_{\text{hemisphere}} = \tfrac{1}{2}\left(\tfrac{4}{3}\pi r^3\right) = \tfrac{2}{3}\pi (4)^3 = \tfrac{128}{3}\pi $$
+    <p data-lang="en"><strong>Step 1: Split into two familiar solids and compute each separately.</strong> This is the key move for any composite-solid problem: never guess a combined formula, always build it from the standard-solid list. Call the cylinder's volume $V_{1}$.</p>
+    <p data-lang="zh"><strong>第 1 步：拆成两个熟悉的立体，分别计算。</strong>这是处理任何组合体问题的关键一步：绝不要凭空猜一个合并公式，而是从标准立体清单出发逐一搭建。记圆柱的体积为 $V_{1}$。</p>
+    $$ V_{1} = \pi r^2 h = \pi (4)^2(10) = 160\pi $$
+    <p data-lang="en"><strong>Step 2: Hemisphere volume is half a sphere.</strong> Call it $V_{2}$.</p>
+    <p data-lang="zh"><strong>第 2 步：半球体积是球体积的一半。</strong>记为 $V_{2}$。</p>
+    $$ V_{2} = \tfrac{1}{2}\left(\tfrac{4}{3}\pi r^3\right) = \tfrac{2}{3}\pi (4)^3 = \tfrac{128}{3}\pi $$
     <p data-lang="en"><strong>Step 3: Add the two volumes (common denominator 3).</strong></p>
     <p data-lang="zh"><strong>第 3 步：两体积相加（通分为 3）。</strong></p>
-    $$ V_{\text{total}} = 160\pi + \tfrac{128}{3}\pi = \tfrac{480\pi + 128\pi}{3} = \tfrac{608\pi}{3} \text{ cm}^3 $$
+    $$ V = V_{1} + V_{2} = 160\pi + \tfrac{128}{3}\pi = \tfrac{480\pi + 128\pi}{3} = \tfrac{608\pi}{3} \ \mathrm{cm}^3 $$
     <p data-lang="en">The radius of the hemisphere <em>must</em> match the cylinder's radius for the two pieces to join seamlessly. Always check this compatibility before adding volumes: if the radii differed, the hemisphere would not sit flush on the cylinder and the solid would not be the one described.</p>
     <p data-lang="zh">半球的半径<em>必须</em>与圆柱的半径相同，两部分才能无缝拼接。加总体积之前务必检查这一相容性：若半径不同，半球就不能平贴在圆柱上，立体也就不是题目所描述的那一个。</p>
   </div>
@@ -836,23 +878,37 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en"><strong>Read the form the question asks for.</strong> "In terms of $\pi$" or "exact" means $288\pi$; a decimal there is an incomplete answer. When a decimal is wanted, give the accuracy the question states, and keep the unrounded value in your calculator until the last line so an early rounding does not drift the final digit. For a missing dimension, rearrange the formula first, then substitute: from $V = \tfrac{1}{3}\pi r^{2} h$, write $h = \tfrac{3V}{\pi r^{2}}$.</p>
-    <p data-lang="zh"><strong>看清题目要求的形式。</strong>“用 $\pi$ 表示”或“精确值”（<code>exact</code>）意味着写 $288\pi$；此时给小数是不完整的答案。需要小数时，按题目规定的精度作答，并在计算器中保留未取整的值直到最后一行，以免中途取整使末位数字偏移。求缺失尺寸时，先变形公式再代入：由 $V = \tfrac{1}{3}\pi r^{2} h$ 写出 $h = \tfrac{3V}{\pi r^{2}}$。</p>
+    <p data-lang="en"><strong>Read the form the question asks for.</strong> "In terms of $\pi$" or "exact" means $288\pi$; a decimal there is an incomplete answer. When a decimal is wanted, give the accuracy the question states. The IB convention, when no accuracy is stated, is an exact answer or three significant figures.</p>
+    <p data-lang="zh"><strong>看清题目要求的形式。</strong>“用 $\pi$ 表示”或“精确值”（<code>exact</code>）意味着写 $288\pi$；此时给小数是不完整的答案。需要小数时，按题目规定的精度作答。题目未规定精度时，IB 的约定是给精确值或三位有效数字。</p>
+    <p data-lang="en">Keep the unrounded value in your calculator until the last line, so an early rounding does not drift the final digit. For a missing dimension, rearrange the formula first, then substitute: from $V = \tfrac{1}{3}\pi r^{2} h$, write $h = \tfrac{3V}{\pi r^{2}}$.</p>
+    <p data-lang="zh">在计算器中保留未取整的值直到最后一行，以免中途取整使末位数字偏移。求缺失尺寸时，先变形公式再代入：由 $V = \tfrac{1}{3}\pi r^{2} h$ 写出 $h = \tfrac{3V}{\pi r^{2}}$。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
-      <summary><span data-lang="en">A square-based pyramid has base side $6 \text{ cm}$ and height $10 \text{ cm}$. Find its volume.</span><span data-lang="zh">一正四棱锥底边长 $6 \text{ cm}$，高 $10 \text{ cm}$。求其体积。</span></summary>
-      <div class="sg-a"><p data-lang="en">Base area $B = 6^{2} = 36 \text{ cm}^{2}$, so $V = \tfrac{1}{3} B h = \tfrac{1}{3}(36)(10) = 120 \text{ cm}^{3}$.</p><p data-lang="zh">底面积 $B = 6^{2} = 36 \text{ cm}^{2}$，故 $V = \tfrac{1}{3} B h = \tfrac{1}{3}(36)(10) = 120 \text{ cm}^{3}$。</p></div>
+      <summary><span data-lang="en">A square-based pyramid has base side $6 \ \mathrm{cm}$ and height $10 \ \mathrm{cm}$. Find its volume.</span><span data-lang="zh">一正四棱锥底边长 $6 \ \mathrm{cm}$，高 $10 \ \mathrm{cm}$。求其体积。</span></summary>
+      <div class="sg-a"><p data-lang="en">Base area $B = 6^{2} = 36 \ \mathrm{cm}^{2}$, so $V = \tfrac{1}{3} B h = \tfrac{1}{3}(36)(10) = 120 \ \mathrm{cm}^{3}$.</p><p data-lang="zh">底面积 $B = 6^{2} = 36 \ \mathrm{cm}^{2}$，故 $V = \tfrac{1}{3} B h = \tfrac{1}{3}(36)(10) = 120 \ \mathrm{cm}^{3}$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">A sphere has volume $36\pi \text{ cm}^{3}$. Find its radius.</span><span data-lang="zh">一球的体积为 $36\pi \text{ cm}^{3}$。求其半径。</span></summary>
-      <div class="sg-a"><p data-lang="en">$\tfrac{4}{3}\pi r^{3} = 36\pi \Rightarrow r^{3} = 36 \cdot \tfrac{3}{4} = 27 \Rightarrow r = 3 \text{ cm}$. Check: $\tfrac{4}{3}\pi (27) = 36\pi$.</p><p data-lang="zh">$\tfrac{4}{3}\pi r^{3} = 36\pi \Rightarrow r^{3} = 36 \cdot \tfrac{3}{4} = 27 \Rightarrow r = 3 \text{ cm}$。检验：$\tfrac{4}{3}\pi (27) = 36\pi$。</p></div>
+      <summary><span data-lang="en">A sphere has volume $36\pi \ \mathrm{cm}^{3}$. Find its radius.</span><span data-lang="zh">一球的体积为 $36\pi \ \mathrm{cm}^{3}$。求其半径。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\tfrac{4}{3}\pi r^{3} = 36\pi \Rightarrow r^{3} = 36 \cdot \tfrac{3}{4} = 27 \Rightarrow r = 3 \ \mathrm{cm}$. Check: $\tfrac{4}{3}\pi (27) = 36\pi$.</p><p data-lang="zh">$\tfrac{4}{3}\pi r^{3} = 36\pi \Rightarrow r^{3} = 36 \cdot \tfrac{3}{4} = 27 \Rightarrow r = 3 \ \mathrm{cm}$。检验：$\tfrac{4}{3}\pi (27) = 36\pi$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">A cone has volume $100\pi \text{ cm}^{3}$ and base radius $5 \text{ cm}$. Find its height and its slant height.</span><span data-lang="zh">一圆锥体积为 $100\pi \text{ cm}^{3}$，底半径 $5 \text{ cm}$。求其高与斜高。</span></summary>
-      <div class="sg-a"><p data-lang="en">Rearrange: $h = \tfrac{3V}{\pi r^{2}} = \tfrac{3(100\pi)}{25\pi} = 12 \text{ cm}$. The slant height comes from the right triangle of radius, height and slant: $l = \sqrt{5^{2} + 12^{2}} = \sqrt{169} = 13 \text{ cm}$.</p><p data-lang="zh">变形：$h = \tfrac{3V}{\pi r^{2}} = \tfrac{3(100\pi)}{25\pi} = 12 \text{ cm}$。斜高来自由半径、高与斜高构成的直角三角形：$l = \sqrt{5^{2} + 12^{2}} = \sqrt{169} = 13 \text{ cm}$。</p></div>
+      <summary><span data-lang="en">A cone has volume $100\pi \ \mathrm{cm}^{3}$ and base radius $5 \ \mathrm{cm}$. Find its height and its slant height.</span><span data-lang="zh">一圆锥体积为 $100\pi \ \mathrm{cm}^{3}$，底半径 $5 \ \mathrm{cm}$。求其高与斜高。</span></summary>
+      <div class="sg-a"><p data-lang="en">Rearrange: $h = \tfrac{3V}{\pi r^{2}} = \tfrac{3(100\pi)}{25\pi} = 12 \ \mathrm{cm}$. The slant height comes from the right triangle of radius, height and slant: $l = \sqrt{5^{2} + 12^{2}} = \sqrt{169} = 13 \ \mathrm{cm}$.</p><p data-lang="zh">变形：$h = \tfrac{3V}{\pi r^{2}} = \tfrac{3(100\pi)}{25\pi} = 12 \ \mathrm{cm}$。斜高来自由半径、高与斜高构成的直角三角形：$l = \sqrt{5^{2} + 12^{2}} = \sqrt{169} = 13 \ \mathrm{cm}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the formula for the volume of a prism. Then find the volume of a prism whose cross-section is a right triangle with legs $3\ \mathrm{cm}$ and $4\ \mathrm{cm}$ and whose length is $10\ \mathrm{cm}$, and the volume of the cuboid $3\ \mathrm{cm} \times 4\ \mathrm{cm} \times 10\ \mathrm{cm}$ that encloses it.</span><span data-lang="zh">写出（<code>state</code>）棱柱的体积公式。再求一个棱柱的体积，它的截面是两直角边为 $3\ \mathrm{cm}$ 与 $4\ \mathrm{cm}$ 的直角三角形，长 $10\ \mathrm{cm}$；并求包住它的长方体 $3\ \mathrm{cm} \times 4\ \mathrm{cm} \times 10\ \mathrm{cm}$ 的体积。</span></summary>
+      <div class="sg-a"><p data-lang="en">$V = B h$: cross-section area times length. Prism: $B = \tfrac{1}{2}(3)(4) = 6\ \mathrm{cm}^{2}$, so $V = 6 \times 10 = 60\ \mathrm{cm}^{3}$. Cuboid: $V = l w h = 3 \times 4 \times 10 = 120\ \mathrm{cm}^{3}$. The prism is half of the cuboid, cut along a diagonal plane.</p><p data-lang="zh">$V = B h$：截面面积乘以长度。棱柱：$B = \tfrac{1}{2}(3)(4) = 6\ \mathrm{cm}^{2}$，故 $V = 6 \times 10 = 60\ \mathrm{cm}^{3}$。长方体：$V = l w h = 3 \times 4 \times 10 = 120\ \mathrm{cm}^{3}$。棱柱正是沿对角面切开的半个长方体。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why a pyramid has one third of the volume of the prism on the same base with the same height. Use a cube of side $6\ \mathrm{cm}$ cut into three pyramids from one corner.</span><span data-lang="zh">解释（<code>explain</code>）为何棱锥的体积是同底等高棱柱的三分之一。用一个棱长 $6\ \mathrm{cm}$、从一个顶点切成三个棱锥的正方体来说明。</span></summary>
+      <div class="sg-a"><p data-lang="en">The three pyramids share the corner $P$ as apex. Each has a square base of area $36\ \mathrm{cm}^{2}$ and height $6\ \mathrm{cm}$, they are congruent, and together they fill the cube exactly. So each has volume $\tfrac{1}{3}(216) = 72\ \mathrm{cm}^{3}$.</p><p data-lang="zh">三个棱锥都以顶点 $P$ 为锥顶。每个的底面是面积 $36\ \mathrm{cm}^{2}$ 的正方形，高为 $6\ \mathrm{cm}$；三者全等，合起来恰好填满正方体。所以每个的体积是 $\tfrac{1}{3}(216) = 72\ \mathrm{cm}^{3}$。</p><p data-lang="en">The prism on the same base with the same height is the cube itself, $V = 36 \times 6 = 216\ \mathrm{cm}^{3}$. Each pyramid is one third of it, which matches $\tfrac{1}{3} B h = \tfrac{1}{3}(36)(6) = 72$.</p><p data-lang="zh">同底等高的棱柱就是这个正方体本身，$V = 36 \times 6 = 216\ \mathrm{cm}^{3}$。每个棱锥是它的三分之一，与 $\tfrac{1}{3} B h = \tfrac{1}{3}(36)(6) = 72$ 一致。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A cylinder has radius $3\ \mathrm{cm}$ and height $8\ \mathrm{cm}$. Find its volume exactly and to three significant figures.</span><span data-lang="zh">一圆柱半径 $3\ \mathrm{cm}$，高 $8\ \mathrm{cm}$。求其体积的精确值，并保留三位有效数字。</span></summary>
+      <div class="sg-a"><p data-lang="en">$V = \pi r^{2} h = \pi (3)^{2} (8) = 72\pi\ \mathrm{cm}^{3} \approx 226\ \mathrm{cm}^{3}$.</p><p data-lang="zh">$V = \pi r^{2} h = \pi (3)^{2} (8) = 72\pi\ \mathrm{cm}^{3} \approx 226\ \mathrm{cm}^{3}$。</p></div>
     </details>
   </div>
 </section>
@@ -920,8 +976,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <line class="c3 dash" x1="80" y1="40" x2="80" y2="112"/>
       <line class="c2" x1="80" y1="112" x2="134" y2="112"/>
       <path class="ax thin" d="M 80 104 L 88 104 L 88 112"/>
-      <text class="mut c3t" data-lang="en" x="76" y="96" text-anchor="end">h = 4</text>
-      <text class="mut c3t" data-lang="zh" x="76" y="96" text-anchor="end">h = 4</text>
+      <text class="mut c3t" data-lang="en" x="46" y="68" text-anchor="end">h = 4</text>
+      <text class="mut c3t" data-lang="zh" x="46" y="68" text-anchor="end">h = 4</text>
       <text class="lbl c2t" data-lang="en" x="107" y="142" text-anchor="middle">r = 3</text>
       <text class="lbl c2t" data-lang="zh" x="107" y="142" text-anchor="middle">r = 3</text>
       <text class="lbl c1t" data-lang="en" x="112" y="70">l = 5</text>
@@ -948,84 +1004,107 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <figcaption><span data-lang="en">Figure 1. The cone of Worked Example C1.3 ($r = 3$, $h = 4$, $l = 5$) and its net, drawn to the same scale. Read off three facts: the radius, the height and the slant form a right triangle, so $l^{2} = r^{2} + h^{2}$; the curved surface unrolls into a sector of radius $l$ whose arc length equals the base circumference $2\pi r = 6\pi$, so its angle is $6\pi / 5$ rad ($216^{\circ}$); and the sector area is $\tfrac{1}{2} l \cdot 2\pi r = \pi r l = 15\pi$.</span><span data-lang="zh">图 1. 例题 C1.3 中的圆锥（$r = 3$，$h = 4$，$l = 5$）及其展开图，按同一比例绘制。从图中读出三点：半径、高与斜高构成直角三角形，故 $l^{2} = r^{2} + h^{2}$；侧面展开为半径 $l$ 的扇形，其弧长等于底面周长 $2\pi r = 6\pi$，故圆心角为 $6\pi / 5$ rad（$216^{\circ}$）；扇形面积为 $\tfrac{1}{2} l \cdot 2\pi r = \pi r l = 15\pi$。</span></figcaption>
   </figure>
 
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: the curved area of a cone from its net</span><span data-lang="zh">推导：由展开图得出圆锥的侧面积</span></div>
+    <p data-lang="en">Cut the curved surface along a slant line and unroll it flat. Every point of the base rim is a distance $l$ from the apex, so the net is a sector of a circle of radius $l$.</p>
+    <p data-lang="zh">沿一条从顶点到底边的斜线剪开圆锥侧面并展平。底面边缘上每一点到顶点的距离都是 $l$，所以展开图是半径为 $l$ 的扇形。</p>
+    <p data-lang="en">The arc of the sector was the rim of the base, so its length is $2\pi r$. A full circle of radius $l$ has circumference $2\pi l$, so the sector is the fraction $\tfrac{2\pi r}{2\pi l} = \tfrac{r}{l}$ of the full disc.</p>
+    <p data-lang="zh">扇形的弧原来就是底面圆周，所以弧长为 $2\pi r$。半径 $l$ 的整圆周长为 $2\pi l$，所以扇形占整个圆盘的 $\tfrac{2\pi r}{2\pi l} = \tfrac{r}{l}$。</p>
+    <p data-lang="en">Area takes the same fraction of the disc area $\pi l^{2}$, so the curved area is</p>
+    <p data-lang="zh">面积也占圆盘面积 $\pi l^{2}$ 的同一比例，所以侧面积为</p>
+    $$ \frac{r}{l} \cdot \pi l^{2} \;=\; \pi r l. $$
+    <p data-lang="en">The sector-area formula of Topic C1.5 gives the same result: the sector angle is $\theta = \tfrac{2\pi r}{l}$, so $\tfrac{1}{2} l^{2} \theta = \tfrac{1}{2} l^{2} \cdot \tfrac{2\pi r}{l} = \pi r l$.</p>
+    <p data-lang="zh">用 Topic C1.5 的扇形面积公式也得到同样结果：扇形圆心角 $\theta = \tfrac{2\pi r}{l}$，故 $\tfrac{1}{2} l^{2} \theta = \tfrac{1}{2} l^{2} \cdot \tfrac{2\pi r}{l} = \pi r l$。</p>
+  </div>
+
   <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.3: cone with $r = 3$, $h = 4$</span><span data-lang="zh">C1.3 例题：$r = 3$、$h = 4$ 的圆锥</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">A closed right circular cone has base radius $3 \text{ cm}$ and vertical height $4 \text{ cm}$. Find the total surface area, leaving the answer in terms of $\pi$.</span><span data-lang="zh">一封闭正圆锥底半径 $3 \text{ cm}$，铅直高 $4 \text{ cm}$。求总表面积（以 $\pi$ 表示）。</span></p>
+    <p><span data-lang="en">A closed right circular cone has base radius $3 \ \mathrm{cm}$ and vertical height $4 \ \mathrm{cm}$. Find the total surface area, leaving the answer in terms of $\pi$.</span><span data-lang="zh">一封闭正圆锥底半径 $3 \ \mathrm{cm}$，铅直高 $4 \ \mathrm{cm}$。求总表面积（以 $\pi$ 表示）。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Step 1. Find the slant height.</strong> The slant, radius, and height form a right triangle:</p>
     <p data-lang="zh"><strong>第 1 步：求斜高。</strong>斜高、半径、铅直高构成直角三角形：</p>
-    $$ l \;=\; \sqrt{r^{2} + h^{2}} \;=\; \sqrt{3^{2} + 4^{2}} \;=\; \sqrt{9 + 16} \;=\; \sqrt{25} \;=\; 5 \text{ cm}. $$
-    <p data-lang="en"><strong>Step 2. Curved surface.</strong> $S_{\text{curved}} = \pi r l = \pi (3)(5) = 15 \pi$.</p>
-    <p data-lang="zh"><strong>第 2 步：侧面（曲面）。</strong>$S_{\text{curved}} = \pi r l = \pi (3)(5) = 15 \pi$。</p>
-    <p data-lang="en"><strong>Step 3. Base.</strong> $S_{\text{base}} = \pi r^{2} = \pi (3)^{2} = 9 \pi$.</p>
-    <p data-lang="zh"><strong>第 3 步：底面。</strong>$S_{\text{base}} = \pi r^{2} = \pi (3)^{2} = 9 \pi$。</p>
+    $$ l \;=\; \sqrt{r^{2} + h^{2}} \;=\; \sqrt{3^{2} + 4^{2}} \;=\; \sqrt{9 + 16} \;=\; \sqrt{25} \;=\; 5 \ \mathrm{cm}. $$
+    <p data-lang="en"><strong>Step 2. Curved surface.</strong> Call it $S_{1}$: $S_{1} = \pi r l = \pi (3)(5) = 15 \pi$.</p>
+    <p data-lang="zh"><strong>第 2 步：侧面（曲面）。</strong>记为 $S_{1}$：$S_{1} = \pi r l = \pi (3)(5) = 15 \pi$。</p>
+    <p data-lang="en"><strong>Step 3. Base.</strong> Call it $S_{2}$: $S_{2} = \pi r^{2} = \pi (3)^{2} = 9 \pi$.</p>
+    <p data-lang="zh"><strong>第 3 步：底面。</strong>记为 $S_{2}$：$S_{2} = \pi r^{2} = \pi (3)^{2} = 9 \pi$。</p>
     <p data-lang="en"><strong>Step 4. Total.</strong></p>
     <p data-lang="zh"><strong>第 4 步：求和。</strong></p>
-    $$ S \;=\; 15 \pi + 9 \pi \;=\; 24 \pi \text{ cm}^{2}. $$
-    <p data-lang="en"><strong>Result.</strong> The total surface area is $24 \pi \text{ cm}^{2}$, approximately $75.4 \text{ cm}^{2}$.</p>
-    <p data-lang="zh"><strong>结果。</strong>总表面积为 $24 \pi \text{ cm}^{2}$，约为 $75.4 \text{ cm}^{2}$。</p>
+    $$ S \;=\; S_{1} + S_{2} \;=\; 15 \pi + 9 \pi \;=\; 24 \pi \ \mathrm{cm}^{2}. $$
+    <p data-lang="en"><strong>Result.</strong> The total surface area is $24 \pi \ \mathrm{cm}^{2}$, approximately $75.4 \ \mathrm{cm}^{2}$.</p>
+    <p data-lang="zh"><strong>结果。</strong>总表面积为 $24 \pi \ \mathrm{cm}^{2}$，约为 $75.4 \ \mathrm{cm}^{2}$。</p>
   </div>
   </details>
 
   <div class="concept-box red">
     <strong><span data-lang="en">Pitfall: slant height vs vertical height</span><span data-lang="zh">陷阱：斜高与铅直高</span></strong>
-    <span data-lang="en">The cone surface-area formula uses the slant $l$, not the vertical height $h$. If the problem states the vertical height, compute $l = \sqrt{r^{2} + h^{2}}$ before substituting. The reverse slip (slant given, vertical height needed for the volume formula $V = \tfrac{1}{3} \pi r^{2} h$) is equally common: there, $h = \sqrt{l^{2} - r^{2}}$.</span><span data-lang="zh">圆锥表面积用斜高 $l$，不是铅直高 $h$。若题目给铅直高，先算 $l = \sqrt{r^{2} + h^{2}}$。反向失误（给斜高、求体积 $V = \tfrac{1}{3} \pi r^{2} h$ 需要铅直高）同样常见：此时 $h = \sqrt{l^{2} - r^{2}}$。</span>
+    <span data-lang="en">The cone surface-area formula uses the slant $l$, not the vertical height $h$. If the problem states the vertical height, compute $l = \sqrt{r^{2} + h^{2}}$ before substituting. The reverse slip (slant given, vertical height needed for the volume formula $V = \tfrac{1}{3} \pi r^{2} h$) needs the other rearrangement: there, $h = \sqrt{l^{2} - r^{2}}$.</span><span data-lang="zh">圆锥表面积用斜高 $l$，不是铅直高 $h$。若题目给铅直高，先算 $l = \sqrt{r^{2} + h^{2}}$。反向的情形（给斜高、求体积 $V = \tfrac{1}{3} \pi r^{2} h$ 需要铅直高）要用另一种变形：此时 $h = \sqrt{l^{2} - r^{2}}$。</span>
   </div>
 
   <div class="quiz" data-answer="0">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A sphere has surface area $144 \pi \text{ cm}^{2}$. Its radius is:</span><span data-lang="zh">一球表面积为 $144 \pi \text{ cm}^{2}$，半径为：</span></div><div class="quiz-number">C1.3 · Q1</div></div>
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A sphere has surface area $144 \pi \ \mathrm{cm}^{2}$. Its radius is:</span><span data-lang="zh">一球表面积为 $144 \pi \ \mathrm{cm}^{2}$，半径为：</span></div><div class="quiz-number">C1.3 · Q1</div></div>
     <div class="quiz-options">
-      <div class="quiz-opt" data-idx="0">$6 \text{ cm}$</div>
-      <div class="quiz-opt" data-idx="1">$12 \text{ cm}$</div>
-      <div class="quiz-opt" data-idx="2">$36 \text{ cm}$</div>
-      <div class="quiz-opt" data-idx="3">$3 \text{ cm}$</div>
+      <div class="quiz-opt" data-idx="0">$6 \ \mathrm{cm}$</div>
+      <div class="quiz-opt" data-idx="1">$12 \ \mathrm{cm}$</div>
+      <div class="quiz-opt" data-idx="2">$36 \ \mathrm{cm}$</div>
+      <div class="quiz-opt" data-idx="3">$3 \ \mathrm{cm}$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">$4 \pi r^{2} = 144 \pi \Rightarrow r^{2} = 36 \Rightarrow r = 6 \text{ cm}$.</span><span data-lang="zh">$4 \pi r^{2} = 144 \pi \Rightarrow r^{2} = 36 \Rightarrow r = 6 \text{ cm}$。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">Set $4 \pi r^{2} = 144 \pi$. Divide both sides by $4 \pi$ to get $r^{2} = 36$, so $r = 6 \text{ cm}$.</span><span data-lang="zh">列 $4 \pi r^{2} = 144 \pi$。两边除以 $4 \pi$ 得 $r^{2} = 36$，故 $r = 6 \text{ cm}$。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">$4 \pi r^{2} = 144 \pi \Rightarrow r^{2} = 36 \Rightarrow r = 6 \ \mathrm{cm}$.</span><span data-lang="zh">$4 \pi r^{2} = 144 \pi \Rightarrow r^{2} = 36 \Rightarrow r = 6 \ \mathrm{cm}$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Set $4 \pi r^{2} = 144 \pi$. Divide both sides by $4 \pi$ to get $r^{2} = 36$, so $r = 6 \ \mathrm{cm}$.</span><span data-lang="zh">列 $4 \pi r^{2} = 144 \pi$。两边除以 $4 \pi$ 得 $r^{2} = 36$，故 $r = 6 \ \mathrm{cm}$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.3b: surface area of a composite solid</span><span data-lang="zh">C1.3b 例题：组合体的表面积</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">A solid is a cylinder of radius $4 \text{ cm}$ and height $10 \text{ cm}$, topped with a hemisphere of the same radius (as in C1.2b). Find the <em>exposed</em> surface area.</span><span data-lang="zh">某立体由半径 $4 \text{ cm}$、高 $10 \text{ cm}$ 的圆柱，加上同半径的半球顶部组成（同 C1.2b）。求其<em>外露</em>表面积。</span></p>
+    <p><span data-lang="en">A solid is a cylinder of radius $4 \ \mathrm{cm}$ and height $10 \ \mathrm{cm}$, topped with a hemisphere of the same radius (as in C1.2b). Find the <em>exposed</em> surface area.</span><span data-lang="zh">某立体由半径 $4 \ \mathrm{cm}$、高 $10 \ \mathrm{cm}$ 的圆柱，加上同半径的半球顶部组成（同 C1.2b）。求其<em>外露</em>表面积。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Step 1: Identify which faces are actually exposed.</strong> The top circular face of the cylinder is <em>covered</em> by the hemisphere, so it contributes nothing. The flat circular face of the hemisphere is glued to the cylinder, so it isn't exposed either. Only three surfaces count: the cylinder's curved side, the cylinder's base, and the hemisphere's curved surface.</p>
     <p data-lang="zh"><strong>第 1 步：确定哪些面真正外露。</strong>圆柱的顶面被半球<em>覆盖</em>，不贡献面积；半球的平面一侧粘在圆柱上，同样不外露。只有三个面需要计算：圆柱侧面、圆柱底面、半球曲面。</p>
-    <p data-lang="en"><strong>Step 2: Cylinder's curved surface and base only (no top).</strong></p>
-    <p data-lang="zh"><strong>第 2 步：只算圆柱侧面与底面（无顶面）。</strong></p>
-    $$ S_{\text{cyl}} = 2\pi r h + \pi r^2 = 2\pi(4)(10) + \pi(4)^2 = 80\pi + 16\pi = 96\pi $$
-    <p data-lang="en"><strong>Step 3: Hemisphere's curved surface is half a sphere's surface (not half of $4\pi r^2$ plus the flat circle, since that circle is hidden).</strong></p>
-    <p data-lang="zh"><strong>第 3 步：半球的曲面是球面积的一半（不是 $4\pi r^2$ 的一半再加平面圆，因为那个圆被遮住了）。</strong></p>
-    $$ S_{\text{hemi, curved}} = \tfrac{1}{2}(4\pi r^2) = 2\pi(4)^2 = 32\pi $$
+    <p data-lang="en"><strong>Step 2: Cylinder's curved surface and base only (no top).</strong> Call this part $S_{1}$.</p>
+    <p data-lang="zh"><strong>第 2 步：只算圆柱侧面与底面（无顶面）。</strong>记这部分为 $S_{1}$。</p>
+    $$ S_{1} = 2\pi r h + \pi r^2 = 2\pi(4)(10) + \pi(4)^2 = 80\pi + 16\pi = 96\pi $$
+    <p data-lang="en"><strong>Step 3: Hemisphere's curved surface is half a sphere's surface (not half of $4\pi r^2$ plus the flat circle, since that circle is hidden).</strong> Call it $S_{2}$.</p>
+    <p data-lang="zh"><strong>第 3 步：半球的曲面是球面积的一半（不是 $4\pi r^2$ 的一半再加平面圆，因为那个圆被遮住了）。</strong>记为 $S_{2}$。</p>
+    $$ S_{2} = \tfrac{1}{2}(4\pi r^2) = 2\pi(4)^2 = 32\pi $$
     <p data-lang="en"><strong>Step 4: Add the three exposed pieces.</strong></p>
     <p data-lang="zh"><strong>第 4 步：三部分外露面积相加。</strong></p>
-    $$ S_{\text{total}} = 96\pi + 32\pi = 128\pi \text{ cm}^2 $$
-    <p data-lang="en">A frequent error in composite-solid surface area questions is including a face that's actually hidden inside the join, or forgetting the flat circle really is covered. Always sketch the solid and physically cross out every hidden face before adding.</p>
-    <p data-lang="zh">组合体表面积题的一个常见错误是：把实际藏在拼接处内部的面也算了进去，或忘记那个平面圆确实被遮住了。求和之前，务必先画出立体草图，把每个被遮住的面都实际划掉。</p>
+    $$ S = S_{1} + S_{2} = 96\pi + 32\pi = 128\pi \ \mathrm{cm}^2 $$
+    <p data-lang="en">Two errors to avoid in a composite-solid surface area: counting a face that is hidden inside the join, and forgetting that the flat circle is covered. Sketch the solid and cross out every hidden face before adding.</p>
+    <p data-lang="zh">组合体表面积要避免两个错误：把藏在拼接处内部的面也算进去，以及忘记那个平面圆已被遮住。求和之前，先画出立体草图，把每个被遮住的面都划掉。</p>
   </div>
   </details>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en"><strong>List the faces before you add anything.</strong> The words "open", "closed", "hollow", "curved surface" and "total surface" change the answer: an open cylinder (no lid) is $\pi r^{2} + 2\pi r h$, an open tube is $2\pi r h$, a closed cylinder is $2\pi r^{2} + 2\pi r h$. Write one line per face with its formula, then the sum. If the cone's vertical height is given, find $l$ first and write it on its own line.</p>
-    <p data-lang="zh"><strong>先列出各个面，再相加。</strong>“开口”（<code>open</code>）、“封闭”（<code>closed</code>）、“空心”（<code>hollow</code>）、“曲面”（<code>curved surface</code>）、“总表面积”（<code>total surface</code>）这些词会改变答案：开口圆柱（无盖）为 $\pi r^{2} + 2\pi r h$，两端都开的圆管为 $2\pi r h$，封闭圆柱为 $2\pi r^{2} + 2\pi r h$。每个面单写一行并写出公式，再求和。若给的是圆锥的铅直高，先求 $l$ 并单独写一行。</p>
+    <p data-lang="en"><strong>List the faces before you add anything.</strong> The words "open", "closed", "hollow", "curved surface" and "total surface" change the answer: an open cylinder (no lid) is $\pi r^{2} + 2\pi r h$, an open tube is $2\pi r h$, a closed cylinder is $2\pi r^{2} + 2\pi r h$.</p>
+    <p data-lang="zh"><strong>先列出各个面，再相加。</strong>“开口”（<code>open</code>）、“封闭”（<code>closed</code>）、“空心”（<code>hollow</code>）、“曲面”（<code>curved surface</code>）、“总表面积”（<code>total surface</code>）这些词会改变答案：开口圆柱（无盖）为 $\pi r^{2} + 2\pi r h$，两端都开的圆管为 $2\pi r h$，封闭圆柱为 $2\pi r^{2} + 2\pi r h$。</p>
+    <p data-lang="en">Write one line per face with its formula, then the sum. If the cone's vertical height is given, find $l$ first and write it on its own line.</p>
+    <p data-lang="zh">每个面单写一行并写出公式，再求和。若给的是圆锥的铅直高，先求 $l$ 并单独写一行。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
-      <summary><span data-lang="en">Find the total surface area of a closed cylinder with radius $5 \text{ cm}$ and height $12 \text{ cm}$, in terms of $\pi$.</span><span data-lang="zh">求半径 $5 \text{ cm}$、高 $12 \text{ cm}$ 的封闭圆柱的总表面积（用 $\pi$ 表示）。</span></summary>
-      <div class="sg-a"><p data-lang="en">Two ends: $2\pi r^{2} = 2\pi(25) = 50\pi$. Curved side: $2\pi r h = 2\pi(5)(12) = 120\pi$. Total $S = 170\pi \text{ cm}^{2}$.</p><p data-lang="zh">两端：$2\pi r^{2} = 2\pi(25) = 50\pi$。侧面：$2\pi r h = 2\pi(5)(12) = 120\pi$。总计 $S = 170\pi \text{ cm}^{2}$。</p></div>
+      <summary><span data-lang="en">Find the total surface area of a closed cylinder with radius $5 \ \mathrm{cm}$ and height $12 \ \mathrm{cm}$, in terms of $\pi$.</span><span data-lang="zh">求半径 $5 \ \mathrm{cm}$、高 $12 \ \mathrm{cm}$ 的封闭圆柱的总表面积（用 $\pi$ 表示）。</span></summary>
+      <div class="sg-a"><p data-lang="en">Two ends: $2\pi r^{2} = 2\pi(25) = 50\pi$. Curved side: $2\pi r h = 2\pi(5)(12) = 120\pi$. Total $S = 170\pi \ \mathrm{cm}^{2}$.</p><p data-lang="zh">两端：$2\pi r^{2} = 2\pi(25) = 50\pi$。侧面：$2\pi r h = 2\pi(5)(12) = 120\pi$。总计 $S = 170\pi \ \mathrm{cm}^{2}$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">A closed cone has base radius $6 \text{ cm}$ and slant height $10 \text{ cm}$. Find its curved surface area, its total surface area and its vertical height.</span><span data-lang="zh">一封闭圆锥底半径 $6 \text{ cm}$，斜高 $10 \text{ cm}$。求其曲面面积、总表面积和铅直高。</span></summary>
-      <div class="sg-a"><p data-lang="en">Curved: $\pi r l = \pi(6)(10) = 60\pi \text{ cm}^{2}$. Total: $60\pi + \pi(6)^{2} = 96\pi \text{ cm}^{2}$. Height: $h = \sqrt{l^{2} - r^{2}} = \sqrt{100 - 36} = 8 \text{ cm}$.</p><p data-lang="zh">曲面：$\pi r l = \pi(6)(10) = 60\pi \text{ cm}^{2}$。总计：$60\pi + \pi(6)^{2} = 96\pi \text{ cm}^{2}$。铅直高：$h = \sqrt{l^{2} - r^{2}} = \sqrt{100 - 36} = 8 \text{ cm}$。</p></div>
+      <summary><span data-lang="en">A closed cone has base radius $6 \ \mathrm{cm}$ and slant height $10 \ \mathrm{cm}$. Find its curved surface area, its total surface area and its vertical height.</span><span data-lang="zh">一封闭圆锥底半径 $6 \ \mathrm{cm}$，斜高 $10 \ \mathrm{cm}$。求其曲面面积、总表面积和铅直高。</span></summary>
+      <div class="sg-a"><p data-lang="en">Curved: $\pi r l = \pi(6)(10) = 60\pi \ \mathrm{cm}^{2}$. Total: $60\pi + \pi(6)^{2} = 96\pi \ \mathrm{cm}^{2}$. Height: $h = \sqrt{l^{2} - r^{2}} = \sqrt{100 - 36} = 8 \ \mathrm{cm}$.</p><p data-lang="zh">曲面：$\pi r l = \pi(6)(10) = 60\pi \ \mathrm{cm}^{2}$。总计：$60\pi + \pi(6)^{2} = 96\pi \ \mathrm{cm}^{2}$。铅直高：$h = \sqrt{l^{2} - r^{2}} = \sqrt{100 - 36} = 8 \ \mathrm{cm}$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">A hemispherical bowl (open, no lid) has radius $9 \text{ cm}$. Find the area of its outside surface, to three significant figures.</span><span data-lang="zh">一个半球形碗（开口，无盖）半径 $9 \text{ cm}$。求其外表面面积，保留三位有效数字。</span></summary>
-      <div class="sg-a"><p data-lang="en">Only the curved half-sphere counts; the rim is open, so there is no flat circle. $S = \tfrac{1}{2}(4\pi r^{2}) = 2\pi(81) = 162\pi \approx 509 \text{ cm}^{2}$.</p><p data-lang="zh">只计半球曲面；碗口是开的，没有平面圆。$S = \tfrac{1}{2}(4\pi r^{2}) = 2\pi(81) = 162\pi \approx 509 \text{ cm}^{2}$。</p></div>
+      <summary><span data-lang="en">A hemispherical bowl (open, no lid) has radius $9 \ \mathrm{cm}$. Find the area of its outside surface, to three significant figures.</span><span data-lang="zh">一个半球形碗（开口，无盖）半径 $9 \ \mathrm{cm}$。求其外表面面积，保留三位有效数字。</span></summary>
+      <div class="sg-a"><p data-lang="en">Only the curved half-sphere counts; the rim is open, so there is no flat circle. $S = \tfrac{1}{2}(4\pi r^{2}) = 2\pi(81) = 162\pi \approx 509 \ \mathrm{cm}^{2}$.</p><p data-lang="zh">只计半球曲面；碗口是开的，没有平面圆。$S = \tfrac{1}{2}(4\pi r^{2}) = 2\pi(81) = 162\pi \approx 509 \ \mathrm{cm}^{2}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain, using the net of a cone, why its curved surface area is $\pi r l$. Then find the angle of the net's sector and the curved area when $r = 4\ \mathrm{cm}$ and $l = 10\ \mathrm{cm}$.</span><span data-lang="zh">借助圆锥的展开图，解释（<code>explain</code>）为何其侧面积为 $\pi r l$。再求 $r = 4\ \mathrm{cm}$、$l = 10\ \mathrm{cm}$ 时展开扇形的圆心角与侧面积。</span></summary>
+      <div class="sg-a"><p data-lang="en">Unrolled, the curved surface is a sector of radius $l$ whose arc is the base circumference $2\pi r$. It is the fraction $\tfrac{r}{l}$ of a disc of area $\pi l^{2}$, so its area is $\pi r l$.</p><p data-lang="zh">展开后，侧面是半径 $l$ 的扇形，弧长等于底面周长 $2\pi r$。它占面积为 $\pi l^{2}$ 的圆盘的 $\tfrac{r}{l}$，所以面积为 $\pi r l$。</p><p data-lang="en">Here the angle is $\theta = \tfrac{2\pi r}{l} = \tfrac{8\pi}{10} = \tfrac{4\pi}{5}$ rad, which is $144^{\circ}$. The curved area is $\pi(4)(10) = 40\pi \approx 126\ \mathrm{cm}^{2}$.</p><p data-lang="zh">此时圆心角 $\theta = \tfrac{2\pi r}{l} = \tfrac{8\pi}{10} = \tfrac{4\pi}{5}$ rad，即 $144^{\circ}$。侧面积为 $\pi(4)(10) = 40\pi \approx 126\ \mathrm{cm}^{2}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A cylinder has radius $2\ \mathrm{cm}$ and height $5\ \mathrm{cm}$. Distinguish its curved surface area, the area of the open cylinder (base but no lid) and the total surface area of the closed cylinder, giving each in terms of $\pi$.</span><span data-lang="zh">一圆柱半径 $2\ \mathrm{cm}$，高 $5\ \mathrm{cm}$。区分（<code>distinguish</code>）它的曲面面积、开口圆柱（有底无盖）的面积与封闭圆柱的总表面积，均用 $\pi$ 表示。</span></summary>
+      <div class="sg-a"><p data-lang="en">Curved surface only (an open tube): $2\pi r h = 2\pi(2)(5) = 20\pi\ \mathrm{cm}^{2}$. Open cylinder with a base but no lid: $20\pi + \pi(2)^{2} = 24\pi\ \mathrm{cm}^{2}$. Closed cylinder, total surface: $20\pi + 2\pi(2)^{2} = 28\pi\ \mathrm{cm}^{2}$. The words curved, open and closed decide how many circular ends you add: none, one or two.</p><p data-lang="zh">只算曲面（两端开的圆管）：$2\pi r h = 2\pi(2)(5) = 20\pi\ \mathrm{cm}^{2}$。有底无盖的开口圆柱：$20\pi + \pi(2)^{2} = 24\pi\ \mathrm{cm}^{2}$。封闭圆柱的总表面积：$20\pi + 2\pi(2)^{2} = 28\pi\ \mathrm{cm}^{2}$。“曲面”“开口”“封闭”这些词决定要加几个圆形底面：零个、一个或两个。</p></div>
     </details>
   </div>
 </section>
@@ -1056,31 +1135,31 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="cram-cheat" data-lang="en">
-    <strong>Angle between two lines in space.</strong> When the lines meet (or can be translated to meet), the angle is the angle between them in the plane they span. Drop a perpendicular and use right-angled trigonometry, or use the dot-product formula from Unit C3 (HL).
+    <strong>Angle between two lines in space.</strong> When the lines meet (or can be translated to meet), the angle is the angle between them in the plane they span. Drop a perpendicular and use right-angled trigonometry; when the triangle has no right angle, use the cosine rule (Unit C2).
     <br><br>
     <strong>Angle between a line and a plane.</strong> Project the line onto the plane (drop a perpendicular from a point on the line to the plane and join the foot to the original point). The angle the line makes with the plane is the angle between the line and its projection. Equivalently, it is the complement of the angle the line makes with the normal to the plane.
     <br><br>
-    <strong>Recipe for cuboid / pyramid problems.</strong> (1) Draw the figure and label the corners. (2) Identify the right triangle that contains the angle you want. (3) Compute the two legs of that triangle from the cuboid edge lengths, often via the 2D Pythagorean theorem on the floor. (4) Apply $\tan \theta = \dfrac{\text{opp}}{\text{adj}}$ (opposite over adjacent).
+    <strong>Recipe for cuboid / pyramid problems.</strong> (1) Draw the figure and label the corners. (2) Identify the right triangle that contains the angle you want. (3) Compute the two legs of that triangle from the cuboid edge lengths, for example via the 2D Pythagorean theorem on the floor. (4) Apply $\tan \theta$ = opposite ÷ adjacent.
   </div>
   <div class="cram-cheat" data-lang="zh">
-    <strong>空间两直线的夹角。</strong>当两直线相交（或可平移至相交）时，夹角即它们所张平面内的角。作垂线后用直角三角形三角比，或用 C3（HL）的点积公式。
+    <strong>空间两直线的夹角。</strong>当两直线相交（或可平移至相交）时，夹角即它们所张平面内的角。作垂线后用直角三角形三角比；三角形没有直角时，用余弦定理（<code>cosine rule</code>，C2 单元）。
     <br><br>
     <strong>直线与平面的夹角。</strong>把直线投影到平面（从直线上一点向平面作垂线，再连垂足与原点）。直线与平面的夹角即直线与其投影之间的角；等价地，是直线与平面法线夹角的余角。
     <br><br>
-    <strong>长方体/棱锥题套路。</strong>(1) 画图并标顶点。(2) 找含所求角的直角三角形。(3) 由长方体的棱长算出该三角形的两直角边，通常先用二维勾股算底面对角线。(4) 用 $\tan \theta = \dfrac{\text{opp}}{\text{adj}}$（对边比邻边）。
+    <strong>长方体/棱锥题套路。</strong>(1) 画图并标顶点。(2) 找含所求角的直角三角形。(3) 由长方体的棱长算出该三角形的两直角边，例如先用二维勾股算底面对角线。(4) 用 $\tan \theta$ = 对边 ÷ 邻边（<code>opposite</code> ÷ <code>adjacent</code>）。
   </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.4: space diagonal of a cuboid</span><span data-lang="zh">C1.4 例题：长方体空间对角线</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">A cuboid has dimensions $4 \text{ cm} \times 3 \text{ cm} \times 2 \text{ cm}$ (length, width, height). Find the acute angle that the space diagonal makes with the base.</span><span data-lang="zh">一长方体尺寸为 $4 \text{ cm} \times 3 \text{ cm} \times 2 \text{ cm}$（长、宽、高）。求空间对角线与底面所成的锐角。</span></p>
+    <p><span data-lang="en">A cuboid has dimensions $4 \ \mathrm{cm} \times 3 \ \mathrm{cm} \times 2 \ \mathrm{cm}$ (length, width, height). Find the acute angle that the space diagonal makes with the base.</span><span data-lang="zh">一长方体尺寸为 $4 \ \mathrm{cm} \times 3 \ \mathrm{cm} \times 2 \ \mathrm{cm}$（长、宽、高）。求空间对角线与底面所成的锐角。</span></p>
   </div>
   <div class="worked-solution">
-    <p data-lang="en"><strong>Step 1. Diagonal of the base.</strong> The base is a $4 \times 3$ rectangle. By the 2D Pythagorean theorem,</p>
-    <p data-lang="zh"><strong>第 1 步：底面对角线。</strong>底面为 $4 \times 3$ 矩形。由二维勾股，</p>
-    $$ d_{\text{base}} \;=\; \sqrt{4^{2} + 3^{2}} \;=\; \sqrt{16 + 9} \;=\; \sqrt{25} \;=\; 5 \text{ cm}. $$
-    <p data-lang="en"><strong>Step 2. Space diagonal.</strong> Adding the vertical edge of length $2$,</p>
-    <p data-lang="zh"><strong>第 2 步：空间对角线。</strong>加上长度 $2$ 的铅直棱，</p>
-    $$ d_{\text{space}} \;=\; \sqrt{d_{\text{base}}^{2} + 2^{2}} \;=\; \sqrt{25 + 4} \;=\; \sqrt{29} \text{ cm}. $$
+    <p data-lang="en"><strong>Step 1. Diagonal of the base.</strong> The base is a $4 \times 3$ rectangle. Call its diagonal $f$. By the 2D Pythagorean theorem,</p>
+    <p data-lang="zh"><strong>第 1 步：底面对角线。</strong>底面为 $4 \times 3$ 矩形。记其对角线为 $f$。由二维勾股，</p>
+    $$ f \;=\; \sqrt{4^{2} + 3^{2}} \;=\; \sqrt{16 + 9} \;=\; \sqrt{25} \;=\; 5 \ \mathrm{cm}. $$
+    <p data-lang="en"><strong>Step 2. Space diagonal.</strong> Call it $d$. Adding the vertical edge of length $2$,</p>
+    <p data-lang="zh"><strong>第 2 步：空间对角线。</strong>记为 $d$。加上长度 $2$ 的铅直棱，</p>
+    $$ d \;=\; \sqrt{f^{2} + 2^{2}} \;=\; \sqrt{25 + 4} \;=\; \sqrt{29} \ \mathrm{cm}. $$
     <p data-lang="en"><strong>Step 3. Identify the right triangle containing the angle.</strong> The space diagonal, the base diagonal (its projection on the base), and the vertical edge form a right triangle. Let $\theta$ be the angle between the space diagonal and the base. The opposite side is the vertical edge (length $2$); the adjacent side is the base diagonal (length $5$).</p>
     <p data-lang="zh"><strong>第 3 步：找含所求角的直角三角形。</strong>空间对角线、底面对角线（其在底面的投影）、铅直棱构成直角三角形。设 $\theta$ 为空间对角线与底面的夹角，对边为铅直棱（长 $2$），邻边为底面对角线（长 $5$）。</p>
     <p data-lang="en"><strong>Step 4. Compute the angle.</strong></p>
@@ -1091,21 +1170,21 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: angle between a line and a plane, formal definition</span><span data-lang="zh">深入：直线与平面夹角的形式化定义</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Let $\ell$ be a line not contained in a plane $\Pi$ and not perpendicular to $\Pi$. The orthogonal projection of $\ell$ on $\Pi$ is the unique line $\ell'$ in $\Pi$ obtained by dropping a perpendicular from each point of $\ell$ to $\Pi$ and joining the feet. The angle between $\ell$ and $\Pi$ is defined as the angle between $\ell$ and $\ell'$. It satisfies $0^{\circ} \le \theta \le 90^{\circ}$.</p>
-      <p data-lang="zh">设 $\ell$ 是不在平面 $\Pi$ 内且不与 $\Pi$ 垂直的直线。$\ell$ 在 $\Pi$ 上的正交投影是从 $\ell$ 上每点向 $\Pi$ 作垂线、连接垂足而得的唯一直线 $\ell'$（在 $\Pi$ 内）。$\ell$ 与 $\Pi$ 的夹角定义为 $\ell$ 与 $\ell'$ 的夹角，满足 $0^{\circ} \le \theta \le 90^{\circ}$。</p>
-      <div data-course="hl">
-        <p data-lang="en">If $\mathbf{n}$ is a normal vector to $\Pi$ and $\mathbf{d}$ is a direction vector of $\ell$, then the angle $\varphi$ between $\mathbf{d}$ and $\mathbf{n}$ satisfies
-        $$ \cos \varphi \;=\; \frac{|\mathbf{d} \cdot \mathbf{n}|}{\|\mathbf{d}\| \, \|\mathbf{n}\|}, \qquad \theta \;=\; 90^{\circ} - \varphi. $$
-        The absolute value ensures $\varphi \in [0^{\circ}, 90^{\circ}]$, so $\theta$ is non-negative. The vector form belongs to Unit C3 (HL); for SL applications, the right-triangle method shown in C1.4 suffices.</p>
-        <p data-lang="zh">若 $\mathbf{n}$ 是 $\Pi$ 的法向量、$\mathbf{d}$ 是 $\ell$ 的方向向量，则 $\mathbf{d}$ 与 $\mathbf{n}$ 的夹角 $\varphi$ 满足
-        $$ \cos \varphi \;=\; \frac{|\mathbf{d} \cdot \mathbf{n}|}{\|\mathbf{d}\| \, \|\mathbf{n}\|}, \qquad \theta \;=\; 90^{\circ} - \varphi. $$
-        绝对值保证 $\varphi \in [0^{\circ}, 90^{\circ}]$，故 $\theta$ 非负。向量形式属于 C3（HL）；SL 题用 C1.4 的直角三角形法即可。</p>
-      </div>
-    </div>
-  </details>
+  <h3><span data-lang="en">Why the angle is measured to the projection</span><span data-lang="zh">夹角为何量到投影</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: the projection gives the smallest angle</span><span data-lang="zh">证明：投影给出最小的角</span></div>
+    <p data-lang="en">Let $\ell$ be a line not contained in a plane $\Pi$ and not perpendicular to $\Pi$. The orthogonal projection of $\ell$ on $\Pi$ is the unique line $\ell'$ in $\Pi$ obtained by dropping a perpendicular from each point of $\ell$ to $\Pi$ and joining the feet.</p>
+    <p data-lang="zh">设 $\ell$ 是不在平面 $\Pi$ 内且不与 $\Pi$ 垂直的直线。$\ell$ 在 $\Pi$ 上的正交投影是从 $\ell$ 上每点向 $\Pi$ 作垂线、连接垂足而得的唯一直线 $\ell'$（在 $\Pi$ 内）。</p>
+    <p data-lang="en">The angle between $\ell$ and $\Pi$ is defined as the angle between $\ell$ and $\ell'$. It satisfies $0^{\circ} \le \theta \le 90^{\circ}$. The argument below shows why this is the natural choice.</p>
+    <p data-lang="zh">$\ell$ 与 $\Pi$ 的夹角定义为 $\ell$ 与 $\ell'$ 的夹角，满足 $0^{\circ} \le \theta \le 90^{\circ}$。下面的论证说明为何这样定义最自然。</p>
+    <p data-lang="en">Let $\ell$ meet $\Pi$ at $A$. Take a point $P$ on $\ell$ off the plane, and let $F$ be the foot of the perpendicular from $P$ to $\Pi$. Then $\ell'$ is the line $AF$, and $\sin \theta = \tfrac{PF}{AP}$ in the right triangle $PFA$.</p>
+    <p data-lang="zh">设 $\ell$ 与 $\Pi$ 交于 $A$。在 $\ell$ 上取平面外一点 $P$，设 $F$ 为从 $P$ 到 $\Pi$ 的垂线的垂足。则 $\ell'$ 就是直线 $AF$，在直角三角形 $PFA$ 中 $\sin \theta = \tfrac{PF}{AP}$。</p>
+    <p data-lang="en">Now take any line $m$ in $\Pi$ through $A$, making an acute or right angle $\varphi$ with $\ell$. The distance from $P$ to $m$ is $AP \sin \varphi$. No point of the plane is closer to $P$ than $F$, so this distance is at least $PF$:</p>
+    <p data-lang="zh">再在 $\Pi$ 内任取过 $A$ 的直线 $m$，它与 $\ell$ 成锐角或直角 $\varphi$。$P$ 到 $m$ 的距离为 $AP \sin \varphi$。平面内没有哪一点比 $F$ 更接近 $P$，所以这个距离至少是 $PF$：</p>
+    $$ AP \sin \varphi \;\ge\; PF \;=\; AP \sin \theta \quad\Longrightarrow\quad \sin \varphi \;\ge\; \sin \theta \quad\Longrightarrow\quad \varphi \;\ge\; \theta. $$
+    <p data-lang="en">The last step holds because $\sin$ is increasing on $[0^{\circ}, 90^{\circ}]$. So the projection gives the smallest angle that $\ell$ makes with any line of the plane through $A$, and that one value is called the angle with the plane.</p>
+    <p data-lang="zh">最后一步成立，是因为 $\sin$ 在 $[0^{\circ}, 90^{\circ}]$ 上递增。所以投影给出 $\ell$ 与平面内过 $A$ 的任一直线所成角中最小的那个，这个唯一的值就称为与平面的夹角。</p>
+  </div>
 
   <div class="quiz" data-answer="2">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">In a cube of side $2$, the angle between a space diagonal and a face is closest to:</span><span data-lang="zh">边长 $2$ 的正方体中，空间对角线与一面的夹角最接近：</span></div><div class="quiz-number">C1.4 · Q1</div></div>
@@ -1122,42 +1201,105 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.4b: angle between two edges of a pyramid</span><span data-lang="zh">C1.4b 例题：棱锥两条棱之间的夹角</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">A square-based pyramid has base side $6 \text{ cm}$ and apex directly above the centre of the base at height $4 \text{ cm}$. Find the angle between two adjacent slant edges.</span><span data-lang="zh">一正四棱锥底边长 $6 \text{ cm}$，顶点在底面中心正上方，高 $4 \text{ cm}$。求两条相邻侧棱之间的夹角。</span></p>
+    <p><span data-lang="en">A square-based pyramid has base side $6 \ \mathrm{cm}$ and apex directly above the centre of the base at height $4 \ \mathrm{cm}$. Find the angle between two adjacent slant edges.</span><span data-lang="zh">一正四棱锥底边长 $6 \ \mathrm{cm}$，顶点在底面中心正上方，高 $4 \ \mathrm{cm}$。求两条相邻侧棱之间的夹角。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Step 1: Find the slant edge length.</strong> The horizontal distance from the base centre to a base vertex is half the base diagonal: $\tfrac{1}{2}\sqrt{6^2+6^2} = 3\sqrt{2}$. The slant edge is the hypotenuse of a right triangle with this horizontal leg and the vertical height:</p>
     <p data-lang="zh"><strong>第 1 步：求侧棱长。</strong>底面中心到底面顶点的水平距离是底面对角线的一半：$\tfrac{1}{2}\sqrt{6^2+6^2} = 3\sqrt{2}$。侧棱是以此水平边和铅直高为直角边的直角三角形的斜边：</p>
-    $$ e = \sqrt{(3\sqrt{2})^2 + 4^2} = \sqrt{18+16} = \sqrt{34} \text{ cm} $$
+    $$ e = \sqrt{(3\sqrt{2})^2 + 4^2} = \sqrt{18+16} = \sqrt{34} \ \mathrm{cm} $$
     <p data-lang="en"><strong>Step 2: Identify the triangle formed by two adjacent slant edges and the base edge between their feet.</strong> This triangle is isosceles: two sides of length $\sqrt{34}$ (the slant edges) and included base of length $6$ (the base edge itself).</p>
     <p data-lang="zh"><strong>第 2 步：找出由两条相邻侧棱及其底端之间的底边构成的三角形。</strong>这是一个等腰三角形：两条腰长 $\sqrt{34}$（侧棱），底边长 $6$（正是底面边）。</p>
     <p data-lang="en"><strong>Step 3: Use the cosine rule to find the angle between the two equal sides.</strong></p>
     <p data-lang="zh"><strong>第 3 步：用余弦定理求两腰之间的夹角。</strong></p>
     $$ 6^2 = (\sqrt{34})^2 + (\sqrt{34})^2 - 2(\sqrt{34})(\sqrt{34})\cos\theta \;\Longrightarrow\; 36 = 68 - 68\cos\theta $$
     $$ \cos\theta = \frac{32}{68} = \frac{8}{17} \;\Longrightarrow\; \theta \approx 61.9^{\circ} $$
-    <p data-lang="en">This problem needed a tool from outside the "drop a perpendicular, use tan" recipe in the cram-cheat above (the cosine rule, Unit C2), because the angle sits between two slant edges rather than between a line and the base. Recognizing when the simple right-triangle recipe doesn't apply is itself part of the skill being tested.</p>
-    <p data-lang="zh">这道题需要用到上面速记框中"作垂线、用 tan"套路之外的工具（余弦定理，第 C2 单元），因为所求角在两条侧棱之间，而不是直线与底面之间。识别出简单直角三角形套路何时不适用，本身就是这道题考察的能力之一。</p>
+    <p data-lang="en">This problem needed a tool from outside the "drop a perpendicular, use tan" recipe above (the cosine rule, Unit C2), because the angle sits between two slant edges rather than between a line and the base. Recognising when the simple right-triangle recipe does not apply is part of the skill.</p>
+    <p data-lang="zh">这道题需要用到上面的步骤"作垂线、用 tan"之外的工具（余弦定理，第 C2 单元），因为所求角在两条侧棱之间，而不是直线与底面之间。识别出简单直角三角形套路何时不适用，本身就是这一技能的一部分。</p>
+  </div>
+  </details>
+
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 440 300" role="img" aria-label="Schematic oblique view of a right pyramid VABCD on a square base of side 10 with apex V 12 above the centre O. The slant edge VA, its projection OA on the base and the height VO form a right triangle with the angle theta at A.">
+    <line class="ax dash thin" x1="93.1" y1="267.6" x2="166.9" y2="216.0"/>
+    <line class="ax dash thin" x1="166.9" y1="216.0" x2="346.9" y2="216.0"/>
+    <line class="ax dash thin" x1="220.0" y1="25.8" x2="166.9" y2="216.0"/>
+    <path class="fill1" d="M 220.0 25.8 L 220.0 241.8 L 93.1 267.6 Z"/>
+    <line class="c3 dash" x1="220.0" y1="25.8" x2="220.0" y2="241.8"/>
+    <line class="c2" x1="220.0" y1="241.8" x2="93.1" y2="267.6"/>
+    <line class="c4 dash thin" x1="220.0" y1="241.8" x2="310.0" y2="241.8"/>
+    <line class="ax" x1="93.1" y1="267.6" x2="273.1" y2="267.6"/>
+    <line class="ax" x1="273.1" y1="267.6" x2="346.9" y2="216.0"/>
+    <line class="ax" x1="220.0" y1="25.8" x2="273.1" y2="267.6"/>
+    <line class="ax" x1="220.0" y1="25.8" x2="346.9" y2="216.0"/>
+    <line class="c4 thin" x1="220.0" y1="25.8" x2="310.0" y2="241.8"/>
+    <line class="c1" x1="220.0" y1="25.8" x2="93.1" y2="267.6"/>
+    <path class="ax thin" d="M 204.1 245.0 L 204.1 228.8 L 220.0 225.6"/>
+    <path class="c1 thin" d="M 121.4 261.9 A 28.8 28.8 0 0 0 106.5 242.1"/>
+    <circle class="dot" cx="220.0" cy="25.8" r="2.5"/>
+    <circle class="dot" cx="93.1" cy="267.6" r="2.5"/>
+    <circle class="dot" cx="220.0" cy="241.8" r="2.5"/>
+    <circle class="dot" cx="310.0" cy="241.8" r="2.5"/>
+    <text class="lbl" data-lang="en" x="220.0" y="15.9" text-anchor="middle">V</text><text class="lbl" data-lang="zh" x="220.0" y="15.9" text-anchor="middle">V</text>
+    <text class="lbl" data-lang="en" x="85.0" y="281.1" text-anchor="end">A</text><text class="lbl" data-lang="zh" x="85.0" y="281.1" text-anchor="end">A</text>
+    <text class="lbl" data-lang="en" x="279.4" y="281.1" text-anchor="start">B</text><text class="lbl" data-lang="zh" x="279.4" y="281.1" text-anchor="start">B</text>
+    <text class="lbl" data-lang="en" x="355.0" y="214.2" text-anchor="start">C</text><text class="lbl" data-lang="zh" x="355.0" y="214.2" text-anchor="start">C</text>
+    <text class="lbl" data-lang="en" x="158.8" y="211.5" text-anchor="end">D</text><text class="lbl" data-lang="zh" x="158.8" y="211.5" text-anchor="end">D</text>
+    <text class="lbl" data-lang="en" x="213.7" y="256.2" text-anchor="end">O</text><text class="lbl" data-lang="zh" x="213.7" y="256.2" text-anchor="end">O</text>
+    <text class="lbl" data-lang="en" x="318.1" y="251.7" text-anchor="start">M</text><text class="lbl" data-lang="zh" x="318.1" y="251.7" text-anchor="start">M</text>
+    <text class="lbl c1t" data-lang="en" x="129.1" y="257.7" text-anchor="start">θ</text><text class="lbl c1t" data-lang="zh" x="129.1" y="257.7" text-anchor="start">θ</text>
+    <text class="mut" data-lang="en" x="414.4" y="36.6" text-anchor="end">Schematic view</text><text class="mut" data-lang="zh" x="414.4" y="36.6" text-anchor="end">示意图</text>
+    <text class="mut" data-lang="en" x="414.4" y="54.6" text-anchor="end">true lengths:</text><text class="mut" data-lang="zh" x="414.4" y="54.6" text-anchor="end">真实长度：</text>
+    <text class="lbl" data-lang="en" x="414.4" y="72.6" text-anchor="end">AB = 10</text><text class="lbl" data-lang="zh" x="414.4" y="72.6" text-anchor="end">AB = 10</text>
+    <text class="lbl c3t" data-lang="en" x="414.4" y="90.6" text-anchor="end">VO = 12</text><text class="lbl c3t" data-lang="zh" x="414.4" y="90.6" text-anchor="end">VO = 12</text>
+    <text class="lbl c2t" data-lang="en" x="414.4" y="108.6" text-anchor="end">OA = 5√2</text><text class="lbl c2t" data-lang="zh" x="414.4" y="108.6" text-anchor="end">OA = 5√2</text>
+    <text class="mut" data-lang="en" x="414.4" y="126.6" text-anchor="end">angles not to size</text><text class="mut" data-lang="zh" x="414.4" y="126.6" text-anchor="end">角度不按实际大小</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 2. A right pyramid $VABCD$ on a square base of side $10$, with apex $V$ at height $12$ above the centre $O$ (the pyramid of Worked Example C1.4c). The view is a schematic oblique projection: the labelled lengths are the true lengths, but the angles on the page are not true size. Read off the right triangle $VOA$: the foot of the perpendicular from $V$ is $O$, so the projection of $VA$ on the base is $OA$, and the angle between $VA$ and the base is $\theta$ at $A$, with $\tan\theta = VO/OA$. Dashed edges are hidden.</span><span data-lang="zh">图 2. 正四棱锥 $VABCD$，底面是边长 $10$ 的正方形，顶点 $V$ 在底面中心 $O$ 正上方高 $12$ 处（即例题 C1.4c 中的棱锥）。本图是示意性的斜投影：标注的长度是真实长度，但纸面上的角度不是实际大小。从图中找出直角三角形 $VOA$：从 $V$ 所作垂线的垂足是 $O$，所以 $VA$ 在底面上的投影是 $OA$，$VA$ 与底面的夹角是 $A$ 处的 $\theta$，且 $\tan\theta = VO/OA$。虚线为被遮住的棱。</span></figcaption>
+  </figure>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.4c: slant edge and slant height of a right pyramid</span><span data-lang="zh">C1.4c 例题：正棱锥的侧棱与斜高</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">A right pyramid $VABCD$ has a square base $ABCD$ of side $10\ \mathrm{cm}$, and its apex $V$ is $12\ \mathrm{cm}$ vertically above the centre $O$ of the base. $M$ is the midpoint of $BC$. (a) Identify the projection of $VA$ on the base, and find the angle between $VA$ and the base. (b) Find the angle between $VM$ and the base.</span><span data-lang="zh">正四棱锥 $VABCD$ 的底面 $ABCD$ 是边长 $10\ \mathrm{cm}$ 的正方形，顶点 $V$ 在底面中心 $O$ 正上方 $12\ \mathrm{cm}$ 处。$M$ 是 $BC$ 的中点。(a) 找出（<code>identify</code>）$VA$ 在底面上的投影，并求 $VA$ 与底面的夹角。(b) 求 $VM$ 与底面的夹角。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Step 1: Drop the perpendicular.</strong> The foot of the perpendicular from $V$ to the base is $O$. Joining the foot to $A$ gives the projection of $VA$: it is $OA$, half of the diagonal $AC$ (Figure 2).</p>
+    <p data-lang="zh"><strong>第 1 步：作垂线。</strong>从 $V$ 到底面的垂线的垂足是 $O$。连接垂足与 $A$ 得到 $VA$ 的投影：它是 $OA$，即对角线 $AC$ 的一半（图 2）。</p>
+    $$ OA \;=\; \tfrac{1}{2}\sqrt{10^{2} + 10^{2}} \;=\; \tfrac{1}{2}\sqrt{200} \;=\; 5\sqrt{2} \;\approx\; 7.07\ \mathrm{cm}. $$
+    <p data-lang="en"><strong>Step 2: Use the right triangle $VOA$.</strong> The right angle is at $O$. The height $VO$ is opposite the angle $\theta$ at $A$, and $OA$ is adjacent.</p>
+    <p data-lang="zh"><strong>第 2 步：用直角三角形 $VOA$。</strong>直角在 $O$ 处。高 $VO$ 是 $A$ 处角 $\theta$ 的对边，$OA$ 是邻边。</p>
+    $$ \tan \theta \;=\; \frac{12}{5\sqrt{2}} \;=\; \frac{6\sqrt{2}}{5} \;\approx\; 1.697, \qquad \theta \;\approx\; 59.5^{\circ}. $$
+    <p data-lang="en"><strong>Step 3: Part (b) uses a different projection.</strong> The projection of $VM$ on the base is $OM$, half a side: $OM = 5\ \mathrm{cm}$. In the right triangle $VOM$, $\tan \varphi = \tfrac{12}{5}$, so $\varphi \approx 67.4^{\circ}$. As a check, $VM = \sqrt{5^{2} + 12^{2}} = 13\ \mathrm{cm}$.</p>
+    <p data-lang="zh"><strong>第 3 步：(b) 用的是另一个投影。</strong>$VM$ 在底面上的投影是 $OM$，即半条边：$OM = 5\ \mathrm{cm}$。在直角三角形 $VOM$ 中，$\tan \varphi = \tfrac{12}{5}$，故 $\varphi \approx 67.4^{\circ}$。验算：$VM = \sqrt{5^{2} + 12^{2}} = 13\ \mathrm{cm}$。</p>
+    <p data-lang="en">The slant height $VM$ is steeper than the slant edge $VA$ because its projection is shorter ($5 &lt; 5\sqrt{2}$) while the height is the same. Name the projection before you write a ratio.</p>
+    <p data-lang="zh">斜高 $VM$ 比侧棱 $VA$ 更陡，因为高相同而它的投影更短（$5 &lt; 5\sqrt{2}$）。写三角比之前，先写出投影是哪条线段。</p>
   </div>
   </details>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en"><strong>Name the angle and the triangle in writing.</strong> Label the vertices on your sketch, mark the right angle, and write which angle you are finding (for example "angle $GAC$, where $C$ is the foot of the perpendicular from $G$"). Find the two sides you need exactly ($5$, $\sqrt{29}$, $3\sqrt{2}$) and round only the final angle. Before pressing $\tan^{-1}$, check the calculator is in degree mode when the answer is wanted in degrees.</p>
-    <p data-lang="zh"><strong>用文字写明所求角和所用三角形。</strong>在草图上标出顶点和直角，并写明所求的是哪个角（例如“角 $GAC$，其中 $C$ 是从 $G$ 所作垂线的垂足”）。所需的两条边先求精确值（$5$、$\sqrt{29}$、$3\sqrt{2}$），只在最后对角度取近似。按 $\tan^{-1}$ 之前，若答案要求用度表示，先检查计算器处于角度模式。</p>
+    <p data-lang="en"><strong>Name the angle and the triangle in writing.</strong> Label the vertices on your sketch, mark the right angle, and write which angle you are finding (for example "angle $GAC$, where $C$ is the foot of the perpendicular from $G$").</p>
+    <p data-lang="zh"><strong>用文字写明所求角和所用三角形。</strong>在草图上标出顶点和直角，并写明所求的是哪个角（例如“角 $GAC$，其中 $C$ 是从 $G$ 所作垂线的垂足”）。</p>
+    <p data-lang="en">Find the two sides you need exactly ($5$, $\sqrt{29}$, $3\sqrt{2}$) and round only the final angle. Before pressing $\tan^{-1}$, check the calculator is in degree mode when the answer is wanted in degrees.</p>
+    <p data-lang="zh">所需的两条边先求精确值（$5$、$\sqrt{29}$、$3\sqrt{2}$），只在最后对角度取近似。按 $\tan^{-1}$ 之前，若答案要求用度表示，先检查计算器处于角度模式。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
-      <summary><span data-lang="en">A cuboid has base $6 \text{ cm} \times 8 \text{ cm}$ and height $10 \text{ cm}$. Find the angle between a space diagonal and the base.</span><span data-lang="zh">一长方体底面为 $6 \text{ cm} \times 8 \text{ cm}$，高 $10 \text{ cm}$。求空间对角线与底面的夹角。</span></summary>
+      <summary><span data-lang="en">A cuboid has base $6 \ \mathrm{cm} \times 8 \ \mathrm{cm}$ and height $10 \ \mathrm{cm}$. Find the angle between a space diagonal and the base.</span><span data-lang="zh">一长方体底面为 $6 \ \mathrm{cm} \times 8 \ \mathrm{cm}$，高 $10 \ \mathrm{cm}$。求空间对角线与底面的夹角。</span></summary>
       <div class="sg-a"><p data-lang="en">The projection of the space diagonal on the base is the base diagonal, $\sqrt{6^{2} + 8^{2}} = 10$. The vertical edge is opposite the angle, so $\tan \theta = \tfrac{10}{10} = 1$ and $\theta = 45^{\circ}$.</p><p data-lang="zh">空间对角线在底面上的投影是底面对角线，$\sqrt{6^{2} + 8^{2}} = 10$。铅直棱是所求角的对边，故 $\tan \theta = \tfrac{10}{10} = 1$，$\theta = 45^{\circ}$。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">Explain why the angle between a line and a plane is measured to the line's projection on the plane.</span><span data-lang="zh">解释为何直线与平面的夹角要量到该直线在平面上的投影。</span></summary>
-      <div class="sg-a"><p data-lang="en">Through the point where the line meets the plane, every line in the plane makes some angle with the given line, and these angles differ. The projection gives the smallest of them, so it is the one unique, well-defined choice. For example, a line perpendicular to the plane makes $90^{\circ}$ with every line in the plane, and its angle with the plane is $90^{\circ}$.</p><p data-lang="zh">过直线与平面的交点，平面内每一条直线都与已知直线成某个角，而这些角各不相同。投影给出其中最小的那个角，因此它是唯一且定义明确的选择。例如，与平面垂直的直线和平面内每一条直线都成 $90^{\circ}$，它与平面的夹角就是 $90^{\circ}$。</p></div>
+      <div class="sg-a"><p data-lang="en">Through the point where the line meets the plane, every line in the plane makes some angle with the given line, and these angles differ. The projection gives the smallest of them (see the proof above), so it is the one unique, well-defined choice.</p><p data-lang="zh">过直线与平面的交点，平面内每一条直线都与已知直线成某个角，而这些角各不相同。投影给出其中最小的那个角（见上面的证明），因此它是唯一且定义明确的选择。</p><p data-lang="en">For example, a line perpendicular to the plane makes $90^{\circ}$ with every line in the plane, and its angle with the plane is $90^{\circ}$.</p><p data-lang="zh">例如，与平面垂直的直线和平面内每一条直线都成 $90^{\circ}$，它与平面的夹角就是 $90^{\circ}$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">A square-based pyramid has base side $8 \text{ cm}$ and its apex $6 \text{ cm}$ directly above the centre of the base. Find (a) the angle between a slant edge and the base, (b) the angle between the base and the line from the apex to the midpoint of a base edge.</span><span data-lang="zh">一正四棱锥底边长 $8 \text{ cm}$，顶点在底面中心正上方 $6 \text{ cm}$ 处。求 (a) 侧棱与底面的夹角，(b) 顶点到底边中点的连线与底面的夹角。</span></summary>
+      <summary><span data-lang="en">A square-based pyramid has base side $8 \ \mathrm{cm}$ and its apex $6 \ \mathrm{cm}$ directly above the centre of the base. Find (a) the angle between a slant edge and the base, (b) the angle between the base and the line from the apex to the midpoint of a base edge.</span><span data-lang="zh">一正四棱锥底边长 $8 \ \mathrm{cm}$，顶点在底面中心正上方 $6 \ \mathrm{cm}$ 处。求 (a) 侧棱与底面的夹角，(b) 顶点到底边中点的连线与底面的夹角。</span></summary>
       <div class="sg-a"><p data-lang="en">(a) The projection of a slant edge is half a base diagonal: $\tfrac{1}{2}\sqrt{8^{2} + 8^{2}} = 4\sqrt{2}$. So $\tan \theta = \tfrac{6}{4\sqrt{2}} \approx 1.061$ and $\theta \approx 46.7^{\circ}$. (b) The projection of the line to the midpoint of an edge is half a side, $4$. So $\tan \phi = \tfrac{6}{4} = 1.5$ and $\phi \approx 56.3^{\circ}$. The second angle is larger because its horizontal leg is shorter.</p><p data-lang="zh">(a) 侧棱的投影是底面对角线的一半：$\tfrac{1}{2}\sqrt{8^{2} + 8^{2}} = 4\sqrt{2}$。故 $\tan \theta = \tfrac{6}{4\sqrt{2}} \approx 1.061$，$\theta \approx 46.7^{\circ}$。(b) 到底边中点的连线的投影是半条边长 $4$。故 $\tan \phi = \tfrac{6}{4} = 1.5$，$\phi \approx 56.3^{\circ}$。第二个角更大，因为它的水平直角边更短。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A cuboid $ABCDEFGH$ has base $ABCD$ with $AB = 5\ \mathrm{cm}$ and $BC = 4\ \mathrm{cm}$, and vertical edges $AE$, $BF$, $CG$, $DH$ of length $3\ \mathrm{cm}$. Sketch the cuboid, identify the projection of $AG$ on the base, and label the right triangle that contains the angle between $AG$ and the base. Then find that angle.</span><span data-lang="zh">长方体 $ABCDEFGH$ 的底面为 $ABCD$，$AB = 5\ \mathrm{cm}$，$BC = 4\ \mathrm{cm}$，铅直棱 $AE$、$BF$、$CG$、$DH$ 长 $3\ \mathrm{cm}$。画出（<code>sketch</code>）该长方体，找出 $AG$ 在底面上的投影，并标出含 $AG$ 与底面夹角的直角三角形，再求这个角。</span></summary>
+      <div class="sg-a"><p data-lang="en">Sketch: draw $ABCD$ as the base with $E$, $F$, $G$, $H$ directly above $A$, $B$, $C$, $D$. The foot of the perpendicular from $G$ is $C$, so the projection of $AG$ is the base diagonal $AC$. Shade triangle $ACG$, mark the right angle at $C$ and the angle $\theta$ at $A$.</p><p data-lang="zh">草图：画出底面 $ABCD$，$E$、$F$、$G$、$H$ 分别在 $A$、$B$、$C$、$D$ 正上方。从 $G$ 所作垂线的垂足是 $C$，所以 $AG$ 的投影是底面对角线 $AC$。把三角形 $ACG$ 涂出，在 $C$ 处标直角，在 $A$ 处标角 $\theta$。</p><p data-lang="en">Then $AC = \sqrt{5^{2} + 4^{2}} = \sqrt{41}$ and $CG = 3$, so $\tan \theta = \tfrac{3}{\sqrt{41}} \approx 0.469$ and $\theta \approx 25.1^{\circ}$.</p><p data-lang="zh">于是 $AC = \sqrt{5^{2} + 4^{2}} = \sqrt{41}$，$CG = 3$，故 $\tan \theta = \tfrac{3}{\sqrt{41}} \approx 0.469$，$\theta \approx 25.1^{\circ}$。</p></div>
     </details>
   </div>
 </section>
@@ -1189,7 +1331,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="cram-cheat" data-lang="en">
     <strong>Definition.</strong> One radian is the angle subtended at the centre of a circle by an arc equal in length to the radius. The full circle subtends $2 \pi$ radians, hence
-    $$ 180^{\circ} \;=\; \pi \text{ rad}, \qquad 1^{\circ} \;=\; \frac{\pi}{180} \text{ rad}, \qquad 1 \text{ rad} \;=\; \frac{180^{\circ}}{\pi}. $$
+    $$ 180^{\circ} \;=\; \pi \ \mathrm{rad}, \qquad 1^{\circ} \;=\; \frac{\pi}{180} \ \mathrm{rad}, \qquad 1 \ \mathrm{rad} \;=\; \frac{180^{\circ}}{\pi}. $$
     <strong>Arc length.</strong> For a circle of radius $r$ and central angle $\theta$ measured in <em>radians</em>,
     $$ s \;=\; r \, \theta. $$
     <strong>Sector area.</strong> For the same circle and angle,
@@ -1198,7 +1340,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   <div class="cram-cheat" data-lang="zh">
     <strong>定义。</strong>一弧度是圆心角所对弧长等于半径时所张的角。整圆对应 $2 \pi$ 弧度，故
-    $$ 180^{\circ} \;=\; \pi \text{ rad}, \qquad 1^{\circ} \;=\; \frac{\pi}{180} \text{ rad}, \qquad 1 \text{ rad} \;=\; \frac{180^{\circ}}{\pi}. $$
+    $$ 180^{\circ} \;=\; \pi \ \mathrm{rad}, \qquad 1^{\circ} \;=\; \frac{\pi}{180} \ \mathrm{rad}, \qquad 1 \ \mathrm{rad} \;=\; \frac{180^{\circ}}{\pi}. $$
     <strong>弧长。</strong>半径 $r$、圆心角 $\theta$（以<em>弧度</em>计）的圆，
     $$ s \;=\; r \, \theta. $$
     <strong>扇形面积。</strong>同一圆与角，
@@ -1233,20 +1375,31 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <text class="mut" data-lang="en" x="236" y="60">π/3 rad = 60° = 1/6 of a turn</text>
       <text class="mut" data-lang="zh" x="236" y="60">π/3 rad = 60° = 一周的 1/6</text>
     </svg>
-    <figcaption><span data-lang="en">Figure 2. The sector of Worked Example C1.5, to scale: radius $r = 10$ and central angle $\theta = \pi/3$ rad. The arc is $s = r\theta = 10\pi/3$ and the shaded area is $A = \tfrac{1}{2} r^{2} \theta = 50\pi/3$; since $\pi/3$ rad is $60^{\circ}$, both are one sixth of the full circle ($20\pi$ and $100\pi$). The perimeter adds the two radii: $10\pi/3 + 20$.</span><span data-lang="zh">图 2. 例题 C1.5 中的扇形，按比例绘制：半径 $r = 10$，圆心角 $\theta = \pi/3$ rad。弧长 $s = r\theta = 10\pi/3$，阴影面积 $A = \tfrac{1}{2} r^{2} \theta = 50\pi/3$；因为 $\pi/3$ rad 即 $60^{\circ}$，两者都是整圆（$20\pi$ 与 $100\pi$）的六分之一。周长还要加上两条半径：$10\pi/3 + 20$。</span></figcaption>
+    <figcaption><span data-lang="en">Figure 3. The sector of Worked Example C1.5, to scale: radius $r = 10$ and central angle $\theta = \pi/3$ rad. The arc is $s = r\theta = 10\pi/3$ and the shaded area is $A = \tfrac{1}{2} r^{2} \theta = 50\pi/3$; since $\pi/3$ rad is $60^{\circ}$, both are one sixth of the full circle ($20\pi$ and $100\pi$). The perimeter adds the two radii: $10\pi/3 + 20$.</span><span data-lang="zh">图 3. 例题 C1.5 中的扇形，按比例绘制：半径 $r = 10$，圆心角 $\theta = \pi/3$ rad。弧长 $s = r\theta = 10\pi/3$，阴影面积 $A = \tfrac{1}{2} r^{2} \theta = 50\pi/3$；因为 $\pi/3$ rad 即 $60^{\circ}$，两者都是整圆（$20\pi$ 与 $100\pi$）的六分之一。周长还要加上两条半径：$10\pi/3 + 20$。</span></figcaption>
   </figure>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: arc length and sector area as fractions of a circle</span><span data-lang="zh">推导：弧长与扇形面积是整圆的一部分</span></div>
+    <p data-lang="en">The circumference $2\pi r$ holds $2\pi$ arcs of length $r$, so a full turn is $2\pi$ radians. A central angle $\theta$ (in radians) is therefore the fraction $\tfrac{\theta}{2\pi}$ of a full turn, and it cuts off the same fraction of the circumference and of the disc.</p>
+    <p data-lang="zh">周长 $2\pi r$ 中能放下 $2\pi$ 段长为 $r$ 的弧，所以一整圈是 $2\pi$ 弧度。于是圆心角 $\theta$（弧度）是整圈的 $\tfrac{\theta}{2\pi}$，它截下的圆周与圆盘也是同样的比例。</p>
+    $$ s \;=\; \frac{\theta}{2\pi} \cdot 2\pi r \;=\; r\theta, \qquad A \;=\; \frac{\theta}{2\pi} \cdot \pi r^{2} \;=\; \tfrac{1}{2} r^{2} \theta. $$
+    <p data-lang="en">Setting $\theta = 1$ gives $s = r$: an arc equal to the radius, which is the definition of one radian, so the formulas and the definition agree.</p>
+    <p data-lang="zh">令 $\theta = 1$ 得 $s = r$：弧长等于半径，这正是一弧度的定义，所以公式与定义一致。</p>
+    <p data-lang="en">With the angle in degrees the fraction is $\tfrac{\theta^{\circ}}{360}$ instead, which gives the degree forms $s = \tfrac{\pi r \theta^{\circ}}{180}$ and $A = \tfrac{\pi r^{2} \theta^{\circ}}{360}$. The radian forms are shorter because the factor $\tfrac{\pi}{180}$ is absorbed into the unit.</p>
+    <p data-lang="zh">若角以度计，比例变为 $\tfrac{\theta^{\circ}}{360}$，得到角度形式 $s = \tfrac{\pi r \theta^{\circ}}{180}$ 与 $A = \tfrac{\pi r^{2} \theta^{\circ}}{360}$。弧度形式更简洁，因为因子 $\tfrac{\pi}{180}$ 已被吸收进单位之中。</p>
+  </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.5: arc and sector with $r = 10$, $\theta = \pi/3$</span><span data-lang="zh">C1.5 例题：$r = 10$、$\theta = \pi/3$ 的弧与扇形</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">A sector of a circle has radius $r = 10 \text{ cm}$ and central angle $\theta = \tfrac{\pi}{3}$ radians. Find (a) the arc length and (b) the sector area, both in exact form.</span><span data-lang="zh">一扇形半径 $r = 10 \text{ cm}$，圆心角 $\theta = \tfrac{\pi}{3}$ 弧度。求 (a) 弧长，(b) 扇形面积，均以精确值表示。</span></p>
+    <p><span data-lang="en">A sector of a circle has radius $r = 10 \ \mathrm{cm}$ and central angle $\theta = \tfrac{\pi}{3}$ radians. Find (a) the arc length and (b) the sector area, both in exact form.</span><span data-lang="zh">一扇形半径 $r = 10 \ \mathrm{cm}$，圆心角 $\theta = \tfrac{\pi}{3}$ 弧度。求 (a) 弧长，(b) 扇形面积，均以精确值表示。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>(a) Arc length.</strong></p>
     <p data-lang="zh"><strong>(a) 弧长。</strong></p>
-    $$ s \;=\; r \theta \;=\; 10 \cdot \frac{\pi}{3} \;=\; \frac{10 \pi}{3} \text{ cm}. $$
+    $$ s \;=\; r \theta \;=\; 10 \cdot \frac{\pi}{3} \;=\; \frac{10 \pi}{3} \ \mathrm{cm}. $$
     <p data-lang="en"><strong>(b) Sector area.</strong></p>
     <p data-lang="zh"><strong>(b) 扇形面积。</strong></p>
-    $$ A \;=\; \tfrac{1}{2} r^{2} \theta \;=\; \tfrac{1}{2} (10)^{2} \cdot \frac{\pi}{3} \;=\; \tfrac{1}{2} \cdot 100 \cdot \frac{\pi}{3} \;=\; \frac{50 \pi}{3} \text{ cm}^{2}. $$
+    $$ A \;=\; \tfrac{1}{2} r^{2} \theta \;=\; \tfrac{1}{2} (10)^{2} \cdot \frac{\pi}{3} \;=\; \tfrac{1}{2} \cdot 100 \cdot \frac{\pi}{3} \;=\; \frac{50 \pi}{3} \ \mathrm{cm}^{2}. $$
     <p data-lang="en"><strong>Check the conversion.</strong> An angle of $\pi/3$ radians equals $60^{\circ}$. The arc is one sixth of the full circumference $2 \pi r = 20 \pi$, namely $\tfrac{20 \pi}{6} = \tfrac{10 \pi}{3}$. The sector is one sixth of the full disk area $\pi r^{2} = 100 \pi$, namely $\tfrac{100 \pi}{6} = \tfrac{50 \pi}{3}$. Both checks agree.</p>
     <p data-lang="zh"><strong>换算验算。</strong>$\pi/3$ 弧度即 $60^{\circ}$。弧长为整周长 $2 \pi r = 20 \pi$ 的 $\tfrac{1}{6}$，即 $\tfrac{20 \pi}{6} = \tfrac{10 \pi}{3}$。扇形面积为整圆面积 $\pi r^{2} = 100 \pi$ 的 $\tfrac{1}{6}$，即 $\tfrac{100 \pi}{6} = \tfrac{50 \pi}{3}$。两项检验一致。</p>
   </div>
@@ -1264,13 +1417,24 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     </div>
   </details>
 
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: Eratosthenes measures the Earth</span><span data-lang="zh">历史：埃拉托色尼测量地球</span></div>
+    <p data-lang="en">Around 240 BC, Eratosthenes of Cyrene is reported to have estimated the Earth's circumference with arc-length reasoning. At noon on midsummer day the Sun was overhead at Syene. At Alexandria, taken to lie due north, a vertical stick's shadow put the Sun about $\tfrac{1}{50}$ of a full turn ($7.2^{\circ}$) from overhead.</p>
+    <p data-lang="zh">据记载，约公元前 240 年，昔兰尼的埃拉托色尼（Eratosthenes）用弧长推理估算了地球的周长。夏至正午，太阳直射赛伊尼（Syene）。在被认为位于其正北的亚历山大城，竖直木杆的影子表明太阳偏离头顶约整圈的 $\tfrac{1}{50}$（$7.2^{\circ}$）。</p>
+    <p data-lang="en">With the Sun's rays taken as parallel, that angle is also the angle at the Earth's centre between the two cities. Accounts give their distance apart as about 5000 stadia, so the circumference is about $50 \times 5000 = 250\,000$ stadia.</p>
+    <p data-lang="zh">若把阳光视为平行光，这个角也就是两城在地心所张的角。史料给出两城相距约 5000 斯塔德（<code>stadia</code>），所以周长约为 $50 \times 5000 = 250\,000$ 斯塔德。</p>
+    <p data-lang="en">In radians the angle is $\theta = \tfrac{2\pi}{50} = \tfrac{\pi}{25}$, and $s = r\theta$ gives the radius $r = \tfrac{s}{\theta} = \tfrac{5000 \times 25}{\pi} \approx 39\,800$ stadia. The length of a stadion is uncertain, so the accuracy of his result is debated; these dates and figures are approximate.</p>
+    <p data-lang="zh">用弧度表示，这个角为 $\theta = \tfrac{2\pi}{50} = \tfrac{\pi}{25}$，由 $s = r\theta$ 得半径 $r = \tfrac{s}{\theta} = \tfrac{5000 \times 25}{\pi} \approx 39\,800$ 斯塔德。一斯塔德的长度并不确定，所以他的结果有多准确仍有争议；以上年代与数字均为大致说法。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Eratosthenes" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Eratosthenes</span><span data-lang="zh">维基百科：Eratosthenes（埃拉托色尼）</span></a></p>
+  </div>
+
   <div class="concept-box red">
     <strong><span data-lang="en">Pitfall: calculator mode</span><span data-lang="zh">陷阱：计算器模式</span></strong>
     <span data-lang="en">A calculator left in degree mode will compute $\sin(\pi/3) = \sin(1.047)$ as $\sin(1.047^{\circ}) \approx 0.0183$ instead of $\sin(60^{\circ}) = \sqrt{3}/2$. Before every trigonometry-heavy question, glance at the mode indicator (DEG or RAD). The arc-and-sector formulas $s = r \theta$, $A = \tfrac{1}{2} r^{2} \theta$ assume radians.</span><span data-lang="zh">计算器若停在角度模式，会把 $\sin(\pi/3) = \sin(1.047)$ 当作 $\sin(1.047^{\circ}) \approx 0.0183$，而非 $\sin(60^{\circ}) = \sqrt{3}/2$。每道三角题前先看模式指示（DEG 或 RAD）。弧长与扇形公式 $s = r \theta$、$A = \tfrac{1}{2} r^{2} \theta$ 默认弧度。</span>
   </div>
 
   <div class="quiz" data-answer="1">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A sector has radius $6 \text{ cm}$ and arc length $9 \text{ cm}$. Its central angle in radians is:</span><span data-lang="zh">扇形半径 $6 \text{ cm}$，弧长 $9 \text{ cm}$。圆心角（弧度）为：</span></div><div class="quiz-number">C1.5 · Q1</div></div>
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A sector has radius $6 \ \mathrm{cm}$ and arc length $9 \ \mathrm{cm}$. Its central angle in radians is:</span><span data-lang="zh">扇形半径 $6 \ \mathrm{cm}$，弧长 $9 \ \mathrm{cm}$。圆心角（弧度）为：</span></div><div class="quiz-number">C1.5 · Q1</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$\dfrac{2}{3}$</div>
       <div class="quiz-opt" data-idx="1">$\dfrac{3}{2}$</div>
@@ -1284,17 +1448,17 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example C1.5b: perimeter, not just area, of a sector</span><span data-lang="zh">C1.5b 例题：扇形的周长，而非面积</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">A sector has radius $8 \text{ cm}$ and central angle $1.2$ radians. Find its perimeter.</span><span data-lang="zh">一扇形半径 $8 \text{ cm}$，圆心角 $1.2$ 弧度。求其周长。</span></p>
+    <p><span data-lang="en">A sector has radius $8 \ \mathrm{cm}$ and central angle $1.2$ radians. Find its perimeter.</span><span data-lang="zh">一扇形半径 $8 \ \mathrm{cm}$，圆心角 $1.2$ 弧度。求其周长。</span></p>
   </div>
   <div class="worked-solution">
-    <p data-lang="en"><strong>Step 1: Identify all three edges of a sector: the arc, plus two straight radii.</strong> A common error is to compute only the arc length and call it the perimeter.</p>
-    <p data-lang="zh"><strong>第 1 步：确认扇形有三条边：一段弧，加两条半径。</strong>常见错误是只算弧长，就把它当成周长。</p>
+    <p data-lang="en"><strong>Step 1: Identify all three edges of a sector: the arc, plus two straight radii.</strong> The arc length alone is not the perimeter.</p>
+    <p data-lang="zh"><strong>第 1 步：确认扇形有三条边：一段弧，加两条半径。</strong>只算出弧长并不等于求出了周长。</p>
     <p data-lang="en"><strong>Step 2: Arc length.</strong></p>
     <p data-lang="zh"><strong>第 2 步：弧长。</strong></p>
-    $$ s = r\theta = 8(1.2) = 9.6 \text{ cm} $$
+    $$ s = r\theta = 8(1.2) = 9.6 \ \mathrm{cm} $$
     <p data-lang="en"><strong>Step 3: Add the two straight radii.</strong></p>
     <p data-lang="zh"><strong>第 3 步：加上两条直边（半径）。</strong></p>
-    $$ P = s + 2r = 9.6 + 2(8) = 9.6 + 16 = 25.6 \text{ cm} $$
+    $$ P = s + 2r = 9.6 + 2(8) = 9.6 + 16 = 25.6 \ \mathrm{cm} $$
     <p data-lang="en">When a question asks for a perimeter straight after an area or an arc length, remember that a sector's boundary is <em>not</em> just its arc: the two straight edges are easy to forget once the arc-length formula is fresh in mind.</p>
     <p data-lang="zh">当题目在面积或弧长之后紧接着问周长时，要记得扇形的边界<em>不仅仅是</em>那段弧：一旦刚用完弧长公式，两条直边很容易被忘记。</p>
   </div>
@@ -1302,8 +1466,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en"><strong>Check the unit of the angle before using $s = r\theta$ or $A = \tfrac{1}{2} r^{2} \theta$.</strong> If the angle is given in degrees, convert it first ($40^{\circ} = \tfrac{2\pi}{9}$) and write the conversion as a separate line. When the angle is a simple fraction of $\pi$ and the question asks for an exact answer, keep $\pi$ in it ($\tfrac{10\pi}{3}$, not $10.5$). For a perimeter, write $P = r\theta + 2r$ before substituting, so the two radii are not forgotten.</p>
-    <p data-lang="zh"><strong>使用 $s = r\theta$ 或 $A = \tfrac{1}{2} r^{2} \theta$ 之前，先检查角的单位。</strong>若角以度给出，先换算（$40^{\circ} = \tfrac{2\pi}{9}$），并把换算单独写一行。当角是 $\pi$ 的简单分数且题目要求精确答案时，答案中保留 $\pi$（写 $\tfrac{10\pi}{3}$，不写 $10.5$）。求周长时，代入前先写 $P = r\theta + 2r$，以免漏掉两条半径。</p>
+    <p data-lang="en"><strong>Check the unit of the angle before using $s = r\theta$ or $A = \tfrac{1}{2} r^{2} \theta$.</strong> If the angle is given in degrees, convert it first ($40^{\circ} = \tfrac{2\pi}{9}$) and write the conversion as a separate line.</p>
+    <p data-lang="zh"><strong>使用 $s = r\theta$ 或 $A = \tfrac{1}{2} r^{2} \theta$ 之前，先检查角的单位。</strong>若角以度给出，先换算（$40^{\circ} = \tfrac{2\pi}{9}$），并把换算单独写一行。</p>
+    <p data-lang="en">When the angle is a simple fraction of $\pi$ and the question asks for an exact answer, keep $\pi$ in it ($\tfrac{10\pi}{3}$, not $10.5$). For a perimeter, write $P = r\theta + 2r$ before substituting, so the two radii are not forgotten.</p>
+    <p data-lang="zh">当角是 $\pi$ 的简单分数且题目要求精确答案时，答案中保留 $\pi$（写 $\tfrac{10\pi}{3}$，不写 $10.5$）。求周长时，代入前先写 $P = r\theta + 2r$，以免漏掉两条半径。</p>
   </div>
 
   <div class="sg-check">
@@ -1313,12 +1479,20 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="sg-a"><p data-lang="en">$210^{\circ} \cdot \tfrac{\pi}{180} = \tfrac{210\pi}{180} = \tfrac{7\pi}{6}$. And $2.5 \cdot \tfrac{180^{\circ}}{\pi} = \tfrac{450^{\circ}}{\pi} \approx 143.2^{\circ}$.</p><p data-lang="zh">$210^{\circ} \cdot \tfrac{\pi}{180} = \tfrac{210\pi}{180} = \tfrac{7\pi}{6}$。而 $2.5 \cdot \tfrac{180^{\circ}}{\pi} = \tfrac{450^{\circ}}{\pi} \approx 143.2^{\circ}$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">A sector has radius $12 \text{ cm}$ and angle $40^{\circ}$. Find its arc length and its area, exactly and to three significant figures.</span><span data-lang="zh">一扇形半径 $12 \text{ cm}$，圆心角 $40^{\circ}$。求其弧长与面积，给出精确值及三位有效数字。</span></summary>
-      <div class="sg-a"><p data-lang="en">Convert first: $\theta = 40 \cdot \tfrac{\pi}{180} = \tfrac{2\pi}{9}$. Arc: $s = 12 \cdot \tfrac{2\pi}{9} = \tfrac{8\pi}{3} \approx 8.38 \text{ cm}$. Area: $A = \tfrac{1}{2}(144)\tfrac{2\pi}{9} = 16\pi \approx 50.3 \text{ cm}^{2}$.</p><p data-lang="zh">先换算：$\theta = 40 \cdot \tfrac{\pi}{180} = \tfrac{2\pi}{9}$。弧长：$s = 12 \cdot \tfrac{2\pi}{9} = \tfrac{8\pi}{3} \approx 8.38 \text{ cm}$。面积：$A = \tfrac{1}{2}(144)\tfrac{2\pi}{9} = 16\pi \approx 50.3 \text{ cm}^{2}$。</p></div>
+      <summary><span data-lang="en">A sector has radius $12 \ \mathrm{cm}$ and angle $40^{\circ}$. Find its arc length and its area, exactly and to three significant figures.</span><span data-lang="zh">一扇形半径 $12 \ \mathrm{cm}$，圆心角 $40^{\circ}$。求其弧长与面积，给出精确值及三位有效数字。</span></summary>
+      <div class="sg-a"><p data-lang="en">Convert first: $\theta = 40 \cdot \tfrac{\pi}{180} = \tfrac{2\pi}{9}$. Arc: $s = 12 \cdot \tfrac{2\pi}{9} = \tfrac{8\pi}{3} \approx 8.38 \ \mathrm{cm}$. Area: $A = \tfrac{1}{2}(144)\tfrac{2\pi}{9} = 16\pi \approx 50.3 \ \mathrm{cm}^{2}$.</p><p data-lang="zh">先换算：$\theta = 40 \cdot \tfrac{\pi}{180} = \tfrac{2\pi}{9}$。弧长：$s = 12 \cdot \tfrac{2\pi}{9} = \tfrac{8\pi}{3} \approx 8.38 \ \mathrm{cm}$。面积：$A = \tfrac{1}{2}(144)\tfrac{2\pi}{9} = 16\pi \approx 50.3 \ \mathrm{cm}^{2}$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">A sector of radius $9 \text{ cm}$ has perimeter $30 \text{ cm}$. Find its angle in radians and its area.</span><span data-lang="zh">一个半径 $9 \text{ cm}$ 的扇形周长为 $30 \text{ cm}$。求其圆心角（弧度）与面积。</span></summary>
-      <div class="sg-a"><p data-lang="en">Perimeter $= r\theta + 2r$, so the arc is $30 - 18 = 12 \text{ cm}$ and $\theta = \tfrac{12}{9} = \tfrac{4}{3}$ rad. Area: $A = \tfrac{1}{2}(81)\tfrac{4}{3} = 54 \text{ cm}^{2}$.</p><p data-lang="zh">周长 $= r\theta + 2r$，故弧长为 $30 - 18 = 12 \text{ cm}$，$\theta = \tfrac{12}{9} = \tfrac{4}{3}$ rad。面积：$A = \tfrac{1}{2}(81)\tfrac{4}{3} = 54 \text{ cm}^{2}$。</p></div>
+      <summary><span data-lang="en">A sector of radius $9 \ \mathrm{cm}$ has perimeter $30 \ \mathrm{cm}$. Find its angle in radians and its area.</span><span data-lang="zh">一个半径 $9 \ \mathrm{cm}$ 的扇形周长为 $30 \ \mathrm{cm}$。求其圆心角（弧度）与面积。</span></summary>
+      <div class="sg-a"><p data-lang="en">Perimeter $= r\theta + 2r$, so the arc is $30 - 18 = 12 \ \mathrm{cm}$ and $\theta = \tfrac{12}{9} = \tfrac{4}{3}$ rad. Area: $A = \tfrac{1}{2}(81)\tfrac{4}{3} = 54 \ \mathrm{cm}^{2}$.</p><p data-lang="zh">周长 $= r\theta + 2r$，故弧长为 $30 - 18 = 12 \ \mathrm{cm}$，$\theta = \tfrac{12}{9} = \tfrac{4}{3}$ rad。面积：$A = \tfrac{1}{2}(81)\tfrac{4}{3} = 54 \ \mathrm{cm}^{2}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Define one radian. Use the definition to explain why a full turn is $2\pi$ radians.</span><span data-lang="zh">给出一弧度的定义（<code>define</code>）。用这个定义解释为何一整圈是 $2\pi$ 弧度。</span></summary>
+      <div class="sg-a"><p data-lang="en">One radian is the angle at the centre of a circle subtended by an arc whose length equals the radius $r$. The whole circumference $2\pi r$ is $2\pi$ such arcs laid end to end, so a full turn is $2\pi$ rad. Then $360^{\circ} = 2\pi$ rad gives $180^{\circ} = \pi$ rad.</p><p data-lang="zh">一弧度是圆中长度等于半径 $r$ 的弧所对的圆心角。整个圆周 $2\pi r$ 相当于 $2\pi$ 段这样的弧首尾相接，所以一整圈是 $2\pi$ rad。于是由 $360^{\circ} = 2\pi$ rad 得 $180^{\circ} = \pi$ rad。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A sector has area $27\ \mathrm{cm}^{2}$ and central angle $1.5$ rad. Find its radius and its arc length.</span><span data-lang="zh">一扇形面积为 $27\ \mathrm{cm}^{2}$，圆心角 $1.5$ rad。求其半径与弧长。</span></summary>
+      <div class="sg-a"><p data-lang="en">$A = \tfrac{1}{2} r^{2} \theta$ gives $r^{2} = \tfrac{2A}{\theta} = \tfrac{54}{1.5} = 36$, so $r = 6\ \mathrm{cm}$. Then $s = r\theta = 6(1.5) = 9\ \mathrm{cm}$. Check: $\tfrac{1}{2}(36)(1.5) = 27$.</p><p data-lang="zh">由 $A = \tfrac{1}{2} r^{2} \theta$ 得 $r^{2} = \tfrac{2A}{\theta} = \tfrac{54}{1.5} = 36$，故 $r = 6\ \mathrm{cm}$。再由 $s = r\theta = 6(1.5) = 9\ \mathrm{cm}$。检验：$\tfrac{1}{2}(36)(1.5) = 27$。</p></div>
     </details>
   </div>
 </section>
@@ -1328,12 +1502,12 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- EXAM STRATEGY -->
 <section class="section" id="exam-strategy">
   <div class="section-label"><span data-lang="en">Exam Tactics</span><span data-lang="zh">考试技巧</span></div>
-  <h2><span data-lang="en">Exam Strategy and Common Pitfalls</span><span data-lang="zh">考试策略与常见陷阱</span></h2>
+  <h2><span data-lang="en">Exam Strategy and Pitfalls</span><span data-lang="zh">考试策略与易错点</span></h2>
 
   <div class="concept-box" data-course="hl">
     <strong><span data-lang="en">HL exam format</span><span data-lang="zh">HL 考试形式</span></strong>
-    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) are 2 hours each and are each worth 30%; both have a Section A of short-response questions and a Section B of extended-response questions, all compulsory. Paper 3 (HL only, technology required) is 1 hour, worth 20%, with two compulsory extended-response questions. The external papers total 5 hours (80%); the internal assessment, a mathematical exploration, is the other 20%.</p>
-    <p data-lang="zh">Paper 1（不允许技术工具）与 Paper 2（必须使用技术工具）各 2 小时，各占 30%；两卷均有 Section A 短答题与 Section B 长答题，全部必答。Paper 3（仅 HL，必须使用技术工具）1 小时，占 20%，含两道必答长答题。外部考试共 5 小时（80%）；内部评估（<code>internal assessment</code>，数学探究 <code>exploration</code>）占其余 20%。</p>
+    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) are 2 hours each and are each worth 30%; both have a Section A of short-response questions and a Section B of extended-response questions, all compulsory. Paper 3 (HL only, technology required) is worth 20% and has two compulsory extended-response questions. The external papers are worth 80% in total; the internal assessment, a mathematical exploration, is the other 20%.</p>
+    <p data-lang="zh">Paper 1（不允许技术工具）与 Paper 2（必须使用技术工具）各 2 小时，各占 30%；两卷均有 Section A 短答题与 Section B 长答题，全部必答。Paper 3（仅 HL，必须使用技术工具）占 20%，含两道必答长答题。外部考试合计占 80%；内部评估（<code>internal assessment</code>，数学探究 <code>exploration</code>）占其余 20%。</p>
   </div>
 
   <div class="concept-box" data-course="sl">
@@ -1349,16 +1523,16 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li data-lang="zh"><strong>先写公式再代值。</strong>单独一行写 $V = \tfrac{4}{3} \pi r^{3}$，方法一目了然；即使后面算错，也能逐步核对代入。</li>
       <li data-lang="en"><strong>Decide exact form vs a rounded decimal.</strong> If the question says "in terms of $\pi$", leave the answer as $288 \pi$, not $904.78$. If it asks for a numerical value to a stated accuracy, do not leave $\pi$ in the answer.</li>
       <li data-lang="zh"><strong>区分精确值与取整小数。</strong>题目说“以 $\pi$ 表示”则留 $288 \pi$，不写 $904.78$。若要求按指定精度给出数值，则答案中不要留 $\pi$。</li>
-      <li data-lang="en"><strong>Compute the slant before the cone surface.</strong> The slip "$\pi r h + \pi r^{2}$" with $h$ in place of $l$ is the classic wrong setup.</li>
-      <li data-lang="zh"><strong>圆锥表面积前先算斜高。</strong>把 $h$ 当 $l$ 写成“$\pi r h + \pi r^{2}$”是典型的错误列式。</li>
+      <li data-lang="en"><strong>Compute the slant before the cone surface.</strong> The slip "$\pi r h + \pi r^{2}$" with $h$ in place of $l$ is a wrong setup.</li>
+      <li data-lang="zh"><strong>圆锥表面积前先算斜高。</strong>把 $h$ 当 $l$ 写成“$\pi r h + \pi r^{2}$”是错误的列式。</li>
     </ul>
   </div>
 
   <div class="concept-box">
     <strong><span data-lang="en">3D geometry</span><span data-lang="zh">三维几何</span></strong>
     <ul class="sg-list">
-      <li data-lang="en"><strong>Always draw the figure.</strong> A labelled diagram with the right triangle picked out shows which lengths you are using; a bare formula hides the setup.</li>
-      <li data-lang="zh"><strong>必须画图。</strong>标注顶点并标出所用直角三角形，能清楚表明你用的是哪些长度；只写公式会把列式过程藏起来。</li>
+      <li data-lang="en"><strong>Always draw the figure.</strong> A labelled diagram with the right triangle picked out shows which lengths you are using.</li>
+      <li data-lang="zh"><strong>必须画图。</strong>标注顶点并标出所用直角三角形，能清楚表明你用的是哪些长度。</li>
       <li data-lang="en"><strong>For "angle between line and base", drop the perpendicular from the upper point to the base.</strong> The right triangle has the perpendicular (vertical edge) opposite the angle and the projection on the base adjacent.</li>
       <li data-lang="zh"><strong>“直线与底面的夹角”：从上方点向底面作垂线。</strong>所得直角三角形中，垂线（铅直棱）为对边，底面投影为邻边。</li>
     </ul>
@@ -1398,7 +1572,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Cylinder total surface (closed)?</span><span data-lang="zh">圆柱封闭总表面积？</span></div><div class="flashcard-back">$$S = 2 \pi r^{2} + 2 \pi r h$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Pyramid volume?</span><span data-lang="zh">棱锥体积？</span></div><div class="flashcard-back">$$V = \tfrac{1}{3} B \, h$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Slant height of a right circular cone?</span><span data-lang="zh">正圆锥的斜高？</span></div><div class="flashcard-back">$$l = \sqrt{r^{2} + h^{2}}$$</div></div></div>
-    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Degrees to radians?</span><span data-lang="zh">角度转弧度？</span></div><div class="flashcard-back">$$\theta_{\text{rad}} = \theta^{\circ} \cdot \tfrac{\pi}{180}$$</div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Degrees to radians?</span><span data-lang="zh">角度转弧度？</span></div><div class="flashcard-back">$$\theta^{\circ} \times \tfrac{\pi}{180}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Arc length (radians)?</span><span data-lang="zh">弧长（弧度）？</span></div><div class="flashcard-back">$$s = r \theta$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Sector area (radians)?</span><span data-lang="zh">扇形面积（弧度）？</span></div><div class="flashcard-back">$$A = \tfrac{1}{2} r^{2} \theta$$</div></div></div>
   </div>
@@ -1438,7 +1612,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="quiz" data-answer="0">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">In a square-based pyramid with base side $6 \text{ cm}$ and apex directly above the centre of the base at height $4 \text{ cm}$, the angle between an edge from apex to base vertex and the base is closest to:</span><span data-lang="zh">底为边长 $6 \text{ cm}$ 正方形的棱锥，顶点位于底面中心正上方高 $4 \text{ cm}$ 处。从顶点到底面顶点的棱与底面所成的夹角最接近：</span></div><div class="quiz-number">Q3</div></div>
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">In a square-based pyramid with base side $6 \ \mathrm{cm}$ and apex directly above the centre of the base at height $4 \ \mathrm{cm}$, the angle between an edge from apex to base vertex and the base is closest to:</span><span data-lang="zh">底为边长 $6 \ \mathrm{cm}$ 正方形的棱锥，顶点位于底面中心正上方高 $4 \ \mathrm{cm}$ 处。从顶点到底面顶点的棱与底面所成的夹角最接近：</span></div><div class="quiz-number">Q3</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$43.3^{\circ}$</div>
       <div class="quiz-opt" data-idx="1">$33.7^{\circ}$</div>
@@ -1464,15 +1638,15 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="quiz" data-answer="1">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A sector has radius $8 \text{ cm}$ and area $24 \text{ cm}^{2}$. Its arc length is:</span><span data-lang="zh">一扇形半径 $8 \text{ cm}$，面积 $24 \text{ cm}^{2}$。弧长为：</span></div><div class="quiz-number">Q5</div></div>
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A sector has radius $8 \ \mathrm{cm}$ and area $24 \ \mathrm{cm}^{2}$. Its arc length is:</span><span data-lang="zh">一扇形半径 $8 \ \mathrm{cm}$，面积 $24 \ \mathrm{cm}^{2}$。弧长为：</span></div><div class="quiz-number">Q5</div></div>
     <div class="quiz-options">
-      <div class="quiz-opt" data-idx="0">$3 \text{ cm}$</div>
-      <div class="quiz-opt" data-idx="1">$6 \text{ cm}$</div>
-      <div class="quiz-opt" data-idx="2">$8 \text{ cm}$</div>
-      <div class="quiz-opt" data-idx="3">$12 \text{ cm}$</div>
+      <div class="quiz-opt" data-idx="0">$3 \ \mathrm{cm}$</div>
+      <div class="quiz-opt" data-idx="1">$6 \ \mathrm{cm}$</div>
+      <div class="quiz-opt" data-idx="2">$8 \ \mathrm{cm}$</div>
+      <div class="quiz-opt" data-idx="3">$12 \ \mathrm{cm}$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">From $A = \tfrac{1}{2} r^{2} \theta$: $24 = \tfrac{1}{2} (64) \theta = 32 \theta$, so $\theta = 3/4$ radians. Then $s = r \theta = 8 \cdot 3/4 = 6 \text{ cm}$.</span><span data-lang="zh">由 $A = \tfrac{1}{2} r^{2} \theta$：$24 = 32 \theta$，故 $\theta = 3/4$ 弧度。再由 $s = r \theta = 8 \cdot 3/4 = 6 \text{ cm}$。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">First find $\theta$ from the area: $\theta = 2 A / r^{2} = 48 / 64 = 3/4$. Then arc $s = r \theta = 6 \text{ cm}$.</span><span data-lang="zh">先由面积求 $\theta$：$\theta = 2 A / r^{2} = 48 / 64 = 3/4$。再算弧长 $s = r \theta = 6 \text{ cm}$。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">From $A = \tfrac{1}{2} r^{2} \theta$: $24 = \tfrac{1}{2} (64) \theta = 32 \theta$, so $\theta = 3/4$ radians. Then $s = r \theta = 8 \cdot 3/4 = 6 \ \mathrm{cm}$.</span><span data-lang="zh">由 $A = \tfrac{1}{2} r^{2} \theta$：$24 = \tfrac{1}{2} (64) \theta = 32 \theta$，故 $\theta = 3/4$ 弧度。再由 $s = r \theta = 8 \cdot 3/4 = 6 \ \mathrm{cm}$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">First find $\theta$ from the area: $\theta = 2 A / r^{2} = 48 / 64 = 3/4$. Then arc $s = r \theta = 6 \ \mathrm{cm}$.</span><span data-lang="zh">先由面积求 $\theta$：$\theta = 2 A / r^{2} = 48 / 64 = 3/4$。再算弧长 $s = r \theta = 6 \ \mathrm{cm}$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 </section>
@@ -1510,11 +1684,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="section-label" data-lang="zh">下一步</div>
   <h2><span data-lang="en">IB Paper-Style Practice</span><span data-lang="zh">IB 试卷风格练习</span></h2>
   <div style="background:var(--accent-light);border-left:4px solid var(--accent);border-radius:var(--radius);padding:20px 24px;margin:12px 0;">
-    <p data-lang="en" style="margin-bottom:16px;">C1 Practice and Solutions are on the roadmap. They will ship under <code>Practice Questions/Unit_C1_*.html</code> with the bilingual built-in pattern.</p>
-    <p data-lang="zh" style="margin-bottom:16px;">C1 配套的 Practice 与 Solutions 已在排期，上线后位于 <code>Practice Questions/Unit_C1_*.html</code>，采用双语内嵌格式。</p>
+    <p data-lang="en" style="margin-bottom:16px;">IB exam-style questions for this unit: short and extended response, with and without technology, with worked solutions. Use them after the in-page quiz and flashcards.</p>
+    <p data-lang="zh" style="margin-bottom:16px;">本单元的 IB 考试风格题：短答与长答，含不使用与使用技术工具的题目，配解题过程。建议在做完本页测验与闪卡后再来。</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <a href="../Practice%20Questions/Unit_A2_Exponents_and_Logarithms_Practice.html" style="display:inline-block;padding:10px 22px;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;"><span data-lang="en">A2 Practice (template) →</span><span data-lang="zh">A2 练习题（模板）→</span></a>
-      <a href="../Practice%20Questions/Unit_A5_Proof_and_Algebraic_Manipulation_Practice.html" style="display:inline-block;padding:10px 22px;background:#fff;color:var(--accent);text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;border:1px solid var(--accent);"><span data-lang="en">A5 Practice (most recent) →</span><span data-lang="zh">A5 练习题（最新）→</span></a>
+      <a href="../Practice%20Questions/Unit_C1_Surface_Areas_Volumes_Circles_Practice.html" style="display:inline-block;padding:10px 22px;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;"><span data-lang="en">Practice Questions →</span><span data-lang="zh">练习题 →</span></a>
     </div>
   </div>
 </section>
@@ -1536,7 +1709,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <section class="section" id="how-to-use">
   <div class="section-label"><span data-lang="en">Read me first</span><span data-lang="zh">先读这里</span></div>
   <h2><span data-lang="en">How to use this guide</span><span data-lang="zh">本指南使用说明</span></h2>
-  <p><span data-lang="en">C1 is the geometry foundation. The whole unit is on both the SL and the HL syllabus. The mistakes here are not conceptual; they are unit slips, forgotten factors of $\pi$, and the perennial habit of working in degrees when the formula expects radians. Drill the formulas, then drill the unit conversions.</span><span data-lang="zh">C1 是几何基础。整单元同时属于 SL 与 HL 大纲。本单元的错误几乎都不是概念错误，而是单位失误、漏写 $\pi$ 因子，以及公式要求弧度时却用了角度的老毛病。先把公式背熟，再把单位换算练熟。</span></p>
+  <p><span data-lang="en">C1 is the geometry foundation. The whole unit is on both the SL and the HL syllabus. The traps here are unit slips, forgotten factors of $\pi$, and working in degrees when the formula expects radians. Drill the formulas, then drill the unit conversions.</span><span data-lang="zh">C1 是几何基础。整单元同时属于 SL 与 HL 大纲。本单元的陷阱是单位失误、漏写 $\pi$ 因子，以及公式要求弧度时却用了角度。先把公式背熟，再把单位换算练熟。</span></p>
+  <p><a href="https://openstax.org/details/books/precalculus-2e" target="_blank" rel="noopener"><span data-lang="en">For a second explanation of radians, arc length and sector area: OpenStax Precalculus 2e (free textbook)</span><span data-lang="zh">弧度、弧长与扇形面积的另一种讲解：OpenStax Precalculus 2e（免费教材）</span></a></p>
 
   <div class="two-col">
     <div class="card">
@@ -1546,14 +1720,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     </div>
     <div class="card">
       <div class="card-header"><div class="card-icon icon-purple">★</div><div class="card-title"><span data-lang="en">If you are going for a 7</span><span data-lang="zh">如果你目标是 7 分</span></div></div>
-      <p style="font-size: 0.95rem;" data-lang="en">Draw the figure for every 3D problem. Identify the foot of the perpendicular before reaching for a trigonometric ratio. Convert every angle to radians when calculus or rotation enters; an arc length computed with degrees plugged into $s = r \theta$ is the canonical wrong answer.</p>
-      <p style="font-size: 0.95rem;" data-lang="zh">每道三维题都要画图。在动用三角比之前先找到垂足。一旦涉及微积分或旋转，所有角都换成弧度；把角度代入 $s = r \theta$ 算弧长是标志性错答。</p>
+      <p style="font-size: 0.95rem;" data-lang="en">Draw the figure for every 3D problem. Identify the foot of the perpendicular before reaching for a trigonometric ratio. Convert every angle to radians when calculus or rotation enters; an arc length computed with degrees plugged into $s = r \theta$ is wrong.</p>
+      <p style="font-size: 0.95rem;" data-lang="zh">每道三维题都要画图。在动用三角比之前先找到垂足。一旦涉及微积分或旋转，所有角都换成弧度；把角度代入 $s = r \theta$ 算出的弧长是错的。</p>
     </div>
   </div>
 
   <div class="concept-box green">
     <strong><span data-lang="en">SL and HL</span><span data-lang="zh">SL 与 HL</span></strong>
-    <span data-lang="en">Every section of C1 is on both the SL and the HL syllabus, so the SL view (the course button in the header) keeps all the teaching content. Only the exam-format notes in Exam Strategy differ by course, plus one optional paragraph in the Topic C1.4 "Going deeper" note that uses vectors from Unit C3 (HL) and shows only in the HL view.</span><span data-lang="zh">C1 的每一节都同时属于 SL 与 HL 大纲，因此 SL 视图（页眉中的课程按钮）保留全部教学内容。只有“考试策略”中的考试形式说明因课程而异；另外，Topic C1.4“深入”注释中有一段用到 C3 单元（HL）的向量，仅在 HL 视图中显示。</span>
+    <span data-lang="en">Every section of C1 is on both the SL and the HL syllabus, so the SL view (the course button in the header) keeps all the teaching content. Only the exam-format notes in Exam Strategy differ by course.</span><span data-lang="zh">C1 的每一节都同时属于 SL 与 HL 大纲，因此 SL 视图（页眉中的课程按钮）保留全部教学内容。只有“考试策略”中的考试形式说明因课程而异。</span>
   </div>
 </section>
   </div>
@@ -1936,6 +2110,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -2007,10 +2187,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();

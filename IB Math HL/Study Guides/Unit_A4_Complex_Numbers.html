@@ -819,20 +819,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -861,8 +869,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <meta name="dingrui:courses" content="hl,sl">
@@ -886,7 +894,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -907,7 +915,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -951,7 +959,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">23 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">22 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
         <a class="sidebar-course-link" href="Unit_A1_Sequences_and_Series.html"><span data-lang="en">Unit A1: Sequences &amp; Series</span><span data-lang="zh">单元 A1：数列与级数</span></a>
         <a class="sidebar-course-link" href="Unit_A2_Exponents_and_Logarithms.html"><span data-lang="en">Unit A2: Exponents &amp; Logarithms</span><span data-lang="zh">单元 A2：指数与对数</span></a>
@@ -963,7 +971,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
         <a class="sidebar-course-link" href="Unit_B3_Functions_with_Asymptotes.html"><span data-lang="en">Unit B3: Functions with Asymptotes</span><span data-lang="zh">单元 B3：含渐近线的函数</span></a>
         <a class="sidebar-course-link" href="Unit_B4_Trigonometric_Functions.html"><span data-lang="en">Unit B4: Trigonometric Functions</span><span data-lang="zh">单元 B4：三角函数</span></a>
         <a class="sidebar-course-link" href="Unit_B5_Transformations_of_Graphs_and_Functions.html"><span data-lang="en">Unit B5: Transformations of Graphs and Functions</span><span data-lang="zh">单元 B5：图像与函数的变换</span></a>
-        <a class="sidebar-course-link" href="https://www.dingruischolars.com/signup?utm_source=notes&utm_medium=crosslink_lock&utm_campaign=ib_math_hl&utm_content=unit_a4_complex_numbers__gated_en"><span data-lang="en">Unit C: Geometry</span><span data-lang="zh">单元 C：几何</span></a>
         <a class="sidebar-course-link" href="Unit_C1_Surface_Areas_Volumes_Circles.html"><span data-lang="en">Unit C1: Surface Areas, Volumes and Measurement in Circles</span><span data-lang="zh">单元 C1：表面积、体积与圆的度量</span></a>
         <a class="sidebar-course-link" href="Unit_C2_Trigonometry_Applications.html"><span data-lang="en">Unit C2: Trigonometry and its Applications</span><span data-lang="zh">单元 C2：三角学及其应用</span></a>
         <a class="sidebar-course-link" href="Unit_C3_Vectors.html"><span data-lang="en">Unit C3: Vectors</span><span data-lang="zh">单元 C3：向量</span></a>
@@ -993,7 +1000,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </p>
   <div class="hero-meta">
     <span class="chip chip-maroon">IB AA HL · Topic 1.12–1.14</span>
-    <span class="chip chip-purple"><span data-lang="en">6 Concepts</span><span data-lang="zh">6 个核心概念</span></span>
     <span class="chip chip-gold"><span data-lang="en">HL-only</span><span data-lang="zh">仅 HL</span></span>
   </div>
 </section>
@@ -1089,22 +1095,24 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example: Arithmetic in Cartesian form</span><span data-lang="zh">例题：笛卡尔形式下的运算</span></summary>
   <div class="worked-solution" data-lang="en">
-    <p><strong>Problem:</strong> Let $z_1 = 3 + 2i$ and $z_2 = 1 - 4i$. Compute (a) $z_1 + z_2$, (b) $z_1 z_2$, (c) $\dfrac{z_1}{z_2}$, (d) $|z_1|$.</p>
-    <p><strong>(a) Sum.</strong> $z_1 + z_2 = (3 + 1) + (2 - 4)i = 4 - 2i$.</p>
+    <p><strong>Problem:</strong> Let $z_1 = 3 + 2i$ and $z_2 = 1 - 4i$. Compute (a) $z_1 + z_2$ and $z_1 - z_2$, (b) $z_1 z_2$, (c) $\dfrac{z_1}{z_2}$, (d) $|z_1|$.</p>
+    <p><strong>(a) Sum and difference.</strong> $z_1 + z_2 = (3 + 1) + (2 - 4)i = 4 - 2i$ and $z_1 - z_2 = (3 - 1) + (2 + 4)i = 2 + 6i$.</p>
     <p><strong>(b) Product.</strong></p>
     $$ z_1 z_2 = (3 + 2i)(1 - 4i) = 3 - 12i + 2i - 8i^2 = 3 - 10i + 8 = 11 - 10i. $$
     <p><strong>(c) Quotient.</strong> Multiply top and bottom by $\bar{z}_2 = 1 + 4i$:</p>
     $$ \frac{z_1}{z_2} = \frac{(3 + 2i)(1 + 4i)}{(1 - 4i)(1 + 4i)} = \frac{3 + 12i + 2i + 8i^2}{1 + 16} = \frac{-5 + 14i}{17} = -\tfrac{5}{17} + \tfrac{14}{17} i. $$
     <p><strong>(d) Modulus.</strong> $|z_1| = \sqrt{3^2 + 2^2} = \sqrt{13}$.</p>
+    <p><strong>Check with the conjugate.</strong> $z_1 \bar z_1 = (3 + 2i)(3 - 2i) = 9 + 4 = 13 = |z_1|^2$, which agrees.</p>
   </div>
   <div class="worked-solution" data-lang="zh">
-    <p><strong>题目：</strong>设 $z_1 = 3 + 2i$，$z_2 = 1 - 4i$。计算 (a) $z_1 + z_2$，(b) $z_1 z_2$，(c) $\dfrac{z_1}{z_2}$，(d) $|z_1|$。</p>
-    <p><strong>(a) 和。</strong>$z_1 + z_2 = (3 + 1) + (2 - 4)i = 4 - 2i$。</p>
+    <p><strong>题目：</strong>设 $z_1 = 3 + 2i$，$z_2 = 1 - 4i$。计算 (a) $z_1 + z_2$ 与 $z_1 - z_2$，(b) $z_1 z_2$，(c) $\dfrac{z_1}{z_2}$，(d) $|z_1|$。</p>
+    <p><strong>(a) 和与差。</strong>$z_1 + z_2 = (3 + 1) + (2 - 4)i = 4 - 2i$，$z_1 - z_2 = (3 - 1) + (2 + 4)i = 2 + 6i$。</p>
     <p><strong>(b) 积。</strong></p>
     $$ z_1 z_2 = (3 + 2i)(1 - 4i) = 3 - 12i + 2i - 8i^2 = 3 - 10i + 8 = 11 - 10i. $$
     <p><strong>(c) 商。</strong>分子分母同乘 $\bar{z}_2 = 1 + 4i$：</p>
     $$ \frac{z_1}{z_2} = \frac{(3 + 2i)(1 + 4i)}{(1 - 4i)(1 + 4i)} = \frac{3 + 12i + 2i + 8i^2}{1 + 16} = \frac{-5 + 14i}{17} = -\tfrac{5}{17} + \tfrac{14}{17} i. $$
     <p><strong>(d) 模（<code>modulus</code>）。</strong>$|z_1| = \sqrt{3^2 + 2^2} = \sqrt{13}$。</p>
+    <p><strong>用共轭验算。</strong>$z_1 \bar z_1 = (3 + 2i)(3 - 2i) = 9 + 4 = 13 = |z_1|^2$，结果一致。</p>
   </div>
   </details>
 
@@ -1131,13 +1139,15 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <div data-lang="en">
 <p>The point of insisting that <em>every</em> non-zero complex number has a multiplicative inverse is that $\mathbb{C}$ is closed under division: every quotient lives in $\mathbb{C}$ again. The formula is</p>
 $$ \frac{1}{a + bi} = \frac{a - bi}{a^2 + b^2}, \qquad (a, b) \ne (0, 0). $$
-<p>This guarantees that all the algebra you know (polynomial long division, partial fractions, factoring) works over $\mathbb{C}$ exactly as it does over $\mathbb{R}$. The bonus is that $\mathbb{C}$ is also <em>algebraically closed</em> (every non-constant polynomial has a root): that's the fundamental theorem of algebra. We'll see one consequence in §A4.6: a real polynomial of degree $n$ has exactly $n$ roots, counted with multiplicity, when complex roots are allowed.</p>
+<p>This guarantees that all the algebra you know (polynomial long division, partial fractions, factoring) works over $\mathbb{C}$ exactly as it does over $\mathbb{R}$.</p>
+<p>The bonus is that $\mathbb{C}$ is also <em>algebraically closed</em> (every non-constant polynomial has a root): that's the fundamental theorem of algebra. We'll see one consequence in §A4.6: a real polynomial of degree $n$ has exactly $n$ roots, counted with multiplicity, when complex roots are allowed.</p>
 <p>One thing $\mathbb{C}$ <em>loses</em> compared to $\mathbb{R}$: there is no consistent ordering "$z &lt; w$" that respects arithmetic. So inequalities only ever apply to real quantities (modulus, real part, imaginary part), not to complex numbers themselves.</p>
 </div>
 <div data-lang="zh">
 <p>之所以坚持<em>每个</em>非零复数都有乘法逆元，是因为 $\mathbb{C}$ 对除法封闭：任何商仍属于 $\mathbb{C}$。具体公式是</p>
 $$ \frac{1}{a + bi} = \frac{a - bi}{a^2 + b^2}, \qquad (a, b) \ne (0, 0). $$
-<p>这保证了你熟悉的所有代数（多项式长除法、部分分式、因式分解）在 $\mathbb{C}$ 上的运作方式与 $\mathbb{R}$ 上完全一致。额外的好处是 $\mathbb{C}$ 还是<em>代数封闭的</em>（任何非常数多项式都有根），这就是代数基本定理（<code>fundamental theorem of algebra</code>）。§A4.6 中会看到一个推论：$n$ 次实系数多项式在允许复根时恰好有 $n$ 个根（按重数计）。</p>
+<p>这保证了你熟悉的所有代数（多项式长除法、部分分式、因式分解）在 $\mathbb{C}$ 上的运作方式与 $\mathbb{R}$ 上完全一致。</p>
+<p>额外的好处是 $\mathbb{C}$ 还是<em>代数封闭的</em>（任何非常数多项式都有根），这就是代数基本定理（<code>fundamental theorem of algebra</code>）。§A4.6 中会看到一个推论：$n$ 次实系数多项式在允许复根时恰好有 $n$ 个根（按重数计）。</p>
 <p>$\mathbb{C}$ 相对于 $\mathbb{R}$ 也<em>失去</em>了一样东西：不存在与算术兼容的统一序"$z &lt; w$"。所以不等式只能用于实量（模、实部、虚部），而不能用于复数本身。</p>
 </div>
     </div>
@@ -1166,8 +1176,12 @@ $$ \frac{1}{a + bi} = \frac{a - bi}{a^2 + b^2}, \qquad (a, b) \ne (0, 0). $$
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">When a question asks for an answer in the form $a + bi$, finish in exactly that form: a single fraction such as $\frac{-5 + 14i}{17}$ is not yet in that form, so split it into $-\tfrac{5}{17} + \tfrac{14}{17} i$. When you equate real and imaginary parts, write the two real equations on separate lines before solving, and reject any solution where $a$ or $b$ is not real, since $a, b \in \mathbb{R}$. Paper 1 allows no technology, so practise the conjugate method by hand.</p>
-    <p data-lang="zh">题目要求写成 $a + bi$ 形式时，最终答案就要恰好是这个形式：像 $\frac{-5 + 14i}{17}$ 这样的单个分式还不是该形式，要拆成 $-\tfrac{5}{17} + \tfrac{14}{17} i$。比较实部与虚部时，先把两个实方程分两行写出再求解，并舍去 $a$ 或 $b$ 不是实数的解，因为 $a, b \in \mathbb{R}$。Paper 1 不允许使用技术工具（<code>no technology</code>），所以共轭法要练到能手算。</p>
+    <p data-lang="en">When a question asks for an answer in the form $a + bi$, finish in exactly that form: a single fraction such as $\frac{-5 + 14i}{17}$ is not yet in that form, so split it into $-\tfrac{5}{17} + \tfrac{14}{17} i$.</p>
+    <p data-lang="zh">题目要求写成 $a + bi$ 形式时，最终答案就要恰好是这个形式：像 $\frac{-5 + 14i}{17}$ 这样的单个分式还不是该形式，要拆成 $-\tfrac{5}{17} + \tfrac{14}{17} i$。</p>
+    <p data-lang="en">When you equate real and imaginary parts, write the two real equations on separate lines before solving, and reject any solution where $a$ or $b$ is not real, since $a, b \in \mathbb{R}$.</p>
+    <p data-lang="zh">比较实部与虚部时，先把两个实方程分两行写出再求解，并舍去 $a$ 或 $b$ 不是实数的解，因为 $a, b \in \mathbb{R}$。</p>
+    <p data-lang="en">Paper 1 allows no technology, so practise the conjugate method by hand.</p>
+    <p data-lang="zh">Paper 1 不允许使用技术工具（<code>no technology</code>），所以共轭法要练到能手算。</p>
   </div>
 
   <div class="sg-check">
@@ -1183,6 +1197,10 @@ $$ \frac{1}{a + bi} = \frac{a - bi}{a^2 + b^2}, \qquad (a, b) \ne (0, 0). $$
     <details class="sg-q">
       <summary><span data-lang="en">Find the real numbers $x$ and $y$ such that $(x + yi)(2 - i) = 8 + i$.</span><span data-lang="zh">求实数 $x$ 与 $y$，使 $(x + yi)(2 - i) = 8 + i$。</span></summary>
       <div class="sg-a"><p data-lang="en">Expand: $(x + yi)(2 - i) = 2x - xi + 2yi - yi^2 = (2x + y) + (2y - x)i$. Equate parts: $2x + y = 8$ and $2y - x = 1$. From the second, $x = 2y - 1$; substitute: $2(2y - 1) + y = 8$, so $5y = 10$, $y = 2$ and $x = 3$. Check: $(3 + 2i)(2 - i) = 6 - 3i + 4i + 2 = 8 + i$.</p><p data-lang="zh">展开：$(x + yi)(2 - i) = 2x - xi + 2yi - yi^2 = (2x + y) + (2y - x)i$。比较两部分：$2x + y = 8$，$2y - x = 1$。由第二式得 $x = 2y - 1$；代入：$2(2y - 1) + y = 8$，故 $5y = 10$，$y = 2$，$x = 3$。验算：$(3 + 2i)(2 - i) = 6 - 3i + 4i + 2 = 8 + i$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the definition of the imaginary unit $i$, and hence simplify $i^3$.</span><span data-lang="zh">写出虚数单位 $i$ 的定义，并据此化简 $i^3$。</span></summary>
+      <div class="sg-a"><p data-lang="en">$i$ is the number with $i^2 = -1$. Hence $i^3 = i^2 \cdot i = -i$.</p><p data-lang="zh">$i$ 是满足 $i^2 = -1$ 的数。因此 $i^3 = i^2 \cdot i = -i$。</p></div>
     </details>
   </div>
 
@@ -1220,6 +1238,7 @@ $$ \frac{1}{a + bi} = \frac{a - bi}{a^2 + b^2}, \qquad (a, b) \ne (0, 0). $$
       <li>Give the principal argument in the interval $-\pi &lt; \arg z \le \pi$.</li>
       <li>Convert between Cartesian form and modulus-argument form $r\operatorname{cis}\theta$.</li>
       <li>Interpret the sum $z_1 + z_2$ as vector addition on an Argand diagram.</li>
+      <li>Interpret $|z_1 - z_2|$ as the distance between the points $z_1$ and $z_2$ on an Argand diagram.</li>
     </ul>
     <ul data-lang="zh">
       <li>把复数 $z = a + bi$ 画（<code>plot</code>）在阿尔冈图（<code>Argand diagram</code>）上的点 $(a, b)$ 处。</li>
@@ -1227,6 +1246,7 @@ $$ \frac{1}{a + bi} = \frac{a - bi}{a^2 + b^2}, \qquad (a, b) \ne (0, 0). $$
       <li>给出区间 $-\pi &lt; \arg z \le \pi$ 内的主辐角（<code>principal argument</code>）。</li>
       <li>在笛卡尔形式与模-辐角形式 $r\operatorname{cis}\theta$ 之间互相转换（<code>convert</code>）。</li>
       <li>把和 $z_1 + z_2$ 解释（<code>interpret</code>）为阿尔冈图上的向量加法。</li>
+      <li>把 $|z_1 - z_2|$ 解释为阿尔冈图上点 $z_1$ 与点 $z_2$ 之间的距离。</li>
     </ul>
   </div>
 
@@ -1250,32 +1270,63 @@ $$ \frac{1}{a + bi} = \frac{a - bi}{a^2 + b^2}, \qquad (a, b) \ne (0, 0). $$
     复平面以实轴为水平轴、虚轴为垂直轴。复数 $z = a + bi$ 对应点 $(a, b)$：也即位置向量 $\binom{a}{b}$。这样复数的加法就是向量加法：$(z_1 + z_2)$ 在以 $z_1$、$z_2$ 为邻边的平行四边形的顶端。乘法<em>不是</em>按分量相乘：其几何意义（旋转 + 缩放）要靠极坐标形式（<code>polar form</code>）才能看清。
   </div>
 
-  <div class="argand-figure">
-    <svg viewBox="0 0 360 280" role="img" aria-label="Argand diagram showing z = a + bi as a point with modulus r and argument theta">
-      <line class="grid" x1="0" y1="140" x2="360" y2="140"/>
-      <line class="grid" x1="180" y1="0" x2="180" y2="280"/>
-      <line class="axis" x1="20" y1="140" x2="340" y2="140" marker-end="url(#arrowR)"/>
-      <line class="axis" x1="180" y1="260" x2="180" y2="20" marker-end="url(#arrowU)"/>
-      <defs>
-        <marker id="arrowR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="currentColor"/></marker>
-        <marker id="arrowU" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="currentColor"/></marker>
-      </defs>
-      <text x="345" y="135">Re</text>
-      <text x="186" y="20">Im</text>
-      <text x="172" y="135">0</text>
-      <line class="vec" x1="180" y1="140" x2="280" y2="60"/>
-      <circle class="pt" cx="280" cy="60" r="4"/>
-      <text x="288" y="55" class="lbl-accent">z = a + bi</text>
-      <line class="grid" x1="280" y1="60" x2="280" y2="140"/>
-      <line class="grid" x1="180" y1="60" x2="280" y2="60"/>
-      <text x="282" y="155">a</text>
-      <text x="160" y="65">b</text>
-      <path class="arc" d="M 220 140 A 40 40 0 0 0 211.2 115"/>
-      <text x="225" y="125" class="lbl-accent">θ</text>
-      <text x="220" y="95" class="lbl-accent">r</text>
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 466 352" role="img" aria-label="Argand diagram drawn to scale: z = 2 + i with modulus r = root 5 and argument theta; its conjugate 2 - i is the reflection of z in the real axis; w = -1 + 2i; z + w = 1 + 3i is the fourth vertex of the parallelogram on 0, z and w">
+    <line class="ax" x1="20.0" y1="236.0" x2="446.0" y2="236.0"/>
+    <polyline class="ax" points="438.5,239.6 446.0,236.0 438.5,232.4"/>
+    <line class="ax" x1="170.0" y1="332.0" x2="170.0" y2="20.0"/>
+    <polyline class="ax" points="173.6,27.5 170.0,20.0 166.4,27.5"/>
+    <line class="ax" x1="50.0" y1="232.5" x2="50.0" y2="239.5"/>
+    <text class="mut" data-lang="en" x="50.0" y="251.0" text-anchor="middle">−2</text><text class="mut" data-lang="zh" x="50.0" y="251.0" text-anchor="middle">−2</text>
+    <line class="ax" x1="110.0" y1="232.5" x2="110.0" y2="239.5"/>
+    <text class="mut" data-lang="en" x="110.0" y="251.0" text-anchor="middle">−1</text><text class="mut" data-lang="zh" x="110.0" y="251.0" text-anchor="middle">−1</text>
+    <line class="ax" x1="230.0" y1="232.5" x2="230.0" y2="239.5"/>
+    <text class="mut" data-lang="en" x="230.0" y="251.0" text-anchor="middle">1</text><text class="mut" data-lang="zh" x="230.0" y="251.0" text-anchor="middle">1</text>
+    <line class="ax" x1="290.0" y1="232.5" x2="290.0" y2="239.5"/>
+    <text class="mut" data-lang="en" x="285.0" y="251.0" text-anchor="end">2</text><text class="mut" data-lang="zh" x="285.0" y="251.0" text-anchor="end">2</text>
+    <line class="ax" x1="350.0" y1="232.5" x2="350.0" y2="239.5"/>
+    <text class="mut" data-lang="en" x="350.0" y="251.0" text-anchor="middle">3</text><text class="mut" data-lang="zh" x="350.0" y="251.0" text-anchor="middle">3</text>
+    <line class="ax" x1="410.0" y1="232.5" x2="410.0" y2="239.5"/>
+    <text class="mut" data-lang="en" x="410.0" y="251.0" text-anchor="middle">4</text><text class="mut" data-lang="zh" x="410.0" y="251.0" text-anchor="middle">4</text>
+    <line class="ax" x1="166.5" y1="296.0" x2="173.5" y2="296.0"/>
+    <text class="mut" data-lang="en" x="163.0" y="300.0" text-anchor="end">−1</text><text class="mut" data-lang="zh" x="163.0" y="300.0" text-anchor="end">−1</text>
+    <line class="ax" x1="166.5" y1="176.0" x2="173.5" y2="176.0"/>
+    <text class="mut" data-lang="en" x="163.0" y="180.0" text-anchor="end">1</text><text class="mut" data-lang="zh" x="163.0" y="180.0" text-anchor="end">1</text>
+    <line class="ax" x1="166.5" y1="116.0" x2="173.5" y2="116.0"/>
+    <text class="mut" data-lang="en" x="163.0" y="120.0" text-anchor="end">2</text><text class="mut" data-lang="zh" x="163.0" y="120.0" text-anchor="end">2</text>
+    <line class="ax" x1="166.5" y1="56.0" x2="173.5" y2="56.0"/>
+    <text class="mut" data-lang="en" x="163.0" y="60.0" text-anchor="end">3</text><text class="mut" data-lang="zh" x="163.0" y="60.0" text-anchor="end">3</text>
+    <text class="mut" data-lang="en" x="163.0" y="251.0" text-anchor="end">0</text><text class="mut" data-lang="zh" x="163.0" y="251.0" text-anchor="end">0</text>
+    <text class="lbl" data-lang="en" x="444.0" y="228.0" text-anchor="end">Re</text><text class="lbl" data-lang="zh" x="444.0" y="228.0" text-anchor="end">Re</text>
+    <text class="lbl" data-lang="en" x="178.0" y="30.0" text-anchor="start">Im</text><text class="lbl" data-lang="zh" x="178.0" y="30.0" text-anchor="start">Im</text>
+    <line class="ax thin dash" x1="290.0" y1="176.0" x2="230.0" y2="56.0"/>
+    <line class="ax thin dash" x1="110.0" y1="116.0" x2="230.0" y2="56.0"/>
+    <line class="c4 thin dash" x1="290.0" y1="176.0" x2="290.0" y2="296.0"/>
+    <line class="c1" x1="170.0" y1="236.0" x2="290.0" y2="176.0"/>
+    <polyline class="c1" points="284.9,182.6 290.0,176.0 281.7,176.1"/>
+    <line class="c2" x1="170.0" y1="236.0" x2="110.0" y2="116.0"/>
+    <polyline class="c2" points="116.6,121.1 110.0,116.0 110.1,124.3"/>
+    <line class="c3" x1="170.0" y1="236.0" x2="230.0" y2="56.0"/>
+    <polyline class="c3" points="231.0,64.3 230.0,56.0 224.2,62.0"/>
+    <circle class="dot" cx="290.0" cy="176.0" r="4.0"/>
+    <circle class="dot" cx="110.0" cy="116.0" r="4.0"/>
+    <circle class="dot" cx="230.0" cy="56.0" r="4.0"/>
+    <circle class="dot" cx="290.0" cy="296.0" r="4.0"/>
+    <path class="c1 thin" d="M 206.00,236.00 L 205.99,235.30 L 205.97,234.61 L 205.94,233.91 L 205.89,233.22 L 205.83,232.53 L 205.76,231.84 L 205.67,231.15 L 205.57,230.46 L 205.46,229.77 L 205.33,229.09 L 205.19,228.41 L 205.04,227.73 L 204.87,227.05 L 204.69,226.38 L 204.50,225.71 L 204.29,225.05 L 204.08,224.39 L 203.85,223.73 L 203.60,223.08 L 203.35,222.43 L 203.08,221.79 L 202.80,221.16 L 202.50,220.53 L 202.20,219.90"/>
+    <text class="c1t" data-lang="en" x="219.7" y="229.8" text-anchor="start">θ</text><text class="c1t" data-lang="zh" x="219.7" y="229.8" text-anchor="start">θ</text>
+    <text class="c1t" data-lang="en" x="221.4" y="188.8" text-anchor="middle">r = √5</text><text class="c1t" data-lang="zh" x="221.4" y="188.8" text-anchor="middle">r = √5</text>
+    <text class="c1t" data-lang="en" x="298.4" y="172.4" text-anchor="start">z = 2 + i</text><text class="c1t" data-lang="zh" x="298.4" y="172.4" text-anchor="start">z = 2 + i</text>
+    <text class="c1t" data-lang="en" x="298.4" y="191.6" text-anchor="start">= r(cos θ + i sin θ)</text><text class="c1t" data-lang="zh" x="298.4" y="191.6" text-anchor="start">= r(cos θ + i sin θ)</text>
+    <text class="c4t" data-lang="en" x="298.4" y="303.2" text-anchor="start">z̄ = 2 − i</text><text class="c4t" data-lang="zh" x="298.4" y="303.2" text-anchor="start">z̄ = 2 − i</text>
+    <text class="mut" data-lang="en" x="298.4" y="266.0" text-anchor="start">reflect z in Re axis</text><text class="mut" data-lang="zh" x="298.4" y="266.0" text-anchor="start">z 关于实轴的对称点</text>
+    <text class="c2t" data-lang="en" x="104.0" y="108.8" text-anchor="end">w = −1 + 2i</text><text class="c2t" data-lang="zh" x="104.0" y="108.8" text-anchor="end">w = −1 + 2i</text>
+    <text class="c3t" data-lang="en" x="238.4" y="48.8" text-anchor="start">z + w = 1 + 3i</text><text class="c3t" data-lang="zh" x="238.4" y="48.8" text-anchor="start">z + w = 1 + 3i</text>
     </svg>
-    <div class="argand-caption"><span data-lang="en">Figure 1. Argand diagram: $z = a + bi$ at $(a, b)$, modulus $r$, argument $\theta$.</span><span data-lang="zh">图 1。阿尔冈图（<code>Argand diagram</code>）：$z = a + bi$ 位于 $(a, b)$，模为 $r$，辐角为 $\theta$。</span></div>
-  </div>
+    <figcaption><span data-lang="en">Figure 1. Argand diagram drawn to scale (equal scales on both axes). The point $z = 2 + i$ sits at $(2, 1)$. Its distance from $0$ is the modulus $r = |z| = \sqrt{5}$, and the angle from the positive real axis is the argument $\theta$, so $z = r(\cos\theta + i\sin\theta)$ with $\tan\theta = \tfrac{1}{2}$ in quadrant I. The conjugate $\bar z = 2 - i$ is the reflection of $z$ in the real axis: same modulus, argument $-\theta$. With $w = -1 + 2i$, the sum $z + w = 1 + 3i$ is the fourth vertex of the parallelogram on $0$, $z$ and $w$ (dashed sides).</span><span data-lang="zh">图 1。按比例绘制的阿尔冈图（<code>Argand diagram</code>，两轴比例相同）。点 $z = 2 + i$ 位于 $(2, 1)$。它到 $0$ 的距离是模 $r = |z| = \sqrt{5}$，从正实轴量起的角是辐角 $\theta$，所以 $z = r(\cos\theta + i\sin\theta)$，其中 $\tan\theta = \tfrac{1}{2}$，且点在第 I 象限。共轭 $\bar z = 2 - i$ 是 $z$ 关于实轴的对称点：模相同，辐角为 $-\theta$。取 $w = -1 + 2i$，和 $z + w = 1 + 3i$ 是以 $0$、$z$、$w$ 为顶点的平行四边形的第四个顶点（虚线为对边）。</span></figcaption>
+  </figure>
+
+  <p data-lang="en">The same picture gives distances. If $z_1 = a_1 + b_1 i$ and $z_2 = a_2 + b_2 i$, then $|z_1 - z_2| = \sqrt{(a_1 - a_2)^2 + (b_1 - b_2)^2}$, which is the distance between the points $z_1$ and $z_2$ on the Argand diagram.</p>
+  <p data-lang="zh">同一幅图也能读出距离。若 $z_1 = a_1 + b_1 i$，$z_2 = a_2 + b_2 i$，则 $|z_1 - z_2| = \sqrt{(a_1 - a_2)^2 + (b_1 - b_2)^2}$，这正是阿尔冈图上点 $z_1$ 与点 $z_2$ 之间的距离。</p>
 
   <div class="formula-box">
     <div class="formula-label"><span data-lang="en">Polar form</span><span data-lang="zh">极坐标形式</span></div>
@@ -1288,7 +1339,7 @@ $$ \frac{1}{a + bi} = \frac{a - bi}{a^2 + b^2}, \qquad (a, b) \ne (0, 0). $$
     The principal argument $\arg(z)$ is conventionally in $(-\pi, \pi]$ (the convention used in this guide; some books use $[0, 2\pi)$). The shortcut $\theta = \arctan(b/a)$ <strong>only</strong> works in quadrants I and IV (where $a &gt; 0$). For quadrants II and III, add or subtract $\pi$:
     <div class="table-wrap" style="margin-top: 10px;">
       <table>
-        <thead><tr><th>Quadrant</th><th>Sign of $a, b$</th><th>$\arg(z)$</th></tr></thead>
+        <thead><tr><th>Quadrant</th><th>Signs of the real and imaginary parts</th><th>Principal argument</th></tr></thead>
         <tbody>
           <tr><td>I</td><td>$a &gt; 0, b \ge 0$</td><td>$\arctan(b/a) \in [0, \pi/2)$</td></tr>
           <tr><td>II</td><td>$a &lt; 0, b &gt; 0$</td><td>$\arctan(b/a) + \pi \in (\pi/2, \pi)$</td></tr>
@@ -1303,7 +1354,7 @@ $$ \frac{1}{a + bi} = \frac{a - bi}{a^2 + b^2}, \qquad (a, b) \ne (0, 0). $$
     主辐角（<code>principal argument</code>）$\arg(z)$ 通常取在 $(-\pi, \pi]$（本指南采用的约定；有些书用 $[0, 2\pi)$）。捷径 $\theta = \arctan(b/a)$ <strong>只</strong>在第 I、IV 象限（$a &gt; 0$）成立。在第 II、III 象限要加或减 $\pi$：
     <div class="table-wrap" style="margin-top: 10px;">
       <table>
-        <thead><tr><th>象限</th><th>$a, b$ 的符号</th><th>$\arg(z)$</th></tr></thead>
+        <thead><tr><th>象限</th><th>实部与虚部的符号</th><th>主辐角</th></tr></thead>
         <tbody>
           <tr><td>I</td><td>$a &gt; 0, b \ge 0$</td><td>$\arctan(b/a) \in [0, \pi/2)$</td></tr>
           <tr><td>II</td><td>$a &lt; 0, b &gt; 0$</td><td>$\arctan(b/a) + \pi \in (\pi/2, \pi)$</td></tr>
@@ -1360,6 +1411,20 @@ $$ \arg(z) = \begin{cases} \arctan(b/a) & a &gt; 0 \\ \arctan(b/a) + \pi & a &lt
     </div>
   </details>
 
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: from cubic equations to the Argand plane</span><span data-lang="zh">历史：从三次方程到阿尔冈平面</span></div>
+    <p data-lang="en">Square roots of negative numbers became hard to avoid in 16th-century Italy, through cubic equations. Gerolamo Cardano's <em>Ars Magna</em> (1545) gave a method for solving cubics that can pass through such roots even when every solution is real.</p>
+    <p data-lang="zh">负数的平方根在 16 世纪的意大利因三次方程而变得难以回避。吉罗拉莫·卡尔达诺（Gerolamo Cardano）在《大术》（<em>Ars Magna</em>，1545 年）中给出了解三次方程的方法，即使所有解都是实数，这个方法也可能要经过这类平方根。</p>
+    <p data-lang="en">Rafael Bombelli's <em>Algebra</em> (1572) set out rules for calculating with these new numbers. A well-known example from his book is $x^3 = 15x + 4$: its root $x = 4$ comes out of Cardano's method as $\sqrt[3]{2 + 11i} + \sqrt[3]{2 - 11i}$, because $(2 + i)^3 = 2 + 11i$ and $(2 - i)^3 = 2 - 11i$.</p>
+    <p data-lang="zh">拉斐尔·邦贝利（Rafael Bombelli）的《代数》（<em>Algebra</em>，1572 年）给出了这类新数的运算规则。书中一个著名的例子是 $x^3 = 15x + 4$：用卡尔达诺的方法，它的根 $x = 4$ 以 $\sqrt[3]{2 + 11i} + \sqrt[3]{2 - 11i}$ 的形式出现，因为 $(2 + i)^3 = 2 + 11i$，$(2 - i)^3 = 2 - 11i$。</p>
+    <p data-lang="en">Abraham de Moivre published results that amount to special cases of his theorem in papers from about 1707 and 1722; the familiar statement was written down later. Leonhard Euler published $e^{i\theta} = \cos\theta + i\sin\theta$ in his <em>Introductio in analysin infinitorum</em> (1748).</p>
+    <p data-lang="zh">亚伯拉罕·棣莫弗（Abraham de Moivre）在大约 1707 年和 1722 年的论文中发表了相当于其定理特殊情形的结果；我们熟悉的表述是后来才写下的。莱昂哈德·欧拉（Leonhard Euler）在《无穷小分析引论》（<em>Introductio in analysin infinitorum</em>，1748 年）中发表了 $e^{i\theta} = \cos\theta + i\sin\theta$。</p>
+    <p data-lang="en">The picture of $a + bi$ as the point $(a, b)$ was given by the Danish-Norwegian surveyor Caspar Wessel in a paper presented in 1797 and printed in 1799, and independently by Jean-Robert Argand in 1806. Wessel's paper was little read for about a century, which is one reason the diagram carries Argand's name.</p>
+    <p data-lang="zh">把 $a + bi$ 看作点 $(a, b)$ 的图像，由丹麦-挪威测量员卡斯帕·韦塞尔（Caspar Wessel）在 1797 年宣读、1799 年刊印的论文中给出，让-罗贝尔·阿尔冈（Jean-Robert Argand）在 1806 年独立给出。韦塞尔的论文大约一个世纪都少有人读，这是该图以阿尔冈命名的原因之一。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Complex_number" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Complex number (includes a history section)</span><span data-lang="zh">维基百科：Complex number（含历史部分）</span></a></p>
+    <p><a href="https://en.wikipedia.org/wiki/Euler%27s_formula" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Euler's formula</span><span data-lang="zh">维基百科：Euler's formula（欧拉公式）</span></a></p>
+  </div>
+
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
     <p data-lang="en">Before you write an argument, sketch the point on a quick Argand diagram and name its quadrant. When $a &lt; 0$, $\arctan\left(\frac{b}{a}\right)$ is not the argument: for $z = -1 + i\sqrt{3}$ it gives $-\tfrac{\pi}{3}$, but the point is in quadrant II, so $\arg z = \tfrac{2\pi}{3}$. Give arguments in radians unless the question asks for degrees, and as exact multiples of $\pi$ for standard angles.</p>
@@ -1379,6 +1444,10 @@ $$ \arg(z) = \begin{cases} \arctan(b/a) & a &gt; 0 \\ \arctan(b/a) + \pi & a &lt
     <details class="sg-q">
       <summary><span data-lang="en">Let $z_1 = 2 + i$ and $z_2 = -1 + 3i$. Find $z_1 + z_2$ and $|z_1 + z_2|$, and describe $z_1 + z_2$ on an Argand diagram.</span><span data-lang="zh">设 $z_1 = 2 + i$，$z_2 = -1 + 3i$。求 $z_1 + z_2$ 与 $|z_1 + z_2|$，并描述 $z_1 + z_2$ 在阿尔冈图上的位置。</span></summary>
       <div class="sg-a"><p data-lang="en">$z_1 + z_2 = (2 - 1) + (1 + 3)i = 1 + 4i$ and $|z_1 + z_2| = \sqrt{1 + 16} = \sqrt{17}$. On the diagram it is the fourth vertex of the parallelogram with vertices $0$, $z_1$ and $z_2$: the vectors to $z_1$ and $z_2$ add tip to tail.</p><p data-lang="zh">$z_1 + z_2 = (2 - 1) + (1 + 3)i = 1 + 4i$，$|z_1 + z_2| = \sqrt{1 + 16} = \sqrt{17}$。在图上，它是以 $0$、$z_1$、$z_2$ 为顶点的平行四边形的第四个顶点：指向 $z_1$ 与 $z_2$ 的向量首尾相接相加。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Describe the set of points $z$ with $|z - 1| = 2$ on an Argand diagram.</span><span data-lang="zh">在阿尔冈图上描述满足 $|z - 1| = 2$ 的点 $z$ 的集合。</span></summary>
+      <div class="sg-a"><p data-lang="en">$|z - 1|$ is the distance from $z$ to the point $1$, so the set is the circle with centre $1$ (the point $(1, 0)$) and radius $2$. For example $3$, $-1$ and $1 + 2i$ all lie on it.</p><p data-lang="zh">$|z - 1|$ 是 $z$ 到点 $1$ 的距离，所以这个集合是以 $1$（即点 $(1, 0)$）为圆心、半径为 $2$ 的圆。例如 $3$、$-1$ 与 $1 + 2i$ 都在圆上。</p></div>
     </details>
   </div>
 
@@ -1477,6 +1546,38 @@ $$ \arg(z) = \begin{cases} \arctan(b/a) & a &gt; 0 \\ \arctan(b/a) + \pi & a &lt
     <p><span data-lang="en">"Moduli multiply, arguments add."</span><span data-lang="zh">"模相乘，辐角相加。"</span></p>
   </div>
 
+  <h3><span data-lang="en">Products and quotients from first principles</span><span data-lang="zh">从第一性原理推导乘积与商</span></h3>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: moduli multiply and arguments add</span><span data-lang="zh">证明：模相乘，辐角相加</span></div>
+<div data-lang="en">
+<p>Take $z_1 = r_1(\cos\theta_1 + i\sin\theta_1)$ and $z_2 = r_2(\cos\theta_2 + i\sin\theta_2)$. Multiply out the brackets and use $i^2 = -1$:</p>
+$$
+\begin{aligned}
+z_1 z_2 &amp;= r_1 r_2\bigl[(\cos\theta_1\cos\theta_2 - \sin\theta_1\sin\theta_2) + i(\sin\theta_1\cos\theta_2 + \cos\theta_1\sin\theta_2)\bigr] \\
+&amp;= r_1 r_2\bigl[\cos(\theta_1 + \theta_2) + i\sin(\theta_1 + \theta_2)\bigr].
+\end{aligned}
+$$
+<p>The last step uses the compound-angle formulas for cosine and sine. So the product has modulus $r_1 r_2$, and $\theta_1 + \theta_2$ is an argument of it (add or subtract $2\pi$ if you need the principal value).</p>
+<p>In Euler form this reads $r_1 e^{i\theta_1} \cdot r_2 e^{i\theta_2} = r_1 r_2\, e^{i(\theta_1 + \theta_2)}$: the usual law of indices holds for $e^{i\theta}$.</p>
+<p><strong>Quotient.</strong> Let $q = \dfrac{z_1}{z_2}$ with $z_2 \ne 0$, so $q z_2 = z_1$. By the product rule, $|q|\, r_2 = r_1$ and $\arg q + \theta_2 = \theta_1$, up to a multiple of $2\pi$. Hence $|q| = \dfrac{r_1}{r_2}$, and $\theta_1 - \theta_2$ is an argument of $q$.</p>
+<p><strong>Check.</strong> $(1 + i)(\sqrt{3} + i) = (\sqrt{3} - 1) + (\sqrt{3} + 1)i$. Its squared modulus is $(\sqrt{3} - 1)^2 + (\sqrt{3} + 1)^2 = 8$, so its modulus is $2\sqrt{2} = \sqrt{2} \times 2$, the product of the moduli. Its argument is $\tfrac{\pi}{4} + \tfrac{\pi}{6} = \tfrac{5\pi}{12}$.</p>
+</div>
+<div data-lang="zh">
+<p>取 $z_1 = r_1(\cos\theta_1 + i\sin\theta_1)$，$z_2 = r_2(\cos\theta_2 + i\sin\theta_2)$。把括号乘开，并用 $i^2 = -1$：</p>
+$$
+\begin{aligned}
+z_1 z_2 &amp;= r_1 r_2\bigl[(\cos\theta_1\cos\theta_2 - \sin\theta_1\sin\theta_2) + i(\sin\theta_1\cos\theta_2 + \cos\theta_1\sin\theta_2)\bigr] \\
+&amp;= r_1 r_2\bigl[\cos(\theta_1 + \theta_2) + i\sin(\theta_1 + \theta_2)\bigr].
+\end{aligned}
+$$
+<p>最后一步用了余弦与正弦的和角公式（<code>compound-angle formulas</code>）。所以乘积的模是 $r_1 r_2$，而 $\theta_1 + \theta_2$ 是它的一个辐角（需要主值时再加上或减去 $2\pi$）。</p>
+<p>用欧拉形式写就是 $r_1 e^{i\theta_1} \cdot r_2 e^{i\theta_2} = r_1 r_2\, e^{i(\theta_1 + \theta_2)}$：指数律对 $e^{i\theta}$ 照样成立。</p>
+<p><strong>商。</strong>设 $q = \dfrac{z_1}{z_2}$，其中 $z_2 \ne 0$，则 $q z_2 = z_1$。由乘积法则，$|q|\, r_2 = r_1$，且 $\arg q + \theta_2 = \theta_1$（相差 $2\pi$ 的整数倍）。因此 $|q| = \dfrac{r_1}{r_2}$，而 $\theta_1 - \theta_2$ 是 $q$ 的一个辐角。</p>
+<p><strong>验算。</strong>$(1 + i)(\sqrt{3} + i) = (\sqrt{3} - 1) + (\sqrt{3} + 1)i$。它的模的平方是 $(\sqrt{3} - 1)^2 + (\sqrt{3} + 1)^2 = 8$，所以模为 $2\sqrt{2} = \sqrt{2} \times 2$，正是两个模之积。它的辐角是 $\tfrac{\pi}{4} + \tfrac{\pi}{6} = \tfrac{5\pi}{12}$。</p>
+</div>
+  </div>
+
   <div class="concept-box green" data-lang="en">
     <strong style="color: var(--green);">Conjugate &amp; reciprocal in Euler form</strong>
     $$ \overline{re^{i\theta}} = r e^{-i\theta}, \qquad \frac{1}{re^{i\theta}} = \frac{1}{r} e^{-i\theta} \;\; (r &gt; 0). $$
@@ -1499,7 +1600,7 @@ $$ \arg(z) = \begin{cases} \arctan(b/a) & a &gt; 0 \\ \arctan(b/a) + \pi & a &lt
       <line class="ax" x1="196" y1="105" x2="204" y2="105"/><line class="ax" x1="196" y1="60" x2="204" y2="60"/>
       <text class="mut" x="106" y="212" text-anchor="end">−2</text><text class="mut" x="155" y="212" text-anchor="middle">−1</text>
       <text class="mut" x="241" y="212" text-anchor="end">1</text><text class="mut" x="294" y="212" text-anchor="start">2</text>
-      <text class="mut" x="192" y="244" text-anchor="end">−1</text><text class="mut" x="192" y="154" text-anchor="end">1</text>
+      <text class="mut" x="192" y="244" text-anchor="end">−1</text><text class="mut" x="188" y="154" text-anchor="end">1</text>
       <text class="mut" x="192" y="100" text-anchor="end">2</text><text class="mut" x="192" y="64" text-anchor="end">3</text>
       <text x="420" y="199" text-anchor="start">Re</text>
       <text x="206" y="18" text-anchor="start">Im</text>
@@ -1511,12 +1612,12 @@ $$ \arg(z) = \begin{cases} \arctan(b/a) & a &gt; 0 \\ \arctan(b/a) + \pi & a &lt
       <circle class="dot" cx="245" cy="272.9" r="4"/>
       <circle class="dot" cx="110" cy="39.1" r="4"/>
       <path class="c1 thin" d="M 218 195 A 18 18 0 0 0 209 179.41"/>
-      <path class="c3 thin" d="M 245 195 A 45 45 0 0 0 177.5 156.03"/>
+      <path class="c3 thin" d="M 260 195 A 60 60 0 0 0 170 143.04"/>
       <text class="c1t" x="253" y="113" text-anchor="start">z = 1 + i√3</text>
       <text class="c2t" x="253" y="285" text-anchor="start">z̄ = 1 − i√3</text>
       <text class="c3t" x="102" y="33" text-anchor="end">z² = −2 + 2√3 i</text>
       <text class="c1t" x="219" y="191" text-anchor="start" font-size="12">π/3</text>
-      <text class="c3t" x="204" y="132" text-anchor="start" font-size="12">2π/3</text>
+      <text class="c3t" x="206" y="124" text-anchor="start" font-size="12">2π/3</text>
       <text class="mut" x="292" y="160" text-anchor="start">|z| = |z̄| = 2</text>
       <text class="mut" data-lang="en" x="300" y="245" text-anchor="start">z̄: reflect z in Re axis</text>
       <text class="mut" data-lang="zh" x="300" y="245" text-anchor="start">z̄：z 关于实轴的对称点</text>
@@ -1569,7 +1670,7 @@ $$ e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}, \qquad \cos x = \sum_{n=0}^{\infty}
 <p>Plug $x = i\theta$ into the exponential series. The powers of $i$ cycle: $i^0 = 1,\, i^1 = i,\, i^2 = -1,\, i^3 = -i$, and back to $1$. Splitting even-index from odd-index terms:</p>
 $$ e^{i\theta} = \underbrace{\sum_{n=0}^{\infty}\frac{(-1)^n \theta^{2n}}{(2n)!}}_{\cos\theta} + i\underbrace{\sum_{n=0}^{\infty}\frac{(-1)^n \theta^{2n+1}}{(2n+1)!}}_{\sin\theta} = \cos\theta + i\sin\theta. $$
 <p>A second route uses calculus: show that the function $f(\theta) = (\cos\theta + i\sin\theta) \cdot e^{-i\theta}$ has derivative $0$ everywhere (using the chain rule and the trig derivatives), so $f$ is constant; check $f(0) = 1$ to conclude $f \equiv 1$. Either way, the rule $e^{i(\alpha + \beta)} = e^{i\alpha} e^{i\beta}$ is exactly the pair of angle-addition formulas for cosine and sine: Euler's formula <em>is</em> the angle-addition formula in disguise.</p>
-<p><strong>One-line corollary (Euler's identity).</strong> Setting $\theta = \pi$: $e^{i\pi} + 1 = 0$. The five most important constants of mathematics in a single equation.</p>
+<p><strong>One-line corollary (Euler's identity).</strong> Setting $\theta = \pi$: $e^{i\pi} + 1 = 0$. It links the five constants $e$, $i$, $\pi$, $1$ and $0$ in a single equation.</p>
 </div>
 <div data-lang="zh">
 <p>一种简洁的推导是利用麦克劳林（在 $0$ 处的泰勒）级数：</p>
@@ -1577,15 +1678,17 @@ $$ e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}, \qquad \cos x = \sum_{n=0}^{\infty}
 <p>把 $x = i\theta$ 代入指数级数。$i$ 的幂呈循环：$i^0 = 1,\, i^1 = i,\, i^2 = -1,\, i^3 = -i$，再回到 $1$。将偶数项与奇数项分开：</p>
 $$ e^{i\theta} = \underbrace{\sum_{n=0}^{\infty}\frac{(-1)^n \theta^{2n}}{(2n)!}}_{\cos\theta} + i\underbrace{\sum_{n=0}^{\infty}\frac{(-1)^n \theta^{2n+1}}{(2n+1)!}}_{\sin\theta} = \cos\theta + i\sin\theta. $$
 <p>第二种路径用微积分：证明函数 $f(\theta) = (\cos\theta + i\sin\theta) \cdot e^{-i\theta}$ 处处导数为 $0$（用链式法则与三角函数导数），故 $f$ 为常数；再由 $f(0) = 1$ 得 $f \equiv 1$。无论哪种方式，规则 $e^{i(\alpha + \beta)} = e^{i\alpha} e^{i\beta}$ 恰好就是余弦与正弦的两条角度加法公式（和角公式）：欧拉公式<em>本质上就是</em>角度加法公式的另一种伪装。</p>
-<p><strong>一行推论（欧拉恒等式 <code>Euler's identity</code>）。</strong>取 $\theta = \pi$：$e^{i\pi} + 1 = 0$。数学中最重要的五个常数在一个方程里相遇。</p>
+<p><strong>一行推论（欧拉恒等式 <code>Euler's identity</code>）。</strong>取 $\theta = \pi$：$e^{i\pi} + 1 = 0$。它把 $e$、$i$、$\pi$、$1$、$0$ 这五个常数联系在一个方程里。</p>
 </div>
     </div>
   </details>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">When a question asks for the form $re^{i\theta}$, give $r &gt; 0$ and an exact $\theta$. A negative "modulus" such as $-2e^{i\pi/3}$ is not in that form: since $-1 = e^{i\pi}$, rewrite it as $2e^{i(\pi/3 - \pi)} = 2e^{-2\pi i/3}$. After adding arguments, check that the result lies in $(-\pi, \pi]$ and add or subtract $2\pi$ if it does not. Use radians in $e^{i\theta}$: Euler's formula is false if $\theta$ is in degrees.</p>
-    <p data-lang="zh">题目要求写成 $re^{i\theta}$ 形式时，要给出 $r &gt; 0$ 和精确的 $\theta$。像 $-2e^{i\pi/3}$ 这样"模"为负的式子不符合该形式：由于 $-1 = e^{i\pi}$，应改写为 $2e^{i(\pi/3 - \pi)} = 2e^{-2\pi i/3}$。辐角相加后，检查结果是否在 $(-\pi, \pi]$ 内，不在就加上或减去 $2\pi$。$e^{i\theta}$ 中的角要用弧度：若 $\theta$ 用角度，欧拉公式不成立。</p>
+    <p data-lang="en">When a question asks for the form $re^{i\theta}$, give $r &gt; 0$ and an exact $\theta$. A negative "modulus" such as $-2e^{i\pi/3}$ is not in that form: since $-1 = e^{i\pi}$, rewrite it as $2e^{i(\pi/3 - \pi)} = 2e^{-2\pi i/3}$.</p>
+    <p data-lang="zh">题目要求写成 $re^{i\theta}$ 形式时，要给出 $r &gt; 0$ 和精确的 $\theta$。像 $-2e^{i\pi/3}$ 这样"模"为负的式子不符合该形式：由于 $-1 = e^{i\pi}$，应改写为 $2e^{i(\pi/3 - \pi)} = 2e^{-2\pi i/3}$。</p>
+    <p data-lang="en">After adding arguments, check that the result lies in $(-\pi, \pi]$ and add or subtract $2\pi$ if it does not. Use radians in $e^{i\theta}$: Euler's formula is false if $\theta$ is in degrees.</p>
+    <p data-lang="zh">辐角相加后，检查结果是否在 $(-\pi, \pi]$ 内，不在就加上或减去 $2\pi$。$e^{i\theta}$ 中的角要用弧度：若 $\theta$ 用角度，欧拉公式不成立。</p>
   </div>
 
   <div class="sg-check">
@@ -1599,8 +1702,16 @@ $$ e^{i\theta} = \underbrace{\sum_{n=0}^{\infty}\frac{(-1)^n \theta^{2n}}{(2n)!}
       <div class="sg-a"><p data-lang="en">$i = e^{i\pi/2}$ has modulus $1$ and argument $\tfrac{\pi}{2}$. Multiplying multiplies the modulus by $1$ (no scaling) and adds $\tfrac{\pi}{2}$ to the argument (a quarter turn). Example: $(3 + 2i)i = -2 + 3i$, so the point $(3, 2)$ moves to $(-2, 3)$.</p><p data-lang="zh">$i = e^{i\pi/2}$ 的模为 $1$、辐角为 $\tfrac{\pi}{2}$。相乘时模乘以 $1$（不伸缩），辐角加上 $\tfrac{\pi}{2}$（转四分之一圈）。例：$(3 + 2i)i = -2 + 3i$，点 $(3, 2)$ 移到 $(-2, 3)$。</p></div>
     </details>
     <details class="sg-q">
+      <summary><span data-lang="en">State Euler's formula, and use it to write $e^{i\pi/2}$ in Cartesian form.</span><span data-lang="zh">写出欧拉公式，并用它把 $e^{i\pi/2}$ 写成笛卡尔形式。</span></summary>
+      <div class="sg-a"><p data-lang="en">$e^{i\theta} = \cos\theta + i\sin\theta$ for real $\theta$ in radians. So $e^{i\pi/2} = \cos\tfrac{\pi}{2} + i\sin\tfrac{\pi}{2} = i$.</p><p data-lang="zh">对以弧度计的实数 $\theta$，$e^{i\theta} = \cos\theta + i\sin\theta$。所以 $e^{i\pi/2} = \cos\tfrac{\pi}{2} + i\sin\tfrac{\pi}{2} = i$。</p></div>
+    </details>
+    <details class="sg-q">
       <summary><span data-lang="en">Show that $\frac{1}{z} = \bar z$ whenever $|z| = 1$, and hence simplify $z^3 \bar z$ for $z = e^{i\pi/5}$.</span><span data-lang="zh">证明当 $|z| = 1$ 时 $\frac{1}{z} = \bar z$，并由此化简 $z = e^{i\pi/5}$ 时的 $z^3 \bar z$。</span></summary>
       <div class="sg-a"><p data-lang="en">If $|z| = 1$ then $z = e^{i\theta}$, so $\frac{1}{z} = e^{-i\theta} = \bar z$. Hence $z^3 \bar z = \frac{z^3}{z} = z^2 = e^{2\pi i/5}$.</p><p data-lang="zh">若 $|z| = 1$，则 $z = e^{i\theta}$，故 $\frac{1}{z} = e^{-i\theta} = \bar z$。因此 $z^3 \bar z = \frac{z^3}{z} = z^2 = e^{2\pi i/5}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Let $z = 2e^{3\pi i/4}$. Find $\bar z$ and $\frac{1}{z}$ in Euler form. Then write $3iz$ in Euler form with a principal argument, and describe what multiplying by $3i$ does on an Argand diagram.</span><span data-lang="zh">设 $z = 2e^{3\pi i/4}$。用欧拉形式写出 $\bar z$ 与 $\frac{1}{z}$。再把 $3iz$ 写成辐角取主值的欧拉形式，并说明在阿尔冈图上乘以 $3i$ 的效果。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\bar z = 2e^{-3\pi i/4}$ and $\frac{1}{z} = \tfrac{1}{2}e^{-3\pi i/4}$. Since $3i = 3e^{i\pi/2}$, $3iz = 6e^{i(3\pi/4 + \pi/2)} = 6e^{5\pi i/4}$. The argument $\tfrac{5\pi}{4}$ is greater than $\pi$, so subtract $2\pi$: $3iz = 6e^{-3\pi i/4}$. Multiplying by $3i$ rotates the point by $\tfrac{\pi}{2}$ anticlockwise about $0$ and multiplies its distance from $0$ by $3$.</p><p data-lang="zh">$\bar z = 2e^{-3\pi i/4}$，$\frac{1}{z} = \tfrac{1}{2}e^{-3\pi i/4}$。由于 $3i = 3e^{i\pi/2}$，$3iz = 6e^{i(3\pi/4 + \pi/2)} = 6e^{5\pi i/4}$。辐角 $\tfrac{5\pi}{4}$ 大于 $\pi$，所以减去 $2\pi$：$3iz = 6e^{-3\pi i/4}$。乘以 $3i$ 使该点绕 $0$ 逆时针旋转 $\tfrac{\pi}{2}$，并把它到 $0$ 的距离乘以 $3$。</p></div>
     </details>
   </div>
 
@@ -1665,13 +1776,12 @@ $$ e^{i\theta} = \underbrace{\sum_{n=0}^{\infty}\frac{(-1)^n \theta^{2n}}{(2n)!}
     $$ \bigl(re^{i\theta}\bigr)^n = r^n e^{i\,n\theta}, \quad r &gt; 0, n \in \mathbb{Z}. $$
   </div>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: Proof of De Moivre by induction</span><span data-lang="zh">▸ 深入：用数学归纳法证明棣莫弗定理</span> <span class="hl-flag">HL+</span></summary>
-    <div class="detail-body">
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: De Moivre's theorem by induction</span><span data-lang="zh">证明：用数学归纳法证明棣莫弗定理</span></div>
 <div data-lang="en">
 <p><strong>Statement.</strong> For every positive integer $n$, $\bigl(\cos\theta + i\sin\theta\bigr)^n = \cos(n\theta) + i\sin(n\theta)$.</p>
 <p><strong>Base case ($n = 1$).</strong> Both sides equal $\cos\theta + i\sin\theta$. ✓</p>
-<p><strong>Inductive step.</strong> Assume the identity holds for $n = k$. Then</p>
+<p><strong>Inductive step.</strong> Assume the identity holds for $n = k$, where $k$ is a positive integer. Then</p>
 $$
 \begin{aligned}
 \bigl(\cos\theta + i\sin\theta\bigr)^{k+1}
@@ -1681,13 +1791,15 @@ $$
 &amp;= \cos\bigl((k+1)\theta\bigr) + i\sin\bigl((k+1)\theta\bigr),
 \end{aligned}
 $$
-<p>using the angle-addition formulas for cosine and sine in the last step. By induction the identity holds for all $n \ge 1$. (For $n = 0$ both sides equal $1$; for $n &lt; 0$, write $\bigl(\cos\theta + i\sin\theta\bigr)^{-1} = \cos\theta - i\sin\theta = \cos(-\theta) + i\sin(-\theta)$ and apply the positive case.)</p>
+<p>using the angle-addition formulas for cosine and sine in the last step.</p>
+<p><strong>Conclusion.</strong> The identity is true for $n = 1$, and if it is true for $n = k$ then it is true for $n = k + 1$. So, by mathematical induction, it is true for every positive integer $n$.</p>
+<p>(For $n = 0$ both sides equal $1$; for $n &lt; 0$, write $\bigl(\cos\theta + i\sin\theta\bigr)^{-1} = \cos\theta - i\sin\theta = \cos(-\theta) + i\sin(-\theta)$ and apply the positive case.)</p>
 <p><strong>Why the proof "feels right."</strong> In Euler form the statement is $\bigl(e^{i\theta}\bigr)^n = e^{i\,n\theta}$, which is just the law of exponents: once you accept Euler's formula, De Moivre is one line. The induction proof is what you write when the question asks you to prove it <em>without</em> assuming Euler.</p>
 </div>
 <div data-lang="zh">
 <p><strong>命题。</strong>对每个正整数 $n$，$\bigl(\cos\theta + i\sin\theta\bigr)^n = \cos(n\theta) + i\sin(n\theta)$。</p>
 <p><strong>基础步骤（$n = 1$）。</strong>两边都等于 $\cos\theta + i\sin\theta$。 ✓</p>
-<p><strong>归纳步骤。</strong>假设当 $n = k$ 时恒等式成立。则</p>
+<p><strong>归纳步骤。</strong>假设当 $n = k$（$k$ 为正整数）时恒等式成立。则</p>
 $$
 \begin{aligned}
 \bigl(\cos\theta + i\sin\theta\bigr)^{k+1}
@@ -1697,11 +1809,12 @@ $$
 &amp;= \cos\bigl((k+1)\theta\bigr) + i\sin\bigl((k+1)\theta\bigr),
 \end{aligned}
 $$
-<p>最后一步用了余弦与正弦的角度加法公式。由归纳原理，恒等式对所有 $n \ge 1$ 成立。（$n = 0$ 时两边均为 $1$；$n &lt; 0$ 时，写 $\bigl(\cos\theta + i\sin\theta\bigr)^{-1} = \cos\theta - i\sin\theta = \cos(-\theta) + i\sin(-\theta)$，再套用正整数情形。）</p>
+<p>最后一步用了余弦与正弦的角度加法公式。</p>
+<p><strong>结论。</strong>恒等式在 $n = 1$ 时成立，且若它在 $n = k$ 时成立，则在 $n = k + 1$ 时也成立。所以由数学归纳法，它对每个正整数 $n$ 都成立。</p>
+<p>（$n = 0$ 时两边均为 $1$；$n &lt; 0$ 时，写 $\bigl(\cos\theta + i\sin\theta\bigr)^{-1} = \cos\theta - i\sin\theta = \cos(-\theta) + i\sin(-\theta)$，再套用正整数情形。）</p>
 <p><strong>为什么这个证明"自然"。</strong>在欧拉形式下，命题就是 $\bigl(e^{i\theta}\bigr)^n = e^{i\,n\theta}$，这只不过是指数律：一旦承认欧拉公式，棣莫弗定理就只剩一行。归纳法证明是<em>不</em>假设欧拉公式时该写的版本。</p>
 </div>
-    </div>
-  </details>
+  </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example: Compute $(1 + i)^{10}$</span><span data-lang="zh">例题：计算 $(1 + i)^{10}$</span></summary>
   <div class="worked-solution" data-lang="en">
@@ -1748,18 +1861,20 @@ $$
   </details>
 
   <div class="concept-box orange" data-lang="en">
-    <strong style="color: var(--orange);">Method: find $z^n$</strong>
+    <strong style="color: var(--orange);">Method: raise a complex number to a power</strong>
     <strong>(1)</strong> Convert $z$ to polar form (modulus + argument). <strong>(2)</strong> Raise: modulus to the $n$-th, multiply argument by $n$. <strong>(3)</strong> Reduce the argument mod $2\pi$ to the principal range. <strong>(4)</strong> Convert back to Cartesian if asked. For large $n$ this is far shorter than expanding the binomial.
   </div>
   <div class="concept-box orange" data-lang="zh">
-    <strong style="color: var(--orange);">方法：求 $z^n$</strong>
+    <strong style="color: var(--orange);">方法：求复数的乘方</strong>
     <strong>(1)</strong> 把 $z$ 化为极坐标形式（模 + 辐角）。<strong>(2)</strong> 乘方：模取 $n$ 次方，辐角乘以 $n$。<strong>(3)</strong> 将辐角对 $2\pi$ 取模、归到主辐角范围。<strong>(4)</strong> 若题目要求，再转回笛卡尔形式。当 $n$ 较大时，这比展开二项式短得多。
   </div>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Convert to polar form before raising to a power: expanding $(\sqrt{3} + i)^6$ with the binomial theorem gives seven terms to simplify, while De Moivre gives $2^6 e^{i\pi} = -64$ in one line. In an induction proof, write the statement for $n = k$ as the assumption, show the step to $n = k + 1$ with the compound-angle formulas named, and end with a sentence stating that the result holds for all positive integers $n$.</p>
-    <p data-lang="zh">乘方之前先化为极坐标形式：用二项式定理展开 $(\sqrt{3} + i)^6$ 要化简七项，而棣莫弗定理一行就得到 $2^6 e^{i\pi} = -64$。写归纳法证明时，把 $n = k$ 的命题写成假设，写出到 $n = k + 1$ 的推导并注明所用的和角公式（<code>compound-angle formulas</code>），最后用一句话说明结论对所有正整数 $n$ 成立。</p>
+    <p data-lang="en">Convert to polar form before raising to a power: expanding $(\sqrt{3} + i)^6$ with the binomial theorem gives seven terms to simplify, while De Moivre gives $2^6 e^{i\pi} = -64$ in one line.</p>
+    <p data-lang="zh">乘方之前先化为极坐标形式：用二项式定理展开 $(\sqrt{3} + i)^6$ 要化简七项，而棣莫弗定理一行就得到 $2^6 e^{i\pi} = -64$。</p>
+    <p data-lang="en">In an induction proof, write the statement for $n = k$ as the assumption, show the step to $n = k + 1$ with the compound-angle formulas named, and end with a sentence stating that the result holds for all positive integers $n$.</p>
+    <p data-lang="zh">写归纳法证明时，把 $n = k$ 的命题写成假设，写出到 $n = k + 1$ 的推导并注明所用的和角公式（<code>compound-angle formulas</code>），最后用一句话说明结论对所有正整数 $n$ 成立。</p>
   </div>
 
   <div class="sg-check">
@@ -1834,45 +1949,46 @@ $$
   </div>
 
   <div class="concept-box" data-lang="en">
-    <strong style="color: var(--accent);">Why $n$ roots, and why this formula</strong>
+    <strong style="color: var(--accent);">Why there are exactly that many roots, and why this formula</strong>
     Write the unknown root as $w = se^{i\varphi}$. Then $w^n = s^n e^{i n\varphi}$. Setting $w^n = re^{i\theta}$ forces $s^n = r$ (so $s = r^{1/n}$, the positive real $n$-th root) and $n\varphi = \theta + 2\pi k$ for some integer $k$. As $k$ ranges over $0, 1, \ldots, n-1$ we hit $n$ distinct arguments, spaced $2\pi/n$ apart; $k = n$ wraps back to $k = 0$.
   </div>
   <div class="concept-box" data-lang="zh">
-    <strong style="color: var(--accent);">为何有 $n$ 个根、为何是这个公式</strong>
+    <strong style="color: var(--accent);">为何恰有这么多个根、为何是这个公式</strong>
     将未知根写为 $w = se^{i\varphi}$。则 $w^n = s^n e^{i n\varphi}$。令 $w^n = re^{i\theta}$ 给出 $s^n = r$（即 $s = r^{1/n}$，正实数 $n$ 次根）以及 $n\varphi = \theta + 2\pi k$（对某个整数 $k$）。当 $k$ 取 $0, 1, \ldots, n-1$ 时，得到 $n$ 个不同的辐角，彼此相差 $2\pi/n$；$k = n$ 又回到 $k = 0$。
   </div>
 
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">$n$-th roots formula</span><span data-lang="zh">$n$ 次根公式</span></div>
+    <div class="formula-label"><span data-lang="en">Formula for all the roots</span><span data-lang="zh">复数开方公式</span></div>
     $$ z^{1/n} = r^{1/n} \, e^{i(\theta + 2\pi k)/n}, \qquad k = 0, 1, \ldots, n - 1. $$
     <p><span data-lang="en">$n$ distinct roots, equally spaced by $2\pi/n$, all of modulus $r^{1/n}$.</span><span data-lang="zh">$n$ 个不同的根，按 $2\pi/n$ 等间距分布，模都等于 $r^{1/n}$。</span></p>
   </div>
 
-  <div class="argand-figure">
-    <svg viewBox="0 0 360 280" role="img" aria-label="Fifth roots of unity arranged as a regular pentagon on the unit circle">
-      <line class="grid" x1="0" y1="140" x2="360" y2="140"/>
-      <line class="grid" x1="180" y1="0" x2="180" y2="280"/>
-      <line class="axis" x1="20" y1="140" x2="340" y2="140"/>
-      <line class="axis" x1="180" y1="260" x2="180" y2="20"/>
-      <circle class="unit-circle" cx="180" cy="140" r="100"/>
-      <text x="345" y="135">Re</text>
-      <text x="186" y="20">Im</text>
-      <!-- 5 roots: angles 0, 72, 144, 216, 288 degrees -->
-      <circle class="pt" cx="280" cy="140" r="4"/>
-      <text x="288" y="145" class="lbl-accent">w₀</text>
-      <circle class="pt" cx="211" cy="45" r="4"/>
-      <text x="218" y="40" class="lbl-accent">w₁</text>
-      <circle class="pt" cx="99" cy="81" r="4"/>
-      <text x="68" y="80" class="lbl-accent">w₂</text>
-      <circle class="pt" cx="99" cy="199" r="4"/>
-      <text x="68" y="205" class="lbl-accent">w₃</text>
-      <circle class="pt" cx="211" cy="235" r="4"/>
-      <text x="218" y="245" class="lbl-accent">w₄</text>
-      <!-- pentagon outlines -->
-      <path d="M 280 140 L 211 45 L 99 81 L 99 199 L 211 235 Z" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 425 370" role="img" aria-label="The five fifth roots of unity on the unit circle, at arguments 0, 2 pi over 5, 4 pi over 5, minus 4 pi over 5 and minus 2 pi over 5, joined as a regular pentagon centred at 0">
+    <line class="ax" x1="20.0" y1="185.0" x2="405.0" y2="185.0"/>
+    <polyline class="ax" points="397.5,188.6 405.0,185.0 397.5,181.4"/>
+    <line class="ax" x1="212.5" y1="350.0" x2="212.5" y2="20.0"/>
+    <polyline class="ax" points="216.1,27.5 212.5,20.0 208.9,27.5"/>
+    <text class="lbl" data-lang="en" x="403.0" y="201.0" text-anchor="end">Re</text><text class="lbl" data-lang="zh" x="403.0" y="201.0" text-anchor="end">Re</text>
+    <text class="lbl" data-lang="en" x="220.5" y="30.0" text-anchor="start">Im</text><text class="lbl" data-lang="zh" x="220.5" y="30.0" text-anchor="start">Im</text>
+    <path class="c2 thin dash" d="M 322.50,185.00 L 322.40,180.20 L 322.08,175.41 L 321.56,170.64 L 320.83,165.90 L 319.89,161.19 L 318.75,156.53 L 317.41,151.92 L 315.87,147.38 L 314.13,142.90 L 312.19,138.51 L 310.07,134.21 L 307.76,130.00 L 305.27,125.90 L 302.61,121.91 L 299.77,118.04 L 296.76,114.29 L 293.60,110.69 L 290.28,107.22 L 286.81,103.90 L 283.21,100.74 L 279.46,97.73 L 275.59,94.89 L 271.60,92.23 L 267.50,89.74 L 263.29,87.43 L 258.99,85.31 L 254.60,83.37 L 250.12,81.63 L 245.58,80.09 L 240.97,78.75 L 236.31,77.61 L 231.60,76.67 L 226.86,75.94 L 222.09,75.42 L 217.30,75.10 L 212.50,75.00 L 207.70,75.10 L 202.91,75.42 L 198.14,75.94 L 193.40,76.67 L 188.69,77.61 L 184.03,78.75 L 179.42,80.09 L 174.88,81.63 L 170.40,83.37 L 166.01,85.31 L 161.71,87.43 L 157.50,89.74 L 153.40,92.23 L 149.41,94.89 L 145.54,97.73 L 141.79,100.74 L 138.19,103.90 L 134.72,107.22 L 131.40,110.69 L 128.24,114.29 L 125.23,118.04 L 122.39,121.91 L 119.73,125.90 L 117.24,130.00 L 114.93,134.21 L 112.81,138.51 L 110.87,142.90 L 109.13,147.38 L 107.59,151.92 L 106.25,156.53 L 105.11,161.19 L 104.17,165.90 L 103.44,170.64 L 102.92,175.41 L 102.60,180.20 L 102.50,185.00 L 102.60,189.80 L 102.92,194.59 L 103.44,199.36 L 104.17,204.10 L 105.11,208.81 L 106.25,213.47 L 107.59,218.08 L 109.13,222.62 L 110.87,227.10 L 112.81,231.49 L 114.93,235.79 L 117.24,240.00 L 119.73,244.10 L 122.39,248.09 L 125.23,251.96 L 128.24,255.71 L 131.40,259.31 L 134.72,262.78 L 138.19,266.10 L 141.79,269.26 L 145.54,272.27 L 149.41,275.11 L 153.40,277.77 L 157.50,280.26 L 161.71,282.57 L 166.01,284.69 L 170.40,286.63 L 174.88,288.37 L 179.42,289.91 L 184.03,291.25 L 188.69,292.39 L 193.40,293.33 L 198.14,294.06 L 202.91,294.58 L 207.70,294.90 L 212.50,295.00 L 217.30,294.90 L 222.09,294.58 L 226.86,294.06 L 231.60,293.33 L 236.31,292.39 L 240.97,291.25 L 245.58,289.91 L 250.12,288.37 L 254.60,286.63 L 258.99,284.69 L 263.29,282.57 L 267.50,280.26 L 271.60,277.77 L 275.59,275.11 L 279.46,272.27 L 283.21,269.26 L 286.81,266.10 L 290.28,262.78 L 293.60,259.31 L 296.76,255.71 L 299.77,251.96 L 302.61,248.09 L 305.27,244.10 L 307.76,240.00 L 310.07,235.79 L 312.19,231.49 L 314.13,227.10 L 315.87,222.62 L 317.41,218.08 L 318.75,213.47 L 319.89,208.81 L 320.83,204.10 L 321.56,199.36 L 322.08,194.59 L 322.40,189.80 L 322.50,185.00"/>
+    <polygon class="c1" fill="none" points="322.50,185.00 246.49,80.38 123.51,120.34 123.51,249.66 246.49,289.62"/>
+    <circle class="dot" cx="322.5" cy="185.0" r="4.5"/>
+    <circle class="dot" cx="246.5" cy="80.4" r="4.5"/>
+    <circle class="dot" cx="123.5" cy="120.3" r="4.5"/>
+    <circle class="dot" cx="123.5" cy="249.7" r="4.5"/>
+    <circle class="dot" cx="246.5" cy="289.6" r="4.5"/>
+    <circle class="dot" cx="212.5" cy="185.0" r="3.0"/>
+    <path class="c3 thin" d="M 247.70,185.00 L 247.65,183.16 L 247.51,181.32 L 247.27,179.49 L 246.93,177.68 L 246.50,175.89 L 245.98,174.12 L 245.36,172.39 L 244.66,170.68 L 243.86,169.02 L 242.98,167.40 L 242.02,165.83 L 240.98,164.31 L 239.86,162.85 L 238.66,161.45 L 237.39,160.11 L 236.05,158.84 L 234.65,157.64 L 233.19,156.52 L 231.67,155.48 L 230.10,154.52 L 228.48,153.64 L 226.82,152.84 L 225.11,152.14 L 223.38,151.52"/>
+    <text class="c3t" data-lang="en" x="253.2" y="161.1" text-anchor="start">2π/5</text><text class="c3t" data-lang="zh" x="253.2" y="161.1" text-anchor="start">2π/5</text>
+    <text class="c1t" data-lang="en" x="331.3" y="174.0" text-anchor="start">w₀ = 1</text><text class="c1t" data-lang="zh" x="331.3" y="174.0" text-anchor="start">w₀ = 1</text>
+    <text class="c1t" data-lang="en" x="254.3" y="61.8" text-anchor="start">w₁: arg 2π/5</text><text class="c1t" data-lang="zh" x="254.3" y="61.8" text-anchor="start">w₁：辐角 2π/5</text>
+    <text class="c1t" data-lang="en" x="111.3" y="103.6" text-anchor="end">w₂: arg 4π/5</text><text class="c1t" data-lang="zh" x="111.3" y="103.6" text-anchor="end">w₂：辐角 4π/5</text>
+    <text class="c1t" data-lang="en" x="111.3" y="279.6" text-anchor="end">w₃: arg −4π/5</text><text class="c1t" data-lang="zh" x="111.3" y="279.6" text-anchor="end">w₃：辐角 −4π/5</text>
+    <text class="c1t" data-lang="en" x="254.3" y="321.4" text-anchor="start">w₄: arg −2π/5</text><text class="c1t" data-lang="zh" x="254.3" y="321.4" text-anchor="start">w₄：辐角 −2π/5</text>
     </svg>
-    <div class="argand-caption"><span data-lang="en">Figure 3. Fifth roots of unity: $w_k = e^{2\pi i k/5}$ for $k = 0, \ldots, 4$. Regular pentagon on the unit circle.</span><span data-lang="zh">图 3。五次单位根：$w_k = e^{2\pi i k/5}$，$k = 0, \ldots, 4$。单位圆上的正五边形。</span></div>
-  </div>
+    <figcaption><span data-lang="en">Figure 3. The fifth roots of unity $w_k = e^{2\pi i k/5}$, $k = 0, 1, 2, 3, 4$, drawn to scale. All five lie on the unit circle $|z| = 1$, and consecutive roots are $\tfrac{2\pi}{5}$ apart, so they are the vertices of a regular pentagon with one vertex at $1$. The labels give each principal argument. The pentagon is centred at $0$, which is why the five roots add up to $0$.</span><span data-lang="zh">图 3。按比例绘制的五次单位根 $w_k = e^{2\pi i k/5}$，$k = 0, 1, 2, 3, 4$。五个根都在单位圆 $|z| = 1$ 上，相邻两根相差 $\tfrac{2\pi}{5}$，所以它们是一个正五边形的顶点，其中一个顶点在 $1$。标签给出每个根的主辐角（<code>principal argument</code>）。正五边形的中心是 $0$，这正是五个根之和为 $0$ 的原因。</span></figcaption>
+  </figure>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example: Fourth roots of $-16$</span><span data-lang="zh">例题：$-16$ 的四次方根</span></summary>
   <div class="worked-solution" data-lang="en">
@@ -1883,7 +1999,7 @@ $$
     <p><strong>List.</strong></p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>$k$</th><th>Argument</th><th>Cartesian</th></tr></thead>
+        <thead><tr><th>Index</th><th>Argument</th><th>Cartesian</th></tr></thead>
         <tbody>
           <tr><td>$0$</td><td>$\pi/4$</td><td>$\sqrt 2 + i\sqrt 2$</td></tr>
           <tr><td>$1$</td><td>$3\pi/4$</td><td>$-\sqrt 2 + i\sqrt 2$</td></tr>
@@ -1897,12 +2013,12 @@ $$
   <div class="worked-solution" data-lang="zh">
     <p><strong>题目：</strong>求所有 $w \in \mathbb{C}$ 使 $w^4 = -16$。</p>
     <p><strong>$-16$ 的极坐标形式。</strong>模为 $16$，辐角为 $\pi$，故 $-16 = 16 e^{i\pi}$。</p>
-    <p><strong>取 $n = 4$ 应用 $n$ 次根公式。</strong></p>
+    <p><strong>取 $n = 4$ 应用复数开方公式。</strong></p>
     $$ w_k = 16^{1/4} \, e^{i(\pi + 2\pi k)/4} = 2 \, e^{i(\pi/4 + \pi k/2)}, \quad k = 0, 1, 2, 3. $$
     <p><strong>逐项列出。</strong></p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>$k$</th><th>辐角</th><th>笛卡尔形式</th></tr></thead>
+        <thead><tr><th>序号</th><th>辐角</th><th>笛卡尔形式</th></tr></thead>
         <tbody>
           <tr><td>$0$</td><td>$\pi/4$</td><td>$\sqrt 2 + i\sqrt 2$</td></tr>
           <tr><td>$1$</td><td>$3\pi/4$</td><td>$-\sqrt 2 + i\sqrt 2$</td></tr>
@@ -1918,37 +2034,35 @@ $$
   <h3><span data-lang="en">Roots of unity</span><span data-lang="zh">单位根</span></h3>
 
   <div class="concept-box green" data-lang="en">
-    <strong style="color: var(--green);">The $n$-th roots of unity</strong>
+    <strong style="color: var(--green);">The roots of unity</strong>
     The $n$ solutions of $z^n = 1$ are
     $$ \omega_k = e^{2\pi i k/n}, \qquad k = 0, 1, \ldots, n - 1. $$
     Write $\omega = e^{2\pi i/n}$ (the "primitive" root). Then the full list is $1, \omega, \omega^2, \ldots, \omega^{n-1}$ (the powers of $\omega$) and they form a regular $n$-gon on the unit circle with one vertex at $z = 1$.
   </div>
   <div class="concept-box green" data-lang="zh">
-    <strong style="color: var(--green);">$n$ 次单位根（<code>roots of unity</code>）</strong>
+    <strong style="color: var(--green);">单位根（<code>roots of unity</code>）</strong>
     $z^n = 1$ 的 $n$ 个解为
     $$ \omega_k = e^{2\pi i k/n}, \qquad k = 0, 1, \ldots, n - 1. $$
     记 $\omega = e^{2\pi i/n}$（即"本原根"<code>primitive root</code>）。则全体根为 $1, \omega, \omega^2, \ldots, \omega^{n-1}$（$\omega$ 的幂），它们在单位圆上构成正 $n$ 边形，其中一个顶点位于 $z = 1$。
   </div>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: Sum of the $n$-th roots of unity is $0$ (for $n \ge 2$)</span><span data-lang="zh">▸ 深入：$n$ 次单位根之和为 $0$（$n \ge 2$）</span> <span class="hl-flag">HL+</span></summary>
-    <div class="detail-body">
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: the roots of unity add up to zero</span><span data-lang="zh">证明：单位根之和为零</span></div>
 <div data-lang="en">
 <p>Let $\omega = e^{2\pi i/n}$. The roots of unity are $1, \omega, \omega^2, \ldots, \omega^{n-1}$. Their sum is a finite geometric series with first term $1$ and ratio $\omega$:</p>
 $$ S = 1 + \omega + \omega^2 + \cdots + \omega^{n-1} = \frac{\omega^n - 1}{\omega - 1}. $$
 <p>But $\omega^n = e^{2\pi i} = 1$, so the numerator is $0$. Since $\omega \ne 1$ (we assumed $n \ge 2$), the denominator is non-zero, giving $S = 0$.</p>
-<p><strong>Geometric reading.</strong> The roots of unity are the vertices of a regular $n$-gon centred at the origin; by symmetry their centroid (= average position) is the centre, $0$. So their sum ($= n \times$ centroid) is also $0$. The algebraic and geometric proofs say the same thing.</p>
+<p><strong>Geometric reading.</strong> The roots of unity are the vertices of a regular $n$-gon centred at the origin; by symmetry their centroid (= average position) is the centre, $0$ (see Figure 3 for $n = 5$). So their sum ($= n \times$ centroid) is also $0$. The algebraic and geometric proofs say the same thing.</p>
 <p><strong>Consequence.</strong> For the cube roots of unity ($n = 3$), writing $\omega = e^{2\pi i/3}$, we get $1 + \omega + \omega^2 = 0$, i.e. $\omega^2 = -1 - \omega$. Use it to simplify expressions such as $\omega + \omega^2$, which equals $-1$.</p>
 </div>
 <div data-lang="zh">
 <p>设 $\omega = e^{2\pi i/n}$。单位根为 $1, \omega, \omega^2, \ldots, \omega^{n-1}$。它们的和是首项为 $1$、公比为 $\omega$ 的有限等比数列：</p>
 $$ S = 1 + \omega + \omega^2 + \cdots + \omega^{n-1} = \frac{\omega^n - 1}{\omega - 1}. $$
 <p>但 $\omega^n = e^{2\pi i} = 1$，所以分子为 $0$。因为 $\omega \ne 1$（已假设 $n \ge 2$），分母非零，故 $S = 0$。</p>
-<p><strong>几何解读。</strong>单位根是以原点为中心的正 $n$ 边形的顶点：由对称性，它们的形心（即平均位置）就是中心 $0$。所以它们的和（$= n \times$ 形心）也是 $0$。代数证明与几何证明殊途同归。</p>
+<p><strong>几何解读。</strong>单位根是以原点为中心的正 $n$ 边形的顶点：由对称性，它们的形心（即平均位置）就是中心 $0$（$n = 5$ 的情形见图 3）。所以它们的和（$= n \times$ 形心）也是 $0$。代数证明与几何证明殊途同归。</p>
 <p><strong>推论。</strong>对三次单位根（$n = 3$），记 $\omega = e^{2\pi i/3}$，则 $1 + \omega + \omega^2 = 0$，即 $\omega^2 = -1 - \omega$。用它化简 $\omega + \omega^2$ 这类式子，其值为 $-1$。</p>
 </div>
-    </div>
-  </details>
+  </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example: Cube roots of $-8i$</span><span data-lang="zh">例题：$-8i$ 的三次方根</span></summary>
   <div class="worked-solution" data-lang="en">
@@ -1973,8 +2087,10 @@ $$ S = 1 + \omega + \omega^2 + \cdots + \omega^{n-1} = \frac{\omega^n - 1}{\omeg
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Write the general argument $\theta + 2\pi k$ before dividing by $n$, then list every value of $k$ from $0$ to $n - 1$: a question that says "find all" or "solve" needs all $n$ roots. Check your list: every root has the same modulus, consecutive arguments differ by $\tfrac{2\pi}{n}$, and when $w$ is real the non-real roots come in conjugate pairs. If the question asks for principal arguments, subtract $2\pi$ from any argument greater than $\pi$.</p>
-    <p data-lang="zh">先写出通用辐角 $\theta + 2\pi k$ 再除以 $n$，然后列出 $k$ 从 $0$ 到 $n - 1$ 的每一个值：题目说 "find all" 或 "solve" 时，需要全部 $n$ 个根。检查你的列表：所有根的模相同，相邻辐角相差 $\tfrac{2\pi}{n}$，当 $w$ 为实数时非实根成共轭对出现。若题目要求主辐角，把大于 $\pi$ 的辐角减去 $2\pi$。</p>
+    <p data-lang="en">Write the general argument $\theta + 2\pi k$ before dividing by $n$, then list every value of $k$ from $0$ to $n - 1$: a question that says "find all" or "solve" needs all $n$ roots.</p>
+    <p data-lang="zh">先写出通用辐角 $\theta + 2\pi k$ 再除以 $n$，然后列出 $k$ 从 $0$ 到 $n - 1$ 的每一个值：题目说 "find all" 或 "solve" 时，需要全部 $n$ 个根。</p>
+    <p data-lang="en">Check your list: every root has the same modulus, consecutive arguments differ by $\tfrac{2\pi}{n}$, and when $w$ is real the non-real roots come in conjugate pairs. If the question asks for principal arguments, subtract $2\pi$ from any argument greater than $\pi$.</p>
+    <p data-lang="zh">检查你的列表：所有根的模相同，相邻辐角相差 $\tfrac{2\pi}{n}$，当 $w$ 为实数时非实根成共轭对出现。若题目要求主辐角，把大于 $\pi$ 的辐角减去 $2\pi$。</p>
   </div>
 
   <div class="sg-check">
@@ -1990,6 +2106,14 @@ $$ S = 1 + \omega + \omega^2 + \cdots + \omega^{n-1} = \frac{\omega^n - 1}{\omeg
     <details class="sg-q">
       <summary><span data-lang="en">Let $\omega = e^{2\pi i/5}$. Find $\omega + \omega^2 + \omega^3 + \omega^4$ and explain the result on an Argand diagram.</span><span data-lang="zh">设 $\omega = e^{2\pi i/5}$。求 $\omega + \omega^2 + \omega^3 + \omega^4$，并在阿尔冈图上解释结果。</span></summary>
       <div class="sg-a"><p data-lang="en">The fifth roots of unity are $1, \omega, \omega^2, \omega^3, \omega^4$ and their sum is $0$, so $\omega + \omega^2 + \omega^3 + \omega^4 = -1$. On the diagram the five roots are the vertices of a regular pentagon centred at $0$, so their position vectors add to zero; removing the vertex at $1$ leaves a sum of $-1$.</p><p data-lang="zh">五次单位根为 $1, \omega, \omega^2, \omega^3, \omega^4$，其和为 $0$，所以 $\omega + \omega^2 + \omega^3 + \omega^4 = -1$。在图上，五个根是以 $0$ 为中心的正五边形的顶点，它们的位置向量之和为零；去掉位于 $1$ 的顶点，剩下的和为 $-1$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Find the sixth roots of unity in Cartesian form and sketch them on an Argand diagram.</span><span data-lang="zh">求六次单位根的笛卡尔形式，并在阿尔冈图上画出它们的草图。</span></summary>
+      <div class="sg-a"><p data-lang="en">$z^6 = 1 = e^{0i}$ gives $z_k = e^{2\pi i k/6} = e^{\pi i k/3}$ for $k = 0, 1, \ldots, 5$. In Cartesian form the roots are $1$, $\tfrac{1}{2} + \tfrac{\sqrt{3}}{2}i$, $-\tfrac{1}{2} + \tfrac{\sqrt{3}}{2}i$, $-1$, $-\tfrac{1}{2} - \tfrac{\sqrt{3}}{2}i$ and $\tfrac{1}{2} - \tfrac{\sqrt{3}}{2}i$.</p><p data-lang="zh">$z^6 = 1 = e^{0i}$ 给出 $z_k = e^{2\pi i k/6} = e^{\pi i k/3}$，$k = 0, 1, \ldots, 5$。笛卡尔形式的六个根为 $1$、$\tfrac{1}{2} + \tfrac{\sqrt{3}}{2}i$、$-\tfrac{1}{2} + \tfrac{\sqrt{3}}{2}i$、$-1$、$-\tfrac{1}{2} - \tfrac{\sqrt{3}}{2}i$ 与 $\tfrac{1}{2} - \tfrac{\sqrt{3}}{2}i$。</p><p data-lang="en">Sketch: six points on the unit circle, $\tfrac{\pi}{3}$ apart, starting at $1$. Joined in order they form a regular hexagon centred at $0$ with two vertices on the real axis, at $1$ and $-1$.</p><p data-lang="zh">草图：单位圆上六个点，从 $1$ 开始，彼此相隔 $\tfrac{\pi}{3}$。按顺序连起来是一个以 $0$ 为中心的正六边形，其中两个顶点在实轴上，即 $1$ 与 $-1$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Show that the four fourth roots of unity add up to $0$. Then explain why the geometric-series argument gives a sum of $0$ for every $n \ge 2$.</span><span data-lang="zh">证明四个四次单位根之和为 $0$。再说明为什么等比数列的论证对每个 $n \ge 2$ 都给出和为 $0$。</span></summary>
+      <div class="sg-a"><p data-lang="en">The fourth roots of unity are $1, i, -1, -i$, and $1 + i - 1 - i = 0$. In general the roots are $1, \omega, \ldots, \omega^{n-1}$ with $\omega = e^{2\pi i/n}$, and their sum is $\dfrac{\omega^n - 1}{\omega - 1}$. The numerator is $0$ because $\omega^n = 1$, and the denominator is not $0$ because $\omega \ne 1$ when $n \ge 2$.</p><p data-lang="zh">四次单位根为 $1, i, -1, -i$，而 $1 + i - 1 - i = 0$。一般地，单位根为 $1, \omega, \ldots, \omega^{n-1}$，其中 $\omega = e^{2\pi i/n}$，它们的和是 $\dfrac{\omega^n - 1}{\omega - 1}$。因为 $\omega^n = 1$，分子为 $0$；又因为 $n \ge 2$ 时 $\omega \ne 1$，分母不为 $0$。</p></div>
     </details>
   </div>
 
@@ -2061,14 +2185,13 @@ $$ S = 1 + \omega + \omega^2 + \cdots + \omega^{n-1} = \frac{\omega^n - 1}{\omeg
     其中 $r_1, \ldots, r_n \in \mathbb{C}$ 是这些根（可以有重复）。在实数域上分解时，会用实<em>二次</em>因子代替每对共轭复根。
   </div>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: Proof of the conjugate root theorem</span><span data-lang="zh">▸ 深入：共轭根定理的证明</span> <span class="hl-flag">HL+</span></summary>
-    <div class="detail-body">
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: the conjugate root theorem</span><span data-lang="zh">证明：共轭根定理</span></div>
 <div data-lang="en">
 <p>Let $p(x) = \sum_{k=0}^{n} a_k x^k$ with every $a_k \in \mathbb{R}$, and suppose $p(z_0) = 0$. Apply conjugation to both sides:</p>
 $$ 0 = \overline{0} = \overline{p(z_0)} = \overline{\sum_{k=0}^{n} a_k z_0^k} = \sum_{k=0}^{n} \overline{a_k z_0^k} = \sum_{k=0}^{n} \bar a_k \, \bar z_0^{\,k} = \sum_{k=0}^{n} a_k \, \bar z_0^{\,k} = p(\bar z_0), $$
 <p>where we used (i) $\overline{\sum} = \sum \overline{(\cdot)}$ (conjugation respects addition), (ii) $\overline{ab} = \bar a\, \bar b$ (respects multiplication, hence powers), and (iii) $\bar a_k = a_k$ because $a_k$ is real. So $\bar z_0$ is also a root. ∎</p>
-<p><strong>Why the "real coefficients" assumption matters.</strong> If $p(x) = x - i$, the only root is $z_0 = i$ and its conjugate $\bar z_0 = -i$ is <em>not</em> a root: $p(-i) = -2i \ne 0$. The conjugate root theorem fails the moment a single coefficient leaves $\mathbb{R}$.</p>
+<p><strong>Why the "real coefficients" assumption matters.</strong> If $p(x) = x - i$, the only root is $z_0 = i$ and its conjugate $\bar z_0 = -i$ is <em>not</em> a root: $p(-i) = -2i \ne 0$. Once a coefficient is not real, the theorem makes no promise, and this example shows the conclusion can fail.</p>
 <p><strong>Consequence: quadratic factor.</strong> If $z_0 = a + bi$ ($b \ne 0$) is a root of a real polynomial, then so is $\bar z_0 = a - bi$, and</p>
 $$ (x - z_0)(x - \bar z_0) = x^2 - (z_0 + \bar z_0)x + z_0 \bar z_0 = x^2 - 2a x + (a^2 + b^2) $$
 <p>is a real quadratic factor of $p(x)$.</p>
@@ -2077,13 +2200,12 @@ $$ (x - z_0)(x - \bar z_0) = x^2 - (z_0 + \bar z_0)x + z_0 \bar z_0 = x^2 - 2a x
 <p>设 $p(x) = \sum_{k=0}^{n} a_k x^k$，其中每个 $a_k \in \mathbb{R}$，又假设 $p(z_0) = 0$。两边取共轭（<code>conjugate</code>）：</p>
 $$ 0 = \overline{0} = \overline{p(z_0)} = \overline{\sum_{k=0}^{n} a_k z_0^k} = \sum_{k=0}^{n} \overline{a_k z_0^k} = \sum_{k=0}^{n} \bar a_k \, \bar z_0^{\,k} = \sum_{k=0}^{n} a_k \, \bar z_0^{\,k} = p(\bar z_0), $$
 <p>这里用了 (i) $\overline{\sum} = \sum \overline{(\cdot)}$（共轭保持加法），(ii) $\overline{ab} = \bar a\, \bar b$（保持乘法，因此保持乘方），以及 (iii) $\bar a_k = a_k$（因为 $a_k$ 是实数）。所以 $\bar z_0$ 也是根。∎</p>
-<p><strong>"实系数"假设为什么不可少。</strong>若 $p(x) = x - i$，唯一的根是 $z_0 = i$，而它的共轭 $\bar z_0 = -i$ <em>不是</em>根：$p(-i) = -2i \ne 0$。只要有一个系数离开 $\mathbb{R}$，共轭根定理就立刻失效。</p>
+<p><strong>"实系数"假设为什么不可少。</strong>若 $p(x) = x - i$，唯一的根是 $z_0 = i$，而它的共轭 $\bar z_0 = -i$ <em>不是</em>根：$p(-i) = -2i \ne 0$。只要有一个系数不是实数，定理就不作任何保证，这个例子说明结论可能不成立。</p>
 <p><strong>推论：二次因子。</strong>若 $z_0 = a + bi$（$b \ne 0$）是实系数多项式的根，则 $\bar z_0 = a - bi$ 也是根，且</p>
 $$ (x - z_0)(x - \bar z_0) = x^2 - (z_0 + \bar z_0)x + z_0 \bar z_0 = x^2 - 2a x + (a^2 + b^2) $$
 <p>是 $p(x)$ 的一个实二次因子。</p>
 </div>
-    </div>
-  </details>
+  </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example: Build a polynomial from a complex root</span><span data-lang="zh">例题：由复根构造多项式</span></summary>
   <div class="worked-solution" data-lang="en">
@@ -2142,8 +2264,10 @@ $$ (x - z_0)(x - \bar z_0) = x^2 - (z_0 + \bar z_0)x + z_0 \bar z_0 = x^2 - 2a x
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">When you use the conjugate root theorem, say so: write "since the coefficients are real, $2 - 3i$ is also a root" before you use it. Build the quadratic factor from $z_0 + \bar z_0 = 2\operatorname{Re}(z_0)$ and $z_0\bar z_0 = |z_0|^2$ instead of multiplying out brackets that contain $i$. When the remaining factor is linear, comparing constant terms is often quicker than long division.</p>
-    <p data-lang="zh">使用共轭根定理时要写明理由：在使用前写出"由于系数都是实数，$2 - 3i$ 也是根"。用 $z_0 + \bar z_0 = 2\operatorname{Re}(z_0)$ 与 $z_0\bar z_0 = |z_0|^2$ 直接写出二次因式，不要去展开含 $i$ 的括号。当剩下的因式是一次式时，比较常数项往往比长除法更快。</p>
+    <p data-lang="en">When you use the conjugate root theorem, say so: write "since the coefficients are real, $2 - 3i$ is also a root" before you use it.</p>
+    <p data-lang="zh">使用共轭根定理时要写明理由：在使用前写出"由于系数都是实数，$2 - 3i$ 也是根"。</p>
+    <p data-lang="en">Build the quadratic factor from $z_0 + \bar z_0 = 2\operatorname{Re}(z_0)$ and $z_0\bar z_0 = |z_0|^2$ instead of multiplying out brackets that contain $i$. When the remaining factor is linear, comparing constant terms can be quicker than long division.</p>
+    <p data-lang="zh">用 $z_0 + \bar z_0 = 2\operatorname{Re}(z_0)$ 与 $z_0\bar z_0 = |z_0|^2$ 直接写出二次因式，不要去展开含 $i$ 的括号。当剩下的因式是一次式时，比较常数项可能比长除法更快。</p>
   </div>
 
   <div class="sg-check">
@@ -2159,6 +2283,10 @@ $$ (x - z_0)(x - \bar z_0) = x^2 - (z_0 + \bar z_0)x + z_0 \bar z_0 = x^2 - 2a x
     <details class="sg-q">
       <summary><span data-lang="en">Find the quartic $p(x)$ with real coefficients and leading coefficient $1$ that has roots $2i$ and $1 + i$.</span><span data-lang="zh">求首项系数为 $1$、以 $2i$ 与 $1 + i$ 为根的实系数四次多项式 $p(x)$。</span></summary>
       <div class="sg-a"><p data-lang="en">Real coefficients force the roots $-2i$ and $1 - i$ as well. The pairs give $x^2 + 4$ and $x^2 - 2x + 2$, so $p(x) = (x^2 + 4)(x^2 - 2x + 2) = x^4 - 2x^3 + 2x^2 + 4x^2 - 8x + 8 = x^4 - 2x^3 + 6x^2 - 8x + 8$.</p><p data-lang="zh">实系数使 $-2i$ 与 $1 - i$ 也成为根。两对共轭根分别给出 $x^2 + 4$ 与 $x^2 - 2x + 2$，所以 $p(x) = (x^2 + 4)(x^2 - 2x + 2) = x^4 - 2x^3 + 2x^2 + 4x^2 - 8x + 8 = x^4 - 2x^3 + 6x^2 - 8x + 8$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the conjugate root theorem. Then show that $i$ is a root of $p(z) = z^2 - 2iz - 1$ but $-i$ is not, and explain why this does not contradict the theorem.</span><span data-lang="zh">叙述共轭根定理。再证明 $i$ 是 $p(z) = z^2 - 2iz - 1$ 的根而 $-i$ 不是，并说明这为什么与定理不矛盾。</span></summary>
+      <div class="sg-a"><p data-lang="en">If a polynomial has real coefficients and $z_0$ is a root, then $\bar z_0$ is also a root. Here $p(i) = i^2 - 2i^2 - 1 = -1 + 2 - 1 = 0$, but $p(-i) = (-i)^2 - 2i(-i) - 1 = -1 + 2i^2 - 1 = -4 \ne 0$.</p><p data-lang="zh">若多项式的系数都是实数且 $z_0$ 是根，则 $\bar z_0$ 也是根。这里 $p(i) = i^2 - 2i^2 - 1 = -1 + 2 - 1 = 0$，但 $p(-i) = (-i)^2 - 2i(-i) - 1 = -1 + 2i^2 - 1 = -4 \ne 0$。</p><p data-lang="en">There is no contradiction: the coefficient $-2i$ is not real, so the theorem makes no promise about $p$. In fact $p(z) = (z - i)^2$, so $i$ is a double root.</p><p data-lang="zh">这并不矛盾：系数 $-2i$ 不是实数，所以定理对 $p$ 不作任何保证。事实上 $p(z) = (z - i)^2$，$i$ 是二重根。</p></div>
     </details>
   </div>
 
@@ -2186,7 +2314,7 @@ $$ (x - z_0)(x - \bar z_0) = x^2 - (z_0 + \bar z_0)x + z_0 \bar z_0 = x^2 - 2a x
 <!-- ═══════════════ EXAM STRATEGY ═══════════════ -->
 <section class="section" id="exam-strategy" data-course="hl">
   <div class="section-label"><span data-lang="en">Review</span><span data-lang="zh">复习</span></div>
-  <h2><span data-lang="en">Exam Strategy &amp; Common Pitfalls</span><span data-lang="zh">考试策略与常见陷阱</span></h2>
+  <h2><span data-lang="en">Exam Strategy &amp; Pitfalls</span><span data-lang="zh">考试策略与陷阱</span></h2>
 
   <div class="two-col">
     <div class="card">
@@ -2239,9 +2367,9 @@ $$ (x - z_0)(x - \bar z_0) = x^2 - (z_0 + \bar z_0)x + z_0 \bar z_0 = x^2 - 2a x
     </div>
   </div>
 
-  <h3><span data-lang="en">Common Pitfalls</span><span data-lang="zh">常见陷阱</span></h3>
+  <h3><span data-lang="en">Pitfalls to Avoid</span><span data-lang="zh">需要避开的陷阱</span></h3>
   <div class="concept-box red" data-lang="en">
-    <strong style="color: var(--red);">Top student errors</strong>
+    <strong style="color: var(--red);">Errors to avoid</strong>
     <strong>1.</strong> Writing $\arg(z) = \arctan(b/a)$ without checking the quadrant: the angle is wrong in quadrants II and III.<br>
     <strong>2.</strong> Forgetting that $|z|$ is defined to be the <em>positive</em> square root: $\sqrt{a^2 + b^2}$, not $\pm$.<br>
     <strong>3.</strong> Mixing up $\operatorname{Im}(z) = b$ (a real number) with $bi$.<br>
@@ -2252,7 +2380,7 @@ $$ (x - z_0)(x - \bar z_0) = x^2 - (z_0 + \bar z_0)x + z_0 \bar z_0 = x^2 - 2a x
     <strong>8.</strong> Treating the conjugate root theorem as if it applied to complex-coefficient polynomials.
   </div>
   <div class="concept-box red" data-lang="zh">
-    <strong style="color: var(--red);">学生常见错误</strong>
+    <strong style="color: var(--red);">需要避免的错误</strong>
     <strong>1.</strong> 写 $\arg(z) = \arctan(b/a)$ 而不检查象限：在第 II、III 象限得到的角是错的。<br>
     <strong>2.</strong> 忘了 $|z|$ 按定义是<em>正</em>的平方根：$\sqrt{a^2 + b^2}$，不带 $\pm$。<br>
     <strong>3.</strong> 把 $\operatorname{Im}(z) = b$（一个实数）与 $bi$ 混为一谈。<br>
@@ -2260,13 +2388,17 @@ $$ (x - z_0)(x - \bar z_0) = x^2 - (z_0 + \bar z_0)x + z_0 \bar z_0 = x^2 - 2a x
     <strong>5.</strong> 用棣莫弗定理后忘了把辐角对 $2\pi$ 取模：把 $e^{i\,15\pi/4}$ 留在那里而不化为 $e^{-i\pi/4}$。<br>
     <strong>6.</strong> 当题目要全部 $n$ 个 $n$ 次根时只列出一个："find all $z$"（求所有解）的措辞不可商量。<br>
     <strong>7.</strong> 拿到实系数多项式的一个复根却忘了它的共轭。<br>
-    <strong>8.</strong> 把共轭根定理（<code>conjugate root theorem</code>）当成对复系数多项式也成立，它不成立。
+    <strong>8.</strong> 把共轭根定理（<code>conjugate root theorem</code>）当成对复系数多项式也适用：定理对它们不作保证。
   </div>
 
   <div class="concept-box orange">
     <strong><span data-lang="en">Exam format (HL)</span><span data-lang="zh">考试形式（HL）</span></strong>
-    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 2 hours and are each worth 30%; each has a compulsory Section A (short response) and Section B (extended response). Paper 3 (technology required, 1 hour, 20%) has two compulsory extended-response questions. The internal assessment, a mathematical exploration, is the remaining 20%. Practise every conversion and power in this unit by hand with exact values, since Paper 1 allows no technology.</p>
-    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 2 小时，各占 30%；两份试卷都有必答的 Section A（短答）和 Section B（长答）。Paper 3（要求使用技术工具，1 小时，占 20%）有两道必答的长答题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。由于 Paper 1 不允许使用技术工具，本单元的每一种形式互换与乘方都要练到能用精确值手算。</p>
+    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 2 hours and are each worth 30%. Each has a compulsory Section A (short response) and Section B (extended response).</p>
+    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 2 小时，各占 30%。两份试卷都有必答的 Section A（短答）和 Section B（长答）。</p>
+    <p data-lang="en">Paper 3 (technology required, 20%) has two compulsory extended-response problem-solving questions. The internal assessment, a mathematical exploration, is the remaining 20%.</p>
+    <p data-lang="zh">Paper 3（要求使用技术工具，占 20%）有两道必答的长答型解题题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。</p>
+    <p data-lang="en">Practise every conversion and power in this unit by hand with exact values, since Paper 1 allows no technology.</p>
+    <p data-lang="zh">由于 Paper 1 不允许使用技术工具，本单元的每一种形式互换与乘方都要练到能用精确值手算。</p>
   </div>
 </section>
 
@@ -2381,6 +2513,8 @@ $$ (x - z_0)(x - \bar z_0) = x^2 - (z_0 + \bar z_0)x + z_0 \bar z_0 = x^2 - 2a x
   <h2><span data-lang="en">Unit A4: Practice Quiz (HL unit)</span><span data-lang="zh">单元 A4：练习测验（HL 单元）</span></h2>
   <p style="color: var(--text-secondary); margin-bottom: 20px;"><span data-lang="en">Ten mixed-difficulty items. Your score updates in real time at the top of the page. Aim for 8/10 before exam day.</span><span data-lang="zh">十道难度不一的题。得分实时显示在页面顶部。考前目标 8/10。</span></p>
 
+  <h3><span data-lang="en">Questions 1 to 5</span><span data-lang="zh">第 1 至 5 题</span></h3>
+
   <div class="quiz" data-answer="1">
     <div class="quiz-header">
       <div class="quiz-q"><span data-lang="en">1. $(2 - i)(3 + 4i)$ equals:</span><span data-lang="zh">1. $(2 - i)(3 + 4i) = $</span></div>
@@ -2471,6 +2605,8 @@ $$ (x - z_0)(x - \bar z_0) = x^2 - (z_0 + \bar z_0)x + z_0 \bar z_0 = x^2 - 2a x
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">↻ Try Again</span><span data-lang="zh">↻ 重试</span></button>
   </div>
 
+  <h3><span data-lang="en">Questions 6 to 8</span><span data-lang="zh">第 6 至 8 题</span></h3>
+
   <div class="quiz" data-answer="2">
     <div class="quiz-header">
       <div class="quiz-q"><span data-lang="en">6. The three cube roots of $-1$ are:</span><span data-lang="zh">6. $-1$ 的三个立方根为</span></div>
@@ -2498,12 +2634,12 @@ $$ (x - z_0)(x - \bar z_0) = x^2 - (z_0 + \bar z_0)x + z_0 \bar z_0 = x^2 - 2a x
       <div class="quiz-opt" data-idx="0">$0$</div>
       <div class="quiz-opt" data-idx="1">$1$</div>
       <div class="quiz-opt" data-idx="2">$7$</div>
-      <div class="quiz-opt" data-idx="3">$e^{2\pi i}$</div>
+      <div class="quiz-opt" data-idx="3">$-1$</div>
     </div>
     <div class="quiz-explain correct-exp" data-lang="en">Correct! These are the seven $7$-th roots of unity. Their sum is the geometric series $\dfrac{\omega^7 - 1}{\omega - 1} = \dfrac{0}{\omega - 1} = 0$ (since $\omega^7 = 1$, $\omega \ne 1$).</div>
     <div class="quiz-explain correct-exp" data-lang="zh">正确！这些是 $7$ 次单位根。求和为等比级数 $\dfrac{\omega^7 - 1}{\omega - 1} = \dfrac{0}{\omega - 1} = 0$（因 $\omega^7 = 1$，$\omega \ne 1$）。</div>
-    <div class="quiz-explain wrong-exp" data-lang="en">The sum of the $n$-th roots of unity is $0$ for any $n \ge 2$, by the geometric-series argument or by symmetry of the regular $n$-gon centred at $0$.</div>
-    <div class="quiz-explain wrong-exp" data-lang="zh">$n$ 次单位根之和（$n \ge 2$）恒为 $0$：可用等比级数证，也可由以原点为中心的正 $n$ 边形对称性看出。</div>
+    <div class="quiz-explain wrong-exp" data-lang="en">The sum of the $n$-th roots of unity is $0$ for any $n \ge 2$, by the geometric-series argument or by symmetry of the regular $n$-gon centred at $0$. ($-1$ is the sum without the term $1$.)</div>
+    <div class="quiz-explain wrong-exp" data-lang="zh">$n$ 次单位根之和为 $0$（对任意 $n \ge 2$）：可用等比级数证，也可由以 $0$ 为中心的正 $n$ 边形对称性看出。（$-1$ 是去掉 $1$ 这一项后的和。）</div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">↻ Try Again</span><span data-lang="zh">↻ 重试</span></button>
   </div>
 
@@ -2513,17 +2649,19 @@ $$ (x - z_0)(x - \bar z_0) = x^2 - (z_0 + \bar z_0)x + z_0 \bar z_0 = x^2 - 2a x
       <span class="quiz-number">Q8</span>
     </div>
     <div class="quiz-options">
-      <div class="quiz-opt" data-idx="0">$(x - 1 - 2i)(x - 1 + 2i)(x - 1)$</div>
+      <div class="quiz-opt" data-idx="0">$(x^2 + 2x + 5)(x + 1)$</div>
       <div class="quiz-opt" data-idx="1">$(x^2 - 2x + 5)(x - 1)$</div>
       <div class="quiz-opt" data-idx="2">$x^3 + 5$</div>
       <div class="quiz-opt" data-idx="3">$(x^2 - 2x + 5)(x + 1)$</div>
     </div>
     <div class="quiz-explain correct-exp" data-lang="en">Correct! The conjugate root $1 - 2i$ gives the real quadratic factor $(x - (1+2i))(x - (1-2i)) = x^2 - 2x + 5$. Let the third root be $r$, so $p(x) = (x^2 - 2x + 5)(x - r)$. Then $p(0) = 5 \cdot (-r) = -5r = 5 \Rightarrow r = -1$, i.e. linear factor $(x + 1)$.</div>
     <div class="quiz-explain correct-exp" data-lang="zh">正确！共轭根 $1 - 2i$ 给出实二次因式 $(x - (1+2i))(x - (1-2i)) = x^2 - 2x + 5$。设第三根为 $r$，则 $p(x) = (x^2 - 2x + 5)(x - r)$。由 $p(0) = 5 \cdot (-r) = -5r = 5 \Rightarrow r = -1$，对应一次因式 $(x + 1)$。</div>
-    <div class="quiz-explain wrong-exp" data-lang="en">Conjugate forces the real factor $x^2 - 2x + 5$. The third root $r$ is determined by $p(0) = 5(-r) = 5 \Rightarrow r = -1$, so the linear factor is $(x + 1)$, giving $(x^2 - 2x + 5)(x + 1)$.</div>
-    <div class="quiz-explain wrong-exp" data-lang="zh">共轭强制实因式 $x^2 - 2x + 5$。由 $p(0) = 5(-r) = 5 \Rightarrow r = -1$ 确定第三根，故一次因式为 $(x + 1)$，得 $(x^2 - 2x + 5)(x + 1)$。</div>
+    <div class="quiz-explain wrong-exp" data-lang="en">Conjugate forces the real factor $x^2 - 2x + 5$. The third root $r$ is determined by $p(0) = 5(-r) = 5 \Rightarrow r = -1$, so the linear factor is $(x + 1)$, giving $(x^2 - 2x + 5)(x + 1)$. ($(x^2 + 2x + 5)(x + 1)$ has the roots $-1 \pm 2i$, not $1 \pm 2i$.)</div>
+    <div class="quiz-explain wrong-exp" data-lang="zh">共轭强制实因式 $x^2 - 2x + 5$。第三根 $r$ 由 $p(0) = 5(-r) = 5 \Rightarrow r = -1$ 确定，故一次因式为 $(x + 1)$，得 $(x^2 - 2x + 5)(x + 1)$。（$(x^2 + 2x + 5)(x + 1)$ 的根是 $-1 \pm 2i$，不是 $1 \pm 2i$。）</div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">↻ Try Again</span><span data-lang="zh">↻ 重试</span></button>
   </div>
+
+  <h3><span data-lang="en">Questions 9 and 10</span><span data-lang="zh">第 9 至 10 题</span></h3>
 
   <div class="quiz" data-answer="2">
     <div class="quiz-header">
@@ -2623,14 +2761,14 @@ $$ (x - z_0)(x - \bar z_0) = x^2 - (z_0 + \bar z_0)x + z_0 \bar z_0 = x^2 - 2a x
         <div class="card-icon icon-purple">★</div>
         <div class="card-title"><span data-lang="en">If you're going for a 7</span><span data-lang="zh">如果你目标是 7 分</span></div>
       </div>
-      <p style="font-size: 0.95rem;" data-lang="en">Read straight through. Open every <code>▸ Going deeper</code> details block: that's where the De Moivre induction proof, the roots-of-unity sum, and the fundamental theorem of algebra context live. Re-do the quiz with no hints. Owning the geometry of multiplication in the Argand plane is the core skill of this unit.</p>
-      <p style="font-size: 0.95rem;" data-lang="zh">逐字读完。把每个 <code>▸ Going deeper</code>（深入）折叠块都打开：棣莫弗定理（<code>De Moivre's theorem</code>）的归纳法证明、单位根求和、以及代数基本定理（<code>fundamental theorem of algebra</code>）的背景都在那里。再做一次测验，不看提示。真正吃透阿尔冈平面（<code>Argand plane</code>）上"乘法 = 旋转 + 缩放"的几何意义，是本单元的核心能力。</p>
+      <p style="font-size: 0.95rem;" data-lang="en">Read straight through. The proofs (De Moivre's theorem by induction, the roots-of-unity sum and the conjugate root theorem) are in each section's Proof boxes. Open every <code>▸ Going deeper</code> details block too: they hold extra context, such as the fundamental theorem of algebra. Re-do the quiz with no hints. Owning the geometry of multiplication in the Argand plane is the core skill of this unit.</p>
+      <p style="font-size: 0.95rem;" data-lang="zh">逐字读完。各个证明（棣莫弗定理（<code>De Moivre's theorem</code>）的归纳法证明、单位根求和、共轭根定理）都在各节的“证明”框里。也要打开每个 <code>▸ Going deeper</code>（深入）折叠块：它们提供补充背景，例如代数基本定理（<code>fundamental theorem of algebra</code>）。再做一次测验，不看提示。真正吃透阿尔冈平面（<code>Argand plane</code>）上"乘法 = 旋转 + 缩放"的几何意义，是本单元的核心能力。</p>
     </div>
   </div>
 
   <div class="concept-box purple">
     <strong style="color: var(--purple);">HL flag</strong>
-    <span data-lang="en">The entire unit is <span class="hl-flag">HL</span> on the AA syllabus: SL students do not see complex numbers at all. Inside the unit, callouts flagged <span class="hl-flag">HL+</span> highlight especially deep material: proofs by induction, multiple-angle derivations from De Moivre, and the roots-of-unity sum.</span><span data-lang="zh">整个单元在 AA 大纲中都是 <span class="hl-flag">HL</span>：SL 学生完全不接触复数（<code>complex number</code>）。单元内标有 <span class="hl-flag">HL+</span> 的提示框表示更深层的内容：归纳法证明、由棣莫弗定理推导的多倍角公式、以及单位根求和。</span>
+    <span data-lang="en">The entire unit is <span class="hl-flag">HL</span> on the AA syllabus: SL students do not see complex numbers at all. Inside the unit, the worked example flagged <span class="hl-flag">HL+</span> (the multiple-angle derivation from De Moivre) is especially deep material. The proofs are in each section's Proof boxes.</span><span data-lang="zh">整个单元在 AA 大纲中都是 <span class="hl-flag">HL</span>：SL 学生完全不接触复数（<code>complex number</code>）。单元内标有 <span class="hl-flag">HL+</span> 的例题（由棣莫弗定理推导多倍角公式）属于更深层的内容。各个证明都在各节的“证明”框里。</span>
   </div>
 
   <div class="concept-box orange">
@@ -3075,6 +3213,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -3146,10 +3290,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();

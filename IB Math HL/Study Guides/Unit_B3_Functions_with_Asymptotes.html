@@ -407,20 +407,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -449,8 +457,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <meta name="dingrui:courses" content="hl,sl">
@@ -474,7 +482,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -495,7 +503,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -539,7 +547,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">23 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">22 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
         <a class="sidebar-course-link" href="Unit_A1_Sequences_and_Series.html"><span data-lang="en">Unit A1: Sequences &amp; Series</span><span data-lang="zh">单元 A1：数列与级数</span></a>
         <a class="sidebar-course-link" href="Unit_A2_Exponents_and_Logarithms.html"><span data-lang="en">Unit A2: Exponents &amp; Logarithms</span><span data-lang="zh">单元 A2：指数与对数</span></a>
@@ -551,7 +559,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
         <a class="sidebar-course-link sidebar-course-link--current" href="Unit_B3_Functions_with_Asymptotes.html" aria-current="page"><span data-lang="en">Unit B3: Functions with Asymptotes</span><span data-lang="zh">单元 B3：含渐近线的函数</span></a>
         <a class="sidebar-course-link" href="Unit_B4_Trigonometric_Functions.html"><span data-lang="en">Unit B4: Trigonometric Functions</span><span data-lang="zh">单元 B4：三角函数</span></a>
         <a class="sidebar-course-link" href="Unit_B5_Transformations_of_Graphs_and_Functions.html"><span data-lang="en">Unit B5: Transformations of Graphs and Functions</span><span data-lang="zh">单元 B5：图像与函数的变换</span></a>
-        <a class="sidebar-course-link" href="https://www.dingruischolars.com/signup?utm_source=notes&utm_medium=crosslink_lock&utm_campaign=ib_math_hl&utm_content=unit_b3_functions_with_asymptotes__gated_en"><span data-lang="en">Unit C: Geometry</span><span data-lang="zh">单元 C：几何</span></a>
         <a class="sidebar-course-link" href="Unit_C1_Surface_Areas_Volumes_Circles.html"><span data-lang="en">Unit C1: Surface Areas, Volumes and Measurement in Circles</span><span data-lang="zh">单元 C1：表面积、体积与圆的度量</span></a>
         <a class="sidebar-course-link" href="Unit_C2_Trigonometry_Applications.html"><span data-lang="en">Unit C2: Trigonometry and its Applications</span><span data-lang="zh">单元 C2：三角学及其应用</span></a>
         <a class="sidebar-course-link" href="Unit_C3_Vectors.html"><span data-lang="en">Unit C3: Vectors</span><span data-lang="zh">单元 C3：向量</span></a>
@@ -577,11 +584,17 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="hero-overline">IB Mathematics: Analysis &amp; Approaches HL · 鼎睿学苑</div>
   <h1><span data-lang="en">Unit B3: Functions<br>with Asymptotes</span><span data-lang="zh">单元 B3：含渐近线的函数</span></h1>
   <p class="hero-sub">
-    <span data-lang="en">Where B1 introduces functions in the abstract and B2 develops polynomial functions, B3 studies the family that misbehaves at isolated inputs: rational functions. A rational function is a quotient of polynomials. The denominator zeros drive the geometry. They create vertical asymptotes and, far from the origin, the function settles toward a horizontal line (SL and HL). At HL, some denominator zeros create removable holes instead, the function may settle toward an oblique line, and the same algebraic toolkit lets us solve rational inequalities by sign analysis.</span><span data-lang="zh">B1 抽象地介绍函数，B2 发展多项式函数；B3 研究在某些孤立输入处"失常"的函数族：有理函数。有理函数就是两个多项式的商。分母的零点决定几何形态：它们产生竖直渐近线；在原点远处，函数趋向某条水平线（SL 与 HL）。在 HL 中，有的分母零点产生可去间断点，函数可能趋向某条斜线，而且同一套代数工具还能通过符号分析解有理不等式。</span>
+    <span data-lang="en">Where B1 introduces functions in the abstract and B2 develops polynomial functions, B3 studies the family that misbehaves at isolated inputs: rational functions. A rational function is a quotient of polynomials, and its denominator zeros drive the geometry.</span><span data-lang="zh">B1 抽象地介绍函数，B2 发展多项式函数；B3 研究在某些孤立输入处"失常"的函数族：有理函数。有理函数就是两个多项式的商，分母的零点决定其几何形态。</span>
+  </p>
+  <p class="hero-sub">
+    <span data-lang="en">Denominator zeros create vertical asymptotes and, far from the origin, the function settles toward a horizontal line (SL and HL).</span><span data-lang="zh">分母零点产生竖直渐近线；在远离原点处，函数趋向某条水平线（SL 与 HL）。</span>
+  </p>
+  <p class="hero-sub" data-course="hl">
+    <span data-lang="en">HL scope: some denominator zeros create removable holes instead, the function may settle toward an oblique line, and the same algebraic toolkit solves rational inequalities by sign analysis.</span><span data-lang="zh">HL 范围：有的分母零点产生可去间断点（"洞"），函数可能趋向某条斜线，同一套代数工具还能通过符号分析解有理不等式。</span>
   </p>
   <div class="hero-meta">
     <span class="chip chip-maroon">IB AA HL · Topic 2.8 / 2.13</span>
-    <span class="chip chip-purple"><span data-lang="en">6 Concepts · SL + HL mix</span><span data-lang="zh">6 个核心概念 · SL + HL 混合</span></span>
+    <span class="chip chip-purple"><span data-lang="en">SL + HL mix</span><span data-lang="zh">SL + HL 混合</span></span>
   </div>
 </section>
 
@@ -627,7 +640,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <ul style="margin: 6px 0 0 22px; font-size: 0.94rem;">
       <li><strong>Default domain.</strong> $\{ x \in \mathbb{R} : x \ne -d/c \}$. The single excluded input is where the denominator vanishes.</li>
       <li><strong>Default range.</strong> $\{ y \in \mathbb{R} : y \ne a/c \}$. The horizontal asymptote value is the one $y$-coordinate the curve never reaches.</li>
-      <li><strong>Why the condition $a d - b c \ne 0$.</strong> If $a d = b c$, the numerator is a scalar multiple of the denominator and $f$ collapses to the constant $a/c$. The graph would degenerate to a horizontal line.</li>
+      <li><strong>Why the condition $a d - b c \ne 0$.</strong> If $a d = b c$, the numerator is a scalar multiple of the denominator and $f$ collapses to the constant $a/c$. The graph would degenerate to the horizontal line $y = a/c$ with the single point at $x = -d/c$ missing.</li>
     </ul>
   </div>
   <div class="cram-cheat" data-lang="zh">
@@ -635,17 +648,32 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     $$ f(x) \;=\; \frac{a x + b}{c x + d}, \qquad c \ne 0, \quad a d - b c \ne 0. $$
     <ul style="margin: 6px 0 0 22px; font-size: 0.94rem;">
       <li><strong>默认定义域。</strong>$\{ x \in \mathbb{R} : x \ne -d/c \}$。被剔除的唯一输入即分母零点。</li>
-      <li><strong>默认值域。</strong>$\{ y \in \mathbb{R} : y \ne a/c \}$。水平渐近线对应的纵坐标是曲线永远到达不了的那个值。</li>
-      <li><strong>为何要求 $a d - b c \ne 0$。</strong>若 $a d = b c$，分子是分母的标量倍，$f$ 退化为常数 $a/c$，图像退化为一条水平线。</li>
+      <li><strong>默认值域。</strong>$\{ y \in \mathbb{R} : y \ne a/c \}$。水平渐近线对应的 $y$ 坐标是曲线永远到达不了的那个值。</li>
+      <li><strong>为何要求 $a d - b c \ne 0$。</strong>若 $a d = b c$，分子是分母的标量倍，$f$ 退化为常数 $a/c$，图像退化为水平线 $y = a/c$，并缺少 $x = -d/c$ 处的一个点。</li>
     </ul>
   </div>
+
+  <h3><span data-lang="en">Reading the features from the coefficients</span><span data-lang="zh">由系数读出图像特征</span></h3>
+  <p data-lang="en">Every feature of $f(x) = \dfrac{ax + b}{cx + d}$ comes straight from the four coefficients. The last column applies each rule to $f(x) = \dfrac{2x + 1}{x - 3}$, the function of Worked Examples B3.1 and B3.2.</p>
+  <p data-lang="zh">$f(x) = \dfrac{ax + b}{cx + d}$ 的每个特征都可直接由四个系数读出。最后一列把每条规则用于 $f(x) = \dfrac{2x + 1}{x - 3}$，即例题 B3.1 与 B3.2 中的函数。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Feature</span><span data-lang="zh">特征</span></th><th><span data-lang="en">Rule</span><span data-lang="zh">规则</span></th><th><span data-lang="en">Example</span><span data-lang="zh">示例</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Vertical asymptote</span><span data-lang="zh">竖直渐近线</span></td><td>$x = -\frac{d}{c}$</td><td>$x = 3$</td></tr>
+      <tr><td><span data-lang="en">Horizontal asymptote</span><span data-lang="zh">水平渐近线</span></td><td>$y = \frac{a}{c}$</td><td>$y = 2$</td></tr>
+      <tr><td><span data-lang="en">Domain</span><span data-lang="zh">定义域</span></td><td>$x \ne -\frac{d}{c}$</td><td>$x \ne 3$</td></tr>
+      <tr><td><span data-lang="en">Range</span><span data-lang="zh">值域</span></td><td>$y \ne \frac{a}{c}$</td><td>$y \ne 2$</td></tr>
+      <tr><td><span data-lang="en">$y$-intercept (needs $d \ne 0$)</span><span data-lang="zh">$y$ 截距（需 $d \ne 0$）</span></td><td>$\left(0, \frac{b}{d}\right)$</td><td>$\left(0, -\frac{1}{3}\right)$</td></tr>
+      <tr><td><span data-lang="en">$x$-intercept (needs $a \ne 0$)</span><span data-lang="zh">$x$ 截距（需 $a \ne 0$）</span></td><td>$\left(-\frac{b}{a}, 0\right)$</td><td>$\left(-\frac{1}{2}, 0\right)$</td></tr>
+    </tbody>
+  </table></div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example B3.1: domain and range</span><span data-lang="zh">B3.1 例题：定义域与值域</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Find the domain and range of $f(x) = \dfrac{2x + 1}{x - 3}$.</span><span data-lang="zh">求 $f(x) = \dfrac{2x + 1}{x - 3}$ 的定义域与值域。</span></p>
   </div>
   <div class="worked-solution">
-    <p data-lang="en"><strong>Domain.</strong> The denominator $x - 3$ vanishes only at $x = 3$. Therefore the domain is $\{ x \in \mathbb{R} : x \ne 3 \}$, often written $\mathbb{R} \setminus \{ 3 \}$.</p>
+    <p data-lang="en"><strong>Domain.</strong> The denominator $x - 3$ vanishes only at $x = 3$. Therefore the domain is $\{ x \in \mathbb{R} : x \ne 3 \}$, also written $\mathbb{R} \setminus \{ 3 \}$.</p>
     <p data-lang="zh"><strong>定义域。</strong>分母 $x - 3$ 仅在 $x = 3$ 处为零。故定义域为 $\{ x \in \mathbb{R} : x \ne 3 \}$，也写作 $\mathbb{R} \setminus \{ 3 \}$。</p>
     <p data-lang="en"><strong>Range.</strong> Solve $y = \dfrac{2x + 1}{x - 3}$ for $x$ in terms of $y$. Clearing the denominator gives $y(x - 3) = 2x + 1$, then $y x - 3 y = 2 x + 1$, so $x (y - 2) = 3 y + 1$. Provided $y \ne 2$:</p>
     <p data-lang="zh"><strong>值域。</strong>把 $y = \dfrac{2x + 1}{x - 3}$ 反解为 $x$ 关于 $y$ 的表达式。去分母：$y(x - 3) = 2x + 1$，整理 $y x - 3 y = 2 x + 1$，故 $x (y - 2) = 3 y + 1$。当 $y \ne 2$ 时：</p>
@@ -657,19 +685,17 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: why every linear-over-linear is a translated reciprocal</span><span data-lang="zh">深入：为何"一次比一次"皆为平移过的倒数函数</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Start with $f(x) = \dfrac{a x + b}{c x + d}$ and divide numerator by denominator (polynomial long division of degree-$1$ by degree-$1$ leaves a constant quotient and a constant remainder):</p>
-      <p data-lang="zh">由 $f(x) = \dfrac{a x + b}{c x + d}$ 出发，对分子做长除（一次除以一次得常数商加常数余）：</p>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: every linear-over-linear is a translated reciprocal</span><span data-lang="zh">推导：每个"一次比一次"都是平移后的倒数函数</span></div>
+      <p data-lang="en">Start with $f(x) = \dfrac{a x + b}{c x + d}$ and write the numerator as $\frac{a}{c}$ times the denominator plus a constant:</p>
+      <p data-lang="zh">由 $f(x) = \dfrac{a x + b}{c x + d}$ 出发，把分子写成分母的 $\frac{a}{c}$ 倍加上一个常数：</p>
       $$ \frac{a x + b}{c x + d} \;=\; \frac{a}{c} \;+\; \frac{b - \tfrac{a d}{c}}{c x + d} \;=\; \frac{a}{c} \;+\; \frac{b c - a d}{c \,(c x + d)}. $$
       <p data-lang="en">Writing $k = (b c - a d)/c^{2}$ and $h = -d/c$, this becomes</p>
       <p data-lang="zh">令 $k = (b c - a d)/c^{2}$、$h = -d/c$，可改写为</p>
       $$ f(x) \;=\; \frac{a}{c} \;+\; \frac{k}{x - h}. $$
       <p data-lang="en">Therefore every linear-over-linear function is a translation of the reciprocal $y = 1/x$ horizontally by $h$, vertically by $a/c$, and scaled by $k$. The two asymptotes ($x = h$ and $y = a/c$) are now visible directly. The condition $a d - b c \ne 0$ becomes $k \ne 0$, which prevents the curve from collapsing to a horizontal line.</p>
       <p data-lang="zh">故每条"一次比一次"曲线都是 $y = 1/x$ 经水平平移 $h$、竖直平移 $a/c$、按 $k$ 缩放而成。两条渐近线（$x = h$ 与 $y = a/c$）现在一目了然。$a d - b c \ne 0$ 等价于 $k \ne 0$，避免曲线退化为水平线。</p>
-    </div>
-  </details>
+  </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example B3.1b: a translated reciprocal</span><span data-lang="zh">B3.1b 例题：平移后的倒数函数</span></summary>
   <div class="formula-box">
@@ -765,6 +791,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <figcaption><span data-lang="en">Figure 1. $y = \dfrac{1}{x}$ (thin curve) and $y = \dfrac{3x + 5}{x + 1} = 3 + \dfrac{2}{x + 1}$ (thick curve), drawn to the same scale on both axes. The dashed lines are the asymptotes $x = -1$ and $y = 3$ of the translated curve; compare them with the axes, which are the asymptotes of $y = \dfrac{1}{x}$. Read off the intercepts $(0, 5)$ and $\left(-\dfrac{5}{3}, 0\right)$, and check that the thick curve never meets the line $y = 3$.</span><span data-lang="zh">图 1. 按相同比例绘制的 $y = \dfrac{1}{x}$（细线）与 $y = \dfrac{3x + 5}{x + 1} = 3 + \dfrac{2}{x + 1}$（粗线）。虚线是平移后曲线的渐近线（<code>asymptote</code>）$x = -1$ 与 $y = 3$；与坐标轴对比，坐标轴正是 $y = \dfrac{1}{x}$ 的渐近线。读出截距 $(0, 5)$ 与 $\left(-\dfrac{5}{3}, 0\right)$，并确认粗线永远不与直线 $y = 3$ 相交。</span></figcaption>
   </figure>
 
+  <h3><span data-lang="en">Practice: linear over linear</span><span data-lang="zh">练习：一次比一次</span></h3>
   <div class="quiz" data-answer="2">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">For $f(x) = \dfrac{3 x - 1}{x + 2}$, the domain is:</span><span data-lang="zh">对 $f(x) = \dfrac{3 x - 1}{x + 2}$，定义域为：</span></div><div class="quiz-number">B3.1 · Q1</div></div>
     <div class="quiz-options">
@@ -780,8 +807,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en"><strong>On a no-technology paper</strong>, get the range of $\dfrac{ax + b}{cx + d}$ from the algebra, not from a picture: state the horizontal asymptote $y = \frac{a}{c}$ and write the range as $y \ne \frac{a}{c}$, or make $x$ the subject as in Worked Example B3.1 and show which $y$ makes the rearranged expression undefined. When you sketch, draw both asymptotes as dashed lines labelled with their equations and write the intercepts as coordinates, so every feature can be checked against your working.</p>
-    <p data-lang="zh"><strong>在不允许使用技术工具的试卷上</strong>，$\dfrac{ax + b}{cx + d}$ 的值域要由代数得到，而不是看图：写出水平渐近线 $y = \frac{a}{c}$，值域写成 $y \ne \frac{a}{c}$；或像例题 B3.1 那样把 $x$ 变为主元，指出哪个 $y$ 使变形后的式子无意义。作草图（<code>sketch</code>）时，两条渐近线画成虚线并标上方程，截距写成坐标，使每个特征都能与你的推导相互核对。</p>
+    <p data-lang="en"><strong>On a no-technology paper</strong>, get the range of $\dfrac{ax + b}{cx + d}$ from the algebra, not from a picture: state the horizontal asymptote $y = \frac{a}{c}$ and write the range as $y \ne \frac{a}{c}$, or make $x$ the subject as in Worked Example B3.1 and show which $y$ makes the rearranged expression undefined.</p>
+    <p data-lang="zh"><strong>在不允许使用技术工具的试卷上</strong>，$\dfrac{ax + b}{cx + d}$ 的值域要由代数得到，而不是看图：写出水平渐近线 $y = \frac{a}{c}$，值域写成 $y \ne \frac{a}{c}$；或像例题 B3.1 那样把 $x$ 变为主元，指出哪个 $y$ 使变形后的式子无意义。</p>
+    <p data-lang="en">When you sketch, draw both asymptotes as dashed lines labelled with their equations and write the intercepts as coordinates, so every feature can be checked against your working.</p>
+    <p data-lang="zh">作草图（<code>sketch</code>）时，两条渐近线画成虚线并标上方程，截距写成坐标，使每个特征都能与你的推导相互核对。</p>
   </div>
 
   <div class="sg-check">
@@ -797,6 +826,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">Find the axis intercepts and the asymptotes of $f(x) = \dfrac{x - 4}{2x + 1}$.</span><span data-lang="zh">求 $f(x) = \dfrac{x - 4}{2x + 1}$ 的截距与渐近线。</span></summary>
       <div class="sg-a"><p data-lang="en">$y$-intercept: $f(0) = \dfrac{-4}{1} = -4$, so $(0, -4)$. $x$-intercept: $x - 4 = 0$, so $(4, 0)$. Vertical asymptote: $2x + 1 = 0$, so $x = -\frac{1}{2}$ (numerator $-\frac{9}{2} \ne 0$ there). Horizontal asymptote: $y = \frac{1}{2}$.</p><p data-lang="zh">$y$ 截距：$f(0) = \dfrac{-4}{1} = -4$，即 $(0, -4)$。$x$ 截距：$x - 4 = 0$，即 $(4, 0)$。竖直渐近线：$2x + 1 = 0$，$x = -\frac{1}{2}$（此处分子为 $-\frac{9}{2} \ne 0$）。水平渐近线：$y = \frac{1}{2}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why $x = 3$ is not in the domain and $y = 2$ is not in the range of $f(x) = \dfrac{2x + 1}{x - 3}$.</span><span data-lang="zh">解释为何 $x = 3$ 不在 $f(x) = \dfrac{2x + 1}{x - 3}$ 的定义域中，$y = 2$ 不在其值域中。</span></summary>
+      <div class="sg-a"><p data-lang="en">At $x = 3$ the denominator $x - 3$ is $0$, and division by $0$ is undefined, so $x = 3$ is excluded from the domain.</p><p data-lang="zh">在 $x = 3$ 处分母 $x - 3$ 为 $0$，而除以 $0$ 无意义，所以定义域剔除 $x = 3$。</p><p data-lang="en">For the range, solve $y = \dfrac{2x + 1}{x - 3}$ for $x$: $x = \dfrac{3y + 1}{y - 2}$. This gives exactly one $x$ for every $y$ except $y = 2$, where its denominator is $0$. So no input gives the output $2$, and $y = 2$ is excluded from the range.</p><p data-lang="zh">对值域，把 $y = \dfrac{2x + 1}{x - 3}$ 解出 $x$：$x = \dfrac{3y + 1}{y - 2}$。除 $y = 2$（此时其分母为 $0$）外，每个 $y$ 都恰好对应一个 $x$。所以没有输入能得到输出 $2$，值域剔除 $y = 2$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Sketch the graph of $y = \dfrac{2x - 6}{x + 1}$, showing both asymptotes and the axis intercepts.</span><span data-lang="zh">画出 $y = \dfrac{2x - 6}{x + 1}$ 的草图，标出两条渐近线与坐标轴截距。</span></summary>
+      <div class="sg-a"><p data-lang="en">Split: $2x - 6 = 2(x + 1) - 8$, so $y = 2 - \dfrac{8}{x + 1}$. The asymptotes are $x = -1$ (the numerator is $-8 \ne 0$ there) and $y = 2$. The intercepts are $(0, -6)$ and $(3, 0)$.</p><p data-lang="zh">拆分：$2x - 6 = 2(x + 1) - 8$，故 $y = 2 - \dfrac{8}{x + 1}$。渐近线为 $x = -1$（该处分子为 $-8 \ne 0$）与 $y = 2$。截距为 $(0, -6)$ 与 $(3, 0)$。</p><p data-lang="en">Here $k = -8 &lt; 0$. Just right of $x = -1$ the curve comes up from $-\infty$; it passes through $(0, -6)$ and $(3, 0)$ and approaches $y = 2$ from below. Left of $x = -1$ it comes down from $+\infty$ and approaches $y = 2$ from above as $x \to -\infty$. Draw both asymptotes dashed.</p><p data-lang="zh">此处 $k = -8 &lt; 0$。在 $x = -1$ 右侧附近，曲线从 $-\infty$ 上升；经过 $(0, -6)$ 与 $(3, 0)$，并从下方逼近 $y = 2$。在 $x = -1$ 左侧，曲线从 $+\infty$ 下降，当 $x \to -\infty$ 时从上方逼近 $y = 2$。两条渐近线都画成虚线。</p></div>
     </details>
   </div>
 </section>
@@ -831,7 +868,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <ul style="margin: 6px 0 0 22px; font-size: 0.94rem;">
       <li><strong>Vertical asymptote at $x = a$.</strong> Occurs when $D(a) = 0$ <em>and</em> $N(a) \ne 0$. The function blows up: $|f(x)| \to \infty$ as $x \to a$.</li>
       <li><strong>Horizontal asymptote of $f(x) = \dfrac{a x + b}{c x + d}$.</strong> The line $y = a / c$. This is the ratio of leading coefficients of numerator and denominator.</li>
-      <li><strong>Sign of approach to the vertical asymptote.</strong> Read off the sign of $f$ on each side from a sign chart. The graph may approach $+\infty$ on one side and $-\infty$ on the other.</li>
+      <li><strong>Sign of approach to the vertical asymptote.</strong> Read off the sign of $f$ on each side from the signs of the numerator and the denominator just either side. The graph may approach $+\infty$ on one side and $-\infty$ on the other.</li>
     </ul>
   </div>
   <div class="cram-cheat" data-lang="zh">
@@ -839,8 +876,22 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <ul style="margin: 6px 0 0 22px; font-size: 0.94rem;">
       <li><strong>竖直渐近线 $x = a$。</strong>发生于 $D(a) = 0$ <em>且</em> $N(a) \ne 0$。函数发散：$x \to a$ 时 $|f(x)| \to \infty$。</li>
       <li><strong>$f(x) = \dfrac{a x + b}{c x + d}$ 的水平渐近线。</strong>直线 $y = a / c$，即分子与分母首项系数之比。</li>
-      <li><strong>逼近竖直渐近线的方向。</strong>由符号表读 $f$ 在渐近线两侧的符号。曲线可能一侧趋 $+\infty$，另一侧趋 $-\infty$。</li>
+      <li><strong>逼近竖直渐近线的方向。</strong>由渐近线两侧附近分子与分母的符号，读出 $f$ 在两侧的符号。曲线可能一侧趋 $+\infty$，另一侧趋 $-\infty$。</li>
     </ul>
+  </div>
+
+  <h3><span data-lang="en">Why the asymptotes are where they are</span><span data-lang="zh">渐近线为何在那里</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: the horizontal asymptote</span><span data-lang="zh">推导：水平渐近线</span></div>
+    <p data-lang="en">Take $x \ne 0$ and divide the numerator and the denominator by $x$:</p>
+    <p data-lang="zh">取 $x \ne 0$，分子分母同除以 $x$：</p>
+    $$ f(x) \;=\; \frac{ax + b}{cx + d} \;=\; \frac{a + \frac{b}{x}}{c + \frac{d}{x}}. $$
+    <p data-lang="en">As $|x| \to \infty$, both $\frac{b}{x}$ and $\frac{d}{x}$ tend to $0$, so $f(x) \to \frac{a}{c}$. The line $y = \frac{a}{c}$ is therefore the horizontal asymptote.</p>
+    <p data-lang="zh">当 $|x| \to \infty$ 时，$\frac{b}{x}$ 与 $\frac{d}{x}$ 都趋于 $0$，故 $f(x) \to \frac{a}{c}$。所以直线 $y = \frac{a}{c}$ 是水平渐近线。</p>
+    <p data-lang="en">The curve never reaches that height: the split form gives $f(x) - \frac{a}{c} = \frac{bc - ad}{c(cx + d)}$, which is never $0$ when $ad - bc \ne 0$. This is why $\frac{a}{c}$ is missing from the range.</p>
+    <p data-lang="zh">曲线永远到达不了这个高度：由拆分形式得 $f(x) - \frac{a}{c} = \frac{bc - ad}{c(cx + d)}$，当 $ad - bc \ne 0$ 时它永不为 $0$。这就是值域缺少 $\frac{a}{c}$ 的原因。</p>
+    <p data-lang="en">When $a = 0$, as in $y = \dfrac{k}{x - h}$, the same limit is $0$: the horizontal asymptote is $y = 0$. Check with $\dfrac{3x + 5}{x + 1}$: dividing by $x$ gives $\dfrac{3 + \frac{5}{x}}{1 + \frac{1}{x}} \to \dfrac{3}{1} = 3$, as in Worked Example B3.1b.</p>
+    <p data-lang="zh">当 $a = 0$（如 $y = \dfrac{k}{x - h}$）时，同一极限为 $0$：水平渐近线为 $y = 0$。用 $\dfrac{3x + 5}{x + 1}$ 检验：同除以 $x$ 得 $\dfrac{3 + \frac{5}{x}}{1 + \frac{1}{x}} \to \dfrac{3}{1} = 3$，与例题 B3.1b 一致。</p>
   </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example B3.2: find both asymptotes</span><span data-lang="zh">B3.2 例题：找两条渐近线</span></summary>
@@ -852,8 +903,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="zh"><strong>竖直渐近线。</strong>令分母为零：$x - 3 = 0 \Rightarrow x = 3$。检验此处分子不为零：$2 (3) + 1 = 7 \ne 0$。故 $x = 3$ 是竖直渐近线。</p>
     <p data-lang="en"><strong>Horizontal asymptote.</strong> Leading coefficient of numerator is $2$, of denominator is $1$. The horizontal asymptote is $y = 2 / 1 = 2$.</p>
     <p data-lang="zh"><strong>水平渐近线。</strong>分子首项系数 $2$，分母首项系数 $1$。水平渐近线为 $y = 2 / 1 = 2$。</p>
-    <p data-lang="en"><strong>Direction of approach.</strong> Just to the left of $x = 3$, say $x = 2.9$, the numerator is positive and the denominator is a small negative, so $f \to -\infty$. Just to the right, say $x = 3.1$, both numerator and denominator are positive small, so $f \to +\infty$. The two horizontal arms approach $y = 2$ from below on the left and from above on the right.</p>
-    <p data-lang="zh"><strong>逼近方向。</strong>取 $x = 2.9$（$x = 3$ 左侧），分子正、分母为很小的负数，故 $f \to -\infty$。取 $x = 3.1$（右侧），分子分母都是很小的正数，故 $f \to +\infty$。左半支从下方逼近 $y = 2$，右半支从上方逼近 $y = 2$。</p>
+    <p data-lang="en"><strong>Direction of approach.</strong> Just to the left of $x = 3$, say $x = 2.9$, the numerator is positive and the denominator is a small negative, so $f \to -\infty$.</p>
+    <p data-lang="zh"><strong>逼近方向。</strong>在 $x = 3$ 左侧取 $x = 2.9$，分子正、分母为很小的负数，故 $f \to -\infty$。</p>
+    <p data-lang="en">Just to the right, say $x = 3.1$, the numerator is positive and the denominator is a small positive number, so $f \to +\infty$. As $|x|$ grows, the left arm approaches $y = 2$ from below and the right arm approaches $y = 2$ from above.</p>
+    <p data-lang="zh">在右侧取 $x = 3.1$，分子为正、分母为很小的正数，故 $f \to +\infty$。随着 $|x|$ 增大，左半支从下方逼近 $y = 2$，右半支从上方逼近 $y = 2$。</p>
   </div>
   </details>
 
@@ -941,9 +994,23 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <figcaption><span data-lang="en">Figure 2. $y = \dfrac{2x + 1}{x - 3}$ drawn to scale, with the dashed asymptotes $x = 3$ and $y = 2$. Read off the intercepts $\left(-\dfrac{1}{2}, 0\right)$ and $\left(0, -\dfrac{1}{3}\right)$, and the behaviour from Worked Example B3.2: to the left of $x = 3$ the curve falls towards $-\infty$ and approaches $y = 2$ from below; to the right it comes down from $+\infty$ and approaches $y = 2$ from above.</span><span data-lang="zh">图 2. 按比例绘制的 $y = \dfrac{2x + 1}{x - 3}$，虚线为渐近线 $x = 3$ 与 $y = 2$。读出截距 $\left(-\dfrac{1}{2}, 0\right)$ 与 $\left(0, -\dfrac{1}{3}\right)$，以及例题 B3.2 中的趋向：在 $x = 3$ 左侧，曲线向 $-\infty$ 下降，并从下方逼近 $y = 2$；在右侧，曲线从 $+\infty$ 下来，并从上方逼近 $y = 2$。</span></figcaption>
   </figure>
 
+  <h3><span data-lang="en">Why the vertical asymptote is there</span><span data-lang="zh">竖直渐近线为何在那里</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: the vertical asymptote</span><span data-lang="zh">推导：竖直渐近线</span></div>
+    <p data-lang="en">The denominator $cx + d$ is zero only at $x = -\frac{d}{c}$. At that input the numerator is</p>
+    <p data-lang="zh">分母 $cx + d$ 只在 $x = -\frac{d}{c}$ 处为零。在该输入处，分子为</p>
+    $$ a\left(-\frac{d}{c}\right) + b \;=\; \frac{bc - ad}{c}. $$
+    <p data-lang="en">If $ad - bc \ne 0$, this is a fixed non-zero number. Near $x = -\frac{d}{c}$ the function divides that number by something arbitrarily close to $0$, so $|f(x)| \to \infty$: the line $x = -\frac{d}{c}$ is a vertical asymptote.</p>
+    <p data-lang="zh">若 $ad - bc \ne 0$，它是一个固定的非零数。在 $x = -\frac{d}{c}$ 附近，函数用它除以一个任意接近 $0$ 的数，所以 $|f(x)| \to \infty$：直线 $x = -\frac{d}{c}$ 是竖直渐近线。</p>
+    <p data-lang="en">The condition matters. If $ad - bc = 0$, the numerator is zero at the same input, and in fact it equals $\frac{a}{c}(cx + d)$.</p>
+    <p data-lang="zh">这个条件很重要。若 $ad - bc = 0$，分子在同一输入处也为零，实际上它等于 $\frac{a}{c}(cx + d)$。</p>
+    <p data-lang="en">Then $f(x) = \frac{a}{c}$ for every $x \ne -\frac{d}{c}$. This degenerate case is a horizontal line with one point missing, and it has no vertical asymptote. For example $\dfrac{2x + 4}{x + 2} = 2$ for $x \ne -2$.</p>
+    <p data-lang="zh">于是对每个 $x \ne -\frac{d}{c}$ 都有 $f(x) = \frac{a}{c}$。这种退化情形是缺少一个点的水平线，没有竖直渐近线。例如 $\dfrac{2x + 4}{x + 2} = 2$（$x \ne -2$）。</p>
+  </div>
+
   <div class="concept-box red">
     <strong style="color: var(--red);"><span data-lang="en">Pitfall: the horizontal-asymptote shortcut only works for matched degrees</span><span data-lang="zh">陷阱：水平渐近线的简便公式只在分子分母同次时成立</span></strong>
-    <span data-lang="en">"Ratio of leading coefficients" gives the horizontal asymptote only when $\deg N = \deg D$. If $\deg N &lt; \deg D$ (for example a constant over a linear expression), the horizontal asymptote is $y = 0$. If $\deg N &gt; \deg D$, there is no horizontal asymptote at all. HL students meet the full degree-comparison rule in B3.4.</span><span data-lang="zh">"首项系数之比"给水平渐近线，只在 $\deg N = \deg D$ 时成立。若 $\deg N &lt; \deg D$（例如常数比一次式），水平渐近线为 $y = 0$；若 $\deg N &gt; \deg D$，则根本不存在水平渐近线。HL 学生将在 B3.4 学习完整的次数比较规则。</span>
+    <span data-lang="en">"Ratio of leading coefficients" gives the horizontal asymptote only when $\deg N = \deg D$. If $\deg N &lt; \deg D$ (for example a constant over a linear expression), the horizontal asymptote is $y = 0$.</span><span data-lang="zh">"首项系数之比"给水平渐近线，只在 $\deg N = \deg D$ 时成立。若 $\deg N &lt; \deg D$（例如常数比一次式），水平渐近线为 $y = 0$。</span><span data-course="hl"><span data-lang="en"> If $\deg N &gt; \deg D$, there is no horizontal asymptote at all. HL students meet the full degree-comparison rule in B3.4.</span><span data-lang="zh">若 $\deg N &gt; \deg D$，则根本不存在水平渐近线。HL 学生将在 B3.4 学习完整的次数比较规则。</span></span>
   </div>
 
   <div class="quiz" data-answer="2">
@@ -973,10 +1040,25 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
+  <h3><span data-lang="en">Direction of approach</span><span data-lang="zh">逼近方向</span></h3>
+  <p data-lang="en">Write $f(x) = \frac{a}{c} + \frac{k}{x - h}$. The sign of the fraction $\frac{k}{x - h}$ decides every direction of approach, as the table shows.</p>
+  <p data-lang="zh">写成 $f(x) = \frac{a}{c} + \frac{k}{x - h}$。分式 $\frac{k}{x - h}$ 的符号决定所有逼近方向，见下表。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Case</span><span data-lang="zh">情形</span></th><th><span data-lang="en">Right branch</span><span data-lang="zh">右支</span></th><th><span data-lang="en">Left branch</span><span data-lang="zh">左支</span></th></tr></thead>
+    <tbody>
+      <tr><td>$k &gt; 0$</td><td><span data-lang="en">$f \to +\infty$ as $x \to h^{+}$; lies above $y = \frac{a}{c}$</span><span data-lang="zh">$x \to h^{+}$ 时 $f \to +\infty$；位于 $y = \frac{a}{c}$ 上方</span></td><td><span data-lang="en">$f \to -\infty$ as $x \to h^{-}$; lies below $y = \frac{a}{c}$</span><span data-lang="zh">$x \to h^{-}$ 时 $f \to -\infty$；位于 $y = \frac{a}{c}$ 下方</span></td></tr>
+      <tr><td>$k &lt; 0$</td><td><span data-lang="en">$f \to -\infty$ as $x \to h^{+}$; lies below $y = \frac{a}{c}$</span><span data-lang="zh">$x \to h^{+}$ 时 $f \to -\infty$；位于 $y = \frac{a}{c}$ 下方</span></td><td><span data-lang="en">$f \to +\infty$ as $x \to h^{-}$; lies above $y = \frac{a}{c}$</span><span data-lang="zh">$x \to h^{-}$ 时 $f \to +\infty$；位于 $y = \frac{a}{c}$ 上方</span></td></tr>
+    </tbody>
+  </table></div>
+  <p data-lang="en">Worked Example B3.2 has $f(x) = 2 + \frac{7}{x - 3}$, so $k = 7 &gt; 0$: the first row, as Figure 2 shows.</p>
+  <p data-lang="zh">例题 B3.2 中 $f(x) = 2 + \frac{7}{x - 3}$，故 $k = 7 &gt; 0$：属于第一行，与图 2 一致。</p>
+
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en"><strong>Write asymptotes as equations of lines</strong>: $x = 3$ and $y = 2$, not &quot;3 and 2&quot;. Before you call $x = a$ a vertical asymptote, show the numerator value at $x = a$ is not zero, as in Worked Example B3.2. When a question asks how the graph behaves near the asymptote, give the side and the direction, for example &quot;as $x \to 3^{-}$, $f(x) \to -\infty$&quot;, and support it with the sign of numerator and denominator just either side.</p>
-    <p data-lang="zh"><strong>渐近线要写成直线方程</strong>：$x = 3$ 与 $y = 2$，而不是&quot;3 和 2&quot;。在说 $x = a$ 是竖直渐近线之前，像例题 B3.2 那样写出 $x = a$ 处分子不为零。若题目问图像在渐近线附近的行为，要写清哪一侧、趋向哪里，例如&quot;当 $x \to 3^{-}$ 时 $f(x) \to -\infty$&quot;，并用两侧分子、分母的符号支持结论。</p>
+    <p data-lang="en"><strong>Write asymptotes as equations of lines</strong>: $x = 3$ and $y = 2$, not &quot;3 and 2&quot;.</p>
+    <p data-lang="zh"><strong>渐近线要写成直线方程</strong>：$x = 3$ 与 $y = 2$，而不是&quot;3 和 2&quot;。</p>
+    <p data-lang="en">Before you call $x = a$ a vertical asymptote, show the numerator value at $x = a$ is not zero, as in Worked Example B3.2. When a question asks how the graph behaves near the asymptote, give the side and the direction, for example &quot;as $x \to 3^{-}$, $f(x) \to -\infty$&quot;, and support it with the sign of numerator and denominator just either side.</p>
+    <p data-lang="zh">在说 $x = a$ 是竖直渐近线之前，像例题 B3.2 那样写出 $x = a$ 处分子不为零。若题目问图像在渐近线附近的行为，要写清哪一侧、趋向哪里，例如&quot;当 $x \to 3^{-}$ 时 $f(x) \to -\infty$&quot;，并用两侧分子、分母的符号支持结论。</p>
   </div>
 
   <div class="sg-check">
@@ -997,6 +1079,25 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <summary><span data-lang="en">Asymptotes are not only for rational functions. State the asymptote of $y = 2 + e^{-x}$ and of $y = \ln(x - 3)$.</span><span data-lang="zh">渐近线并非有理函数独有。写出 $y = 2 + e^{-x}$ 与 $y = \ln(x - 3)$ 的渐近线。</span></summary>
       <div class="sg-a"><p data-lang="en">As $x \to \infty$, $e^{-x} \to 0$, so $y = 2 + e^{-x}$ has the horizontal asymptote $y = 2$ (and $y &gt; 2$ for every $x$). $\ln(x - 3)$ is defined only for $x &gt; 3$ and $\ln(x - 3) \to -\infty$ as $x \to 3^{+}$, so it has the vertical asymptote $x = 3$.</p><p data-lang="zh">当 $x \to \infty$ 时 $e^{-x} \to 0$，故 $y = 2 + e^{-x}$ 的水平渐近线为 $y = 2$（且对所有 $x$ 都有 $y &gt; 2$）。$\ln(x - 3)$ 只在 $x &gt; 3$ 时有定义，且当 $x \to 3^{+}$ 时 $\ln(x - 3) \to -\infty$，故竖直渐近线为 $x = 3$。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why $y = \dfrac{5}{x + 4}$ has the horizontal asymptote $y = 0$, and state its vertical asymptote.</span><span data-lang="zh">解释为何 $y = \dfrac{5}{x + 4}$ 的水平渐近线是 $y = 0$，并写出它的竖直渐近线。</span></summary>
+      <div class="sg-a"><p data-lang="en">The numerator stays at $5$ while $|x + 4|$ grows without bound as $|x| \to \infty$, so $y \to 0$; for example $x = 100$ gives $\frac{5}{104}$. In the form $\frac{ax + b}{cx + d}$ this is $a = 0$ and $c = 1$, so $y = \frac{a}{c} = 0$. The vertical asymptote is $x = -4$, where the denominator is $0$ and the numerator is $5 \ne 0$.</p><p data-lang="zh">当 $|x| \to \infty$ 时分子保持为 $5$，而 $|x + 4|$ 无界增大，故 $y \to 0$；例如 $x = 100$ 时值为 $\frac{5}{104}$。写成 $\frac{ax + b}{cx + d}$ 的形式时 $a = 0$、$c = 1$，故 $y = \frac{a}{c} = 0$。竖直渐近线为 $x = -4$，该处分母为 $0$，分子为 $5 \ne 0$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Sketch $y = \dfrac{x + 3}{x - 1}$, labelling both asymptotes and the intercepts.</span><span data-lang="zh">画出 $y = \dfrac{x + 3}{x - 1}$ 的草图，标出两条渐近线与截距。</span></summary>
+      <div class="sg-a"><p data-lang="en">$x + 3 = (x - 1) + 4$, so $y = 1 + \dfrac{4}{x - 1}$ with $k = 4 &gt; 0$. The asymptotes are $x = 1$ and $y = 1$; the intercepts are $(0, -3)$ and $(-3, 0)$.</p><p data-lang="zh">$x + 3 = (x - 1) + 4$，故 $y = 1 + \dfrac{4}{x - 1}$，$k = 4 &gt; 0$。渐近线为 $x = 1$ 与 $y = 1$；截距为 $(0, -3)$ 与 $(-3, 0)$。</p><p data-lang="en">Right of $x = 1$ the curve comes down from $+\infty$ and approaches $y = 1$ from above. Left of $x = 1$ it starts just below $y = 1$ for large negative $x$, falls through $(-3, 0)$ and $(0, -3)$, and tends to $-\infty$ as $x \to 1^{-}$.</p><p data-lang="zh">在 $x = 1$ 右侧，曲线从 $+\infty$ 下降，并从上方逼近 $y = 1$。在 $x = 1$ 左侧，$x$ 为很大的负数时曲线略低于 $y = 1$，随后下降，经过 $(-3, 0)$ 与 $(0, -3)$，当 $x \to 1^{-}$ 时趋于 $-\infty$。</p></div>
+    </details>
+  </div>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: a word from the geometry of cones</span><span data-lang="zh">历史：来自圆锥曲线几何的词</span></div>
+    <p data-lang="en">The word asymptote comes from the Greek <em>asymptotos</em>, "not falling together". The term is credited to Apollonius of Perga, who worked around 200 BC (his dates, about 240 to 190 BC, are estimates). He used it in his <em>Conics</em>, a study of the curves cut from a cone.</p>
+    <p data-lang="zh">"渐近线"（<code>asymptote</code>）一词源于希腊语 <em>asymptotos</em>，意为"不会落到一起"。这一术语归功于佩尔吉的阿波罗尼奥斯（Apollonius of Perga），他活跃于约公元前 200 年（生卒年约为公元前 240 年至前 190 年，只是估计）。他在《圆锥曲线论》（<em>Conics</em>）中使用了这个词，该书研究用平面截圆锥得到的曲线。</p>
+    <p data-lang="en">Book II of the <em>Conics</em> deals with asymptotes, including those of the hyperbola. Apollonius used the word for a line that does not meet the curve, which is broader than the modern meaning: a line that the curve approaches ever more closely.</p>
+    <p data-lang="zh">《圆锥曲线论》第二卷讨论渐近线，其中包括双曲线的渐近线。阿波罗尼奥斯用这个词指不与曲线相交的直线，这比现代含义更宽泛：现代指曲线无限逼近的直线。</p>
+    <p data-lang="en">The graph of $y = \dfrac{1}{x}$ is itself a hyperbola, and its two asymptotes are the coordinate axes.</p>
+    <p data-lang="zh">$y = \dfrac{1}{x}$ 的图像本身就是一条双曲线，它的两条渐近线正是两条坐标轴。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Asymptote" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Asymptote</span><span data-lang="zh">维基百科：Asymptote（渐近线）</span></a> · <a href="https://en.wikipedia.org/wiki/Apollonius_of_Perga" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Apollonius of Perga</span><span data-lang="zh">维基百科：Apollonius of Perga（阿波罗尼奥斯）</span></a></p>
   </div>
 </section>
 
@@ -1033,7 +1134,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li>Factor numerator and denominator fully.</li>
       <li>Identify each shared factor $(x - a)$. Each contributes a hole at $x = a$.</li>
       <li>Cancel the shared factor and substitute $x = a$ into the simplified expression to find the $y$-coordinate.</li>
-      <li>Report the hole as an ordered pair $(a, y_{\text{hole}})$.</li>
+      <li>Report the hole as an ordered pair $(a, y_0)$.</li>
     </ol>
   </div>
   <div class="cram-cheat" data-lang="zh">
@@ -1044,7 +1145,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li>把分子分母完全因式分解。</li>
       <li>找出每个公共因式 $(x - a)$，每个对应 $x = a$ 处一个"洞"。</li>
       <li>约去公共因式，把 $x = a$ 代入化简式求 $y$ 坐标。</li>
-      <li>把"洞"写成有序对 $(a, y_{\text{hole}})$。</li>
+      <li>把"洞"写成有序对 $(a, y_0)$。</li>
     </ol>
   </div>
 
@@ -1110,8 +1211,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en"><strong>A cancelled factor gives no asymptote.</strong> When a question asks for the asymptotes, list only the denominator factors that survive cancellation, and give each hole separately as a coordinate pair. Keep the restriction $x \ne a$ beside the simplified expression in every line. On a technology paper, a plotted graph cannot show a single missing point clearly, so the factorisation, not the screen, is your evidence for a hole.</p>
-    <p data-lang="zh"><strong>被约掉的因式不产生渐近线。</strong>题目问渐近线时，只列出约分后仍保留的分母因式；每个&quot;洞&quot;单独写成坐标对。每一行化简式旁都保留约束 $x \ne a$。在允许使用技术工具的试卷上，画出的图像无法清楚显示单个缺失点，所以&quot;洞&quot;的依据是因式分解，而不是屏幕。</p>
+    <p data-lang="en"><strong>A cancelled factor gives no asymptote.</strong> When a question asks for the asymptotes, list only the denominator factors that survive cancellation, and give each hole separately as a coordinate pair.</p>
+    <p data-lang="zh"><strong>被约掉的因式不产生渐近线。</strong>题目问渐近线时，只列出约分后仍保留的分母因式；每个&quot;洞&quot;单独写成坐标对。</p>
+    <p data-lang="en">Keep the restriction $x \ne a$ beside the simplified expression in every line. On a technology paper, a plotted graph cannot show a single missing point clearly, so the factorisation, not the screen, is your evidence for a hole.</p>
+    <p data-lang="zh">每一行化简式旁都保留约束 $x \ne a$。在允许使用技术工具的试卷上，画出的图像无法清楚显示单个缺失点，所以&quot;洞&quot;的依据是因式分解，而不是屏幕。</p>
   </div>
 
   <div class="sg-check">
@@ -1127,6 +1230,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">For $h(x) = \dfrac{x + 2}{x^{2} + 5x + 6}$, find the hole and all asymptotes.</span><span data-lang="zh">对 $h(x) = \dfrac{x + 2}{x^{2} + 5x + 6}$，求&quot;洞&quot;与全部渐近线。</span></summary>
       <div class="sg-a"><p data-lang="en">$x^{2} + 5x + 6 = (x + 2)(x + 3)$, so $h(x) = \dfrac{1}{x + 3}$ for $x \ne -2$. Hole: $\left(-2, \dfrac{1}{-2 + 3}\right) = (-2, 1)$. Vertical asymptote $x = -3$. The original has numerator degree $1$ and denominator degree $2$, so the horizontal asymptote is $y = 0$.</p><p data-lang="zh">$x^{2} + 5x + 6 = (x + 2)(x + 3)$，故 $h(x) = \dfrac{1}{x + 3}$（$x \ne -2$）。&quot;洞&quot;：$\left(-2, \dfrac{1}{-2 + 3}\right) = (-2, 1)$。竖直渐近线 $x = -3$。原式分子次数为 $1$、分母次数为 $2$，水平渐近线为 $y = 0$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why $f(x) = \dfrac{x^{2} - 4}{x - 2}$ and $g(x) = x + 2$ are not the same function.</span><span data-lang="zh">解释为何 $f(x) = \dfrac{x^{2} - 4}{x - 2}$ 与 $g(x) = x + 2$ 不是同一个函数。</span></summary>
+      <div class="sg-a"><p data-lang="en">At $x = 2$ the denominator of $f$ is $0$, so $f(2)$ is undefined, while $g(2) = 4$. Cancelling $(x - 2)$ is valid only where $x - 2 \ne 0$, so $f(x) = g(x)$ only for $x \ne 2$. The domains differ, and the graph of $f$ is the line $y = x + 2$ with the point $(2, 4)$ missing.</p><p data-lang="zh">在 $x = 2$ 处 $f$ 的分母为 $0$，所以 $f(2)$ 无定义，而 $g(2) = 4$。约去 $(x - 2)$ 只在 $x - 2 \ne 0$ 时成立，所以只有 $x \ne 2$ 时 $f(x) = g(x)$。两者定义域不同，$f$ 的图像是直线 $y = x + 2$ 挖去点 $(2, 4)$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Sketch $y = \dfrac{x^{2} - x - 2}{x^{2} - 4}$ (Worked Example B3.3b), marking the hole.</span><span data-lang="zh">画出 $y = \dfrac{x^{2} - x - 2}{x^{2} - 4}$（例题 B3.3b）的草图，并标出&quot;洞&quot;。</span></summary>
+      <div class="sg-a"><p data-lang="en">Use the simplified form $y = \dfrac{x + 1}{x + 2} = 1 - \dfrac{1}{x + 2}$ with $x \ne 2$. Draw the dashed asymptotes $x = -2$ and $y = 1$, and mark the intercepts $(-1, 0)$ and $\left(0, \dfrac{1}{2}\right)$.</p><p data-lang="zh">用化简式 $y = \dfrac{x + 1}{x + 2} = 1 - \dfrac{1}{x + 2}$（$x \ne 2$）。画出虚线渐近线 $x = -2$ 与 $y = 1$，标出截距 $(-1, 0)$ 与 $\left(0, \dfrac{1}{2}\right)$。</p><p data-lang="en">Right of $x = -2$ the curve comes up from $-\infty$, passes through $(-1, 0)$ and $\left(0, \dfrac{1}{2}\right)$, and approaches $y = 1$ from below, with an open circle at $\left(2, \dfrac{3}{4}\right)$. Left of $x = -2$ it comes down from $+\infty$ and approaches $y = 1$ from above.</p><p data-lang="zh">在 $x = -2$ 右侧，曲线从 $-\infty$ 上升，经过 $(-1, 0)$ 与 $\left(0, \dfrac{1}{2}\right)$，并从下方逼近 $y = 1$，在 $\left(2, \dfrac{3}{4}\right)$ 处画空心圆。在 $x = -2$ 左侧，曲线从 $+\infty$ 下降，并从上方逼近 $y = 1$。</p></div>
     </details>
   </div>
 </section>
@@ -1160,7 +1271,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <strong>The degree-comparison rule for $f(x) = N(x) / D(x)$ as $x \to \pm \infty$.</strong>
     <ul style="margin: 6px 0 0 22px; font-size: 0.94rem;">
       <li><strong>$\deg N &lt; \deg D$.</strong> Horizontal asymptote $y = 0$. Denominator outgrows numerator.</li>
-      <li><strong>$\deg N = \deg D$.</strong> Horizontal asymptote $y = \dfrac{\text{leading coeff of } N}{\text{leading coeff of } D}$.</li>
+      <li><strong>$\deg N = \deg D$.</strong> Horizontal asymptote $y = \dfrac{a_n}{b_m}$, where $a_n$ and $b_m$ are the leading coefficients of $N$ and $D$.</li>
       <li><strong>$\deg N = \deg D + 1$.</strong> No horizontal asymptote, but there is an oblique (slant) asymptote $y = q(x)$, where $q(x)$ is the quotient from polynomial long division of $N$ by $D$. Treated in B3.5.</li>
       <li><strong>$\deg N \ge \deg D + 2$.</strong> Neither horizontal nor slant asymptote. The end behaviour follows the polynomial quotient, which is itself non-linear.</li>
     </ul>
@@ -1169,11 +1280,21 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <strong>$f(x) = N(x) / D(x)$ 当 $x \to \pm \infty$ 时的次数比较规则。</strong>
     <ul style="margin: 6px 0 0 22px; font-size: 0.94rem;">
       <li><strong>$\deg N &lt; \deg D$。</strong>水平渐近线 $y = 0$。分母比分子"长得快"。</li>
-      <li><strong>$\deg N = \deg D$。</strong>水平渐近线 $y = \dfrac{N \text{ 首项系数}}{D \text{ 首项系数}}$。</li>
+      <li><strong>$\deg N = \deg D$。</strong>水平渐近线 $y = \dfrac{a_n}{b_m}$，其中 $a_n$ 与 $b_m$ 分别是 $N$ 与 $D$ 的首项系数。</li>
       <li><strong>$\deg N = \deg D + 1$。</strong>无水平渐近线，但存在斜（倾斜）渐近线 $y = q(x)$，其中 $q(x)$ 为 $N$ 除以 $D$ 的多项式商。B3.5 详述。</li>
       <li><strong>$\deg N \ge \deg D + 2$。</strong>既无水平也无斜渐近线。末端行为由多项式商决定，该商本身非线性。</li>
     </ul>
   </div>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Degrees</span><span data-lang="zh">次数</span></th><th><span data-lang="en">End behaviour</span><span data-lang="zh">末端行为</span></th><th><span data-lang="en">Example</span><span data-lang="zh">示例</span></th></tr></thead>
+    <tbody>
+      <tr><td>$\deg N &lt; \deg D$</td><td><span data-lang="en">Horizontal asymptote $y = 0$</span><span data-lang="zh">水平渐近线 $y = 0$</span></td><td>$\dfrac{2x + 5}{x^{2} + 1}$, $y = 0$</td></tr>
+      <tr><td>$\deg N = \deg D$</td><td><span data-lang="en">Horizontal asymptote $y = \dfrac{a_n}{b_m}$</span><span data-lang="zh">水平渐近线 $y = \dfrac{a_n}{b_m}$</span></td><td>$\dfrac{6x^{2} - 1}{3x^{2} + 2x}$, $y = 2$</td></tr>
+      <tr><td>$\deg N = \deg D + 1$</td><td><span data-lang="en">Oblique asymptote $y = q(x)$, the linear quotient from division</span><span data-lang="zh">斜渐近线 $y = q(x)$，即除法所得的一次商</span></td><td>$\dfrac{x^{2} + 1}{x - 1}$, $y = x + 1$</td></tr>
+      <tr><td>$\deg N \ge \deg D + 2$</td><td><span data-lang="en">No horizontal or oblique asymptote; the graph follows the polynomial quotient</span><span data-lang="zh">既无水平也无斜渐近线；图像贴近多项式商</span></td><td>$\dfrac{x^{3} + 1}{x - 2}$, $q(x) = x^{2} + 2x + 4$</td></tr>
+    </tbody>
+  </table></div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example B3.4: quadratic over linear and linear over quadratic</span><span data-lang="zh">B3.4 例题：二次比一次与一次比二次</span></summary>
   <div class="formula-box">
@@ -1189,7 +1310,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example B3.4b: linear over quadratic, full analysis</span><span data-lang="zh">B3.4b 例题：一次比二次的完整分析</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">(a) For $f(x) = \dfrac{x - 1}{x^{2} - x - 6}$, find the asymptotes, the intercepts and the sign of $f$ on each interval. (b) Explain why $g(x) = \dfrac{3}{x^{2} + 1}$ has no vertical asymptote.</span><span data-lang="zh">(a) 对 $f(x) = \dfrac{x - 1}{x^{2} - x - 6}$，求渐近线、截距及 $f$ 在各区间的符号。(b) 解释为何 $g(x) = \dfrac{3}{x^{2} + 1}$ 没有竖直渐近线。</span></p>
+    <p><span data-lang="en">(a) For $f(x) = \dfrac{x - 1}{x^{2} - x - 6}$, find the asymptotes, the intercepts and the sign of $f$ on each interval, and sketch the graph. (b) Explain why $g(x) = \dfrac{3}{x^{2} + 1}$ has no vertical asymptote.</span><span data-lang="zh">(a) 对 $f(x) = \dfrac{x - 1}{x^{2} - x - 6}$，求渐近线、截距及 $f$ 在各区间的符号，并画出图像草图。(b) 解释为何 $g(x) = \dfrac{3}{x^{2} + 1}$ 没有竖直渐近线。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>(a) Factorise.</strong> $x^{2} - x - 6 = (x - 3)(x + 2)$. Nothing cancels with $x - 1$. Vertical asymptotes: $x = 3$ (numerator $2 \ne 0$) and $x = -2$ (numerator $-3 \ne 0$). Degree $1$ over degree $2$, so the horizontal asymptote is $y = 0$.</p>
@@ -1198,6 +1319,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="zh"><strong>截距。</strong>$f(0) = \dfrac{-1}{-6} = \dfrac{1}{6}$，即 $\left(0, \dfrac{1}{6}\right)$；$x - 1 = 0$ 得 $(1, 0)$。图像在 $(1, 0)$ 处穿过水平渐近线 $y = 0$：水平渐近线只描述 $|x|$ 很大时的行为。</p>
     <p data-lang="en"><strong>Sign chart.</strong> Boundaries at $x = -2, 1, 3$. For $x &lt; -2$: $\dfrac{(-)}{(-)(-)} = -$. For $-2 &lt; x &lt; 1$: $\dfrac{(-)}{(-)(+)} = +$. For $1 &lt; x &lt; 3$: $\dfrac{(+)}{(-)(+)} = -$. For $x &gt; 3$: $\dfrac{(+)}{(+)(+)} = +$. So $f \to -\infty$ as $x \to -2^{-}$ and $f \to +\infty$ as $x \to -2^{+}$; $f \to -\infty$ as $x \to 3^{-}$ and $f \to +\infty$ as $x \to 3^{+}$.</p>
     <p data-lang="zh"><strong>符号表。</strong>边界 $x = -2, 1, 3$。$x &lt; -2$：$\dfrac{(-)}{(-)(-)} = -$。$-2 &lt; x &lt; 1$：$\dfrac{(-)}{(-)(+)} = +$。$1 &lt; x &lt; 3$：$\dfrac{(+)}{(-)(+)} = -$。$x &gt; 3$：$\dfrac{(+)}{(+)(+)} = +$。故 $x \to -2^{-}$ 时 $f \to -\infty$，$x \to -2^{+}$ 时 $f \to +\infty$；$x \to 3^{-}$ 时 $f \to -\infty$，$x \to 3^{+}$ 时 $f \to +\infty$。</p>
+    <p data-lang="en"><strong>(a) Sketch.</strong> Draw the dashed lines $x = -2$, $x = 3$ and $y = 0$. Left of $x = -2$ the curve lies below the $x$-axis: it approaches $y = 0$ from below as $x \to -\infty$ and falls to $-\infty$ as $x \to -2^{-}$.</p>
+    <p data-lang="zh"><strong>(a) 草图。</strong>画出虚线 $x = -2$、$x = 3$ 与 $y = 0$。在 $x = -2$ 左侧，曲线位于 $x$ 轴下方：当 $x \to -\infty$ 时从下方逼近 $y = 0$，当 $x \to -2^{-}$ 时下降到 $-\infty$。</p>
+    <p data-lang="en">Between the two vertical asymptotes the curve comes down from $+\infty$, passes through $\left(0, \dfrac{1}{6}\right)$ and $(1, 0)$, and falls to $-\infty$ as $x \to 3^{-}$. Right of $x = 3$ it comes down from $+\infty$ and approaches $y = 0$ from above.</p>
+    <p data-lang="zh">在两条竖直渐近线之间，曲线从 $+\infty$ 下降，经过 $\left(0, \dfrac{1}{6}\right)$ 与 $(1, 0)$，当 $x \to 3^{-}$ 时下降到 $-\infty$。在 $x = 3$ 右侧，曲线从 $+\infty$ 下降，并从上方逼近 $y = 0$。</p>
     <p data-lang="en"><strong>(b) No real denominator zero.</strong> $x^{2} + 1$ has discriminant $0^{2} - 4(1)(1) = -4 &lt; 0$, so it is never zero (indeed $x^{2} + 1 \ge 1$). There is no vertical asymptote, the horizontal asymptote is $y = 0$, and $0 &lt; g(x) \le 3$ with the maximum $g(0) = 3$.</p>
     <p data-lang="zh"><strong>(b) 分母无实零点。</strong>$x^{2} + 1$ 的判别式为 $0^{2} - 4(1)(1) = -4 &lt; 0$，永不为零（实际上 $x^{2} + 1 \ge 1$）。因此没有竖直渐近线，水平渐近线为 $y = 0$，且 $0 &lt; g(x) \le 3$，最大值 $g(0) = 3$。</p>
     <p data-lang="en"><strong>Why this works.</strong> Vertical asymptotes come only from real zeros of the denominator that do not cancel, so the discriminant settles their existence before any other work.</p>
@@ -1205,11 +1330,11 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: why "leading terms dominate" at infinity</span><span data-lang="zh">深入：为何无穷远处"首项主导"</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Suppose $N(x) = a_{n} x^{n} + (\text{lower order})$ and $D(x) = b_{m} x^{m} + (\text{lower order})$. Divide numerator and denominator by $x^{m}$:</p>
-      <p data-lang="zh">设 $N(x) = a_{n} x^{n} + (\text{低次项})$、$D(x) = b_{m} x^{m} + (\text{低次项})$。分子分母同除以 $x^{m}$：</p>
+  <h3><span data-lang="en">Why the degree rule works</span><span data-lang="zh">次数规则为何成立</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: why leading terms dominate at infinity</span><span data-lang="zh">推导：为何无穷远处首项主导</span></div>
+      <p data-lang="en">Suppose $N(x) = a_{n} x^{n} + \cdots$ and $D(x) = b_{m} x^{m} + \cdots$, where the dots stand for terms of lower degree and $a_{n}, b_{m} \ne 0$. Divide numerator and denominator by $x^{m}$:</p>
+      <p data-lang="zh">设 $N(x) = a_{n} x^{n} + \cdots$、$D(x) = b_{m} x^{m} + \cdots$，其中省略号表示更低次的项，且 $a_{n}, b_{m} \ne 0$。分子分母同除以 $x^{m}$：</p>
       $$ \frac{N(x)}{D(x)} \;=\; \frac{a_{n} x^{n - m} + O(x^{n - m - 1})}{b_{m} + O(x^{-1})}. $$
       <p data-lang="en">As $|x| \to \infty$, every $O(x^{-1})$ term vanishes. The limit depends only on the sign of $n - m$:</p>
       <p data-lang="zh">当 $|x| \to \infty$ 时，每个 $O(x^{-1})$ 项消失。极限只依赖 $n - m$ 的符号：</p>
@@ -1218,14 +1343,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
         <li data-lang="zh"><strong>$n &lt; m$：</strong>$x^{n - m} \to 0$，比值 $\to 0 / b_{m} = 0$。</li>
         <li data-lang="en"><strong>$n = m$:</strong> $x^{n - m} = 1$, so the ratio $\to a_{n} / b_{m}$.</li>
         <li data-lang="zh"><strong>$n = m$：</strong>$x^{n - m} = 1$，比值 $\to a_{n} / b_{m}$。</li>
-        <li data-lang="en"><strong>$n &gt; m$:</strong> $x^{n - m} \to \pm \infty$ depending on sign of $x$, so no finite horizontal asymptote.</li>
-        <li data-lang="zh"><strong>$n &gt; m$：</strong>$x^{n - m} \to \pm \infty$（视 $x$ 的符号而定），无有限水平渐近线。</li>
+        <li data-lang="en"><strong>$n &gt; m$:</strong> $|x^{n - m}| \to \infty$, so the ratio is unbounded and there is no finite horizontal asymptote.</li>
+        <li data-lang="zh"><strong>$n &gt; m$：</strong>$|x^{n - m}| \to \infty$，比值无界，故无有限水平渐近线。</li>
       </ul>
       <p data-lang="en">When $n = m + 1$, the polynomial-division quotient is linear and gives the slant asymptote of B3.5.</p>
       <p data-lang="zh">当 $n = m + 1$ 时，多项式商为一次，给出 B3.5 的斜渐近线。</p>
-    </div>
-  </details>
+  </div>
 
+  <h3><span data-lang="en">Practice: higher-degree rational functions</span><span data-lang="zh">练习：高次有理函数</span></h3>
   <div class="quiz" data-answer="0">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Which of the following has horizontal asymptote $y = 0$? <span class="hl-flag">HL</span></span><span data-lang="zh">下列哪个的水平渐近线为 $y = 0$？<span class="hl-flag">HL</span></span></div><div class="quiz-number">B3.4 · Q1</div></div>
     <div class="quiz-options">
@@ -1234,7 +1359,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="quiz-opt" data-idx="2">$\dfrac{x^{3}}{x^{2} - 4}$</div>
       <div class="quiz-opt" data-idx="3">$\dfrac{4 x - 1}{2 x + 7}$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">Compare degrees. Option 0: numerator degree $1$, denominator degree $2$, so $y = 0$. Option 1 gives $y = 3$ (matched degrees). Option 2 gives no horizontal asymptote (slant). Option 3 gives $y = 2$ (matched degrees).</span><span data-lang="zh">比较次数。选项 0：分子次数 $1$、分母次数 $2$，故 $y = 0$。选项 1 得 $y = 3$（同次）。选项 2 无水平渐近线（斜）。选项 3 得 $y = 2$（同次）。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Compare degrees. $\dfrac{2 x + 5}{x^{2} + 1}$: numerator degree $1$, denominator degree $2$, so $y = 0$. $\dfrac{3 x^{2} - x}{x^{2} + 1}$ gives $y = 3$ (matched degrees). $\dfrac{x^{3}}{x^{2} - 4}$ has no horizontal asymptote (slant). $\dfrac{4 x - 1}{2 x + 7}$ gives $y = 2$ (matched degrees).</span><span data-lang="zh">比较次数。$\dfrac{2 x + 5}{x^{2} + 1}$：分子次数 $1$、分母次数 $2$，故 $y = 0$。$\dfrac{3 x^{2} - x}{x^{2} + 1}$ 得 $y = 3$（同次）。$\dfrac{x^{3}}{x^{2} - 4}$ 无水平渐近线（斜）。$\dfrac{4 x - 1}{2 x + 7}$ 得 $y = 2$（同次）。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">Horizontal asymptote $y = 0$ requires numerator degree strictly less than denominator degree. Scan each option, comparing the highest powers of $x$.</span><span data-lang="zh">水平渐近线为 $y = 0$ 要求分子次数严格小于分母次数。逐项扫描，比较最高次。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
@@ -1312,6 +1437,19 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li>商即斜渐近线。</li>
       <li>余项除以 $D$ 是无穷远处衰减至零的"扰动"。</li>
     </ol>
+  </div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: where the oblique asymptote comes from</span><span data-lang="zh">推导：斜渐近线从何而来</span></div>
+    <p data-lang="en">Divide $N$ by $D$ to get a quotient $q(x)$ and a remainder $r(x)$ with $\deg r &lt; \deg D$:</p>
+    <p data-lang="zh">用 $D$ 除 $N$，得商 $q(x)$ 与余式 $r(x)$，且 $\deg r &lt; \deg D$：</p>
+    $$ N(x) \;=\; q(x)\,D(x) + r(x) \quad\Longrightarrow\quad f(x) - q(x) \;=\; \frac{r(x)}{D(x)}. $$
+    <p data-lang="en">Because the remainder has lower degree than $D$, the fraction $\frac{r(x)}{D(x)}$ tends to $0$ as $|x| \to \infty$ (divide its numerator and denominator by the highest power of $x$ in $D$, as in B3.4).</p>
+    <p data-lang="zh">由于余式次数低于 $D$，当 $|x| \to \infty$ 时分式 $\frac{r(x)}{D(x)}$ 趋于 $0$（分子分母同除以 $D$ 中 $x$ 的最高次幂，与 B3.4 相同）。</p>
+    <p data-lang="en">So the vertical gap between the graph and the line $y = q(x)$ shrinks to $0$. When $\deg N = \deg D + 1$, $q(x)$ is linear and non-constant, so this line is an oblique asymptote.</p>
+    <p data-lang="zh">所以图像与直线 $y = q(x)$ 的竖直距离缩小到 $0$。当 $\deg N = \deg D + 1$ 时，$q(x)$ 是非常数的一次式，这条直线就是斜渐近线。</p>
+    <p data-lang="en">Since $f(x)$ stays close to a line of non-zero gradient, $|f(x)| \to \infty$, so $f$ cannot also approach a horizontal line. Example: $\dfrac{x^{2} + 1}{x - 1} - (x + 1) = \dfrac{2}{x - 1}$, which tends to $0$.</p>
+    <p data-lang="zh">由于 $f(x)$ 始终贴近一条斜率非零的直线，$|f(x)| \to \infty$，所以 $f$ 不可能同时逼近一条水平线。例：$\dfrac{x^{2} + 1}{x - 1} - (x + 1) = \dfrac{2}{x - 1}$，它趋于 $0$。</p>
   </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example B3.5: slant from long division</span><span data-lang="zh">B3.5 例题：由长除法得斜渐近线</span></summary>
@@ -1405,8 +1543,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <text class="lbl" data-lang="zh" x="172.0" y="26.0">y</text>
       <line class="c4 dash thin" x1="188.0" y1="376.0" x2="188.0" y2="24.0"/>
       <line class="c3 dash thin" x1="34.0" y1="354.0" x2="342.0" y2="46.0"/>
-      <path class="c1" d="M 34.0 360.3 L 34.3 360.0 L 34.5 359.8 L 34.8 359.5 L 35.0 359.3 L 35.3 359.1 L 35.5 358.8 L 35.8 358.6 L 36.1 358.3 L 36.3 358.1 L 36.6 357.8 L 36.8 357.6 L 37.1 357.3 L 37.3 357.1 L 37.6 356.8 L 37.8 356.6 L 38.1 356.4 L 38.4 356.1 L 38.6 355.9 L 38.9 355.6 L 39.1 355.4 L 39.4 355.1 L 39.6 354.9 L 39.9 354.6 L 40.2 354.4 L 40.4 354.1 L 40.7 353.9 L 40.9 353.7 L 41.2 353.4 L 41.4 353.2 L 41.7 352.9 L 42.0 352.7 L 42.2 352.4 L 42.5 352.2 L 42.7 351.9 L 43.0 351.7 L 43.2 351.4 L 43.5 351.2 L 43.8 351.0 L 44.0 350.7 L 44.3 350.5 L 44.5 350.2 L 44.8 350.0 L 45.0 349.7 L 45.3 349.5 L 45.5 349.2 L 45.8 349.0 L 46.1 348.8 L 46.3 348.5 L 46.6 348.3 L 46.8 348.0 L 47.1 347.8 L 47.3 347.5 L 47.6 347.3 L 47.9 347.0 L 48.1 346.8 L 48.4 346.6 L 48.6 346.3 L 48.9 346.1 L 49.1 345.8 L 49.4 345.6 L 49.7 345.3 L 49.9 345.1 L 50.2 344.9 L 50.4 344.6 L 50.7 344.4 L 50.9 344.1 L 51.2 343.9 L 51.5 343.6 L 51.7 343.4 L 52.0 343.2 L 52.2 342.9 L 52.5 342.7 L 52.7 342.4 L 53.0 342.2 L 53.2 341.9 L 53.5 341.7 L 53.8 341.4 L 54.0 341.2 L 54.3 341.0 L 54.5 340.7 L 54.8 340.5 L 55.0 340.2 L 55.3 340.0 L 55.6 339.8 L 55.8 339.5 L 56.1 339.3 L 56.3 339.0 L 56.6 338.8 L 56.8 338.5 L 57.1 338.3 L 57.4 338.1 L 57.6 337.8 L 57.9 337.6 L 58.1 337.3 L 58.4 337.1 L 58.6 336.8 L 58.9 336.6 L 59.2 336.4 L 59.4 336.1 L 59.7 335.9 L 59.9 335.6 L 60.2 335.4 L 60.4 335.2 L 60.7 334.9 L 60.9 334.7 L 61.2 334.4 L 61.5 334.2 L 61.7 333.9 L 62.0 333.7 L 62.2 333.5 L 62.5 333.2 L 62.7 333.0 L 63.0 332.7 L 63.3 332.5 L 63.5 332.3 L 63.8 332.0 L 64.0 331.8 L 64.3 331.5 L 64.5 331.3 L 64.8 331.1 L 65.1 330.8 L 65.3 330.6 L 65.6 330.3 L 65.8 330.1 L 66.1 329.9 L 66.3 329.6 L 66.6 329.4 L 66.9 329.1 L 67.1 328.9 L 67.4 328.7 L 67.6 328.4 L 67.9 328.2 L 68.1 327.9 L 68.4 327.7 L 68.6 327.5 L 68.9 327.2 L 69.2 327.0 L 69.4 326.7 L 69.7 326.5 L 69.9 326.3 L 70.2 326.0 L 70.4 325.8 L 70.7 325.6 L 71.0 325.3 L 71.2 325.1 L 71.5 324.8 L 71.7 324.6 L 72.0 324.4 L 72.2 324.1 L 72.5 323.9 L 72.8 323.6 L 73.0 323.4 L 73.3 323.2 L 73.5 322.9 L 73.8 322.7 L 74.0 322.5 L 74.3 322.2 L 74.6 322.0 L 74.8 321.7 L 75.1 321.5 L 75.3 321.3 L 75.6 321.0 L 75.8 320.8 L 76.1 320.6 L 76.3 320.3 L 76.6 320.1 L 76.9 319.8 L 77.1 319.6 L 77.4 319.4 L 77.6 319.1 L 77.9 318.9 L 78.1 318.7 L 78.4 318.4 L 78.7 318.2 L 78.9 318.0 L 79.2 317.7 L 79.4 317.5 L 79.7 317.3 L 79.9 317.0 L 80.2 316.8 L 80.5 316.5 L 80.7 316.3 L 81.0 316.1 L 81.2 315.8 L 81.5 315.6 L 81.7 315.4 L 82.0 315.1 L 82.2 314.9 L 82.5 314.7 L 82.8 314.4 L 83.0 314.2 L 83.3 314.0 L 83.5 313.7 L 83.8 313.5 L 84.0 313.3 L 84.3 313.0 L 84.6 312.8 L 84.8 312.6 L 85.1 312.3 L 85.3 312.1 L 85.6 311.9 L 85.8 311.6 L 86.1 311.4 L 86.4 311.2 L 86.6 310.9 L 86.9 310.7 L 87.1 310.5 L 87.4 310.2 L 87.6 310.0 L 87.9 309.8 L 88.2 309.5 L 88.4 309.3 L 88.7 309.1 L 88.9 308.8 L 89.2 308.6 L 89.4 308.4 L 89.7 308.2 L 89.9 307.9 L 90.2 307.7 L 90.5 307.5 L 90.7 307.2 L 91.0 307.0 L 91.2 306.8 L 91.5 306.5 L 91.7 306.3 L 92.0 306.1 L 92.3 305.9 L 92.5 305.6 L 92.8 305.4 L 93.0 305.2 L 93.3 304.9 L 93.5 304.7 L 93.8 304.5 L 94.1 304.2 L 94.3 304.0 L 94.6 303.8 L 94.8 303.6 L 95.1 303.3 L 95.3 303.1 L 95.6 302.9 L 95.9 302.7 L 96.1 302.4 L 96.4 302.2 L 96.6 302.0 L 96.9 301.7 L 97.1 301.5 L 97.4 301.3 L 97.6 301.1 L 97.9 300.8 L 98.2 300.6 L 98.4 300.4 L 98.7 300.2 L 98.9 299.9 L 99.2 299.7 L 99.4 299.5 L 99.7 299.3 L 100.0 299.0 L 100.2 298.8 L 100.5 298.6 L 100.7 298.4 L 101.0 298.1 L 101.2 297.9 L 101.5 297.7 L 101.8 297.5 L 102.0 297.2 L 102.3 297.0 L 102.5 296.8 L 102.8 296.6 L 103.0 296.4 L 103.3 296.1 L 103.6 295.9 L 103.8 295.7 L 104.1 295.5 L 104.3 295.2 L 104.6 295.0 L 104.8 294.8 L 105.1 294.6 L 105.3 294.4 L 105.6 294.1 L 105.9 293.9 L 106.1 293.7 L 106.4 293.5 L 106.6 293.3 L 106.9 293.0 L 107.1 292.8 L 107.4 292.6 L 107.7 292.4 L 107.9 292.2 L 108.2 292.0 L 108.4 291.7 L 108.7 291.5 L 108.9 291.3 L 109.2 291.1 L 109.5 290.9 L 109.7 290.7 L 110.0 290.4 L 110.2 290.2 L 110.5 290.0 L 110.7 289.8 L 111.0 289.6 L 111.3 289.4 L 111.5 289.1 L 111.8 288.9 L 112.0 288.7 L 112.3 288.5 L 112.5 288.3 L 112.8 288.1 L 113.0 287.9 L 113.3 287.7 L 113.6 287.4 L 113.8 287.2 L 114.1 287.0 L 114.3 286.8 L 114.6 286.6 L 114.8 286.4 L 115.1 286.2 L 115.4 286.0 L 115.6 285.8 L 115.9 285.5 L 116.1 285.3 L 116.4 285.1 L 116.6 284.9 L 116.9 284.7 L 117.2 284.5 L 117.4 284.3 L 117.7 284.1 L 117.9 283.9 L 118.2 283.7 L 118.4 283.5 L 118.7 283.3 L 119.0 283.1 L 119.2 282.9 L 119.5 282.7 L 119.7 282.5 L 120.0 282.3 L 120.2 282.1 L 120.5 281.8 L 120.7 281.6 L 121.0 281.4 L 121.3 281.2 L 121.5 281.0 L 121.8 280.8 L 122.0 280.6 L 122.3 280.4 L 122.5 280.2 L 122.8 280.0 L 123.1 279.8 L 123.3 279.7 L 123.6 279.5 L 123.8 279.3 L 124.1 279.1 L 124.3 278.9 L 124.6 278.7 L 124.9 278.5 L 125.1 278.3 L 125.4 278.1 L 125.6 277.9 L 125.9 277.7 L 126.1 277.5 L 126.4 277.3 L 126.7 277.1 L 126.9 276.9 L 127.2 276.7 L 127.4 276.6 L 127.7 276.4 L 127.9 276.2 L 128.2 276.0 L 128.4 275.8 L 128.7 275.6 L 129.0 275.4 L 129.2 275.3 L 129.5 275.1 L 129.7 274.9 L 130.0 274.7 L 130.2 274.5 L 130.5 274.3 L 130.8 274.2 L 131.0 274.0 L 131.3 273.8 L 131.5 273.6 L 131.8 273.4 L 132.0 273.3 L 132.3 273.1 L 132.6 272.9 L 132.8 272.7 L 133.1 272.6 L 133.3 272.4 L 133.6 272.2 L 133.8 272.0 L 134.1 271.9 L 134.3 271.7 L 134.6 271.5 L 134.9 271.4 L 135.1 271.2 L 135.4 271.0 L 135.6 270.9 L 135.9 270.7 L 136.1 270.5 L 136.4 270.4 L 136.7 270.2 L 136.9 270.0 L 137.2 269.9 L 137.4 269.7 L 137.7 269.6 L 137.9 269.4 L 138.2 269.2 L 138.5 269.1 L 138.7 268.9 L 139.0 268.8 L 139.2 268.6 L 139.5 268.5 L 139.7 268.3 L 140.0 268.2 L 140.3 268.0 L 140.5 267.9 L 140.8 267.7 L 141.0 267.6 L 141.3 267.4 L 141.5 267.3 L 141.8 267.2 L 142.0 267.0 L 142.3 266.9 L 142.6 266.7 L 142.8 266.6 L 143.1 266.5 L 143.3 266.3 L 143.6 266.2 L 143.8 266.1 L 144.1 265.9 L 144.4 265.8 L 144.6 265.7 L 144.9 265.6 L 145.1 265.5 L 145.4 265.3 L 145.6 265.2 L 145.9 265.1 L 146.2 265.0 L 146.4 264.9 L 146.7 264.8 L 146.9 264.6 L 147.2 264.5 L 147.4 264.4 L 147.7 264.3 L 148.0 264.2 L 148.2 264.1 L 148.5 264.0 L 148.7 263.9 L 149.0 263.8 L 149.2 263.7 L 149.5 263.6 L 149.7 263.6 L 150.0 263.5 L 150.3 263.4 L 150.5 263.3 L 150.8 263.2 L 151.0 263.2 L 151.3 263.1 L 151.5 263.0 L 151.8 262.9 L 152.1 262.9 L 152.3 262.8 L 152.6 262.8 L 152.8 262.7 L 153.1 262.6 L 153.3 262.6 L 153.6 262.5 L 153.9 262.5 L 154.1 262.5 L 154.4 262.4 L 154.6 262.4 L 154.9 262.3 L 155.1 262.3 L 155.4 262.3 L 155.7 262.3 L 155.9 262.3 L 156.2 262.2 L 156.4 262.2 L 156.7 262.2 L 156.9 262.2 L 157.2 262.2 L 157.4 262.2 L 157.7 262.2 L 158.0 262.3 L 158.2 262.3 L 158.5 262.3 L 158.7 262.3 L 159.0 262.4 L 159.2 262.4 L 159.5 262.5 L 159.8 262.5 L 160.0 262.6 L 160.3 262.6 L 160.5 262.7 L 160.8 262.8 L 161.0 262.9 L 161.3 263.0 L 161.6 263.0 L 161.8 263.2 L 162.1 263.3 L 162.3 263.4 L 162.6 263.5 L 162.8 263.6 L 163.1 263.8 L 163.4 263.9 L 163.6 264.1 L 163.9 264.2 L 164.1 264.4 L 164.4 264.6 L 164.6 264.8 L 164.9 265.0 L 165.1 265.2 L 165.4 265.4 L 165.7 265.7 L 165.9 265.9 L 166.2 266.2 L 166.4 266.4 L 166.7 266.7 L 166.9 267.0 L 167.2 267.3 L 167.5 267.7 L 167.7 268.0 L 168.0 268.4 L 168.2 268.7 L 168.5 269.1 L 168.7 269.5 L 169.0 269.9 L 169.3 270.4 L 169.5 270.8 L 169.8 271.3 L 170.0 271.8 L 170.3 272.3 L 170.5 272.9 L 170.8 273.5 L 171.1 274.1 L 171.3 274.7 L 171.6 275.3 L 171.8 276.0 L 172.1 276.7 L 172.3 277.5 L 172.6 278.2 L 172.8 279.0 L 173.1 279.9 L 173.4 280.8 L 173.6 281.7 L 173.9 282.6 L 174.1 283.7 L 174.4 284.7 L 174.6 285.8 L 174.9 287.0 L 175.2 288.2 L 175.4 289.5 L 175.7 290.8 L 175.9 292.2 L 176.2 293.7 L 176.4 295.3 L 176.7 296.9 L 177.0 298.7 L 177.2 300.5 L 177.5 302.4 L 177.7 304.5 L 178.0 306.6 L 178.2 308.9 L 178.5 311.3 L 178.7 313.9 L 179.0 316.6 L 179.3 319.5 L 179.5 322.6 L 179.8 325.9 L 180.0 329.5 L 180.3 333.3 L 180.5 337.3 L 180.8 341.7 L 181.1 346.4 L 181.3 351.5 L 181.6 357.0 L 181.8 363.0 L 182.1 369.6 L 182.3 376.0"/>
-      <path class="c1" d="M 193.9 30.4 L 194.2 37.0 L 194.4 43.0 L 194.7 48.5 L 194.9 53.6 L 195.2 58.3 L 195.5 62.7 L 195.7 66.7 L 196.0 70.5 L 196.2 74.1 L 196.5 77.4 L 196.7 80.5 L 197.0 83.4 L 197.3 86.1 L 197.5 88.7 L 197.8 91.1 L 198.0 93.4 L 198.3 95.5 L 198.5 97.6 L 198.8 99.5 L 199.0 101.3 L 199.3 103.1 L 199.6 104.7 L 199.8 106.3 L 200.1 107.8 L 200.3 109.2 L 200.6 110.5 L 200.8 111.8 L 201.1 113.0 L 201.4 114.2 L 201.6 115.3 L 201.9 116.3 L 202.1 117.4 L 202.4 118.3 L 202.6 119.2 L 202.9 120.1 L 203.2 121.0 L 203.4 121.8 L 203.7 122.5 L 203.9 123.3 L 204.2 124.0 L 204.4 124.7 L 204.7 125.3 L 204.9 125.9 L 205.2 126.5 L 205.5 127.1 L 205.7 127.7 L 206.0 128.2 L 206.2 128.7 L 206.5 129.2 L 206.7 129.6 L 207.0 130.1 L 207.3 130.5 L 207.5 130.9 L 207.8 131.3 L 208.0 131.6 L 208.3 132.0 L 208.5 132.3 L 208.8 132.7 L 209.1 133.0 L 209.3 133.3 L 209.6 133.6 L 209.8 133.8 L 210.1 134.1 L 210.3 134.3 L 210.6 134.6 L 210.9 134.8 L 211.1 135.0 L 211.4 135.2 L 211.6 135.4 L 211.9 135.6 L 212.1 135.8 L 212.4 135.9 L 212.6 136.1 L 212.9 136.2 L 213.2 136.4 L 213.4 136.5 L 213.7 136.6 L 213.9 136.7 L 214.2 136.8 L 214.4 137.0 L 214.7 137.0 L 215.0 137.1 L 215.2 137.2 L 215.5 137.3 L 215.7 137.4 L 216.0 137.4 L 216.2 137.5 L 216.5 137.5 L 216.8 137.6 L 217.0 137.6 L 217.3 137.7 L 217.5 137.7 L 217.8 137.7 L 218.0 137.7 L 218.3 137.8 L 218.6 137.8 L 218.8 137.8 L 219.1 137.8 L 219.3 137.8 L 219.6 137.8 L 219.8 137.8 L 220.1 137.7 L 220.3 137.7 L 220.6 137.7 L 220.9 137.7 L 221.1 137.7 L 221.4 137.6 L 221.6 137.6 L 221.9 137.5 L 222.1 137.5 L 222.4 137.5 L 222.7 137.4 L 222.9 137.4 L 223.2 137.3 L 223.4 137.2 L 223.7 137.2 L 223.9 137.1 L 224.2 137.1 L 224.5 137.0 L 224.7 136.9 L 225.0 136.8 L 225.2 136.8 L 225.5 136.7 L 225.7 136.6 L 226.0 136.5 L 226.3 136.4 L 226.5 136.4 L 226.8 136.3 L 227.0 136.2 L 227.3 136.1 L 227.5 136.0 L 227.8 135.9 L 228.0 135.8 L 228.3 135.7 L 228.6 135.6 L 228.8 135.5 L 229.1 135.4 L 229.3 135.2 L 229.6 135.1 L 229.8 135.0 L 230.1 134.9 L 230.4 134.8 L 230.6 134.7 L 230.9 134.5 L 231.1 134.4 L 231.4 134.3 L 231.6 134.2 L 231.9 134.1 L 232.2 133.9 L 232.4 133.8 L 232.7 133.7 L 232.9 133.5 L 233.2 133.4 L 233.4 133.3 L 233.7 133.1 L 234.0 133.0 L 234.2 132.8 L 234.5 132.7 L 234.7 132.6 L 235.0 132.4 L 235.2 132.3 L 235.5 132.1 L 235.7 132.0 L 236.0 131.8 L 236.3 131.7 L 236.5 131.5 L 236.8 131.4 L 237.0 131.2 L 237.3 131.1 L 237.5 130.9 L 237.8 130.8 L 238.1 130.6 L 238.3 130.4 L 238.6 130.3 L 238.8 130.1 L 239.1 130.0 L 239.3 129.8 L 239.6 129.6 L 239.9 129.5 L 240.1 129.3 L 240.4 129.1 L 240.6 129.0 L 240.9 128.8 L 241.1 128.6 L 241.4 128.5 L 241.7 128.3 L 241.9 128.1 L 242.2 128.0 L 242.4 127.8 L 242.7 127.6 L 242.9 127.4 L 243.2 127.3 L 243.4 127.1 L 243.7 126.9 L 244.0 126.7 L 244.2 126.6 L 244.5 126.4 L 244.7 126.2 L 245.0 126.0 L 245.2 125.8 L 245.5 125.7 L 245.8 125.5 L 246.0 125.3 L 246.3 125.1 L 246.5 124.9 L 246.8 124.7 L 247.0 124.6 L 247.3 124.4 L 247.6 124.2 L 247.8 124.0 L 248.1 123.8 L 248.3 123.6 L 248.6 123.4 L 248.8 123.3 L 249.1 123.1 L 249.3 122.9 L 249.6 122.7 L 249.9 122.5 L 250.1 122.3 L 250.4 122.1 L 250.6 121.9 L 250.9 121.7 L 251.1 121.5 L 251.4 121.3 L 251.7 121.1 L 251.9 120.9 L 252.2 120.7 L 252.4 120.5 L 252.7 120.3 L 252.9 120.2 L 253.2 120.0 L 253.5 119.8 L 253.7 119.6 L 254.0 119.4 L 254.2 119.2 L 254.5 119.0 L 254.7 118.8 L 255.0 118.6 L 255.3 118.4 L 255.5 118.2 L 255.8 117.9 L 256.0 117.7 L 256.3 117.5 L 256.5 117.3 L 256.8 117.1 L 257.0 116.9 L 257.3 116.7 L 257.6 116.5 L 257.8 116.3 L 258.1 116.1 L 258.3 115.9 L 258.6 115.7 L 258.8 115.5 L 259.1 115.3 L 259.4 115.1 L 259.6 114.9 L 259.9 114.7 L 260.1 114.5 L 260.4 114.2 L 260.6 114.0 L 260.9 113.8 L 261.2 113.6 L 261.4 113.4 L 261.7 113.2 L 261.9 113.0 L 262.2 112.8 L 262.4 112.6 L 262.7 112.3 L 263.0 112.1 L 263.2 111.9 L 263.5 111.7 L 263.7 111.5 L 264.0 111.3 L 264.2 111.1 L 264.5 110.9 L 264.7 110.6 L 265.0 110.4 L 265.3 110.2 L 265.5 110.0 L 265.8 109.8 L 266.0 109.6 L 266.3 109.3 L 266.5 109.1 L 266.8 108.9 L 267.1 108.7 L 267.3 108.5 L 267.6 108.3 L 267.8 108.0 L 268.1 107.8 L 268.3 107.6 L 268.6 107.4 L 268.9 107.2 L 269.1 107.0 L 269.4 106.7 L 269.6 106.5 L 269.9 106.3 L 270.1 106.1 L 270.4 105.9 L 270.7 105.6 L 270.9 105.4 L 271.2 105.2 L 271.4 105.0 L 271.7 104.8 L 271.9 104.5 L 272.2 104.3 L 272.4 104.1 L 272.7 103.9 L 273.0 103.6 L 273.2 103.4 L 273.5 103.2 L 273.7 103.0 L 274.0 102.8 L 274.2 102.5 L 274.5 102.3 L 274.8 102.1 L 275.0 101.9 L 275.3 101.6 L 275.5 101.4 L 275.8 101.2 L 276.0 101.0 L 276.3 100.7 L 276.6 100.5 L 276.8 100.3 L 277.1 100.1 L 277.3 99.8 L 277.6 99.6 L 277.8 99.4 L 278.1 99.2 L 278.4 98.9 L 278.6 98.7 L 278.9 98.5 L 279.1 98.3 L 279.4 98.0 L 279.6 97.8 L 279.9 97.6 L 280.1 97.3 L 280.4 97.1 L 280.7 96.9 L 280.9 96.7 L 281.2 96.4 L 281.4 96.2 L 281.7 96.0 L 281.9 95.8 L 282.2 95.5 L 282.5 95.3 L 282.7 95.1 L 283.0 94.8 L 283.2 94.6 L 283.5 94.4 L 283.7 94.1 L 284.0 93.9 L 284.3 93.7 L 284.5 93.5 L 284.8 93.2 L 285.0 93.0 L 285.3 92.8 L 285.5 92.5 L 285.8 92.3 L 286.1 92.1 L 286.3 91.8 L 286.6 91.6 L 286.8 91.4 L 287.1 91.2 L 287.3 90.9 L 287.6 90.7 L 287.8 90.5 L 288.1 90.2 L 288.4 90.0 L 288.6 89.8 L 288.9 89.5 L 289.1 89.3 L 289.4 89.1 L 289.6 88.8 L 289.9 88.6 L 290.2 88.4 L 290.4 88.1 L 290.7 87.9 L 290.9 87.7 L 291.2 87.4 L 291.4 87.2 L 291.7 87.0 L 292.0 86.7 L 292.2 86.5 L 292.5 86.3 L 292.7 86.0 L 293.0 85.8 L 293.2 85.6 L 293.5 85.3 L 293.8 85.1 L 294.0 84.9 L 294.3 84.6 L 294.5 84.4 L 294.8 84.2 L 295.0 83.9 L 295.3 83.7 L 295.5 83.5 L 295.8 83.2 L 296.1 83.0 L 296.3 82.7 L 296.6 82.5 L 296.8 82.3 L 297.1 82.0 L 297.3 81.8 L 297.6 81.6 L 297.9 81.3 L 298.1 81.1 L 298.4 80.9 L 298.6 80.6 L 298.9 80.4 L 299.1 80.2 L 299.4 79.9 L 299.7 79.7 L 299.9 79.4 L 300.2 79.2 L 300.4 79.0 L 300.7 78.7 L 300.9 78.5 L 301.2 78.3 L 301.4 78.0 L 301.7 77.8 L 302.0 77.5 L 302.2 77.3 L 302.5 77.1 L 302.7 76.8 L 303.0 76.6 L 303.2 76.4 L 303.5 76.1 L 303.8 75.9 L 304.0 75.6 L 304.3 75.4 L 304.5 75.2 L 304.8 74.9 L 305.0 74.7 L 305.3 74.4 L 305.6 74.2 L 305.8 74.0 L 306.1 73.7 L 306.3 73.5 L 306.6 73.3 L 306.8 73.0 L 307.1 72.8 L 307.4 72.5 L 307.6 72.3 L 307.9 72.1 L 308.1 71.8 L 308.4 71.6 L 308.6 71.3 L 308.9 71.1 L 309.1 70.9 L 309.4 70.6 L 309.7 70.4 L 309.9 70.1 L 310.2 69.9 L 310.4 69.7 L 310.7 69.4 L 310.9 69.2 L 311.2 68.9 L 311.5 68.7 L 311.7 68.5 L 312.0 68.2 L 312.2 68.0 L 312.5 67.7 L 312.7 67.5 L 313.0 67.3 L 313.3 67.0 L 313.5 66.8 L 313.8 66.5 L 314.0 66.3 L 314.3 66.1 L 314.5 65.8 L 314.8 65.6 L 315.1 65.3 L 315.3 65.1 L 315.6 64.8 L 315.8 64.6 L 316.1 64.4 L 316.3 64.1 L 316.6 63.9 L 316.8 63.6 L 317.1 63.4 L 317.4 63.2 L 317.6 62.9 L 317.9 62.7 L 318.1 62.4 L 318.4 62.2 L 318.6 61.9 L 318.9 61.7 L 319.2 61.5 L 319.4 61.2 L 319.7 61.0 L 319.9 60.7 L 320.2 60.5 L 320.4 60.2 L 320.7 60.0 L 321.0 59.8 L 321.2 59.5 L 321.5 59.3 L 321.7 59.0 L 322.0 58.8 L 322.2 58.6 L 322.5 58.3 L 322.8 58.1 L 323.0 57.8 L 323.3 57.6 L 323.5 57.3 L 323.8 57.1 L 324.0 56.8 L 324.3 56.6 L 324.5 56.4 L 324.8 56.1 L 325.1 55.9 L 325.3 55.6 L 325.6 55.4 L 325.8 55.1 L 326.1 54.9 L 326.3 54.7 L 326.6 54.4 L 326.9 54.2 L 327.1 53.9 L 327.4 53.7 L 327.6 53.4 L 327.9 53.2 L 328.1 53.0 L 328.4 52.7 L 328.7 52.5 L 328.9 52.2 L 329.2 52.0 L 329.4 51.7 L 329.7 51.5 L 329.9 51.2 L 330.2 51.0 L 330.5 50.8 L 330.7 50.5 L 331.0 50.3 L 331.2 50.0 L 331.5 49.8 L 331.7 49.5 L 332.0 49.3 L 332.2 49.0 L 332.5 48.8 L 332.8 48.6 L 333.0 48.3 L 333.3 48.1 L 333.5 47.8 L 333.8 47.6 L 334.0 47.3 L 334.3 47.1 L 334.6 46.8 L 334.8 46.6 L 335.1 46.3 L 335.3 46.1 L 335.6 45.9 L 335.8 45.6 L 336.1 45.4 L 336.4 45.1 L 336.6 44.9 L 336.9 44.6 L 337.1 44.4 L 337.4 44.1 L 337.6 43.9 L 337.9 43.6 L 338.2 43.4 L 338.4 43.2 L 338.7 42.9 L 338.9 42.7 L 339.2 42.4 L 339.4 42.2 L 339.7 41.9 L 339.9 41.7 L 340.2 41.4 L 340.5 41.2 L 340.7 40.9 L 341.0 40.7 L 341.2 40.5 L 341.5 40.2 L 341.7 40.0 L 342.0 39.7"/>
+      <path class="c1" d="M 34.0 360.3 L 35.4 359.0 L 36.8 357.6 L 38.1 356.3 L 39.5 355.0 L 40.8 353.7 L 42.2 352.5 L 43.5 351.2 L 44.8 349.9 L 46.2 348.7 L 47.5 347.4 L 48.8 346.2 L 50.1 345.0 L 51.4 343.7 L 52.6 342.5 L 53.9 341.3 L 55.2 340.1 L 56.4 339.0 L 57.6 337.8 L 58.9 336.6 L 60.1 335.5 L 61.3 334.3 L 62.5 333.2 L 63.7 332.1 L 64.9 330.9 L 66.1 329.8 L 67.3 328.7 L 68.5 327.6 L 69.6 326.6 L 70.8 325.5 L 71.9 324.4 L 73.1 323.4 L 74.2 322.3 L 75.3 321.3 L 76.4 320.2 L 77.5 319.2 L 78.6 318.2 L 79.7 317.2 L 80.8 316.2 L 81.9 315.2 L 83.0 314.3 L 84.0 313.3 L 85.1 312.3 L 86.1 311.4 L 87.2 310.4 L 88.2 309.5 L 89.2 308.6 L 90.2 307.7 L 91.2 306.8 L 92.2 305.9 L 93.2 305.0 L 94.2 304.1 L 95.2 303.2 L 96.2 302.4 L 97.1 301.5 L 98.1 300.7 L 99.0 299.8 L 100.0 299.0 L 100.9 298.2 L 101.8 297.4 L 102.8 296.6 L 103.7 295.8 L 104.6 295.0 L 105.5 294.2 L 106.4 293.5 L 107.3 292.7 L 108.1 292.0 L 109.0 291.2 L 109.9 290.5 L 110.7 289.8 L 111.6 289.1 L 112.4 288.4 L 113.3 287.7 L 114.1 287.0 L 114.9 286.3 L 115.8 285.6 L 116.6 285.0 L 117.4 284.3 L 118.2 283.7 L 119.0 283.1 L 119.7 282.4 L 120.5 281.8 L 121.3 281.2 L 122.1 280.6 L 122.8 280.0 L 123.6 279.5 L 124.3 278.9 L 125.1 278.3 L 125.8 277.8 L 126.5 277.2 L 127.2 276.7 L 128.0 276.2 L 128.7 275.6 L 129.4 275.1 L 130.1 274.6 L 130.8 274.2 L 131.4 273.7 L 132.1 273.2 L 132.8 272.7 L 133.5 272.3 L 134.1 271.8 L 134.8 271.4 L 135.4 271.0 L 136.1 270.6 L 136.7 270.2 L 137.3 269.8 L 138.0 269.4 L 138.6 269.0 L 139.2 268.6 L 139.8 268.3 L 140.4 267.9 L 141.0 267.6 L 141.6 267.3 L 142.2 267.0 L 142.7 266.6 L 143.3 266.3 L 143.9 266.1 L 144.5 265.8 L 145.0 265.5 L 145.6 265.2 L 146.1 265.0 L 146.6 264.8 L 147.2 264.5 L 147.7 264.3 L 148.2 264.1 L 148.8 263.9 L 149.3 263.7 L 149.8 263.5 L 150.3 263.4 L 150.8 263.2 L 151.3 263.1 L 151.8 263.0 L 152.2 262.8 L 152.7 262.7 L 153.2 262.6 L 153.7 262.5 L 154.1 262.5 L 154.6 262.4 L 155.0 262.3 L 155.5 262.3 L 155.9 262.3 L 156.4 262.2 L 156.8 262.2 L 157.2 262.2 L 157.6 262.2 L 158.1 262.3 L 158.5 262.3 L 158.9 262.4 L 159.3 262.4 L 159.7 262.5 L 160.1 262.6 L 160.5 262.7 L 160.9 262.8 L 161.2 262.9 L 161.6 263.1 L 162.0 263.2 L 162.4 263.4 L 162.7 263.6 L 163.1 263.8 L 163.4 264.0 L 163.8 264.2 L 164.1 264.4 L 164.5 264.7 L 164.8 264.9 L 165.1 265.2 L 165.5 265.5 L 165.8 265.8 L 166.1 266.1 L 166.4 266.4 L 166.7 266.8 L 167.0 267.1 L 167.3 267.5 L 167.6 267.9 L 167.9 268.3 L 168.2 268.7 L 168.5 269.2 L 168.8 269.6 L 169.1 270.1 L 169.4 270.6 L 169.6 271.1 L 169.9 271.6 L 170.2 272.1 L 170.4 272.6 L 170.7 273.2 L 170.9 273.8 L 171.2 274.4 L 171.4 275.0 L 171.7 275.6 L 171.9 276.2 L 172.1 276.9 L 172.4 277.6 L 172.6 278.3 L 172.8 279.0 L 173.0 279.7 L 173.3 280.4 L 173.5 281.2 L 173.7 281.9 L 173.9 282.7 L 174.1 283.5 L 174.3 284.3 L 174.5 285.2 L 174.7 286.0 L 174.9 286.9 L 175.1 287.8 L 175.3 288.7 L 175.4 289.6 L 175.6 290.5 L 175.8 291.5 L 176.0 292.4 L 176.1 293.4 L 176.3 294.4 L 176.5 295.4 L 176.6 296.4 L 176.8 297.4 L 176.9 298.5 L 177.1 299.5 L 177.2 300.6 L 177.4 301.7 L 177.5 302.8 L 177.7 303.9 L 177.8 305.0 L 177.9 306.2 L 178.1 307.3 L 178.2 308.4 L 178.3 309.6 L 178.4 310.8 L 178.6 312.0 L 178.7 313.1 L 178.8 314.3 L 178.9 315.5 L 179.0 316.7 L 179.1 318.0 L 179.2 319.2 L 179.3 320.4 L 179.4 321.6 L 179.5 322.8 L 179.6 324.1 L 179.7 325.3 L 179.8 326.5 L 179.9 327.8 L 180.0 329.0 L 180.1 330.2 L 180.2 331.4 L 180.3 332.7 L 180.3 333.9 L 180.4 335.1 L 180.5 336.3 L 180.6 337.5 L 180.6 338.7 L 180.7 339.8 L 180.8 341.0 L 180.8 342.2 L 180.9 343.3 L 181.0 344.4 L 181.0 345.6 L 181.1 346.7 L 181.1 347.8 L 181.2 348.8 L 181.2 349.9 L 181.3 351.0 L 181.3 352.0 L 181.4 353.0 L 181.4 354.0 L 181.5 354.9 L 181.5 355.9 L 181.6 356.8 L 181.6 357.7 L 181.6 358.6 L 181.7 359.5 L 181.7 360.3 L 181.8 361.1 L 181.8 361.9 L 181.8 362.7 L 181.8 363.5 L 181.9 364.2 L 181.9 364.9 L 181.9 365.6 L 182.0 366.2 L 182.0 366.8 L 182.0 367.5 L 182.0 368.0 L 182.0 368.6 L 182.1 369.1 L 182.1 369.6 L 182.1 370.1 L 182.1 370.6 L 182.1 371.0 L 182.2 371.4 L 182.2 371.8 L 182.2 372.2 L 182.2 372.5 L 182.2 372.9 L 182.2 373.2 L 182.2 373.5 L 182.2 373.7 L 182.2 374.0 L 182.3 374.2 L 182.3 374.4 L 182.3 374.6 L 182.3 374.8 L 182.3 375.0 L 182.3 375.1 L 182.3 375.2 L 182.3 375.4 L 182.3 375.5 L 182.3 375.6 L 182.3 375.6 L 182.3 375.7 L 182.3 375.8 L 182.3 375.8 L 182.3 375.9 L 182.3 375.9 L 182.3 375.9 L 182.3 376.0 L 182.3 376.0 L 182.3 376.0 L 182.3 376.0 L 182.3 376.0 L 182.3 376.0 L 182.3 376.0 L 182.3 376.0"/>
+      <path class="c1" d="M 193.7 24.0 L 193.7 24.0 L 193.7 24.0 L 193.7 24.0 L 193.7 24.0 L 193.7 24.0 L 193.7 24.0 L 193.7 24.0 L 193.7 24.1 L 193.7 24.1 L 193.7 24.1 L 193.7 24.2 L 193.7 24.2 L 193.7 24.3 L 193.7 24.4 L 193.7 24.4 L 193.7 24.5 L 193.7 24.6 L 193.7 24.8 L 193.7 24.9 L 193.7 25.0 L 193.7 25.2 L 193.7 25.4 L 193.7 25.6 L 193.7 25.8 L 193.8 26.0 L 193.8 26.3 L 193.8 26.5 L 193.8 26.8 L 193.8 27.1 L 193.8 27.5 L 193.8 27.8 L 193.8 28.2 L 193.8 28.6 L 193.9 29.0 L 193.9 29.4 L 193.9 29.9 L 193.9 30.4 L 193.9 30.9 L 194.0 31.4 L 194.0 32.0 L 194.0 32.5 L 194.0 33.2 L 194.0 33.8 L 194.1 34.4 L 194.1 35.1 L 194.1 35.8 L 194.2 36.5 L 194.2 37.3 L 194.2 38.1 L 194.2 38.9 L 194.3 39.7 L 194.3 40.5 L 194.4 41.4 L 194.4 42.3 L 194.4 43.2 L 194.5 44.1 L 194.5 45.1 L 194.6 46.0 L 194.6 47.0 L 194.7 48.0 L 194.7 49.0 L 194.8 50.1 L 194.8 51.2 L 194.9 52.2 L 194.9 53.3 L 195.0 54.4 L 195.0 55.6 L 195.1 56.7 L 195.2 57.8 L 195.2 59.0 L 195.3 60.2 L 195.4 61.3 L 195.4 62.5 L 195.5 63.7 L 195.6 64.9 L 195.7 66.1 L 195.7 67.3 L 195.8 68.6 L 195.9 69.8 L 196.0 71.0 L 196.1 72.2 L 196.2 73.5 L 196.3 74.7 L 196.4 75.9 L 196.5 77.2 L 196.6 78.4 L 196.7 79.6 L 196.8 80.8 L 196.9 82.0 L 197.0 83.3 L 197.1 84.5 L 197.2 85.7 L 197.3 86.9 L 197.4 88.0 L 197.6 89.2 L 197.7 90.4 L 197.8 91.6 L 197.9 92.7 L 198.1 93.8 L 198.2 95.0 L 198.3 96.1 L 198.5 97.2 L 198.6 98.3 L 198.8 99.4 L 198.9 100.5 L 199.1 101.5 L 199.2 102.6 L 199.4 103.6 L 199.5 104.6 L 199.7 105.6 L 199.9 106.6 L 200.0 107.6 L 200.2 108.5 L 200.4 109.5 L 200.6 110.4 L 200.7 111.3 L 200.9 112.2 L 201.1 113.1 L 201.3 114.0 L 201.5 114.8 L 201.7 115.7 L 201.9 116.5 L 202.1 117.3 L 202.3 118.1 L 202.5 118.8 L 202.7 119.6 L 203.0 120.3 L 203.2 121.0 L 203.4 121.7 L 203.6 122.4 L 203.9 123.1 L 204.1 123.8 L 204.3 124.4 L 204.6 125.0 L 204.8 125.6 L 205.1 126.2 L 205.3 126.8 L 205.6 127.4 L 205.8 127.9 L 206.1 128.4 L 206.4 128.9 L 206.6 129.4 L 206.9 129.9 L 207.2 130.4 L 207.5 130.8 L 207.8 131.3 L 208.1 131.7 L 208.4 132.1 L 208.7 132.5 L 209.0 132.9 L 209.3 133.2 L 209.6 133.6 L 209.9 133.9 L 210.2 134.2 L 210.5 134.5 L 210.9 134.8 L 211.2 135.1 L 211.5 135.3 L 211.9 135.6 L 212.2 135.8 L 212.6 136.0 L 212.9 136.2 L 213.3 136.4 L 213.6 136.6 L 214.0 136.8 L 214.4 136.9 L 214.8 137.1 L 215.1 137.2 L 215.5 137.3 L 215.9 137.4 L 216.3 137.5 L 216.7 137.6 L 217.1 137.6 L 217.5 137.7 L 217.9 137.7 L 218.4 137.8 L 218.8 137.8 L 219.2 137.8 L 219.6 137.8 L 220.1 137.7 L 220.5 137.7 L 221.0 137.7 L 221.4 137.6 L 221.9 137.5 L 222.3 137.5 L 222.8 137.4 L 223.3 137.3 L 223.8 137.2 L 224.2 137.0 L 224.7 136.9 L 225.2 136.8 L 225.7 136.6 L 226.2 136.5 L 226.7 136.3 L 227.2 136.1 L 227.8 135.9 L 228.3 135.7 L 228.8 135.5 L 229.4 135.2 L 229.9 135.0 L 230.4 134.8 L 231.0 134.5 L 231.5 134.2 L 232.1 133.9 L 232.7 133.7 L 233.3 133.4 L 233.8 133.0 L 234.4 132.7 L 235.0 132.4 L 235.6 132.1 L 236.2 131.7 L 236.8 131.4 L 237.4 131.0 L 238.0 130.6 L 238.7 130.2 L 239.3 129.8 L 239.9 129.4 L 240.6 129.0 L 241.2 128.6 L 241.9 128.2 L 242.5 127.7 L 243.2 127.3 L 243.9 126.8 L 244.6 126.3 L 245.2 125.8 L 245.9 125.4 L 246.6 124.9 L 247.3 124.4 L 248.0 123.8 L 248.8 123.3 L 249.5 122.8 L 250.2 122.2 L 250.9 121.7 L 251.7 121.1 L 252.4 120.5 L 253.2 120.0 L 253.9 119.4 L 254.7 118.8 L 255.5 118.2 L 256.3 117.6 L 257.0 116.9 L 257.8 116.3 L 258.6 115.7 L 259.4 115.0 L 260.2 114.4 L 261.1 113.7 L 261.9 113.0 L 262.7 112.3 L 263.6 111.6 L 264.4 110.9 L 265.3 110.2 L 266.1 109.5 L 267.0 108.8 L 267.9 108.0 L 268.7 107.3 L 269.6 106.5 L 270.5 105.8 L 271.4 105.0 L 272.3 104.2 L 273.2 103.4 L 274.2 102.6 L 275.1 101.8 L 276.0 101.0 L 277.0 100.2 L 277.9 99.3 L 278.9 98.5 L 279.8 97.6 L 280.8 96.8 L 281.8 95.9 L 282.8 95.0 L 283.8 94.1 L 284.8 93.2 L 285.8 92.3 L 286.8 91.4 L 287.8 90.5 L 288.8 89.6 L 289.9 88.6 L 290.9 87.7 L 292.0 86.7 L 293.0 85.7 L 294.1 84.8 L 295.2 83.8 L 296.3 82.8 L 297.4 81.8 L 298.5 80.8 L 299.6 79.8 L 300.7 78.7 L 301.8 77.7 L 302.9 76.6 L 304.1 75.6 L 305.2 74.5 L 306.4 73.4 L 307.5 72.4 L 308.7 71.3 L 309.9 70.2 L 311.1 69.1 L 312.3 67.9 L 313.5 66.8 L 314.7 65.7 L 315.9 64.5 L 317.1 63.4 L 318.4 62.2 L 319.6 61.0 L 320.8 59.9 L 322.1 58.7 L 323.4 57.5 L 324.6 56.3 L 325.9 55.0 L 327.2 53.8 L 328.5 52.6 L 329.8 51.3 L 331.2 50.1 L 332.5 48.8 L 333.8 47.5 L 335.2 46.3 L 336.5 45.0 L 337.9 43.7 L 339.2 42.4 L 340.6 41.0 L 342.0 39.7"/>
       <text class="lbl c1t" data-lang="en" x="201.2" y="299.0">y = (x² + 1)/(x − 1)</text>
       <text class="lbl c1t" data-lang="zh" x="201.2" y="299.0">y = (x² + 1)/(x − 1)</text>
       <text class="lbl c3t" data-lang="en" x="38.4" y="266.0">y = x + 1</text>
@@ -1419,7 +1557,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example B3.5b: a non-unit leading coefficient</span><span data-lang="zh">B3.5b 例题：首项系数不为 1</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">For $f(x) = \dfrac{2x^{2} - 3x + 4}{x + 1}$, find the oblique and vertical asymptotes, state on which side of the oblique asymptote the graph lies for large positive $x$, and find the axis intercepts.</span><span data-lang="zh">对 $f(x) = \dfrac{2x^{2} - 3x + 4}{x + 1}$，求斜渐近线与竖直渐近线，说明 $x$ 为很大的正数时图像在斜渐近线的哪一侧，并求截距。</span></p>
+    <p><span data-lang="en">For $f(x) = \dfrac{2x^{2} - 3x + 4}{x + 1}$, find the oblique and vertical asymptotes, state on which side of the oblique asymptote the graph lies for large positive $x$, find the axis intercepts, and sketch the graph.</span><span data-lang="zh">对 $f(x) = \dfrac{2x^{2} - 3x + 4}{x + 1}$，求斜渐近线与竖直渐近线，说明 $x$ 为很大的正数时图像在斜渐近线的哪一侧，求截距，并画出图像草图。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Divide.</strong> $2x^{2} \div x = 2x$; $2x(x + 1) = 2x^{2} + 2x$; subtract: $(2x^{2} - 3x + 4) - (2x^{2} + 2x) = -5x + 4$. Next $-5x \div x = -5$; $-5(x + 1) = -5x - 5$; subtract: $(-5x + 4) - (-5x - 5) = 9$.</p>
@@ -1433,11 +1571,16 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="zh"><strong>逼近方向。</strong>$f(x) - (2x - 5) = \dfrac{9}{x + 1}$，当 $x &gt; -1$ 时为正，所以 $x$ 为很大的正数时图像在 $y = 2x - 5$ 上方（$x &lt; -1$ 时在下方）。差永不为 $0$，所以图像永不与斜渐近线相交。</p>
     <p data-lang="en"><strong>Intercepts.</strong> $f(0) = \dfrac{4}{1} = 4$, so $(0, 4)$. The numerator $2x^{2} - 3x + 4$ has discriminant $9 - 32 = -23 &lt; 0$, so there is no $x$-intercept.</p>
     <p data-lang="zh"><strong>截距。</strong>$f(0) = \dfrac{4}{1} = 4$，即 $(0, 4)$。分子 $2x^{2} - 3x + 4$ 的判别式为 $9 - 32 = -23 &lt; 0$，故没有 $x$ 截距。</p>
+    <p data-lang="en"><strong>Sketch.</strong> Draw the dashed lines $x = -1$ and $y = 2x - 5$. For $x &gt; -1$ the numerator and the denominator are both positive, so this branch lies above the $x$-axis: it comes down from $+\infty$ next to $x = -1$, passes through $(0, 4)$, then turns and rises just above $y = 2x - 5$.</p>
+    <p data-lang="zh"><strong>草图。</strong>画出虚线 $x = -1$ 与 $y = 2x - 5$。当 $x &gt; -1$ 时分子分母都为正，这一支位于 $x$ 轴上方：在 $x = -1$ 旁从 $+\infty$ 下降，经过 $(0, 4)$，然后转而上升，紧贴在 $y = 2x - 5$ 上方。</p>
+    <p data-lang="en">For $x &lt; -1$ the denominator is negative, so this branch lies below the $x$-axis: it rises from just below $y = 2x - 5$ on the far left, turns, and falls to $-\infty$ as $x \to -1^{-}$.</p>
+    <p data-lang="zh">当 $x &lt; -1$ 时分母为负，这一支位于 $x$ 轴下方：在最左侧从紧贴 $y = 2x - 5$ 下方处上升，然后转而下降，当 $x \to -1^{-}$ 时趋于 $-\infty$。</p>
     <p data-lang="en"><strong>Why this works.</strong> The division separates the part that keeps growing, $2x - 5$, from the part that dies away, $\dfrac{9}{x + 1}$; the sign of the part that dies away tells you which side of the line the graph is on.</p>
     <p data-lang="zh"><strong>原理。</strong>除法把持续增长的部分 $2x - 5$ 与逐渐消失的部分 $\dfrac{9}{x + 1}$ 分开；后者的符号告诉你图像在直线的哪一侧。</p>
   </div>
   </details>
 
+  <h3><span data-lang="en">Practice: oblique asymptotes</span><span data-lang="zh">练习：斜渐近线</span></h3>
   <div class="concept-box red">
     <strong style="color: var(--red);"><span data-lang="en">Pitfall: do not confuse slant with horizontal</span><span data-lang="zh">陷阱：不要把"斜"当成"水平"</span></strong>
     <span data-lang="en">A slant asymptote is a non-horizontal line, so its equation has the form $y = m x + c$ with $m \ne 0$. If you wrote $y = c$ for a quadratic-over-linear function, you applied the wrong rule. The horizontal asymptote rule from B3.2 only applies when $\deg N = \deg D$.</span><span data-lang="zh">斜渐近线是非水平直线，其方程形如 $y = m x + c$（$m \ne 0$）。若对"二次比一次"函数写成 $y = c$，说明用错了规则。B3.2 的水平渐近线规则仅在 $\deg N = \deg D$ 时成立。</span>
@@ -1475,6 +1618,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">For $f(x) = \dfrac{x^{2} + 1}{x - 1}$ (Figure 3), find the values of $x$ for which the graph lies above its oblique asymptote.</span><span data-lang="zh">对 $f(x) = \dfrac{x^{2} + 1}{x - 1}$（图 3），求图像位于斜渐近线上方时 $x$ 的取值。</span></summary>
       <div class="sg-a"><p data-lang="en">$f(x) - (x + 1) = \dfrac{2}{x - 1}$, which is positive exactly when $x - 1 &gt; 0$. So the graph is above $y = x + 1$ for $x &gt; 1$ and below it for $x &lt; 1$.</p><p data-lang="zh">$f(x) - (x + 1) = \dfrac{2}{x - 1}$，当且仅当 $x - 1 &gt; 0$ 时为正。所以 $x &gt; 1$ 时图像在 $y = x + 1$ 上方，$x &lt; 1$ 时在下方。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why $f(x) = \dfrac{x^{2} + 1}{x - 1}$ has no horizontal asymptote.</span><span data-lang="zh">解释为何 $f(x) = \dfrac{x^{2} + 1}{x - 1}$ 没有水平渐近线。</span></summary>
+      <div class="sg-a"><p data-lang="en">$f(x) = x + 1 + \dfrac{2}{x - 1}$, so the graph stays close to the line $y = x + 1$ for large $|x|$. Hence $f(x) \to \infty$ as $x \to \infty$ and $f(x) \to -\infty$ as $x \to -\infty$. Values that grow without bound cannot settle toward a constant, so there is no horizontal asymptote; the oblique asymptote $y = x + 1$ takes its place.</p><p data-lang="zh">$f(x) = x + 1 + \dfrac{2}{x - 1}$，所以 $|x|$ 很大时图像贴近直线 $y = x + 1$。因此 $x \to \infty$ 时 $f(x) \to \infty$，$x \to -\infty$ 时 $f(x) \to -\infty$。无界增长的值不可能趋于一个常数，所以没有水平渐近线；取而代之的是斜渐近线 $y = x + 1$。</p></div>
     </details>
   </div>
 </section>
@@ -1546,19 +1693,23 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="zh"><strong>已为单个分式。</strong>表达式已为"单个分式 $&gt; 0$"。</p>
     <p data-lang="en"><strong>Boundaries.</strong> Numerator zero: $x - 1 = 0 \Rightarrow x = 1$. Denominator zero (vertical asymptote): $x + 2 = 0 \Rightarrow x = -2$.</p>
     <p data-lang="zh"><strong>边界。</strong>分子零点：$x - 1 = 0 \Rightarrow x = 1$。分母零点（竖直渐近线）：$x + 2 = 0 \Rightarrow x = -2$。</p>
-    <p data-lang="en"><strong>Sign chart.</strong> The two boundaries split $\mathbb{R}$ into three intervals.</p>
-    <p data-lang="zh"><strong>符号表。</strong>两条边界把 $\mathbb{R}$ 分成三段。</p>
-    <table>
-      <tr><th>$x$</th><th>$x &lt; -2$</th><th>$-2 &lt; x &lt; 1$</th><th>$x &gt; 1$</th></tr>
-      <tr><td>$x - 1$ (numerator)</td><td>$-$</td><td>$-$</td><td>$+$</td></tr>
-      <tr><td>$x + 2$ (denominator)</td><td>$-$</td><td>$+$</td><td>$+$</td></tr>
-      <tr><td>quotient sign</td><td>$+$</td><td>$-$</td><td>$+$</td></tr>
-    </table>
+    <p data-lang="en"><strong>Sign chart.</strong> The two boundaries split $\mathbb{R}$ into three intervals; the numerator is $x - 1$ and the denominator is $x + 2$.</p>
+    <p data-lang="zh"><strong>符号表。</strong>两条边界把 $\mathbb{R}$ 分成三段；分子为 $x - 1$，分母为 $x + 2$。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th><span data-lang="en">Interval</span><span data-lang="zh">区间</span></th><th><span data-lang="en">Numerator</span><span data-lang="zh">分子</span></th><th><span data-lang="en">Denominator</span><span data-lang="zh">分母</span></th><th><span data-lang="en">Quotient</span><span data-lang="zh">商</span></th></tr></thead>
+      <tbody>
+        <tr><td>$x &lt; -2$</td><td>$-$</td><td>$-$</td><td>$+$</td></tr>
+        <tr><td>$-2 &lt; x &lt; 1$</td><td>$-$</td><td>$+$</td><td>$-$</td></tr>
+        <tr><td>$x &gt; 1$</td><td>$+$</td><td>$+$</td><td>$+$</td></tr>
+      </tbody>
+    </table></div>
     <p data-lang="en"><strong>Read off the solution.</strong> The quotient is positive on $x &lt; -2$ and on $x &gt; 1$. Strict inequality means we exclude the boundaries:</p>
     <p data-lang="zh"><strong>读取解集。</strong>商在 $x &lt; -2$ 与 $x &gt; 1$ 上为正。严格不等式意味着不取边界：</p>
-    $$ \boxed{\; x &lt; -2 \quad \text{or} \quad x &gt; 1 \;} \qquad \text{equivalently} \quad (-\infty, -2) \cup (1, \infty). $$
-    <p data-lang="en"><strong>Why not multiply through by $x + 2$?</strong> The sign of $x + 2$ depends on whether $x &gt; -2$ or $x &lt; -2$. Multiplying through without splitting cases would force you to keep the inequality on one half-line and reverse it on the other, doubling the work and the error rate. The sign chart handles both halves in one pass.</p>
-    <p data-lang="zh"><strong>为何不能两边同乘 $x + 2$？</strong>$x + 2$ 的符号取决于 $x &gt; -2$ 还是 $x &lt; -2$。若不分情况就乘，必须在一段保持不等号、另一段翻转，工作量与出错率翻倍。符号表一次性处理两段。</p>
+    $$ \boxed{\; (-\infty, -2) \cup (1, \infty) \;} $$
+    <p data-lang="en">That is, $x &lt; -2$ or $x &gt; 1$.</p>
+    <p data-lang="zh">即 $x &lt; -2$ 或 $x &gt; 1$。</p>
+    <p data-lang="en"><strong>Why not multiply through by $x + 2$?</strong> The sign of $x + 2$ depends on whether $x &gt; -2$ or $x &lt; -2$. Multiplying through without splitting cases would force you to keep the inequality on one half-line and reverse it on the other, doubling the work. The sign chart handles both halves in one pass.</p>
+    <p data-lang="zh"><strong>为何不能两边同乘 $x + 2$？</strong>$x + 2$ 的符号取决于 $x &gt; -2$ 还是 $x &lt; -2$。若不分情况就乘，必须在一段保持不等号、另一段翻转，工作量翻倍。符号表一次性处理两段。</p>
   </div>
   </details>
 
@@ -1586,8 +1737,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <details>
     <summary><span data-lang="en">Going deeper: sign analysis with repeated factors</span><span data-lang="zh">深入：含重因式时的符号分析</span></summary>
     <div class="detail-body">
-      <p data-lang="en">If a factor appears with even multiplicity (for example $(x - 3)^{2}$ in the numerator), then the sign of that factor does <em>not</em> change at $x = 3$. The factor squared is always non-negative. Mark the boundary on the number line but record "no sign change" at that boundary. The function value at the boundary is still zero (in this example $f(3) = 0$), so for an inequality $\ge 0$ the boundary is included; for an inequality $&gt; 0$ it is excluded.</p>
-      <p data-lang="zh">若某因式以偶重数出现（例如分子中的 $(x - 3)^{2}$），则该因式的符号在 $x = 3$ 处<em>不</em>变。平方项恒非负。仍把该边界标在数轴上，但记录"不变号"。函数在边界处的值仍为零（此例中 $f(3) = 0$），故对 $\ge 0$ 取此边界，对 $&gt; 0$ 不取。</p>
+      <p data-lang="en">If a factor appears with even multiplicity (for example $(x - 3)^{2}$ in the numerator), then the sign of that factor does <em>not</em> change at $x = 3$. The factor squared is always non-negative.</p>
+      <p data-lang="zh">若某因式以偶重数出现（例如分子中的 $(x - 3)^{2}$），则该因式的符号在 $x = 3$ 处<em>不</em>变。平方项恒非负。</p>
+      <p data-lang="en">Mark the boundary on the number line but record "no sign change" at that boundary. The function value at the boundary is still zero (in this example $f(3) = 0$), so for an inequality $\ge 0$ the boundary is included; for an inequality $&gt; 0$ it is excluded.</p>
+      <p data-lang="zh">仍把该边界标在数轴上，但记录"不变号"。函数在边界处的值仍为零（此例中 $f(3) = 0$），故对 $\ge 0$ 取此边界，对 $&gt; 0$ 不取。</p>
       <p data-lang="en">Conversely, an odd-multiplicity factor (such as $(x - 3)^{3}$) does flip sign at $x = 3$, exactly like the simple factor $(x - 3)$. The cube has the same sign as $(x - 3)$ itself. The rule of thumb: only the parity of the multiplicity matters for sign analysis.</p>
       <p data-lang="zh">反之，奇重因式（如 $(x - 3)^{3}$）在 $x = 3$ 处确实变号，规律与一次因式 $(x - 3)$ 一致。立方与 $(x - 3)$ 同号。经验法则：符号分析只看重数的奇偶。</p>
     </div>
@@ -1608,8 +1761,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en"><strong>Show the rearranged single fraction and the sign chart</strong>; an answer of intervals with no sign analysis gives the reader nothing to check. Use a round bracket at every denominator zero and decide each numerator zero from the inequality sign ($\ge$ or $&gt;$). Then test one value from your final answer in the original inequality, not the rearranged one: it catches a slip made while combining the fractions. On a technology paper, graphing both sides is a quick check of the intervals.</p>
-    <p data-lang="zh"><strong>写出变形后的单个分式与符号表</strong>；只给区间而没有符号分析，读者无从核对。每个分母零点用圆括号；分子零点是否包含由不等号（$\ge$ 或 $&gt;$）决定。然后从最终答案中取一个值代入<em>原</em>不等式检验，而不是变形后的式子：这样能发现通分时的错误。在允许使用技术工具的试卷上，画出两边的图像可以快速核对区间。</p>
+    <p data-lang="en"><strong>Show the rearranged single fraction and the sign chart</strong>; an answer of intervals with no sign analysis gives the reader nothing to check. Use a round bracket at every denominator zero and decide each numerator zero from the inequality sign ($\ge$ or $&gt;$).</p>
+    <p data-lang="zh"><strong>写出变形后的单个分式与符号表</strong>；只给区间而没有符号分析，读者无从核对。每个分母零点用圆括号；分子零点是否包含由不等号（$\ge$ 或 $&gt;$）决定。</p>
+    <p data-lang="en">Then test one value from your final answer in the original inequality, not the rearranged one: it catches a slip made while combining the fractions. On a technology paper, graphing both sides is a quick check of the intervals.</p>
+    <p data-lang="zh">然后从最终答案中取一个值代入<em>原</em>不等式检验，而不是变形后的式子：这样能发现通分时的错误。在允许使用技术工具的试卷上，画出两边的图像可以快速核对区间。</p>
   </div>
 
   <div class="sg-check">
@@ -1625,6 +1780,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">Solve $\dfrac{(x - 1)^{2}}{x + 2} \ge 0$ and then $\dfrac{(x - 1)^{2}}{x + 2} &gt; 0$.</span><span data-lang="zh">分别解 $\dfrac{(x - 1)^{2}}{x + 2} \ge 0$ 与 $\dfrac{(x - 1)^{2}}{x + 2} &gt; 0$。</span></summary>
       <div class="sg-a"><p data-lang="en">$(x - 1)^{2} \ge 0$ always, so the sign is the sign of $x + 2$, except that the fraction is $0$ at $x = 1$. For $\ge 0$: $x &gt; -2$ (the point $x = 1$ is already included). For $&gt; 0$: $x &gt; -2$ and $x \ne 1$.</p><p data-lang="zh">$(x - 1)^{2} \ge 0$ 恒成立，所以分式符号与 $x + 2$ 相同，只是在 $x = 1$ 处分式为 $0$。对 $\ge 0$：$x &gt; -2$（$x = 1$ 已包含在内）。对 $&gt; 0$：$x &gt; -2$ 且 $x \ne 1$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why multiplying $\dfrac{x + 3}{x - 1} \ge 2$ through by $x - 1$ gives a wrong answer, using $x = 0$.</span><span data-lang="zh">用 $x = 0$ 解释：为何把 $\dfrac{x + 3}{x - 1} \ge 2$ 两边同乘 $x - 1$ 会得到错误的答案。</span></summary>
+      <div class="sg-a"><p data-lang="en">Multiplying through gives $x + 3 \ge 2x - 2$, so $x \le 5$, which includes $x = 0$. But at $x = 0$ the original left side is $\dfrac{0 + 3}{0 - 1} = -3$, and $-3 \ge 2$ is false.</p><p data-lang="zh">两边同乘得 $x + 3 \ge 2x - 2$，即 $x \le 5$，其中包含 $x = 0$。但在 $x = 0$ 处原式左边为 $\dfrac{0 + 3}{0 - 1} = -3$，而 $-3 \ge 2$ 不成立。</p><p data-lang="en">The error: at $x = 0$ the multiplier $x - 1 = -1$ is negative, and multiplying by a negative number reverses an inequality. The sign of $x - 1$ changes at $x = 1$, so no single direction is right everywhere. The correct solution is $1 &lt; x \le 5$.</p><p data-lang="zh">错误在于：在 $x = 0$ 处乘数 $x - 1 = -1$ 为负，而乘以负数会使不等号反向。$x - 1$ 的符号在 $x = 1$ 处改变，所以没有一个方向处处正确。正确的解集是 $1 &lt; x \le 5$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why $x = -4$ is not in the solution set of $\dfrac{2x - 1}{x + 4} \ge 0$, even though the inequality is not strict, and solve it.</span><span data-lang="zh">解释为何 $x = -4$ 不在 $\dfrac{2x - 1}{x + 4} \ge 0$ 的解集中（尽管不等式不是严格的），并解此不等式。</span></summary>
+      <div class="sg-a"><p data-lang="en">At $x = -4$ the denominator is $0$, so the expression is undefined: it is not a number, so it cannot be $\ge 0$. Only numerator zeros, where the fraction equals $0$, join the set for $\ge$. Signs: $+$ for $x &lt; -4$, $-$ for $-4 &lt; x &lt; \frac{1}{2}$, $+$ for $x &gt; \frac{1}{2}$. Solution: $x &lt; -4$ or $x \ge \frac{1}{2}$.</p><p data-lang="zh">在 $x = -4$ 处分母为 $0$，表达式无定义：它不是一个数，不可能 $\ge 0$。对 $\ge$ 而言，只有分子零点（分式等于 $0$ 处）才进入解集。符号：$x &lt; -4$ 时为 $+$，$-4 &lt; x &lt; \frac{1}{2}$ 时为 $-$，$x &gt; \frac{1}{2}$ 时为 $+$。解集：$x &lt; -4$ 或 $x \ge \frac{1}{2}$。</p></div>
     </details>
   </div>
 </section>
@@ -1660,6 +1823,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     </ul>
   </div>
 
+  <h3><span data-lang="en">Sketching without technology</span><span data-lang="zh">不用技术工具作草图</span></h3>
   <div class="concept-box green">
     <strong style="color: var(--green);"><span data-lang="en">Sketching a rational function without technology</span><span data-lang="zh">不用技术工具徒手作草图</span></strong>
     <ul style="margin-top: 8px; padding-left: 22px;">
@@ -1673,13 +1837,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li data-lang="zh" data-course="hl"><strong>先标轴上交点。</strong>$x$ 截距由约分后的分子零点给出；$y$ 截距即 $f(0)$。</li>
       <li data-lang="en" data-course="hl"><strong>Dash in the asymptotes.</strong> Draw each vertical asymptote as a dashed vertical line; the horizontal or slant asymptote as a dashed line of the appropriate slope.</li>
       <li data-lang="zh" data-course="hl"><strong>虚线画渐近线。</strong>每条竖直渐近线画为虚直线；水平或斜渐近线画为对应斜率的虚线。</li>
-      <li data-lang="en" data-course="hl"><strong>Mark holes with open circles.</strong> Every cancelled factor becomes an open dot on the simplified curve at $(a, y_{\text{hole}})$.</li>
-      <li data-lang="zh" data-course="hl"><strong>用空心圆标"洞"。</strong>每个约掉的因式在化简曲线上 $(a, y_{\text{hole}})$ 处画空心圆。</li>
+      <li data-lang="en" data-course="hl"><strong>Mark holes with open circles.</strong> Every cancelled factor becomes an open dot on the simplified curve at $(a, y_0)$.</li>
+      <li data-lang="zh" data-course="hl"><strong>用空心圆标"洞"。</strong>每个约掉的因式在化简曲线上 $(a, y_0)$ 处画空心圆。</li>
       <li data-lang="en" data-course="hl"><strong>Use the sign chart to decide which side of each asymptote the graph lives on.</strong> The signs determine whether each branch leaves the asymptote upward or downward.</li>
       <li data-lang="zh" data-course="hl"><strong>用符号表判定每条渐近线两侧曲线的位置。</strong>符号决定每支曲线"向上"或"向下"远离渐近线。</li>
     </ul>
   </div>
 
+  <h3 data-course="hl"><span data-lang="en">HL-specific moves</span><span data-lang="zh">HL 专项动作</span></h3>
   <div class="concept-box purple" data-course="hl">
     <strong style="color: var(--purple);"><span data-lang="en">HL-specific moves</span><span data-lang="zh">HL 专项动作</span></strong>
     <ul style="margin-top: 8px; padding-left: 22px;">
@@ -1687,8 +1852,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <li data-lang="zh"><strong>斜渐近线题：长除排版要工整。</strong>每步显示"被除式÷首项=商的一段"，回乘、相减、落下一项。每步余式次数必须降低；若没有降低，立即返工。</li>
       <li data-lang="en"><strong>For rational inequalities, never multiply by an expression of unknown sign.</strong> Always rearrange to "single fraction $\gtrless 0$" and use a sign chart. Multiplying through can silently reverse the inequality on part of the number line.</li>
       <li data-lang="zh"><strong>有理不等式：永不两边同乘符号未知的表达式。</strong>务必化为"单个分式 $\gtrless 0$"并用符号表。两边同乘可能在数轴的某一部分悄悄反转不等号。</li>
-      <li data-lang="en"><strong>State holes as ordered pairs.</strong> A hole is a point in the plane: write "$(a, y_{\text{hole}})$", not just "$x = a$", which names only a vertical line.</li>
-      <li data-lang="zh"><strong>"洞"要写成有序对。</strong>"洞"是平面上的一点：写"$(a, y_{\text{hole}})$"，不要只写"$x = a$"，那只是一条竖直线。</li>
+      <li data-lang="en"><strong>State holes as ordered pairs.</strong> A hole is a point in the plane: write "$(a, y_0)$", not just "$x = a$", which names only a vertical line.</li>
+      <li data-lang="zh"><strong>"洞"要写成有序对。</strong>"洞"是平面上的一点：写"$(a, y_0)$"，不要只写"$x = a$"，那只是一条竖直线。</li>
     </ul>
   </div>
 </section>
@@ -1700,7 +1865,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="section-label"><span data-lang="en">Active Recall</span><span data-lang="zh">主动回忆</span></div>
   <h2><span data-lang="en">Flashcards</span><span data-lang="zh">闪卡</span></h2>
   <div class="flashcard-toolbar">
-    <div id="fcCount"><span data-lang="en">0 / 12 flipped</span><span data-lang="zh">已翻 0 / 12</span></div>
+    <div id="fcCount"><span data-lang="en">0 / 8 flipped</span><span data-lang="zh">已翻 0 / 8</span></div>
     <div>
       <button onclick="shuffleFlashcards()"><span data-lang="en">Shuffle</span><span data-lang="zh">打乱</span></button>
       <button onclick="resetFlashcards()"><span data-lang="en">Reset</span><span data-lang="zh">重置</span></button>
@@ -1708,17 +1873,28 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   <div class="flashcard-grid" id="flashcardGrid">
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Default domain of $\frac{ax+b}{cx+d}$?</span><span data-lang="zh">$\frac{ax+b}{cx+d}$ 的默认定义域？</span></div><div class="flashcard-back">$$\{ x \in \mathbb{R} : x \ne -d/c \}$$</div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Range of $\frac{ax+b}{cx+d}$?</span><span data-lang="zh">$\frac{ax+b}{cx+d}$ 的值域？</span></div><div class="flashcard-back">$$\{ y \in \mathbb{R} : y \ne a/c \}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Horizontal asymptote of $\frac{ax+b}{cx+d}$?</span><span data-lang="zh">$\frac{ax+b}{cx+d}$ 的水平渐近线？</span></div><div class="flashcard-back">$$y = \frac{a}{c}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Vertical asymptote at $x = a$ requires?</span><span data-lang="zh">$x = a$ 是竖直渐近线的条件？</span></div><div class="flashcard-back"><span data-lang="en">$D(a) = 0$ and $N(a) \ne 0$.</span><span data-lang="zh">$D(a) = 0$ 且 $N(a) \ne 0$。</span></div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Horizontal asymptote of $\frac{k}{x - h}$?</span><span data-lang="zh">$\frac{k}{x - h}$ 的水平渐近线？</span></div><div class="flashcard-back">$$y = 0$$</div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Why require $ad - bc \ne 0$?</span><span data-lang="zh">为何要求 $ad - bc \ne 0$？</span></div><div class="flashcard-back"><span data-lang="en">Otherwise $f(x) = \frac{a}{c}$ wherever it is defined: a horizontal line, not a curve with asymptotes.</span><span data-lang="zh">否则在有定义处 $f(x) = \frac{a}{c}$：图像是水平线，而不是带渐近线的曲线。</span></div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Axis intercepts of $\frac{ax+b}{cx+d}$?</span><span data-lang="zh">$\frac{ax+b}{cx+d}$ 的坐标轴截距？</span></div><div class="flashcard-back"><span data-lang="en">$\left(0, \frac{b}{d}\right)$ if $d \ne 0$; $\left(-\frac{b}{a}, 0\right)$ if $a \ne 0$.</span><span data-lang="zh">$\left(0, \frac{b}{d}\right)$（若 $d \ne 0$）；$\left(-\frac{b}{a}, 0\right)$（若 $a \ne 0$）。</span></div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Linear-over-linear is a translated what?</span><span data-lang="zh">"一次比一次"是何函数的平移？</span></div><div class="flashcard-back">$$\frac{ax+b}{cx+d} = \frac{a}{c} + \frac{k}{x - h}$$<span data-lang="en">Translated reciprocal $1/x$.</span><span data-lang="zh">倒数函数 $1/x$ 的平移。</span></div></div></div>
+  </div>
+  <div data-course="hl">
+  <h3><span data-lang="en">HL cards</span><span data-lang="zh">HL 闪卡</span></h3>
+  <p data-lang="en">Additional higher level cards, not included in the count above.</p>
+  <p data-lang="zh">HL 附加闪卡，不计入上方的计数。</p>
+  <div class="flashcard-grid">
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) Hole at $x = a$ requires?</span><span data-lang="zh">（HL）$x = a$ 是"洞"的条件？</span></div><div class="flashcard-back"><span data-lang="en">Numerator and denominator share factor $(x - a)$.</span><span data-lang="zh">分子分母同含因式 $(x - a)$。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) $y$-coordinate of a hole?</span><span data-lang="zh">（HL）"洞"的 $y$ 坐标？</span></div><div class="flashcard-back"><span data-lang="en">Substitute $x = a$ into the simplified expression (after cancellation).</span><span data-lang="zh">把 $x = a$ 代入约分后的化简式。</span></div></div></div>
-    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Horizontal asymptote when $\deg N &lt; \deg D$?</span><span data-lang="zh">$\deg N &lt; \deg D$ 时的水平渐近线？</span></div><div class="flashcard-back">$$y = 0$$</div></div></div>
-    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Horizontal asymptote when $\deg N = \deg D$?</span><span data-lang="zh">$\deg N = \deg D$ 时的水平渐近线？</span></div><div class="flashcard-back"><span data-lang="en">$y$ = (leading coeff of $N$) / (leading coeff of $D$).</span><span data-lang="zh">$y$ = $N$ 首项系数 / $D$ 首项系数。</span></div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) Horizontal asymptote when $\deg N &lt; \deg D$?</span><span data-lang="zh">（HL）$\deg N &lt; \deg D$ 时的水平渐近线？</span></div><div class="flashcard-back">$$y = 0$$</div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) Horizontal asymptote when $\deg N = \deg D$?</span><span data-lang="zh">（HL）$\deg N = \deg D$ 时的水平渐近线？</span></div><div class="flashcard-back"><span data-lang="en">$y$ = (leading coeff of $N$) / (leading coeff of $D$).</span><span data-lang="zh">$y$ = $N$ 首项系数 / $D$ 首项系数。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) Slant asymptote requires?</span><span data-lang="zh">（HL）斜渐近线的条件？</span></div><div class="flashcard-back">$$\deg N = \deg D + 1$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) How to find a slant asymptote?</span><span data-lang="zh">（HL）如何求斜渐近线？</span></div><div class="flashcard-back"><span data-lang="en">Polynomial long division: quotient = slant.</span><span data-lang="zh">多项式长除：商即斜渐近线。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) Sign of a rational function changes at?</span><span data-lang="zh">（HL）有理函数符号何处变？</span></div><div class="flashcard-back"><span data-lang="en">Numerator zeros and vertical asymptotes (odd multiplicity only).</span><span data-lang="zh">分子零点与竖直渐近线（且仅奇重时）。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) Forbidden move in rational inequalities?</span><span data-lang="zh">（HL）解有理不等式的禁忌动作？</span></div><div class="flashcard-back"><span data-lang="en">Multiplying both sides by a denominator of unknown sign.</span><span data-lang="zh">两边同乘符号未知的分母。</span></div></div></div>
-    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Linear-over-linear is a translated what?</span><span data-lang="zh">"一次比一次"是何函数的平移？</span></div><div class="flashcard-back">$$\frac{ax+b}{cx+d} = \frac{a}{c} + \frac{k}{x - h}$$<span data-lang="en">Translated reciprocal $1/x$.</span><span data-lang="zh">倒数函数 $1/x$ 的平移。</span></div></div></div>
+  </div>
   </div>
 </section>
 
@@ -1728,6 +1904,15 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <section class="section" id="unit-quiz">
   <div class="section-label"><span data-lang="en">Mixed Practice</span><span data-lang="zh">综合练习</span></div>
   <h2><span data-lang="en">Unit B3 Practice Quiz</span><span data-lang="zh">单元 B3 练习测验</span></h2>
+  <div data-course="sl">
+  <p data-lang="en">Four questions on linear-over-linear functions (SL 2.8).</p>
+  <p data-lang="zh">共 4 题，内容为一次比一次函数（SL 2.8）。</p>
+  </div>
+  <div data-course="hl">
+  <p data-lang="en">Eight questions: four on SL 2.8, then four on AHL 2.13 marked (HL).</p>
+  <p data-lang="zh">共 8 题：前 4 题考 SL 2.8，后 4 题考 AHL 2.13，标有（HL）。</p>
+  </div>
+  <h3><span data-lang="en">Linear over linear</span><span data-lang="zh">一次比一次</span></h3>
 
   <div class="quiz" data-answer="2">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">The vertical asymptote of $f(x) = \dfrac{5}{2 x + 6}$ is at:</span><span data-lang="zh">$f(x) = \dfrac{5}{2 x + 6}$ 的竖直渐近线为：</span></div><div class="quiz-number">Q1</div></div>
@@ -1743,7 +1928,48 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="quiz" data-answer="1">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) The function $h(x) = \dfrac{x^{2} - x - 6}{x - 3}$ has:</span><span data-lang="zh">（HL）函数 $h(x) = \dfrac{x^{2} - x - 6}{x - 3}$：</span></div><div class="quiz-number">Q2</div></div>
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">The range of $f(x) = \dfrac{6 x - 1}{2 x + 5}$ is:</span><span data-lang="zh">$f(x) = \dfrac{6 x - 1}{2 x + 5}$ 的值域为：</span></div><div class="quiz-number">Q2</div></div>
+    <div class="quiz-options">
+      <div class="quiz-opt" data-idx="0">$\{ y \in \mathbb{R} : y \ne -\frac{5}{2} \}$</div>
+      <div class="quiz-opt" data-idx="1">$\{ y \in \mathbb{R} : y \ne 3 \}$</div>
+      <div class="quiz-opt" data-idx="2">$\{ y \in \mathbb{R} : y \ne \frac{1}{6} \}$</div>
+      <div class="quiz-opt" data-idx="3">$\{ y \in \mathbb{R} : y \ne -\frac{1}{5} \}$</div>
+    </div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">The horizontal asymptote is $y = \frac{6}{2} = 3$, and the curve never takes that value, so the range is $y \ne 3$. Making $x$ the subject gives $x = \frac{-5y - 1}{2y - 6}$, which fails only at $y = 3$.</span><span data-lang="zh">水平渐近线为 $y = \frac{6}{2} = 3$，曲线永远取不到这个值，故值域为 $y \ne 3$。把 $x$ 变为主元得 $x = \frac{-5y - 1}{2y - 6}$，只在 $y = 3$ 时无意义。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">$-\frac{5}{2}$ is excluded from the domain (the vertical asymptote), $\frac{1}{6}$ gives the $x$-intercept and $-\frac{1}{5}$ is $f(0)$. The excluded output is the ratio of leading coefficients, $\frac{6}{2} = 3$.</span><span data-lang="zh">$-\frac{5}{2}$ 是从定义域剔除的值（竖直渐近线），$\frac{1}{6}$ 给出 $x$ 截距，$-\frac{1}{5}$ 是 $f(0)$。被排除的输出是首项系数之比 $\frac{6}{2} = 3$。</span></div>
+    <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
+  </div>
+
+  <div class="quiz" data-answer="2">
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">The $x$-intercept of $f(x) = \dfrac{3 x - 6}{x + 4}$ is:</span><span data-lang="zh">$f(x) = \dfrac{3 x - 6}{x + 4}$ 的 $x$ 截距为：</span></div><div class="quiz-number">Q3</div></div>
+    <div class="quiz-options">
+      <div class="quiz-opt" data-idx="0">$(-4, 0)$</div>
+      <div class="quiz-opt" data-idx="1">$\left(0, -\frac{3}{2}\right)$</div>
+      <div class="quiz-opt" data-idx="2">$(2, 0)$</div>
+      <div class="quiz-opt" data-idx="3">$(3, 0)$</div>
+    </div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">The numerator is zero when $3x - 6 = 0$, so $x = 2$, and the denominator there is $6 \ne 0$. The intercept is $(2, 0)$.</span><span data-lang="zh">当 $3x - 6 = 0$ 时分子为零，故 $x = 2$，且该处分母为 $6 \ne 0$。截距为 $(2, 0)$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">$x = -4$ is the vertical asymptote, not an intercept, and $\left(0, -\frac{3}{2}\right)$ is the $y$-intercept. Set the numerator equal to $0$: $3x - 6 = 0$ gives $(2, 0)$.</span><span data-lang="zh">$x = -4$ 是竖直渐近线而不是截距，$\left(0, -\frac{3}{2}\right)$ 是 $y$ 截距。令分子为 $0$：$3x - 6 = 0$ 得 $(2, 0)$。</span></div>
+    <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
+  </div>
+
+  <div class="quiz" data-answer="3">
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Written in the form $a + \dfrac{k}{x - h}$, the function $f(x) = \dfrac{2 x + 1}{x - 1}$ is:</span><span data-lang="zh">写成 $a + \dfrac{k}{x - h}$ 的形式，函数 $f(x) = \dfrac{2 x + 1}{x - 1}$ 为：</span></div><div class="quiz-number">Q4</div></div>
+    <div class="quiz-options">
+      <div class="quiz-opt" data-idx="0">$2 + \dfrac{1}{x - 1}$</div>
+      <div class="quiz-opt" data-idx="1">$2 - \dfrac{3}{x - 1}$</div>
+      <div class="quiz-opt" data-idx="2">$1 + \dfrac{2}{x - 1}$</div>
+      <div class="quiz-opt" data-idx="3">$2 + \dfrac{3}{x - 1}$</div>
+    </div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Write the numerator as a multiple of the denominator plus a constant: $2x + 1 = 2(x - 1) + 3$, so $f(x) = 2 + \dfrac{3}{x - 1}$. The asymptotes are $x = 1$ and $y = 2$.</span><span data-lang="zh">把分子写成分母的倍数加常数：$2x + 1 = 2(x - 1) + 3$，故 $f(x) = 2 + \dfrac{3}{x - 1}$。渐近线为 $x = 1$ 与 $y = 2$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Check by recombining: $2 + \dfrac{3}{x - 1} = \dfrac{2(x - 1) + 3}{x - 1} = \dfrac{2x + 1}{x - 1}$. The constant term is the ratio of leading coefficients, $2$.</span><span data-lang="zh">通分检验：$2 + \dfrac{3}{x - 1} = \dfrac{2(x - 1) + 3}{x - 1} = \dfrac{2x + 1}{x - 1}$。常数项是首项系数之比 $2$。</span></div>
+    <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
+  </div>
+
+  <div data-course="hl">
+  <h3><span data-lang="en">HL questions</span><span data-lang="zh">HL 题目</span></h3>
+  <div class="quiz" data-answer="1">
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) The function $h(x) = \dfrac{x^{2} - x - 6}{x - 3}$ has:</span><span data-lang="zh">（HL）函数 $h(x) = \dfrac{x^{2} - x - 6}{x - 3}$：</span></div><div class="quiz-number">Q5</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0"><span data-lang="en">a vertical asymptote at $x = 3$</span><span data-lang="zh">在 $x = 3$ 有竖直渐近线</span></div>
       <div class="quiz-opt" data-idx="1"><span data-lang="en">a removable hole at $(3, 5)$</span><span data-lang="zh">在 $(3, 5)$ 有可去间断点</span></div>
@@ -1756,7 +1982,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="quiz" data-answer="0">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) The horizontal asymptote of $f(x) = \dfrac{6 x^{2} - 1}{3 x^{2} + 2 x}$ is:</span><span data-lang="zh">（HL）$f(x) = \dfrac{6 x^{2} - 1}{3 x^{2} + 2 x}$ 的水平渐近线为：</span></div><div class="quiz-number">Q3</div></div>
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) The horizontal asymptote of $f(x) = \dfrac{6 x^{2} - 1}{3 x^{2} + 2 x}$ is:</span><span data-lang="zh">（HL）$f(x) = \dfrac{6 x^{2} - 1}{3 x^{2} + 2 x}$ 的水平渐近线为：</span></div><div class="quiz-number">Q6</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$y = 2$</div>
       <div class="quiz-opt" data-idx="1">$y = 0$</div>
@@ -1769,7 +1995,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="quiz" data-answer="2">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) The slant asymptote of $f(x) = \dfrac{x^{2} - 2 x + 3}{x - 1}$ is:</span><span data-lang="zh">（HL）$f(x) = \dfrac{x^{2} - 2 x + 3}{x - 1}$ 的斜渐近线为：</span></div><div class="quiz-number">Q4</div></div>
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) The slant asymptote of $f(x) = \dfrac{x^{2} - 2 x + 3}{x - 1}$ is:</span><span data-lang="zh">（HL）$f(x) = \dfrac{x^{2} - 2 x + 3}{x - 1}$ 的斜渐近线为：</span></div><div class="quiz-number">Q7</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$y = x + 1$</div>
       <div class="quiz-opt" data-idx="1">$y = x + 3$</div>
@@ -1782,7 +2008,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="quiz" data-answer="3">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) The solution of $\dfrac{(x - 2)(x + 1)}{x - 5} \ge 0$ is:</span><span data-lang="zh">（HL）$\dfrac{(x - 2)(x + 1)}{x - 5} \ge 0$ 的解集为：</span></div><div class="quiz-number">Q5</div></div>
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) The solution of $\dfrac{(x - 2)(x + 1)}{x - 5} \ge 0$ is:</span><span data-lang="zh">（HL）$\dfrac{(x - 2)(x + 1)}{x - 5} \ge 0$ 的解集为：</span></div><div class="quiz-number">Q8</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$[-1, 2] \cup [5, \infty)$</div>
       <div class="quiz-opt" data-idx="1">$(-\infty, -1] \cup [2, \infty)$</div>
@@ -1803,6 +2029,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <div class="quiz-explain wrong-exp"><span data-lang="en">Three boundaries split the real line into four intervals. Build the sign chart, include numerator zeros (where $f = 0$), and always exclude the denominator zero (where $f$ is undefined).</span><span data-lang="zh">三条边界把实数轴分成四段。建符号表，纳入分子零点（$f = 0$ 处），永不纳入分母零点（$f$ 无定义处）。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
+  </div>
 </section>
 
 <hr class="sep">
@@ -1815,14 +2042,24 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <p data-lang="en">Tick each item when you can do it cold, without notes, on your first attempt.</p>
   <p data-lang="zh">每一条都要"裸做"做对（不看笔记、一次过）才打勾。</p>
 
-  <div id="checkProgress" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; font-weight: 600;"><span data-lang="en">0 / 13 mastered</span><span data-lang="zh">已掌握 0 / 13</span></div>
+  <div id="checkProgress" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; font-weight: 600;"><span data-lang="en">0 / 7 mastered</span><span data-lang="zh">已掌握 0 / 7</span></div>
 
   <ul class="checklist" id="checklistUl">
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Write the default domain and range of a linear-over-linear rational function</span><span data-lang="zh">写出"一次比一次"有理函数的默认定义域与值域</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Identify a vertical asymptote from a denominator zero with a non-zero numerator</span><span data-lang="zh">由分母零点（分子非零）识别竖直渐近线</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Identify a horizontal asymptote of a linear-over-linear function as the ratio of leading coefficients</span><span data-lang="zh">把"一次比一次"的水平渐近线写为首项系数之比</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Write $\frac{ax+b}{cx+d}$ as $\frac{a}{c} + \frac{k}{x - h}$ and describe the transformations from $y = \frac{1}{x}$</span><span data-lang="zh">把 $\frac{ax+b}{cx+d}$ 写成 $\frac{a}{c} + \frac{k}{x - h}$，并描述由 $y = \frac{1}{x}$ 出发的变换</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Calculate both axis intercepts and write them as coordinates</span><span data-lang="zh">计算两个坐标轴截距并写成坐标</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Deduce the direction of approach on each side of a vertical asymptote</span><span data-lang="zh">推出竖直渐近线两侧曲线的趋向</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Sketch a linear-over-linear function with dashed, labelled asymptotes and its intercepts</span><span data-lang="zh">画出一次比一次函数的草图：渐近线画成虚线并标方程，并标出截距</span></li>
+  </ul>
+  <div data-course="hl">
+  <h3><span data-lang="en">HL items</span><span data-lang="zh">HL 条目</span></h3>
+  <p data-lang="en">Additional higher level items, not included in the count above.</p>
+  <p data-lang="zh">HL 附加条目，不计入上方的计数。</p>
+  <ul class="checklist">
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Distinguish a removable hole from a vertical asymptote by checking shared factors</span><span data-lang="zh">（HL）通过公共因式区分可去间断点与竖直渐近线</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Report a hole as an ordered pair $(a, y_{\text{hole}})$ using the simplified expression</span><span data-lang="zh">（HL）用化简式把"洞"写成有序对 $(a, y_{\text{hole}})$</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Report a hole as an ordered pair $(a, y_0)$ using the simplified expression</span><span data-lang="zh">（HL）用化简式把"洞"写成有序对 $(a, y_0)$</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Apply the degree-comparison rule to decide between $y = 0$, matched ratio, slant, or no asymptote</span><span data-lang="zh">（HL）用次数比较规则在 $y = 0$、首项系数之比、斜渐近线、无渐近线之间做出判断</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Find the vertical asymptotes of a rational function with quadratic denominator</span><span data-lang="zh">（HL）求分母为二次的有理函数的竖直渐近线</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Perform polynomial long division of a quadratic by a linear to extract a slant asymptote</span><span data-lang="zh">（HL）对二次除一次做多项式长除以提取斜渐近线</span></li>
@@ -1832,6 +2069,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Include numerator zeros and exclude denominator zeros at boundary points when writing the solution set</span><span data-lang="zh">（HL）写解集时在边界处纳入分子零点、排除分母零点</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Sketch a rational function by combining asymptotes, intercepts, holes, and sign analysis</span><span data-lang="zh">（HL）综合渐近线、截距、"洞"与符号分析徒手作图</span></li>
   </ul>
+  </div>
 </section>
 
 <!-- IB PRACTICE -->
@@ -1840,11 +2078,11 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="section-label" data-lang="zh">下一步</div>
   <h2><span data-lang="en">IB Paper-Style Practice</span><span data-lang="zh">IB 试卷风格练习</span></h2>
   <div style="background:var(--accent-light);border-left:4px solid var(--accent);border-radius:var(--radius);padding:20px 24px;margin:12px 0;">
-    <p data-lang="en" style="margin-bottom:16px;">B3 Practice and Solutions are on the roadmap. They will ship under <code>Practice Questions/Unit_B3_*.html</code> with the bilingual built-in pattern.</p>
-    <p data-lang="zh" style="margin-bottom:16px;">B3 配套的 Practice 与 Solutions 已在排期，上线后位于 <code>Practice Questions/Unit_B3_*.html</code>，采用双语内嵌格式。</p>
+    <p data-lang="en" style="margin-bottom:16px;">Practise this unit with the B3 Practice set, then check your working against the B3 Solutions.</p>
+    <p data-lang="zh" style="margin-bottom:16px;">用 B3 练习题巩固本单元，再对照 B3 解答检查你的推导。</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <a href="../Practice%20Questions/Unit_A2_Exponents_and_Logarithms_Practice.html" style="display:inline-block;padding:10px 22px;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;"><span data-lang="en">A2 Practice (template) →</span><span data-lang="zh">A2 练习题（模板）→</span></a>
-      <a href="../Practice%20Questions/Unit_A5_Proof_and_Algebraic_Manipulation_Practice.html" style="display:inline-block;padding:10px 22px;background:#fff;color:var(--accent);text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;border:1px solid var(--accent);"><span data-lang="en">A5 Practice (most recent) →</span><span data-lang="zh">A5 练习题（最新）→</span></a>
+      <a href="../Practice%20Questions/Unit_B3_Functions_with_Asymptotes_Practice.html" style="display:inline-block;padding:10px 22px;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;"><span data-lang="en">B3 Practice →</span><span data-lang="zh">B3 练习题 →</span></a>
+      <a href="../Practice%20Questions/Solutions/Unit_B3_Functions_with_Asymptotes_Solutions.html" style="display:inline-block;padding:10px 22px;background:#fff;color:var(--accent);text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;border:1px solid var(--accent);"><span data-lang="en">B3 Solutions →</span><span data-lang="zh">B3 解答 →</span></a>
     </div>
   </div>
 </section>
@@ -1866,8 +2104,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <section class="section" id="how-to-use">
   <div class="section-label"><span data-lang="en">Read me first</span><span data-lang="zh">先读这里</span></div>
   <h2><span data-lang="en">How to use this guide</span><span data-lang="zh">本指南使用说明</span></h2>
-  <p><span data-lang="en">B3 is short on theory and long on diagnostic moves. Almost every question reduces to three sub-tasks: factor the numerator and denominator, locate the denominator zeros, then compare degrees (at SL, with linear numerator and denominator, the last two steps give the two asymptotes directly). The sections below isolate each move so that, when you face an unfamiliar rational expression, you know which tool to reach for.</span><span data-lang="zh">B3 理论不多，但"诊断动作"很多。几乎每道题都可拆为三步：把分子分母分别因式分解、定位分母零点、再比较次数（SL 中分子分母都是一次式，后两步直接给出两条渐近线）。下文按动作分节，遇到陌生的有理表达式时知道用哪一招。</span></p>
+  <p><span data-lang="en">B3 is short on theory and long on diagnostic moves. The work in this unit reduces to three sub-tasks: factor the numerator and denominator, locate the denominator zeros, then compare degrees.</span><span data-lang="zh">B3 理论不多，但"诊断动作"很多。本单元的题目可拆为三步：把分子分母分别因式分解、定位分母零点、再比较次数。</span></p>
+  <p><span data-lang="en">At SL, with linear numerator and denominator, the last two steps give the two asymptotes directly. The sections below isolate each move so that, when you face an unfamiliar rational expression, you know which tool to reach for.</span><span data-lang="zh">SL 中分子分母都是一次式，后两步直接给出两条渐近线。下文按动作分节，遇到陌生的有理表达式时知道用哪一招。</span></p>
 
+  <h3><span data-lang="en">Two ways to use it</span><span data-lang="zh">两种使用方式</span></h3>
   <div class="two-col">
     <div class="card">
       <div class="card-header"><div class="card-icon icon-orange">!</div><div class="card-title"><span data-lang="en">If you are cramming</span><span data-lang="zh">如果你在临阵磨枪</span></div></div>
@@ -1892,7 +2132,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="concept-box purple" data-course="sl">
     <strong><span data-lang="en">SL view</span><span data-lang="zh">SL 视图</span></strong>
-    <span data-lang="en">You are reading the SL view: sections B3.1 and B3.2 (SL 2.8, linear-over-linear functions and their asymptotes). The HL-only sections B3.3 to B3.6 (AHL 2.13) are hidden; switch to HL with the course button at the top of the page. Flashcards, quiz questions and checklist items labelled (HL) belong to those sections, and SL students can skip them.</span><span data-lang="zh">你正在阅读 SL 视图：B3.1 与 B3.2（SL 2.8，一次比一次函数及其渐近线）。HL 专属的 B3.3 至 B3.6（AHL 2.13）已隐藏；可用页面顶部的课程按钮切换到 HL。标有（HL）的闪卡、测验题与清单条目属于这些小节，SL 学生可以跳过。</span>
+    <span data-lang="en">You are reading the SL view: sections B3.1 and B3.2 (SL 2.8, linear-over-linear functions and their asymptotes). The HL-only sections B3.3 to B3.6 (AHL 2.13) are hidden; switch to HL with the course button at the top of the page. The HL flashcards, quiz questions and checklist items are hidden as well.</span><span data-lang="zh">你正在阅读 SL 视图：B3.1 与 B3.2（SL 2.8，一次比一次函数及其渐近线）。HL 专属的 B3.3 至 B3.6（AHL 2.13）已隐藏；可用页面顶部的课程按钮切换到 HL。HL 的闪卡、测验题与清单条目也一并隐藏。</span>
   </div>
 </section>
   </div>
@@ -2019,18 +2259,18 @@ function updateFlashcardCount() {
   if (el) el.innerHTML = '<span data-lang="en">' + flipped + ' / ' + total + ' flipped</span><span data-lang="zh">已翻 ' + flipped + ' / ' + total + '</span>';
 }
 function resetFlashcards() {
-  document.querySelectorAll('#flashcardGrid .flashcard').forEach(c => c.classList.remove('flipped'));
+  document.querySelectorAll('#flashcards .flashcard').forEach(c => c.classList.remove('flipped'));
   updateFlashcardCount();
 }
 function shuffleFlashcards() {
-  const grid = document.getElementById('flashcardGrid');
-  if (!grid) return;
-  const cards = [...grid.children];
-  for (let i = cards.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    grid.appendChild(cards[j]);
-    [cards[i], cards[j]] = [cards[j], cards[i]];
-  }
+  document.querySelectorAll('#flashcards .flashcard-grid').forEach(grid => {
+    const cards = [...grid.children];
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      grid.appendChild(cards[j]);
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+  });
 }
 function toggleCheck(li) {
   li.classList.toggle('checked');
@@ -2275,6 +2515,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -2346,10 +2592,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();

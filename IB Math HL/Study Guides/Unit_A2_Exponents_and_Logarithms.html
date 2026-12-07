@@ -407,20 +407,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -449,8 +457,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <meta name="dingrui:courses" content="hl,sl">
@@ -474,7 +482,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -495,7 +503,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -539,7 +547,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">23 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">22 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
         <a class="sidebar-course-link" href="Unit_A1_Sequences_and_Series.html"><span data-lang="en">Unit A1: Sequences &amp; Series</span><span data-lang="zh">单元 A1：数列与级数</span></a>
         <a class="sidebar-course-link sidebar-course-link--current" href="Unit_A2_Exponents_and_Logarithms.html" aria-current="page"><span data-lang="en">Unit A2: Exponents &amp; Logarithms</span><span data-lang="zh">单元 A2：指数与对数</span></a>
@@ -551,7 +559,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
         <a class="sidebar-course-link" href="Unit_B3_Functions_with_Asymptotes.html"><span data-lang="en">Unit B3: Functions with Asymptotes</span><span data-lang="zh">单元 B3：含渐近线的函数</span></a>
         <a class="sidebar-course-link" href="Unit_B4_Trigonometric_Functions.html"><span data-lang="en">Unit B4: Trigonometric Functions</span><span data-lang="zh">单元 B4：三角函数</span></a>
         <a class="sidebar-course-link" href="Unit_B5_Transformations_of_Graphs_and_Functions.html"><span data-lang="en">Unit B5: Transformations of Graphs and Functions</span><span data-lang="zh">单元 B5：图像与函数的变换</span></a>
-        <a class="sidebar-course-link" href="https://www.dingruischolars.com/signup?utm_source=notes&utm_medium=crosslink_lock&utm_campaign=ib_math_hl&utm_content=unit_a2_exponents_and_logarithms__gated_en"><span data-lang="en">Unit C: Geometry</span><span data-lang="zh">单元 C：几何</span></a>
         <a class="sidebar-course-link" href="Unit_C1_Surface_Areas_Volumes_Circles.html"><span data-lang="en">Unit C1: Surface Areas, Volumes and Measurement in Circles</span><span data-lang="zh">单元 C1：表面积、体积与圆的度量</span></a>
         <a class="sidebar-course-link" href="Unit_C2_Trigonometry_Applications.html"><span data-lang="en">Unit C2: Trigonometry and its Applications</span><span data-lang="zh">单元 C2：三角学及其应用</span></a>
         <a class="sidebar-course-link" href="Unit_C3_Vectors.html"><span data-lang="en">Unit C3: Vectors</span><span data-lang="zh">单元 C3：向量</span></a>
@@ -636,16 +643,16 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="concept-box" data-lang="en">
     <strong style="color: var(--accent);">Definition</strong>
-    For a positive integer $n$, $a^{n}$ is defined as repeated multiplication: $a^{n} = \underbrace{a \cdot a \cdots a}_{n\text{ factors}}$. The definition is extended to $n = 0$ by setting $a^{0} = 1$ (for $a \ne 0$), and to negative integers $n = -k$ by $a^{-k} = 1/a^{k}$. These extensions are <em>forced</em> by the requirement that the product rule $a^{m}a^{n} = a^{m+n}$ remain valid across all integer exponents.
+    For a positive integer $n$, $a^{n}$ is defined as repeated multiplication: $a^{n} = \underbrace{a \cdot a \cdots a}_{n}$, a product of $n$ factors. The definition is extended to $n = 0$ by setting $a^{0} = 1$ (for $a \ne 0$), and to negative integers $n = -k$ by $a^{-k} = 1/a^{k}$. These extensions are <em>forced</em> by the requirement that the product rule $a^{m}a^{n} = a^{m+n}$ remain valid across all integer exponents.
   </div>
   <div class="concept-box" data-lang="zh">
     <strong style="color: var(--accent);">定义</strong>
-    对正整数 $n$，$a^{n}$ 定义为反复相乘：$a^{n} = \underbrace{a \cdot a \cdots a}_{n\text{ 个因子}}$。再令 $a^{0} = 1$（$a \ne 0$），$a^{-k} = 1/a^{k}$（负整数）将定义推广。这些推广<em>不是凭空规定</em>，而是为了让乘积律 $a^{m}a^{n} = a^{m+n}$ 在所有整数指数上仍成立。
+    对正整数 $n$，$a^{n}$ 定义为反复相乘：$a^{n} = \underbrace{a \cdot a \cdots a}_{n}$，即 $n$ 个因子之积。令 $a^{0} = 1$（$a \ne 0$），把定义推广到 $n = 0$；再令 $a^{-k} = 1/a^{k}$，推广到负整数 $n = -k$。这些推广<em>不是凭空规定</em>，而是为了让乘积律 $a^{m}a^{n} = a^{m+n}$ 在所有整数指数上仍成立。
   </div>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: why $a^{0} = 1$ and $a^{-n} = 1/a^{n}$</span><span data-lang="zh">▸ 深入：为什么 $a^{0} = 1$ 与 $a^{-n} = 1/a^{n}$</span></summary>
-    <div class="detail-body">
+  <h3><span data-lang="en">First Principles: Why $a^{0} = 1$ and $a^{-n} = 1/a^{n}$</span><span data-lang="zh">第一性原理：为什么 $a^{0} = 1$ 与 $a^{-n} = 1/a^{n}$</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: extension by consistency</span><span data-lang="zh">推导：按一致性延拓</span></div>
       <p data-lang="en">Start from the product rule $a^{m}a^{n} = a^{m+n}$, which is obvious for positive integer exponents (just count factors). Apply it with $n = 0$:</p>
       <p data-lang="zh">从对正整数显然成立的乘积律 $a^{m}a^{n} = a^{m+n}$ 出发（数因子即可证明）。取 $n = 0$：</p>
       $$ a^{m} \cdot a^{0} \;=\; a^{m+0} \;=\; a^{m}. $$
@@ -654,10 +661,9 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       $$ a^{m} \cdot a^{-m} \;=\; a^{0} \;=\; 1 \quad \Longrightarrow \quad a^{-m} \;=\; \tfrac{1}{a^{m}}. $$
       <p data-lang="en">So both definitions are <em>forced</em>: they're the unique extensions of the integer-power definition that preserve the product rule. This is the standard "extension by consistency" argument that runs through all of A2 (and reappears in A4 for $i^{0}$, $i^{-1}$).</p>
       <p data-lang="zh">所以这两个定义是<em>被迫的</em>：它们是保持乘积律成立的唯一推广。这就是贯穿整个 A2 的"按一致性延拓"思路（A4 中关于 $i^{0}$、$i^{-1}$ 的处理也是同一个套路）。</p>
-    </div>
-  </details>
+  </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.1: Simplify with multiple laws</span><span data-lang="zh">A2.1 例题：综合运用指数律</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.1: Simplify with multiple laws [Paper 1 · No Calc]</span><span data-lang="zh">A2.1 例题：综合运用指数律 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Simplify $\dfrac{(2x^{3})^{4} \cdot x^{-2}}{x^{5}}$ for $x \ne 0$.</span><span data-lang="zh">化简 $\dfrac{(2x^{3})^{4} \cdot x^{-2}}{x^{5}}$（$x \ne 0$）。</span></p>
   </div>
@@ -687,7 +693,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.1b: Combining the zero and negative laws</span><span data-lang="zh">A2.1b 例题：综合运用零指数与负指数律</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.1b: Combining the zero and negative laws [Paper 1 · No Calc]</span><span data-lang="zh">A2.1b 例题：综合运用零指数与负指数律 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Simplify $\bigl(4x^{0}y^{-2}\bigr)^{-1} \cdot \bigl(2x^{-3}y\bigr)^{2}$ for $x, y \ne 0$.</span><span data-lang="zh">化简 $\bigl(4x^{0}y^{-2}\bigr)^{-1} \cdot \bigl(2x^{-3}y\bigr)^{2}$（$x, y \ne 0$）。</span></p>
   </div>
@@ -701,8 +707,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="en"><strong>Multiply the two results.</strong></p>
     <p data-lang="zh"><strong>相乘两个结果。</strong></p>
     $$ \frac{y^{2}}{4} \cdot 4x^{-6}y^{2} \;=\; x^{-6}y^{4} \;=\; \frac{y^{4}}{x^{6}}. $$
-    <p data-lang="en"><strong>Why this is a good test of the zero law.</strong> A common slip is to treat $x^{0}$ as if it vanishes the whole term (giving $0$) rather than reducing it to the multiplicative identity $1$, exactly the distinction the "going deeper" derivation above proves from the product rule.</p>
-    <p data-lang="zh"><strong>为何这题特别检验零指数律。</strong>常见错误是把 $x^{0}$ 当作让整项消失为 $0$，而不是化为乘法单位元 $1$，这正是上面"深入"推导从乘积律证明的那个区别。</p>
+    <p data-lang="en"><strong>Why this is a good test of the zero law.</strong> A common slip is to treat $x^{0}$ as if it vanishes the whole term (giving $0$) rather than reducing it to the multiplicative identity $1$, exactly the distinction the first-principles derivation above proves from the product rule.</p>
+    <p data-lang="zh"><strong>为何这题特别检验零指数律。</strong>常见错误是把 $x^{0}$ 当作让整项消失为 $0$，而不是化为乘法单位元 $1$，这正是上面第一性原理推导从乘积律证明的那个区别。</p>
   </div>
   </details>
 
@@ -725,6 +731,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">Solve $2^{x} \cdot 4^{x+1} = 32$.</span><span data-lang="zh">求解 $2^{x} \cdot 4^{x+1} = 32$。</span></summary>
       <div class="sg-a"><p data-lang="en">Write everything as a power of $2$: $4^{x+1} = 2^{2x+2}$ and $32 = 2^{5}$. Then $2^{x} \cdot 2^{2x+2} = 2^{3x+2} = 2^{5}$, so $3x + 2 = 5$ and $x = 1$. Check: $2^{1} \cdot 4^{2} = 2 \cdot 16 = 32$.</p><p data-lang="zh">全部写成 $2$ 的幂：$4^{x+1} = 2^{2x+2}$，$32 = 2^{5}$。于是 $2^{x} \cdot 2^{2x+2} = 2^{3x+2} = 2^{5}$，得 $3x + 2 = 5$，$x = 1$。检验：$2^{1} \cdot 4^{2} = 2 \cdot 16 = 32$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Is $(x+1)^{2} = x^{2}+1$? Test with $x = 1$.</span><span data-lang="zh">$(x+1)^{2} = x^{2}+1$ 成立吗？用 $x = 1$ 检验。</span></summary>
+      <div class="sg-a"><p data-lang="en">No. With $x = 1$ the left side is $(1+1)^{2} = 4$ but the right side is $1^{2}+1 = 2$. A power distributes over a product, $(ab)^{n} = a^{n}b^{n}$, but not over a sum. Expanding gives $(x+1)^{2} = x^{2}+2x+1$: the shortcut drops the middle term $2x$.</p><p data-lang="zh">不成立。取 $x = 1$，左边为 $(1+1)^{2} = 4$，右边为 $1^{2}+1 = 2$。幂可以分配到乘积上，$(ab)^{n} = a^{n}b^{n}$，但不能分配到和上。展开得 $(x+1)^{2} = x^{2}+2x+1$：这种"捷径"漏掉了中间项 $2x$。</p></div>
     </details>
   </div>
 </section>
@@ -766,15 +776,15 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="concept-box green" data-lang="en">
-    <strong style="color: var(--green);">Why $a^{1/n} = \sqrt[n]{a}$</strong>
-    The defining property of $\sqrt[n]{a}$ is "the unique positive number whose $n$-th power is $a$." For the exponent definition to extend consistently (preserving $(a^{m})^{n} = a^{mn}$), we need $a^{1/n}$ to satisfy $(a^{1/n})^{n} = a^{(1/n) \cdot n} = a^{1} = a$. Only one positive number does that: $\sqrt[n]{a}$.
+    <strong style="color: var(--green);">Why a fractional exponent is a root</strong>
+    Claim: $a^{1/n} = \sqrt[n]{a}$. The defining property of $\sqrt[n]{a}$ is "the unique positive number whose $n$-th power is $a$." For the exponent definition to extend consistently (preserving $(a^{m})^{n} = a^{mn}$), we need $a^{1/n}$ to satisfy $(a^{1/n})^{n} = a^{(1/n) \cdot n} = a^{1} = a$. Only one positive number does that: $\sqrt[n]{a}$.
   </div>
   <div class="concept-box green" data-lang="zh">
-    <strong style="color: var(--green);">为何 $a^{1/n} = \sqrt[n]{a}$</strong>
-    $\sqrt[n]{a}$ 的定义性质是"$n$ 次幂等于 $a$ 的唯一正数"。要让指数律 $(a^{m})^{n} = a^{mn}$ 在分数情形仍成立，$a^{1/n}$ 必须满足 $(a^{1/n})^{n} = a^{(1/n) \cdot n} = a^{1} = a$。能满足这一条件的唯一正数就是 $\sqrt[n]{a}$。
+    <strong style="color: var(--green);">为何分数指数就是开方</strong>
+    结论：$a^{1/n} = \sqrt[n]{a}$。$\sqrt[n]{a}$ 的定义性质是"$n$ 次幂等于 $a$ 的唯一正数"。要让指数律 $(a^{m})^{n} = a^{mn}$ 在分数情形仍成立，$a^{1/n}$ 必须满足 $(a^{1/n})^{n} = a^{(1/n) \cdot n} = a^{1} = a$。能满足这一条件的唯一正数就是 $\sqrt[n]{a}$。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.2: Rational exponents</span><span data-lang="zh">A2.2 例题：分数指数</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.2: Rational exponents [Paper 1 · No Calc]</span><span data-lang="zh">A2.2 例题：分数指数 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Evaluate $8^{2/3}$, $16^{-3/4}$, and simplify $x^{1/2} \cdot x^{1/3}$.</span><span data-lang="zh">求 $8^{2/3}$、$16^{-3/4}$，并化简 $x^{1/2} \cdot x^{1/3}$。</span></p>
   </div>
@@ -805,7 +815,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.2b: Solving with rational exponents</span><span data-lang="zh">A2.2b 例题：分数指数方程求解</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.2b: Solving with rational exponents [Paper 1 · No Calc]</span><span data-lang="zh">A2.2b 例题：分数指数方程求解 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Solve $x^{2/3} = 4$ for $x &gt; 0$.</span><span data-lang="zh">求解 $x^{2/3} = 4$（$x &gt; 0$）。</span></p>
   </div>
@@ -949,28 +959,88 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <text class="mut" data-lang="zh" x="110" y="188" text-anchor="end">(0, 1)</text>
       <text class="mut" data-lang="en" x="152" y="240">(1, 0)</text>
       <text class="mut" data-lang="zh" x="152" y="240">(1, 0)</text>
-      <text class="mut" data-lang="en" x="142" y="156" text-anchor="end">(1, 2)</text>
-      <text class="mut" data-lang="zh" x="142" y="156" text-anchor="end">(1, 2)</text>
+      <text class="mut" data-lang="en" x="122" y="138" text-anchor="start">(1, 2)</text>
+      <text class="mut" data-lang="zh" x="122" y="138" text-anchor="start">(1, 2)</text>
       <text class="mut" data-lang="en" x="186" y="206">(2, 1)</text>
       <text class="mut" data-lang="zh" x="186" y="206">(2, 1)</text>
     </svg>
     <figcaption><span data-lang="en">Figure 1. $y = 2^{x}$ and $y = \log_{2}x$ drawn to the same scale. Each graph is the reflection of the other in the dashed line $y = x$: the point $(1, 2)$ on the exponential maps to $(2, 1)$ on the logarithm, and the $y$-intercept $(0, 1)$ maps to the $x$-intercept $(1, 0)$. Read off the domains and ranges: $y = 2^{x}$ has domain $x \in \mathbb{R}$, range $y &gt; 0$ and horizontal asymptote $y = 0$; $y = \log_{2}x$ has domain $x &gt; 0$, range $y \in \mathbb{R}$ and vertical asymptote $x = 0$.</span><span data-lang="zh">图 1. 按相同比例绘制的 $y = 2^{x}$ 与 $y = \log_{2}x$。两条曲线关于虚线 $y = x$ 互为反射（<code>reflection</code>）：指数曲线上的点 $(1, 2)$ 对应对数曲线上的 $(2, 1)$，$y$ 轴截距 $(0, 1)$ 对应 $x$ 轴截距 $(1, 0)$。从图中读出定义域与值域：$y = 2^{x}$ 的定义域为 $x \in \mathbb{R}$，值域为 $y &gt; 0$，水平渐近线（<code>asymptote</code>）为 $y = 0$；$y = \log_{2}x$ 的定义域为 $x &gt; 0$，值域为 $y \in \mathbb{R}$，竖直渐近线为 $x = 0$。</span></figcaption>
   </figure>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: proof of the product rule</span><span data-lang="zh">▸ 深入：乘积律的证明</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Set $\log_{a}(x) = p$ and $\log_{a}(y) = q$. By definition, $a^{p} = x$ and $a^{q} = y$. Multiply:</p>
-      <p data-lang="zh">设 $\log_{a}(x) = p$、$\log_{a}(y) = q$。由定义，$a^{p} = x$、$a^{q} = y$。相乘：</p>
-      $$ xy \;=\; a^{p} \cdot a^{q} \;=\; a^{p+q} \quad \text{(exponent product rule)}. $$
+  <h3><span data-lang="en">Synthesis: $y = a^{x}$ and $y = \log_{a}x$ as Inverses</span><span data-lang="zh">综合：互为反函数的 $y = a^{x}$ 与 $y = \log_{a}x$</span></h3>
+  <p data-lang="en">Reflection in $y = x$ swaps $x$ and $y$, so every feature of one graph becomes the swapped feature of the other. The table is for a base $a &gt; 1$; for $0 &lt; a &lt; 1$ both graphs decrease, but every other row stays the same.</p>
+  <p data-lang="zh">关于 $y = x$ 的反射交换 $x$ 与 $y$，所以一条曲线的每个特征都变成另一条曲线上坐标互换后的特征。下表针对底数 $a &gt; 1$；当 $0 &lt; a &lt; 1$ 时两条曲线都递减，其余各行不变。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Feature</span><span data-lang="zh">特征</span></th><th><span data-lang="en">Exponential</span><span data-lang="zh">指数函数</span></th><th><span data-lang="en">Logarithm</span><span data-lang="zh">对数函数</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Equation</span><span data-lang="zh">方程</span></td><td>$y = a^{x}$</td><td>$y = \log_{a}x$</td></tr>
+      <tr><td><span data-lang="en">Domain</span><span data-lang="zh">定义域（<code>domain</code>）</span></td><td>$x \in \mathbb{R}$</td><td>$x &gt; 0$</td></tr>
+      <tr><td><span data-lang="en">Range</span><span data-lang="zh">值域（<code>range</code>）</span></td><td>$y &gt; 0$</td><td>$y \in \mathbb{R}$</td></tr>
+      <tr><td><span data-lang="en">Asymptote</span><span data-lang="zh">渐近线（<code>asymptote</code>）</span></td><td><span data-lang="en">Horizontal: $y = 0$</span><span data-lang="zh">水平：$y = 0$</span></td><td><span data-lang="en">Vertical: $x = 0$</span><span data-lang="zh">竖直：$x = 0$</span></td></tr>
+      <tr><td><span data-lang="en">Intercept</span><span data-lang="zh">截距</span></td><td><span data-lang="en">$(0, 1)$ on the $y$-axis; no $x$-intercept</span><span data-lang="zh">$y$ 轴上的 $(0, 1)$；无 $x$ 轴截距</span></td><td><span data-lang="en">$(1, 0)$ on the $x$-axis; no $y$-intercept</span><span data-lang="zh">$x$ 轴上的 $(1, 0)$；无 $y$ 轴截距</span></td></tr>
+      <tr><td><span data-lang="en">Second key point</span><span data-lang="zh">第二个关键点</span></td><td>$(1, a)$</td><td>$(a, 1)$</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3><span data-lang="en">First Principles: Every Log Law Is an Exponent Law</span><span data-lang="zh">第一性原理：每条对数律都来自一条指数律</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: the product law of logarithms</span><span data-lang="zh">证明：对数的积律</span></div>
+      <p data-lang="en">Set $\log_{a}(x) = p$ and $\log_{a}(y) = q$. By definition, $a^{p} = x$ and $a^{q} = y$. Multiply, using the exponent product law $a^{p}a^{q} = a^{p+q}$:</p>
+      <p data-lang="zh">设 $\log_{a}(x) = p$、$\log_{a}(y) = q$。由定义，$a^{p} = x$、$a^{q} = y$。利用指数积律 $a^{p}a^{q} = a^{p+q}$ 相乘：</p>
+      $$ xy \;=\; a^{p} \cdot a^{q} \;=\; a^{p+q}. $$
       <p data-lang="en">Read off the logarithm of the LHS: $\log_{a}(xy) = p + q = \log_{a}(x) + \log_{a}(y)$. $\square$</p>
       <p data-lang="zh">左边取对数：$\log_{a}(xy) = p + q = \log_{a}(x) + \log_{a}(y)$。 $\square$</p>
       <p data-lang="en">The quotient rule comes from the same algebra with $x/y = a^{p}/a^{q} = a^{p-q}$. The power rule comes from $x^{n} = (a^{p})^{n} = a^{pn}$.</p>
       <p data-lang="zh">商律由 $x/y = a^{p}/a^{q} = a^{p-q}$ 同理可得；幂律由 $x^{n} = (a^{p})^{n} = a^{pn}$ 得到。</p>
-    </div>
-  </details>
+  </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.3: Compute and combine</span><span data-lang="zh">A2.3 例题：计算与合并</span></summary>
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: Napier's logarithms (1614)</span><span data-lang="zh">历史：纳皮尔的对数（1614 年）</span></div>
+    <p data-lang="en">In 1614 the Scottish mathematician John Napier (1550-1617) published the first tables of logarithms. Their purpose was the product law above: to multiply two large numbers, an astronomer or navigator could look up their logarithms, add them, and then look up the number with that sum as its logarithm.</p>
+    <p data-lang="zh">1614 年，苏格兰数学家约翰·纳皮尔（John Napier，1550-1617）出版了第一批对数表。它们的用途正是上面的积律：要把两个大数相乘，天文学家或航海者可以查出两数的对数，把对数相加，再查出以这个和为对数的那个数。</p>
+    <p data-lang="en">Napier's original logarithms were not the base-$10$ or base-$e$ logarithms used today. Henry Briggs, who visited Napier in Scotland, developed base-$10$ (common) logarithms and published the first table of them in 1617. Printed log tables, and slide rules built on the same idea, stayed in everyday use until electronic calculators largely replaced them in the 1970s.</p>
+    <p data-lang="zh">纳皮尔最初的对数并不是今天使用的以 $10$ 或 $e$ 为底的对数。亨利·布里格斯（Henry Briggs）曾到苏格兰拜访纳皮尔，他发展了以 $10$ 为底的常用对数（<code>common logarithm</code>），并于 1617 年出版了第一张常用对数表。印刷的对数表，以及基于同一原理的计算尺，一直被日常使用，直到 1970 年代才大体被电子计算器取代。</p>
+    <p><a href="https://en.wikipedia.org/wiki/History_of_logarithms" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: History of logarithms</span><span data-lang="zh">维基百科：History of logarithms（对数的历史）</span></a></p>
+  </div>
+
+  <h3><span data-lang="en">Synthesis: Exponent Laws and the Log Laws They Produce</span><span data-lang="zh">综合：指数律与由它得到的对数律</span></h3>
+  <p data-lang="en">Write $x = a^{p}$ and $y = a^{q}$, so that $p = \log_{a}x$ and $q = \log_{a}y$. Each exponent law, read through the definition, becomes the logarithm law beside it: multiplying numbers adds their logarithms.</p>
+  <p data-lang="zh">令 $x = a^{p}$、$y = a^{q}$，则 $p = \log_{a}x$、$q = \log_{a}y$。每条指数律经由对数定义"翻译"后，就成为同一行的对数律：数相乘，对数相加。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Exponent law</span><span data-lang="zh">指数律</span></th><th><span data-lang="en">Logarithm law</span><span data-lang="zh">对数律</span></th><th><span data-lang="en">Name</span><span data-lang="zh">名称</span></th></tr></thead>
+    <tbody>
+      <tr><td>$a^{p}a^{q} = a^{p+q}$</td><td>$\log_{a}(xy) = \log_{a}x + \log_{a}y$</td><td><span data-lang="en">Product law</span><span data-lang="zh">积律（<code>product law</code>）</span></td></tr>
+      <tr><td>$\dfrac{a^{p}}{a^{q}} = a^{p-q}$</td><td>$\log_{a}\!\left(\tfrac{x}{y}\right) = \log_{a}x - \log_{a}y$</td><td><span data-lang="en">Quotient law</span><span data-lang="zh">商律（<code>quotient law</code>）</span></td></tr>
+      <tr><td>$(a^{p})^{n} = a^{pn}$</td><td>$\log_{a}(x^{n}) = n\log_{a}x$</td><td><span data-lang="en">Power law</span><span data-lang="zh">幂律（<code>power law</code>）</span></td></tr>
+      <tr><td>$a^{-p} = \tfrac{1}{a^{p}}$</td><td>$\log_{a}\!\left(\tfrac{1}{x}\right) = -\log_{a}x$</td><td><span data-lang="en">Reciprocal</span><span data-lang="zh">倒数</span></td></tr>
+      <tr><td>$a^{0} = 1$</td><td>$\log_{a}1 = 0$</td><td><span data-lang="en">Zero value</span><span data-lang="zh">零值</span></td></tr>
+      <tr><td>$a^{1} = a$</td><td>$\log_{a}a = 1$</td><td><span data-lang="en">Base value</span><span data-lang="zh">底数值</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">From the definition: the two special values and the domain</span><span data-lang="zh">由定义推出：两个特殊值与定义域</span></div>
+    <p data-lang="en">Each special value and each restriction of the logarithm is the definition $\log_{a}b = c \Longleftrightarrow a^{c} = b$ read in reverse.</p>
+    <p data-lang="zh">对数的每个特殊值和每条限制，都是把定义 $\log_{a}b = c \Longleftrightarrow a^{c} = b$ 反过来读的结果。</p>
+    <ul class="sg-list" data-lang="en">
+      <li><strong>$\log_{a}1 = 0$.</strong> The power of $a$ that gives $1$ is $0$, because $a^{0} = 1$ (the zero law of A2.1).</li>
+      <li><strong>$\log_{a}a = 1$.</strong> The power of $a$ that gives $a$ is $1$, because $a^{1} = a$.</li>
+      <li><strong>Argument $b &gt; 0$.</strong> For $a &gt; 0$, every power $a^{c}$ is positive. No exponent $c$ gives $a^{c} = 0$ or $a^{c} = -4$, so $\log_{a}0$ and $\log_{a}(-4)$ do not exist.</li>
+      <li><strong>Base $a \ne 1$.</strong> Every power of $1$ equals $1$. So $1^{c} = 5$ has no solution and $1^{c} = 1$ has infinitely many: there is no unique $c$.</li>
+      <li><strong>Base $a &gt; 0$.</strong> For a negative base, $a^{c}$ is not a real number for many $c$, for example $(-2)^{1/2}$ (see A2.2).</li>
+    </ul>
+    <ul class="sg-list" data-lang="zh">
+      <li><strong>$\log_{a}1 = 0$。</strong>使 $a$ 的幂等于 $1$ 的指数是 $0$，因为 $a^{0} = 1$（A2.1 的零指数律）。</li>
+      <li><strong>$\log_{a}a = 1$。</strong>使 $a$ 的幂等于 $a$ 的指数是 $1$，因为 $a^{1} = a$。</li>
+      <li><strong>真数 $b &gt; 0$。</strong>当 $a &gt; 0$ 时，每个幂 $a^{c}$ 都是正数。没有指数 $c$ 能使 $a^{c} = 0$ 或 $a^{c} = -4$，所以 $\log_{a}0$ 与 $\log_{a}(-4)$ 不存在。</li>
+      <li><strong>底数 $a \ne 1$。</strong>$1$ 的任何次幂都等于 $1$。于是 $1^{c} = 5$ 无解，而 $1^{c} = 1$ 有无穷多解：找不到唯一的 $c$。</li>
+      <li><strong>底数 $a &gt; 0$。</strong>负底数时，很多 $c$ 都使 $a^{c}$ 不是实数，例如 $(-2)^{1/2}$（见 A2.2）。</li>
+    </ul>
+    <p data-lang="en">The practical consequence: before solving a logarithmic equation, write down that every argument must be positive. That one line is the domain check used throughout A2.5.</p>
+    <p data-lang="zh">实际后果：解对数方程之前，先写出"每个真数都必须为正"。这一行就是 A2.5 中反复用到的定义域检验。</p>
+  </div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.3: Compute and combine [Paper 1 · No Calc]</span><span data-lang="zh">A2.3 例题：计算与合并 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">(a) Evaluate $\log_{2}(32)$. (b) Simplify $\log_{10}(50) + \log_{10}(2)$. (c) Expand $\ln\!\left(\dfrac{x^{2}\,y}{z}\right)$ into a sum of single-variable logs.</span><span data-lang="zh">(a) 求 $\log_{2}(32)$。(b) 化简 $\log_{10}(50) + \log_{10}(2)$。(c) 将 $\ln\!\left(\dfrac{x^{2}\,y}{z}\right)$ 展开为单变量对数之和。</span></p>
   </div>
@@ -987,7 +1057,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.3b: Solving for an unknown base</span><span data-lang="zh">A2.3b 例题：求未知底数</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.3b: Solving for an unknown base [Paper 1 · No Calc]</span><span data-lang="zh">A2.3b 例题：求未知底数 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Solve $\log_{x}(9) = 2$ for $x$.</span><span data-lang="zh">求解 $\log_{x}(9) = 2$。</span></p>
   </div>
@@ -1073,19 +1143,22 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     用 GDC 时取 $b = 10$ 或 $b = e$，就能算出任何 $\log_{a}(x)$（一眼看不出来的也行）。
   </div>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: derivation of change of base</span><span data-lang="zh">▸ 深入：换底公式的推导</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Set $c = \log_{a}(x)$, so $a^{c} = x$. Take $\log_{b}$ of both sides:</p>
-      <p data-lang="zh">设 $c = \log_{a}(x)$，故 $a^{c} = x$。两边取 $\log_{b}$：</p>
+  <h3><span data-lang="en">First Principles: Deriving Change of Base</span><span data-lang="zh">第一性原理：推导换底公式</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: change of base from the definition and the power law</span><span data-lang="zh">证明：由定义与幂律推出换底公式</span></div>
+      <p data-lang="en">Set $c = \log_{a}(x)$, so $a^{c} = x$. Take $\log_{b}$ of both sides and use the power law on the left:</p>
+      <p data-lang="zh">设 $c = \log_{a}(x)$，故 $a^{c} = x$。两边取 $\log_{b}$，并对左边使用幂律：</p>
       $$ \log_{b}(a^{c}) \;=\; \log_{b}(x) \quad \Longrightarrow \quad c\,\log_{b}(a) \;=\; \log_{b}(x). $$
-      <p data-lang="en">Solving for $c$:</p>
-      <p data-lang="zh">解出 $c$：</p>
+      <p data-lang="en">Divide by $\log_{b}(a)$. This is allowed because $a \ne 1$ makes $\log_{b}(a) \ne 0$:</p>
+      <p data-lang="zh">两边除以 $\log_{b}(a)$。这一步合法，因为 $a \ne 1$ 保证 $\log_{b}(a) \ne 0$：</p>
       $$ c \;=\; \frac{\log_{b}(x)}{\log_{b}(a)} \quad \Longrightarrow \quad \log_{a}(x) \;=\; \frac{\log_{b}(x)}{\log_{b}(a)}. \qquad \square $$
-    </div>
-  </details>
+      <p data-lang="en"><strong>Special case.</strong> Put $x = b$. Since $\log_{b}b = 1$, the formula gives the reciprocal identity $\log_{a}b = \dfrac{1}{\log_{b}a}$.</p>
+      <p data-lang="zh"><strong>特例。</strong>令 $x = b$。由于 $\log_{b}b = 1$，公式给出倒底恒等式 $\log_{a}b = \dfrac{1}{\log_{b}a}$。</p>
+      <p data-lang="en"><strong>Check.</strong> $\log_{8}32 = \dfrac{\log_{2}32}{\log_{2}8} = \dfrac{5}{3}$, and indeed $8^{5/3} = \bigl(\sqrt[3]{8}\bigr)^{5} = 2^{5} = 32$.</p>
+      <p data-lang="zh"><strong>验算。</strong>$\log_{8}32 = \dfrac{\log_{2}32}{\log_{2}8} = \dfrac{5}{3}$，而确实有 $8^{5/3} = \bigl(\sqrt[3]{8}\bigr)^{5} = 2^{5} = 32$。</p>
+  </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.4: GDC-friendly computation</span><span data-lang="zh">A2.4 例题：用 GDC 计算</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.4: GDC-friendly computation [Paper 2 · GDC]</span><span data-lang="zh">A2.4 例题：用 GDC 计算 [试卷 2 · GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Compute $\log_{2}(7)$ to 4 decimal places using the change-of-base formula and natural logarithms.</span><span data-lang="zh">用换底公式与自然对数（<code>natural log</code>），将 $\log_{2}(7)$ 保留 4 位小数。</span></p>
   </div>
@@ -1115,19 +1188,18 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.4b: Comparing logs without a GDC value</span><span data-lang="zh">A2.4b 例题：无需精确计算比较对数</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.4b: Comparing logs without a GDC value [Paper 1 · No Calc]</span><span data-lang="zh">A2.4b 例题：无需精确计算比较对数 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Which is larger: $\log_{3}(50)$ or $\log_{2}(17)$?</span><span data-lang="zh">$\log_{3}(50)$ 与 $\log_{2}(17)$ 哪个更大？</span></p>
   </div>
 
   <div class="worked-solution">
-    <p data-lang="en"><strong>Change both to the same base.</strong> Using $\ln$:</p>
-    <p data-lang="zh"><strong>换到同一底。</strong>用 $\ln$：</p>
-    $$ \log_{3}(50) = \frac{\ln 50}{\ln 3}, \qquad \log_{2}(17) = \frac{\ln 17}{\ln 2}. $$
-    <p data-lang="en"><strong>Estimate each.</strong> $\ln 50 \approx 3.912$, $\ln 3 \approx 1.099$, so $\log_{3}(50) \approx 3.56$. Meanwhile $\ln 17 \approx 2.833$, $\ln 2 \approx 0.693$, so $\log_{2}(17) \approx 4.09$.</p>
-    <p data-lang="zh"><strong>逐一估算。</strong>$\ln 50 \approx 3.912$，$\ln 3 \approx 1.099$，故 $\log_{3}(50) \approx 3.56$；而 $\ln 17 \approx 2.833$，$\ln 2 \approx 0.693$，故 $\log_{2}(17) \approx 4.09$。</p>
-    <p data-lang="en"><strong>Conclusion.</strong> $\log_{2}(17) &gt; \log_{3}(50)$. Sanity check without a calculator: $3^{3} = 27 &lt; 50 &lt; 81 = 3^{4}$ (so $\log_{3}(50)$ is between 3 and 4), while $2^{4} = 16 &lt; 17 &lt; 32 = 2^{5}$ but $17$ is barely past $16$ (so $\log_{2}(17)$ is just above 4), consistent with the estimates.</p>
-    <p data-lang="zh"><strong>结论。</strong>$\log_{2}(17) &gt; \log_{3}(50)$。不用计算器的验证：$3^{3} = 27 &lt; 50 &lt; 81 = 3^{4}$（$\log_{3}(50)$ 在 3、4 之间），而 $2^{4} = 16 &lt; 17 &lt; 32 = 2^{5}$ 且 $17$ 刚过 $16$（$\log_{2}(17)$ 略高于 4），与估算一致。</p>
+    <p data-lang="en"><strong>Trap each log between whole numbers.</strong> Since $3^{3} = 27 &lt; 50 &lt; 81 = 3^{4}$, we have $3 &lt; \log_{3}(50) &lt; 4$. Since $2^{4} = 16 &lt; 17 &lt; 32 = 2^{5}$, we have $4 &lt; \log_{2}(17) &lt; 5$.</p>
+    <p data-lang="zh"><strong>把每个对数夹在两个整数之间。</strong>由 $3^{3} = 27 &lt; 50 &lt; 81 = 3^{4}$，得 $3 &lt; \log_{3}(50) &lt; 4$。由 $2^{4} = 16 &lt; 17 &lt; 32 = 2^{5}$，得 $4 &lt; \log_{2}(17) &lt; 5$。</p>
+    <p data-lang="en"><strong>Conclusion.</strong> $\log_{3}(50) &lt; 4 &lt; \log_{2}(17)$, so $\log_{2}(17)$ is larger. No decimal value was needed.</p>
+    <p data-lang="zh"><strong>结论。</strong>$\log_{3}(50) &lt; 4 &lt; \log_{2}(17)$，所以 $\log_{2}(17)$ 更大。全程不需要任何小数值。</p>
+    <p data-lang="en"><strong>Confirmation with technology.</strong> Changing both to base $e$ gives $\log_{3}(50) = \dfrac{\ln 50}{\ln 3} \approx \dfrac{3.912}{1.099} \approx 3.56$ and $\log_{2}(17) = \dfrac{\ln 17}{\ln 2} \approx \dfrac{2.833}{0.693} \approx 4.09$, consistent with the bounds.</p>
+    <p data-lang="zh"><strong>用技术工具确认。</strong>两者都换到底 $e$：$\log_{3}(50) = \dfrac{\ln 50}{\ln 3} \approx \dfrac{3.912}{1.099} \approx 3.56$，$\log_{2}(17) = \dfrac{\ln 17}{\ln 2} \approx \dfrac{2.833}{0.693} \approx 4.09$，与上面的界一致。</p>
   </div>
   </details>
 
@@ -1196,7 +1268,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <strong>务必检验定义域。</strong>对数要求自变量为正，解出后凡使任何 $\log(\cdot)$ 自变量 $\le 0$ 的解都要舍去（<code>extraneous root</code>）。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.5a: Exponential equation</span><span data-lang="zh">A2.5a 例题：指数方程</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.5a: Exponential equation [Paper 2 · GDC]</span><span data-lang="zh">A2.5a 例题：指数方程 [试卷 2 · GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Solve $2^{x+1} = 5$ for $x$ exactly and to 4 decimal places.</span><span data-lang="zh">求 $2^{x+1} = 5$，精确解与 4 位小数近似各给一份。</span></p>
   </div>
@@ -1213,7 +1285,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.5b: Logarithmic equation with domain check</span><span data-lang="zh">A2.5b 例题：含定义域检验的对数方程</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.5b: Logarithmic equation with domain check [Paper 1 · No Calc]</span><span data-lang="zh">A2.5b 例题：含定义域检验的对数方程 [试卷 1 · 无计算器]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Solve $\log_{10}(x) + \log_{10}(x - 3) = 1$.</span><span data-lang="zh">求解 $\log_{10}(x) + \log_{10}(x - 3) = 1$。</span></p>
   </div>
@@ -1224,7 +1296,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     $$ \log_{10}\bigl(x(x-3)\bigr) \;=\; 1 \quad \Longrightarrow \quad x(x-3) \;=\; 10^{1} \;=\; 10. $$
     <p data-lang="en"><strong>Solve the quadratic.</strong></p>
     <p data-lang="zh"><strong>解二次方程。</strong></p>
-    $$ x^{2} - 3x - 10 \;=\; 0 \quad \Longrightarrow \quad (x - 5)(x + 2) \;=\; 0 \quad \Longrightarrow \quad x = 5 \text{ or } x = -2. $$
+    $$ x^{2} - 3x - 10 \;=\; 0 \quad \Longrightarrow \quad (x - 5)(x + 2) \;=\; 0 \quad \Longrightarrow \quad x \in \{5,\, -2\}. $$
     <p data-lang="en"><strong>Domain check.</strong> The original equation requires $x &gt; 0$ AND $x - 3 &gt; 0$, i.e. $x &gt; 3$. The candidate $x = -2$ fails (negative), so reject. Only $x = 5$ is valid.</p>
     <p data-lang="zh"><strong>定义域检验。</strong>原方程要求 $x &gt; 0$ 且 $x - 3 &gt; 0$，即 $x &gt; 3$。候选 $x = -2$ 为负数，舍去（<code>extraneous</code>）。唯一有效解为 $x = 5$。</p>
   </div>
@@ -1244,7 +1316,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <div class="detail-body">
       <p data-lang="en">Equations like $4^{x} - 5 \cdot 2^{x} + 4 = 0$ look exponential but reduce to a quadratic. Substitute $u = 2^{x}$ (so $4^{x} = (2^{2})^{x} = (2^{x})^{2} = u^{2}$):</p>
       <p data-lang="zh">$4^{x} - 5 \cdot 2^{x} + 4 = 0$ 这类方程看似指数方程，其实可化为二次。令 $u = 2^{x}$（注意 $4^{x} = (2^{2})^{x} = (2^{x})^{2} = u^{2}$）：</p>
-      $$ u^{2} - 5u + 4 = 0 \;\Longrightarrow\; (u - 1)(u - 4) = 0 \;\Longrightarrow\; u = 1 \text{ or } u = 4. $$
+      $$ u^{2} - 5u + 4 = 0 \;\Longrightarrow\; (u - 1)(u - 4) = 0 \;\Longrightarrow\; u \in \{1,\, 4\}. $$
       <p data-lang="en">Convert back: $2^{x} = 1 \Rightarrow x = 0$; $2^{x} = 4 \Rightarrow x = 2$. Both are valid, because $2^{x} &gt; 0$ for every $x$ and both values of $u$ are positive. Spot this "hidden quadratic" by looking for $a^{2x}$ and $a^{x}$ side by side; if a root in $u$ is zero or negative, reject it, since $a^{x}$ is never $\le 0$.</p>
       <p data-lang="zh">代回：$2^{x} = 1 \Rightarrow x = 0$；$2^{x} = 4 \Rightarrow x = 2$。两解都合法，因为对任意 $x$ 都有 $2^{x} &gt; 0$，而 $u$ 的两个值都为正。看到 $a^{2x}$ 与 $a^{x}$ 同时出现，就尝试这种"隐藏二次"换元；若 $u$ 的某个根为零或负数，必须舍去，因为 $a^{x}$ 永远不会 $\le 0$。</p>
     </div>
@@ -1265,8 +1337,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">When a question asks for an <strong>exact</strong> answer, leave it as a logarithm, for example $x = \log_{2}5 - 1$ or $x = \dfrac{\ln 12}{\ln 5}$; give a decimal only when asked or when technology is in use. For a logarithmic equation, write the domain condition (such as $x &gt; 3$) before solving, then say which candidates are rejected and why. A solution list that still contains an extraneous root is an incomplete answer.</p>
-    <p data-lang="zh">题目要求<strong>精确</strong>（<code>exact</code>）答案时，保留对数形式，例如 $x = \log_{2}5 - 1$ 或 $x = \dfrac{\ln 12}{\ln 5}$；只有题目要求或使用技术工具时才给小数。解对数方程前先写出定义域条件（例如 $x &gt; 3$），解完后说明舍去哪些候选解及原因。仍含增根的解集是不完整的答案。</p>
+    <p data-lang="en">When a question asks for an <strong>exact</strong> answer, leave it as a logarithm, for example $x = \log_{2}5 - 1$ or $x = \dfrac{\ln 12}{\ln 5}$. Give a decimal only when asked or when technology is in use.</p>
+    <p data-lang="zh">题目要求<strong>精确</strong>（<code>exact</code>）答案时，保留对数形式，例如 $x = \log_{2}5 - 1$ 或 $x = \dfrac{\ln 12}{\ln 5}$。只有题目要求或使用技术工具时才给小数。</p>
+    <p data-lang="en">For a logarithmic equation, write the domain condition (such as $x &gt; 3$) before solving, then say which candidates are rejected and why. A solution list that still contains an extraneous root is an incomplete answer.</p>
+    <p data-lang="zh">解对数方程前先写出定义域条件（例如 $x &gt; 3$），解完后说明舍去哪些候选解及原因。仍含增根的解集是不完整的答案。</p>
   </div>
 
   <div class="sg-check">
@@ -1313,18 +1387,76 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="cram-cheat" data-lang="en">
     <strong>Two standard models.</strong>
-    $$ \text{Continuous: } N(t) = N_{0}\,e^{kt}, \qquad \text{Discrete: } A(t) = P\,(1 + r/n)^{nt}. $$
+    <ul class="sg-list">
+      <li>Continuous: $N(t) = N_{0}\,e^{kt}$.</li>
+      <li>Discrete: $A(t) = P\,(1 + r/n)^{nt}$.</li>
+    </ul>
     For continuous: $k &gt; 0$ growth, $k &lt; 0$ decay. <strong>Half-life</strong> (decay): $t_{1/2} = \dfrac{\ln 2}{|k|}$. <strong>Doubling time</strong> (growth): $t_{2} = \dfrac{\ln 2}{k}$.
     For discrete compound interest: $P$ principal, $r$ annual rate, $n$ compoundings per year, $t$ years.
   </div>
   <div class="cram-cheat" data-lang="zh">
     <strong>两个标准模型。</strong>
-    $$ \text{连续：} N(t) = N_{0}\,e^{kt}, \qquad \text{离散：} A(t) = P\,(1 + r/n)^{nt}. $$
+    <ul class="sg-list">
+      <li>连续：$N(t) = N_{0}\,e^{kt}$。</li>
+      <li>离散：$A(t) = P\,(1 + r/n)^{nt}$。</li>
+    </ul>
     连续模型：$k &gt; 0$ 增长，$k &lt; 0$ 衰减。<strong>半衰期</strong>（<code>half-life</code>，衰减）：$t_{1/2} = \dfrac{\ln 2}{|k|}$。<strong>倍增时间</strong>（<code>doubling time</code>，增长）：$t_{2} = \dfrac{\ln 2}{k}$。
     离散复利：$P$ 本金，$r$ 年利率，$n$ 每年计息次数，$t$ 年数。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.6: Carbon-14 dating</span><span data-lang="zh">A2.6 例题：碳-14 测年</span></summary>
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 420 280" role="img" aria-label="Graphs of N = 100 times 2 to the power t over 2 (growth) and N = 100 times 2 to the power minus t over 2 (decay), both starting at 100">
+    <line class="grid" x1="52.0" y1="198.0" x2="396.0" y2="198.0"/>
+    <line class="grid" x1="52.0" y1="156.0" x2="396.0" y2="156.0"/>
+    <line class="grid" x1="52.0" y1="114.0" x2="396.0" y2="114.0"/>
+    <line class="grid" x1="52.0" y1="72.0" x2="396.0" y2="72.0"/>
+    <line class="grid" x1="120.8" y1="240.0" x2="120.8" y2="30.0"/>
+    <line class="grid" x1="189.6" y1="240.0" x2="189.6" y2="30.0"/>
+    <line class="grid" x1="258.4" y1="240.0" x2="258.4" y2="30.0"/>
+    <line class="grid" x1="327.2" y1="240.0" x2="327.2" y2="30.0"/>
+    <line class="ax" x1="52.0" y1="240.0" x2="396.0" y2="240.0"/>
+    <polyline class="ax" points="388.5,243.6 396.0,240.0 388.5,236.4"/>
+    <line class="ax" x1="52.0" y1="240.0" x2="52.0" y2="30.0"/>
+    <polyline class="ax" points="55.6,37.5 52.0,30.0 48.4,37.5"/>
+    <text class="lbl" data-lang="en" x="224.0" y="274.0" text-anchor="middle">time t</text><text class="lbl" data-lang="zh" x="224.0" y="274.0" text-anchor="middle">时间 t</text>
+    <text class="lbl" data-lang="en" x="46.0" y="22.0" text-anchor="start">amount N</text><text class="lbl" data-lang="zh" x="46.0" y="22.0" text-anchor="start">数量 N</text>
+    <line class="ax" x1="52.0" y1="236.5" x2="52.0" y2="243.5"/>
+    <text class="mut" data-lang="en" x="52.0" y="255.0" text-anchor="middle">0</text><text class="mut" data-lang="zh" x="52.0" y="255.0" text-anchor="middle">0</text>
+    <line class="ax" x1="120.8" y1="236.5" x2="120.8" y2="243.5"/>
+    <text class="mut" data-lang="en" x="120.8" y="255.0" text-anchor="middle">1</text><text class="mut" data-lang="zh" x="120.8" y="255.0" text-anchor="middle">1</text>
+    <line class="ax" x1="189.6" y1="236.5" x2="189.6" y2="243.5"/>
+    <text class="mut" data-lang="en" x="189.6" y="255.0" text-anchor="middle">2</text><text class="mut" data-lang="zh" x="189.6" y="255.0" text-anchor="middle">2</text>
+    <line class="ax" x1="258.4" y1="236.5" x2="258.4" y2="243.5"/>
+    <text class="mut" data-lang="en" x="258.4" y="255.0" text-anchor="middle">3</text><text class="mut" data-lang="zh" x="258.4" y="255.0" text-anchor="middle">3</text>
+    <line class="ax" x1="327.2" y1="236.5" x2="327.2" y2="243.5"/>
+    <text class="mut" data-lang="en" x="327.2" y="255.0" text-anchor="middle">4</text><text class="mut" data-lang="zh" x="327.2" y="255.0" text-anchor="middle">4</text>
+    <line class="ax" x1="48.5" y1="198.0" x2="55.5" y2="198.0"/>
+    <text class="mut" data-lang="en" x="45.0" y="202.0" text-anchor="end">100</text><text class="mut" data-lang="zh" x="45.0" y="202.0" text-anchor="end">100</text>
+    <line class="ax" x1="48.5" y1="156.0" x2="55.5" y2="156.0"/>
+    <text class="mut" data-lang="en" x="45.0" y="160.0" text-anchor="end">200</text><text class="mut" data-lang="zh" x="45.0" y="160.0" text-anchor="end">200</text>
+    <line class="ax" x1="48.5" y1="114.0" x2="55.5" y2="114.0"/>
+    <text class="mut" data-lang="en" x="45.0" y="118.0" text-anchor="end">300</text><text class="mut" data-lang="zh" x="45.0" y="118.0" text-anchor="end">300</text>
+    <line class="ax" x1="48.5" y1="72.0" x2="55.5" y2="72.0"/>
+    <text class="mut" data-lang="en" x="45.0" y="76.0" text-anchor="end">400</text><text class="mut" data-lang="zh" x="45.0" y="76.0" text-anchor="end">400</text>
+    <path class="c1" d="M 52.00,198.00 L 54.26,197.52 L 56.52,197.03 L 58.78,196.54 L 61.04,196.04 L 63.30,195.54 L 65.56,195.03 L 67.82,194.52 L 70.08,193.99 L 72.35,193.47 L 74.61,192.93 L 76.87,192.40 L 79.13,191.85 L 81.39,191.30 L 83.65,190.74 L 85.91,190.18 L 88.17,189.61 L 90.43,189.03 L 92.69,188.45 L 94.95,187.85 L 97.21,187.26 L 99.47,186.65 L 101.73,186.04 L 103.99,185.42 L 106.25,184.80 L 108.51,184.17 L 110.77,183.53 L 113.04,182.88 L 115.30,182.23 L 117.56,181.57 L 119.82,180.90 L 122.08,180.22 L 124.34,179.53 L 126.60,178.84 L 128.86,178.14 L 131.12,177.43 L 133.38,176.72 L 135.64,175.99 L 137.90,175.26 L 140.16,174.52 L 142.42,173.77 L 144.68,173.01 L 146.94,172.24 L 149.20,171.47 L 151.47,170.68 L 153.73,169.89 L 155.99,169.08 L 158.25,168.27 L 160.51,167.45 L 162.77,166.62 L 165.03,165.78 L 167.29,164.93 L 169.55,164.07 L 171.81,163.20 L 174.07,162.32 L 176.33,161.43 L 178.59,160.53 L 180.85,159.62 L 183.11,158.70 L 185.37,157.77 L 187.63,156.83 L 189.89,155.88 L 192.16,154.91 L 194.42,153.94 L 196.68,152.95 L 198.94,151.95 L 201.20,150.95 L 203.46,149.93 L 205.72,148.89 L 207.98,147.85 L 210.24,146.80 L 212.50,145.73 L 214.76,144.65 L 217.02,143.56 L 219.28,142.45 L 221.54,141.34 L 223.80,140.21 L 226.06,139.06 L 228.32,137.91 L 230.59,136.74 L 232.85,135.55 L 235.11,134.36 L 237.37,133.15 L 239.63,131.93 L 241.89,130.69 L 244.15,129.44 L 246.41,128.17 L 248.67,126.89 L 250.93,125.59 L 253.19,124.28 L 255.45,122.96 L 257.71,121.62 L 259.97,120.26 L 262.23,118.89 L 264.49,117.50 L 266.75,116.10 L 269.01,114.68 L 271.28,113.25 L 273.54,111.79 L 275.80,110.33 L 278.06,108.84 L 280.32,107.34 L 282.58,105.82 L 284.84,104.28 L 287.10,102.73 L 289.36,101.16 L 291.62,99.57 L 293.88,97.96 L 296.14,96.33 L 298.40,94.69 L 300.66,93.02 L 302.92,91.34 L 305.18,89.64 L 307.44,87.91 L 309.71,86.17 L 311.97,84.41 L 314.23,82.63 L 316.49,80.83 L 318.75,79.00 L 321.01,77.16 L 323.27,75.29 L 325.53,73.41 L 327.79,71.50 L 330.05,69.57 L 332.31,67.62 L 334.57,65.64 L 336.83,63.65 L 339.09,61.63 L 341.35,59.59 L 343.61,57.52 L 345.87,55.43 L 348.13,53.32 L 350.40,51.18 L 352.66,49.01 L 354.92,46.83 L 357.18,44.62 L 359.44,42.38 L 361.70,40.11 L 363.96,37.83 L 366.22,35.51 L 368.48,33.17"/>
+    <path class="c2" d="M 52.00,198.00 L 54.46,198.52 L 56.91,199.03 L 59.37,199.53 L 61.83,200.03 L 64.29,200.52 L 66.74,201.01 L 69.20,201.49 L 71.66,201.96 L 74.11,202.43 L 76.57,202.89 L 79.03,203.35 L 81.49,203.80 L 83.94,204.24 L 86.40,204.68 L 88.86,205.12 L 91.31,205.55 L 93.77,205.97 L 96.23,206.39 L 98.69,206.80 L 101.14,207.21 L 103.60,207.61 L 106.06,208.01 L 108.51,208.41 L 110.97,208.79 L 113.43,209.18 L 115.89,209.56 L 118.34,209.93 L 120.80,210.30 L 123.26,210.67 L 125.71,211.03 L 128.17,211.38 L 130.63,211.74 L 133.09,212.08 L 135.54,212.43 L 138.00,212.77 L 140.46,213.10 L 142.91,213.43 L 145.37,213.76 L 147.83,214.08 L 150.29,214.40 L 152.74,214.72 L 155.20,215.03 L 157.66,215.33 L 160.11,215.64 L 162.57,215.94 L 165.03,216.23 L 167.49,216.53 L 169.94,216.81 L 172.40,217.10 L 174.86,217.38 L 177.31,217.66 L 179.77,217.93 L 182.23,218.21 L 184.69,218.47 L 187.14,218.74 L 189.60,219.00 L 192.06,219.26 L 194.51,219.51 L 196.97,219.77 L 199.43,220.01 L 201.89,220.26 L 204.34,220.50 L 206.80,220.74 L 209.26,220.98 L 211.71,221.21 L 214.17,221.44 L 216.63,221.67 L 219.09,221.90 L 221.54,222.12 L 224.00,222.34 L 226.46,222.56 L 228.91,222.77 L 231.37,222.98 L 233.83,223.19 L 236.29,223.40 L 238.74,223.61 L 241.20,223.81 L 243.66,224.01 L 246.11,224.20 L 248.57,224.40 L 251.03,224.59 L 253.49,224.78 L 255.94,224.97 L 258.40,225.15 L 260.86,225.33 L 263.31,225.51 L 265.77,225.69 L 268.23,225.87 L 270.69,226.04 L 273.14,226.21 L 275.60,226.38 L 278.06,226.55 L 280.51,226.72 L 282.97,226.88 L 285.43,227.04 L 287.89,227.20 L 290.34,227.36 L 292.80,227.51 L 295.26,227.67 L 297.71,227.82 L 300.17,227.97 L 302.63,228.12 L 305.09,228.26 L 307.54,228.41 L 310.00,228.55 L 312.46,228.69 L 314.91,228.83 L 317.37,228.97 L 319.83,229.10 L 322.29,229.24 L 324.74,229.37 L 327.20,229.50 L 329.66,229.63 L 332.11,229.76 L 334.57,229.88 L 337.03,230.01 L 339.49,230.13 L 341.94,230.25 L 344.40,230.37 L 346.86,230.49 L 349.31,230.61 L 351.77,230.72 L 354.23,230.84 L 356.69,230.95 L 359.14,231.06 L 361.60,231.17 L 364.06,231.28 L 366.51,231.39 L 368.97,231.49 L 371.43,231.60 L 373.89,231.70 L 376.34,231.80 L 378.80,231.90 L 381.26,232.00 L 383.71,232.10 L 386.17,232.20 L 388.63,232.29 L 391.09,232.39 L 393.54,232.48 L 396.00,232.58"/>
+    <line class="c4 dash" x1="189.6" y1="240.0" x2="189.6" y2="156.0"/>
+    <line class="c4 dash" x1="52.0" y1="156.0" x2="189.6" y2="156.0"/>
+    <line class="c4 dash" x1="52.0" y1="219.0" x2="189.6" y2="219.0"/>
+    <circle class="dot" cx="52.0" cy="198.0" r="3.5"/>
+    <circle class="dot" cx="189.6" cy="156.0" r="3.5"/>
+    <circle class="dot" cx="327.2" cy="72.0" r="3.5"/>
+    <circle class="dot" cx="189.6" cy="219.0" r="3.5"/>
+    <text class="mut" data-lang="en" x="179.3" y="147.6" text-anchor="end">(2, 200)</text><text class="mut" data-lang="zh" x="179.3" y="147.6" text-anchor="end">(2, 200)</text>
+    <text class="mut" data-lang="en" x="316.9" y="67.8" text-anchor="end">(4, 400)</text><text class="mut" data-lang="zh" x="316.9" y="67.8" text-anchor="end">(4, 400)</text>
+    <text class="mut" data-lang="en" x="199.9" y="207.2" text-anchor="start">(2, 50)</text><text class="mut" data-lang="zh" x="199.9" y="207.2" text-anchor="start">(2, 50)</text>
+    <text class="lbl c1t" data-lang="en" x="285.9" y="42.6" text-anchor="end">growth: k &gt; 0</text><text class="lbl c1t" data-lang="zh" x="285.9" y="42.6" text-anchor="end">增长：k &gt; 0</text>
+    <text class="lbl c2t" data-lang="en" x="389.1" y="189.6" text-anchor="end">decay: k &lt; 0</text><text class="lbl c2t" data-lang="zh" x="389.1" y="189.6" text-anchor="end">衰减：k &lt; 0</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 2. Growth $N = 100 \cdot 2^{t/2}$ and decay $N = 100 \cdot 2^{-t/2}$, which are $N = 100\,e^{kt}$ with $k = \pm\tfrac{\ln 2}{2} \approx \pm 0.347$. Both start at $N_{0} = 100$. The growth curve doubles every $2$ units of time ($100 \to 200 \to 400$); the decay curve halves in the same time ($100 \to 50$), so the doubling time and the half-life are both $\tfrac{\ln 2}{|k|} = 2$. The decay curve approaches the horizontal asymptote $N = 0$ but never reaches it.</span><span data-lang="zh">图 2. 增长曲线 $N = 100 \cdot 2^{t/2}$ 与衰减曲线 $N = 100 \cdot 2^{-t/2}$，即 $N = 100\,e^{kt}$，其中 $k = \pm\tfrac{\ln 2}{2} \approx \pm 0.347$。两者都从 $N_{0} = 100$ 出发。增长曲线每经过 $2$ 个时间单位翻一倍（$100 \to 200 \to 400$）；衰减曲线在同样时间内减半（$100 \to 50$），所以倍增时间（<code>doubling time</code>）与半衰期（<code>half-life</code>）都等于 $\tfrac{\ln 2}{|k|} = 2$。衰减曲线趋近水平渐近线 $N = 0$，但永远达不到。</span></figcaption>
+  </figure>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.6: Carbon-14 dating [Paper 2 · GDC]</span><span data-lang="zh">A2.6 例题：碳-14 测年 [试卷 2 · GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Carbon-14 has a half-life of $5730$ years. (a) Find the decay constant $k$. (b) A sample contains $35\%$ of its original C-14. Estimate its age to the nearest year.</span><span data-lang="zh">碳-14（<code>Carbon-14</code>）半衰期为 $5730$ 年。(a) 求衰减常数 $k$。(b) 某样本含原 C-14 的 $35\%$，估计样本年龄（精确到年）。</span></p>
   </div>
@@ -1332,13 +1464,15 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="worked-solution">
     <p data-lang="en"><strong>(a) Decay constant.</strong> At $t = t_{1/2} = 5730$, $N(t)/N_{0} = 1/2$. From the model $N(t) = N_{0}e^{kt}$:</p>
     <p data-lang="zh"><strong>(a) 衰减常数。</strong>$t = t_{1/2} = 5730$ 时 $N(t)/N_{0} = 1/2$。代入 $N(t) = N_{0}e^{kt}$：</p>
-    $$ e^{5730\,k} \;=\; \tfrac{1}{2} \;\Longrightarrow\; 5730\,k \;=\; \ln(1/2) \;=\; -\ln 2 \;\Longrightarrow\; k \;=\; -\tfrac{\ln 2}{5730} \;\approx\; -1.210 \times 10^{-4}\text{ yr}^{-1}. $$
+    $$ e^{5730\,k} \;=\; \tfrac{1}{2} \;\Longrightarrow\; 5730\,k \;=\; \ln(1/2) \;=\; -\ln 2 \;\Longrightarrow\; k \;=\; -\tfrac{\ln 2}{5730} \;\approx\; -1.210 \times 10^{-4}\,\mathrm{yr}^{-1}. $$
     <p data-lang="en"><strong>(b) Age estimate.</strong> Set $N(t)/N_{0} = 0.35$:</p>
     <p data-lang="zh"><strong>(b) 估算年龄。</strong>令 $N(t)/N_{0} = 0.35$：</p>
-    $$ e^{kt} \;=\; 0.35 \;\Longrightarrow\; t \;=\; \frac{\ln(0.35)}{k} \;=\; \frac{\ln(0.35)}{-\ln(2)/5730} \;=\; -\frac{5730 \ln(0.35)}{\ln 2} \;\approx\; 8678\text{ years}. $$
+    $$ e^{kt} \;=\; 0.35 \;\Longrightarrow\; t \;=\; \frac{\ln(0.35)}{k} \;=\; \frac{\ln(0.35)}{-\ln(2)/5730} \;=\; -\frac{5730 \ln(0.35)}{\ln 2} \;\approx\; 8679. $$
+    <p data-lang="en">So the sample is about $8679$ years old.</p>
+    <p data-lang="zh">所以样本年龄约为 $8679$ 年。</p>
 
-    <p data-lang="en"><strong>Sanity check.</strong> $0.35$ is between $0.25$ and $0.5$, so the age should be between $5730$ (one half-life) and $11460$ (two half-lives). $8678$ falls in that range. ✓</p>
-    <p data-lang="zh"><strong>自我验证。</strong>$0.35$ 介于 $0.25$ 与 $0.5$ 之间，故年龄应在 $5730$（一个半衰期）与 $11460$（两个半衰期）之间。$8678$ 落在该范围。 ✓</p>
+    <p data-lang="en"><strong>Sanity check.</strong> $0.35$ is between $0.25$ and $0.5$, so the age should be between $5730$ (one half-life) and $11460$ (two half-lives). $8679$ falls in that range. ✓</p>
+    <p data-lang="zh"><strong>自我验证。</strong>$0.35$ 介于 $0.25$ 与 $0.5$ 之间，故年龄应在 $5730$（一个半衰期）与 $11460$（两个半衰期）之间。$8679$ 落在该范围。 ✓</p>
   </div>
   </details>
 
@@ -1356,15 +1490,15 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="concept-box" data-lang="en">
-    <strong style="color: var(--accent);">Why $e$? Continuous compounding as a limit</strong>
+    <strong style="color: var(--accent);">Why Euler's number? Continuous compounding as a limit</strong>
     The discrete model $A(t) = P(1+r/n)^{nt}$ compounds $n$ times per year. As compounding gets more frequent ($n \to \infty$), the classic limit $\lim_{n\to\infty}(1+r/n)^{n} = e^{r}$ takes over, so $A(t) \to Pe^{rt}$. This is exactly why continuous growth and decay use $e^{kt}$: it is the limiting case of compounding infinitely often.
   </div>
   <div class="concept-box" data-lang="zh">
-    <strong style="color: var(--accent);">为何是 $e$？连续复利作为极限</strong>
+    <strong style="color: var(--accent);">为何用欧拉数？连续复利作为极限</strong>
     离散模型 $A(t) = P(1+r/n)^{nt}$ 每年计息 $n$ 次。当计息越来越频繁（$n \to \infty$）时，经典极限 $\lim_{n\to\infty}(1+r/n)^{n} = e^{r}$ 起作用，故 $A(t) \to Pe^{rt}$。这正是连续增长/衰减模型采用 $e^{kt}$ 的原因：它是无限频繁计息的极限情形。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.6b: Discrete compounding vs. the continuous limit</span><span data-lang="zh">A2.6b 例题：离散复利与连续极限的比较</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A2.6b: Discrete compounding vs. the continuous limit [Paper 2 · GDC]</span><span data-lang="zh">A2.6b 例题：离散复利与连续极限的比较 [试卷 2 · GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">An amount of $5000$ dollars is invested at a nominal annual rate of $4\%$, compounded quarterly. (a) Find the balance after $10$ years. (b) Compare it to continuous compounding at the same nominal rate.</span><span data-lang="zh">本金 $5000$ 美元以名义年利率 $4\%$ 按季度复利投资。(a) 求 $10$ 年后的余额。(b) 与相同名义利率下的连续复利比较。</span></p>
   </div>
@@ -1412,8 +1546,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="concept-box" data-course="hl">
     <strong><span data-lang="en">HL exam format</span><span data-lang="zh">HL 考试形式</span></strong>
-    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) are 2 hours each and are each worth 30%; both have a Section A of short-response questions and a Section B of extended-response questions, all compulsory. Paper 3 (HL only, technology required) is 1 hour, worth 20%, with two compulsory extended-response questions. The external papers total 5 hours (80%); the internal assessment, a mathematical exploration, is the other 20%.</p>
-    <p data-lang="zh">Paper 1（不允许技术工具）与 Paper 2（必须使用技术工具）各 2 小时，各占 30%；两卷均有 Section A 短答题与 Section B 长答题，全部必答。Paper 3（仅 HL，必须使用技术工具）1 小时，占 20%，含两道必答长答题。外部考试共 5 小时（80%）；内部评估（<code>internal assessment</code>，数学探究 <code>exploration</code>）占其余 20%。</p>
+    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) are 2 hours each and are each worth 30%; both have a Section A of short-response questions and a Section B of extended-response questions, all compulsory. Paper 3 (HL only, technology required) is worth 20% and has two compulsory extended-response questions. The three external papers together are worth 80%; the internal assessment, a mathematical exploration, is the other 20%.</p>
+    <p data-lang="zh">Paper 1（不允许技术工具）与 Paper 2（必须使用技术工具）各 2 小时，各占 30%；两卷均有 Section A 短答题与 Section B 长答题，全部必答。Paper 3（仅 HL，必须使用技术工具）占 20%，含两道必答长答题。三份外部试卷合计占 80%；内部评估（<code>internal assessment</code>，数学探究 <code>exploration</code>）占其余 20%。</p>
   </div>
 
   <div class="concept-box" data-course="sl">
@@ -1583,11 +1717,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="section-label" data-lang="zh">下一步</div>
   <h2><span data-lang="en">IB Paper-Style Practice</span><span data-lang="zh">IB 试卷风格练习</span></h2>
   <div style="background:var(--accent-light);border-left:4px solid var(--accent);border-radius:var(--radius);padding:20px 24px;margin:12px 0;">
-    <p data-lang="en" style="margin-bottom:16px;">A2 Practice + Solutions are still on the roadmap (sibling of A1/A3/A4). When they ship they'll live under <code>Practice Questions/Unit_A2_*.html</code>. For now, the A1 and A3 practice sets give you scaffolded warmup on adjacent Topic 1 material.</p>
-    <p data-lang="zh" style="margin-bottom:16px;">A2 配套的 Practice + Solutions 仍在排期（与 A1/A3/A4 并列）。上线后将位于 <code>Practice Questions/Unit_A2_*.html</code>。在此之前，A1 与 A3 的练习题可作为 Topic 1 相邻内容的过渡热身。</p>
+    <p data-lang="en" style="margin-bottom:16px;">IB exam-style questions for this unit: short and extended response, with and without technology, with worked solutions. Use them after the in-page quiz and flashcards.</p>
+    <p data-lang="zh" style="margin-bottom:16px;">本单元的 IB 考试风格题：短答与长答，含不使用与使用技术工具的题目，配解题过程。建议在做完本页测验与闪卡后再来。</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <a href="../Practice%20Questions/Unit_A1_Sequences_and_Series_Practice.html" style="display:inline-block;padding:10px 22px;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;"><span data-lang="en">A1 Practice →</span><span data-lang="zh">A1 练习题 →</span></a>
-      <a href="../Practice%20Questions/Unit_A3_Combinatorics_Practice.html" style="display:inline-block;padding:10px 22px;background:#fff;color:var(--accent);text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;border:1px solid var(--accent);"><span data-lang="en">A3 Practice →</span><span data-lang="zh">A3 练习题 →</span></a>
+      <a href="../Practice%20Questions/Unit_A2_Exponents_and_Logarithms_Practice.html" style="display:inline-block;padding:10px 22px;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font-weight:600;font-size:.9rem;"><span data-lang="en">Practice Questions →</span><span data-lang="zh">练习题 →</span></a>
     </div>
   </div>
 </section>
@@ -1626,8 +1759,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
         <div class="card-icon icon-purple">★</div>
         <div class="card-title"><span data-lang="en">If you're going for a 7</span><span data-lang="zh">如果你目标是 7 分</span></div>
       </div>
-      <p style="font-size: 0.95rem;" data-lang="en">Read straight through. Open every <code>▸ Going deeper</code> details block: that's where derivations and the "why $a^0 = 1$" justification live. Practice fluency with logarithm laws until you can manipulate $\log(xy)$, $\log(x/y)$, $\log(x^n)$ in either direction at speed. Re-do the quiz with no hints.</p>
-      <p style="font-size: 0.95rem;" data-lang="zh">从头读到尾。打开每个 <code>▸ Going deeper</code> 折叠块：推导和"为什么 $a^0 = 1$"的解释都在里面。把对数运算律练到滚瓜烂熟：$\log(xy)$、$\log(x/y)$、$\log(x^n)$ 双向都能秒切。再做一遍测验不看提示。</p>
+      <p style="font-size: 0.95rem;" data-lang="en">Read straight through, including every First Principles box and the <code>▸ Going deeper</code> block: that's where derivations and the "why $a^0 = 1$" justification live. Practice fluency with logarithm laws until you can manipulate $\log(xy)$, $\log(x/y)$, $\log(x^n)$ in either direction at speed. Re-do the quiz with no hints.</p>
+      <p style="font-size: 0.95rem;" data-lang="zh">从头读到尾，包括每个"第一性原理"框和 <code>▸ Going deeper</code> 折叠块：推导和"为什么 $a^0 = 1$"的解释都在里面。把对数运算律练到滚瓜烂熟：$\log(xy)$、$\log(x/y)$、$\log(x^n)$ 双向都能秒切。再做一遍测验不看提示。</p>
     </div>
   </div>
 
@@ -2016,6 +2149,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -2087,10 +2226,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();

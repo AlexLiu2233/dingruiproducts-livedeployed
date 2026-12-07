@@ -407,20 +407,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -449,8 +457,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <meta name="dingrui:courses" content="hl,sl">
@@ -474,7 +482,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -495,7 +503,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -539,7 +547,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">23 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">22 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
         <a class="sidebar-course-link" href="Unit_A1_Sequences_and_Series.html"><span data-lang="en">Unit A1: Sequences &amp; Series</span><span data-lang="zh">单元 A1：数列与级数</span></a>
         <a class="sidebar-course-link" href="Unit_A2_Exponents_and_Logarithms.html"><span data-lang="en">Unit A2: Exponents &amp; Logarithms</span><span data-lang="zh">单元 A2：指数与对数</span></a>
@@ -551,7 +559,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
         <a class="sidebar-course-link" href="Unit_B3_Functions_with_Asymptotes.html"><span data-lang="en">Unit B3: Functions with Asymptotes</span><span data-lang="zh">单元 B3：含渐近线的函数</span></a>
         <a class="sidebar-course-link" href="Unit_B4_Trigonometric_Functions.html"><span data-lang="en">Unit B4: Trigonometric Functions</span><span data-lang="zh">单元 B4：三角函数</span></a>
         <a class="sidebar-course-link" href="Unit_B5_Transformations_of_Graphs_and_Functions.html"><span data-lang="en">Unit B5: Transformations of Graphs and Functions</span><span data-lang="zh">单元 B5：图像与函数的变换</span></a>
-        <a class="sidebar-course-link" href="https://www.dingruischolars.com/signup?utm_source=notes&utm_medium=crosslink_lock&utm_campaign=ib_math_hl&utm_content=unit_e2_techniques_of_differential_calculus__gated_en"><span data-lang="en">Unit C: Geometry</span><span data-lang="zh">单元 C：几何</span></a>
         <a class="sidebar-course-link" href="Unit_C1_Surface_Areas_Volumes_Circles.html"><span data-lang="en">Unit C1: Surface Areas, Volumes and Measurement in Circles</span><span data-lang="zh">单元 C1：表面积、体积与圆的度量</span></a>
         <a class="sidebar-course-link" href="Unit_C2_Trigonometry_Applications.html"><span data-lang="en">Unit C2: Trigonometry and its Applications</span><span data-lang="zh">单元 C2：三角学及其应用</span></a>
         <a class="sidebar-course-link" href="Unit_C3_Vectors.html"><span data-lang="en">Unit C3: Vectors</span><span data-lang="zh">单元 C3：向量</span></a>
@@ -577,13 +584,17 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="hero-overline">IB Mathematics: Analysis &amp; Approaches HL · 鼎睿学苑</div>
   <h1><span data-lang="en">Unit E2: Techniques<br>of Differential Calculus</span><span data-lang="zh">单元 E2：微分技巧</span></h1>
   <p class="hero-sub">
-    <span data-lang="en">The toolkit unit. Where E1 builds the derivative from a limit, E2 supplies the four rules that let you differentiate every elementary function in the AA syllabus: the chain rule for composites, the product and quotient rules for combinations, and the standard derivatives of $\sin x$, $\cos x$, $e^{x}$, and $\ln x$ (HL adds $\tan x$ and the reciprocal, inverse trig and base-$a$ derivatives). The HL sections add implicit differentiation (for curves where $y$ cannot be isolated) and logarithmic differentiation (for awkward products of powers).</span><span data-lang="zh">本单元是工具箱。E1 由极限建立导数，E2 给出可对 AA 大纲中每个初等函数求导的四条规则：复合函数的链式法则（<code>chain rule</code>），组合函数的乘积与商法则（<code>product / quotient rules</code>），以及 $\sin x$、$\cos x$、$e^{x}$、$\ln x$ 的标准导数（HL 另加 $\tan x$ 及倒数三角、反三角与以 $a$ 为底的导数）。HL 部分增补隐函数求导（适用于 $y$ 无法显式解出的曲线）和对数求导法（适用于幂次组合复杂的函数）。</span>
+    <span data-lang="en">The toolkit unit. E1 builds the derivative from a limit; E2 supplies the rules that differentiate every elementary function in your course. The chain rule handles composites, and the product and quotient rules handle combinations.</span><span data-lang="zh">本单元是工具箱。E1 由极限建立导数，E2 给出可对本课程中每个初等函数求导的规则。复合函数用链式法则（<code>chain rule</code>），函数的积与商用乘积法则与商法则（<code>product / quotient rules</code>）。</span>
+  </p>
+  <p class="hero-sub" data-course="hl">
+    <span data-lang="en">You also learn the standard derivatives of $\sin x$, $\cos x$, $e^{x}$ and $\ln x$. HL adds $\tan x$ and the reciprocal, inverse trig and base-$a$ derivatives, plus implicit differentiation (for curves where $y$ cannot be isolated) and logarithmic differentiation (for awkward products of powers).</span><span data-lang="zh">你还将学习 $\sin x$、$\cos x$、$e^{x}$、$\ln x$ 的标准导数。HL 另加 $\tan x$ 及倒数三角、反三角与以 $a$ 为底的导数，以及隐函数求导（适用于 $y$ 无法显式解出的曲线）和对数求导法（适用于幂次组合复杂的函数）。</span>
+  </p>
+  <p class="hero-sub" data-course="sl">
+    <span data-lang="en">You also learn the standard derivatives of $\sin x$, $\cos x$, $e^{x}$ and $\ln x$, and how to find second derivatives.</span><span data-lang="zh">你还将学习 $\sin x$、$\cos x$、$e^{x}$、$\ln x$ 的标准导数，以及如何求二阶导数。</span>
   </p>
   <div class="hero-meta">
     <span class="chip chip-maroon" data-course="hl">IB AA HL · Topic 5.3 / 5.6 / 5.7 / 5.14 / 5.15</span>
-    <span class="chip chip-purple" data-course="hl"><span data-lang="en">6 Concepts · SL + HL mix</span><span data-lang="zh">6 个核心概念 · SL + HL 混合</span></span>
     <span class="chip chip-maroon" data-course="sl">IB AA SL · Topic 5.3 / 5.6 / 5.7</span>
-    <span class="chip chip-purple" data-course="sl"><span data-lang="en">4 Sections · SL</span><span data-lang="zh">4 个小节 · SL</span></span>
   </div>
 </section>
 
@@ -642,7 +653,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     单独的常数导数为零：$\dfrac{d}{dx}(c) = 0$。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example E2.1: recap from E1</span><span data-lang="zh">E2.1 例题：E1 回顾</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example E2.1a: recap from E1</span><span data-lang="zh">E2.1a 例题：E1 回顾</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Differentiate $h(x) = 5x^{4} - \dfrac{3}{x^{2}} + 7\sqrt{x} - 11$.</span><span data-lang="zh">求 $h(x) = 5x^{4} - \dfrac{3}{x^{2}} + 7\sqrt{x} - 11$ 的导数。</span></p>
   </div>
@@ -660,7 +671,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </details>
 
   <div class="concept-box orange">
-    <strong style="color: var(--orange);"><span data-lang="en">Common slip</span><span data-lang="zh">常见失误</span></strong>
+    <strong style="color: var(--orange);"><span data-lang="en">Sign check</span><span data-lang="zh">符号检查</span></strong>
     <span data-lang="en">A negative exponent stays negative under the power rule. The derivative of $x^{-2}$ is $-2 x^{-3}$, not $-2 x^{-1}$. The exponent decreases by one regardless of sign.</span><span data-lang="zh">负指数在幂法则下仍为负。$x^{-2}$ 的导数是 $-2 x^{-3}$，不是 $-2 x^{-1}$。无论符号如何，指数都减 $1$。</span>
   </div>
 
@@ -693,11 +704,11 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <text class="mut" data-lang="en" x="60.0" y="126.0" text-anchor="middle">−2</text>
       <text class="mut" data-lang="zh" x="60.0" y="126.0" text-anchor="middle">−2</text>
       <line class="ax" x1="140.0" y1="106.0" x2="140.0" y2="114.0"/>
-      <text class="mut" data-lang="en" x="131.0" y="126.0" text-anchor="middle">−1</text>
-      <text class="mut" data-lang="zh" x="131.0" y="126.0" text-anchor="middle">−1</text>
+      <text class="mut" data-lang="en" x="132.0" y="126.0" text-anchor="end">−1</text>
+      <text class="mut" data-lang="zh" x="132.0" y="126.0" text-anchor="end">−1</text>
       <line class="ax" x1="300.0" y1="106.0" x2="300.0" y2="114.0"/>
-      <text class="mut" data-lang="en" x="291.0" y="126.0" text-anchor="middle">1</text>
-      <text class="mut" data-lang="zh" x="291.0" y="126.0" text-anchor="middle">1</text>
+      <text class="mut" data-lang="en" x="308.0" y="126.0" text-anchor="start">1</text>
+      <text class="mut" data-lang="zh" x="308.0" y="126.0" text-anchor="start">1</text>
       <line class="ax" x1="380.0" y1="106.0" x2="380.0" y2="114.0"/>
       <text class="mut" data-lang="en" x="380.0" y="126.0" text-anchor="middle">2</text>
       <text class="mut" data-lang="zh" x="380.0" y="126.0" text-anchor="middle">2</text>
@@ -705,11 +716,11 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <text class="mut" data-lang="en" x="60.0" y="373.5" text-anchor="middle">−2</text>
       <text class="mut" data-lang="zh" x="60.0" y="373.5" text-anchor="middle">−2</text>
       <line class="ax" x1="140.0" y1="353.5" x2="140.0" y2="361.5"/>
-      <text class="mut" data-lang="en" x="131.0" y="373.5" text-anchor="middle">−1</text>
-      <text class="mut" data-lang="zh" x="131.0" y="373.5" text-anchor="middle">−1</text>
+      <text class="mut" data-lang="en" x="132.0" y="373.5" text-anchor="end">−1</text>
+      <text class="mut" data-lang="zh" x="132.0" y="373.5" text-anchor="end">−1</text>
       <line class="ax" x1="300.0" y1="353.5" x2="300.0" y2="361.5"/>
-      <text class="mut" data-lang="en" x="291.0" y="373.5" text-anchor="middle">1</text>
-      <text class="mut" data-lang="zh" x="291.0" y="373.5" text-anchor="middle">1</text>
+      <text class="mut" data-lang="en" x="308.0" y="373.5" text-anchor="start">1</text>
+      <text class="mut" data-lang="zh" x="308.0" y="373.5" text-anchor="start">1</text>
       <line class="ax" x1="380.0" y1="353.5" x2="380.0" y2="361.5"/>
       <text class="mut" data-lang="en" x="380.0" y="373.5" text-anchor="middle">2</text>
       <text class="mut" data-lang="zh" x="380.0" y="373.5" text-anchor="middle">2</text>
@@ -783,6 +794,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
+      <summary><span data-lang="en">State the power rule, the constant-multiple rule and the sum rule. Then use them to differentiate $g(x) = 4x^{3} - 5x + 2$.</span><span data-lang="zh">写出（<code>state</code>）幂法则、常数倍法则与和差法则，再用它们求 $g(x) = 4x^{3} - 5x + 2$ 的导数。</span></summary>
+      <div class="sg-a"><p data-lang="en">Power rule: $\dfrac{d}{dx}(x^{n}) = n x^{n-1}$ for any real $n$. Constant multiple: $\dfrac{d}{dx}[c \cdot f(x)] = c \cdot f'(x)$. Sum: $\dfrac{d}{dx}[u(x) + v(x)] = u'(x) + v'(x)$. So $g'(x) = 4 \cdot 3x^{2} - 5 \cdot 1 + 0 = 12x^{2} - 5$.</p><p data-lang="zh">幂法则：对任意实数 $n$，$\dfrac{d}{dx}(x^{n}) = n x^{n-1}$。常数倍法则：$\dfrac{d}{dx}[c \cdot f(x)] = c \cdot f'(x)$。和差法则：$\dfrac{d}{dx}[u(x) + v(x)] = u'(x) + v'(x)$。故 $g'(x) = 4 \cdot 3x^{2} - 5 \cdot 1 + 0 = 12x^{2} - 5$。</p></div>
+    </details>
+    <details class="sg-q">
       <summary><span data-lang="en">Differentiate $f(x) = 6x^{2/3}$.</span><span data-lang="zh">求 $f(x) = 6x^{2/3}$ 的导数。</span></summary>
       <div class="sg-a"><p data-lang="en">Power rule: $f'(x) = 6 \cdot \tfrac{2}{3} x^{2/3 - 1} = 4x^{-1/3} = \dfrac{4}{\sqrt[3]{x}}$.</p><p data-lang="zh">幂法则：$f'(x) = 6 \cdot \tfrac{2}{3} x^{2/3 - 1} = 4x^{-1/3} = \dfrac{4}{\sqrt[3]{x}}$。</p></div>
     </details>
@@ -791,8 +806,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="sg-a"><p data-lang="en">Rewrite $y = x^{2} + 8x^{-1}$, so $\dfrac{dy}{dx} = 2x - 8x^{-2}$. At $x = 2$: $4 - \dfrac{8}{4} = 2$.</p><p data-lang="zh">改写为 $y = x^{2} + 8x^{-1}$，故 $\dfrac{dy}{dx} = 2x - 8x^{-2}$。在 $x = 2$ 处：$4 - \dfrac{8}{4} = 2$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">For $f(x) = 2x^{3} - 6x^{2} + 1$, find the coordinates of the points where $f'(x) = 0$.</span><span data-lang="zh">对 $f(x) = 2x^{3} - 6x^{2} + 1$，求满足 $f'(x) = 0$ 的点的坐标。</span></summary>
-      <div class="sg-a"><p data-lang="en">$f'(x) = 6x^{2} - 12x = 6x(x - 2)$, which is zero at $x = 0$ and $x = 2$. Then $f(0) = 1$ and $f(2) = 16 - 24 + 1 = -7$, so the points are $(0, 1)$ and $(2, -7)$.</p><p data-lang="zh">$f'(x) = 6x^{2} - 12x = 6x(x - 2)$，在 $x = 0$ 与 $x = 2$ 处为零。又 $f(0) = 1$，$f(2) = 16 - 24 + 1 = -7$，故两点为 $(0, 1)$ 与 $(2, -7)$。</p></div>
+      <summary><span data-lang="en">For $f(x) = 2x^{3} - 6x^{2} + 1$, find the coordinates of the points where $f'(x) = 0$, and relate each to a turning point of the graph of $f$.</span><span data-lang="zh">对 $f(x) = 2x^{3} - 6x^{2} + 1$，求满足 $f'(x) = 0$ 的点的坐标，并说明每个点对应 $f$ 图像上的哪种驻点。</span></summary>
+      <div class="sg-a"><p data-lang="en">$f'(x) = 6x^{2} - 12x = 6x(x - 2)$, which is zero at $x = 0$ and $x = 2$. Then $f(0) = 1$ and $f(2) = 16 - 24 + 1 = -7$, so the points are $(0, 1)$ and $(2, -7)$.</p><p data-lang="zh">$f'(x) = 6x^{2} - 12x = 6x(x - 2)$，在 $x = 0$ 与 $x = 2$ 处为零。又 $f(0) = 1$，$f(2) = 16 - 24 + 1 = -7$，故两点为 $(0, 1)$ 与 $(2, -7)$。</p><p data-lang="en">The sign of $f'$ changes from positive to negative at $x = 0$ and from negative to positive at $x = 2$. So $(0, 1)$ is a local maximum and $(2, -7)$ is a local minimum, as in Figure 1.</p><p data-lang="zh">$f'$ 的符号在 $x = 0$ 处由正变负，在 $x = 2$ 处由负变正。故 $(0, 1)$ 是极大值点，$(2, -7)$ 是极小值点，与图 1 的情形相同。</p></div>
     </details>
   </div>
 </section>
@@ -875,16 +890,16 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: why the chain rule has this shape</span><span data-lang="zh">▸ 深入：链式法则为何呈此形态</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">A short proof using the first-principles definition (sketch). For small $\Delta x$, define $\Delta u = g(x + \Delta x) - g(x)$ and $\Delta y = f(u + \Delta u) - f(u)$. Then</p>
-      <p data-lang="zh">用 first principles 给出粗略证明。对小的 $\Delta x$，设 $\Delta u = g(x + \Delta x) - g(x)$ 与 $\Delta y = f(u + \Delta u) - f(u)$。则</p>
-      $$ \frac{\Delta y}{\Delta x} \;=\; \frac{\Delta y}{\Delta u} \cdot \frac{\Delta u}{\Delta x}, $$
-      <p data-lang="en">provided $\Delta u \ne 0$. Taking $\Delta x \to 0$ forces $\Delta u \to 0$ (by continuity of $g$), so the right side tends to $\tfrac{dy}{du} \cdot \tfrac{du}{dx}$. A rigorous proof handles the $\Delta u = 0$ case separately, but the algebraic identity is the heart of it. This is why the chain rule reads as a product of derivatives.</p>
-      <p data-lang="zh">前提是 $\Delta u \ne 0$。令 $\Delta x \to 0$ 则 $\Delta u \to 0$（由 $g$ 的连续性），故右侧趋于 $\tfrac{dy}{du} \cdot \tfrac{du}{dx}$。严格证明须单独处理 $\Delta u = 0$，但代数恒等式就是该法则的核心。这就是链式法则呈"导数之积"形态的原因。</p>
-    </div>
-  </details>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: why the chain rule is a product</span><span data-lang="zh">第一性原理：链式法则为何是乘积</span></div>
+    <p data-lang="en">A short argument from the first-principles definition (an informal sketch). For small $\Delta x$, define $\Delta u = g(x + \Delta x) - g(x)$ and $\Delta y = f(u + \Delta u) - f(u)$. Then</p>
+    <p data-lang="zh">从第一性原理（<code>first principles</code>）的定义出发给出粗略论证。对小的 $\Delta x$，设 $\Delta u = g(x + \Delta x) - g(x)$ 与 $\Delta y = f(u + \Delta u) - f(u)$。则</p>
+    $$ \frac{\Delta y}{\Delta x} \;=\; \frac{\Delta y}{\Delta u} \cdot \frac{\Delta u}{\Delta x}, $$
+    <p data-lang="en">provided $\Delta u \ne 0$. Taking $\Delta x \to 0$ forces $\Delta u \to 0$ (by continuity of $g$), so the right side tends to $\tfrac{dy}{du} \cdot \tfrac{du}{dx}$.</p>
+    <p data-lang="zh">前提是 $\Delta u \ne 0$。令 $\Delta x \to 0$ 则 $\Delta u \to 0$（由 $g$ 的连续性），故右侧趋于 $\tfrac{dy}{du} \cdot \tfrac{du}{dx}$。</p>
+    <p data-lang="en">A rigorous proof handles the $\Delta u = 0$ case separately, but the algebraic identity is the heart of it. This is why the chain rule reads as a product of derivatives: a small change in $x$ is scaled by $\tfrac{du}{dx}$ into a change in $u$, and that change is scaled by $\tfrac{dy}{du}$ into a change in $y$.</p>
+    <p data-lang="zh">严格证明须单独处理 $\Delta u = 0$，但代数恒等式就是该法则的核心。这就是链式法则呈"导数之积"形态的原因：$x$ 的微小变化经 $\tfrac{du}{dx}$ 放缩为 $u$ 的变化，这一变化再经 $\tfrac{dy}{du}$ 放缩为 $y$ 的变化。</p>
+  </div>
 
   <div class="quiz" data-answer="2">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Differentiate $y = \sqrt{1 + x^{4}}$.</span><span data-lang="zh">求 $y = \sqrt{1 + x^{4}}$ 的导数。</span></div><div class="quiz-number">E2.2 · Q1</div></div>
@@ -915,12 +930,22 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Write the inner function $u$ and $\dfrac{du}{dx}$ on a separate line before combining. A typical wrong answer drops the inner derivative: $\dfrac{d}{dx}(2x - 1)^{3} = 3(2x - 1)^{2}$ is missing the factor $2$. When a question asks for the rate of change at a point, differentiate first, then substitute, and keep the answer exact unless a decimal is asked for.</p>
-    <p data-lang="zh">合并之前先把内层函数 $u$ 与 $\dfrac{du}{dx}$ 单独写一行。典型错误是漏掉内层导数：$\dfrac{d}{dx}(2x - 1)^{3} = 3(2x - 1)^{2}$ 少了因子 $2$。题目要求某点处的变化率（<code>rate of change</code>）时，先求导再代值；除非要求小数，否则保留精确值。</p>
+    <p data-lang="en">Write the inner function $u$ and $\dfrac{du}{dx}$ on a separate line before combining. Dropping the inner derivative gives a wrong answer: $\dfrac{d}{dx}(2x - 1)^{3} = 3(2x - 1)^{2}$ is missing the factor $2$.</p>
+    <p data-lang="zh">合并之前先把内层函数 $u$ 与 $\dfrac{du}{dx}$ 单独写一行。漏掉内层导数会得到错误答案：$\dfrac{d}{dx}(2x - 1)^{3} = 3(2x - 1)^{2}$ 少了因子 $2$。</p>
+    <p data-lang="en">When a question asks for the rate of change at a point, differentiate first, then substitute, and keep the answer exact unless a decimal is asked for.</p>
+    <p data-lang="zh">题目要求某点处的变化率（<code>rate of change</code>）时，先求导再代值；除非要求小数，否则保留精确值。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the chain rule in both forms. Then differentiate $y = (x^{2} - 3)^{4}$.</span><span data-lang="zh">用两种形式写出链式法则，再求 $y = (x^{2} - 3)^{4}$ 的导数。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\dfrac{dy}{dx} = \dfrac{dy}{du} \cdot \dfrac{du}{dx}$, or $\bigl(f(g(x))\bigr)' = f'(g(x)) \cdot g'(x)$. With $u = x^{2} - 3$: $\dfrac{dy}{dx} = 4(x^{2} - 3)^{3} \cdot 2x = 8x(x^{2} - 3)^{3}$.</p><p data-lang="zh">$\dfrac{dy}{dx} = \dfrac{dy}{du} \cdot \dfrac{du}{dx}$，或 $\bigl(f(g(x))\bigr)' = f'(g(x)) \cdot g'(x)$。取 $u = x^{2} - 3$：$\dfrac{dy}{dx} = 4(x^{2} - 3)^{3} \cdot 2x = 8x(x^{2} - 3)^{3}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Identify the outer and inner functions of $y = e^{\sin x}$ and of $y = (\ln x)^{3}$, then differentiate each.</span><span data-lang="zh">识别（<code>identify</code>）$y = e^{\sin x}$ 与 $y = (\ln x)^{3}$ 的外层函数与内层函数，再分别求导。</span></summary>
+      <div class="sg-a"><p data-lang="en">For $y = e^{\sin x}$: outer $e^{u}$, inner $u = \sin x$, so $\dfrac{dy}{dx} = e^{\sin x} \cdot \cos x = \cos x \, e^{\sin x}$. For $y = (\ln x)^{3}$: outer $u^{3}$, inner $u = \ln x$, so $\dfrac{dy}{dx} = 3(\ln x)^{2} \cdot \dfrac{1}{x} = \dfrac{3(\ln x)^{2}}{x}$.</p><p data-lang="zh">对 $y = e^{\sin x}$：外层 $e^{u}$，内层 $u = \sin x$，故 $\dfrac{dy}{dx} = e^{\sin x} \cdot \cos x = \cos x \, e^{\sin x}$。对 $y = (\ln x)^{3}$：外层 $u^{3}$，内层 $u = \ln x$，故 $\dfrac{dy}{dx} = 3(\ln x)^{2} \cdot \dfrac{1}{x} = \dfrac{3(\ln x)^{2}}{x}$。</p></div>
+    </details>
     <details class="sg-q">
       <summary><span data-lang="en">Differentiate $y = (5 - 2x)^{4}$.</span><span data-lang="zh">求 $y = (5 - 2x)^{4}$ 的导数。</span></summary>
       <div class="sg-a"><p data-lang="en">Outer $u^{4}$, inner $u = 5 - 2x$ with $u' = -2$. So $\dfrac{dy}{dx} = 4(5 - 2x)^{3} \cdot (-2) = -8(5 - 2x)^{3}$.</p><p data-lang="zh">外层 $u^{4}$，内层 $u = 5 - 2x$，$u' = -2$。故 $\dfrac{dy}{dx} = 4(5 - 2x)^{3} \cdot (-2) = -8(5 - 2x)^{3}$。</p></div>
@@ -976,6 +1001,31 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     商法则口诀："分母乘分子的导数，减分子乘分母的导数，再除以分母的平方。"顺序很重要（由减号决定）。
   </div>
 
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the product rule</span><span data-lang="zh">第一性原理：乘积法则</span></div>
+    <p data-lang="en">Let $y = u(x)\,v(x)$, where $u$ and $v$ are differentiable. From the definition of the derivative,</p>
+    <p data-lang="zh">设 $y = u(x)\,v(x)$，其中 $u$、$v$ 可导。由导数的定义，</p>
+    $$ \frac{dy}{dx} \;=\; \lim_{h \to 0} \frac{u(x+h)\,v(x+h) - u(x)\,v(x)}{h}. $$
+    <p data-lang="en">The trick is to subtract and add the same term, $u(x+h)\,v(x)$, in the numerator. This changes nothing, but it splits the change into two pieces:</p>
+    <p data-lang="zh">技巧是在分子中减去再加上同一项 $u(x+h)\,v(x)$（<code>add and subtract</code>）。这并不改变分子，却把变化量拆成两部分：</p>
+    $$ u(x+h)\,v(x+h) - u(x)\,v(x) \;=\; u(x+h)\bigl[v(x+h) - v(x)\bigr] \;+\; v(x)\bigl[u(x+h) - u(x)\bigr]. $$
+    <p data-lang="en">Divide by $h$ and let $h \to 0$. The first piece tends to $u(x)\,v'(x)$, because $u(x+h) \to u(x)$ (a differentiable function is continuous). The second piece tends to $v(x)\,u'(x)$. Hence $\dfrac{dy}{dx} = u'(x)\,v(x) + u(x)\,v'(x)$. $\square$</p>
+    <p data-lang="zh">除以 $h$ 并令 $h \to 0$。第一部分趋于 $u(x)\,v'(x)$，因为 $u(x+h) \to u(x)$（可导函数必连续）。第二部分趋于 $v(x)\,u'(x)$。故 $\dfrac{dy}{dx} = u'(x)\,v(x) + u(x)\,v'(x)$。$\square$</p>
+    <p data-lang="en">Picture a rectangle with sides $u$ and $v$. When both sides grow a little, the area gains a strip $u\,\Delta v$ and a strip $v\,\Delta u$, plus a corner $\Delta u\,\Delta v$ that vanishes in the limit.</p>
+    <p data-lang="zh">设想一个边长为 $u$ 与 $v$ 的矩形。两边都略微增长时，面积增加一条 $u\,\Delta v$ 与一条 $v\,\Delta u$，另有一个角块 $\Delta u\,\Delta v$，它在极限中消失。</p>
+  </div>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: Leibniz and the first calculus paper (1684)</span><span data-lang="zh">历史：莱布尼茨与第一篇微积分论文（1684 年）</span></div>
+    <p data-lang="en">In 1684 Gottfried Wilhelm Leibniz (1646-1716) published a short paper, <em>Nova Methodus pro Maximis et Minimis</em> (A new method for maxima and minima), in the Leipzig journal <em>Acta Eruditorum</em>. It is generally regarded as the first printed account of the differential calculus.</p>
+    <p data-lang="zh">1684 年，戈特弗里德·威廉·莱布尼茨（Gottfried Wilhelm Leibniz，1646-1716）在莱比锡的期刊 <em>Acta Eruditorum</em>（《学者学报》）上发表了一篇短文 <em>Nova Methodus pro Maximis et Minimis</em>（《求极大值与极小值的新方法》）。一般认为这是关于微分学的第一篇印刷文献。</p>
+    <p data-lang="en">Leibniz wrote the small increments of $x$ and $y$ as $dx$ and $dy$, and the derivative as $\dfrac{dy}{dx}$, a notation still in use. The product rule is credited to him in the form $d(uv) = u\,dv + v\,du$, where the extra term $du\,dv$ is negligible, as in the rectangle picture above.</p>
+    <p data-lang="zh">莱布尼茨把 $x$ 与 $y$ 的微小增量记作 $dx$ 与 $dy$，把导数记作 $\dfrac{dy}{dx}$，这一记号沿用至今。乘积法则被归功于他，形式为 $d(uv) = u\,dv + v\,du$，其中多出的一项 $du\,dv$ 可以忽略，正如上面的矩形图示。</p>
+    <p data-lang="en">Isaac Newton began his method of fluxions in 1665-1666, earlier than Leibniz, but Leibniz published first, and a long priority dispute followed.</p>
+    <p data-lang="zh">牛顿在 1665-1666 年就开始发展他的流数法（<code>method of fluxions</code>），早于莱布尼茨；但莱布尼茨先发表，随后引发了一场长期的优先权之争。</p>
+    <p><a href="https://en.wikipedia.org/wiki/History_of_calculus" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: History of calculus</span><span data-lang="zh">维基百科：History of calculus（微积分史）</span></a> · <a href="https://en.wikipedia.org/wiki/Product_rule" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Product rule</span><span data-lang="zh">维基百科：Product rule（乘积法则）</span></a></p>
+  </div>
+
   <details class="sg-we" open><summary><span data-lang="en">Worked Example E2.3a: product</span><span data-lang="zh">E2.3a 例题：乘积</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Differentiate $y = (x^{2} + 1)(x^{3} - 2x)$.</span><span data-lang="zh">求 $y = (x^{2} + 1)(x^{3} - 2x)$ 的导数。</span></p>
@@ -1012,24 +1062,41 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <span data-lang="en">The numerator is $u'v - uv'$, not $uv' - u'v$. Reversing the order changes the sign of the final answer. The mnemonic "low d-high minus high d-low" puts the differentiated numerator first, which matches the formula as written.</span><span data-lang="zh">分子为 $u'v - uv'$，不是 $uv' - u'v$。次序反过来会让答案符号变反。口诀"分母乘分子的导数，减分子乘分母的导数"把"分子的导数"放在前面，与公式一致。</span>
   </div>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: deriving the quotient rule from the product rule</span><span data-lang="zh">▸ 深入：由乘积法则推商法则</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Write $y = u/v$ as $y \cdot v = u$. Differentiate both sides using the product rule on the left:</p>
-      <p data-lang="zh">把 $y = u/v$ 改写为 $y \cdot v = u$。两边对 $x$ 求导，左侧用乘积法则：</p>
-      $$ y' v + y v' \;=\; u' \;\Longrightarrow\; y' v \;=\; u' - y v' \;=\; u' - \tfrac{u}{v} v'. $$
-      <p data-lang="en">Divide by $v$ and clear fractions:</p>
-      <p data-lang="zh">两边除以 $v$ 并通分：</p>
-      $$ y' \;=\; \frac{u' v - u v'}{v^{2}}. $$
-      <p data-lang="en">So the quotient rule is not an independent axiom; it is a consequence of the product rule applied to $y v = u$. Memorising the product rule alone is enough if you can do this derivation under exam time pressure.</p>
-      <p data-lang="zh">商法则并非独立公理，而是对 $y v = u$ 使用乘积法则的推论。若考试时能临场推导，只背乘积法则也够用。</p>
-    </div>
-  </details>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the quotient rule from the product and chain rules</span><span data-lang="zh">第一性原理：由乘积法则与链式法则推出商法则</span></div>
+    <p data-lang="en">Throughout, $u$ and $v$ are differentiable and $v \neq 0$.</p>
+    <p data-lang="zh">以下设 $u$、$v$ 可导，且 $v \neq 0$。</p>
+    <p data-lang="en"><strong>Route 1.</strong> Write $y = u/v$ as $y \cdot v = u$. Differentiate both sides with respect to $x$, using the product rule on the left:</p>
+    <p data-lang="zh"><strong>方法一。</strong>把 $y = u/v$ 改写为 $y \cdot v = u$。两边对 $x$ 求导，左侧用乘积法则：</p>
+    $$ y' v + y v' \;=\; u' \;\Longrightarrow\; y' v \;=\; u' - y v' \;=\; u' - \tfrac{u}{v} v'. $$
+    <p data-lang="en">Divide by $v$ and clear fractions:</p>
+    <p data-lang="zh">两边除以 $v$ 并通分：</p>
+    $$ y' \;=\; \frac{u' v - u v'}{v^{2}}. $$
+    <p data-lang="en"><strong>Route 2.</strong> Route 1 assumes that $y$ is differentiable; this route does not. Write $y = u \cdot v^{-1}$. The chain rule gives $\dfrac{d}{dx}\bigl(v^{-1}\bigr) = -v^{-2}\,v'$, and then the product rule gives</p>
+    <p data-lang="zh"><strong>方法二。</strong>方法一默认 $y$ 可导，本方法不需要这一前提。写成 $y = u \cdot v^{-1}$。由链式法则 $\dfrac{d}{dx}\bigl(v^{-1}\bigr) = -v^{-2}\,v'$，再由乘积法则得</p>
+    $$ y' \;=\; u' \cdot v^{-1} \;+\; u \cdot \bigl(-v^{-2}\,v'\bigr) \;=\; \frac{u'}{v} - \frac{u v'}{v^{2}} \;=\; \frac{u' v - u v'}{v^{2}}. \quad \square $$
+    <p data-lang="en">So the quotient rule is not an independent axiom; it is a consequence of the product rule applied to $y v = u$. Memorising the product rule alone is enough if you can do this derivation under exam time pressure.</p>
+    <p data-lang="zh">商法则并非独立公理，而是对 $y v = u$ 使用乘积法则的推论。若考试时能临场推导，只背乘积法则也够用。</p>
+  </div>
+
+  <h3><span data-lang="en">Choosing the rule</span><span data-lang="zh">如何选择法则</span></h3>
+  <p data-lang="en">Read the structure of the function before you differentiate. The table pairs each structure with its rule and an example from this unit.</p>
+  <p data-lang="zh">求导之前先看函数的结构。下表把每种结构与对应法则及本单元中的例子配对。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Structure</span><span data-lang="zh">结构</span></th><th><span data-lang="en">Rule</span><span data-lang="zh">法则</span></th><th><span data-lang="en">Example and derivative</span><span data-lang="zh">例子与导数</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Sum of powers, roots or reciprocals</span><span data-lang="zh">幂、根式或倒数之和</span></td><td><span data-lang="en">Power rule, term by term</span><span data-lang="zh">幂法则，逐项求导</span></td><td>$x^{2} + 3x^{-1} \;\to\; 2x - 3x^{-2}$</td></tr>
+      <tr><td><span data-lang="en">Composite</span><span data-lang="zh">复合函数</span> $f(g(x))$</td><td><span data-lang="en">Chain rule</span><span data-lang="zh">链式法则</span></td><td>$(3x^{2} + 1)^{5} \;\to\; 30x(3x^{2} + 1)^{4}$</td></tr>
+      <tr><td><span data-lang="en">Product</span><span data-lang="zh">乘积</span> $f(x)\,g(x)$</td><td><span data-lang="en">Product rule</span><span data-lang="zh">乘积法则</span></td><td>$x e^{2x} \;\to\; e^{2x}(1 + 2x)$</td></tr>
+      <tr><td><span data-lang="en">Quotient with a denominator that is not a single power of</span><span data-lang="zh">分母不是单个幂的商，变量为</span> $x$</td><td><span data-lang="en">Quotient rule</span><span data-lang="zh">商法则</span></td><td>$\dfrac{x}{x^{2} + 1} \;\to\; \dfrac{1 - x^{2}}{(x^{2} + 1)^{2}}$</td></tr>
+      <tr><td><span data-lang="en">Quotient over a single power of</span><span data-lang="zh">分母为单个幂的商，变量为</span> $x$</td><td><span data-lang="en">Rewrite as a sum of powers first</span><span data-lang="zh">先改写为幂之和</span></td><td>$\dfrac{x^{2} + 1}{x} = x + x^{-1} \;\to\; 1 - x^{-2}$</td></tr>
+    </tbody>
+  </table></div>
 
   <div class="quiz" data-answer="1">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Differentiate $y = \dfrac{x^{2}}{x - 1}$.</span><span data-lang="zh">求 $y = \dfrac{x^{2}}{x - 1}$ 的导数。</span></div><div class="quiz-number">E2.3 · Q1</div></div>
     <div class="quiz-options">
-      <div class="quiz-opt" data-idx="0">$\dfrac{2x}{1}$</div>
+      <div class="quiz-opt" data-idx="0">$2x$</div>
       <div class="quiz-opt" data-idx="1">$\dfrac{x(x - 2)}{(x - 1)^{2}}$</div>
       <div class="quiz-opt" data-idx="2">$\dfrac{x^{2}}{(x - 1)^{2}}$</div>
       <div class="quiz-opt" data-idx="3">$\dfrac{3 x^{2} - 2x}{(x - 1)^{2}}$</div>
@@ -1061,19 +1128,25 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Before reaching for the quotient rule, check whether the function can be rewritten as a sum of powers, e.g. $\dfrac{x^{2} + 1}{x} = x + x^{-1}$; that route is shorter and safer. When you do use it, write $u$, $v$, $u'$ and $v'$ explicitly and keep the numerator in the order $u'v - uv'$. Simplify by factorising the numerator and leave the denominator as $(v)^{2}$ rather than expanding it.</p>
-    <p data-lang="zh">使用商法则之前，先看能否把函数改写为幂之和，如 $\dfrac{x^{2} + 1}{x} = x + x^{-1}$；这样更短也更稳。确需使用时，明确写出 $u$、$v$、$u'$、$v'$，分子保持 $u'v - uv'$ 的次序。化简时对分子因式分解，分母保留 $(v)^{2}$ 的形式，不必展开。</p>
+    <p data-lang="en">Before reaching for the quotient rule, check whether the function can be rewritten as a sum of powers, e.g. $\dfrac{x^{2} + 1}{x} = x + x^{-1}$; that route is shorter and safer.</p>
+    <p data-lang="zh">使用商法则之前，先看能否把函数改写为幂之和，如 $\dfrac{x^{2} + 1}{x} = x + x^{-1}$；这样更短也更稳。</p>
+    <p data-lang="en">When you do use it, write $u$, $v$, $u'$ and $v'$ explicitly and keep the numerator in the order $u'v - uv'$. Simplify by factorising the numerator and leave the denominator as $(v)^{2}$ rather than expanding it.</p>
+    <p data-lang="zh">确需使用时，明确写出 $u$、$v$、$u'$、$v'$，分子保持 $u'v - uv'$ 的次序。化简时对分子因式分解，分母保留 $(v)^{2}$ 的形式，不必展开。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
-      <summary><span data-lang="en">Differentiate $y = x e^{2x}$.</span><span data-lang="zh">求 $y = x e^{2x}$ 的导数。</span></summary>
-      <div class="sg-a"><p data-lang="en">Product rule with $u = x$, $v = e^{2x}$ (so $v' = 2e^{2x}$ by the chain rule): $\dfrac{dy}{dx} = e^{2x} + 2x e^{2x} = e^{2x}(1 + 2x)$.</p><p data-lang="zh">乘积法则，$u = x$，$v = e^{2x}$（由链式法则 $v' = 2e^{2x}$）：$\dfrac{dy}{dx} = e^{2x} + 2x e^{2x} = e^{2x}(1 + 2x)$。</p></div>
+      <summary><span data-lang="en">Decide whether each function needs the product rule, the quotient rule, or a rewrite as a sum of powers, then differentiate: (a) $\dfrac{x^{3} + 2}{x}$, (b) $x^{2} e^{x}$, (c) $\dfrac{e^{x}}{x^{2} + 1}$.</span><span data-lang="zh">判断（<code>decide</code>）下列函数应使用乘积法则、商法则，还是先改写为幂之和，再求导：(a) $\dfrac{x^{3} + 2}{x}$，(b) $x^{2} e^{x}$，(c) $\dfrac{e^{x}}{x^{2} + 1}$。</span></summary>
+      <div class="sg-a"><p data-lang="en">(a) Rewrite: $x^{2} + 2x^{-1}$, so the derivative is $2x - 2x^{-2} = 2x - \dfrac{2}{x^{2}}$. (b) Product rule with $u = x^{2}$, $v = e^{x}$: $2x e^{x} + x^{2} e^{x} = e^{x}(x^{2} + 2x)$. (c) Quotient rule, because the denominator is not a single power of $x$: $\dfrac{e^{x}(x^{2} + 1) - e^{x} \cdot 2x}{(x^{2} + 1)^{2}} = \dfrac{e^{x}(x - 1)^{2}}{(x^{2} + 1)^{2}}$.</p><p data-lang="zh">(a) 改写：$x^{2} + 2x^{-1}$，导数为 $2x - 2x^{-2} = 2x - \dfrac{2}{x^{2}}$。(b) 乘积法则，$u = x^{2}$，$v = e^{x}$：$2x e^{x} + x^{2} e^{x} = e^{x}(x^{2} + 2x)$。(c) 分母不是 $x$ 的单个幂，用商法则：$\dfrac{e^{x}(x^{2} + 1) - e^{x} \cdot 2x}{(x^{2} + 1)^{2}} = \dfrac{e^{x}(x - 1)^{2}}{(x^{2} + 1)^{2}}$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">Differentiate $y = \dfrac{2x + 3}{x - 1}$.</span><span data-lang="zh">求 $y = \dfrac{2x + 3}{x - 1}$ 的导数。</span></summary>
-      <div class="sg-a"><p data-lang="en">Quotient rule with $u = 2x + 3$, $v = x - 1$: $\dfrac{dy}{dx} = \dfrac{2(x - 1) - (2x + 3)(1)}{(x - 1)^{2}} = \dfrac{-5}{(x - 1)^{2}}$.</p><p data-lang="zh">商法则，$u = 2x + 3$，$v = x - 1$：$\dfrac{dy}{dx} = \dfrac{2(x - 1) - (2x + 3)(1)}{(x - 1)^{2}} = \dfrac{-5}{(x - 1)^{2}}$。</p></div>
+      <summary><span data-lang="en">State the product rule. Then differentiate $y = x e^{2x}$.</span><span data-lang="zh">写出（<code>state</code>）乘积法则，再求 $y = x e^{2x}$ 的导数。</span></summary>
+      <div class="sg-a"><p data-lang="en">$(uv)' = u'v + uv'$. Product rule with $u = x$, $v = e^{2x}$ (so $v' = 2e^{2x}$ by the chain rule): $\dfrac{dy}{dx} = e^{2x} + 2x e^{2x} = e^{2x}(1 + 2x)$.</p><p data-lang="zh">$(uv)' = u'v + uv'$。乘积法则，$u = x$，$v = e^{2x}$（由链式法则 $v' = 2e^{2x}$）：$\dfrac{dy}{dx} = e^{2x} + 2x e^{2x} = e^{2x}(1 + 2x)$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the quotient rule. Then differentiate $y = \dfrac{2x + 3}{x - 1}$.</span><span data-lang="zh">写出商法则，再求 $y = \dfrac{2x + 3}{x - 1}$ 的导数。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^{2}}$. Quotient rule with $u = 2x + 3$, $v = x - 1$: $\dfrac{dy}{dx} = \dfrac{2(x - 1) - (2x + 3)(1)}{(x - 1)^{2}} = \dfrac{-5}{(x - 1)^{2}}$.</p><p data-lang="zh">$\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^{2}}$。商法则，$u = 2x + 3$，$v = x - 1$：$\dfrac{dy}{dx} = \dfrac{2(x - 1) - (2x + 3)(1)}{(x - 1)^{2}} = \dfrac{-5}{(x - 1)^{2}}$。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">For $f(x) = \dfrac{x^{2}}{x + 1}$, find the coordinates of the points where $f'(x) = 0$.</span><span data-lang="zh">对 $f(x) = \dfrac{x^{2}}{x + 1}$，求满足 $f'(x) = 0$ 的点的坐标。</span></summary>
@@ -1190,27 +1263,78 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: where $\tfrac{d}{dx}(e^{x}) = e^{x}$ comes from</span><span data-lang="zh">▸ 深入：$\tfrac{d}{dx}(e^{x}) = e^{x}$ 的由来</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">From first principles,</p>
-      <p data-lang="zh">由定义出发，</p>
-      $$ \frac{d}{dx}(e^{x}) \;=\; \lim_{h \to 0} \frac{e^{x + h} - e^{x}}{h} \;=\; e^{x} \cdot \lim_{h \to 0} \frac{e^{h} - 1}{h}. $$
-      <p data-lang="en">The number $e$ is defined precisely so that $\lim_{h \to 0} \tfrac{e^{h} - 1}{h} = 1$. (Equivalently, $e$ is the unique base for which the slope of $a^{x}$ at $x = 0$ equals $1$.) Hence $\tfrac{d}{dx}(e^{x}) = e^{x} \cdot 1 = e^{x}$.</p>
-      <p data-lang="zh">数 $e$ 的定义就是使 $\lim_{h \to 0} \tfrac{e^{h} - 1}{h} = 1$ 的那个底数（等价地：$e$ 是使 $a^{x}$ 在 $x = 0$ 处斜率为 $1$ 的唯一底数）。故 $\tfrac{d}{dx}(e^{x}) = e^{x} \cdot 1 = e^{x}$。</p>
-      <div data-course="hl">
-        <p data-lang="en">(HL) The same calculation gives $\tfrac{d}{dx}(a^{x}) = a^{x} \ln a$, since $\lim_{h \to 0} \tfrac{a^{h} - 1}{h} = \ln a$ for any base $a &gt; 0$.</p>
-        <p data-lang="zh">（HL）同理可得 $\tfrac{d}{dx}(a^{x}) = a^{x} \ln a$，因为对任意底数 $a &gt; 0$，$\lim_{h \to 0} \tfrac{a^{h} - 1}{h} = \ln a$。</p>
-      </div>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the derivative of the exponential function</span><span data-lang="zh">第一性原理：指数函数的导数</span></div>
+    <p data-lang="en">From first principles,</p>
+    <p data-lang="zh">由定义出发，</p>
+    $$ \frac{d}{dx}(e^{x}) \;=\; \lim_{h \to 0} \frac{e^{x + h} - e^{x}}{h} \;=\; e^{x} \cdot \lim_{h \to 0} \frac{e^{h} - 1}{h}. $$
+    <p data-lang="en">The number $e$ can be defined as the base for which $\lim_{h \to 0} \tfrac{e^{h} - 1}{h} = 1$. (Equivalently, $e$ is the unique base for which the slope of $b^{x}$ at $x = 0$ equals $1$.) Hence $\tfrac{d}{dx}(e^{x}) = e^{x} \cdot 1 = e^{x}$. $\square$</p>
+    <p data-lang="zh">数 $e$ 可以定义为使 $\lim_{h \to 0} \tfrac{e^{h} - 1}{h} = 1$ 的那个底数（等价地：$e$ 是使 $b^{x}$ 在 $x = 0$ 处斜率为 $1$ 的唯一底数）。故 $\tfrac{d}{dx}(e^{x}) = e^{x} \cdot 1 = e^{x}$。$\square$</p>
+    <p data-lang="en">Figure 2 shows both facts: the tangent at $(0, 1)$ has gradient $1$, and at every point the gradient equals the height of the curve.</p>
+    <p data-lang="zh">图 2 同时展示了这两点：$(0, 1)$ 处切线的斜率为 $1$，且在每一点斜率都等于曲线的高度。</p>
+    <div data-course="hl">
+      <p data-lang="en">(HL) The same calculation gives $\tfrac{d}{dx}(a^{x}) = a^{x} \ln a$, since $\lim_{h \to 0} \tfrac{a^{h} - 1}{h} = \ln a$ for any base $a &gt; 0$.</p>
+      <p data-lang="zh">（HL）同理可得 $\tfrac{d}{dx}(a^{x}) = a^{x} \ln a$，因为对任意底数 $a &gt; 0$，$\lim_{h \to 0} \tfrac{a^{h} - 1}{h} = \ln a$。</p>
     </div>
-  </details>
+  </div>
+
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 377 477" role="img" aria-label="The graph of y = e to the power x for x from -2.2 to about 1.48, drawn with equal scales on both axes. The tangent at (0, 1) has gradient 1 and equation y = x + 1; it meets the x-axis at -1. The tangent at (1, e) has gradient e, about 2.72, and equation y = e x; it passes through the origin.">
+    <line class="ax" x1="30.0" y1="396.0" x2="353.0" y2="396.0"/>
+    <polyline class="ax" points="345.5,399.6 353.0,396.0 345.5,392.4"/>
+    <line class="ax" x1="217.0" y1="447.0" x2="217.0" y2="22.0"/>
+    <polyline class="ax" points="220.6,29.5 217.0,22.0 213.4,29.5"/>
+    <line class="ax" x1="47.0" y1="392.5" x2="47.0" y2="399.5"/>
+    <text class="mut" data-lang="en" x="47.0" y="412.0" text-anchor="middle">−2</text><text class="mut" data-lang="zh" x="47.0" y="412.0" text-anchor="middle">−2</text>
+    <line class="ax" x1="132.0" y1="392.5" x2="132.0" y2="399.5"/>
+    <text class="mut" data-lang="en" x="132.0" y="412.0" text-anchor="middle">−1</text><text class="mut" data-lang="zh" x="132.0" y="412.0" text-anchor="middle">−1</text>
+    <line class="ax" x1="302.0" y1="392.5" x2="302.0" y2="399.5"/>
+    <text class="mut" data-lang="en" x="302.0" y="412.0" text-anchor="middle">1</text><text class="mut" data-lang="zh" x="302.0" y="412.0" text-anchor="middle">1</text>
+    <line class="ax" x1="213.5" y1="311.0" x2="220.5" y2="311.0"/>
+    <text class="mut" data-lang="en" x="225.0" y="327.0" text-anchor="start">1</text><text class="mut" data-lang="zh" x="225.0" y="327.0" text-anchor="start">1</text>
+    <line class="ax" x1="213.5" y1="226.0" x2="220.5" y2="226.0"/>
+    <text class="mut" data-lang="en" x="210.0" y="230.0" text-anchor="end">2</text><text class="mut" data-lang="zh" x="210.0" y="230.0" text-anchor="end">2</text>
+    <line class="ax" x1="213.5" y1="141.0" x2="220.5" y2="141.0"/>
+    <text class="mut" data-lang="en" x="210.0" y="145.0" text-anchor="end">3</text><text class="mut" data-lang="zh" x="210.0" y="145.0" text-anchor="end">3</text>
+    <line class="ax" x1="213.5" y1="56.0" x2="220.5" y2="56.0"/>
+    <text class="mut" data-lang="en" x="210.0" y="60.0" text-anchor="end">4</text><text class="mut" data-lang="zh" x="210.0" y="60.0" text-anchor="end">4</text>
+    <text class="lbl" data-lang="en" x="349.0" y="388.0" text-anchor="end">x</text><text class="lbl" data-lang="zh" x="349.0" y="388.0" text-anchor="end">x</text>
+    <text class="lbl" data-lang="en" x="225.0" y="32.0" text-anchor="start">y</text><text class="lbl" data-lang="zh" x="225.0" y="32.0" text-anchor="start">y</text>
+    <path class="c1" d="M 30.00,386.58 L 31.95,386.36 L 33.90,386.14 L 35.85,385.91 L 37.80,385.68 L 39.75,385.44 L 41.70,385.19 L 43.65,384.94 L 45.60,384.68 L 47.55,384.42 L 49.50,384.15 L 51.45,383.88 L 53.40,383.60 L 55.35,383.31 L 57.30,383.02 L 59.25,382.71 L 61.20,382.41 L 63.15,382.09 L 65.10,381.77 L 67.05,381.44 L 69.00,381.10 L 70.95,380.75 L 72.90,380.40 L 74.84,380.04 L 76.79,379.67 L 78.74,379.29 L 80.69,378.90 L 82.64,378.50 L 84.59,378.10 L 86.54,377.68 L 88.49,377.26 L 90.44,376.82 L 92.39,376.38 L 94.34,375.92 L 96.29,375.46 L 98.24,374.98 L 100.19,374.49 L 102.14,373.99 L 104.09,373.48 L 106.04,372.96 L 107.99,372.42 L 109.94,371.88 L 111.89,371.32 L 113.84,370.75 L 115.79,370.16 L 117.74,369.56 L 119.69,368.95 L 121.64,368.32 L 123.59,367.68 L 125.54,367.02 L 127.49,366.35 L 129.44,365.66 L 131.39,364.95 L 133.34,364.23 L 135.29,363.50 L 137.24,362.74 L 139.19,361.97 L 141.14,361.18 L 143.09,360.37 L 145.04,359.55 L 146.99,358.70 L 148.94,357.84 L 150.89,356.95 L 152.84,356.04 L 154.79,355.12 L 156.74,354.17 L 158.69,353.20 L 160.64,352.20 L 162.59,351.19 L 164.53,350.15 L 166.48,349.08 L 168.43,348.00 L 170.38,346.88 L 172.33,345.74 L 174.28,344.58 L 176.23,343.38 L 178.18,342.16 L 180.13,340.91 L 182.08,339.63 L 184.03,338.33 L 185.98,336.99 L 187.93,335.62 L 189.88,334.22 L 191.83,332.78 L 193.78,331.32 L 195.73,329.82 L 197.68,328.28 L 199.63,326.71 L 201.58,325.10 L 203.53,323.46 L 205.48,321.77 L 207.43,320.05 L 209.38,318.29 L 211.33,316.49 L 213.28,314.64 L 215.23,312.75 L 217.18,310.82 L 219.13,308.84 L 221.08,306.82 L 223.03,304.75 L 224.98,302.64 L 226.93,300.47 L 228.88,298.25 L 230.83,295.98 L 232.78,293.66 L 234.73,291.29 L 236.68,288.86 L 238.63,286.37 L 240.58,283.83 L 242.53,281.23 L 244.48,278.56 L 246.43,275.84 L 248.38,273.05 L 250.33,270.20 L 252.28,267.28 L 254.22,264.29 L 256.17,261.24 L 258.12,258.11 L 260.07,254.91 L 262.02,251.64 L 263.97,248.29 L 265.92,244.86 L 267.87,241.35 L 269.82,237.76 L 271.77,234.09 L 273.72,230.33 L 275.67,226.49 L 277.62,222.56 L 279.57,218.53 L 281.52,214.41 L 283.47,210.20 L 285.42,205.89 L 287.37,201.48 L 289.32,196.96 L 291.27,192.35 L 293.22,187.62 L 295.17,182.79 L 297.12,177.84 L 299.07,172.78 L 301.02,167.60 L 302.97,162.30 L 304.92,156.87 L 306.87,151.32 L 308.82,145.65 L 310.77,139.84 L 312.72,133.89 L 314.67,127.81 L 316.62,121.59 L 318.57,115.22 L 320.52,108.71 L 322.47,102.04 L 324.42,95.22 L 326.37,88.24 L 328.32,81.10 L 330.27,73.79 L 332.22,66.32 L 334.17,58.67 L 336.12,50.84 L 338.07,42.83 L 340.02,34.64 L 341.96,26.25"/>
+    <line class="c2" x1="85.2" y1="442.8" x2="353.0" y2="175.0"/>
+    <line class="c3" x1="204.2" y1="430.7" x2="353.0" y2="26.2"/>
+    <circle class="dot" cx="217.0" cy="311.0" r="3.5"/>
+    <circle class="dot" cx="302.0" cy="164.9" r="3.5"/>
+    <circle class="dot" cx="132.0" cy="396.0" r="3.0"/>
+    <circle class="dot" cx="217.0" cy="396.0" r="3.0"/>
+    <text class="lbl c1t" data-lang="en" x="127.8" y="226.0" text-anchor="end">y = eˣ</text><text class="lbl c1t" data-lang="zh" x="127.8" y="226.0" text-anchor="end">y = eˣ</text>
+    <text class="lbl c2t" data-lang="en" x="79.3" y="440.2" text-anchor="end">y = x + 1</text><text class="lbl c2t" data-lang="zh" x="79.3" y="440.2" text-anchor="end">y = x + 1</text>
+    <text class="mut" data-lang="en" x="136.2" y="315.2" text-anchor="end">gradient 1 at (0, 1)</text><text class="mut" data-lang="zh" x="136.2" y="315.2" text-anchor="end">(0, 1) 处斜率为 1</text>
+    <text class="lbl c3t" data-lang="en" x="269.7" y="60.2" text-anchor="end">y = ex</text><text class="lbl c3t" data-lang="zh" x="269.7" y="60.2" text-anchor="end">y = ex</text>
+    <text class="mut" data-lang="en" x="279.9" y="289.8" text-anchor="start">gradient e</text><text class="mut" data-lang="zh" x="279.9" y="289.8" text-anchor="start">斜率为 e</text>
+    <text class="mut" data-lang="en" x="279.9" y="312.7" text-anchor="start">at (1, e)</text><text class="mut" data-lang="zh" x="279.9" y="312.7" text-anchor="start">位于 (1, e)</text>
+    <text class="mut" data-lang="en" x="279.9" y="335.6" text-anchor="start">e ≈ 2.72</text><text class="mut" data-lang="zh" x="279.9" y="335.6" text-anchor="start">e ≈ 2.72</text>
+    <text class="mut" data-lang="en" x="132.0" y="428.3" text-anchor="middle">(−1, 0)</text><text class="mut" data-lang="zh" x="132.0" y="428.3" text-anchor="middle">(−1, 0)</text>
+    <text class="mut" data-lang="en" x="225.5" y="428.3" text-anchor="start">O</text><text class="mut" data-lang="zh" x="225.5" y="428.3" text-anchor="start">O</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 2. The graph of $y = e^{x}$ with equal scales on both axes, so a gradient of $1$ is drawn at $45^{\circ}$. At $(0, 1)$ the tangent $y = x + 1$ has gradient $e^{0} = 1$ and meets the $x$-axis at $(-1, 0)$. At $(1, e)$ the tangent $y = ex$ has gradient $e^{1} = e \approx 2.72$ and passes through the origin. At every point the gradient of the curve equals its height: $\dfrac{d}{dx}e^{x} = e^{x}$.</span><span data-lang="zh">图 2. $y = e^{x}$ 的图像，两轴比例相同，因此斜率 $1$ 画成 $45^{\circ}$。在 $(0, 1)$ 处，切线 $y = x + 1$ 的斜率为 $e^{0} = 1$，与 $x$ 轴交于 $(-1, 0)$。在 $(1, e)$ 处，切线 $y = ex$ 的斜率为 $e^{1} = e \approx 2.72$，并经过原点。在每一点，曲线的斜率都等于它的高度：$\dfrac{d}{dx}e^{x} = e^{x}$。</span></figcaption>
+  </figure>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: Euler and the exponential constant (around 1748)</span><span data-lang="zh">历史：欧拉与自然常数（约 1748 年）</span></div>
+    <p data-lang="en">Leonhard Euler (1707-1783) used the letter $e$ for this base in his writing from around the late 1720s. His textbook <em>Introductio in analysin infinitorum</em> (Introduction to the analysis of the infinite), published in 1748, treated $e^{x}$ and the natural logarithm as functions in their own right.</p>
+    <p data-lang="zh">莱昂哈德·欧拉（Leonhard Euler，1707-1783）大约从 1720 年代末起就在著作中用字母 $e$ 表示这个底数。他在 1748 年出版的教科书 <em>Introductio in analysin infinitorum</em>（《无穷分析引论》）把 $e^{x}$ 与自然对数当作独立的函数来研究。</p>
+    <p data-lang="en">In it he gave the series $e = 1 + \dfrac{1}{1} + \dfrac{1}{1 \cdot 2} + \dfrac{1}{1 \cdot 2 \cdot 3} + \cdots$ and the value of $e$ to more than twenty decimal places. The property $\dfrac{d}{dx}e^{x} = e^{x}$ is the reason $e$, rather than $10$, is the natural base for calculus.</p>
+    <p data-lang="zh">书中给出了级数 $e = 1 + \dfrac{1}{1} + \dfrac{1}{1 \cdot 2} + \dfrac{1}{1 \cdot 2 \cdot 3} + \cdots$，并把 $e$ 算到小数点后二十多位。性质 $\dfrac{d}{dx}e^{x} = e^{x}$ 正是微积分以 $e$ 而非 $10$ 为自然底数（<code>natural base</code>）的原因。</p>
+    <p><a href="https://en.wikipedia.org/wiki/E_(mathematical_constant)" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: e (mathematical constant)</span><span data-lang="zh">维基百科：e (mathematical constant)（自然常数 e）</span></a></p>
+  </div>
 
   <div class="quiz" data-answer="0">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">$\dfrac{d}{dx}\!\bigl[\cos(3 x^{2})\bigr] = ?$</span><span data-lang="zh">$\dfrac{d}{dx}\!\bigl[\cos(3 x^{2})\bigr] = ?$</span></div><div class="quiz-number">E2.4 · Q1</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$-6x \sin(3 x^{2})$</div>
       <div class="quiz-opt" data-idx="1">$6x \sin(3 x^{2})$</div>
-      <div class="quiz-opt" data-idx="2">$\sin(3 x^{2}) \cdot 6x$</div>
+      <div class="quiz-opt" data-idx="2">$-\sin(3 x^{2})$</div>
       <div class="quiz-opt" data-idx="3">$-3 x^{2} \sin(3 x^{2})$</div>
     </div>
     <div class="quiz-explain correct-exp"><span data-lang="en">Chain rule: $\tfrac{d}{dx}\cos(u) = -\sin(u) \cdot u'$ with $u = 3 x^{2}$, $u' = 6x$. Combined: $-6x \sin(3 x^{2})$.</span><span data-lang="zh">链式法则：$\tfrac{d}{dx}\cos(u) = -\sin(u) \cdot u'$，取 $u = 3 x^{2}$、$u' = 6x$，得 $-6x \sin(3 x^{2})$。</span></div>
@@ -1253,15 +1377,25 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">The results $\dfrac{d}{dx}\sin x = \cos x$ and $\dfrac{d}{dx}\cos x = -\sin x$ assume $x$ is in radians; if an angle is given in degrees, convert it first. For a logarithm of a function, write $\dfrac{g'(x)}{g(x)}$ in one step. When a question asks for $f''(x)$, simplify $f'(x)$ first, because differentiating a factorised $f'$ is shorter. Check the sign of every cosine derivative: a dropped minus sign is a typical slip.</p>
-    <p data-lang="zh">$\dfrac{d}{dx}\sin x = \cos x$ 与 $\dfrac{d}{dx}\cos x = -\sin x$ 默认 $x$ 以弧度（<code>radians</code>）为单位；若角度以度给出，先换算。对函数取对数时，一步写出 $\dfrac{g'(x)}{g(x)}$。题目要求 $f''(x)$ 时，先化简 $f'(x)$，对因式分解后的 $f'$ 求导更短。检查每个余弦导数的符号：漏掉负号是典型失误。</p>
+    <p data-lang="en">The results $\dfrac{d}{dx}\sin x = \cos x$ and $\dfrac{d}{dx}\cos x = -\sin x$ assume $x$ is in radians; if an angle is given in degrees, convert it first.</p>
+    <p data-lang="zh">$\dfrac{d}{dx}\sin x = \cos x$ 与 $\dfrac{d}{dx}\cos x = -\sin x$ 默认 $x$ 以弧度（<code>radians</code>）为单位；若角度以度给出，先换算。</p>
+    <p data-lang="en">For a logarithm of a function, write $\dfrac{g'(x)}{g(x)}$ in one step. When a question asks for $f''(x)$, simplify $f'(x)$ first, because differentiating a factorised $f'$ is shorter. Check the sign of every cosine derivative: a dropped minus sign changes the answer.</p>
+    <p data-lang="zh">对函数取对数后求导时，一步写出 $\dfrac{g'(x)}{g(x)}$。题目要求 $f''(x)$ 时，先化简 $f'(x)$，对因式分解后的 $f'$ 求导更短。检查每个余弦导数的符号：漏掉负号会使答案出错。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
-      <summary><span data-lang="en">Differentiate $y = 3\sin x - 4\cos x + 5e^{x}$.</span><span data-lang="zh">求 $y = 3\sin x - 4\cos x + 5e^{x}$ 的导数。</span></summary>
-      <div class="sg-a"><p data-lang="en">Term by term: $\dfrac{dy}{dx} = 3\cos x + 4\sin x + 5e^{x}$ (the derivative of $-4\cos x$ is $+4\sin x$).</p><p data-lang="zh">逐项求导：$\dfrac{dy}{dx} = 3\cos x + 4\sin x + 5e^{x}$（$-4\cos x$ 的导数是 $+4\sin x$）。</p></div>
+      <summary><span data-lang="en">State the derivatives of $\sin x$, $\cos x$, $e^{x}$ and $\ln x$. Then differentiate $y = 3\sin x - 4\cos x + 5e^{x}$.</span><span data-lang="zh">写出（<code>state</code>）$\sin x$、$\cos x$、$e^{x}$、$\ln x$ 的导数，再求 $y = 3\sin x - 4\cos x + 5e^{x}$ 的导数。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\dfrac{d}{dx}\sin x = \cos x$, $\dfrac{d}{dx}\cos x = -\sin x$, $\dfrac{d}{dx}e^{x} = e^{x}$ and $\dfrac{d}{dx}\ln x = \dfrac{1}{x}$ for $x &gt; 0$. Term by term: $\dfrac{dy}{dx} = 3\cos x + 4\sin x + 5e^{x}$ (the derivative of $-4\cos x$ is $+4\sin x$).</p><p data-lang="zh">$\dfrac{d}{dx}\sin x = \cos x$，$\dfrac{d}{dx}\cos x = -\sin x$，$\dfrac{d}{dx}e^{x} = e^{x}$，$\dfrac{d}{dx}\ln x = \dfrac{1}{x}$（$x &gt; 0$）。逐项求导：$\dfrac{dy}{dx} = 3\cos x + 4\sin x + 5e^{x}$（$-4\cos x$ 的导数是 $+4\sin x$）。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why $\dfrac{d}{dx}\sin x = \cos x$ needs $x$ in radians: differentiate $y = \sin(x^{\circ})$, where $x$ is measured in degrees.</span><span data-lang="zh">解释（<code>explain</code>）为何 $\dfrac{d}{dx}\sin x = \cos x$ 要求 $x$ 以弧度为单位：求 $y = \sin(x^{\circ})$ 的导数，其中 $x$ 以度为单位。</span></summary>
+      <div class="sg-a"><p data-lang="en">In radians, $x^{\circ} = \dfrac{\pi x}{180}$, so $y = \sin\!\left(\dfrac{\pi x}{180}\right)$. The chain rule gives $\dfrac{dy}{dx} = \dfrac{\pi}{180}\cos\!\left(\dfrac{\pi x}{180}\right) \approx 0.01745\cos(x^{\circ})$. An extra factor $\dfrac{\pi}{180}$ appears when $x$ is in degrees; only in radians is the derivative exactly $\cos x$.</p><p data-lang="zh">换成弧度，$x^{\circ} = \dfrac{\pi x}{180}$，故 $y = \sin\!\left(\dfrac{\pi x}{180}\right)$。由链式法则 $\dfrac{dy}{dx} = \dfrac{\pi}{180}\cos\!\left(\dfrac{\pi x}{180}\right) \approx 0.01745\cos(x^{\circ})$。$x$ 以度为单位时会多出因子 $\dfrac{\pi}{180}$；只有用弧度时，导数才恰好是 $\cos x$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Differentiate $y = \dfrac{\ln x}{x}$ for $x &gt; 0$.</span><span data-lang="zh">求 $y = \dfrac{\ln x}{x}$（$x &gt; 0$）的导数。</span></summary>
+      <div class="sg-a"><p data-lang="en">Quotient rule with $u = \ln x$, $v = x$: $\dfrac{dy}{dx} = \dfrac{\frac{1}{x} \cdot x - \ln x \cdot 1}{x^{2}} = \dfrac{1 - \ln x}{x^{2}}$.</p><p data-lang="zh">商法则，$u = \ln x$，$v = x$：$\dfrac{dy}{dx} = \dfrac{\frac{1}{x} \cdot x - \ln x \cdot 1}{x^{2}} = \dfrac{1 - \ln x}{x^{2}}$。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">Differentiate $y = \ln(x^{2} + 4)$ and $y = e^{x}\cos x$.</span><span data-lang="zh">求 $y = \ln(x^{2} + 4)$ 与 $y = e^{x}\cos x$ 的导数。</span></summary>
@@ -1270,6 +1404,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">Given $f(x) = x e^{-x}$, find $f''(x)$ and the value of $f''(0)$.</span><span data-lang="zh">已知 $f(x) = x e^{-x}$，求 $f''(x)$ 与 $f''(0)$ 的值。</span></summary>
       <div class="sg-a"><p data-lang="en">$f'(x) = e^{-x} - x e^{-x} = (1 - x)e^{-x}$. Differentiate again with the product rule: $f''(x) = -e^{-x} - (1 - x)e^{-x} = (x - 2)e^{-x}$. So $f''(0) = -2$.</p><p data-lang="zh">$f'(x) = e^{-x} - x e^{-x} = (1 - x)e^{-x}$。再用乘积法则求导：$f''(x) = -e^{-x} - (1 - x)e^{-x} = (x - 2)e^{-x}$。故 $f''(0) = -2$。</p></div>
+    </details>
+    <details class="sg-q" data-course="hl">
+      <summary><span data-lang="en">(HL) State the derivatives of $\tan x$, $\sec x$, $\csc x$, $\cot x$, $a^{x}$, $\log_{a} x$, $\arcsin x$, $\arccos x$ and $\arctan x$.</span><span data-lang="zh">（HL）写出 $\tan x$、$\sec x$、$\csc x$、$\cot x$、$a^{x}$、$\log_{a} x$、$\arcsin x$、$\arccos x$、$\arctan x$ 的导数。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\sec^{2} x$; $\sec x \tan x$; $-\csc x \cot x$; $-\csc^{2} x$; $a^{x} \ln a$; $\dfrac{1}{x \ln a}$; $\dfrac{1}{\sqrt{1 - x^{2}}}$; $-\dfrac{1}{\sqrt{1 - x^{2}}}$; $\dfrac{1}{1 + x^{2}}$, in that order.</p><p data-lang="zh">依次为：$\sec^{2} x$；$\sec x \tan x$；$-\csc x \cot x$；$-\csc^{2} x$；$a^{x} \ln a$；$\dfrac{1}{x \ln a}$；$\dfrac{1}{\sqrt{1 - x^{2}}}$；$-\dfrac{1}{\sqrt{1 - x^{2}}}$；$\dfrac{1}{1 + x^{2}}$。</p></div>
+    </details>
+    <details class="sg-q" data-course="hl">
+      <summary><span data-lang="en">(HL) Differentiate (a) $\csc(3x)$, (b) $\cot(x^{2})$, (c) $\log_{3}(2x + 1)$, (d) $\arcsin\!\left(\dfrac{x}{2}\right)$, (e) $\arccos(2x)$, (f) $\tan(5x)$.</span><span data-lang="zh">（HL）求导：(a) $\csc(3x)$，(b) $\cot(x^{2})$，(c) $\log_{3}(2x + 1)$，(d) $\arcsin\!\left(\dfrac{x}{2}\right)$，(e) $\arccos(2x)$，(f) $\tan(5x)$。</span></summary>
+      <div class="sg-a"><p data-lang="en">Each answer is the table derivative, evaluated at the inner function, times the inner derivative. (a) $-3\csc(3x)\cot(3x)$. (b) $-2x\csc^{2}(x^{2})$. (c) $\dfrac{2}{(2x + 1)\ln 3}$. (d) $\dfrac{1}{2} \cdot \dfrac{1}{\sqrt{1 - x^{2}/4}} = \dfrac{1}{\sqrt{4 - x^{2}}}$. (e) $-\dfrac{2}{\sqrt{1 - 4x^{2}}}$. (f) $5\sec^{2}(5x)$.</p><p data-lang="zh">每个答案都是：表中导数（以内层函数为自变量）乘以内层导数。(a) $-3\csc(3x)\cot(3x)$。(b) $-2x\csc^{2}(x^{2})$。(c) $\dfrac{2}{(2x + 1)\ln 3}$。(d) $\dfrac{1}{2} \cdot \dfrac{1}{\sqrt{1 - x^{2}/4}} = \dfrac{1}{\sqrt{4 - x^{2}}}$。(e) $-\dfrac{2}{\sqrt{1 - 4x^{2}}}$。(f) $5\sec^{2}(5x)$。</p></div>
     </details>
   </div>
 </section>
@@ -1357,7 +1499,27 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="concept-box red">
     <strong style="color: var(--red);"><span data-lang="en">Pitfall: forgetting the chain factor</span><span data-lang="zh">陷阱：忘记链式因子</span></strong>
-    <span data-lang="en">The single most common slip in implicit differentiation is writing $\tfrac{d}{dx}(y^{2}) = 2y$ instead of $2y \, \tfrac{dy}{dx}$. The chain rule applies because $y$ is itself a function of $x$. If your final expression does not contain $\tfrac{dy}{dx}$, recheck every $y$-term.</span><span data-lang="zh">隐函数求导中最常见的失误：把 $\tfrac{d}{dx}(y^{2})$ 写成 $2y$（漏掉 $\tfrac{dy}{dx}$）。$y$ 本身是 $x$ 的函数，故必须使用链式法则。若最终表达式不含 $\tfrac{dy}{dx}$，请回查每个含 $y$ 的项。</span>
+    <span data-lang="en">In implicit differentiation, never write $\tfrac{d}{dx}(y^{2}) = 2y$; the correct derivative is $2y \, \tfrac{dy}{dx}$. The chain rule applies because $y$ is itself a function of $x$. If your differentiated equation does not contain $\tfrac{dy}{dx}$, recheck every $y$-term.</span><span data-lang="zh">隐函数求导中，绝不能写 $\tfrac{d}{dx}(y^{2}) = 2y$；正确的导数是 $2y \, \tfrac{dy}{dx}$。$y$ 本身是 $x$ 的函数，故必须使用链式法则。若求导后的方程不含 $\tfrac{dy}{dx}$，请回查每个含 $y$ 的项。</span>
+  </div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the derivative of the natural logarithm</span><span data-lang="zh">第一性原理：自然对数的导数</span></div>
+    <p data-lang="en">Implicit differentiation proves $\dfrac{d}{dx}\ln x = \dfrac{1}{x}$ from the rule for $e^{x}$. Let $y = \ln x$ for $x &gt; 0$, so that $e^{y} = x$. Differentiate both sides with respect to $x$; the left side needs the chain rule:</p>
+    <p data-lang="zh">隐函数求导可由 $e^{x}$ 的求导法则证明 $\dfrac{d}{dx}\ln x = \dfrac{1}{x}$。设 $y = \ln x$（$x &gt; 0$），则 $e^{y} = x$。两边对 $x$ 求导，左侧需用链式法则：</p>
+    $$ e^{y}\,\frac{dy}{dx} \;=\; 1 \;\Longrightarrow\; \frac{dy}{dx} \;=\; \frac{1}{e^{y}} \;=\; \frac{1}{x}. \quad \square $$
+    <p data-lang="en">The same method, starting from $a^{y} = x$ and using $\dfrac{d}{dy}a^{y} = a^{y} \ln a$, gives $\dfrac{d}{dx}\log_{a} x = \dfrac{1}{x \ln a}$.</p>
+    <p data-lang="zh">同样的方法，从 $a^{y} = x$ 出发并利用 $\dfrac{d}{dy}a^{y} = a^{y} \ln a$，可得 $\dfrac{d}{dx}\log_{a} x = \dfrac{1}{x \ln a}$。</p>
+  </div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the derivative of the inverse sine</span><span data-lang="zh">第一性原理：反正弦函数的导数</span></div>
+    <p data-lang="en">Let $y = \arcsin x$ for $-1 &lt; x &lt; 1$, so $\sin y = x$ with $-\dfrac{\pi}{2} &lt; y &lt; \dfrac{\pi}{2}$. Differentiate implicitly:</p>
+    <p data-lang="zh">设 $y = \arcsin x$（$-1 &lt; x &lt; 1$），则 $\sin y = x$，且 $-\dfrac{\pi}{2} &lt; y &lt; \dfrac{\pi}{2}$。隐式求导：</p>
+    $$ \cos y \,\frac{dy}{dx} \;=\; 1 \;\Longrightarrow\; \frac{dy}{dx} \;=\; \frac{1}{\cos y}. $$
+    <p data-lang="en">On this interval $\cos y &gt; 0$, so $\cos y = +\sqrt{1 - \sin^{2} y} = \sqrt{1 - x^{2}}$. Hence $\dfrac{d}{dx}\arcsin x = \dfrac{1}{\sqrt{1 - x^{2}}}$. $\square$</p>
+    <p data-lang="zh">在此区间上 $\cos y &gt; 0$，故 $\cos y = +\sqrt{1 - \sin^{2} y} = \sqrt{1 - x^{2}}$。因此 $\dfrac{d}{dx}\arcsin x = \dfrac{1}{\sqrt{1 - x^{2}}}$。$\square$</p>
+    <p data-lang="en">Starting from $\cos y = x$ with $0 &lt; y &lt; \pi$ gives $\dfrac{d}{dx}\arccos x = -\dfrac{1}{\sqrt{1 - x^{2}}}$ in the same way, and starting from $\tan y = x$ gives $\dfrac{d}{dx}\arctan x = \dfrac{1}{1 + x^{2}}$.</p>
+    <p data-lang="zh">同理，从 $\cos y = x$（$0 &lt; y &lt; \pi$）出发可得 $\dfrac{d}{dx}\arccos x = -\dfrac{1}{\sqrt{1 - x^{2}}}$；从 $\tan y = x$ 出发可得 $\dfrac{d}{dx}\arctan x = \dfrac{1}{1 + x^{2}}$。</p>
   </div>
 
   <div class="quiz" data-answer="3">
@@ -1393,12 +1555,18 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">When a question gives the expression for $\dfrac{dy}{dx}$ that you must show, write every line: the differentiated equation, the $\dfrac{dy}{dx}$ terms collected on one side, and the division. An answer with $\dfrac{dy}{dx}$ still on both sides of the equation is incomplete. To find a horizontal tangent, set the numerator of $\dfrac{dy}{dx}$ to zero, then substitute back into the original equation to find the matching $y$.</p>
-    <p data-lang="zh">题目给出需证明的 $\dfrac{dy}{dx}$ 表达式（<code>show that</code>）时，写出每一步：求导后的方程、把 $\dfrac{dy}{dx}$ 项移到一侧、再相除。若 $\dfrac{dy}{dx}$ 仍出现在方程两侧，答案并不完整。求水平切线时，令 $\dfrac{dy}{dx}$ 的分子为零，再代回原方程求出对应的 $y$。</p>
+    <p data-lang="en">When a question gives the expression for $\dfrac{dy}{dx}$ that you must show, write every line: the differentiated equation, the $\dfrac{dy}{dx}$ terms collected on one side, and the division. An answer with $\dfrac{dy}{dx}$ still on both sides of the equation is incomplete.</p>
+    <p data-lang="zh">题目给出需证明的 $\dfrac{dy}{dx}$ 表达式（<code>show that</code>）时，写出每一步：求导后的方程、把 $\dfrac{dy}{dx}$ 项移到一侧、再相除。若 $\dfrac{dy}{dx}$ 仍出现在方程两侧，答案并不完整。</p>
+    <p data-lang="en">To find a horizontal tangent, set the numerator of $\dfrac{dy}{dx}$ to zero, then substitute back into the original equation to find the matching $y$.</p>
+    <p data-lang="zh">求水平切线时，令 $\dfrac{dy}{dx}$ 的分子为零，再代回原方程求出对应的 $y$。</p>
   </div>
 
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain what it means for $x^{2} + y^{2} = 25$ to define $y$ implicitly as a function of $x$, and why implicit differentiation gives one formula for both halves of the circle.</span><span data-lang="zh">解释（<code>explain</code>）$x^{2} + y^{2} = 25$ 把 $y$ 隐式地定义为 $x$ 的函数是什么意思，以及为何隐函数求导对圆的上下两半给出同一个公式。</span></summary>
+      <div class="sg-a"><p data-lang="en">The equation is not solved for $y$: it is a relation that every point $(x, y)$ of the circle satisfies. Near any point with $y \ne 0$, the curve is the graph of one differentiable function: $y = \sqrt{25 - x^{2}}$ on the upper half, or $y = -\sqrt{25 - x^{2}}$ on the lower half. Differentiating the relation gives $\dfrac{dy}{dx} = -\dfrac{x}{y}$. This is correct on both halves, because it uses the $y$-value of the point itself.</p><p data-lang="zh">该方程并未解出 $y$：它是圆上每个点 $(x, y)$ 都满足的关系。在任一 $y \ne 0$ 的点附近，曲线是某一个可导函数的图像：上半圆为 $y = \sqrt{25 - x^{2}}$，下半圆为 $y = -\sqrt{25 - x^{2}}$。对这一关系求导得 $\dfrac{dy}{dx} = -\dfrac{x}{y}$。它在上下两半都成立，因为它用的是该点自身的 $y$ 值。</p></div>
+    </details>
     <details class="sg-q">
       <summary><span data-lang="en">Find $\dfrac{dy}{dx}$ for the curve $x^{2} + 4y^{2} = 8$.</span><span data-lang="zh">求曲线 $x^{2} + 4y^{2} = 8$ 的 $\dfrac{dy}{dx}$。</span></summary>
       <div class="sg-a"><p data-lang="en">$2x + 8y\dfrac{dy}{dx} = 0$, so $\dfrac{dy}{dx} = -\dfrac{x}{4y}$.</p><p data-lang="zh">$2x + 8y\dfrac{dy}{dx} = 0$，故 $\dfrac{dy}{dx} = -\dfrac{x}{4y}$。</p></div>
@@ -1442,12 +1610,12 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="cram-cheat" data-lang="en">
     <strong>Two situations where logarithmic differentiation is the cleanest path:</strong>
     <ol style="margin: 6px 0 0 22px; font-size: 0.94rem;">
-      <li><strong>Variable base, variable exponent.</strong> Functions like $y = x^{x}$ or $y = (\sin x)^{x}$. The power rule does not apply (the exponent is not constant), and the exponential-derivative rule does not apply (the base is not constant). Logarithmic differentiation handles both.</li>
+      <li><strong>Base and exponent both contain $x$.</strong> Functions like $y = x^{x}$ or $y = (\sin x)^{x}$. The power rule does not apply (the exponent is not constant), and the exponential-derivative rule does not apply (the base is not constant). Logarithmic differentiation handles both.</li>
       <li><strong>Long products and quotients of powers.</strong> Functions like $y = \dfrac{(x + 1)^{4} (x - 2)^{3}}{(x^{2} + 1)^{5}}$. Multiple product and quotient rule applications get unwieldy; taking $\ln$ converts the product into a sum, which then differentiates one term at a time.</li>
     </ol>
     <strong>The technique.</strong>
     <ol style="margin: 6px 0 0 22px; font-size: 0.94rem;">
-      <li>Take $\ln$ of both sides: $\ln y = \ln \!\bigl[\text{expression}\bigr]$.</li>
+      <li>Take $\ln$ of both sides: $\ln y = \ln f(x)$, where $f(x)$ is the expression to differentiate.</li>
       <li>Use log laws to expand the right side into a sum.</li>
       <li>Differentiate implicitly: the left side becomes $\dfrac{1}{y} \dfrac{dy}{dx}$.</li>
       <li>Multiply through by $y$ (substituting back the original expression).</li>
@@ -1461,7 +1629,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     </ol>
     <strong>技术步骤。</strong>
     <ol style="margin: 6px 0 0 22px; font-size: 0.94rem;">
-      <li>两边取 $\ln$：$\ln y = \ln \!\bigl[\text{表达式}\bigr]$。</li>
+      <li>两边取 $\ln$：$\ln y = \ln f(x)$，其中 $f(x)$ 是要求导的表达式。</li>
       <li>用对数律把右侧展开为求和。</li>
       <li>隐式求导：左侧变为 $\dfrac{1}{y} \dfrac{dy}{dx}$。</li>
       <li>两边同乘 $y$（再代回原表达式）。</li>
@@ -1493,8 +1661,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p data-lang="en"><strong>Take $\ln$ and expand using log laws.</strong></p>
     <p data-lang="zh"><strong>取 $\ln$，用对数律展开。</strong></p>
     $$ \ln y \;=\; 4 \ln(x + 1) \,+\, 3 \ln(x - 2) \,-\, 5 \ln(x^{2} + 1). $$
-    <p data-lang="en"><strong>Differentiate term by term.</strong> Each $\ln$ contributes a $1/(\text{argument}) \cdot (\text{derivative of argument})$ factor.</p>
-    <p data-lang="zh"><strong>逐项求导。</strong>每个 $\ln$ 贡献因子 $1/(\text{自变量}) \cdot (\text{自变量的导数})$。</p>
+    <p data-lang="en"><strong>Differentiate term by term.</strong> Each term $k \ln u$ contributes $k \cdot \dfrac{u'}{u}$: the coefficient times the derivative of the argument, divided by the argument.</p>
+    <p data-lang="zh"><strong>逐项求导。</strong>每一项 $k \ln u$ 贡献 $k \cdot \dfrac{u'}{u}$：系数乘以真数（<code>argument</code>）的导数，再除以真数。</p>
     $$ \frac{1}{y} \frac{dy}{dx} \;=\; \frac{4}{x + 1} \,+\, \frac{3}{x - 2} \,-\, \frac{10 x}{x^{2} + 1}. $$
     <p data-lang="en"><strong>Multiply by $y$.</strong></p>
     <p data-lang="zh"><strong>两边乘以 $y$。</strong></p>
@@ -1553,6 +1721,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
+      <summary><span data-lang="en">Explain why neither the power rule nor the rule for $e^{x}$ applies to $y = x^{x}$.</span><span data-lang="zh">解释（<code>explain</code>）为何幂法则与 $e^{x}$ 的求导法则都不适用于 $y = x^{x}$。</span></summary>
+      <div class="sg-a"><p data-lang="en">The power rule $\dfrac{d}{dx}x^{n} = n x^{n-1}$ needs a constant exponent $n$, but here the exponent $x$ varies. The rules $\dfrac{d}{dx}e^{x} = e^{x}$ and $\dfrac{d}{dx}a^{x} = a^{x} \ln a$ need a constant base, but here the base $x$ varies. Taking logarithms, $\ln y = x \ln x$, turns the variable power into a product that the product rule can handle. The correct derivative $x^{x}(\ln x + 1)$ is the sum of the two wrong answers $x \cdot x^{x-1} = x^{x}$ and $x^{x} \ln x$.</p><p data-lang="zh">幂法则 $\dfrac{d}{dx}x^{n} = n x^{n-1}$ 要求指数 $n$ 为常数，而这里指数 $x$ 在变。法则 $\dfrac{d}{dx}e^{x} = e^{x}$ 与 $\dfrac{d}{dx}a^{x} = a^{x} \ln a$ 要求底数为常数，而这里底数 $x$ 在变。取对数得 $\ln y = x \ln x$，把变指数的幂化为乘积，就能用乘积法则处理。正确的导数 $x^{x}(\ln x + 1)$ 恰好是两个错误答案 $x \cdot x^{x-1} = x^{x}$ 与 $x^{x} \ln x$ 之和。</p></div>
+    </details>
+    <details class="sg-q">
       <summary><span data-lang="en">Differentiate $y = x^{2x}$ for $x &gt; 0$.</span><span data-lang="zh">求 $y = x^{2x}$（$x &gt; 0$）的导数。</span></summary>
       <div class="sg-a"><p data-lang="en">$\ln y = 2x\ln x$, so $\dfrac{1}{y}\dfrac{dy}{dx} = 2\ln x + 2$. Hence $\dfrac{dy}{dx} = 2x^{2x}(\ln x + 1)$.</p><p data-lang="zh">$\ln y = 2x\ln x$，故 $\dfrac{1}{y}\dfrac{dy}{dx} = 2\ln x + 2$。因此 $\dfrac{dy}{dx} = 2x^{2x}(\ln x + 1)$。</p></div>
     </details>
@@ -1572,25 +1744,25 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- EXAM STRATEGY -->
 <section class="section" id="exam-strategy">
   <div class="section-label"><span data-lang="en">Exam Tactics</span><span data-lang="zh">考试技巧</span></div>
-  <h2><span data-lang="en">Exam Strategy &amp; Common Pitfalls</span><span data-lang="zh">考试策略与常见陷阱</span></h2>
+  <h2><span data-lang="en">Exam Strategy &amp; Pitfalls</span><span data-lang="zh">考试策略与陷阱</span></h2>
 
   <div class="concept-box orange">
     <strong style="color: var(--orange);"><span data-lang="en">Rule selection</span><span data-lang="zh">规则选择</span></strong>
     <ul style="margin-top: 8px; padding-left: 22px;">
       <li data-lang="en"><strong>Read the function structure before differentiating.</strong> A composite $f(g(x))$ needs the chain rule; a product $f(x) g(x)$ needs the product rule; a quotient $f(x)/g(x)$ needs the quotient rule. Choose first, compute second.</li>
       <li data-lang="zh"><strong>动笔前先看函数结构。</strong>复合形 $f(g(x))$ 用链式法则；乘积形 $f(x) g(x)$ 用乘积法则；商形 $f(x)/g(x)$ 用商法则。先选规则，再计算。</li>
-      <li data-lang="en"><strong>Combine rules when needed.</strong> Many problems are products of composites or quotients with chains inside. Layer the rules: outer rule first, then inner derivatives, each computed with whichever rule fits.</li>
-      <li data-lang="zh"><strong>多条规则可叠加使用。</strong>许多题目是"复合的乘积"或"含链式的商"。从外到内依次套用各条规则。</li>
-      <li data-lang="en"><strong>Substitute before simplifying.</strong> If you need $f'(a)$ at a single point, plug in $x = a$ before doing algebraic simplification of $f'(x)$. Often the substitution makes most terms vanish.</li>
-      <li data-lang="zh"><strong>只求一点的斜率时先代值。</strong>若只需 $f'(a)$ 单点值，可在化简 $f'(x)$ 之前直接代 $x = a$。多数项往往因代入而归零。</li>
+      <li data-lang="en"><strong>Combine rules when needed.</strong> A function can be a product of composites or a quotient with a chain inside. Layer the rules: outer rule first, then inner derivatives, each computed with whichever rule fits.</li>
+      <li data-lang="zh"><strong>多条规则可叠加使用。</strong>函数可能是"复合的乘积"或"含链式的商"。从外到内依次套用各条规则。</li>
+      <li data-lang="en"><strong>Substitute before simplifying.</strong> If you need $f'(a)$ at a single point, plug in $x = a$ before doing algebraic simplification of $f'(x)$. Substituting first can make several terms vanish.</li>
+      <li data-lang="zh"><strong>只求一点的斜率时先代值。</strong>若只需 $f'(a)$ 单点值，可在化简 $f'(x)$ 之前直接代 $x = a$。先代值可能让若干项直接归零。</li>
     </ul>
   </div>
 
   <div class="concept-box" data-course="hl" style="border-left-color: var(--accent);">
     <strong style="color: var(--accent);"><span data-lang="en">Implicit differentiation (HL)</span><span data-lang="zh">隐函数求导（HL）</span></strong>
     <ul class="sg-list">
-      <li data-lang="en"><strong>Mark every $y$ with a chain factor.</strong> A dropped $\tfrac{dy}{dx}$ on a $y$-term is the typical slip. Before collecting, scan: every term that came from differentiating a power of $y$ should carry $\tfrac{dy}{dx}$.</li>
-      <li data-lang="zh"><strong>每个 $y$ 都要附链式因子。</strong>漏写含 $y$ 项上的 $\tfrac{dy}{dx}$ 是典型失误。整理前先扫一遍：由 $y$ 的幂求导得到的每一项都应带 $\tfrac{dy}{dx}$。</li>
+      <li data-lang="en"><strong>Mark every $y$ with a chain factor.</strong> A dropped $\tfrac{dy}{dx}$ on a $y$-term gives a wrong derivative. Before collecting, scan: every term that came from differentiating a power of $y$ should carry $\tfrac{dy}{dx}$.</li>
+      <li data-lang="zh"><strong>每个 $y$ 都要附链式因子。</strong>漏写含 $y$ 项上的 $\tfrac{dy}{dx}$ 会导致导数错误。整理前先扫一遍：由 $y$ 的幂求导得到的每一项都应带 $\tfrac{dy}{dx}$。</li>
       <li data-lang="en"><strong>The product rule on $xy$ produces two pieces.</strong> $\tfrac{d}{dx}(xy) = y + x \tfrac{dy}{dx}$. Writing only one of them gives a wrong derivative.</li>
       <li data-lang="zh"><strong>对 $xy$ 用乘积法则会产生两项。</strong>$\tfrac{d}{dx}(xy) = y + x \tfrac{dy}{dx}$。只写其中一项，导数就是错的。</li>
       <li data-lang="en"><strong>Always solve for $\tfrac{dy}{dx}$ explicitly.</strong> An answer with $\tfrac{dy}{dx}$ still on both sides is incomplete. Collect, factor, and divide.</li>
@@ -1612,8 +1784,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="concept-box green" data-course="hl">
     <strong><span data-lang="en">Exam format (HL)</span><span data-lang="zh">考试形式（HL）</span></strong>
-    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 2 hours and carry 30%; both have a short-response Section A and an extended-response Section B, all compulsory. Paper 3 (technology required, 1 hour, 20%) has two compulsory extended-response questions. The internal assessment, a mathematical exploration, carries the remaining 20%. Practise every rule in this unit by hand.</p>
-    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（必须使用技术工具）各 2 小时，各占 30%；两卷均含简答 Section A 与长答 Section B，全部必答。Paper 3（必须使用技术工具，1 小时，20%）含两道必答长答题。内部评估（<code>IA</code>，数学探究）占其余 20%。本单元的每条规则都要能手算。</p>
+    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 2 hours and carry 30%; both have a short-response Section A and an extended-response Section B, all compulsory. Paper 3 (technology required, 20%) has two compulsory extended-response questions. The internal assessment, a mathematical exploration, carries the remaining 20%. Practise every rule in this unit by hand.</p>
+    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（必须使用技术工具）各 2 小时，各占 30%；两卷均含简答 Section A 与长答 Section B，全部必答。Paper 3（必须使用技术工具，20%）含两道必答长答题。内部评估（<code>IA</code>，数学探究）占其余 20%。本单元的每条规则都要能手算。</p>
   </div>
   <div class="concept-box green" data-course="sl">
     <strong><span data-lang="en">Exam format (SL)</span><span data-lang="zh">考试形式（SL）</span></strong>
@@ -1629,25 +1801,35 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="section-label"><span data-lang="en">Active Recall</span><span data-lang="zh">主动回忆</span></div>
   <h2><span data-lang="en">Flashcards</span><span data-lang="zh">闪卡</span></h2>
   <div class="flashcard-toolbar">
-    <div id="fcCount"><span data-lang="en">0 / 12 flipped</span><span data-lang="zh">已翻 0 / 12</span></div>
+    <div id="fcCount"><span data-lang="en">0 / 9 flipped</span><span data-lang="zh">已翻 0 / 9</span></div>
     <div>
       <button onclick="shuffleFlashcards()"><span data-lang="en">Shuffle</span><span data-lang="zh">打乱</span></button>
       <button onclick="resetFlashcards()"><span data-lang="en">Reset</span><span data-lang="zh">重置</span></button>
     </div>
   </div>
   <div class="flashcard-grid" id="flashcardGrid">
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Power rule?</span><span data-lang="zh">幂法则？</span></div><div class="flashcard-back">$$\dfrac{d}{dx}(x^{n}) = n x^{n-1}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Chain rule formula?</span><span data-lang="zh">链式法则公式？</span></div><div class="flashcard-back">$$\dfrac{dy}{dx} = \dfrac{dy}{du} \cdot \dfrac{du}{dx}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Product rule?</span><span data-lang="zh">乘积法则？</span></div><div class="flashcard-back">$$(uv)' = u' v + u v'$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Quotient rule?</span><span data-lang="zh">商法则？</span></div><div class="flashcard-back">$$\left(\dfrac{u}{v}\right)' = \dfrac{u' v - u v'}{v^{2}}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$\dfrac{d}{dx} \sin x = ?$</span><span data-lang="zh">$\dfrac{d}{dx} \sin x = ?$</span></div><div class="flashcard-back">$$\cos x$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$\dfrac{d}{dx} \cos x = ?$</span><span data-lang="zh">$\dfrac{d}{dx} \cos x = ?$</span></div><div class="flashcard-back">$$-\sin x$$</div></div></div>
-    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) $\dfrac{d}{dx} \tan x = ?$</span><span data-lang="zh">（HL）$\dfrac{d}{dx} \tan x = ?$</span></div><div class="flashcard-back"><span data-lang="en">$\dfrac{1}{\cos^{2} x}$ (HL: $\sec^{2} x$)</span><span data-lang="zh">$\dfrac{1}{\cos^{2} x}$（HL：$\sec^{2} x$）</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$\dfrac{d}{dx} e^{x} = ?$</span><span data-lang="zh">$\dfrac{d}{dx} e^{x} = ?$</span></div><div class="flashcard-back">$$e^{x}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$\dfrac{d}{dx} \ln x = ?$</span><span data-lang="zh">$\dfrac{d}{dx} \ln x = ?$</span></div><div class="flashcard-back">$$\dfrac{1}{x}$$</div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$\dfrac{d}{dx} \ln g(x) = ?$</span><span data-lang="zh">$\dfrac{d}{dx} \ln g(x) = ?$</span></div><div class="flashcard-back">$$\dfrac{g'(x)}{g(x)}$$</div></div></div>
+  </div>
+  <div data-course="hl">
+  <h3><span data-lang="en">HL cards</span><span data-lang="zh">HL 闪卡</span></h3>
+  <p data-lang="en">Additional higher level cards, not included in the count above.</p>
+  <p data-lang="zh">HL 附加闪卡，不计入上方的计数。</p>
+  <div class="flashcard-grid">
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) $\dfrac{d}{dx} \tan x = ?$</span><span data-lang="zh">（HL）$\dfrac{d}{dx} \tan x = ?$</span></div><div class="flashcard-back">$$1/\cos^2 x = \sec^2 x$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) $\dfrac{d}{dx} a^{x} = ?$</span><span data-lang="zh">（HL）$\dfrac{d}{dx} a^{x} = ?$</span></div><div class="flashcard-back">$$a^{x} \ln a$$</div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) $\dfrac{d}{dx} \arcsin x = ?$</span><span data-lang="zh">（HL）$\dfrac{d}{dx} \arcsin x = ?$</span></div><div class="flashcard-back">$$\dfrac{1}{\sqrt{1 - x^{2}}}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) Implicit: $\dfrac{d}{dx}(y^{2}) = ?$</span><span data-lang="zh">（HL）隐式：$\dfrac{d}{dx}(y^{2}) = ?$</span></div><div class="flashcard-back">$$2 y \, \dfrac{dy}{dx}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) Implicit: $\dfrac{d}{dx}(xy) = ?$</span><span data-lang="zh">（HL）隐式：$\dfrac{d}{dx}(xy) = ?$</span></div><div class="flashcard-back">$$y + x \, \dfrac{dy}{dx}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">(HL) Logarithmic diff. first step for $y = x^{x}$?</span><span data-lang="zh">（HL）$y = x^{x}$ 对数求导第一步？</span></div><div class="flashcard-back"><span data-lang="en">$\ln y = x \ln x$</span><span data-lang="zh">$\ln y = x \ln x$</span></div></div></div>
+  </div>
   </div>
 </section>
 
@@ -1657,6 +1839,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <section class="section" id="unit-quiz">
   <div class="section-label"><span data-lang="en">Mixed Practice</span><span data-lang="zh">综合练习</span></div>
   <h2><span data-lang="en">Unit E2 Practice Quiz</span><span data-lang="zh">单元 E2 练习测验</span></h2>
+  <div data-course="sl">
+  <p data-lang="en">Five questions mixing the SL rules of this unit.</p>
+  <p data-lang="zh">共 5 题，综合本单元的 SL 规则。</p>
+  </div>
+  <div data-course="hl">
+  <p data-lang="en">Seven questions. Questions 6 and 7, marked (HL), use the HL techniques.</p>
+  <p data-lang="zh">共 7 题。标注（HL）的第 6、7 题使用 HL 方法。</p>
+  </div>
 
   <div class="quiz" data-answer="1">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Differentiate $y = (2x + 1)^{3} (x - 4)$.</span><span data-lang="zh">求 $y = (2x + 1)^{3} (x - 4)$ 的导数。</span></div><div class="quiz-number">Q1</div></div>
@@ -1684,21 +1874,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
-  <div class="quiz" data-answer="3">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) For the curve $x y + y^{2} = 6$, find $\dfrac{dy}{dx}$ at $(1, 2)$.</span><span data-lang="zh">（HL）对曲线 $x y + y^{2} = 6$，求 $(1, 2)$ 处的 $\dfrac{dy}{dx}$。</span></div><div class="quiz-number">Q3</div></div>
-    <div class="quiz-options">
-      <div class="quiz-opt" data-idx="0">$0$</div>
-      <div class="quiz-opt" data-idx="1">$-1$</div>
-      <div class="quiz-opt" data-idx="2">$-\dfrac{1}{2}$</div>
-      <div class="quiz-opt" data-idx="3">$-\dfrac{2}{5}$</div>
-    </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">Differentiate implicitly: $y + x \tfrac{dy}{dx} + 2y \tfrac{dy}{dx} = 0$, so $(x + 2y) \tfrac{dy}{dx} = -y$, giving $\tfrac{dy}{dx} = -\tfrac{y}{x + 2y}$. At $(1, 2)$: $\tfrac{-2}{1 + 4} = -\tfrac{2}{5}$.</span><span data-lang="zh">隐式求导：$y + x \tfrac{dy}{dx} + 2y \tfrac{dy}{dx} = 0$，故 $(x + 2y) \tfrac{dy}{dx} = -y$，即 $\tfrac{dy}{dx} = -\tfrac{y}{x + 2y}$。代入 $(1, 2)$：$\tfrac{-2}{1 + 4} = -\tfrac{2}{5}$。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">Product rule on $xy$ gives $y + x \tfrac{dy}{dx}$. Solve for $\tfrac{dy}{dx}$, then substitute $(1, 2)$. The answer is $-\tfrac{2}{5}$.</span><span data-lang="zh">$xy$ 用乘积法则得 $y + x \tfrac{dy}{dx}$。解出 $\tfrac{dy}{dx}$ 后代入 $(1, 2)$，得 $-\tfrac{2}{5}$。</span></div>
-    <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
-  </div>
-
   <div class="quiz" data-answer="2">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Differentiate $y = \dfrac{e^{x}}{x}$.</span><span data-lang="zh">求 $y = \dfrac{e^{x}}{x}$ 的导数。</span></div><div class="quiz-number">Q4</div></div>
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Differentiate $y = \dfrac{e^{x}}{x}$.</span><span data-lang="zh">求 $y = \dfrac{e^{x}}{x}$ 的导数。</span></div><div class="quiz-number">Q3</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$\dfrac{e^{x}}{x}$</div>
       <div class="quiz-opt" data-idx="1">$\dfrac{e^{x} + 1}{x^{2}}$</div>
@@ -1710,12 +1887,51 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
-  <div class="quiz" data-answer="0">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) Differentiate $y = (\ln x)^{x}$ for $x &gt; 1$.</span><span data-lang="zh">（HL）求 $y = (\ln x)^{x}$（$x &gt; 1$）的导数。</span></div><div class="quiz-number">Q5</div></div>
+  <div class="quiz" data-answer="3">
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">For $f(x) = x^{2} e^{x}$, find $f''(0)$.</span><span data-lang="zh">对 $f(x) = x^{2} e^{x}$，求 $f''(0)$。</span></div><div class="quiz-number">Q4</div></div>
+    <div class="quiz-options">
+      <div class="quiz-opt" data-idx="0">$0$</div>
+      <div class="quiz-opt" data-idx="1">$1$</div>
+      <div class="quiz-opt" data-idx="2">$4$</div>
+      <div class="quiz-opt" data-idx="3">$2$</div>
+    </div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Product rule: $f'(x) = 2x e^{x} + x^{2} e^{x} = e^{x}(x^{2} + 2x)$. Again: $f''(x) = e^{x}(x^{2} + 2x) + e^{x}(2x + 2) = e^{x}(x^{2} + 4x + 2)$. So $f''(0) = 2$.</span><span data-lang="zh">乘积法则：$f'(x) = 2x e^{x} + x^{2} e^{x} = e^{x}(x^{2} + 2x)$。再求一次：$f''(x) = e^{x}(x^{2} + 2x) + e^{x}(2x + 2) = e^{x}(x^{2} + 4x + 2)$。故 $f''(0) = 2$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Differentiate twice before substituting; $f'(0) = 0$ is the first derivative, not the second. Since $f''(x) = e^{x}(x^{2} + 4x + 2)$, $f''(0) = 2$.</span><span data-lang="zh">先求两次导再代值；$f'(0) = 0$ 是一阶导数，不是二阶导数。由 $f''(x) = e^{x}(x^{2} + 4x + 2)$ 得 $f''(0) = 2$。</span></div>
+    <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Differentiate $y = \dfrac{3}{\sqrt{x}}$.</span><span data-lang="zh">求 $y = \dfrac{3}{\sqrt{x}}$ 的导数。</span></div><div class="quiz-number">Q5</div></div>
+    <div class="quiz-options">
+      <div class="quiz-opt" data-idx="0">$6\sqrt{x}$</div>
+      <div class="quiz-opt" data-idx="1">$-\tfrac{3}{2} x^{-3/2}$</div>
+      <div class="quiz-opt" data-idx="2">$-\tfrac{3}{2} x^{-1/2}$</div>
+      <div class="quiz-opt" data-idx="3">$-3 x^{-3/2}$</div>
+    </div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Rewrite $y = 3x^{-1/2}$. Power rule: $\dfrac{dy}{dx} = 3 \cdot \left(-\tfrac{1}{2}\right) x^{-3/2} = -\tfrac{3}{2} x^{-3/2}$.</span><span data-lang="zh">改写为 $y = 3x^{-1/2}$。幂法则：$\dfrac{dy}{dx} = 3 \cdot \left(-\tfrac{1}{2}\right) x^{-3/2} = -\tfrac{3}{2} x^{-3/2}$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Rewrite the root as a power first: $\dfrac{3}{\sqrt{x}} = 3x^{-1/2}$. The exponent drops by $1$, from $-\tfrac{1}{2}$ to $-\tfrac{3}{2}$, and the coefficient becomes $3 \cdot \left(-\tfrac{1}{2}\right) = -\tfrac{3}{2}$.</span><span data-lang="zh">先把根式改写为幂：$\dfrac{3}{\sqrt{x}} = 3x^{-1/2}$。指数减 $1$，由 $-\tfrac{1}{2}$ 变为 $-\tfrac{3}{2}$；系数变为 $3 \cdot \left(-\tfrac{1}{2}\right) = -\tfrac{3}{2}$。</span></div>
+    <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
+  </div>
+
+  <div class="quiz" data-answer="3" data-course="hl">
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) For the curve $x y + y^{2} = 6$, find $\dfrac{dy}{dx}$ at $(1, 2)$.</span><span data-lang="zh">（HL）对曲线 $x y + y^{2} = 6$，求 $(1, 2)$ 处的 $\dfrac{dy}{dx}$。</span></div><div class="quiz-number">Q6</div></div>
+    <div class="quiz-options">
+      <div class="quiz-opt" data-idx="0">$0$</div>
+      <div class="quiz-opt" data-idx="1">$-1$</div>
+      <div class="quiz-opt" data-idx="2">$-\dfrac{1}{2}$</div>
+      <div class="quiz-opt" data-idx="3">$-\dfrac{2}{5}$</div>
+    </div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Differentiate implicitly: $y + x \tfrac{dy}{dx} + 2y \tfrac{dy}{dx} = 0$, so $(x + 2y) \tfrac{dy}{dx} = -y$, giving $\tfrac{dy}{dx} = -\tfrac{y}{x + 2y}$. At $(1, 2)$: $\tfrac{-2}{1 + 4} = -\tfrac{2}{5}$.</span><span data-lang="zh">隐式求导：$y + x \tfrac{dy}{dx} + 2y \tfrac{dy}{dx} = 0$，故 $(x + 2y) \tfrac{dy}{dx} = -y$，即 $\tfrac{dy}{dx} = -\tfrac{y}{x + 2y}$。代入 $(1, 2)$：$\tfrac{-2}{1 + 4} = -\tfrac{2}{5}$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Product rule on $xy$ gives $y + x \tfrac{dy}{dx}$. Solve for $\tfrac{dy}{dx}$, then substitute $(1, 2)$. The answer is $-\tfrac{2}{5}$.</span><span data-lang="zh">$xy$ 用乘积法则得 $y + x \tfrac{dy}{dx}$。解出 $\tfrac{dy}{dx}$ 后代入 $(1, 2)$，得 $-\tfrac{2}{5}$。</span></div>
+    <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
+  </div>
+
+  <div class="quiz" data-answer="0" data-course="hl">
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">(HL) Differentiate $y = (\ln x)^{x}$ for $x &gt; 1$.</span><span data-lang="zh">（HL）求 $y = (\ln x)^{x}$（$x &gt; 1$）的导数。</span></div><div class="quiz-number">Q7</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$(\ln x)^{x}\!\left[ \ln(\ln x) + \dfrac{1}{\ln x} \right]$</div>
       <div class="quiz-opt" data-idx="1">$x (\ln x)^{x - 1}$</div>
-      <div class="quiz-opt" data-idx="2">$(\ln x)^{x} \cdot \dfrac{x}{\ln x}$</div>
+      <div class="quiz-opt" data-idx="2">$(\ln x)^{x}\!\left[ \ln(\ln x) + \dfrac{1}{x \ln x} \right]$</div>
       <div class="quiz-opt" data-idx="3">$(\ln x)^{x} \cdot \ln(\ln x)$</div>
     </div>
     <div class="quiz-explain correct-exp"><span data-lang="en">Take $\ln$: $\ln y = x \ln(\ln x)$. Differentiate the right side with the product rule: $\tfrac{d}{dx}[x \ln(\ln x)] = \ln(\ln x) + x \cdot \tfrac{1}{\ln x} \cdot \tfrac{1}{x} = \ln(\ln x) + \tfrac{1}{\ln x}$. Multiply by $y$.</span><span data-lang="zh">取 $\ln$：$\ln y = x \ln(\ln x)$。右侧用乘积法则求导：$\tfrac{d}{dx}[x \ln(\ln x)] = \ln(\ln x) + x \cdot \tfrac{1}{\ln x} \cdot \tfrac{1}{x} = \ln(\ln x) + \tfrac{1}{\ln x}$。再乘以 $y$。</span></div>
@@ -1734,7 +1950,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <p data-lang="en">Tick each item when you can do it cold, without notes, without the formula box, on your first attempt.</p>
   <p data-lang="zh">每一条都要"裸做"做对（不看笔记、不看公式框、一次过）才打勾。</p>
 
-  <div id="checkProgress" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; font-weight: 600;"><span data-lang="en">0 / 13 mastered</span><span data-lang="zh">已掌握 0 / 13</span></div>
+  <div id="checkProgress" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; font-weight: 600;"><span data-lang="en">0 / 9 mastered</span><span data-lang="zh">已掌握 0 / 9</span></div>
 
   <ul class="checklist" id="checklistUl">
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply the power rule to polynomials with negative and fractional exponents</span><span data-lang="zh">对含负指数与分数指数的多项式使用幂法则</span></li>
@@ -1742,15 +1958,24 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply the chain rule to a double-nested composite such as $\sin(\ln(x^{2} + 1))$</span><span data-lang="zh">将链式法则应用于双层嵌套（如 $\sin(\ln(x^{2} + 1))$）</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply the product rule correctly in both orderings</span><span data-lang="zh">在两种次序下都能正确使用乘积法则</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply the quotient rule with the correct minus-sign ordering ($u' v - u v'$ in the numerator)</span><span data-lang="zh">使用商法则时分子保持正确的减号次序（$u' v - u v'$）</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Reproduce the standard derivatives of $\sin$, $\cos$, $e^{x}$, $\ln x$ (HL: also $\tan$, $a^{x}$ and $\log_{a} x$)</span><span data-lang="zh">复现 $\sin$、$\cos$、$e^{x}$、$\ln x$ 的标准导数（HL：另加 $\tan$、$a^{x}$ 与 $\log_{a} x$）</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Reproduce the standard derivatives of $\sin$, $\cos$, $e^{x}$ and $\ln x$</span><span data-lang="zh">复现 $\sin$、$\cos$、$e^{x}$、$\ln x$ 的标准导数</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Combine the chain rule with the standard trig, exp, and log derivatives</span><span data-lang="zh">把链式法则与标准三角、指数、对数导数结合</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Find a second derivative by differentiating a simplified $f'(x)$</span><span data-lang="zh">对化简后的 $f'(x)$ 再求导，求出二阶导数</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Recognise which rule applies by inspecting the structure of the function</span><span data-lang="zh">通过观察函数结构辨别应当使用哪条规则</span></li>
+  </ul>
+  <div data-course="hl">
+  <h3><span data-lang="en">HL items</span><span data-lang="zh">HL 条目</span></h3>
+  <p data-lang="en">Additional higher level items, not included in the count above.</p>
+  <p data-lang="zh">HL 附加条目，不计入上方的计数。</p>
+  <ul class="checklist">
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Reproduce the derivatives of $\tan x$, $a^{x}$ and $\log_{a} x$</span><span data-lang="zh">（HL）复现 $\tan x$、$a^{x}$ 与 $\log_{a} x$ 的导数</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Reproduce the reciprocal and inverse trig derivatives ($\sec$, $\csc$, $\cot$, $\arcsin$, $\arccos$, $\arctan$)</span><span data-lang="zh">（HL）复现倒数三角函数与反三角函数（$\sec$、$\csc$、$\cot$、$\arcsin$、$\arccos$、$\arctan$）的导数</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Differentiate implicitly, including curves with mixed $xy$ terms requiring the product rule</span><span data-lang="zh">（HL）做隐函数求导，含 $xy$ 混合项（需乘积法则）的情形</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Solve for $\tfrac{dy}{dx}$ explicitly after implicit differentiation</span><span data-lang="zh">（HL）隐式求导后显式解出 $\tfrac{dy}{dx}$</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Apply logarithmic differentiation to a variable-base, variable-exponent function (e.g. $x^{x}$)</span><span data-lang="zh">（HL）对底数与指数都是变量的函数（如 $x^{x}$）使用对数求导</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">(HL) Apply logarithmic differentiation to a long product or quotient of powers</span><span data-lang="zh">（HL）对幂次相乘除的长式使用对数求导</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Recognise which of the six rules applies by inspecting the structure of the function</span><span data-lang="zh">通过观察函数结构辨别六条规则中应当使用哪一条</span></li>
   </ul>
+  </div>
 </section>
 
 <!-- IB PRACTICE -->
@@ -1785,7 +2010,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <section class="section" id="how-to-use">
   <div class="section-label"><span data-lang="en">Read me first</span><span data-lang="zh">先读这里</span></div>
   <h2><span data-lang="en">How to use this guide</span><span data-lang="zh">本指南使用说明</span></h2>
-  <p><span data-lang="en">E2 is computational. There are six rules; learn them once, drill them on every assigned function, and they become reflexive. Each differentiation starts with identifying which rule to apply first.</span><span data-lang="zh">E2 偏计算。共六条规则，记一次、对每个函数练熟，就能形成条件反射。每次求导都从"先判断该用哪条规则"开始。</span></p>
+  <p><span data-lang="en">E2 is computational. Learn each rule once, drill it on every assigned function, and it becomes reflexive. Each differentiation starts with identifying which rule to apply first.</span><span data-lang="zh">E2 偏计算。每条规则记一次、对每个函数练熟，就能形成条件反射。每次求导都从"先判断该用哪条规则"开始。</span></p>
 
   <div class="two-col">
     <div class="card">
@@ -1802,8 +2027,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <div class="card">
       <div class="card-header"><div class="card-icon icon-purple">★</div><div class="card-title"><span data-lang="en">If you are going for a 7</span><span data-lang="zh">如果你目标是 7 分</span></div></div>
       <div data-course="hl">
-      <p style="font-size: 0.95rem;" data-lang="zh">（HL）链式法则要会"嵌套两层及以上"的情形（如 $\sin(\ln(x^{2} + 1))$）。隐函数求导后必须解出 $\tfrac{dy}{dx}$ 的封闭式。对数求导要会处理 $y = (x+1)^{x}$ 这类"变底变指"组合。请背 $\tfrac{d}{dx}\arcsin x = 1/\sqrt{1 - x^{2}}$ 等反三角导数。</p>
       <p style="font-size: 0.95rem;" data-lang="en">(HL) Chain rule must handle two or more nested layers (e.g. $\sin(\ln(x^{2} + 1))$). After implicit differentiation, isolate $\tfrac{dy}{dx}$ as a closed-form expression. Logarithmic differentiation must handle $y = (x+1)^{x}$ style "variable base, variable exponent" combinations. Memorise the inverse trig derivatives ($\tfrac{d}{dx}\arcsin x = 1/\sqrt{1 - x^{2}}$, etc.).</p>
+      <p style="font-size: 0.95rem;" data-lang="zh">（HL）链式法则要会"嵌套两层及以上"的情形（如 $\sin(\ln(x^{2} + 1))$）。隐函数求导后必须解出 $\tfrac{dy}{dx}$ 的封闭式。对数求导要会处理 $y = (x+1)^{x}$ 这类"变底变指"组合。请背 $\tfrac{d}{dx}\arcsin x = 1/\sqrt{1 - x^{2}}$ 等反三角导数。</p>
       </div>
       <div data-course="sl">
       <p data-lang="en">Chain rule must handle two or more nested layers (e.g. $\sin(\ln(x^{2} + 1))$). Combine rules confidently: a product whose factors are composites, or a quotient with a chain inside. Find second derivatives by differentiating a simplified $f'(x)$.</p>
@@ -1945,18 +2170,18 @@ function updateFlashcardCount() {
   if (el) el.innerHTML = '<span data-lang="en">' + flipped + ' / ' + total + ' flipped</span><span data-lang="zh">已翻 ' + flipped + ' / ' + total + '</span>';
 }
 function resetFlashcards() {
-  document.querySelectorAll('#flashcardGrid .flashcard').forEach(c => c.classList.remove('flipped'));
+  document.querySelectorAll('#flashcards .flashcard').forEach(c => c.classList.remove('flipped'));
   updateFlashcardCount();
 }
 function shuffleFlashcards() {
-  const grid = document.getElementById('flashcardGrid');
-  if (!grid) return;
-  const cards = [...grid.children];
-  for (let i = cards.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    grid.appendChild(cards[j]);
-    [cards[i], cards[j]] = [cards[j], cards[i]];
-  }
+  document.querySelectorAll('#flashcards .flashcard-grid').forEach(grid => {
+    const cards = [...grid.children];
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      grid.appendChild(cards[j]);
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+  });
 }
 function toggleCheck(li) {
   li.classList.toggle('checked');
@@ -2201,6 +2426,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -2272,10 +2503,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();

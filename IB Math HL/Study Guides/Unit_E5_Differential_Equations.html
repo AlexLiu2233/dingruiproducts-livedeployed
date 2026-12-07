@@ -407,20 +407,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -449,8 +457,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <meta name="dingrui:courses" content="hl,sl">
@@ -474,7 +482,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -495,7 +503,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -539,7 +547,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">23 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">22 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
         <a class="sidebar-course-link" href="Unit_A1_Sequences_and_Series.html"><span data-lang="en">Unit A1: Sequences &amp; Series</span><span data-lang="zh">单元 A1：数列与级数</span></a>
         <a class="sidebar-course-link" href="Unit_A2_Exponents_and_Logarithms.html"><span data-lang="en">Unit A2: Exponents &amp; Logarithms</span><span data-lang="zh">单元 A2：指数与对数</span></a>
@@ -551,7 +559,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
         <a class="sidebar-course-link" href="Unit_B3_Functions_with_Asymptotes.html"><span data-lang="en">Unit B3: Functions with Asymptotes</span><span data-lang="zh">单元 B3：含渐近线的函数</span></a>
         <a class="sidebar-course-link" href="Unit_B4_Trigonometric_Functions.html"><span data-lang="en">Unit B4: Trigonometric Functions</span><span data-lang="zh">单元 B4：三角函数</span></a>
         <a class="sidebar-course-link" href="Unit_B5_Transformations_of_Graphs_and_Functions.html"><span data-lang="en">Unit B5: Transformations of Graphs and Functions</span><span data-lang="zh">单元 B5：图像与函数的变换</span></a>
-        <a class="sidebar-course-link" href="https://www.dingruischolars.com/signup?utm_source=notes&utm_medium=crosslink_lock&utm_campaign=ib_math_hl&utm_content=unit_e5_differential_equations__gated_en"><span data-lang="en">Unit C: Geometry</span><span data-lang="zh">单元 C：几何</span></a>
         <a class="sidebar-course-link" href="Unit_C1_Surface_Areas_Volumes_Circles.html"><span data-lang="en">Unit C1: Surface Areas, Volumes and Measurement in Circles</span><span data-lang="zh">单元 C1：表面积、体积与圆的度量</span></a>
         <a class="sidebar-course-link" href="Unit_C2_Trigonometry_Applications.html"><span data-lang="en">Unit C2: Trigonometry and its Applications</span><span data-lang="zh">单元 C2：三角学及其应用</span></a>
         <a class="sidebar-course-link" href="Unit_C3_Vectors.html"><span data-lang="en">Unit C3: Vectors</span><span data-lang="zh">单元 C3：向量</span></a>
@@ -577,11 +584,13 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="hero-overline">IB Mathematics: Analysis &amp; Approaches HL · 鼎睿学苑</div>
   <h1><span data-lang="en">Unit E5: Differential<br>Equations</span><span data-lang="zh">单元 E5：微分方程</span></h1>
   <p class="hero-sub">
-    <span data-lang="en">A differential equation is an equation whose unknown is a function and which involves that function together with one or more of its derivatives. E5 covers the AHL-only toolkit for first-order DEs: set up a DE from a context, verify a candidate solution, separate variables, solve a homogeneous equation with the substitution $y = vx$, multiply by an integrating factor, march numerically with Euler's method, read a slope field, and model the standard applications (growth, decay, Newton's law of cooling).</span><span data-lang="zh">微分方程是以函数为未知量、并把该函数与其若干阶导数联系起来的方程。E5 涵盖 AHL 专属的一阶微分方程工具集：由情境建立微分方程、验证候选解、分离变量、用换元 $y = vx$ 解齐次方程、乘以积分因子、用欧拉法数值推进、读懂斜率场，以及标准建模应用（增长、衰减、牛顿冷却律）。</span>
+    <span data-lang="en">A differential equation is an equation whose unknown is a function and which involves that function together with one or more of its derivatives.</span><span data-lang="zh">微分方程是以函数为未知量、并把该函数与其若干阶导数联系起来的方程。</span>
+  </p>
+  <p class="hero-sub">
+    <span data-lang="en">E5 covers the AHL-only toolkit for first-order DEs: set up a DE from a context, verify a candidate solution, separate variables, solve a homogeneous equation with the substitution $y = vx$, multiply by an integrating factor, march numerically with Euler's method, read a slope field, and model the standard applications (growth, decay, Newton's law of cooling).</span><span data-lang="zh">E5 涵盖 AHL 专属的一阶微分方程工具集：由情境建立微分方程、验证候选解、分离变量、用换元 $y = vx$ 解齐次方程、乘以积分因子、用欧拉法数值推进、读懂斜率场，以及标准建模应用（增长、衰减、牛顿冷却律）。</span>
   </p>
   <div class="hero-meta">
     <span class="chip chip-maroon">IB AA HL · AHL 5.18</span>
-    <span class="chip chip-purple"><span data-lang="en">6 Concepts · Entire unit</span><span data-lang="zh">6 个核心概念 · 全单元</span></span>
     <span class="chip chip-gold"><span data-lang="en">HL-only</span><span data-lang="zh">仅 HL</span></span>
   </div>
 </section>
@@ -668,8 +677,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <details>
     <summary><span data-lang="en">Going deeper: why first-order DEs need exactly one constant</span><span data-lang="zh">深入：一阶 DE 为何只含一个常数</span></summary>
     <div class="detail-body">
-      <p data-lang="en">Integrating a first-order DE involves exactly one antiderivative step, and every antiderivative carries an additive constant of integration. Higher-order DEs require more antiderivative steps and pick up more constants: a second-order DE has a general solution with two arbitrary constants, and so on. In E5 we work with first-order equations only, so one initial condition is always enough to pin down a unique particular solution.</p>
-      <p data-lang="zh">解一阶微分方程恰好做一次反求导（积分），每次反求导都带出一个积分常数。更高阶 DE 需要更多次反求导，从而引入更多任意常数：二阶 DE 的通解含两个任意常数，依此类推。E5 只处理一阶方程，所以一个初始条件总足以唯一确定特解。</p>
+      <p data-lang="en">Integrating a first-order DE involves exactly one antiderivative step, and every antiderivative carries an additive constant of integration.</p>
+      <p data-lang="zh">解一阶微分方程恰好做一次反求导（积分），每次反求导都带出一个积分常数。</p>
+      <p data-lang="en">Higher-order DEs require more antiderivative steps and pick up more constants: a second-order DE has a general solution with two arbitrary constants, and so on. In E5 we work with first-order equations only, so one initial condition is always enough to pin down a unique particular solution.</p>
+      <p data-lang="zh">更高阶 DE 需要更多次反求导，从而引入更多任意常数：二阶 DE 的通解含两个任意常数，依此类推。E5 只处理一阶方程，所以一个初始条件总足以唯一确定特解。</p>
     </div>
   </details>
 
@@ -705,14 +716,19 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </details>
 
   <h3><span data-lang="en">Setting up a differential equation from a context</span><span data-lang="zh">由情境建立微分方程</span></h3>
-  <p data-lang="en">Many questions describe a rate in words and leave the equation to you. Translate phrase by phrase. "The rate of change of $Q$" is $\tfrac{dQ}{dt}$. "Is proportional to $X$" means $= kX$ for a constant $k$. "Decreases" or "is lost" means the rate is negative, so write $-kX$ with $k > 0$ rather than leaving the sign inside $k$. A starting value ("initially", "at $t = 0$") becomes the initial condition. Finally check units: both sides must carry the same unit, such as kg per minute.</p>
-  <p data-lang="zh">很多题目用文字描述变化率，方程要你自己写。逐句翻译。"$Q$ 的变化率"即 $\tfrac{dQ}{dt}$。"与 $X$ 成正比"（<code>is proportional to</code>）表示 $= kX$，$k$ 为常数。"减少"或"流失"表示变化率为负，所以写成 $-kX$ 并注明 $k > 0$，不要把符号藏在 $k$ 里。起始值（"最初"、"$t = 0$ 时"）就是初始条件。最后检查单位：两边单位必须相同，例如千克每分钟。</p>
-  <p data-lang="en"><strong>Common misconception.</strong> "Proportional to $X$" is not "equal to $X$": without the constant $k$ the model has no free parameter to fit to data, and a later part that asks you to find $k$ cannot be answered.</p>
-  <p data-lang="zh"><strong>常见误解。</strong>"与 $X$ 成正比"不等于"等于 $X$"：没有常数 $k$，模型就没有可用数据拟合的参数，后面要求求 $k$ 的小问也就无从下手。</p>
+  <p data-lang="en">A modelling question may describe a rate in words and leave the equation to you. Translate phrase by phrase.</p>
+  <p data-lang="zh">建模题可能只用文字描述变化率，方程要你自己写。逐句翻译。</p>
+  <p data-lang="en">"The rate of change of $Q$" is $\tfrac{dQ}{dt}$. "Is proportional to $X$" means $= kX$ for a constant $k$. "Decreases" or "is lost" means the rate is negative, so write $-kX$ with $k > 0$ rather than leaving the sign inside $k$.</p>
+  <p data-lang="zh">"$Q$ 的变化率"即 $\tfrac{dQ}{dt}$。"与 $X$ 成正比"（<code>is proportional to</code>）表示 $= kX$，$k$ 为常数。"减少"或"流失"表示变化率为负，所以写成 $-kX$ 并注明 $k > 0$，不要把符号藏在 $k$ 里。</p>
+  <p data-lang="en">A starting value ("initially", "at $t = 0$") becomes the initial condition. Finally check units: both sides must carry the same unit, such as kg per minute.</p>
+  <p data-lang="zh">起始值（"最初"、"$t = 0$ 时"）就是初始条件。最后检查单位：两边单位必须相同，例如千克每分钟。</p>
+  <p data-lang="en"><strong>Misconception.</strong> "Proportional to $X$" is not "equal to $X$": without the constant $k$ the model has no free parameter to fit to data, and a later part that asks you to find $k$ cannot be answered.</p>
+  <p data-lang="zh"><strong>误解。</strong>"与 $X$ 成正比"不等于"等于 $X$"：没有常数 $k$，模型就没有可用数据拟合的参数，后面要求求 $k$ 的小问也就无从下手。</p>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example E5.1c: set up a DE from a mixing context</span><span data-lang="zh">E5.1c 例题：由混合问题建立微分方程</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">A tank holds $100$ litres of brine containing $5$ kg of dissolved salt. Pure water flows in at $2$ litres per minute and the well-mixed solution flows out at $2$ litres per minute. Let $S$ kg be the mass of salt in the tank after $t$ minutes. (a) Write down a differential equation and an initial condition for $S$. (b) Verify that $S = 5e^{-t/50}$ satisfies both. (c) Find the mass of salt after $10$ minutes.</span><span data-lang="zh">一个水箱装有 $100$ 升盐水，其中溶有 $5$ 千克盐。纯水以每分钟 $2$ 升流入，充分混合后的溶液以每分钟 $2$ 升流出。设 $t$ 分钟后箱中盐的质量为 $S$ 千克。(a) 写出 $S$ 满足的微分方程与初始条件。(b) 验证 $S = 5e^{-t/50}$ 同时满足二者。(c) 求 $10$ 分钟后箱中盐的质量。</span></p>
+    <p><span data-lang="en">A tank holds $100$ litres of brine containing $5$ kg of dissolved salt. Pure water flows in at $2$ litres per minute and the well-mixed solution flows out at $2$ litres per minute. Let $S$ kg be the mass of salt in the tank after $t$ minutes.</span><span data-lang="zh">一个水箱装有 $100$ 升盐水，其中溶有 $5$ 千克盐。纯水以每分钟 $2$ 升流入，充分混合后的溶液以每分钟 $2$ 升流出。设 $t$ 分钟后箱中盐的质量为 $S$ 千克。</span></p>
+    <p><span data-lang="en">(a) Write down a differential equation and an initial condition for $S$. (b) Verify that $S = 5e^{-t/50}$ satisfies both. (c) Find the mass of salt after $10$ minutes.</span><span data-lang="zh">(a) 写出 $S$ 满足的微分方程与初始条件。(b) 验证 $S = 5e^{-t/50}$ 同时满足二者。(c) 求 $10$ 分钟后箱中盐的质量。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>(a) Rate in minus rate out.</strong> The inflow is pure water, so salt enters at $0$ kg per minute. In and out flows are equal, so the volume stays $100$ litres and the concentration is $\tfrac{S}{100}$ kg per litre. Salt leaves at $2 \times \tfrac{S}{100} = \tfrac{S}{50}$ kg per minute. Hence</p>
@@ -731,8 +747,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">When asked to "verify" or "show that" a function solves a DE, work on each side separately until both reach the same expression, then state that they are equal; do not start by assuming the equation holds. Check the initial condition as a separate line. When you set up a model, define every variable with its unit, introduce the constant of proportionality explicitly, and state its sign ($k &gt; 0$).</p>
-    <p data-lang="zh">题目要求"验证"（<code>verify</code>）或"证明"（<code>show that</code>）某函数是微分方程的解时，要分别化简两边直到得到同一表达式，再说明二者相等；不要一开始就假设等式成立。初始条件单独写一行检验。建立模型时，定义每个变量及其单位，明确引入比例常数，并说明其符号（$k &gt; 0$）。</p>
+    <p data-lang="en">When asked to "verify" or "show that" a function solves a DE, work on each side separately until both reach the same expression, then state that they are equal; do not start by assuming the equation holds.</p>
+    <p data-lang="zh">题目要求"验证"（<code>verify</code>）或"证明"（<code>show that</code>）某函数是微分方程的解时，要分别化简两边直到得到同一表达式，再说明二者相等；不要一开始就假设等式成立。</p>
+    <p data-lang="en">Check the initial condition as a separate line. When you set up a model, define every variable with its unit, introduce the constant of proportionality explicitly, and state its sign ($k &gt; 0$).</p>
+    <p data-lang="zh">初始条件单独写一行检验。建立模型时，定义每个变量及其单位，明确引入比例常数，并说明其符号（$k &gt; 0$）。</p>
   </div>
 
   <div class="sg-check">
@@ -746,8 +764,12 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="sg-a"><p data-lang="en">$\tfrac{dy}{dx} = 2Ax$, so the left side is $x \cdot 2Ax = 2Ax^{2}$, and the right side is $2y = 2Ax^{2}$. They agree. Then $y(2) = 4A = 12$ gives $A = 3$, so $y = 3x^{2}$.</p><p data-lang="zh">$\tfrac{dy}{dx} = 2Ax$，所以左边为 $x \cdot 2Ax = 2Ax^{2}$，右边为 $2y = 2Ax^{2}$，两边相等。再由 $y(2) = 4A = 12$ 得 $A = 3$，所以 $y = 3x^{2}$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">In a school of $800$ students, $N$ students have heard a rumour after $t$ days. The rate at which $N$ increases is proportional to the product of the number who have heard it and the number who have not. Initially $10$ students have heard it. Write down the DE and initial condition, and find the initial rate if the constant of proportionality is $0.001$.</span><span data-lang="zh">某校有 $800$ 名学生，$t$ 天后有 $N$ 人听到一则传言。$N$ 的增长速率与"已听到的人数"和"未听到的人数"之积成正比。最初有 $10$ 人听到。写出微分方程与初始条件；若比例常数为 $0.001$，求初始增长速率。</span></summary>
+      <summary><span data-lang="en">In a school of $800$ students, $N$ students have heard a rumour after $t$ days. The rate at which $N$ increases is proportional to the product of the number who have heard it and the number who have not. Initially $10$ students have heard it. Write down the DE and initial condition, and find the initial rate, with its units, if the constant of proportionality is $0.001$.</span><span data-lang="zh">某校有 $800$ 名学生，$t$ 天后有 $N$ 人听到一则传言。$N$ 的增长速率与"已听到的人数"和"未听到的人数"之积成正比。最初有 $10$ 人听到。写出微分方程与初始条件；若比例常数为 $0.001$，求初始增长速率并写明单位。</span></summary>
       <div class="sg-a"><p data-lang="en">$\tfrac{dN}{dt} = kN(800 - N)$ with $k &gt; 0$, and $N(0) = 10$. With $k = 0.001$: $\tfrac{dN}{dt} = 0.001 \times 10 \times 790 = 7.9$ students per day at $t = 0$.</p><p data-lang="zh">$\tfrac{dN}{dt} = kN(800 - N)$，$k &gt; 0$，且 $N(0) = 10$。取 $k = 0.001$：$t = 0$ 时 $\tfrac{dN}{dt} = 0.001 \times 10 \times 790 = 7.9$ 人每天。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Both $y = Ce^{-2x}$ and $y = 5e^{-2x}$ satisfy $\tfrac{dy}{dx} = -2y$. Distinguish them: which is the general solution and which is a particular solution? State the initial condition at $x = 0$ that picks out the particular one.</span><span data-lang="zh">$y = Ce^{-2x}$ 与 $y = 5e^{-2x}$ 都满足 $\tfrac{dy}{dx} = -2y$。区分二者：哪个是通解，哪个是特解？写出在 $x = 0$ 处确定该特解的初始条件。</span></summary>
+      <div class="sg-a"><p data-lang="en">Check: for $y = Ce^{-2x}$, $\tfrac{dy}{dx} = -2Ce^{-2x} = -2y$, for every constant $C$. So $y = Ce^{-2x}$, with one arbitrary constant, is the general solution. $y = 5e^{-2x}$ is the particular solution with $C = 5$; it is fixed by the initial condition $y(0) = 5$, since $y(0) = Ce^{0} = C$.</p><p data-lang="zh">检验：对 $y = Ce^{-2x}$，$\tfrac{dy}{dx} = -2Ce^{-2x} = -2y$，对任意常数 $C$ 都成立。所以含一个任意常数的 $y = Ce^{-2x}$ 是通解。$y = 5e^{-2x}$ 是 $C = 5$ 时的特解；由初始条件 $y(0) = 5$ 确定，因为 $y(0) = Ce^{0} = C$。</p></div>
     </details>
   </div>
 </section>
@@ -806,6 +828,17 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     </ul>
   </div>
 
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: separating variables is the chain rule in reverse</span><span data-lang="zh">证明：分离变量即逆用链式法则</span></div>
+    <p data-lang="en">Suppose $y(x)$ solves $\tfrac{dy}{dx} = f(x)\,g(y)$ on an interval where $g(y) \neq 0$. Dividing by $g(y)$ gives $\dfrac{1}{g(y)}\dfrac{dy}{dx} = f(x)$.</p>
+    <p data-lang="zh">设 $y(x)$ 在 $g(y) \neq 0$ 的区间上满足 $\tfrac{dy}{dx} = f(x)\,g(y)$。两边除以 $g(y)$，得 $\dfrac{1}{g(y)}\dfrac{dy}{dx} = f(x)$。</p>
+    <p data-lang="en">Let $G$ be an antiderivative of $\tfrac{1}{g}$, so $G'(y) = \tfrac{1}{g(y)}$. By the chain rule, $\dfrac{d}{dx}\,G\bigl(y(x)\bigr) = G'(y)\,\dfrac{dy}{dx} = \dfrac{1}{g(y)}\dfrac{dy}{dx}$.</p>
+    <p data-lang="zh">设 $G$ 是 $\tfrac{1}{g}$ 的一个原函数，即 $G'(y) = \tfrac{1}{g(y)}$。由链式法则（<code>chain rule</code>），$\dfrac{d}{dx}\,G\bigl(y(x)\bigr) = G'(y)\,\dfrac{dy}{dx} = \dfrac{1}{g(y)}\dfrac{dy}{dx}$。</p>
+    <p data-lang="en">So $\tfrac{d}{dx}G(y) = f(x)$. Integrating with respect to $x$ gives $G(y) = F(x) + C$, where $F$ is an antiderivative of $f$. This is exactly $\int \tfrac{dy}{g(y)} = \int f(x)\,dx$.</p>
+    <p data-lang="zh">所以 $\tfrac{d}{dx}G(y) = f(x)$。对 $x$ 积分得 $G(y) = F(x) + C$，其中 $F$ 是 $f$ 的一个原函数。这正是 $\int \tfrac{dy}{g(y)} = \int f(x)\,dx$。</p>
+    <p data-lang="en">The shorthand of moving $dx$ across is this chain-rule step written compactly. One constant is enough, because the constants from the two sides combine into a single $C$.</p>
+    <p data-lang="zh">把 $dx$ 移到另一边的简写，就是这一步链式法则的紧凑写法。只需一个常数，因为两边的常数可以合并成一个 $C$。</p>
+  </div>
   <details class="sg-we" open><summary><span data-lang="en">Worked Example E5.2: separable with initial condition</span><span data-lang="zh">E5.2 例题：含初始条件</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Solve $\dfrac{dy}{dx} = x y$ subject to $y(0) = 1$.</span><span data-lang="zh">求解 $\dfrac{dy}{dx} = x y$，初始条件 $y(0) = 1$。</span></p>
@@ -860,12 +893,21 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </details>
 
   <h3><span data-lang="en">Homogeneous equations: the substitution y = vx</span><span data-lang="zh">齐次方程：换元 y = vx</span></h3>
-  <p data-lang="en"><strong>Definition.</strong> A first-order DE is <em>homogeneous</em> if the right-hand side can be written as a function of the ratio $\tfrac{y}{x}$ alone: $\tfrac{dy}{dx} = F\!\left(\tfrac{y}{x}\right)$. A quick test: replace $x$ by $\lambda x$ and $y$ by $\lambda y$; if the $\lambda$ cancels completely, the equation is homogeneous. For example $\tfrac{x^{2} + y^{2}}{xy}$ is homogeneous, but $x + y$ is not.</p>
-  <p data-lang="zh"><strong>定义。</strong>若一阶方程的右边可以只写成比值 $\tfrac{y}{x}$ 的函数，即 $\tfrac{dy}{dx} = F\!\left(\tfrac{y}{x}\right)$，则称其为<em>齐次方程</em>（<code>homogeneous</code>）。快速检验：把 $x$ 换成 $\lambda x$、$y$ 换成 $\lambda y$，若 $\lambda$ 完全消去，方程就是齐次的。例如 $\tfrac{x^{2} + y^{2}}{xy}$ 是齐次的，而 $x + y$ 不是。</p>
-  <p data-lang="en"><strong>Mechanism.</strong> Put $y = vx$, where $v$ is a new function of $x$. By the product rule $\tfrac{dy}{dx} = v + x\tfrac{dv}{dx}$, so the DE becomes $v + x\tfrac{dv}{dx} = F(v)$, that is $x\tfrac{dv}{dx} = F(v) - v$. This is separable in $v$ and $x$: $\int \tfrac{dv}{F(v) - v} = \int \tfrac{dx}{x}$. Solve for $v$, then replace $v$ by $\tfrac{y}{x}$.</p>
-  <p data-lang="zh"><strong>原理。</strong>令 $y = vx$，其中 $v$ 是 $x$ 的新函数。由乘积法则 $\tfrac{dy}{dx} = v + x\tfrac{dv}{dx}$，方程化为 $v + x\tfrac{dv}{dx} = F(v)$，即 $x\tfrac{dv}{dx} = F(v) - v$。这是关于 $v$ 与 $x$ 的可分离方程：$\int \tfrac{dv}{F(v) - v} = \int \tfrac{dx}{x}$。解出 $v$ 后再把 $v$ 换回 $\tfrac{y}{x}$。</p>
-  <p data-lang="en"><strong>Common misconception.</strong> Writing $\tfrac{dy}{dx} = \tfrac{dv}{dx}$ or $\tfrac{dy}{dx} = v$ after substituting. Because $v$ depends on $x$, the product rule term $x\tfrac{dv}{dx}$ is essential; dropping it destroys the method.</p>
-  <p data-lang="zh"><strong>常见误解。</strong>换元后写成 $\tfrac{dy}{dx} = \tfrac{dv}{dx}$ 或 $\tfrac{dy}{dx} = v$。由于 $v$ 依赖于 $x$，乘积法则给出的 $x\tfrac{dv}{dx}$ 项必不可少；漏掉它整个方法就失效了。</p>
+  <p data-lang="en"><strong>Definition.</strong> A first-order DE is <em>homogeneous</em> if the right-hand side can be written as a function of the ratio $\tfrac{y}{x}$ alone: $\tfrac{dy}{dx} = F\!\left(\tfrac{y}{x}\right)$.</p>
+  <p data-lang="zh"><strong>定义。</strong>若一阶方程的右边可以只写成比值 $\tfrac{y}{x}$ 的函数，即 $\tfrac{dy}{dx} = F\!\left(\tfrac{y}{x}\right)$，则称其为<em>齐次方程</em>（<code>homogeneous</code>）。</p>
+  <p data-lang="en">A quick test: replace $x$ by $\lambda x$ and $y$ by $\lambda y$; if the $\lambda$ cancels completely, the equation is homogeneous. For example $\tfrac{x^{2} + y^{2}}{xy}$ is homogeneous, but $x + y$ is not.</p>
+  <p data-lang="zh">快速检验：把 $x$ 换成 $\lambda x$、$y$ 换成 $\lambda y$，若 $\lambda$ 完全消去，方程就是齐次的。例如 $\tfrac{x^{2} + y^{2}}{xy}$ 是齐次的，而 $x + y$ 不是。</p>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: the substitution for homogeneous equations gives a separable equation</span><span data-lang="zh">证明：齐次方程换元后可分离</span></div>
+    <p data-lang="en"><strong>Mechanism.</strong> Put $y = vx$, where $v$ is a new function of $x$. By the product rule $\tfrac{dy}{dx} = v + x\tfrac{dv}{dx}$, so the DE becomes $v + x\tfrac{dv}{dx} = F(v)$, that is $x\tfrac{dv}{dx} = F(v) - v$.</p>
+    <p data-lang="zh"><strong>原理。</strong>令 $y = vx$，其中 $v$ 是 $x$ 的新函数。由乘积法则 $\tfrac{dy}{dx} = v + x\tfrac{dv}{dx}$，方程化为 $v + x\tfrac{dv}{dx} = F(v)$，即 $x\tfrac{dv}{dx} = F(v) - v$。</p>
+    <p data-lang="en">The right-hand side of $\tfrac{dv}{dx} = \tfrac{1}{x}\bigl(F(v) - v\bigr)$ is a product of an $x$-part, $\tfrac{1}{x}$, and a $v$-part, $F(v) - v$. So it is separable in $v$ and $x$: $\int \tfrac{dv}{F(v) - v} = \int \tfrac{dx}{x}$.</p>
+    <p data-lang="zh">$\tfrac{dv}{dx} = \tfrac{1}{x}\bigl(F(v) - v\bigr)$ 的右边是 $x$ 部分 $\tfrac{1}{x}$ 与 $v$ 部分 $F(v) - v$ 的乘积。所以它是关于 $v$ 与 $x$ 的可分离方程：$\int \tfrac{dv}{F(v) - v} = \int \tfrac{dx}{x}$。</p>
+    <p data-lang="en">Solve for $v$, then replace $v$ by $\tfrac{y}{x}$. Dividing by $F(v) - v$ assumes it is not zero: if $F(v_{0}) = v_{0}$ for a constant $v_{0}$, then $y = v_{0}x$ is also a solution, because $v = v_{0}$ makes both sides of $x\tfrac{dv}{dx} = F(v) - v$ zero.</p>
+    <p data-lang="zh">解出 $v$ 后再把 $v$ 换回 $\tfrac{y}{x}$。除以 $F(v) - v$ 时假设了它不为零：若某常数 $v_{0}$ 满足 $F(v_{0}) = v_{0}$，则 $y = v_{0}x$ 也是解，因为 $v = v_{0}$ 使 $x\tfrac{dv}{dx} = F(v) - v$ 两边都为零。</p>
+  </div>
+  <p data-lang="en"><strong>Misconception.</strong> Writing $\tfrac{dy}{dx} = \tfrac{dv}{dx}$ or $\tfrac{dy}{dx} = v$ after substituting. Because $v$ depends on $x$, the product rule term $x\tfrac{dv}{dx}$ is essential; dropping it destroys the method.</p>
+  <p data-lang="zh"><strong>误解。</strong>换元后写成 $\tfrac{dy}{dx} = \tfrac{dv}{dx}$ 或 $\tfrac{dy}{dx} = v$。由于 $v$ 依赖于 $x$，乘积法则给出的 $x\tfrac{dv}{dx}$ 项必不可少；漏掉它整个方法就失效了。</p>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example E5.2c: homogeneous DE with y = vx</span><span data-lang="zh">E5.2c 例题：用 y = vx 解齐次方程</span></summary>
   <div class="formula-box">
@@ -896,8 +938,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Write the separated integrals as a line of working ($\int e^{y}\,dy = \int e^{x}\,dx$) and add $+ C$ on the same line you integrate; substitute the initial condition only after that. If the question says "find $y$ in terms of $x$" or "in the form $y = f(x)$", an implicit answer such as $e^{y} = e^{x} + 1$ is not finished. For $y = vx$, write the line $\tfrac{dy}{dx} = v + x\tfrac{dv}{dx}$ explicitly and remember to return from $v$ to $\tfrac{y}{x}$ at the end.</p>
-    <p data-lang="zh">把分离后的积分作为一行过程写出（$\int e^{y}\,dy = \int e^{x}\,dx$），积分的同一行就加上 $+ C$；之后才代入初始条件。若题目说"把 $y$ 用 $x$ 表示"（<code>find y in terms of x</code>）或"写成 $y = f(x)$ 的形式"，像 $e^{y} = e^{x} + 1$ 这样的隐式答案还没有做完。用 $y = vx$ 时，明确写出 $\tfrac{dy}{dx} = v + x\tfrac{dv}{dx}$ 这一行，最后记得把 $v$ 换回 $\tfrac{y}{x}$。</p>
+    <p data-lang="en">Write the separated integrals as a line of working ($\int e^{y}\,dy = \int e^{x}\,dx$) and add $+ C$ on the same line you integrate; substitute the initial condition only after that.</p>
+    <p data-lang="zh">把分离后的积分作为一行过程写出（$\int e^{y}\,dy = \int e^{x}\,dx$），积分的同一行就加上 $+ C$；之后才代入初始条件。</p>
+    <p data-lang="en">If the question says "find $y$ in terms of $x$" or "in the form $y = f(x)$", an implicit answer such as $e^{y} = e^{x} + 1$ is not finished. For $y = vx$, write the line $\tfrac{dy}{dx} = v + x\tfrac{dv}{dx}$ explicitly and remember to return from $v$ to $\tfrac{y}{x}$ at the end.</p>
+    <p data-lang="zh">若题目说"把 $y$ 用 $x$ 表示"（<code>find y in terms of x</code>）或"写成 $y = f(x)$ 的形式"，像 $e^{y} = e^{x} + 1$ 这样的隐式答案还没有做完。用 $y = vx$ 时，明确写出 $\tfrac{dy}{dx} = v + x\tfrac{dv}{dx}$ 这一行，最后记得把 $v$ 换回 $\tfrac{y}{x}$。</p>
   </div>
 
   <div class="sg-check">
@@ -913,6 +957,22 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">Use $y = vx$ to solve $\tfrac{dy}{dx} = \tfrac{x + y}{x}$ for $x &gt; 0$ with $y(1) = 0$.</span><span data-lang="zh">用 $y = vx$ 求解 $\tfrac{dy}{dx} = \tfrac{x + y}{x}$（$x &gt; 0$），$y(1) = 0$。</span></summary>
       <div class="sg-a"><p data-lang="en">$F(v) = 1 + v$, so $v + x\tfrac{dv}{dx} = 1 + v$, giving $x\tfrac{dv}{dx} = 1$ and $v = \ln x + C$. At $x = 1$, $v = 0$, so $C = 0$. Hence $y = x\ln x$. Check: $\tfrac{dy}{dx} = \ln x + 1$ and $\tfrac{x + x\ln x}{x} = 1 + \ln x$.</p><p data-lang="zh">$F(v) = 1 + v$，所以 $v + x\tfrac{dv}{dx} = 1 + v$，得 $x\tfrac{dv}{dx} = 1$，$v = \ln x + C$。$x = 1$ 时 $v = 0$，所以 $C = 0$。于是 $y = x\ln x$。检验：$\tfrac{dy}{dx} = \ln x + 1$，而 $\tfrac{x + x\ln x}{x} = 1 + \ln x$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Solve $\tfrac{dy}{dx} = y\cos x$. Explain why the general solution can be written $y = Ae^{\sin x}$ with a single constant $A$, and identify the solution that dividing by $y$ loses.</span><span data-lang="zh">求解 $\tfrac{dy}{dx} = y\cos x$。解释为何通解可写成只含一个常数 $A$ 的 $y = Ae^{\sin x}$，并找出因除以 $y$ 而丢失的解。</span></summary>
+      <div class="sg-a"><p data-lang="en">For $y \neq 0$: $\int \tfrac{dy}{y} = \int \cos x\,dx$ gives $\ln|y| = \sin x + C$, so $|y| = e^{C}e^{\sin x}$ and $y = \pm e^{C}e^{\sin x}$. As $C$ runs over all reals, $\pm e^{C}$ takes every non-zero value, so one constant $A = \pm e^{C}$ replaces both. Dividing by $y$ assumed $y \neq 0$; but $y = 0$ also solves the DE (both sides are $0$), and it is the case $A = 0$. So $y = Ae^{\sin x}$ with $A$ any real number. Check: $\tfrac{dy}{dx} = Ae^{\sin x}\cos x = y\cos x$.</p><p data-lang="zh">当 $y \neq 0$：$\int \tfrac{dy}{y} = \int \cos x\,dx$ 得 $\ln|y| = \sin x + C$，所以 $|y| = e^{C}e^{\sin x}$，$y = \pm e^{C}e^{\sin x}$。$C$ 取遍所有实数时，$\pm e^{C}$ 取遍所有非零值，所以一个常数 $A = \pm e^{C}$ 就能代替二者。除以 $y$ 时假设了 $y \neq 0$；但 $y = 0$ 也满足方程（两边都为 $0$），它对应 $A = 0$。所以 $y = Ae^{\sin x}$，$A$ 为任意实数。检验：$\tfrac{dy}{dx} = Ae^{\sin x}\cos x = y\cos x$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Verify that every curve $y^{2} = x^{2} + C$ (with $y \neq 0$) is an implicit solution of $\tfrac{dy}{dx} = \tfrac{x}{y}$, and find $C$ for the curve through $(1, 2)$.</span><span data-lang="zh">验证每条曲线 $y^{2} = x^{2} + C$（$y \neq 0$）都是 $\tfrac{dy}{dx} = \tfrac{x}{y}$ 的隐式解，并求过 $(1, 2)$ 的曲线的 $C$。</span></summary>
+      <div class="sg-a"><p data-lang="en">Differentiate implicitly: $2y\tfrac{dy}{dx} = 2x$, so $\tfrac{dy}{dx} = \tfrac{x}{y}$, which is the DE. Through $(1, 2)$: $4 = 1 + C$, so $C = 3$ and the curve is $y^{2} = x^{2} + 3$.</p><p data-lang="zh">隐函数求导：$2y\tfrac{dy}{dx} = 2x$，所以 $\tfrac{dy}{dx} = \tfrac{x}{y}$，正是原方程。过 $(1, 2)$：$4 = 1 + C$，所以 $C = 3$，曲线为 $y^{2} = x^{2} + 3$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Verify that the explicit function $y = \ln(e^{x} + 1)$ satisfies $\tfrac{dy}{dx} = e^{x - y}$.</span><span data-lang="zh">验证显函数 $y = \ln(e^{x} + 1)$ 满足 $\tfrac{dy}{dx} = e^{x - y}$。</span></summary>
+      <div class="sg-a"><p data-lang="en">Left side: by the chain rule, $\tfrac{dy}{dx} = \tfrac{e^{x}}{e^{x} + 1}$. Right side: $e^{y} = e^{x} + 1$, so $e^{x - y} = \tfrac{e^{x}}{e^{y}} = \tfrac{e^{x}}{e^{x} + 1}$. The two sides agree for every $x$, so the function satisfies the DE.</p><p data-lang="zh">左边：由链式法则，$\tfrac{dy}{dx} = \tfrac{e^{x}}{e^{x} + 1}$。右边：$e^{y} = e^{x} + 1$，所以 $e^{x - y} = \tfrac{e^{x}}{e^{y}} = \tfrac{e^{x}}{e^{x} + 1}$。两边对所有 $x$ 相等，所以该函数满足方程。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Recognise which of these DEs are homogeneous: (a) $\tfrac{dy}{dx} = \tfrac{x^{2} + 3y^{2}}{2xy}$, (b) $\tfrac{dy}{dx} = \tfrac{x + y}{x - y}$, (c) $\tfrac{dy}{dx} = x + y^{2}$, (d) $\tfrac{dy}{dx} = \tfrac{y + 1}{x}$.</span><span data-lang="zh">识别下列方程中哪些是齐次方程：(a) $\tfrac{dy}{dx} = \tfrac{x^{2} + 3y^{2}}{2xy}$，(b) $\tfrac{dy}{dx} = \tfrac{x + y}{x - y}$，(c) $\tfrac{dy}{dx} = x + y^{2}$，(d) $\tfrac{dy}{dx} = \tfrac{y + 1}{x}$。</span></summary>
+      <div class="sg-a"><p data-lang="en">(a) and (b) are homogeneous. Dividing top and bottom by $x^{2}$ or by $x$ gives $\tfrac{1 + 3v^{2}}{2v}$ and $\tfrac{1 + v}{1 - v}$ with $v = \tfrac{y}{x}$; replacing $x, y$ by $\lambda x, \lambda y$ leaves both unchanged. (c) is not: it becomes $\lambda x + \lambda^{2}y^{2}$. (d) is not: $\tfrac{y + 1}{x} = \tfrac{y}{x} + \tfrac{1}{x}$, and the term $\tfrac{1}{x}$ is not a function of $\tfrac{y}{x}$ alone (it is linear, so an integrating factor solves it).</p><p data-lang="zh">(a) 与 (b) 是齐次方程。分子分母同除以 $x^{2}$ 或 $x$，分别得到 $\tfrac{1 + 3v^{2}}{2v}$ 与 $\tfrac{1 + v}{1 - v}$，其中 $v = \tfrac{y}{x}$；把 $x, y$ 换成 $\lambda x, \lambda y$ 后二者都不变。(c) 不是：它变为 $\lambda x + \lambda^{2}y^{2}$。(d) 不是：$\tfrac{y + 1}{x} = \tfrac{y}{x} + \tfrac{1}{x}$，而 $\tfrac{1}{x}$ 不能只写成 $\tfrac{y}{x}$ 的函数（它是线性方程，可用积分因子求解）。</p></div>
     </details>
   </div>
 
@@ -1009,13 +1069,17 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: why the integrating factor works</span><span data-lang="zh">深入：积分因子为何奏效</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">We want a function $\mu(x)$ such that $\mu y' + \mu P y$ is the derivative of some product. The product rule gives $\tfrac{d}{dx}(\mu y) = \mu' y + \mu y'$. Matching coefficients on $y$ requires $\mu' = \mu P$, which is itself a separable DE for $\mu$. Solving $\tfrac{d \mu}{\mu} = P \, dx$ gives $\ln |\mu| = \int P \, dx$, hence $\mu = e^{\int P \, dx}$ (the absolute value and overall sign are absorbed because any non-zero scalar multiple of $\mu$ still works). By construction, multiplying the standard form by this $\mu$ makes the left-hand side an exact derivative.</p>
-      <p data-lang="zh">我们希望找到 $\mu(x)$ 使 $\mu y' + \mu P y$ 能写成某乘积的导数。由乘积法则 $\tfrac{d}{dx}(\mu y) = \mu' y + \mu y'$，要让 $y$ 的系数对得上需 $\mu' = \mu P$，这本身是一个关于 $\mu$ 的可分离方程。解 $\tfrac{d \mu}{\mu} = P \, dx$ 得 $\ln |\mu| = \int P \, dx$，故 $\mu = e^{\int P \, dx}$（绝对值与正负号可吸收，因为 $\mu$ 的任一非零数乘仍可作积分因子）。如此构造下，标准形式乘 $\mu$ 后左边恰为某函数的导数。</p>
-    </div>
-  </details>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: the integrating factor from the product rule</span><span data-lang="zh">推导：由乘积法则得到积分因子</span></div>
+    <p data-lang="en">We want a function $\mu(x)$ such that $\mu y' + \mu P y$ is the derivative of some product. The product rule gives $\tfrac{d}{dx}(\mu y) = \mu' y + \mu y'$.</p>
+    <p data-lang="zh">我们希望找到 $\mu(x)$ 使 $\mu y' + \mu P y$ 能写成某乘积的导数。由乘积法则 $\tfrac{d}{dx}(\mu y) = \mu' y + \mu y'$。</p>
+    <p data-lang="en">Matching coefficients on $y$ requires $\mu' = \mu P$, which is itself a separable DE for $\mu$. Solving $\tfrac{d \mu}{\mu} = P \, dx$ gives $\ln |\mu| = \int P \, dx$, hence $\mu = e^{\int P \, dx}$.</p>
+    <p data-lang="zh">要让 $y$ 的系数对得上需 $\mu' = \mu P$，这本身是一个关于 $\mu$ 的可分离方程。解 $\tfrac{d \mu}{\mu} = P \, dx$ 得 $\ln |\mu| = \int P \, dx$，故 $\mu = e^{\int P \, dx}$。</p>
+    <p data-lang="en">The absolute value and overall sign are absorbed because any non-zero scalar multiple of $\mu$ still works. By construction, multiplying the standard form by this $\mu$ makes the left-hand side an exact derivative.</p>
+    <p data-lang="zh">绝对值与正负号可吸收，因为 $\mu$ 的任一非零数乘仍可作积分因子。如此构造下，标准形式乘 $\mu$ 后左边恰为某函数的导数。</p>
+    <p data-lang="en"><strong>Check.</strong> By the chain rule $\tfrac{d}{dx}e^{\int P\,dx} = P\,e^{\int P\,dx}$, so $\mu' = \mu P$. Then $\mu y' + \mu P y = \mu y' + \mu' y = \tfrac{d}{dx}(\mu y)$, and the standard form becomes $\tfrac{d}{dx}(\mu y) = \mu Q$.</p>
+    <p data-lang="zh"><strong>检验。</strong>由链式法则 $\tfrac{d}{dx}e^{\int P\,dx} = P\,e^{\int P\,dx}$，所以 $\mu' = \mu P$。于是 $\mu y' + \mu P y = \mu y' + \mu' y = \tfrac{d}{dx}(\mu y)$，标准形式变为 $\tfrac{d}{dx}(\mu y) = \mu Q$。</p>
+  </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example E5.3b: rearrange to standard form, then use an initial condition</span><span data-lang="zh">E5.3b 例题：先化为标准形式，再用初始条件</span></summary>
   <div class="formula-box">
@@ -1041,8 +1105,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Before computing $\mu$, write the standard form as its own line so the coefficient of $\tfrac{dy}{dx}$ is visibly $1$ and the sign of $P$ is clear. Simplify the integrating factor fully ($e^{-2\ln x} = x^{-2}$, $e^{\ln \cos x} = \cos x$) and then write the line $\tfrac{d}{dx}(\mu y) = \mu Q$; this line is what shows the method was used. Put $+ C$ on the right before dividing by $\mu$, because the constant gets divided too.</p>
-    <p data-lang="zh">计算 $\mu$ 之前，把标准形式单独写一行，让 $\tfrac{dy}{dx}$ 的系数明显是 $1$，$P$ 的符号也清楚。把积分因子化到最简（$e^{-2\ln x} = x^{-2}$，$e^{\ln \cos x} = \cos x$），再写出 $\tfrac{d}{dx}(\mu y) = \mu Q$ 这一行：正是这一行说明你用了该方法。除以 $\mu$ 之前先在右边加 $+ C$，因为常数也要一起被除。</p>
+    <p data-lang="en">Before computing $\mu$, write the standard form as its own line so the coefficient of $\tfrac{dy}{dx}$ is visibly $1$ and the sign of $P$ is clear.</p>
+    <p data-lang="zh">计算 $\mu$ 之前，把标准形式单独写一行，让 $\tfrac{dy}{dx}$ 的系数明显是 $1$，$P$ 的符号也清楚。</p>
+    <p data-lang="en">Simplify the integrating factor fully ($e^{-2\ln x} = x^{-2}$, $e^{\ln \cos x} = \cos x$) and then write the line $\tfrac{d}{dx}(\mu y) = \mu Q$; this line is what shows the method was used. Put $+ C$ on the right before dividing by $\mu$, because the constant gets divided too.</p>
+    <p data-lang="zh">把积分因子化到最简（$e^{-2\ln x} = x^{-2}$，$e^{\ln \cos x} = \cos x$），再写出 $\tfrac{d}{dx}(\mu y) = \mu Q$ 这一行：正是这一行说明你用了该方法。除以 $\mu$ 之前先在右边加 $+ C$，因为常数也要一起被除。</p>
   </div>
 
   <div class="sg-check">
@@ -1058,6 +1124,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">Solve $x\tfrac{dy}{dx} + y = 3x^{2}$ for $x &gt; 0$. Why is no integrating factor needed?</span><span data-lang="zh">对 $x &gt; 0$ 求解 $x\tfrac{dy}{dx} + y = 3x^{2}$。为什么不需要积分因子？</span></summary>
       <div class="sg-a"><p data-lang="en">The left-hand side is already $\tfrac{d}{dx}(xy)$ by the product rule. So $xy = x^{3} + C$ and $y = x^{2} + \tfrac{C}{x}$. (The standard form has $P = \tfrac{1}{x}$, whose integrating factor is $x$: multiplying the standard form by $x$ just recovers the original equation.) Check: $x\tfrac{dy}{dx} + y = 2x^{2} - \tfrac{C}{x} + x^{2} + \tfrac{C}{x} = 3x^{2}$.</p><p data-lang="zh">由乘积法则，左边本身就是 $\tfrac{d}{dx}(xy)$。所以 $xy = x^{3} + C$，$y = x^{2} + \tfrac{C}{x}$。（标准形式中 $P = \tfrac{1}{x}$，积分因子为 $x$：标准形式乘以 $x$ 恰好回到原方程。）检验：$x\tfrac{dy}{dx} + y = 2x^{2} - \tfrac{C}{x} + x^{2} + \tfrac{C}{x} = 3x^{2}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Write $(x^{2} + 1)\tfrac{dy}{dx} + 2xy = 4x$ in standard form and identify $P$ and $Q$. Calculate the integrating factor, solve the equation with $y(0) = 1$, and verify your answer in the original equation.</span><span data-lang="zh">把 $(x^{2} + 1)\tfrac{dy}{dx} + 2xy = 4x$ 化为标准形式并识别 $P$ 与 $Q$。计算积分因子，在 $y(0) = 1$ 下求解，并在原方程中验证答案。</span></summary>
+      <div class="sg-a"><p data-lang="en">Divide by $x^{2} + 1$: $\tfrac{dy}{dx} + \tfrac{2x}{x^{2} + 1}y = \tfrac{4x}{x^{2} + 1}$, so $P = \tfrac{2x}{x^{2} + 1}$ and $Q = \tfrac{4x}{x^{2} + 1}$. Then $\int P\,dx = \ln(x^{2} + 1)$ and $\mu = x^{2} + 1$. So $\tfrac{d}{dx}\bigl((x^{2} + 1)y\bigr) = 4x$, giving $(x^{2} + 1)y = 2x^{2} + C$. With $y(0) = 1$, $C = 1$, so $y = \tfrac{2x^{2} + 1}{x^{2} + 1}$. Verify: $\tfrac{dy}{dx} = \tfrac{2x}{(x^{2} + 1)^{2}}$, so $(x^{2} + 1)\tfrac{dy}{dx} + 2xy = \tfrac{2x + 2x(2x^{2} + 1)}{x^{2} + 1} = \tfrac{4x(x^{2} + 1)}{x^{2} + 1} = 4x$, and $y(0) = 1$.</p><p data-lang="zh">除以 $x^{2} + 1$：$\tfrac{dy}{dx} + \tfrac{2x}{x^{2} + 1}y = \tfrac{4x}{x^{2} + 1}$，所以 $P = \tfrac{2x}{x^{2} + 1}$，$Q = \tfrac{4x}{x^{2} + 1}$。于是 $\int P\,dx = \ln(x^{2} + 1)$，$\mu = x^{2} + 1$。所以 $\tfrac{d}{dx}\bigl((x^{2} + 1)y\bigr) = 4x$，得 $(x^{2} + 1)y = 2x^{2} + C$。由 $y(0) = 1$ 得 $C = 1$，所以 $y = \tfrac{2x^{2} + 1}{x^{2} + 1}$。验证：$\tfrac{dy}{dx} = \tfrac{2x}{(x^{2} + 1)^{2}}$，所以 $(x^{2} + 1)\tfrac{dy}{dx} + 2xy = \tfrac{2x + 2x(2x^{2} + 1)}{x^{2} + 1} = \tfrac{4x(x^{2} + 1)}{x^{2} + 1} = 4x$，且 $y(0) = 1$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why multiplying $\tfrac{dy}{dx} + P(x)\,y = Q(x)$ by $\mu = e^{\int P\,dx}$ turns the left-hand side into $\tfrac{d}{dx}(\mu y)$.</span><span data-lang="zh">解释为何 $\tfrac{dy}{dx} + P(x)\,y = Q(x)$ 乘以 $\mu = e^{\int P\,dx}$ 后，左边变成 $\tfrac{d}{dx}(\mu y)$。</span></summary>
+      <div class="sg-a"><p data-lang="en">By the chain rule, $\mu' = P\,e^{\int P\,dx} = P\mu$. So the left-hand side $\mu y' + P\mu y$ equals $\mu y' + \mu' y$, which is the product rule expansion of $\tfrac{d}{dx}(\mu y)$.</p><p data-lang="zh">由链式法则，$\mu' = P\,e^{\int P\,dx} = P\mu$。所以左边 $\mu y' + P\mu y$ 等于 $\mu y' + \mu' y$，正是 $\tfrac{d}{dx}(\mu y)$ 按乘积法则展开的结果。</p></div>
     </details>
   </div>
 
@@ -1107,7 +1181,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     $$ x_{n + 1} \;=\; x_{n} + h, \qquad y_{n + 1} \;=\; y_{n} + h \cdot f(x_{n}, y_{n}). $$
     <strong>Interpretation.</strong> $y_{n + 1}$ is read off the tangent line at $(x_{n}, y_{n})$ after stepping $h$ units in $x$. The method is a polygonal approximation to the true solution curve.
     <br><br>
-    <strong>Error behaviour.</strong> Halving $h$ roughly halves the total error (Euler is first-order accurate). The trade-off is twice the arithmetic. For exam problems with two or three steps, hand computation is expected; show every $f(x_{n}, y_{n})$ value.
+    <strong>Error behaviour.</strong> Halving $h$ roughly halves the total error (Euler is first-order accurate). The trade-off is twice the arithmetic. Two or three steps are manageable by hand; show every $f(x_{n}, y_{n})$ value.
   </div>
   <div class="cram-cheat" data-lang="zh">
     <strong>设置。</strong>给定一阶初值问题
@@ -1116,7 +1190,19 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     $$ x_{n + 1} \;=\; x_{n} + h, \qquad y_{n + 1} \;=\; y_{n} + h \cdot f(x_{n}, y_{n}). $$
     <strong>几何意义。</strong>$y_{n + 1}$ 是过 $(x_{n}, y_{n})$ 的切线沿 $x$ 推进 $h$ 后的纵坐标。整条折线即为对真实解曲线的多边形近似。
     <br><br>
-    <strong>误差行为。</strong>$h$ 减半，总误差大致减半（欧拉法为一阶精度），但运算量翻倍。考题通常只要走两三步，要求手算；每个 $f(x_{n}, y_{n})$ 必须写出。
+    <strong>误差行为。</strong>$h$ 减半，总误差大致减半（欧拉法为一阶精度），但运算量翻倍。两三步的计算可以手算完成；每个 $f(x_{n}, y_{n})$ 都要写出。
+  </div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: an Euler step follows the tangent line</span><span data-lang="zh">推导：欧拉法每一步沿切线前进</span></div>
+    <p data-lang="en">The tangent line to the solution curve at $(x_{n}, y_{n})$ has gradient $\tfrac{dy}{dx}$ there, and the DE says that gradient is $f(x_{n}, y_{n})$.</p>
+    <p data-lang="zh">解曲线在 $(x_{n}, y_{n})$ 处的切线斜率是该点的 $\tfrac{dy}{dx}$，而方程告诉我们这个斜率是 $f(x_{n}, y_{n})$。</p>
+    <p data-lang="en">So the tangent line is $y = y_{n} + f(x_{n}, y_{n})\,(x - x_{n})$. At $x = x_{n} + h$ it gives $y = y_{n} + h\,f(x_{n}, y_{n})$, which is exactly $y_{n+1}$.</p>
+    <p data-lang="zh">所以切线为 $y = y_{n} + f(x_{n}, y_{n})\,(x - x_{n})$。在 $x = x_{n} + h$ 处它给出 $y = y_{n} + h\,f(x_{n}, y_{n})$，正是 $y_{n+1}$。</p>
+    <p data-lang="en">This is the linear approximation $y(x_{n} + h) \approx y(x_{n}) + h\,y'(x_{n})$, used one step at a time. A step that starts on a concave-up curve lands below it, because the curve bends away from its tangent; on a concave-down curve it lands above.</p>
+    <p data-lang="zh">这就是线性近似 $y(x_{n} + h) \approx y(x_{n}) + h\,y'(x_{n})$，一步一步地使用。从上凹曲线上的点出发，一步会落在曲线下方，因为曲线向上弯离切线；从下凹曲线上的点出发则落在上方。</p>
+    <p data-lang="en">After the first step the polygon sits on a neighbouring solution curve, so errors carry forward from step to step. A smaller $h$ keeps each tangent step closer to the curve.</p>
+    <p data-lang="zh">第一步之后，折线位于相邻的另一条解曲线上，所以误差会逐步传递。$h$ 越小，每一步切线就越贴近曲线。</p>
   </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example E5.4: Euler with two steps</span><span data-lang="zh">E5.4 例题：欧拉两步</span></summary>
@@ -1141,7 +1227,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="concept-box orange">
     <strong style="color: var(--orange);"><span data-lang="en">Lay Euler out as a table</span><span data-lang="zh">欧拉法用表格排版</span></strong>
-    <span data-lang="en">For multi-step Euler problems, set up a table with columns $n, x_{n}, y_{n}, f(x_{n}, y_{n}), h \cdot f(x_{n}, y_{n}), y_{n + 1}$ and fill it row by row. The table keeps every intermediate value visible, so an arithmetic slip is easy to find and the method is clear to a reader. A single final number with no working is an incomplete answer.</span><span data-lang="zh">多步欧拉题建议列表：$n, x_{n}, y_{n}, f(x_{n}, y_{n}), h \cdot f(x_{n}, y_{n}), y_{n + 1}$，逐行填写。表格让每个中间值都可见，计算错误容易查出，读者也能看清方法。只写一个最终数字而无过程，是不完整的答案。</span>
+    <span data-lang="en">For multi-step Euler problems, set up a table with columns $n, x_{n}, y_{n}, f(x_{n}, y_{n})$ and fill it row by row: each new $y$ is $y_{n + 1} = y_{n} + h \cdot f(x_{n}, y_{n})$. The table keeps every intermediate value visible, so an arithmetic slip is easy to find and the method is clear to a reader. Show the table so every step can be checked.</span><span data-lang="zh">多步欧拉题建议列表：列为 $n, x_{n}, y_{n}, f(x_{n}, y_{n})$，逐行填写：每个新的 $y$ 为 $y_{n + 1} = y_{n} + h \cdot f(x_{n}, y_{n})$。表格让每个中间值都可见，计算错误容易查出，读者也能看清方法。把表格写出来，让每一步都能被核对。</span>
   </div>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example E5.4b: four Euler steps in a table, and the effect of halving h</span><span data-lang="zh">E5.4b 例题：表格中的四步欧拉法，以及 h 减半的效果</span></summary>
@@ -1149,28 +1235,117 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <p><span data-lang="en">Repeat Worked Example E5.4 ($\dfrac{dy}{dx} = x + y$, $y(0) = 1$) with step size $h = 0.05$ to approximate $y(0.2)$. Compare the error with the $h = 0.1$ estimate $1.22$, using the exact value $y(0.2) = 2e^{0.2} - 1.2 \approx 1.2428$.</span><span data-lang="zh">用步长 $h = 0.05$ 重做例题 E5.4（$\dfrac{dy}{dx} = x + y$，$y(0) = 1$），近似 $y(0.2)$。利用精确值 $y(0.2) = 2e^{0.2} - 1.2 \approx 1.2428$，把误差与 $h = 0.1$ 时的估计 $1.22$ 比较。</span></p>
   </div>
   <div class="worked-solution">
-    <p data-lang="en"><strong>Table.</strong> Four steps take $x$ from $0$ to $0.2$. Each row uses $y_{n+1} = y_{n} + 0.05\,(x_{n} + y_{n})$.</p>
-    <p data-lang="zh"><strong>列表。</strong>四步把 $x$ 从 $0$ 推进到 $0.2$。每行使用 $y_{n+1} = y_{n} + 0.05\,(x_{n} + y_{n})$。</p>
-    <table>
-      <tr><th>$n$</th><th>$x_{n}$</th><th>$y_{n}$</th><th>$f(x_{n}, y_{n}) = x_{n} + y_{n}$</th><th>$h \cdot f$</th><th>$y_{n+1}$</th></tr>
-      <tr><td>$0$</td><td>$0$</td><td>$1$</td><td>$1$</td><td>$0.05$</td><td>$1.05$</td></tr>
-      <tr><td>$1$</td><td>$0.05$</td><td>$1.05$</td><td>$1.1$</td><td>$0.055$</td><td>$1.105$</td></tr>
-      <tr><td>$2$</td><td>$0.1$</td><td>$1.105$</td><td>$1.205$</td><td>$0.06025$</td><td>$1.16525$</td></tr>
-      <tr><td>$3$</td><td>$0.15$</td><td>$1.16525$</td><td>$1.31525$</td><td>$0.0657625$</td><td>$1.2310125$</td></tr>
-    </table>
+    <p data-lang="en"><strong>Table.</strong> Four steps take $x$ from $0$ to $0.2$. The columns are $n$, $x_{n}$, $y_{n}$ and the slope $f(x_{n}, y_{n}) = x_{n} + y_{n}$; each next row's $y$ is $y_{n+1} = y_{n} + 0.05\,(x_{n} + y_{n})$.</p>
+    <p data-lang="zh"><strong>列表。</strong>四步把 $x$ 从 $0$ 推进到 $0.2$。各列依次为 $n$、$x_{n}$、$y_{n}$ 与斜率 $f(x_{n}, y_{n}) = x_{n} + y_{n}$；下一行的 $y$ 为 $y_{n+1} = y_{n} + 0.05\,(x_{n} + y_{n})$。</p>
+    <div class="table-wrap"><table>
+      <tr><th scope="col"><span data-lang="en">Step</span><span data-lang="zh">步</span></th><th scope="col"><span data-lang="en">Position</span><span data-lang="zh">自变量取值</span></th><th scope="col"><span data-lang="en">Estimate</span><span data-lang="zh">估计值</span></th><th scope="col"><span data-lang="en">Slope used</span><span data-lang="zh">所用斜率</span></th></tr>
+      <tr><td>$0$</td><td>$0$</td><td>$1$</td><td>$1$</td></tr>
+      <tr><td>$1$</td><td>$0.05$</td><td>$1.05$</td><td>$1.1$</td></tr>
+      <tr><td>$2$</td><td>$0.1$</td><td>$1.105$</td><td>$1.205$</td></tr>
+      <tr><td>$3$</td><td>$0.15$</td><td>$1.16525$</td><td>$1.31525$</td></tr>
+      <tr><td>$4$</td><td>$0.2$</td><td>$1.2310125$</td><td>$1.4310125$</td></tr>
+    </table></div>
+    <p data-lang="en">For example, row $3$ gives $y_{4} = 1.16525 + 0.05 \times 1.31525 = 1.16525 + 0.0657625 = 1.2310125$.</p>
+    <p data-lang="zh">例如由第 $3$ 行得 $y_{4} = 1.16525 + 0.05 \times 1.31525 = 1.16525 + 0.0657625 = 1.2310125$。</p>
     <p data-lang="en"><strong>Estimate.</strong> $y(0.2) \approx 1.2310$ (to 4 d.p.).</p>
     <p data-lang="zh"><strong>估计值。</strong>$y(0.2) \approx 1.2310$（保留 4 位小数）。</p>
-    <p data-lang="en"><strong>Errors.</strong> With $h = 0.1$: $1.2428 - 1.22 = 0.0228$. With $h = 0.05$: $1.2428 - 1.2310 = 0.0118$. Halving $h$ cut the error to about $0.52$ of its value, close to one half, as expected for a first-order method.</p>
+    <p data-lang="en"><strong>Errors.</strong> With $h = 0.1$: $1.2428 - 1.22 = 0.0228$. With $h = 0.05$: $1.2428 - 1.2310 = 0.0118$. Halving $h$ cut the error to about $0.52$ of its value, close to one half, which fits a first-order method.</p>
     <p data-lang="zh"><strong>误差。</strong>$h = 0.1$ 时：$1.2428 - 1.22 = 0.0228$。$h = 0.05$ 时：$1.2428 - 1.2310 = 0.0118$。$h$ 减半使误差变为原来的约 $0.52$ 倍，接近一半，符合一阶方法的预期。</p>
     <p data-lang="en"><strong>Why both estimates are low.</strong> The exact solution $y = 2e^{x} - x - 1$ has $y'' = 2e^{x} &gt; 0$, so it is concave up and every tangent line lies below the curve. Each Euler step follows a tangent, so the estimates undershoot.</p>
     <p data-lang="zh"><strong>为什么两个估计都偏低。</strong>精确解 $y = 2e^{x} - x - 1$ 满足 $y'' = 2e^{x} &gt; 0$，曲线上凹，每条切线都在曲线下方。欧拉法每一步都沿切线前进，所以估计偏低。</p>
   </div>
   </details>
 
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example E5.4c: the error trend as h halves</span><span data-lang="zh">E5.4c 例题：h 减半时的误差趋势</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">For $\dfrac{dy}{dx} = y$, $y(0) = 1$, use Euler's method to estimate $y(1)$ with $h = 0.5$, $0.25$, $0.125$ and $0.0625$. Compare each estimate with the exact value $y(1) = e$ and describe how the error changes each time $h$ is halved.</span><span data-lang="zh">对 $\dfrac{dy}{dx} = y$，$y(0) = 1$，分别取 $h = 0.5$、$0.25$、$0.125$、$0.0625$，用欧拉法估计 $y(1)$。把每个估计值与精确值 $y(1) = e$ 比较，并描述 $h$ 每次减半时误差如何变化。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>One step multiplies by $1 + h$.</strong> Here $f(x, y) = y$, so $y_{n+1} = y_{n} + h\,y_{n} = (1 + h)\,y_{n}$. After $\tfrac{1}{h}$ steps the estimate of $y(1)$ is $(1 + h)^{1/h}$.</p>
+    <p data-lang="zh"><strong>每一步乘以 $1 + h$。</strong>这里 $f(x, y) = y$，所以 $y_{n+1} = y_{n} + h\,y_{n} = (1 + h)\,y_{n}$。走 $\tfrac{1}{h}$ 步后，$y(1)$ 的估计值为 $(1 + h)^{1/h}$。</p>
+    <p data-lang="en"><strong>Exact value.</strong> The solution is $y = e^{x}$ (check: $\tfrac{dy}{dx} = e^{x} = y$ and $y(0) = 1$), so $y(1) = e \approx 2.7183$.</p>
+    <p data-lang="zh"><strong>精确值。</strong>解为 $y = e^{x}$（检验：$\tfrac{dy}{dx} = e^{x} = y$，且 $y(0) = 1$），所以 $y(1) = e \approx 2.7183$。</p>
+    <div class="table-wrap"><table>
+      <tr><th scope="col"><span data-lang="en">Step size</span><span data-lang="zh">步长</span></th><th scope="col"><span data-lang="en">Number of steps</span><span data-lang="zh">步数</span></th><th scope="col"><span data-lang="en">Euler estimate</span><span data-lang="zh">欧拉估计值</span></th><th scope="col"><span data-lang="en">Error</span><span data-lang="zh">误差</span></th></tr>
+      <tr><td>$0.5$</td><td>$2$</td><td>$1.5^{2} = 2.25$</td><td>$0.4683$</td></tr>
+      <tr><td>$0.25$</td><td>$4$</td><td>$1.25^{4} \approx 2.4414$</td><td>$0.2769$</td></tr>
+      <tr><td>$0.125$</td><td>$8$</td><td>$1.125^{8} \approx 2.5658$</td><td>$0.1525$</td></tr>
+      <tr><td>$0.0625$</td><td>$16$</td><td>$1.0625^{16} \approx 2.6379$</td><td>$0.0804$</td></tr>
+    </table></div>
+    <p data-lang="en"><strong>Error trend.</strong> Each error is $e$ minus the estimate. Each time $h$ halves, the error is multiplied by about $0.591$, then $0.551$, then $0.527$.</p>
+    <p data-lang="zh"><strong>误差趋势。</strong>每个误差都是 $e$ 减去估计值。$h$ 每减半一次，误差依次约乘以 $0.591$、$0.551$、$0.527$。</p>
+    <p data-lang="en">These ratios move towards $\tfrac{1}{2}$ as $h$ shrinks: the error is roughly proportional to $h$, which is what first-order accuracy means. Every estimate is too low, because $y = e^{x}$ is concave up.</p>
+    <p data-lang="zh">随着 $h$ 变小，这些比值趋向 $\tfrac{1}{2}$：误差大致与 $h$ 成正比，这正是一阶精度的含义。每个估计都偏低，因为 $y = e^{x}$ 是上凹的。</p>
+    <p data-lang="en"><strong>Why this works.</strong> Halving $h$ doubles the number of tangent steps but makes each one much more accurate, so the total error roughly halves; Figure 1 shows the $h = 0.5$ and $h = 0.25$ polygons against the exact curve.</p>
+    <p data-lang="zh"><strong>为什么可行。</strong>$h$ 减半使切线步数加倍，但每一步都准确得多，所以总误差大致减半；图 1 画出了 $h = 0.5$ 与 $h = 0.25$ 的折线与精确曲线的对比。</p>
+  </div>
+  </details>
+
+  <h3><span data-lang="en">Euler polygons on a slope field</span><span data-lang="zh">斜率场上的欧拉折线</span></h3>
+  <p data-lang="en">Figure 1 draws the two coarsest runs of Worked Example E5.4c on the slope field of $\tfrac{dy}{dx} = y$. Each polygon edge copies the slope of the segment at its left end, then the curve bends away above it.</p>
+  <p data-lang="zh">图 1 在 $\tfrac{dy}{dx} = y$ 的斜率场上画出了例题 E5.4c 中最粗的两次计算。折线的每一段都沿用其左端点处线段的斜率，随后曲线向上弯离这段折线。</p>
+
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 390 420" role="img" aria-label="Slope field of dy/dx = y drawn to scale for x from minus 1 to 1 and y from 0.25 to 3, with three exact solution curves y = e^x, y = 0.5e^x and y = 0.25e^x. Two Euler polygons start at (0, 1): with step 0.5 they reach 2.25 at x = 1, and with step 0.25 they reach about 2.441, both below the exact value e, about 2.718.">
+    <path class="ax thin" d="M 36.3 331.7 L 53.7 327.3 M 37.0 306.0 L 53.0 298.0 M 37.8 279.9 L 52.2 269.1 M 38.6 253.4 L 51.4 240.6 M 39.4 226.5 L 50.6 212.5 M 40.0 199.5 L 50.0 184.5 M 40.5 172.3 L 49.5 156.7 M 41.0 145.0 L 49.0 129.0 M 41.3 117.7 L 48.7 101.3 M 41.7 90.4 L 48.3 73.6 M 41.9 63.0 L 48.1 46.0 M 42.2 35.5 L 47.8 18.5 M 63.8 331.7 L 81.2 327.3 M 64.5 306.0 L 80.5 298.0 M 65.3 279.9 L 79.7 269.1 M 66.1 253.4 L 78.9 240.6 M 66.9 226.5 L 78.1 212.5 M 67.5 199.5 L 77.5 184.5 M 68.0 172.3 L 77.0 156.7 M 68.5 145.0 L 76.5 129.0 M 68.8 117.7 L 76.2 101.3 M 69.2 90.4 L 75.8 73.6 M 69.4 63.0 L 75.6 46.0 M 69.7 35.5 L 75.3 18.5 M 91.3 331.7 L 108.7 327.3 M 92.0 306.0 L 108.0 298.0 M 92.8 279.9 L 107.2 269.1 M 93.6 253.4 L 106.4 240.6 M 94.4 226.5 L 105.6 212.5 M 95.0 199.5 L 105.0 184.5 M 95.5 172.3 L 104.5 156.7 M 96.0 145.0 L 104.0 129.0 M 96.3 117.7 L 103.7 101.3 M 96.7 90.4 L 103.3 73.6 M 96.9 63.0 L 103.1 46.0 M 97.2 35.5 L 102.8 18.5 M 118.8 331.7 L 136.2 327.3 M 119.5 306.0 L 135.5 298.0 M 120.3 279.9 L 134.7 269.1 M 121.1 253.4 L 133.9 240.6 M 121.9 226.5 L 133.1 212.5 M 122.5 199.5 L 132.5 184.5 M 123.0 172.3 L 132.0 156.7 M 123.5 145.0 L 131.5 129.0 M 123.8 117.7 L 131.2 101.3 M 124.2 90.4 L 130.8 73.6 M 124.4 63.0 L 130.6 46.0 M 124.7 35.5 L 130.3 18.5 M 173.8 331.7 L 191.2 327.3 M 174.5 306.0 L 190.5 298.0 M 175.3 279.9 L 189.7 269.1 M 176.1 253.4 L 188.9 240.6 M 176.9 226.5 L 188.1 212.5 M 177.5 199.5 L 187.5 184.5 M 178.0 172.3 L 187.0 156.7 M 178.5 145.0 L 186.5 129.0 M 178.8 117.7 L 186.2 101.3 M 179.2 90.4 L 185.8 73.6 M 179.4 63.0 L 185.6 46.0 M 179.7 35.5 L 185.3 18.5 M 201.3 331.7 L 218.7 327.3 M 202.0 306.0 L 218.0 298.0 M 202.8 279.9 L 217.2 269.1 M 203.6 253.4 L 216.4 240.6 M 204.4 226.5 L 215.6 212.5 M 205.0 199.5 L 215.0 184.5 M 205.5 172.3 L 214.5 156.7 M 206.0 145.0 L 214.0 129.0 M 206.3 117.7 L 213.7 101.3 M 206.7 90.4 L 213.3 73.6 M 206.9 63.0 L 213.1 46.0 M 207.2 35.5 L 212.8 18.5 M 228.8 331.7 L 246.2 327.3 M 229.5 306.0 L 245.5 298.0 M 230.3 279.9 L 244.7 269.1 M 231.1 253.4 L 243.9 240.6 M 231.9 226.5 L 243.1 212.5 M 232.5 199.5 L 242.5 184.5 M 233.0 172.3 L 242.0 156.7 M 233.5 145.0 L 241.5 129.0 M 233.8 117.7 L 241.2 101.3 M 234.2 90.4 L 240.8 73.6 M 234.4 63.0 L 240.6 46.0 M 234.7 35.5 L 240.3 18.5 M 256.3 331.7 L 273.7 327.3 M 257.0 306.0 L 273.0 298.0 M 257.8 279.9 L 272.2 269.1 M 258.6 253.4 L 271.4 240.6 M 259.4 226.5 L 270.6 212.5 M 260.0 199.5 L 270.0 184.5 M 260.5 172.3 L 269.5 156.7 M 261.0 145.0 L 269.0 129.0 M 261.3 117.7 L 268.7 101.3 M 261.7 90.4 L 268.3 73.6 M 261.9 63.0 L 268.1 46.0 M 262.2 35.5 L 267.8 18.5"/>
+    <line class="ax" x1="34.0" y1="357.0" x2="371.7" y2="357.0"/>
+    <polyline class="ax" points="364.2,360.6 371.7,357.0 364.2,353.4"/>
+    <line class="ax" x1="155.0" y1="390.0" x2="155.0" y2="18.2"/>
+    <polyline class="ax" points="158.6,25.7 155.0,18.2 151.4,25.7"/>
+    <line class="ax" x1="45.0" y1="353.5" x2="45.0" y2="360.5"/>
+    <text class="mut" data-lang="en" x="45.0" y="372.0" text-anchor="middle">−1</text><text class="mut" data-lang="zh" x="45.0" y="372.0" text-anchor="middle">−1</text>
+    <line class="ax" x1="210.0" y1="353.5" x2="210.0" y2="360.5"/>
+    <text class="mut" data-lang="en" x="210.0" y="372.0" text-anchor="middle">0.5</text><text class="mut" data-lang="zh" x="210.0" y="372.0" text-anchor="middle">0.5</text>
+    <line class="ax" x1="265.0" y1="353.5" x2="265.0" y2="360.5"/>
+    <text class="mut" data-lang="en" x="265.0" y="372.0" text-anchor="middle">1</text><text class="mut" data-lang="zh" x="265.0" y="372.0" text-anchor="middle">1</text>
+    <line class="ax" x1="151.5" y1="247.0" x2="158.5" y2="247.0"/>
+    <text class="mut" data-lang="en" x="148.0" y="251.0" text-anchor="end">1</text><text class="mut" data-lang="zh" x="148.0" y="251.0" text-anchor="end">1</text>
+    <line class="ax" x1="151.5" y1="137.0" x2="158.5" y2="137.0"/>
+    <text class="mut" data-lang="en" x="148.0" y="141.0" text-anchor="end">2</text><text class="mut" data-lang="zh" x="148.0" y="141.0" text-anchor="end">2</text>
+    <line class="ax" x1="151.5" y1="27.0" x2="158.5" y2="27.0"/>
+    <text class="mut" data-lang="en" x="148.0" y="31.0" text-anchor="end">3</text><text class="mut" data-lang="zh" x="148.0" y="31.0" text-anchor="end">3</text>
+    <text class="lbl" data-lang="en" x="371.7" y="379.0" text-anchor="end">x</text><text class="lbl" data-lang="zh" x="371.7" y="379.0" text-anchor="end">x</text>
+    <text class="lbl" data-lang="en" x="160.5" y="27.0" text-anchor="start">y</text><text class="lbl" data-lang="zh" x="160.5" y="27.0" text-anchor="start">y</text>
+    <path class="c4 thin" d="M 34.00,347.85 L 35.58,347.71 L 37.16,347.58 L 38.74,347.44 L 40.33,347.30 L 41.91,347.16 L 43.49,347.02 L 45.07,346.88 L 46.65,346.73 L 48.23,346.58 L 49.81,346.43 L 51.39,346.28 L 52.97,346.12 L 54.56,345.97 L 56.14,345.81 L 57.72,345.64 L 59.30,345.48 L 60.88,345.31 L 62.46,345.14 L 64.04,344.97 L 65.62,344.80 L 67.21,344.62 L 68.79,344.44 L 70.37,344.26 L 71.95,344.07 L 73.53,343.89 L 75.11,343.70 L 76.69,343.51 L 78.27,343.31 L 79.86,343.11 L 81.44,342.91 L 83.02,342.71 L 84.60,342.50 L 86.18,342.29 L 87.76,342.08 L 89.34,341.86 L 90.92,341.64 L 92.51,341.42 L 94.09,341.19 L 95.67,340.96 L 97.25,340.73 L 98.83,340.50 L 100.41,340.26 L 101.99,340.02 L 103.57,339.77 L 105.16,339.52 L 106.74,339.27 L 108.32,339.01 L 109.90,338.75 L 111.48,338.49 L 113.06,338.22 L 114.64,337.95 L 116.22,337.67 L 117.81,337.39 L 119.39,337.11 L 120.97,336.82 L 122.55,336.53 L 124.13,336.23 L 125.71,335.93 L 127.29,335.62 L 128.88,335.31 L 130.46,335.00 L 132.04,334.68 L 133.62,334.36 L 135.20,334.03 L 136.78,333.70 L 138.36,333.36 L 139.94,333.02 L 141.52,332.67 L 143.11,332.32 L 144.69,331.96 L 146.27,331.60 L 147.85,331.23 L 149.43,330.86 L 151.01,330.48 L 152.59,330.10 L 154.17,329.71 L 155.76,329.31 L 157.34,328.91 L 158.92,328.50 L 160.50,328.09 L 162.08,327.67 L 163.66,327.25 L 165.24,326.82 L 166.83,326.38 L 168.41,325.94 L 169.99,325.49 L 171.57,325.03 L 173.15,324.57 L 174.73,324.10 L 176.31,323.62 L 177.89,323.14 L 179.47,322.65 L 181.06,322.15 L 182.64,321.65 L 184.22,321.13 L 185.80,320.61 L 187.38,320.09 L 188.96,319.55 L 190.54,319.01 L 192.12,318.46 L 193.71,317.90 L 195.29,317.34 L 196.87,316.76 L 198.45,316.18 L 200.03,315.59 L 201.61,314.99 L 203.19,314.38 L 204.77,313.76 L 206.36,313.14 L 207.94,312.50 L 209.52,311.86 L 211.10,311.20 L 212.68,310.54 L 214.26,309.87 L 215.84,309.19 L 217.42,308.49 L 219.01,307.79 L 220.59,307.08 L 222.17,306.36 L 223.75,305.62 L 225.33,304.88 L 226.91,304.12 L 228.49,303.36 L 230.07,302.58 L 231.66,301.79 L 233.24,301.00 L 234.82,300.18 L 236.40,299.36 L 237.98,298.53 L 239.56,297.68 L 241.14,296.82 L 242.72,295.95 L 244.31,295.07 L 245.89,294.17 L 247.47,293.26 L 249.05,292.34 L 250.63,291.40 L 252.21,290.45 L 253.79,289.49 L 255.38,288.51 L 256.96,287.52 L 258.54,286.51 L 260.12,285.49 L 261.70,284.46 L 263.28,283.41 L 264.86,282.34 L 266.44,281.26 L 268.02,280.16 L 269.61,279.05 L 271.19,277.92 L 272.77,276.78 L 274.35,275.62 L 275.93,274.44 L 277.51,273.24 L 279.09,272.03 L 280.67,270.80 L 282.26,269.55 L 283.84,268.28 L 285.42,267.00 L 287.00,265.70"/>
+    <path class="c4 thin" d="M 34.00,338.69 L 35.58,338.43 L 37.16,338.16 L 38.74,337.89 L 40.33,337.61 L 41.91,337.33 L 43.49,337.04 L 45.07,336.75 L 46.65,336.46 L 48.23,336.16 L 49.81,335.86 L 51.39,335.56 L 52.97,335.25 L 54.56,334.93 L 56.14,334.61 L 57.72,334.29 L 59.30,333.96 L 60.88,333.62 L 62.46,333.29 L 64.04,332.94 L 65.62,332.59 L 67.21,332.24 L 68.79,331.88 L 70.37,331.52 L 71.95,331.15 L 73.53,330.78 L 75.11,330.40 L 76.69,330.01 L 78.27,329.62 L 79.86,329.22 L 81.44,328.82 L 83.02,328.41 L 84.60,328.00 L 86.18,327.58 L 87.76,327.15 L 89.34,326.72 L 90.92,326.28 L 92.51,325.84 L 94.09,325.39 L 95.67,324.93 L 97.25,324.46 L 98.83,323.99 L 100.41,323.52 L 101.99,323.03 L 103.57,322.54 L 105.16,322.04 L 106.74,321.53 L 108.32,321.02 L 109.90,320.50 L 111.48,319.97 L 113.06,319.43 L 114.64,318.89 L 116.22,318.34 L 117.81,317.78 L 119.39,317.21 L 120.97,316.64 L 122.55,316.05 L 124.13,315.46 L 125.71,314.86 L 127.29,314.25 L 128.88,313.63 L 130.46,313.00 L 132.04,312.36 L 133.62,311.72 L 135.20,311.06 L 136.78,310.39 L 138.36,309.72 L 139.94,309.04 L 141.52,308.34 L 143.11,307.64 L 144.69,306.92 L 146.27,306.20 L 147.85,305.46 L 149.43,304.72 L 151.01,303.96 L 152.59,303.19 L 154.17,302.41 L 155.76,301.62 L 157.34,300.82 L 158.92,300.01 L 160.50,299.18 L 162.08,298.34 L 163.66,297.49 L 165.24,296.63 L 166.83,295.76 L 168.41,294.87 L 169.99,293.97 L 171.57,293.06 L 173.15,292.13 L 174.73,291.19 L 176.31,290.24 L 177.89,289.27 L 179.47,288.29 L 181.06,287.30 L 182.64,286.29 L 184.22,285.27 L 185.80,284.23 L 187.38,283.17 L 188.96,282.11 L 190.54,281.02 L 192.12,279.92 L 193.71,278.80 L 195.29,277.67 L 196.87,276.52 L 198.45,275.36 L 200.03,274.18 L 201.61,272.98 L 203.19,271.76 L 204.77,270.53 L 206.36,269.27 L 207.94,268.00 L 209.52,266.72 L 211.10,265.41 L 212.68,264.08 L 214.26,262.74 L 215.84,261.37 L 217.42,259.99 L 219.01,258.58 L 220.59,257.16 L 222.17,255.71 L 223.75,254.25 L 225.33,252.76 L 226.91,251.25 L 228.49,249.72 L 230.07,248.16 L 231.66,246.59 L 233.24,244.99 L 234.82,243.37 L 236.40,241.72 L 237.98,240.05 L 239.56,238.36 L 241.14,236.64 L 242.72,234.90 L 244.31,233.13 L 245.89,231.34 L 247.47,229.52 L 249.05,227.67 L 250.63,225.80 L 252.21,223.90 L 253.79,221.98 L 255.38,220.02 L 256.96,218.04 L 258.54,216.02 L 260.12,213.98 L 261.70,211.91 L 263.28,209.81 L 264.86,207.68 L 266.44,205.52 L 268.02,203.33 L 269.61,201.10 L 271.19,198.84 L 272.77,196.55 L 274.35,194.23 L 275.93,191.87 L 277.51,189.48 L 279.09,187.06 L 280.67,184.60 L 282.26,182.10 L 283.84,179.57 L 285.42,177.00 L 287.00,174.39"/>
+    <path class="c1" d="M 34.00,320.38 L 35.53,319.87 L 37.07,319.35 L 38.60,318.82 L 40.14,318.28 L 41.67,317.74 L 43.20,317.19 L 44.74,316.63 L 46.27,316.06 L 47.81,315.49 L 49.34,314.90 L 50.87,314.31 L 52.41,313.71 L 53.94,313.11 L 55.48,312.49 L 57.01,311.86 L 58.55,311.23 L 60.08,310.59 L 61.61,309.94 L 63.15,309.27 L 64.68,308.60 L 66.22,307.92 L 67.75,307.24 L 69.28,306.54 L 70.82,305.83 L 72.35,305.11 L 73.89,304.38 L 75.42,303.64 L 76.95,302.89 L 78.49,302.13 L 80.02,301.36 L 81.56,300.58 L 83.09,299.79 L 84.62,298.98 L 86.16,298.17 L 87.69,297.34 L 89.23,296.51 L 90.76,295.66 L 92.30,294.79 L 93.83,293.92 L 95.36,293.04 L 96.90,292.14 L 98.43,291.23 L 99.97,290.30 L 101.50,289.37 L 103.03,288.42 L 104.57,287.45 L 106.10,286.48 L 107.64,285.49 L 109.17,284.48 L 110.70,283.46 L 112.24,282.43 L 113.77,281.38 L 115.31,280.32 L 116.84,279.24 L 118.37,278.15 L 119.91,277.04 L 121.44,275.92 L 122.98,274.78 L 124.51,273.63 L 126.05,272.46 L 127.58,271.27 L 129.11,270.07 L 130.65,268.85 L 132.18,267.61 L 133.72,266.35 L 135.25,265.08 L 136.78,263.79 L 138.32,262.48 L 139.85,261.15 L 141.39,259.81 L 142.92,258.44 L 144.45,257.06 L 145.99,255.65 L 147.52,254.23 L 149.06,252.79 L 150.59,251.32 L 152.12,249.84 L 153.66,248.33 L 155.19,246.81 L 156.73,245.26 L 158.26,243.69 L 159.80,242.10 L 161.33,240.48 L 162.86,238.85 L 164.40,237.19 L 165.93,235.51 L 167.47,233.80 L 169.00,232.07 L 170.53,230.32 L 172.07,228.54 L 173.60,226.73 L 175.14,224.90 L 176.67,223.05 L 178.20,221.17 L 179.74,219.26 L 181.27,217.32 L 182.81,215.36 L 184.34,213.37 L 185.87,211.36 L 187.41,209.31 L 188.94,207.24 L 190.48,205.13 L 192.01,203.00 L 193.55,200.84 L 195.08,198.65 L 196.61,196.42 L 198.15,194.17 L 199.68,191.88 L 201.22,189.56 L 202.75,187.21 L 204.28,184.82 L 205.82,182.41 L 207.35,179.95 L 208.89,177.47 L 210.42,174.95 L 211.95,172.39 L 213.49,169.80 L 215.02,167.17 L 216.56,164.50 L 218.09,161.80 L 219.62,159.06 L 221.16,156.28 L 222.69,153.46 L 224.23,150.60 L 225.76,147.70 L 227.30,144.76 L 228.83,141.78 L 230.36,138.76 L 231.90,135.69 L 233.43,132.59 L 234.97,129.43 L 236.50,126.24 L 238.03,123.00 L 239.57,119.71 L 241.10,116.38 L 242.64,113.00 L 244.17,109.57 L 245.70,106.10 L 247.24,102.57 L 248.77,99.00 L 250.31,95.38 L 251.84,91.70 L 253.37,87.98 L 254.91,84.20 L 256.44,80.37 L 257.98,76.48 L 259.51,72.54 L 261.05,68.55 L 262.58,64.50 L 264.11,60.39 L 265.65,56.22 L 267.18,52.00 L 268.72,47.72 L 270.25,43.37 L 271.78,38.97 L 273.32,34.50 L 274.85,29.97 L 276.39,25.38 L 277.92,20.72 L 279.45,16.00"/>
+    <path class="c2" d="M 155.00,247.00 L 210.00,192.00 L 265.00,109.50"/>
+    <circle class="dot" cx="210.0" cy="192.0" r="3.0"/>
+    <circle class="dot" cx="265.0" cy="109.5" r="3.0"/>
+    <path class="c3" d="M 155.00,247.00 L 182.50,219.50 L 210.00,185.12 L 237.50,142.16 L 265.00,88.45"/>
+    <circle class="dot" cx="182.5" cy="219.5" r="3.0"/>
+    <circle class="dot" cx="210.0" cy="185.1" r="3.0"/>
+    <circle class="dot" cx="237.5" cy="142.2" r="3.0"/>
+    <circle class="dot" cx="265.0" cy="88.5" r="3.0"/>
+    <circle class="dot" cx="155.0" cy="247.0" r="3.5"/>
+    <text class="c1t" data-lang="en" x="282.6" y="32.5" text-anchor="start">y = eˣ</text><text class="c1t" data-lang="zh" x="282.6" y="32.5" text-anchor="start">y = eˣ</text>
+    <text class="c3t" data-lang="en" x="271.6" y="93.0" text-anchor="start">h = 0.25</text><text class="c3t" data-lang="zh" x="271.6" y="93.0" text-anchor="start">h = 0.25</text>
+    <text class="c2t" data-lang="en" x="271.6" y="120.5" text-anchor="start">h = 0.5</text><text class="c2t" data-lang="zh" x="271.6" y="120.5" text-anchor="start">h = 0.5</text>
+    <text class="c4t" data-lang="en" x="291.4" y="178.8" text-anchor="start">y = 0.5eˣ</text><text class="c4t" data-lang="zh" x="291.4" y="178.8" text-anchor="start">y = 0.5eˣ</text>
+    <text class="c4t" data-lang="en" x="291.4" y="270.1" text-anchor="start">y = 0.25eˣ</text><text class="c4t" data-lang="zh" x="291.4" y="270.1" text-anchor="start">y = 0.25eˣ</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 1. Slope field of $\tfrac{dy}{dx} = y$, drawn to scale (equal units on both axes) with segments at grid points $0.25$ apart. The solid curves are exact solutions $y = Ce^{x}$ for $C = 1$, $0.5$ and $0.25$, and each is tangent to every segment it meets. From $(0, 1)$, the Euler polygon with $h = 0.5$ ends at $x = 1$ with height $2.25$, and the one with $h = 0.25$ ends at about $2.441$; both lie below $y = e^{x}$, whose value at $x = 1$ is $e \approx 2.718$, and the smaller step stays closer.</span><span data-lang="zh">图 1. $\tfrac{dy}{dx} = y$ 的斜率场，按比例绘制（两轴单位长度相同），格点间距 $0.25$。实线是精确解 $y = Ce^{x}$（$C = 1$、$0.5$、$0.25$），每条都与所经过的线段相切。从 $(0, 1)$ 出发，$h = 0.5$ 的欧拉折线在 $x = 1$ 处到达 $2.25$，$h = 0.25$ 的折线到达约 $2.441$；两者都在 $y = e^{x}$ 下方，而它在 $x = 1$ 处的值为 $e \approx 2.718$，步长较小的折线更贴近曲线。</span></figcaption>
+  </figure>
+
+  <h3><span data-lang="en">Where these methods came from</span><span data-lang="zh">这些方法的由来</span></h3>
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: from Leibniz and the Bernoullis to Euler</span><span data-lang="zh">历史：从莱布尼茨、伯努利兄弟到欧拉</span></div>
+    <p data-lang="en">Methods for first-order equations grew up with calculus itself. In the 1690s Gottfried Leibniz and the brothers Jacob and Johann Bernoulli exchanged such methods in letters and journal papers, and separating the variables is credited to that circle.</p>
+    <p data-lang="zh">一阶方程的解法与微积分本身一同成长。17 世纪 90 年代，戈特弗里德·莱布尼茨（Gottfried Leibniz）与雅各布·伯努利、约翰·伯努利兄弟（Jacob and Johann Bernoulli）在书信和期刊论文中交流这类方法，分离变量法被认为出自这个圈子。</p>
+    <p data-lang="en">In 1695 Jacob Bernoulli posed the equation now named after him, and it was soon reduced to a linear first-order equation by a substitution for the unknown, a similar idea to the substitution $y = vx$ in this unit.</p>
+    <p data-lang="zh">1695 年，雅各布·伯努利提出了如今以他命名的方程，不久便有人对未知函数换元，把它化为线性一阶方程，思路与本单元的换元 $y = vx$ 相似。</p>
+    <p data-lang="en">Leonhard Euler described the step-by-step method now named after him in the first volume of his <em>Institutiones calculi integralis</em> (1768). Accounts of the period differ on details, so treat the dates as approximate.</p>
+    <p data-lang="zh">莱昂哈德·欧拉（Leonhard Euler）在《积分学原理》（<em>Institutiones calculi integralis</em>）第一卷（1768 年）中描述了如今以他命名的逐步方法。关于这一时期的记述在细节上有出入，所以这些年份应视为大致时间。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Euler_method" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Euler method</span><span data-lang="zh">维基百科：Euler method（欧拉法）</span></a></p>
+    <p><a href="https://www.jirka.org/diffyqs/" target="_blank" rel="noopener"><span data-lang="en">Jiří Lebl: Notes on Diffy Qs (open textbook)</span><span data-lang="zh">Jiří Lebl：Notes on Diffy Qs（开放教材）</span></a></p>
+  </div>
+
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Keep unrounded values from one row to the next and round only the final answer, to the accuracy the question asks for; rounding every row lets errors build up. Check that the number of steps is $\tfrac{x_{\text{end}} - x_{0}}{h}$ before you start. If asked whether the estimate is an under- or overestimate, justify it with the concavity of the solution (the sign of $\tfrac{d^{2}y}{dx^{2}}$), not with the size of $h$.</p>
-    <p data-lang="zh">各行之间保留未取整的数值，只对最终答案按题目要求的精度取整；每行都取整会让误差累积。开始之前先确认步数为 $\tfrac{x_{\text{end}} - x_{0}}{h}$。若题目问估计是偏低还是偏高（<code>underestimate / overestimate</code>），要用解曲线的凹凸性（$\tfrac{d^{2}y}{dx^{2}}$ 的符号）说明，而不是用 $h$ 的大小。</p>
+    <p data-lang="en">Keep unrounded values from one row to the next and round only the final answer, to the accuracy the question asks for; rounding every row lets errors build up.</p>
+    <p data-lang="zh">各行之间保留未取整的数值，只对最终答案按题目要求的精度取整；每行都取整会让误差累积。</p>
+    <p data-lang="en">Check that the number of steps is $\tfrac{x_{\text{end}} - x_{0}}{h}$ before you start. If asked whether the estimate is an under- or overestimate, justify it with the concavity of the solution (the sign of $\tfrac{d^{2}y}{dx^{2}}$), not with the size of $h$.</p>
+    <p data-lang="zh">开始之前先确认步数为 $\tfrac{x_{\text{end}} - x_{0}}{h}$。若题目问估计是偏低还是偏高（<code>underestimate / overestimate</code>），要用解曲线的凹凸性（$\tfrac{d^{2}y}{dx^{2}}$ 的符号）说明，而不是用 $h$ 的大小。</p>
   </div>
 
   <div class="sg-check">
@@ -1184,8 +1359,20 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <div class="sg-a"><p data-lang="en">Step 1: $f(0, 2) = 2$, so $y_{1} = 2 + 0.5 \times 2 = 3$ at $x = 0.5$. Step 2: $f(0.5, 3) = 2.5$, so $y_{2} = 3 + 0.5 \times 2.5 = 4.25$ at $x = 1$. Exact: $y(1) = 2 + e \approx 4.718$, so the estimate is low by about $0.468$. (Check of the exact solution: $\tfrac{dy}{dx} = 1 + e^{x}$ and $y - x = 1 + e^{x}$; $y(0) = 0 + 1 + 1 = 2$.)</p><p data-lang="zh">第 1 步：$f(0, 2) = 2$，所以在 $x = 0.5$ 处 $y_{1} = 2 + 0.5 \times 2 = 3$。第 2 步：$f(0.5, 3) = 2.5$，所以在 $x = 1$ 处 $y_{2} = 3 + 0.5 \times 2.5 = 4.25$。精确值：$y(1) = 2 + e \approx 4.718$，估计偏低约 $0.468$。（检验精确解：$\tfrac{dy}{dx} = 1 + e^{x}$，$y - x = 1 + e^{x}$；$y(0) = 0 + 1 + 1 = 2$。）</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">Explain why Euler's method underestimates the solution of $\tfrac{dy}{dx} = y$, $y(0) = 1$, for $x &gt; 0$.</span><span data-lang="zh">解释为何对 $\tfrac{dy}{dx} = y$，$y(0) = 1$，欧拉法在 $x &gt; 0$ 时低估了解。</span></summary>
-      <div class="sg-a"><p data-lang="en">The solution is $y = e^{x}$, and $\tfrac{d^{2}y}{dx^{2}} = \tfrac{dy}{dx} = y &gt; 0$, so the curve is concave up. A tangent line to a concave-up curve lies below it, and each Euler step moves along a tangent, so every estimate falls below the true value (for example $1.5 &lt; e^{0.5} \approx 1.649$ with $h = 0.5$).</p><p data-lang="zh">解为 $y = e^{x}$，且 $\tfrac{d^{2}y}{dx^{2}} = \tfrac{dy}{dx} = y &gt; 0$，所以曲线上凹。上凹曲线的切线在曲线下方，而欧拉法每一步都沿切线移动，所以每个估计都低于真实值（例如 $h = 0.5$ 时 $1.5 &lt; e^{0.5} \approx 1.649$）。</p></div>
+      <summary><span data-lang="en">Deduce whether Euler's method (with $h &gt; 0$) underestimates or overestimates the solution of $\tfrac{dy}{dx} = y$, $y(0) = 1$, for $x &gt; 0$, and explain why.</span><span data-lang="zh">推断对 $\tfrac{dy}{dx} = y$，$y(0) = 1$，欧拉法（$h &gt; 0$）在 $x &gt; 0$ 时是低估还是高估了解，并说明理由。</span></summary>
+      <div class="sg-a"><p data-lang="en">It underestimates. The solution is $y = e^{x}$, and $\tfrac{d^{2}y}{dx^{2}} = \tfrac{dy}{dx} = y &gt; 0$, so the curve is concave up. A tangent line to a concave-up curve lies below it, and each Euler step moves along a tangent, so every estimate falls below the true value (for example $1.5 &lt; e^{0.5} \approx 1.649$ with $h = 0.5$).</p><p data-lang="zh">低估。解为 $y = e^{x}$，且 $\tfrac{d^{2}y}{dx^{2}} = \tfrac{dy}{dx} = y &gt; 0$，所以曲线上凹。上凹曲线的切线在曲线下方，而欧拉法每一步都沿切线移动，所以每个估计都低于真实值（例如 $h = 0.5$ 时 $1.5 &lt; e^{0.5} \approx 1.649$）。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the two update formulas of Euler's method for $\tfrac{dy}{dx} = f(x, y)$, $y(x_{0}) = y_{0}$, with step size $h$.</span><span data-lang="zh">写出 $\tfrac{dy}{dx} = f(x, y)$，$y(x_{0}) = y_{0}$ 在步长 $h$ 下欧拉法的两条更新公式。</span></summary>
+      <div class="sg-a"><p data-lang="en">$x_{n+1} = x_{n} + h$ and $y_{n+1} = y_{n} + h\,f(x_{n}, y_{n})$, starting from $(x_{0}, y_{0})$.</p><p data-lang="zh">$x_{n+1} = x_{n} + h$，$y_{n+1} = y_{n} + h\,f(x_{n}, y_{n})$，从 $(x_{0}, y_{0})$ 出发。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain geometrically why one Euler step from $(x_{n}, y_{n})$ lands at height $y_{n} + h\,f(x_{n}, y_{n})$.</span><span data-lang="zh">从几何上解释，为何从 $(x_{n}, y_{n})$ 出发的一步欧拉法落在高度 $y_{n} + h\,f(x_{n}, y_{n})$ 处。</span></summary>
+      <div class="sg-a"><p data-lang="en">The DE gives the gradient of the solution through $(x_{n}, y_{n})$ as $f(x_{n}, y_{n})$. The step moves along the tangent line with that gradient: a run of $h$ produces a rise of $h\,f(x_{n}, y_{n})$, so the new height is $y_{n} + h\,f(x_{n}, y_{n})$.</p><p data-lang="zh">方程给出过 $(x_{n}, y_{n})$ 的解曲线的斜率为 $f(x_{n}, y_{n})$。这一步沿以该斜率为斜率的切线前进：水平前进 $h$，竖直上升 $h\,f(x_{n}, y_{n})$，所以新的高度为 $y_{n} + h\,f(x_{n}, y_{n})$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">For $\tfrac{dy}{dx} = 2x$, $y(0) = 0$, calculate Euler estimates of $y(1)$ with $h = 0.5$ and with $h = 0.25$, setting out the steps as a table. Compare them with the exact value and describe how the error changes when $h$ is halved.</span><span data-lang="zh">对 $\tfrac{dy}{dx} = 2x$，$y(0) = 0$，分别取 $h = 0.5$ 与 $h = 0.25$，用欧拉法计算 $y(1)$ 的估计值，并把步骤列成表。与精确值比较，并描述 $h$ 减半时误差如何变化。</span></summary>
+      <div class="sg-a"><p data-lang="en">$h = 0.5$: the slopes at $x = 0, 0.5$ are $0, 1$, so $y$ goes $0 \to 0 \to 0.5$. $h = 0.25$: the slopes at $x = 0, 0.25, 0.5, 0.75$ are $0, 0.5, 1, 1.5$, so $y$ goes $0 \to 0 \to 0.125 \to 0.375 \to 0.75$. The exact solution is $y = x^{2}$, so $y(1) = 1$. The errors are $0.5$ and $0.25$: halving $h$ halved the error. (For this DE the error is exactly $h$; both estimates are low because $y = x^{2}$ is concave up.)</p><p data-lang="zh">$h = 0.5$：$x = 0, 0.5$ 处的斜率为 $0, 1$，所以 $y$ 依次为 $0 \to 0 \to 0.5$。$h = 0.25$：$x = 0, 0.25, 0.5, 0.75$ 处的斜率为 $0, 0.5, 1, 1.5$，所以 $y$ 依次为 $0 \to 0 \to 0.125 \to 0.375 \to 0.75$。精确解为 $y = x^{2}$，所以 $y(1) = 1$。误差分别为 $0.5$ 与 $0.25$：$h$ 减半，误差也减半。（对这个方程，误差恰好等于 $h$；两个估计都偏低，因为 $y = x^{2}$ 是上凹的。）</p></div>
     </details>
   </div>
 
@@ -1258,36 +1445,48 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="worked-solution">
     <p data-lang="en"><strong>Tabulate slopes.</strong> Slope at $(x, y)$ equals $y - x$.</p>
     <p data-lang="zh"><strong>列表算斜率。</strong>$(x, y)$ 处的斜率为 $y - x$。</p>
-    <table>
-      <tr><th>$(x, y)$</th><th>$(0, 0)$</th><th>$(0, 1)$</th><th>$(1, 0)$</th><th>$(1, 1)$</th><th>$(2, 1)$</th></tr>
-      <tr><td>Slope $f(x, y)$</td><td>$0$</td><td>$1$</td><td>$-1$</td><td>$0$</td><td>$-1$</td></tr>
-    </table>
+    <div class="table-wrap"><table>
+      <tr><th scope="col"><span data-lang="en">Grid point</span><span data-lang="zh">格点</span></th><th scope="col"><span data-lang="en">Slope of the segment</span><span data-lang="zh">线段斜率</span></th></tr>
+      <tr><td>$(0, 0)$</td><td>$0 - 0 = 0$</td></tr>
+      <tr><td>$(0, 1)$</td><td>$1 - 0 = 1$</td></tr>
+      <tr><td>$(1, 0)$</td><td>$0 - 1 = -1$</td></tr>
+      <tr><td>$(1, 1)$</td><td>$1 - 1 = 0$</td></tr>
+      <tr><td>$(2, 1)$</td><td>$1 - 2 = -1$</td></tr>
+    </table></div>
     <p data-lang="en"><strong>Zero-slope line.</strong> Slope is zero whenever $y = x$. The line $y = x$ is a locus of horizontal segments (the zero-slope isocline). It is not itself a solution: along $y = x$ the line rises with gradient $1$, but the DE demands gradient $0$ there. Above the line the segments slope upward; below it they slope downward.</p>
     <p data-lang="zh"><strong>零斜率线。</strong>$y = x$ 时斜率为零。直线 $y = x$ 是水平线段的轨迹（零斜率等倾线）。它本身不是解：沿 $y = x$ 直线的斜率为 $1$，而方程要求该处斜率为 $0$。直线上方线段向上倾斜，下方线段向下倾斜。</p>
-    <p data-lang="en"><strong>Behaviour through $(0, 1)$.</strong> At $(0, 1)$ the slope is $+1$, so the solution starts heading up-right at $45^{\circ}$. Notice that every point on the line $y = x + 1$ has slope $(x + 1) - x = 1$, exactly the gradient of that line. So the line $y = x + 1$ is itself the solution through $(0, 1)$: the curve stays one unit above the zero-slope line $y = x$ forever and never turns. (Check: $y = x + 1$ gives $\tfrac{dy}{dx} = 1$ and $y - x = 1$.)</p>
-    <p data-lang="zh"><strong>过 $(0, 1)$ 的局部行为。</strong>$(0, 1)$ 处斜率 $+1$，解曲线以 $45^{\circ}$ 向右上方出发。注意直线 $y = x + 1$ 上每一点的斜率都是 $(x + 1) - x = 1$，恰好等于这条直线自身的斜率。所以直线 $y = x + 1$ 本身就是过 $(0, 1)$ 的解：曲线始终位于零斜率线 $y = x$ 上方一个单位处，永不转向。（检验：$y = x + 1$ 给出 $\tfrac{dy}{dx} = 1$，且 $y - x = 1$。）</p>
+    <p data-lang="en"><strong>Behaviour through $(0, 1)$.</strong> At $(0, 1)$ the slope is $+1$, so the solution starts heading up-right at $45^{\circ}$.</p>
+    <p data-lang="zh"><strong>过 $(0, 1)$ 的局部行为。</strong>$(0, 1)$ 处斜率 $+1$，解曲线以 $45^{\circ}$ 向右上方出发。</p>
+    <p data-lang="en">Notice that every point on the line $y = x + 1$ has slope $(x + 1) - x = 1$, exactly the gradient of that line. So the line $y = x + 1$ is itself the solution through $(0, 1)$.</p>
+    <p data-lang="zh">注意直线 $y = x + 1$ 上每一点的斜率都是 $(x + 1) - x = 1$，恰好等于这条直线自身的斜率。所以直线 $y = x + 1$ 本身就是过 $(0, 1)$ 的解。</p>
+    <p data-lang="en">The curve stays one unit above the zero-slope line $y = x$ forever and never turns. (Check: $y = x + 1$ gives $\tfrac{dy}{dx} = 1$ and $y - x = 1$.)</p>
+    <p data-lang="zh">曲线始终位于零斜率线 $y = x$ 上方一个单位处，永不转向。（检验：$y = x + 1$ 给出 $\tfrac{dy}{dx} = 1$，且 $y - x = 1$。）</p>
   </div>
   </details>
 
   <details>
     <summary><span data-lang="en">Going deeper: matching a solution to a slope field</span><span data-lang="zh">深入：将解与斜率场匹配</span></summary>
     <div class="detail-body">
-      <p data-lang="en">A common exam task shows three or four candidate slope-field diagrams and asks which one corresponds to a given DE. The drill is: pick two or three test points where the DE is easy to evaluate (often along the axes), compute the slope, and check which diagram has matching segments. Look first at where the slope is zero (horizontal segments): that is the fastest discriminator between candidate fields.</p>
-      <p data-lang="zh">常见题型给出三四张候选斜率场图，问哪一张对应给定方程。做法：选两三个易代入的测试点（通常在坐标轴上）计算斜率，再核对哪张图的线段方向相符。最先看的应是零斜率位置（水平线段），它是最快区分候选图的特征。</p>
+      <p data-lang="en">To decide which of several slope-field diagrams belongs to a given DE, pick two or three test points where the DE is easy to evaluate (points on the axes are convenient), compute the slope, and check which diagram has matching segments.</p>
+      <p data-lang="zh">要判断几张斜率场图中哪一张属于给定方程，选两三个易代入的测试点（坐标轴上的点比较方便）计算斜率，再核对哪张图的线段方向相符。</p>
+      <p data-lang="en">Look first at where the slope is zero (horizontal segments): that is the fastest discriminator between candidate fields.</p>
+      <p data-lang="zh">最先看的应是零斜率位置（水平线段），它是最快区分候选图的特征。</p>
     </div>
   </details>
 
   <details class="sg-we" open><summary><span data-lang="en">Worked Example E5.5b: slope field of dy/dx = x + y and a solution curve</span><span data-lang="zh">E5.5b 例题：dy/dx = x + y 的斜率场与一条解曲线</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">For $\dfrac{dy}{dx} = x + y$: (a) find the zero-slope isocline; (b) show that the line $y = -x - 1$ is a solution; (c) verify that $y = 2e^{x} - x - 1$ is the solution through $(0, 1)$ and find its minimum point; (d) describe the curve on the slope field in Figure 1.</span><span data-lang="zh">对 $\dfrac{dy}{dx} = x + y$：(a) 求零斜率等倾线；(b) 证明直线 $y = -x - 1$ 是一个解；(c) 验证 $y = 2e^{x} - x - 1$ 是过 $(0, 1)$ 的解，并求其最小值点；(d) 结合图 1 的斜率场描述这条曲线。</span></p>
+    <p><span data-lang="en">For $\dfrac{dy}{dx} = x + y$: (a) find the zero-slope isocline; (b) show that the line $y = -x - 1$ is a solution; (c) verify that $y = 2e^{x} - x - 1$ is the solution through $(0, 1)$ and find its minimum point; (d) describe the curve on the slope field in Figure 2.</span><span data-lang="zh">对 $\dfrac{dy}{dx} = x + y$：(a) 求零斜率等倾线；(b) 证明直线 $y = -x - 1$ 是一个解；(c) 验证 $y = 2e^{x} - x - 1$ 是过 $(0, 1)$ 的解，并求其最小值点；(d) 结合图 2 的斜率场描述这条曲线。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>(a)</strong> The slope is zero where $x + y = 0$, so the zero-slope isocline is $y = -x$.</p>
     <p data-lang="zh"><strong>(a)</strong> 斜率为零处满足 $x + y = 0$，所以零斜率等倾线为 $y = -x$。</p>
     <p data-lang="en"><strong>(b)</strong> On $y = -x - 1$, the slope field gives $x + y = x - x - 1 = -1$ at every point, and the line itself has gradient $-1$. So $\tfrac{dy}{dx} = -1 = x + y$ holds everywhere on it: the line is a solution.</p>
     <p data-lang="zh"><strong>(b)</strong> 在 $y = -x - 1$ 上，斜率场处处给出 $x + y = x - x - 1 = -1$，而这条直线本身的斜率也是 $-1$。所以其上处处有 $\tfrac{dy}{dx} = -1 = x + y$：该直线是一个解。</p>
-    <p data-lang="en"><strong>(c)</strong> $\tfrac{dy}{dx} = 2e^{x} - 1$ and $x + y = x + 2e^{x} - x - 1 = 2e^{x} - 1$, so the DE holds; $y(0) = 2 - 0 - 1 = 1$. The minimum is where $\tfrac{dy}{dx} = 0$: $e^{x} = \tfrac{1}{2}$, so $x = -\ln 2 \approx -0.693$ and $y = 1 + \ln 2 - 1 = \ln 2 \approx 0.693$. The minimum point $(-\ln 2, \ln 2)$ lies on the isocline $y = -x$, as it must.</p>
-    <p data-lang="zh"><strong>(c)</strong> $\tfrac{dy}{dx} = 2e^{x} - 1$，而 $x + y = x + 2e^{x} - x - 1 = 2e^{x} - 1$，所以方程成立；$y(0) = 2 - 0 - 1 = 1$。最小值处 $\tfrac{dy}{dx} = 0$：$e^{x} = \tfrac{1}{2}$，所以 $x = -\ln 2 \approx -0.693$，$y = 1 + \ln 2 - 1 = \ln 2 \approx 0.693$。最小值点 $(-\ln 2, \ln 2)$ 恰好位于等倾线 $y = -x$ 上，这是必然的。</p>
+    <p data-lang="en"><strong>(c)</strong> $\tfrac{dy}{dx} = 2e^{x} - 1$ and $x + y = x + 2e^{x} - x - 1 = 2e^{x} - 1$, so the DE holds; $y(0) = 2 - 0 - 1 = 1$.</p>
+    <p data-lang="zh"><strong>(c)</strong> $\tfrac{dy}{dx} = 2e^{x} - 1$，而 $x + y = x + 2e^{x} - x - 1 = 2e^{x} - 1$，所以方程成立；$y(0) = 2 - 0 - 1 = 1$。</p>
+    <p data-lang="en">The minimum is where $\tfrac{dy}{dx} = 0$: $e^{x} = \tfrac{1}{2}$, so $x = -\ln 2 \approx -0.693$ and $y = 1 + \ln 2 - 1 = \ln 2 \approx 0.693$. The minimum point $(-\ln 2, \ln 2)$ lies on the isocline $y = -x$, as it must.</p>
+    <p data-lang="zh">最小值处 $\tfrac{dy}{dx} = 0$：$e^{x} = \tfrac{1}{2}$，所以 $x = -\ln 2 \approx -0.693$，$y = 1 + \ln 2 - 1 = \ln 2 \approx 0.693$。最小值点 $(-\ln 2, \ln 2)$ 恰好位于等倾线 $y = -x$ 上，这是必然的。</p>
     <p data-lang="en"><strong>(d)</strong> To the left of the isocline the segments slope down, so the curve falls; it crosses $y = -x$ with a horizontal tangent at its minimum and then climbs ever more steeply, because $x + y$ keeps growing. It stays above the straight-line solution $y = -x - 1$: two solution curves of this DE never cross.</p>
     <p data-lang="zh"><strong>(d)</strong> 在等倾线左侧线段向下倾斜，所以曲线下降；它在最小值点以水平切线穿过 $y = -x$，之后越来越陡地上升，因为 $x + y$ 不断增大。它始终位于直线解 $y = -x - 1$ 的上方：该方程的两条解曲线永不相交。</p>
     <p data-lang="en"><strong>Why this works.</strong> A solution curve has, at each of its points, exactly the gradient the field prescribes there; so a straight line whose gradient matches the field all along it is a solution, and the zero-slope isocline is where solution curves have horizontal tangents.</p>
@@ -1297,43 +1496,91 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <figure class="sg-fig" role="group">
     <svg viewBox="0 0 420 400" role="img" aria-label="To-scale slope field of dy/dx = x + y on the square from minus 2 to 2 in both x and y, with short segments of slope x + y at every half-unit grid point. The solution through (0, 1), y = 2e^x minus x minus 1, curves down to a minimum near x = minus 0.69 and then climbs steeply. The straight line y = minus x minus 1 is also a solution, and every segment on it has slope minus 1.">
-      <line class="ax" x1="60.0" y1="190.0" x2="392.0" y2="190.0"/>
-      <line class="ax" x1="220.0" y1="350.0" x2="220.0" y2="18.0"/>
-      <line class="ax thin" x1="60.0" y1="186.0" x2="60.0" y2="194.0"/>
-      <text class="mut" x="60.0" y="207.0" text-anchor="middle">−2</text>
-      <line class="ax thin" x1="216.0" y1="350.0" x2="224.0" y2="350.0"/>
-      <text class="mut" x="212.0" y="354.0" text-anchor="end">−2</text>
-      <line class="ax thin" x1="140.0" y1="186.0" x2="140.0" y2="194.0"/>
-      <text class="mut" x="140.0" y="207.0" text-anchor="middle">−1</text>
-      <line class="ax thin" x1="216.0" y1="270.0" x2="224.0" y2="270.0"/>
-      <text class="mut" x="212.0" y="274.0" text-anchor="end">−1</text>
-      <line class="ax thin" x1="300.0" y1="186.0" x2="300.0" y2="194.0"/>
-      <text class="mut" x="300.0" y="207.0" text-anchor="middle">1</text>
-      <line class="ax thin" x1="216.0" y1="110.0" x2="224.0" y2="110.0"/>
-      <text class="mut" x="212.0" y="114.0" text-anchor="end">1</text>
-      <line class="ax thin" x1="380.0" y1="186.0" x2="380.0" y2="194.0"/>
-      <text class="mut" x="380.0" y="207.0" text-anchor="middle">2</text>
-      <line class="ax thin" x1="216.0" y1="30.0" x2="224.0" y2="30.0"/>
-      <text class="mut" x="212.0" y="34.0" text-anchor="end">2</text>
-      <text x="396.0" y="194.0" text-anchor="start">x</text>
-      <text x="226.0" y="16.0" text-anchor="start">y</text>
-      <path class="ax thin" d="M 57.3 339.3 L 62.7 360.7 M 57.0 299.4 L 63.0 320.6 M 56.5 259.6 L 63.5 280.4 M 55.9 219.8 L 64.1 240.2 M 55.1 180.2 L 64.9 199.8 M 53.9 140.8 L 66.1 159.2 M 52.2 102.2 L 67.8 117.8 M 50.2 65.1 L 69.8 74.9 M 49.0 30.0 L 71.0 30.0 M 97.0 339.4 L 103.0 360.6 M 96.5 299.6 L 103.5 320.4 M 95.9 259.8 L 104.1 280.2 M 95.1 220.2 L 104.9 239.8 M 93.9 180.8 L 106.1 199.2 M 92.2 142.2 L 107.8 157.8 M 90.2 105.1 L 109.8 114.9 M 89.0 70.0 L 111.0 70.0 M 90.2 34.9 L 109.8 25.1 M 136.5 339.6 L 143.5 360.4 M 135.9 299.8 L 144.1 320.2 M 135.1 260.2 L 144.9 279.8 M 133.9 220.8 L 146.1 239.2 M 132.2 182.2 L 147.8 197.8 M 130.2 145.1 L 149.8 154.9 M 129.0 110.0 L 151.0 110.0 M 130.2 74.9 L 149.8 65.1 M 132.2 37.8 L 147.8 22.2 M 175.9 339.8 L 184.1 360.2 M 175.1 300.2 L 184.9 319.8 M 173.9 260.8 L 186.1 279.2 M 172.2 222.2 L 187.8 237.8 M 170.2 185.1 L 189.8 194.9 M 169.0 150.0 L 191.0 150.0 M 170.2 114.9 L 189.8 105.1 M 172.2 77.8 L 187.8 62.2 M 173.9 39.2 L 186.1 20.8 M 215.1 340.2 L 224.9 359.8 M 213.9 300.8 L 226.1 319.2 M 212.2 262.2 L 227.8 277.8 M 210.2 225.1 L 229.8 234.9 M 209.0 190.0 L 231.0 190.0 M 210.2 154.9 L 229.8 145.1 M 212.2 117.8 L 227.8 102.2 M 213.9 79.2 L 226.1 60.8 M 215.1 39.8 L 224.9 20.2 M 253.9 340.8 L 266.1 359.2 M 252.2 302.2 L 267.8 317.8 M 250.2 265.1 L 269.8 274.9 M 249.0 230.0 L 271.0 230.0 M 250.2 194.9 L 269.8 185.1 M 252.2 157.8 L 267.8 142.2 M 253.9 119.2 L 266.1 100.8 M 255.1 79.8 L 264.9 60.2 M 255.9 40.2 L 264.1 19.8 M 292.2 342.2 L 307.8 357.8 M 290.2 305.1 L 309.8 314.9 M 289.0 270.0 L 311.0 270.0 M 290.2 234.9 L 309.8 225.1 M 292.2 197.8 L 307.8 182.2 M 293.9 159.2 L 306.1 140.8 M 295.1 119.8 L 304.9 100.2 M 295.9 80.2 L 304.1 59.8 M 296.5 40.4 L 303.5 19.6 M 330.2 345.1 L 349.8 354.9 M 329.0 310.0 L 351.0 310.0 M 330.2 274.9 L 349.8 265.1 M 332.2 237.8 L 347.8 222.2 M 333.9 199.2 L 346.1 180.8 M 335.1 159.8 L 344.9 140.2 M 335.9 120.2 L 344.1 99.8 M 336.5 80.4 L 343.5 59.6 M 337.0 40.6 L 343.0 19.4 M 369.0 350.0 L 391.0 350.0 M 370.2 314.9 L 389.8 305.1 M 372.2 277.8 L 387.8 262.2 M 373.9 239.2 L 386.1 220.8 M 375.1 199.8 L 384.9 180.2 M 375.9 160.2 L 384.1 139.8 M 376.5 120.4 L 383.5 99.6 M 377.0 80.6 L 383.0 59.4 M 377.3 40.7 L 382.7 19.3"/>
-      <line class="c2 dash" x1="60.0" y1="110.0" x2="300.0" y2="350.0"/>
-      <path class="c1" d="M 60.0 88.3 L 61.6 89.5 L 63.2 90.7 L 64.8 91.8 L 66.4 92.9 L 68.0 94.1 L 69.6 95.2 L 71.2 96.3 L 72.8 97.4 L 74.4 98.5 L 76.0 99.6 L 77.6 100.6 L 79.2 101.7 L 80.8 102.7 L 82.4 103.7 L 84.0 104.8 L 85.6 105.8 L 87.2 106.8 L 88.8 107.8 L 90.4 108.7 L 92.0 109.7 L 93.6 110.6 L 95.2 111.6 L 96.8 112.5 L 98.4 113.4 L 100.0 114.3 L 101.6 115.2 L 103.2 116.0 L 104.8 116.9 L 106.4 117.7 L 108.0 118.5 L 109.6 119.3 L 111.2 120.1 L 112.8 120.9 L 114.4 121.7 L 116.0 122.4 L 117.6 123.1 L 119.2 123.8 L 120.8 124.5 L 122.4 125.2 L 124.0 125.8 L 125.6 126.4 L 127.2 127.0 L 128.8 127.6 L 130.4 128.2 L 132.0 128.7 L 133.6 129.3 L 135.2 129.8 L 136.8 130.2 L 138.4 130.7 L 140.0 131.1 L 141.6 131.6 L 143.2 131.9 L 144.8 132.3 L 146.4 132.6 L 148.0 132.9 L 149.6 133.2 L 151.2 133.5 L 152.8 133.7 L 154.4 133.9 L 156.0 134.1 L 157.6 134.3 L 159.2 134.4 L 160.8 134.5 L 162.4 134.5 L 164.0 134.5 L 165.6 134.5 L 167.2 134.5 L 168.8 134.4 L 170.4 134.3 L 172.0 134.2 L 173.6 134.0 L 175.2 133.8 L 176.8 133.6 L 178.4 133.3 L 180.0 133.0 L 181.6 132.6 L 183.2 132.2 L 184.8 131.8 L 186.4 131.3 L 188.0 130.7 L 189.6 130.2 L 191.2 129.6 L 192.8 128.9 L 194.4 128.2 L 196.0 127.5 L 197.6 126.7 L 199.2 125.8 L 200.8 124.9 L 202.4 124.0 L 204.0 123.0 L 205.6 122.0 L 207.2 120.9 L 208.8 119.7 L 210.4 118.5 L 212.0 117.2 L 213.6 115.9 L 215.2 114.5 L 216.8 113.1 L 218.4 111.6 L 220.0 110.0 L 221.6 108.4 L 223.2 106.7 L 224.8 104.9 L 226.4 103.1 L 228.0 101.2 L 229.6 99.2 L 231.2 97.2 L 232.8 95.0 L 234.4 92.8 L 236.0 90.6 L 237.6 88.2 L 239.2 85.8 L 240.8 83.3 L 242.4 80.7 L 244.0 78.0 L 245.6 75.3 L 247.2 72.4 L 248.8 69.5 L 250.4 66.4 L 252.0 63.3 L 253.6 60.1 L 255.2 56.8 L 256.8 53.3 L 258.4 49.8 L 260.0 46.2 L 261.6 42.5 L 263.2 38.6 L 264.8 34.7 L 266.4 30.6 L 266.6 30.0"/>
-      <circle class="dot" cx="220.0" cy="110.0" r="3.5"/>
-      <text class="c1t" x="228.0" y="104.0" text-anchor="start">(0, 1)</text>
-      <text class="c1t" x="64.0" y="44.0" text-anchor="start">y = 2eˣ − x − 1</text>
-      <text class="c2t" x="306.0" y="330.0" text-anchor="start">y = −x − 1</text>
-      <text class="mut" data-lang="en" x="210" y="392" text-anchor="middle">segment slope at (x, y) = x + y; grid step 0.5</text>
-      <text class="mut" data-lang="zh" x="210" y="392" text-anchor="middle">(x, y) 处线段斜率 = x + y；格距 0.5</text>
+    <path class="ax thin" d="M 57.3 339.3 L 62.7 360.7 M 57.0 299.4 L 63.0 320.6 M 56.5 259.6 L 63.5 280.4 M 55.9 219.8 L 64.1 240.2 M 53.9 140.8 L 66.1 159.2 M 52.2 102.2 L 67.8 117.8 M 50.2 65.1 L 69.8 74.9 M 49.0 30.0 L 71.0 30.0 M 97.0 339.4 L 103.0 360.6 M 96.5 299.6 L 103.5 320.4 M 95.9 259.8 L 104.1 280.2 M 95.1 220.2 L 104.9 239.8 M 92.2 142.2 L 107.8 157.8 M 90.2 105.1 L 109.8 114.9 M 89.0 70.0 L 111.0 70.0 M 90.2 34.9 L 109.8 25.1 M 136.5 339.6 L 143.5 360.4 M 135.9 299.8 L 144.1 320.2 M 135.1 260.2 L 144.9 279.8 M 133.9 220.8 L 146.1 239.2 M 130.2 145.1 L 149.8 154.9 M 129.0 110.0 L 151.0 110.0 M 130.2 74.9 L 149.8 65.1 M 132.2 37.8 L 147.8 22.2 M 175.9 339.8 L 184.1 360.2 M 175.1 300.2 L 184.9 319.8 M 173.9 260.8 L 186.1 279.2 M 172.2 222.2 L 187.8 237.8 M 169.0 150.0 L 191.0 150.0 M 170.2 114.9 L 189.8 105.1 M 172.2 77.8 L 187.8 62.2 M 173.9 39.2 L 186.1 20.8 M 253.9 340.8 L 266.1 359.2 M 252.2 302.2 L 267.8 317.8 M 250.2 265.1 L 269.8 274.9 M 249.0 230.0 L 271.0 230.0 M 252.2 157.8 L 267.8 142.2 M 253.9 119.2 L 266.1 100.8 M 255.1 79.8 L 264.9 60.2 M 255.9 40.2 L 264.1 19.8 M 292.2 342.2 L 307.8 357.8 M 290.2 305.1 L 309.8 314.9 M 289.0 270.0 L 311.0 270.0 M 290.2 234.9 L 309.8 225.1 M 293.9 159.2 L 306.1 140.8 M 295.1 119.8 L 304.9 100.2 M 295.9 80.2 L 304.1 59.8 M 296.5 40.4 L 303.5 19.6 M 330.2 345.1 L 349.8 354.9 M 329.0 310.0 L 351.0 310.0 M 330.2 274.9 L 349.8 265.1 M 332.2 237.8 L 347.8 222.2 M 335.1 159.8 L 344.9 140.2 M 335.9 120.2 L 344.1 99.8 M 336.5 80.4 L 343.5 59.6 M 337.0 40.6 L 343.0 19.4 M 369.0 350.0 L 391.0 350.0 M 370.2 314.9 L 389.8 305.1 M 372.2 277.8 L 387.8 262.2 M 373.9 239.2 L 386.1 220.8 M 375.9 160.2 L 384.1 139.8 M 376.5 120.4 L 383.5 99.6 M 377.0 80.6 L 383.0 59.4 M 377.3 40.7 L 382.7 19.3"/>
+    <line class="ax" x1="28.0" y1="190.0" x2="416.0" y2="190.0"/>
+    <polyline class="ax" points="408.5,193.6 416.0,190.0 408.5,186.4"/>
+    <line class="ax" x1="220.0" y1="374.0" x2="220.0" y2="10.0"/>
+    <polyline class="ax" points="223.6,17.5 220.0,10.0 216.4,17.5"/>
+    <line class="ax thin" x1="60.0" y1="186.0" x2="60.0" y2="194.0"/>
+    <text class="mut" data-lang="en" x="60.0" y="207.0" text-anchor="middle">−2</text><text class="mut" data-lang="zh" x="60.0" y="207.0" text-anchor="middle">−2</text>
+    <line class="ax thin" x1="140.0" y1="186.0" x2="140.0" y2="194.0"/>
+    <text class="mut" data-lang="en" x="136.0" y="207.0" text-anchor="end">−1</text><text class="mut" data-lang="zh" x="136.0" y="207.0" text-anchor="end">−1</text>
+    <line class="ax thin" x1="300.0" y1="186.0" x2="300.0" y2="194.0"/>
+    <text class="mut" data-lang="en" x="300.0" y="207.0" text-anchor="middle">1</text><text class="mut" data-lang="zh" x="300.0" y="207.0" text-anchor="middle">1</text>
+    <line class="ax thin" x1="380.0" y1="186.0" x2="380.0" y2="194.0"/>
+    <text class="mut" data-lang="en" x="380.0" y="207.0" text-anchor="middle">2</text><text class="mut" data-lang="zh" x="380.0" y="207.0" text-anchor="middle">2</text>
+    <line class="ax thin" x1="216.0" y1="350.0" x2="224.0" y2="350.0"/>
+    <text class="mut" data-lang="en" x="212.0" y="354.0" text-anchor="end">−2</text><text class="mut" data-lang="zh" x="212.0" y="354.0" text-anchor="end">−2</text>
+    <line class="ax thin" x1="216.0" y1="270.0" x2="224.0" y2="270.0"/>
+    <text class="mut" data-lang="en" x="228.0" y="274.0" text-anchor="start">−1</text><text class="mut" data-lang="zh" x="228.0" y="274.0" text-anchor="start">−1</text>
+    <line class="ax thin" x1="216.0" y1="110.0" x2="224.0" y2="110.0"/>
+    <text class="mut" data-lang="en" x="212.0" y="114.0" text-anchor="end">1</text><text class="mut" data-lang="zh" x="212.0" y="114.0" text-anchor="end">1</text>
+    <line class="ax thin" x1="216.0" y1="30.0" x2="224.0" y2="30.0"/>
+    <text class="mut" data-lang="en" x="212.0" y="34.0" text-anchor="end">2</text><text class="mut" data-lang="zh" x="212.0" y="34.0" text-anchor="end">2</text>
+    <text class="lbl" data-lang="en" x="405.6" y="182.0" text-anchor="start">x</text><text class="lbl" data-lang="zh" x="405.6" y="182.0" text-anchor="start">x</text>
+    <text class="lbl" data-lang="en" x="226.4" y="15.6" text-anchor="start">y</text><text class="lbl" data-lang="zh" x="226.4" y="15.6" text-anchor="start">y</text>
+    <line class="c2 dash" x1="60.0" y1="110.0" x2="300.0" y2="350.0"/>
+    <path class="c1" d="M 60.00,88.35 L 60.80,88.93 L 61.60,89.51 L 62.40,90.09 L 63.20,90.66 L 64.00,91.24 L 64.80,91.81 L 65.60,92.38 L 66.40,92.94 L 67.20,93.51 L 68.00,94.07 L 68.80,94.63 L 69.60,95.19 L 70.40,95.74 L 71.20,96.29 L 72.00,96.84 L 72.80,97.39 L 73.60,97.93 L 74.40,98.48 L 75.20,99.02 L 76.00,99.55 L 76.80,100.09 L 77.60,100.62 L 78.40,101.15 L 79.20,101.67 L 80.00,102.20 L 80.80,102.72 L 81.60,103.23 L 82.40,103.75 L 83.20,104.26 L 84.00,104.77 L 84.80,105.28 L 85.60,105.78 L 86.40,106.28 L 87.20,106.78 L 88.00,107.27 L 88.80,107.76 L 89.60,108.25 L 90.40,108.74 L 91.20,109.22 L 92.00,109.70 L 92.80,110.17 L 93.60,110.64 L 94.40,111.11 L 95.20,111.58 L 96.00,112.04 L 96.80,112.50 L 97.60,112.95 L 98.40,113.41 L 99.20,113.85 L 100.00,114.30 L 100.80,114.74 L 101.60,115.18 L 102.40,115.61 L 103.20,116.04 L 104.00,116.47 L 104.80,116.89 L 105.60,117.31 L 106.40,117.73 L 107.20,118.14 L 108.00,118.54 L 108.80,118.95 L 109.60,119.35 L 110.40,119.74 L 111.20,120.13 L 112.00,120.52 L 112.80,120.90 L 113.60,121.28 L 114.40,121.66 L 115.20,122.03 L 116.00,122.39 L 116.80,122.76 L 117.60,123.11 L 118.40,123.47 L 119.20,123.82 L 120.00,124.16 L 120.80,124.50 L 121.60,124.83 L 122.40,125.16 L 123.20,125.49 L 124.00,125.81 L 124.80,126.12 L 125.60,126.44 L 126.40,126.74 L 127.20,127.04 L 128.00,127.34 L 128.80,127.63 L 129.60,127.91 L 130.40,128.20 L 131.20,128.47 L 132.00,128.74 L 132.80,129.01 L 133.60,129.26 L 134.40,129.52 L 135.20,129.77 L 136.00,130.01 L 136.80,130.25 L 137.60,130.48 L 138.40,130.70 L 139.20,130.92 L 140.00,131.14 L 140.80,131.35 L 141.60,131.55 L 142.40,131.75 L 143.20,131.94 L 144.00,132.12 L 144.80,132.30 L 145.60,132.47 L 146.40,132.64 L 147.20,132.80 L 148.00,132.95 L 148.80,133.10 L 149.60,133.23 L 150.40,133.37 L 151.20,133.49 L 152.00,133.61 L 152.80,133.73 L 153.60,133.83 L 154.40,133.93 L 155.20,134.02 L 156.00,134.11 L 156.80,134.18 L 157.60,134.26 L 158.40,134.32 L 159.20,134.37 L 160.00,134.42 L 160.80,134.46 L 161.60,134.49 L 162.40,134.52 L 163.20,134.54 L 164.00,134.55 L 164.80,134.55 L 165.60,134.54 L 166.40,134.53 L 167.20,134.50 L 168.00,134.47 L 168.80,134.43 L 169.60,134.39 L 170.40,134.33 L 171.20,134.26 L 172.00,134.19 L 172.80,134.11 L 173.60,134.02 L 174.40,133.92 L 175.20,133.81 L 176.00,133.69 L 176.80,133.56 L 177.60,133.42 L 178.40,133.28 L 179.20,133.12 L 180.00,132.96 L 180.80,132.78 L 181.60,132.59 L 182.40,132.40 L 183.20,132.19 L 184.00,131.98 L 184.80,131.75 L 185.60,131.52 L 186.40,131.27 L 187.20,131.02 L 188.00,130.75 L 188.80,130.47 L 189.60,130.18 L 190.40,129.88 L 191.20,129.57 L 192.00,129.25 L 192.80,128.92 L 193.60,128.57 L 194.40,128.22 L 195.20,127.85 L 196.00,127.47 L 196.80,127.08 L 197.60,126.67 L 198.40,126.26 L 199.20,125.83 L 200.00,125.39 L 200.80,124.94 L 201.60,124.47 L 202.40,124.00 L 203.20,123.51 L 204.00,123.00 L 204.80,122.49 L 205.60,121.96 L 206.40,121.41 L 207.20,120.86 L 208.00,120.29 L 208.80,119.70 L 209.60,119.10 L 210.40,118.49 L 211.20,117.87 L 212.00,117.23 L 212.80,116.57 L 213.60,115.90 L 214.40,115.22 L 215.20,114.52 L 216.00,113.80 L 216.80,113.07 L 217.60,112.33 L 218.40,111.57 L 219.20,110.79 L 220.00,110.00 L 220.80,109.19 L 221.60,108.37 L 222.40,107.53 L 223.20,106.67 L 224.00,105.80 L 224.80,104.91 L 225.60,104.00 L 226.40,103.07 L 227.20,102.13 L 228.00,101.17 L 228.80,100.20 L 229.60,99.20 L 230.40,98.19 L 231.20,97.16 L 232.00,96.11 L 232.80,95.04 L 233.60,93.95 L 234.40,92.85 L 235.20,91.72 L 236.00,90.58 L 236.80,89.41 L 237.60,88.23 L 238.40,87.02 L 239.20,85.80 L 240.00,84.56 L 240.80,83.29 L 241.60,82.01 L 242.40,80.70 L 243.20,79.37 L 244.00,78.02 L 244.80,76.65 L 245.60,75.26 L 246.40,73.85 L 247.20,72.41 L 248.00,70.95 L 248.80,69.47 L 249.60,67.96 L 250.40,66.43 L 251.20,64.88 L 252.00,63.31 L 252.80,61.71 L 253.60,60.09 L 254.40,58.44 L 255.20,56.77 L 256.00,55.07 L 256.80,53.35 L 257.60,51.60 L 258.40,49.83 L 259.20,48.03 L 260.00,46.20 L 260.80,44.35 L 261.60,42.48 L 262.40,40.57 L 263.20,38.64 L 264.00,36.68 L 264.80,34.69 L 265.60,32.68 L 266.40,30.63"/>
+    <circle class="dot" cx="220.0" cy="110.0" r="3.5"/>
+    <text class="c1t" data-lang="en" x="212.0" y="90.0" text-anchor="end">(0, 1)</text><text class="c1t" data-lang="zh" x="212.0" y="90.0" text-anchor="end">(0, 1)</text>
+    <text class="c1t" data-lang="en" x="28.0" y="18.0" text-anchor="start">y = 2eˣ − x − 1</text><text class="c1t" data-lang="zh" x="28.0" y="18.0" text-anchor="start">y = 2eˣ − x − 1</text>
+    <text class="c2t" data-lang="en" x="306.0" y="332.4" text-anchor="start">y = −x − 1</text><text class="c2t" data-lang="zh" x="306.0" y="332.4" text-anchor="start">y = −x − 1</text>
+    <text class="mut" data-lang="en" x="210" y="392" text-anchor="middle">segment slope at (x, y) = x + y; grid step 0.5</text>
+    <text class="mut" data-lang="zh" x="210" y="392" text-anchor="middle">(x, y) 处线段斜率 = x + y；格距 0.5</text>
     </svg>
-    <figcaption><span data-lang="en">Figure 1. Slope field of $\tfrac{dy}{dx} = x + y$, drawn to scale (equal units on both axes) with a segment of slope $x + y$ at every grid point $0.5$ apart. Read off: the solid curve $y = 2e^{x} - x - 1$ through $(0, 1)$ is tangent to every segment it meets, falls to its minimum $(-\ln 2, \ln 2) \approx (-0.69, 0.69)$ and then rises steeply; the dashed straight line $y = -x - 1$ is also a solution, since every segment on it has slope $-1$.</span><span data-lang="zh">图 1. $\tfrac{dy}{dx} = x + y$ 的斜率场，按比例绘制（两轴单位长度相同），每隔 $0.5$ 的格点处画一段斜率为 $x + y$ 的线段。读图：过 $(0, 1)$ 的实线 $y = 2e^{x} - x - 1$ 与所经过的每段线段相切，下降到最小值点 $(-\ln 2, \ln 2) \approx (-0.69, 0.69)$ 后陡峭上升；虚线直线 $y = -x - 1$ 也是一个解，因为其上每段线段的斜率都是 $-1$。</span></figcaption>
+    <figcaption><span data-lang="en">Figure 2. Slope field of $\tfrac{dy}{dx} = x + y$, drawn to scale (equal units on both axes) with a segment of slope $x + y$ at every grid point $0.5$ apart off the axes (points on the axes are left blank so the axes stay clear). Read off: the solid curve $y = 2e^{x} - x - 1$ through $(0, 1)$ is tangent to every segment it meets, falls to its minimum $(-\ln 2, \ln 2) \approx (-0.69, 0.69)$ and then rises steeply; the dashed straight line $y = -x - 1$ is also a solution, since every segment on it has slope $-1$.</span><span data-lang="zh">图 2. $\tfrac{dy}{dx} = x + y$ 的斜率场，按比例绘制（两轴单位长度相同），每隔 $0.5$ 的格点处画一段斜率为 $x + y$ 的线段（坐标轴上的格点留空，以免遮挡坐标轴）。读图：过 $(0, 1)$ 的实线 $y = 2e^{x} - x - 1$ 与所经过的每段线段相切，下降到最小值点 $(-\ln 2, \ln 2) \approx (-0.69, 0.69)$ 后陡峭上升；虚线直线 $y = -x - 1$ 也是一个解，因为其上每段线段的斜率都是 $-1$。</span></figcaption>
+  </figure>
+
+  <h3><span data-lang="en">An isocline is not a solution curve</span><span data-lang="zh">等倾线不是解曲线</span></h3>
+  <p data-lang="en">Figure 3 shows the field of $\tfrac{dy}{dx} = x - y$. Its zero-slope isocline is the dashed line $y = x$: every segment on it is horizontal. That line climbs with gradient $1$, so a curve running along it would disagree with the field; solution curves only cross it, each with a horizontal tangent.</p>
+  <p data-lang="zh">图 3 是 $\tfrac{dy}{dx} = x - y$ 的斜率场。它的零斜率等倾线是虚线 $y = x$：其上每段线段都是水平的。这条直线的斜率为 $1$，所以沿它走的曲线与斜率场不符；解曲线只会以水平切线穿过它。</p>
+  <p data-lang="en">The line $y = x - 1$ is different. On it the field slope is $x - (x - 1) = 1$, equal to the line's own gradient, so it is a solution. The general solution is $y = x - 1 + Ce^{-x}$, and every other solution approaches this line as $x$ increases.</p>
+  <p data-lang="zh">直线 $y = x - 1$ 则不同。其上斜率场的斜率为 $x - (x - 1) = 1$，等于这条直线自身的斜率，所以它是解。通解为 $y = x - 1 + Ce^{-x}$，随着 $x$ 增大，其他每个解都趋近这条直线。</p>
+
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 394 418" role="img" aria-label="Slope field of dy/dx = x minus y drawn to scale for x from minus 1 to 3 and y from minus 2 to 2.5. Segments are horizontal along the dashed line y = x. The straight line y = x minus 1 is a solution. The solution through (0, 1) falls to a minimum on the dashed line and then approaches y = x minus 1 from above; the solution through (0, minus 2) rises towards y = x minus 1 from below.">
+    <path class="ax thin" d="M 38.0 338.0 L 54.0 330.0 M 37.0 294.0 L 55.0 294.0 M 38.0 250.0 L 54.0 258.0 M 41.0 166.5 L 51.0 181.5 M 42.0 126.0 L 50.0 142.0 M 42.7 85.6 L 49.3 102.4 M 43.2 45.5 L 48.8 62.5 M 43.5 5.3 L 48.5 22.7 M 79.6 340.4 L 92.4 327.6 M 78.0 298.0 L 94.0 290.0 M 77.0 254.0 L 95.0 254.0 M 79.6 167.6 L 92.4 180.4 M 81.0 126.5 L 91.0 141.5 M 82.0 86.0 L 90.0 102.0 M 82.7 45.6 L 89.3 62.4 M 83.2 5.5 L 88.8 22.5 M 162.0 342.0 L 170.0 326.0 M 161.0 301.5 L 171.0 286.5 M 159.6 260.4 L 172.4 247.6 M 157.0 174.0 L 175.0 174.0 M 158.0 130.0 L 174.0 138.0 M 159.6 87.6 L 172.4 100.4 M 161.0 46.5 L 171.0 61.5 M 162.0 6.0 L 170.0 22.0 M 202.7 342.4 L 209.3 325.6 M 202.0 302.0 L 210.0 286.0 M 201.0 261.5 L 211.0 246.5 M 198.0 178.0 L 214.0 170.0 M 197.0 134.0 L 215.0 134.0 M 198.0 90.0 L 214.0 98.0 M 199.6 47.6 L 212.4 60.4 M 201.0 6.5 L 211.0 21.5 M 243.2 342.5 L 248.8 325.5 M 242.7 302.4 L 249.3 285.6 M 242.0 262.0 L 250.0 246.0 M 239.6 180.4 L 252.4 167.6 M 238.0 138.0 L 254.0 130.0 M 237.0 94.0 L 255.0 94.0 M 238.0 50.0 L 254.0 58.0 M 239.6 7.6 L 252.4 20.4 M 283.5 342.7 L 288.5 325.3 M 283.2 302.5 L 288.8 285.5 M 282.7 262.4 L 289.3 245.6 M 281.0 181.5 L 291.0 166.5 M 279.6 140.4 L 292.4 127.6 M 278.0 98.0 L 294.0 90.0 M 277.0 54.0 L 295.0 54.0 M 278.0 10.0 L 294.0 18.0 M 323.8 342.7 L 328.2 325.3 M 323.5 302.7 L 328.5 285.3 M 323.2 262.5 L 328.8 245.5 M 322.0 182.0 L 330.0 166.0 M 321.0 141.5 L 331.0 126.5 M 319.6 100.4 L 332.4 87.6 M 318.0 58.0 L 334.0 50.0 M 317.0 14.0 L 335.0 14.0 M 364.0 342.8 L 368.0 325.2 M 363.8 302.7 L 368.2 285.3 M 363.5 262.7 L 368.5 245.3 M 362.7 182.4 L 369.3 165.6 M 362.0 142.0 L 370.0 126.0 M 361.0 101.5 L 371.0 86.5 M 359.6 60.4 L 372.4 47.6 M 358.0 18.0 L 374.0 10.0"/>
+    <line class="ax" x1="30.0" y1="214.0" x2="379.6" y2="214.0"/>
+    <polyline class="ax" points="372.1,217.6 379.6,214.0 372.1,210.4"/>
+    <line class="ax" x1="126.0" y1="390.0" x2="126.0" y2="16.4"/>
+    <polyline class="ax" points="129.6,23.9 126.0,16.4 122.4,23.9"/>
+    <line class="ax" x1="46.0" y1="210.5" x2="46.0" y2="217.5"/>
+    <text class="mut" data-lang="en" x="46.0" y="229.0" text-anchor="middle">−1</text><text class="mut" data-lang="zh" x="46.0" y="229.0" text-anchor="middle">−1</text>
+    <line class="ax" x1="206.0" y1="210.5" x2="206.0" y2="217.5"/>
+    <text class="mut" data-lang="en" x="206.0" y="229.0" text-anchor="middle">1</text><text class="mut" data-lang="zh" x="206.0" y="229.0" text-anchor="middle">1</text>
+    <line class="ax" x1="286.0" y1="210.5" x2="286.0" y2="217.5"/>
+    <text class="mut" data-lang="en" x="286.0" y="229.0" text-anchor="middle">2</text><text class="mut" data-lang="zh" x="286.0" y="229.0" text-anchor="middle">2</text>
+    <line class="ax" x1="366.0" y1="210.5" x2="366.0" y2="217.5"/>
+    <text class="mut" data-lang="en" x="366.0" y="229.0" text-anchor="middle">3</text><text class="mut" data-lang="zh" x="366.0" y="229.0" text-anchor="middle">3</text>
+    <line class="ax" x1="122.5" y1="374.0" x2="129.5" y2="374.0"/>
+    <text class="mut" data-lang="en" x="119.0" y="378.0" text-anchor="end">−2</text><text class="mut" data-lang="zh" x="119.0" y="378.0" text-anchor="end">−2</text>
+    <line class="ax" x1="122.5" y1="294.0" x2="129.5" y2="294.0"/>
+    <text class="mut" data-lang="en" x="119.0" y="298.0" text-anchor="end">−1</text><text class="mut" data-lang="zh" x="119.0" y="298.0" text-anchor="end">−1</text>
+    <line class="ax" x1="122.5" y1="134.0" x2="129.5" y2="134.0"/>
+    <text class="mut" data-lang="en" x="119.0" y="138.0" text-anchor="end">1</text><text class="mut" data-lang="zh" x="119.0" y="138.0" text-anchor="end">1</text>
+    <line class="ax" x1="122.5" y1="54.0" x2="129.5" y2="54.0"/>
+    <text class="mut" data-lang="en" x="119.0" y="58.0" text-anchor="end">2</text><text class="mut" data-lang="zh" x="119.0" y="58.0" text-anchor="end">2</text>
+    <text class="lbl" data-lang="en" x="379.6" y="206.0" text-anchor="end">x</text><text class="lbl" data-lang="zh" x="379.6" y="206.0" text-anchor="end">x</text>
+    <text class="lbl" data-lang="en" x="130.8" y="23.6" text-anchor="start">y</text><text class="lbl" data-lang="zh" x="130.8" y="23.6" text-anchor="start">y</text>
+    <line class="ax thin dash" x1="30.0" y1="310.0" x2="326.0" y2="14.0"/>
+    <path class="c1" d="M 30.00,390.00 L 31.60,388.40 L 33.20,386.80 L 34.80,385.20 L 36.40,383.60 L 38.00,382.00 L 39.60,380.40 L 41.20,378.80 L 42.80,377.20 L 44.40,375.60 L 46.00,374.00 L 47.60,372.40 L 49.20,370.80 L 50.80,369.20 L 52.40,367.60 L 54.00,366.00 L 55.60,364.40 L 57.20,362.80 L 58.80,361.20 L 60.40,359.60 L 62.00,358.00 L 63.60,356.40 L 65.20,354.80 L 66.80,353.20 L 68.40,351.60 L 70.00,350.00 L 71.60,348.40 L 73.20,346.80 L 74.80,345.20 L 76.40,343.60 L 78.00,342.00 L 79.60,340.40 L 81.20,338.80 L 82.80,337.20 L 84.40,335.60 L 86.00,334.00 L 87.60,332.40 L 89.20,330.80 L 90.80,329.20 L 92.40,327.60 L 94.00,326.00 L 95.60,324.40 L 97.20,322.80 L 98.80,321.20 L 100.40,319.60 L 102.00,318.00 L 103.60,316.40 L 105.20,314.80 L 106.80,313.20 L 108.40,311.60 L 110.00,310.00 L 111.60,308.40 L 113.20,306.80 L 114.80,305.20 L 116.40,303.60 L 118.00,302.00 L 119.60,300.40 L 121.20,298.80 L 122.80,297.20 L 124.40,295.60 L 126.00,294.00 L 127.60,292.40 L 129.20,290.80 L 130.80,289.20 L 132.40,287.60 L 134.00,286.00 L 135.60,284.40 L 137.20,282.80 L 138.80,281.20 L 140.40,279.60 L 142.00,278.00 L 143.60,276.40 L 145.20,274.80 L 146.80,273.20 L 148.40,271.60 L 150.00,270.00 L 151.60,268.40 L 153.20,266.80 L 154.80,265.20 L 156.40,263.60 L 158.00,262.00 L 159.60,260.40 L 161.20,258.80 L 162.80,257.20 L 164.40,255.60 L 166.00,254.00 L 167.60,252.40 L 169.20,250.80 L 170.80,249.20 L 172.40,247.60 L 174.00,246.00 L 175.60,244.40 L 177.20,242.80 L 178.80,241.20 L 180.40,239.60 L 182.00,238.00 L 183.60,236.40 L 185.20,234.80 L 186.80,233.20 L 188.40,231.60 L 190.00,230.00 L 191.60,228.40 L 193.20,226.80 L 194.80,225.20 L 196.40,223.60 L 198.00,222.00 L 199.60,220.40 L 201.20,218.80 L 202.80,217.20 L 204.40,215.60 L 206.00,214.00 L 207.60,212.40 L 209.20,210.80 L 210.80,209.20 L 212.40,207.60 L 214.00,206.00 L 215.60,204.40 L 217.20,202.80 L 218.80,201.20 L 220.40,199.60 L 222.00,198.00 L 223.60,196.40 L 225.20,194.80 L 226.80,193.20 L 228.40,191.60 L 230.00,190.00 L 231.60,188.40 L 233.20,186.80 L 234.80,185.20 L 236.40,183.60 L 238.00,182.00 L 239.60,180.40 L 241.20,178.80 L 242.80,177.20 L 244.40,175.60 L 246.00,174.00 L 247.60,172.40 L 249.20,170.80 L 250.80,169.20 L 252.40,167.60 L 254.00,166.00 L 255.60,164.40 L 257.20,162.80 L 258.80,161.20 L 260.40,159.60 L 262.00,158.00 L 263.60,156.40 L 265.20,154.80 L 266.80,153.20 L 268.40,151.60 L 270.00,150.00 L 271.60,148.40 L 273.20,146.80 L 274.80,145.20 L 276.40,143.60 L 278.00,142.00 L 279.60,140.40 L 281.20,138.80 L 282.80,137.20 L 284.40,135.60 L 286.00,134.00 L 287.60,132.40 L 289.20,130.80 L 290.80,129.20 L 292.40,127.60 L 294.00,126.00 L 295.60,124.40 L 297.20,122.80 L 298.80,121.20 L 300.40,119.60 L 302.00,118.00 L 303.60,116.40 L 305.20,114.80 L 306.80,113.20 L 308.40,111.60 L 310.00,110.00 L 311.60,108.40 L 313.20,106.80 L 314.80,105.20 L 316.40,103.60 L 318.00,102.00 L 319.60,100.40 L 321.20,98.80 L 322.80,97.20 L 324.40,95.60 L 326.00,94.00 L 327.60,92.40 L 329.20,90.80 L 330.80,89.20 L 332.40,87.60 L 334.00,86.00 L 335.60,84.40 L 337.20,82.80 L 338.80,81.20 L 340.40,79.60 L 342.00,78.00 L 343.60,76.40 L 345.20,74.80 L 346.80,73.20 L 348.40,71.60 L 350.00,70.00 L 351.60,68.40 L 353.20,66.80 L 354.80,65.20 L 356.40,63.60 L 358.00,62.00 L 359.60,60.40 L 361.20,58.80 L 362.80,57.20 L 364.40,55.60 L 366.00,54.00 L 367.60,52.40 L 369.20,50.80 L 370.80,49.20 L 372.40,47.60 L 374.00,46.00 L 375.60,44.40 L 377.20,42.80 L 378.80,41.20 L 380.40,39.60 L 382.00,38.00"/>
+    <path class="c2" d="M 66.80,17.85 L 68.40,22.89 L 70.00,27.80 L 71.60,32.58 L 73.20,37.23 L 74.80,41.76 L 76.40,46.17 L 78.00,50.46 L 79.60,54.63 L 81.20,58.69 L 82.80,62.64 L 84.40,66.48 L 86.00,70.20 L 87.60,73.83 L 89.20,77.35 L 90.80,80.77 L 92.40,84.09 L 94.00,87.31 L 95.60,90.43 L 97.20,93.47 L 98.80,96.41 L 100.40,99.26 L 102.00,102.02 L 103.60,104.70 L 105.20,107.29 L 106.80,109.80 L 108.40,112.23 L 110.00,114.58 L 111.60,116.85 L 113.20,119.04 L 114.80,121.16 L 116.40,123.20 L 118.00,125.17 L 119.60,127.07 L 121.20,128.91 L 122.80,130.67 L 124.40,132.37 L 126.00,134.00 L 127.60,135.57 L 129.20,137.07 L 130.80,138.52 L 132.40,139.90 L 134.00,141.23 L 135.60,142.49 L 137.20,143.70 L 138.80,144.86 L 140.40,145.96 L 142.00,147.00 L 143.60,148.00 L 145.20,148.94 L 146.80,149.83 L 148.40,150.67 L 150.00,151.47 L 151.60,152.22 L 153.20,152.92 L 154.80,153.57 L 156.40,154.18 L 158.00,154.75 L 159.60,155.27 L 161.20,155.75 L 162.80,156.19 L 164.40,156.59 L 166.00,156.96 L 167.60,157.28 L 169.20,157.56 L 170.80,157.81 L 172.40,158.02 L 174.00,158.19 L 175.60,158.33 L 177.20,158.43 L 178.80,158.50 L 180.40,158.54 L 182.00,158.55 L 183.60,158.52 L 185.20,158.46 L 186.80,158.37 L 188.40,158.26 L 190.00,158.11 L 191.60,157.93 L 193.20,157.73 L 194.80,157.49 L 196.40,157.23 L 198.00,156.95 L 199.60,156.64 L 201.20,156.30 L 202.80,155.94 L 204.40,155.55 L 206.00,155.14 L 207.60,154.70 L 209.20,154.25 L 210.80,153.77 L 212.40,153.26 L 214.00,152.74 L 215.60,152.20 L 217.20,151.63 L 218.80,151.04 L 220.40,150.44 L 222.00,149.81 L 223.60,149.16 L 225.20,148.50 L 226.80,147.82 L 228.40,147.11 L 230.00,146.39 L 231.60,145.66 L 233.20,144.90 L 234.80,144.13 L 236.40,143.35 L 238.00,142.54 L 239.60,141.73 L 241.20,140.89 L 242.80,140.04 L 244.40,139.18 L 246.00,138.30 L 247.60,137.41 L 249.20,136.50 L 250.80,135.58 L 252.40,134.64 L 254.00,133.70 L 255.60,132.74 L 257.20,131.76 L 258.80,130.78 L 260.40,129.78 L 262.00,128.77 L 263.60,127.75 L 265.20,126.72 L 266.80,125.67 L 268.40,124.62 L 270.00,123.55 L 271.60,122.48 L 273.20,121.39 L 274.80,120.29 L 276.40,119.19 L 278.00,118.07 L 279.60,116.94 L 281.20,115.81 L 282.80,114.66 L 284.40,113.51 L 286.00,112.35 L 287.60,111.18 L 289.20,110.00 L 290.80,108.81 L 292.40,107.61 L 294.00,106.41 L 295.60,105.19 L 297.20,103.98 L 298.80,102.75 L 300.40,101.51 L 302.00,100.27 L 303.60,99.02 L 305.20,97.77 L 306.80,96.50 L 308.40,95.23 L 310.00,93.96 L 311.60,92.68 L 313.20,91.39 L 314.80,90.09 L 316.40,88.79 L 318.00,87.49 L 319.60,86.17 L 321.20,84.85 L 322.80,83.53 L 324.40,82.20 L 326.00,80.87 L 327.60,79.53 L 329.20,78.18 L 330.80,76.83 L 332.40,75.48 L 334.00,74.12 L 335.60,72.75 L 337.20,71.38 L 338.80,70.01 L 340.40,68.63 L 342.00,67.25 L 343.60,65.86 L 345.20,64.47 L 346.80,63.07 L 348.40,61.67 L 350.00,60.27 L 351.60,58.86 L 353.20,57.45 L 354.80,56.04 L 356.40,54.62 L 358.00,53.20 L 359.60,51.77 L 361.20,50.34 L 362.80,48.91 L 364.40,47.47 L 366.00,46.03 L 367.60,44.59 L 369.20,43.15 L 370.80,41.70 L 372.40,40.25 L 374.00,38.79 L 375.60,37.33 L 377.20,35.87 L 378.80,34.41 L 380.40,32.95 L 382.00,31.48"/>
+    <path class="c3" d="M 119.60,387.06 L 121.20,383.75 L 122.80,380.46 L 124.40,377.22 L 126.00,374.00 L 127.60,370.82 L 129.20,367.66 L 130.80,364.54 L 132.40,361.45 L 134.00,358.39 L 135.60,355.35 L 137.20,352.35 L 138.80,349.37 L 140.40,346.42 L 142.00,343.50 L 143.60,340.60 L 145.20,337.73 L 146.80,334.88 L 148.40,332.06 L 150.00,329.27 L 151.60,326.49 L 153.20,323.74 L 154.80,321.01 L 156.40,318.31 L 158.00,315.63 L 159.60,312.96 L 161.20,310.32 L 162.80,307.70 L 164.40,305.10 L 166.00,302.52 L 167.60,299.96 L 169.20,297.42 L 170.80,294.90 L 172.40,292.39 L 174.00,289.90 L 175.60,287.44 L 177.20,284.98 L 178.80,282.55 L 180.40,280.13 L 182.00,277.73 L 183.60,275.34 L 185.20,272.97 L 186.80,270.61 L 188.40,268.27 L 190.00,265.95 L 191.60,263.63 L 193.20,261.34 L 194.80,259.05 L 196.40,256.78 L 198.00,254.53 L 199.60,252.28 L 201.20,250.05 L 202.80,247.83 L 204.40,245.62 L 206.00,243.43 L 207.60,241.25 L 209.20,239.08 L 210.80,236.92 L 212.40,234.77 L 214.00,232.63 L 215.60,230.50 L 217.20,228.39 L 218.80,226.28 L 220.40,224.18 L 222.00,222.10 L 223.60,220.02 L 225.20,217.95 L 226.80,215.89 L 228.40,213.84 L 230.00,211.80 L 231.60,209.77 L 233.20,207.75 L 234.80,205.73 L 236.40,203.73 L 238.00,201.73 L 239.60,199.74 L 241.20,197.75 L 242.80,195.78 L 244.40,193.81 L 246.00,191.85 L 247.60,189.90 L 249.20,187.95 L 250.80,186.01 L 252.40,184.08 L 254.00,182.15 L 255.60,180.23 L 257.20,178.32 L 258.80,176.41 L 260.40,174.51 L 262.00,172.61 L 263.60,170.73 L 265.20,168.84 L 266.80,166.96 L 268.40,165.09 L 270.00,163.22 L 271.60,161.36 L 273.20,159.51 L 274.80,157.65 L 276.40,155.81 L 278.00,153.97 L 279.60,152.13 L 281.20,150.30 L 282.80,148.47 L 284.40,146.65 L 286.00,144.83 L 287.60,143.01 L 289.20,141.20 L 290.80,139.40 L 292.40,137.59 L 294.00,135.80 L 295.60,134.00 L 297.20,132.21 L 298.80,130.43 L 300.40,128.64 L 302.00,126.86 L 303.60,125.09 L 305.20,123.32 L 306.80,121.55 L 308.40,119.78 L 310.00,118.02 L 311.60,116.26 L 313.20,114.51 L 314.80,112.75 L 316.40,111.00 L 318.00,109.26 L 319.60,107.51 L 321.20,105.77 L 322.80,104.03 L 324.40,102.30 L 326.00,100.57 L 327.60,98.84 L 329.20,97.11 L 330.80,95.38 L 332.40,93.66 L 334.00,91.94 L 335.60,90.22 L 337.20,88.51 L 338.80,86.80 L 340.40,85.09 L 342.00,83.38 L 343.60,81.67 L 345.20,79.97 L 346.80,78.26 L 348.40,76.56 L 350.00,74.86 L 351.60,73.17 L 353.20,71.47 L 354.80,69.78 L 356.40,68.09 L 358.00,66.40 L 359.60,64.71 L 361.20,63.03 L 362.80,61.35 L 364.40,59.66 L 366.00,57.98 L 367.60,56.30 L 369.20,54.63 L 370.80,52.95 L 372.40,51.28 L 374.00,49.60 L 375.60,47.93 L 377.20,46.26 L 378.80,44.59 L 380.40,42.93 L 382.00,41.26"/>
+    <circle class="dot" cx="126.0" cy="134.0" r="3.5"/>
+    <circle class="dot" cx="126.0" cy="374.0" r="3.5"/>
+    <circle class="dot" cx="181.4" cy="158.6" r="3.0"/>
+    <text class="c2t" data-lang="en" x="135.6" y="121.2" text-anchor="start">(0, 1)</text><text class="c2t" data-lang="zh" x="135.6" y="121.2" text-anchor="start">(0, 1)</text>
+    <text class="c3t" data-lang="en" x="137.2" y="383.6" text-anchor="start">(0, −2)</text><text class="c3t" data-lang="zh" x="137.2" y="383.6" text-anchor="start">(0, −2)</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 3. Slope field of $\tfrac{dy}{dx} = x - y$, drawn to scale with segments at grid points $0.5$ apart. The segments are horizontal along the dashed line $y = x$, the zero-slope isocline. The straight solid line $y = x - 1$ is a solution, since every segment on it has slope $1$. The curve through $(0, 1)$ is $y = x - 1 + 2e^{-x}$: it falls to its minimum $(\ln 2, \ln 2)$ on the dashed line and then approaches $y = x - 1$ from above. The curve through $(0, -2)$ is $y = x - 1 - e^{-x}$ and approaches the same line from below.</span><span data-lang="zh">图 3. $\tfrac{dy}{dx} = x - y$ 的斜率场，按比例绘制，格点间距 $0.5$。沿虚线 $y = x$（零斜率等倾线）的线段都是水平的。实线直线 $y = x - 1$ 是一个解，因为其上每段线段的斜率都是 $1$。过 $(0, 1)$ 的曲线是 $y = x - 1 + 2e^{-x}$：它下降到位于虚线上的最小值点 $(\ln 2, \ln 2)$，然后从上方趋近 $y = x - 1$。过 $(0, -2)$ 的曲线是 $y = x - 1 - e^{-x}$，从下方趋近同一条直线。</span></figcaption>
   </figure>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">When asked to "sketch" a solution curve on a given slope field, start exactly at the given point, keep the curve tangent to the segments it passes, and give it a horizontal tangent where it crosses the zero-slope isocline. Do not let it cross another solution curve or an equilibrium line. To match a field to a DE, first locate where $f(x, y) = 0$, then test the sign of $f$ at one point on each side.</p>
-    <p data-lang="zh">题目要求在给定斜率场上"画出"（<code>sketch</code>）解曲线时，要恰好从给定点出发，让曲线与所经过的线段相切，并在穿过零斜率等倾线处画成水平切线。不要让它与另一条解曲线或平衡线相交。把斜率场与方程配对时，先找 $f(x, y) = 0$ 的位置，再在其两侧各取一点检验 $f$ 的符号。</p>
+    <p data-lang="en">When asked to "sketch" a solution curve on a given slope field, start exactly at the given point, keep the curve tangent to the segments it passes, and give it a horizontal tangent where it crosses the zero-slope isocline.</p>
+    <p data-lang="zh">题目要求在给定斜率场上"画出"（<code>sketch</code>）解曲线时，要恰好从给定点出发，让曲线与所经过的线段相切，并在穿过零斜率等倾线处画成水平切线。</p>
+    <p data-lang="en">Do not let it cross another solution curve or an equilibrium line. To match a field to a DE, first locate where $f(x, y) = 0$, then test the sign of $f$ at one point on each side.</p>
+    <p data-lang="zh">不要让它与另一条解曲线或平衡线相交。把斜率场与方程配对时，先找 $f(x, y) = 0$ 的位置，再在其两侧各取一点检验 $f$ 的符号。</p>
   </div>
 
   <div class="sg-check">
@@ -1349,6 +1596,18 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">A slope field has horizontal segments all along the line $y = 3$, and on each horizontal line every segment has the same slope. Which DE fits: $\tfrac{dy}{dx} = 3 - y$, $\tfrac{dy}{dx} = x - 3$ or $\tfrac{dy}{dx} = 3x$?</span><span data-lang="zh">某斜率场在整条直线 $y = 3$ 上都是水平线段，且同一水平线上所有线段斜率相同。哪个方程符合：$\tfrac{dy}{dx} = 3 - y$、$\tfrac{dy}{dx} = x - 3$ 还是 $\tfrac{dy}{dx} = 3x$？</span></summary>
       <div class="sg-a"><p data-lang="en">$\tfrac{dy}{dx} = 3 - y$. Its slope depends on $y$ only, so it is constant along each horizontal line, and it is zero when $y = 3$. The other two depend on $x$ only: their zero slopes lie along the vertical lines $x = 3$ and $x = 0$.</p><p data-lang="zh">$\tfrac{dy}{dx} = 3 - y$。它的斜率只依赖 $y$，所以在每条水平线上为常数，且在 $y = 3$ 处为零。另两个只依赖 $x$：它们的零斜率分别位于竖直线 $x = 3$ 与 $x = 0$ 上。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Using the slope field of $\tfrac{dy}{dx} = x - y$ in Figure 3, sketch the solution curve through $(0, 0)$. Describe its shape, then check it against the exact solution $y = x - 1 + e^{-x}$.</span><span data-lang="zh">利用图 3 中 $\tfrac{dy}{dx} = x - y$ 的斜率场，画出过 $(0, 0)$ 的解曲线。描述其形状，再与精确解 $y = x - 1 + e^{-x}$ 核对。</span></summary>
+      <div class="sg-a"><p data-lang="en">$(0, 0)$ lies on the isocline $y = x$, so the curve has a horizontal tangent there. To the left the segments below $y = x$ slope downward going right, so the curve comes down to $(0, 0)$; to the right it rises, staying between $y = x$ and $y = x - 1$ and approaching $y = x - 1$ from above.</p><p data-lang="zh">$(0, 0)$ 位于等倾线 $y = x$ 上，所以曲线在该点切线水平。左侧位于 $y = x$ 下方的线段向右下倾斜，所以曲线下降到 $(0, 0)$；右侧曲线上升，夹在 $y = x$ 与 $y = x - 1$ 之间，并从上方趋近 $y = x - 1$。</p><p data-lang="en">Check: $\tfrac{dy}{dx} = 1 - e^{-x}$ is negative for $x &lt; 0$, zero at $x = 0$ and positive for $x &gt; 0$, so $(0, 0)$ is a minimum; $y - (x - 1) = e^{-x} \to 0$; and $x - y = 1 - e^{-x} = \tfrac{dy}{dx}$.</p><p data-lang="zh">核对：$\tfrac{dy}{dx} = 1 - e^{-x}$ 在 $x &lt; 0$ 时为负，在 $x = 0$ 时为零，在 $x &gt; 0$ 时为正，所以 $(0, 0)$ 是最小值点；$y - (x - 1) = e^{-x} \to 0$；且 $x - y = 1 - e^{-x} = \tfrac{dy}{dx}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">For $\tfrac{dy}{dx} = x - y$, explain the difference between the zero-slope isocline $y = x$ and the solution curve $y = x - 1$.</span><span data-lang="zh">对 $\tfrac{dy}{dx} = x - y$，解释零斜率等倾线 $y = x$ 与解曲线 $y = x - 1$ 的区别。</span></summary>
+      <div class="sg-a"><p data-lang="en">On $y = x$ the field slope is $x - x = 0$, but the line itself has gradient $1$, so it does not satisfy the DE: it only marks where solution curves have horizontal tangents. On $y = x - 1$ the field slope is $x - (x - 1) = 1$, equal to the line's gradient, so the line satisfies the DE and is a solution curve.</p><p data-lang="zh">在 $y = x$ 上斜率场的斜率为 $x - x = 0$，但这条直线自身的斜率为 $1$，所以它不满足方程：它只标出解曲线取水平切线的位置。在 $y = x - 1$ 上斜率场的斜率为 $x - (x - 1) = 1$，等于直线的斜率，所以这条直线满足方程，是一条解曲线。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Three slope fields are described. Field P: horizontal segments along the vertical line $x = 2$, positive slopes to its right. Field Q: horizontal segments along $y = 2$, positive slopes above that line and negative below. Field R: horizontal segments along $y = 2$, negative slopes above and positive below. Deduce which field belongs to $\tfrac{dy}{dx} = y - 2$.</span><span data-lang="zh">下面描述了三张斜率场。P：沿竖直线 $x = 2$ 为水平线段，其右侧斜率为正。Q：沿 $y = 2$ 为水平线段，该线上方斜率为正、下方为负。R：沿 $y = 2$ 为水平线段，上方斜率为负、下方为正。推断哪一张属于 $\tfrac{dy}{dx} = y - 2$。</span></summary>
+      <div class="sg-a"><p data-lang="en">Field Q. Zeros first: $y - 2 = 0$ along the horizontal line $y = 2$ for every $x$, which rules out P. Signs next: at $(0, 3)$ the slope is $3 - 2 = 1 &gt; 0$ and at $(0, 0)$ it is $0 - 2 = -2 &lt; 0$, so slopes are positive above $y = 2$ and negative below, which rules out R (R fits $\tfrac{dy}{dx} = 2 - y$).</p><p data-lang="zh">Q。先看零点：$y - 2 = 0$ 对所有 $x$ 都沿水平线 $y = 2$ 成立，排除 P。再看符号：$(0, 3)$ 处斜率为 $3 - 2 = 1 &gt; 0$，$(0, 0)$ 处为 $0 - 2 = -2 &lt; 0$，所以 $y = 2$ 上方斜率为正、下方为负，排除 R（R 对应 $\tfrac{dy}{dx} = 2 - y$）。</p></div>
     </details>
   </div>
 
@@ -1377,14 +1636,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
     <ul data-lang="en">
       <li>State the DEs for exponential growth or decay, Newton's law of cooling and logistic growth.</li>
-      <li>Solve each model with separation of variables and an initial condition.</li>
+      <li>Solve the exponential and Newton's-law models by separating variables, and apply an initial condition.</li>
       <li>Calculate the rate constant $k$ from a second data point, keeping it exact as a logarithm.</li>
       <li>Calculate times and rates from the solved model, with units.</li>
       <li>Interpret the long-term behaviour (ambient temperature, carrying capacity) in context.</li>
     </ul>
     <ul data-lang="zh">
       <li>写出（<code>state</code>）指数增长或衰减、牛顿冷却律与逻辑斯蒂增长（<code>logistic growth</code>）的微分方程。</li>
-      <li>用分离变量法与初始条件求解每个模型。</li>
+      <li>用分离变量法求解指数模型与牛顿冷却模型，并代入初始条件。</li>
       <li>由第二个数据点计算（<code>calculate</code>）速率常数 $k$，并以对数形式保留精确值。</li>
       <li>由所得模型计算时间与变化率，并写明单位。</li>
       <li>在情境中解释（<code>interpret</code>）长期行为（环境温度、环境容量）。</li>
@@ -1459,7 +1718,9 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="worked-solution">
     <p data-lang="en"><strong>(a)</strong> $60 = 22 + 73e^{-5k}$ gives $e^{-5k} = \tfrac{38}{73}$, so</p>
     <p data-lang="zh"><strong>(a)</strong> 由 $60 = 22 + 73e^{-5k}$ 得 $e^{-5k} = \tfrac{38}{73}$，所以</p>
-    $$ k \;=\; \frac{1}{5}\ln\frac{73}{38} \;\approx\; 0.1306 \ \text{per minute}. $$
+    $$ k \;=\; \frac{1}{5}\ln\frac{73}{38} \;\approx\; 0.1306. $$
+    <p data-lang="en">Here $k$ is a rate per minute, because $t$ is in minutes.</p>
+    <p data-lang="zh">由于 $t$ 以分钟计，这里 $k$ 的单位是每分钟。</p>
     <p data-lang="en"><strong>(b)</strong> $40 = 22 + 73e^{-kt}$ gives $e^{-kt} = \tfrac{18}{73}$, so $t = \dfrac{\ln(73/18)}{k} = \dfrac{5\ln(73/18)}{\ln(73/38)} \approx \dfrac{1.4001}{0.13057} \approx 10.7$ minutes.</p>
     <p data-lang="zh"><strong>(b)</strong> 由 $40 = 22 + 73e^{-kt}$ 得 $e^{-kt} = \tfrac{18}{73}$，所以 $t = \dfrac{\ln(73/18)}{k} = \dfrac{5\ln(73/18)}{\ln(73/38)} \approx \dfrac{1.4001}{0.13057} \approx 10.7$ 分钟。</p>
     <p data-lang="en"><strong>(c)</strong> Use the DE directly: $\tfrac{dT}{dt} = -k(T - 22) = -k(40 - 22) = -18k \approx -2.35$, so the coffee is cooling at about $2.35^{\circ}\text{C}$ per minute.</p>
@@ -1473,8 +1734,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Keep $k$ exact (for example $\tfrac{1}{5}\ln\tfrac{73}{38}$) and use that form, or its full calculator value, in later parts; a rounded $k$ carried into an exponent can shift the final answer. State units for every time and rate, and give a sign or a word for direction ("cooling at $2.35^{\circ}\text{C}$ per minute"). Finish with a sense check: a cooling object approaches the room temperature and never passes it; a logistic population approaches its carrying capacity.</p>
-    <p data-lang="zh">保留 $k$ 的精确形式（例如 $\tfrac{1}{5}\ln\tfrac{73}{38}$），后面各小问用该形式或计算器的完整数值；把取整后的 $k$ 带进指数可能改变最终答案。每个时间与变化率都要写单位，并用符号或文字说明方向（"以每分钟 $2.35^{\circ}\text{C}$ 降温"）。最后做合理性检查：冷却物体趋近室温而不会越过它；逻辑斯蒂种群趋近其环境容量（<code>carrying capacity</code>）。</p>
+    <p data-lang="en">Keep $k$ exact (for example $\tfrac{1}{5}\ln\tfrac{73}{38}$) and use that form, or its full calculator value, in later parts; a rounded $k$ carried into an exponent can shift the final answer.</p>
+    <p data-lang="zh">保留 $k$ 的精确形式（例如 $\tfrac{1}{5}\ln\tfrac{73}{38}$），后面各小问用该形式或计算器的完整数值；把取整后的 $k$ 带进指数可能改变最终答案。</p>
+    <p data-lang="en">State units for every time and rate, and give a sign or a word for direction ("cooling at $2.35^{\circ}\text{C}$ per minute"). Finish with a sense check: a cooling object approaches the room temperature and never passes it; a logistic population approaches its carrying capacity.</p>
+    <p data-lang="zh">每个时间与变化率都要写单位，并用符号或文字说明方向（"以每分钟 $2.35^{\circ}\text{C}$ 降温"）。最后做合理性检查：冷却物体趋近室温而不会越过它；逻辑斯蒂种群趋近其环境容量（<code>carrying capacity</code>）。</p>
   </div>
 
   <div class="sg-check">
@@ -1490,6 +1753,14 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">An object at $90^{\circ}\text{C}$ is placed in a room at $20^{\circ}\text{C}$ and cools by Newton's law with $k = 0.1$ per minute. When does it reach $55^{\circ}\text{C}$?</span><span data-lang="zh">一个 $90^{\circ}\text{C}$ 的物体放入 $20^{\circ}\text{C}$ 的房间，按牛顿冷却律降温，$k = 0.1$（每分钟）。它何时降到 $55^{\circ}\text{C}$？</span></summary>
       <div class="sg-a"><p data-lang="en">$T = 20 + 70e^{-0.1t}$. Setting $T = 55$: $e^{-0.1t} = \tfrac{35}{70} = \tfrac{1}{2}$, so $t = 10\ln 2 \approx 6.93$ minutes. (The excess temperature halves every $6.93$ minutes.)</p><p data-lang="zh">$T = 20 + 70e^{-0.1t}$。令 $T = 55$：$e^{-0.1t} = \tfrac{35}{70} = \tfrac{1}{2}$，所以 $t = 10\ln 2 \approx 6.93$ 分钟。（超出室温的部分每 $6.93$ 分钟减半。）</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the differential equations for exponential growth or decay, Newton's law of cooling and logistic growth, saying what each constant represents.</span><span data-lang="zh">写出指数增长或衰减、牛顿冷却律与逻辑斯蒂增长的微分方程，并说明每个常数代表什么。</span></summary>
+      <div class="sg-a"><p data-lang="en">Exponential growth or decay: $\tfrac{dy}{dt} = ky$, where $k$ is constant; $k &gt; 0$ gives growth and $k &lt; 0$ gives decay. Newton's law of cooling: $\tfrac{dT}{dt} = -k(T - T_{\text{env}})$, where $T_{\text{env}}$ is the constant surrounding temperature and $k &gt; 0$ is the cooling constant. Logistic growth: $\tfrac{dP}{dt} = kP(M - P)$, where $M &gt; 0$ is the carrying capacity and $k &gt; 0$ sets the growth rate.</p><p data-lang="zh">指数增长或衰减：$\tfrac{dy}{dt} = ky$，$k$ 为常数；$k &gt; 0$ 表示增长，$k &lt; 0$ 表示衰减。牛顿冷却律：$\tfrac{dT}{dt} = -k(T - T_{\text{env}})$，其中 $T_{\text{env}}$ 是恒定的环境温度，$k &gt; 0$ 是冷却常数。逻辑斯蒂增长：$\tfrac{dP}{dt} = kP(M - P)$，其中 $M &gt; 0$ 是环境容量（<code>carrying capacity</code>），$k &gt; 0$ 决定增长快慢。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">An object at $75^{\circ}\text{C}$ is placed in a room at $15^{\circ}\text{C}$ and cools by Newton's law. After $4$ minutes it is at $35^{\circ}\text{C}$. Calculate $k$ exactly, then the rate of cooling at $t = 4$. Interpret the long-term temperature in context.</span><span data-lang="zh">一个 $75^{\circ}\text{C}$ 的物体放入 $15^{\circ}\text{C}$ 的房间，按牛顿冷却律降温。$4$ 分钟后温度为 $35^{\circ}\text{C}$。精确计算 $k$，再求 $t = 4$ 时的降温速率。结合情境解释长期温度。</span></summary>
+      <div class="sg-a"><p data-lang="en">$T = 15 + 60e^{-kt}$. Then $35 = 15 + 60e^{-4k}$ gives $e^{-4k} = \tfrac{1}{3}$, so $k = \tfrac{1}{4}\ln 3 \approx 0.2747$ per minute. At $t = 4$: $\tfrac{dT}{dt} = -k(35 - 15) = -20k \approx -5.49$, so the object is cooling at about $5.49^{\circ}\text{C}$ per minute. As $t \to \infty$, $e^{-kt} \to 0$ and $T \to 15^{\circ}\text{C}$: the object approaches room temperature and never drops below it.</p><p data-lang="zh">$T = 15 + 60e^{-kt}$。由 $35 = 15 + 60e^{-4k}$ 得 $e^{-4k} = \tfrac{1}{3}$，所以 $k = \tfrac{1}{4}\ln 3 \approx 0.2747$（每分钟）。$t = 4$ 时：$\tfrac{dT}{dt} = -k(35 - 15) = -20k \approx -5.49$，所以物体正以每分钟约 $5.49^{\circ}\text{C}$ 的速率降温。$t \to \infty$ 时 $e^{-kt} \to 0$，$T \to 15^{\circ}\text{C}$：物体趋近室温，且不会降到室温以下。</p></div>
     </details>
   </div>
 
@@ -1512,19 +1783,29 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- EXAM STRATEGY -->
 <section class="section" id="exam-strategy" data-course="hl">
   <div class="section-label"><span data-lang="en">Exam Tactics</span><span data-lang="zh">考试技巧</span></div>
-  <h2><span data-lang="en">Exam Strategy and Common Pitfalls</span><span data-lang="zh">考试策略与常见陷阱</span></h2>
+  <h2><span data-lang="en">Exam Strategy and Pitfalls</span><span data-lang="zh">考试策略与陷阱</span></h2>
 
   <div class="concept-box orange">
     <strong style="color: var(--orange);"><span data-lang="en">Classify before solving</span><span data-lang="zh">先分类再求解</span></strong>
     <ul style="margin-top: 8px; padding-left: 22px;">
-      <li data-lang="en"><strong>Test for separability first.</strong> If $\tfrac{dy}{dx}$ factors as $f(x) g(y)$, separation is the cleanest route. Worth checking even when the DE is also linear, because separation usually takes fewer steps than an integrating factor.</li>
-      <li data-lang="zh"><strong>先测可分离性。</strong>若 $\tfrac{dy}{dx}$ 能分解为 $f(x) g(y)$，分离法最干净。即便方程也是线性的，仍值得先试分离，因为分离法通常比积分因子法步骤更少。</li>
+      <li data-lang="en"><strong>Test for separability first.</strong> If $\tfrac{dy}{dx}$ factors as $f(x) g(y)$, separation is the cleanest route. Check this even when the DE is also linear: separating avoids computing an integrating factor.</li>
+      <li data-lang="zh"><strong>先测可分离性。</strong>若 $\tfrac{dy}{dx}$ 能分解为 $f(x) g(y)$，分离法最干净。即便方程也是线性的，也要先检查这一点：分离变量可以省去计算积分因子。</li>
       <li data-lang="en"><strong>If the right-hand side is a function of $\tfrac{y}{x}$, substitute $y = vx$.</strong> The homogeneous equation becomes separable in $v$ and $x$.</li>
       <li data-lang="zh"><strong>若右边是 $\tfrac{y}{x}$ 的函数，代入 $y = vx$。</strong>齐次方程随即化为关于 $v$ 与 $x$ 的可分离方程。</li>
       <li data-lang="en"><strong>If not separable, try the linear form.</strong> Reshape into $\tfrac{dy}{dx} + P(x) y = Q(x)$ and read off $P, Q$. The integrating factor $\mu = e^{\int P \, dx}$ then unlocks the equation.</li>
       <li data-lang="zh"><strong>若不可分离，尝试线性形式。</strong>整理为 $\tfrac{dy}{dx} + P(x) y = Q(x)$ 后读出 $P, Q$。积分因子 $\mu = e^{\int P \, dx}$ 即可破题。</li>
     </ul>
   </div>
+
+  <p data-lang="en">The table puts the three exact methods and Euler's method side by side: how to recognise each type, and the first line of working.</p>
+  <p data-lang="zh">下表把三种精确解法与欧拉法并列：如何识别每种类型，以及第一行该写什么。</p>
+  <div class="table-wrap"><table>
+    <tr><th scope="col"><span data-lang="en">Type and method</span><span data-lang="zh">类型与方法</span></th><th scope="col"><span data-lang="en">How to recognise it</span><span data-lang="zh">如何识别</span></th><th scope="col"><span data-lang="en">First line of working</span><span data-lang="zh">第一行过程</span></th></tr>
+    <tr><th scope="row"><span data-lang="en">Separable: separate the variables</span><span data-lang="zh">可分离：分离变量</span></th><td><span data-lang="en">The right-hand side factors as $f(x)\,g(y)$</span><span data-lang="zh">右边可分解为 $f(x)\,g(y)$</span></td><td>$\int \tfrac{dy}{g(y)} = \int f(x)\,dx$</td></tr>
+    <tr><th scope="row"><span data-lang="en">Homogeneous: substitute for the ratio</span><span data-lang="zh">齐次：对比值换元</span></th><td><span data-lang="en">The right-hand side is a function of $\tfrac{y}{x}$ alone</span><span data-lang="zh">右边只是 $\tfrac{y}{x}$ 的函数</span></td><td>$y = vx$, $\tfrac{dy}{dx} = v + x\tfrac{dv}{dx}$</td></tr>
+    <tr><th scope="row"><span data-lang="en">Linear: integrating factor</span><span data-lang="zh">线性：积分因子</span></th><td><span data-lang="en">It can be written $\tfrac{dy}{dx} + P(x)\,y = Q(x)$</span><span data-lang="zh">可写成 $\tfrac{dy}{dx} + P(x)\,y = Q(x)$</span></td><td>$\mu = e^{\int P\,dx}$</td></tr>
+    <tr><th scope="row"><span data-lang="en">Numerical: Euler's method</span><span data-lang="zh">数值：欧拉法</span></th><td><span data-lang="en">Any $\tfrac{dy}{dx} = f(x, y)$ with a starting point and a step size</span><span data-lang="zh">任意给定起点与步长的 $\tfrac{dy}{dx} = f(x, y)$</span></td><td>$y_{n+1} = y_{n} + h\,f(x_{n}, y_{n})$</td></tr>
+  </table></div>
 
   <div class="concept-box" style="border-left-color: var(--accent);">
     <strong style="color: var(--accent);"><span data-lang="en">Constants of integration</span><span data-lang="zh">积分常数</span></strong>
@@ -1541,8 +1822,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="concept-box purple">
     <strong style="color: var(--purple);"><span data-lang="en">Euler and slope fields</span><span data-lang="zh">欧拉法与斜率场</span></strong>
     <ul style="margin-top: 8px; padding-left: 22px;">
-      <li data-lang="en"><strong>For Euler, tabulate.</strong> Columns $n, x_{n}, y_{n}, f(x_{n}, y_{n}), h \cdot f, y_{n + 1}$. The table shows the method and makes slips easy to find; a bare final number is an incomplete answer.</li>
-      <li data-lang="zh"><strong>欧拉法务必列表。</strong>列 $n, x_{n}, y_{n}, f(x_{n}, y_{n}), h \cdot f, y_{n + 1}$。表格展示方法，也让错误容易查出；只写一个最终数字是不完整的答案。</li>
+      <li data-lang="en"><strong>For Euler, tabulate.</strong> Columns $n, x_{n}, y_{n}, f(x_{n}, y_{n})$, with each new $y_{n + 1} = y_{n} + h \cdot f(x_{n}, y_{n})$. The table shows the method and makes slips easy to find; show it so every step can be checked.</li>
+      <li data-lang="zh"><strong>欧拉法务必列表。</strong>列 $n, x_{n}, y_{n}, f(x_{n}, y_{n})$，每个新的 $y_{n + 1} = y_{n} + h \cdot f(x_{n}, y_{n})$。表格展示方法，也让错误容易查出；把表格写出来，让每一步都能被核对。</li>
       <li data-lang="en"><strong>Compare Euler to the exact solution when possible.</strong> Say whether $y_{\text{Euler}}$ undershoots or overshoots, and justify it with the concavity of the exact curve.</li>
       <li data-lang="zh"><strong>有可能时把欧拉值与精确解比较。</strong>说明 $y_{\text{Euler}}$ 偏低还是偏高，并用精确解的凹凸性加以说明。</li>
       <li data-lang="en"><strong>For slope-field questions, start at the zeros.</strong> Where $f(x, y) = 0$ marks horizontal segments, which is the fastest way to identify or rule out a candidate diagram.</li>
@@ -1552,8 +1833,12 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="concept-box orange">
     <strong><span data-lang="en">Exam format (HL)</span><span data-lang="zh">考试形式（HL）</span></strong>
-    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 2 hours and are each worth 30%; each has a compulsory Section A (short response) and Section B (extended response). Paper 3 (technology required, 1 hour, 20%) has two compulsory extended-response questions. The internal assessment, a mathematical exploration, is the remaining 20%. Practise separating variables, the substitution $y = vx$ and the integrating factor by hand with exact values, since Paper 1 allows no technology.</p>
-    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 2 小时，各占 30%；两份试卷都有必答的 Section A（短答）和 Section B（长答）。Paper 3（要求使用技术工具，1 小时，占 20%）有两道必答的长答题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。由于 Paper 1 不允许使用技术工具，分离变量、换元 $y = vx$ 与积分因子法都要练到能用精确值手算。</p>
+    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 2 hours and are each worth 30%. Each has a compulsory Section A (short response) and Section B (extended response).</p>
+    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 2 小时，各占 30%。两份试卷都有必答的 Section A（短答）和 Section B（长答）。</p>
+    <p data-lang="en">Paper 3 (technology required, 20%) has two compulsory extended-response problem-solving questions. The internal assessment, a mathematical exploration, is the remaining 20%.</p>
+    <p data-lang="zh">Paper 3（要求使用技术工具，占 20%）有两道必答的长答型解题题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。</p>
+    <p data-lang="en">Practise separating variables, the substitution $y = vx$ and the integrating factor by hand with exact values, since Paper 1 allows no technology.</p>
+    <p data-lang="zh">由于 Paper 1 不允许使用技术工具，分离变量、换元 $y = vx$ 与积分因子法都要练到能用精确值手算。</p>
   </div>
 </section>
 
@@ -1648,10 +1933,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="quiz" data-answer="0">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A liquid at $80^{\circ}\text{C}$ cools in a room at $20^{\circ}\text{C}$ according to Newton's law of cooling. After ten minutes its temperature is $50^{\circ}\text{C}$. The model $T(t) = 20 + A e^{-k t}$ requires:</span><span data-lang="zh">液体由 $80^{\circ}\text{C}$ 在 $20^{\circ}\text{C}$ 房间中按牛顿冷却律降温。十分钟后温度为 $50^{\circ}\text{C}$。模型 $T(t) = 20 + A e^{-k t}$ 要求：</span></div><div class="quiz-number">Q5</div></div>
     <div class="quiz-options">
-      <div class="quiz-opt" data-idx="0">$A = 60$ and $e^{-10 k} = \tfrac{1}{2}$</div>
-      <div class="quiz-opt" data-idx="1">$A = 80$ and $e^{-10 k} = \tfrac{1}{2}$</div>
-      <div class="quiz-opt" data-idx="2">$A = 60$ and $k = \tfrac{1}{2}$</div>
-      <div class="quiz-opt" data-idx="3">$A = 30$ and $k = 0$</div>
+      <div class="quiz-opt" data-idx="0">$A = 60$, $e^{-10 k} = \tfrac{1}{2}$</div>
+      <div class="quiz-opt" data-idx="1">$A = 80$, $e^{-10 k} = \tfrac{1}{2}$</div>
+      <div class="quiz-opt" data-idx="2">$A = 60$, $k = \tfrac{1}{2}$</div>
+      <div class="quiz-opt" data-idx="3">$A = 30$, $k = 0$</div>
     </div>
     <div class="quiz-explain correct-exp"><span data-lang="en">From $T(0) = 80$: $80 = 20 + A$, so $A = 60$. From $T(10) = 50$: $50 = 20 + 60 e^{-10 k}$, so $30 = 60 e^{-10 k}$, hence $e^{-10 k} = \tfrac{1}{2}$ (which gives $k = \tfrac{\ln 2}{10}$).</span><span data-lang="zh">由 $T(0) = 80$：$80 = 20 + A$，故 $A = 60$。由 $T(10) = 50$：$50 = 20 + 60 e^{-10 k}$，$30 = 60 e^{-10 k}$，故 $e^{-10 k} = \tfrac{1}{2}$（即 $k = \tfrac{\ln 2}{10}$）。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">Use $T(0) = 80$ to find $A$: $80 = 20 + A \Rightarrow A = 60$. Then $T(10) = 50$ gives $e^{-10 k} = \tfrac{1}{2}$.</span><span data-lang="zh">由 $T(0) = 80$ 求 $A$：$80 = 20 + A \Rightarrow A = 60$。再由 $T(10) = 50$ 得 $e^{-10 k} = \tfrac{1}{2}$。</span></div>
@@ -1684,7 +1969,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Read a slope field, identify horizontal segments, and sketch a solution curve through a given point</span><span data-lang="zh">读懂斜率场、识别水平线段、过给定点画出解曲线</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Model exponential growth or decay and solve the resulting DE for a given initial value</span><span data-lang="zh">建模指数增长或衰减，并对给定初值解出 DE</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply Newton's law of cooling, using the substitution $u = T - T_{\text{env}}$ to separate variables</span><span data-lang="zh">应用牛顿冷却律，用换元 $u = T - T_{\text{env}}$ 分离变量</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Recognise the logistic equation $\tfrac{dP}{dt} = k P (M - P)$ and solve it using partial fractions</span><span data-lang="zh">识别逻辑斯蒂方程 $\tfrac{dP}{dt} = k P (M - P)$，并用部分分式求解</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Recognise the logistic equation $\tfrac{dP}{dt} = k P (M - P)$ and interpret $M$ as the carrying capacity</span><span data-lang="zh">识别逻辑斯蒂方程 $\tfrac{dP}{dt} = k P (M - P)$，并把 $M$ 解释为环境容量</span></li>
   </ul>
 </section>
 
@@ -1720,7 +2005,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <section class="section" id="how-to-use" data-course="hl">
   <div class="section-label"><span data-lang="en">Read me first</span><span data-lang="zh">先读这里</span></div>
   <h2><span data-lang="en">How to use this guide</span><span data-lang="zh">本指南使用说明</span></h2>
-  <p><span data-lang="en">E5 is one of four units in this course (with A4, C3 and E6) that are entirely HL only: differential equations are additional higher level content (AHL 5.18). A typical extended task chains several steps: set up a DE from a context, classify it (separable, homogeneous or linear), solve it for a particular initial condition, and then compare with an Euler approximation or interpret the model. Each section of E5 isolates one of those steps, so practise the whole chain as well as the single steps.</span><span data-lang="zh">E5 是本课程中四个完全属于 HL 的单元之一（另外三个是 A4、C3、E6）：微分方程属于高级附加内容（AHL 5.18）。一道典型的长题会串起多个步骤：由情境建立微分方程，判断类型（可分离、齐次或线性），用初始条件求特解，再与欧拉近似比较或解读模型。E5 各节分别聚焦其中一步，所以既要练单个步骤，也要练完整链条。</span></p>
+  <p><span data-lang="en">E5 is one of four units in this course (with A4, C3 and E6) that are entirely HL only: differential equations are additional higher level content (AHL 5.18).</span><span data-lang="zh">E5 是本课程中四个完全属于 HL 的单元之一（另外三个是 A4、C3、E6）：微分方程属于高级附加内容（AHL 5.18）。</span></p>
+  <p><span data-lang="en">An extended question can chain several steps: set up a DE from a context, classify it (separable, homogeneous or linear), solve it for a particular initial condition, and then compare with an Euler approximation or interpret the model. Each section of E5 isolates one of those steps, so practise the whole chain as well as the single steps.</span><span data-lang="zh">一道长题可能串起多个步骤：由情境建立微分方程，判断类型（可分离、齐次或线性），用初始条件求特解，再与欧拉近似比较或解读模型。E5 各节分别聚焦其中一步，所以既要练单个步骤，也要练完整链条。</span></p>
 
   <div class="two-col">
     <div class="card">
@@ -2120,6 +2406,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -2191,10 +2483,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();

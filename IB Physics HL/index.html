@@ -35,7 +35,7 @@
   --bg-card: #FFFFFF;
   --text: #0F0F0F;
   --text-secondary: #585858;
-  --accent: #623A39; --pop: #0099FF; --pop-light: #E8F4FF; --ink: #0F0F0F;
+  --link-aa: #006FD6; --accent: #623A39; --pop: #0099FF; --pop-light: #E8F4FF; --ink: #0F0F0F;
   --accent-light: #E8DCD9;
   --accent-dark: #4C2D2C;
   --green: #2E6B4F;
@@ -62,7 +62,7 @@
   --bg-card: #1A1A1A;
   --text: #FAFAFA;
   --text-secondary: #A0A0A0;
-  --accent: #C87070; --pop: #4DB2FF; --pop-light: #12283A; --ink: #FAFAFA;
+  --link-aa: #4DB2FF; --accent: #C87070; --pop: #4DB2FF; --pop-light: #12283A; --ink: #FAFAFA;
   --accent-light: #3A1818;
   --accent-dark: #E89090;
   --green: #5CB88A;
@@ -320,6 +320,24 @@ body.lang-zh [data-zh-ready="false"] { display: none; }
   white-space: nowrap;
 }
 
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.card__courses {
+  margin: 2px 0 8px;
+  font-size: 0.78rem; line-height: 1.4;
+  color: var(--text-secondary);
+}
+.card__course { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.subject-group__toggle:has(.subject-group__scope) { flex-wrap: wrap; }
+.subject-group__scope {
+  flex: 1 0 100%;
+  padding-left: 36px;
+  font-size: 0.8rem; line-height: 1.4;
+  color: var(--text-secondary);
+}
+
 .subject-group__body {
   padding: 0 22px 22px;
 }
@@ -550,7 +568,7 @@ footer {
 .hero-cta__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hero-cta__note { margin: 13px auto 0; max-width: 54ch; font-size: 0.86rem; color: var(--text-secondary); }
 .footer-cta { font-size: 0.92rem; text-transform: none; letter-spacing: 0; margin-bottom: 14px; }
-.footer-cta a { color: var(--pop); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--pop); }
+.footer-cta a { color: var(--link-aa); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--link-aa); }
 .footer-cta a:hover { opacity: 0.8; }
 
 /* Responsive */
@@ -572,6 +590,88 @@ footer {
   .hero-cta { margin-top: 8px; }
   .notes-access__row { flex-direction: column; }
   .notes-access button { width: 100%; }
+}
+/* Skip link (F5): hidden until keyboard focus */
+.skip-link { position: absolute; left: 12px; top: -64px; z-index: 300; padding: 10px 16px; border-radius: var(--catalog-radius); background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; }
+.skip-link:focus, .skip-link:focus-visible { top: 8px; outline: 3px solid var(--link-aa); outline-offset: 2px; }
+
+/* Phones (F2): search + tier pills first, then the access form; same DOM order */
+@media (max-width: 520px) {
+  .wrap { padding-top: 64px; }
+  .hero { display: flex; flex-direction: column; padding: 10px 14px; margin-bottom: 8px; }
+  .hero-overline { order: 0; margin-bottom: 0; font-size: .72rem; }
+  .hero h1 { order: 1; font-size: 1.7rem; margin-bottom: 4px; }
+  .hero-sub { order: 2; font-size: .95rem; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .catalog-search { order: 3; margin-top: 8px; }
+  .catalog-search label { margin-bottom: 4px; }
+  .catalog-search input { padding: 6px 0; }
+  .search-status { margin-top: 4px; min-height: 0; font-size: .8rem; }
+  .tier-nav { order: 4; margin-top: 6px; gap: 6px; }
+  .tier-pill { padding: 4px 10px 4px 8px; }
+  .notes-access { order: 5; margin-top: 10px; }
+  .notes-access label { margin-bottom: 4px; }
+  .notes-access__row { gap: 6px; }
+  .notes-access__help { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; margin-top: 6px; font-size: .8rem; line-height: 1.4; }
+  .notes-access__status { margin-top: 2px; min-height: 0; }
+  .hero-stats { order: 6; display: none; }
+  .hero-cta { order: 7; margin-top: 4px; }
+  .hero .hero-cta__note { display: none; }
+  .hero-cta__btn { padding: 4px 0; }
+  .tier__head { margin-bottom: 14px; padding-bottom: 10px; }
+}
+/* ── Main-site structure over the original palette (owner, 2026-11-15) ──
+   Colours, hero, cards, tiers and fonts above are the original design (owner, 2026-11-23: keep
+   the original fonts). This layer only adds the main site's nav links and footer columns. */
+body.lang-zh .nav-link { letter-spacing: 0; }
+
+.top-nav { height: 64px; }
+.nav-left { min-width: 0; }
+.nav-wordmark {
+  font-style: normal; font-weight: 700; font-size: 1.2rem; letter-spacing: -0.04em;
+  color: var(--accent); text-decoration: none; white-space: nowrap;
+}
+.nav-wordmark:hover { text-decoration: underline; text-underline-offset: 4px; }
+.nav-links { display: flex; align-items: center; gap: 22px; margin-right: 10px; }
+.nav-link {
+  font-size: 0.98rem; font-weight: 500; letter-spacing: -0.01em;
+  color: var(--text-secondary); text-decoration: none; white-space: nowrap;
+  transition: color 0.18s;
+}
+.nav-link:hover { color: var(--accent); }
+.nav-link[aria-current="page"] { color: var(--accent); font-weight: 600; }
+.nav-btn { text-decoration: none; white-space: nowrap; }
+.nav-btn--solid { background: var(--accent); border-color: var(--accent); color: #fff; }
+[data-theme="dark"] .nav-btn--solid { color: #0F0F0F; }
+.nav-btn--solid:hover { background: var(--accent); border-color: var(--accent); filter: brightness(1.12); }
+.nav-site-link { display: none; }
+.nav-wordmark:focus-visible, .nav-link:focus-visible, .nav-btn:focus-visible { outline: 2px solid var(--link-aa); outline-offset: 3px; border-radius: 6px; }
+
+footer {
+  padding: 36px 0 0; font-size: 0.95rem;
+  text-align: left; letter-spacing: 0; text-transform: none;
+}
+.footer-cta { margin: 0 0 32px; text-align: center; font-size: 1rem; color: var(--text); }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 28px; }
+.footer-brand__name { margin: 0 0 10px; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.03em; color: var(--accent); }
+.footer-col p { margin: 0 0 10px; }
+.footer-col__title { margin: 0 0 14px; font-size: 1rem; font-weight: 600; color: var(--text); }
+.footer-col a { color: inherit; text-decoration: none; }
+.footer-col a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.footer-col a:focus-visible { outline: 2px solid var(--link-aa); outline-offset: 2px; border-radius: 4px; }
+.footer-legal { margin: 28px 0 0; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.85rem; text-align: center; }
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-site-link { display: inline-block; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .top-nav { height: 56px; padding: 0 14px; }
+  .nav-group { gap: 6px; }
+  .nav-btn { padding: 6px 10px; }
+}
+@media (max-width: 520px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 20px; }
 }
 
 </style>
@@ -654,191 +754,191 @@ footer {
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit A4</span><span data-lang="zh">单元 A4</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
-      <h3 class="card__title"><span data-lang="en">Rigid body mechanics</span><span data-lang="zh">刚体力学HLonly</span></h3>
+      <h3 class="card__title"><span data-lang="en">Rigid body mechanics</span><span data-lang="zh">刚体力学</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_A4_Rigid_Body_Mechanics.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_A4_Rigid_Body_Mechanics_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_A4_Rigid_Body_Mechanics_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_A4_Rigid_Body_Mechanics.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_A4_Rigid_Body_Mechanics_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_A4_Rigid_Body_Mechanics_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit A5</span><span data-lang="zh">单元 A5</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
-      <h3 class="card__title"><span data-lang="en">Galilean and special relativity</span><span data-lang="zh">伽利略与狭义相对论HLonly</span></h3>
+      <h3 class="card__title"><span data-lang="en">Galilean and special relativity</span><span data-lang="zh">伽利略与狭义相对论</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_A5_Galilean_and_Special_Relativity.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_A5_Galilean_and_Special_Relativity_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_A5_Galilean_and_Special_Relativity_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_A5_Galilean_and_Special_Relativity.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_A5_Galilean_and_Special_Relativity_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_A5_Galilean_and_Special_Relativity_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit B1</span><span data-lang="zh">单元 B1</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Thermal energy transfers</span><span data-lang="zh">热能传递</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_B1_Thermal_Energy_Transfers.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B1_Thermal_Energy_Transfers_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B1_Thermal_Energy_Transfers_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_B1_Thermal_Energy_Transfers.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B1_Thermal_Energy_Transfers_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B1_Thermal_Energy_Transfers_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit B2</span><span data-lang="zh">单元 B2</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Greenhouse effect</span><span data-lang="zh">温室效应</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_B2_Greenhouse_Effect.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B2_Greenhouse_Effect_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B2_Greenhouse_Effect_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_B2_Greenhouse_Effect.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B2_Greenhouse_Effect_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B2_Greenhouse_Effect_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit B3</span><span data-lang="zh">单元 B3</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Gas laws</span><span data-lang="zh">气体定律</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_B3_Gas_Laws.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B3_Gas_Laws_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B3_Gas_Laws_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_B3_Gas_Laws.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B3_Gas_Laws_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B3_Gas_Laws_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit B4</span><span data-lang="zh">单元 B4</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Thermodynamics</span><span data-lang="zh">热力学</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_B4_Thermodynamics.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B4_Thermodynamics_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B4_Thermodynamics_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_B4_Thermodynamics.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B4_Thermodynamics_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B4_Thermodynamics_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit B5</span><span data-lang="zh">单元 B5</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Current and circuits</span><span data-lang="zh">电流与电路</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_B5_Current_and_Circuits.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B5_Current_and_Circuits_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B5_Current_and_Circuits_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_B5_Current_and_Circuits.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B5_Current_and_Circuits_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B5_Current_and_Circuits_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit C1</span><span data-lang="zh">单元 C1</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Simple harmonic motion</span><span data-lang="zh">简谐运动</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_C1_Simple_Harmonic_Motion.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C1_Simple_Harmonic_Motion_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C1_Simple_Harmonic_Motion_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_C1_Simple_Harmonic_Motion.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C1_Simple_Harmonic_Motion_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C1_Simple_Harmonic_Motion_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit C2</span><span data-lang="zh">单元 C2</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Wave model</span><span data-lang="zh">波模型</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_C2_Wave_Model.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C2_Wave_Model_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C2_Wave_Model_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_C2_Wave_Model.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C2_Wave_Model_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C2_Wave_Model_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit C3</span><span data-lang="zh">单元 C3</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Wave phenomena</span><span data-lang="zh">波动现象</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_C3_Wave_Phenomena.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C3_Wave_Phenomena_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C3_Wave_Phenomena_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_C3_Wave_Phenomena.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C3_Wave_Phenomena_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C3_Wave_Phenomena_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit C4</span><span data-lang="zh">单元 C4</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Standing waves and resonance</span><span data-lang="zh">驻波与共振</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_C4_Standing_Waves_and_Resonance.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C4_Standing_Waves_and_Resonance_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C4_Standing_Waves_and_Resonance_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_C4_Standing_Waves_and_Resonance.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C4_Standing_Waves_and_Resonance_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C4_Standing_Waves_and_Resonance_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit C5</span><span data-lang="zh">单元 C5</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Doppler effect</span><span data-lang="zh">多普勒效应</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_C5_Doppler_Effect.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C5_Doppler_Effect_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C5_Doppler_Effect_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_C5_Doppler_Effect.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C5_Doppler_Effect_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C5_Doppler_Effect_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit D1</span><span data-lang="zh">单元 D1</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Gravitational fields</span><span data-lang="zh">引力场</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_D1_Gravitational_Fields.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D1_Gravitational_Fields_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D1_Gravitational_Fields_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_D1_Gravitational_Fields.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D1_Gravitational_Fields_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D1_Gravitational_Fields_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit D2</span><span data-lang="zh">单元 D2</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Electric and magnetic fields</span><span data-lang="zh">电场与磁场</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_D2_Electric_and_Magnetic_Fields.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D2_Electric_and_Magnetic_Fields_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D2_Electric_and_Magnetic_Fields_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_D2_Electric_and_Magnetic_Fields.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D2_Electric_and_Magnetic_Fields_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D2_Electric_and_Magnetic_Fields_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit D3</span><span data-lang="zh">单元 D3</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Motion in electromagnetic fields</span><span data-lang="zh">电磁场中的运动</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_D3_Motion_in_Electromagnetic_Fields.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D3_Motion_in_Electromagnetic_Fields_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D3_Motion_in_Electromagnetic_Fields_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_D3_Motion_in_Electromagnetic_Fields.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D3_Motion_in_Electromagnetic_Fields_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D3_Motion_in_Electromagnetic_Fields_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit D4</span><span data-lang="zh">单元 D4</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Induction</span><span data-lang="zh">电磁感应</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_D4_Induction.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D4_Induction_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D4_Induction_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_D4_Induction.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D4_Induction_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D4_Induction_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit E1</span><span data-lang="zh">单元 E1</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Structure of the atom</span><span data-lang="zh">原子结构</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_E1_Structure_of_the_Atom.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_E1_Structure_of_the_Atom_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_E1_Structure_of_the_Atom_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_E1_Structure_of_the_Atom.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_E1_Structure_of_the_Atom_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_E1_Structure_of_the_Atom_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit E2</span><span data-lang="zh">单元 E2</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
-      <h3 class="card__title"><span data-lang="en">Quantum physics</span><span data-lang="zh">量子物理HLonly</span></h3>
+      <h3 class="card__title"><span data-lang="en">Quantum physics</span><span data-lang="zh">量子物理</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_E2_Quantum_Physics.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_E2_Quantum_Physics_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_E2_Quantum_Physics_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_E2_Quantum_Physics.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_E2_Quantum_Physics_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_E2_Quantum_Physics_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit E3</span><span data-lang="zh">单元 E3</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Radioactive decay</span><span data-lang="zh">放射性衰变</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_E3_Radioactive_Decay.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_E3_Radioactive_Decay_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_E3_Radioactive_Decay_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_E3_Radioactive_Decay.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_E3_Radioactive_Decay_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_E3_Radioactive_Decay_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit E4</span><span data-lang="zh">单元 E4</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Fission</span><span data-lang="zh">核裂变</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_E4_Fission.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_E4_Fission_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_E4_Fission_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_E4_Fission.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_E4_Fission_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_E4_Fission_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit E5</span><span data-lang="zh">单元 E5</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Fusion and stars</span><span data-lang="zh">聚变与恒星</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_E5_Fusion_and_Stars.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_E5_Fusion_and_Stars_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_E5_Fusion_and_Stars_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_E5_Fusion_and_Stars.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_E5_Fusion_and_Stars_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_E5_Fusion_and_Stars_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
 </div>

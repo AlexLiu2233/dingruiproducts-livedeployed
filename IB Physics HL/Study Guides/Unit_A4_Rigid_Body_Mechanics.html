@@ -405,6 +405,109 @@ body.lang-zh       [data-lang="en"] { display: none; }
 }
 </style>
 <!-- END toc-course-nav-css -->
+<style id="sg-textbook-css">
+/* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
+/* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
+   U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
+  --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
+  --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
+  --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
+.sg-objectives { border-top: 4px solid var(--accent); }
+.sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
+.sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
+.sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
+.sg-objectives ul { margin: 0; padding-left: 1.2em; }
+.sg-objectives li { margin: 4px 0; }
+.sg-examtip p { margin: 0; }
+.sg-check details.sg-q { margin: 8px 0; box-shadow: none; }
+.sg-check details.sg-q summary { font-weight: 600; }
+.sg-check { counter-reset: sg-q; }
+.sg-check details.sg-q { counter-increment: sg-q; }
+.sg-check details.sg-q > summary { align-items: baseline; }
+.sg-check details.sg-q > summary::before { order: -2; }
+.sg-check details.sg-q > summary::after { content: counter(sg-q) "."; order: -1; flex: none; }
+.sg-check .sg-a { padding: 12px 16px; font-size: 0.95rem; color: var(--sg-text); }
+.sg-check .sg-a p { margin: 0 0 6px; }
+/* Shared rules that replace per-element inline styles in older guides (systemized 2026-11-05):
+   a concept-box title takes its box's colour; a formula-box variant colours its top border;
+   .sg-list / .sg-steps space lists inside boxes. Use classes, not style="", in new content. */
+.concept-box > strong:first-child { color: var(--accent); }
+.concept-box.red > strong:first-child { color: var(--red); }
+.concept-box.green > strong:first-child { color: var(--green); }
+.concept-box.orange > strong:first-child { color: var(--orange); }
+.concept-box.purple > strong:first-child { color: var(--purple); }
+.concept-box.gold > strong:first-child { color: var(--sg-gold); }
+.formula-box.red { border-top-color: var(--red); }
+.formula-box.green { border-top-color: var(--green); }
+.formula-box.orange { border-top-color: var(--orange); }
+.formula-box.purple { border-top-color: var(--purple); }
+.formula-box.gold { border-top-color: var(--sg-gold); }
+.sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
+.sg-steps { margin-left: 24px; line-height: 1.8; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
+  .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
+</style>
+<meta name="dingrui:courses" content="hl,sl">
+<style id="course-variant-css">
+/* course_variant.py: one guide, several course views (rag/COURSE_VARIANTS.md) */
+html[data-course="hl"] [data-course]:not([data-course~="hl"]) { display: none !important; }
+html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !important; }
+.course-flag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
+  padding: 1px 7px; margin-left: 6px; border-radius: 999px; vertical-align: middle;
+  border: 1px solid var(--accent); color: var(--accent); }
+#courseToggle [data-course-label][hidden] { display: none; }
+</style>
+<style id="sg-figure-css">
+/* Textbook figures (scripts/sg_textbook_components.py; gate: min_figures in the rubric) */
+/* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
+   U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
+.sg-fig {
+  --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
+  --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
+  --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
+  --sg-radius: var(--radius, 12px); }
+.sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
+  border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
+.sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
+.sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
+.sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
+.sg-fig .c1 { stroke: var(--accent); stroke-width: 2.4; fill: none; }
+.sg-fig .c2 { stroke: var(--pop); stroke-width: 2.4; fill: none; }
+.sg-fig .c3 { stroke: var(--green); stroke-width: 2.4; fill: none; }
+.sg-fig .c4 { stroke: var(--orange); stroke-width: 2.4; fill: none; }
+.sg-fig .fill1 { fill: var(--accent); opacity: 0.18; stroke: none; }
+.sg-fig .fill2 { fill: var(--pop); opacity: 0.18; stroke: none; }
+.sg-fig .fill3 { fill: var(--green); opacity: 0.18; stroke: none; }
+.sg-fig .dash { stroke-dasharray: 6 4; }
+.sg-fig .thin { stroke-width: 1.2; }
+.sg-fig .arrow { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
+.sg-fig .box { stroke: var(--sg-text); stroke-width: 1.4; fill: var(--sg-bg); }
+.sg-fig .dot { fill: var(--sg-text); stroke: none; }
+.sg-fig text { font-family: var(--font-body); font-size: 13px; fill: var(--sg-text); }
+.sg-fig .mut { fill: var(--text-secondary); font-size: 12px; }
+.sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
+.sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
+.sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
+@media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
+</style>
 </head>
 <body>
 
@@ -419,6 +522,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <span class="score-badge zero" id="scoreBadge">0 / 0</span>
     <button class="nav-btn" id="tocToggle" onclick="toggleSidebar()"><span data-lang="en">Contents</span><span data-lang="zh">目录</span></button>
     <button class="nav-btn" id="langToggle" onclick="toggleLang()" title="Switch language / 切换语言"><span data-lang="en">中文</span><span data-lang="zh">EN</span></button>
+    <button class="nav-btn" id="courseToggle" onclick="toggleCourse()" title="Switch course view / 切换课程版本"><span data-course-label="hl"><span data-lang="en">HL</span><span data-lang="zh">HL</span></span><span data-course-label="sl" hidden><span data-lang="en">SL</span><span data-lang="zh">SL</span></span></button>
     <button class="nav-btn" id="themeToggle" onclick="toggleTheme()"><span data-lang="en">Dark</span><span data-lang="zh">深色</span></button>
   </div>
 </nav>
@@ -436,7 +540,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <a href="#s-a4-2"><span data-lang="en">A4.2 Moment of Inertia</span><span data-lang="zh">A4.2 转动惯量</span></a>
   <a href="#s-a4-3"><span data-lang="en">A4.3 Rotational Kinematics</span><span data-lang="zh">A4.3 转动运动学</span></a>
   <a href="#s-a4-4"><span data-lang="en">A4.4 Newton's 2nd Law for Rotation</span><span data-lang="zh">A4.4 转动的牛顿第二定律</span></a>
-  <a href="#s-a4-5"><span data-lang="en">A4.5 Angular Momentum</span><span data-lang="zh">A4.5 角动量</span></a>
+  <a href="#s-a4-5"><span data-lang="en">A4.5 Angular Momentum &amp; Impulse</span><span data-lang="zh">A4.5 角动量与角冲量</span></a>
   <a href="#s-a4-6"><span data-lang="en">A4.6 Rotational KE &amp; Rolling</span><span data-lang="zh">A4.6 转动动能与滚动</span></a>
   <a href="#exam-strategy"><span data-lang="en">Exam Strategy</span><span data-lang="zh">考试策略</span></a>
   <a href="#flashcards"><span data-lang="en">Flashcards</span><span data-lang="zh">闪卡</span></a>
@@ -450,8 +554,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
         <a class="sidebar-course-link" href="Unit_A1_Kinematics.html"><span data-lang="en">Unit A1: Kinematics</span><span data-lang="zh">单元 A1：运动学</span></a>
         <a class="sidebar-course-link" href="Unit_A2_Forces_and_Momentum.html"><span data-lang="en">Unit A2: Forces and momentum</span><span data-lang="zh">单元 A2：力与动量</span></a>
         <a class="sidebar-course-link" href="Unit_A3_Work_Energy_and_Power.html"><span data-lang="en">Unit A3: Work, energy and power</span><span data-lang="zh">单元 A3：功、能量与功率</span></a>
-        <a class="sidebar-course-link sidebar-course-link--current" href="Unit_A4_Rigid_Body_Mechanics.html" aria-current="page"><span data-lang="en">Unit A4: Rigid body mechanics</span><span data-lang="zh">单元 A4：刚体力学HLonly</span></a>
-        <a class="sidebar-course-link" href="Unit_A5_Galilean_and_Special_Relativity.html"><span data-lang="en">Unit A5: Galilean and special relativity</span><span data-lang="zh">单元 A5：伽利略与狭义相对论HLonly</span></a>
+        <a class="sidebar-course-link sidebar-course-link--current" href="Unit_A4_Rigid_Body_Mechanics.html" aria-current="page"><span data-lang="en">Unit A4: Rigid body mechanics</span><span data-lang="zh">单元 A4：刚体力学（仅 HL）</span></a>
+        <a class="sidebar-course-link" href="Unit_A5_Galilean_and_Special_Relativity.html"><span data-lang="en">Unit A5: Galilean and special relativity</span><span data-lang="zh">单元 A5：伽利略与狭义相对论（仅 HL）</span></a>
         <a class="sidebar-course-link" href="Unit_B1_Thermal_Energy_Transfers.html"><span data-lang="en">Unit B1: Thermal energy transfers</span><span data-lang="zh">单元 B1：热能传递</span></a>
         <a class="sidebar-course-link" href="Unit_B2_Greenhouse_Effect.html"><span data-lang="en">Unit B2: Greenhouse effect</span><span data-lang="zh">单元 B2：温室效应</span></a>
         <a class="sidebar-course-link" href="Unit_B3_Gas_Laws.html"><span data-lang="en">Unit B3: Gas laws</span><span data-lang="zh">单元 B3：气体定律</span></a>
@@ -467,7 +571,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
         <a class="sidebar-course-link" href="Unit_D3_Motion_in_Electromagnetic_Fields.html"><span data-lang="en">Unit D3: Motion in electromagnetic fields</span><span data-lang="zh">单元 D3：电磁场中的运动</span></a>
         <a class="sidebar-course-link" href="Unit_D4_Induction.html"><span data-lang="en">Unit D4: Induction</span><span data-lang="zh">单元 D4：电磁感应</span></a>
         <a class="sidebar-course-link" href="Unit_E1_Structure_of_the_Atom.html"><span data-lang="en">Unit E1: Structure of the atom</span><span data-lang="zh">单元 E1：原子结构</span></a>
-        <a class="sidebar-course-link" href="Unit_E2_Quantum_Physics.html"><span data-lang="en">Unit E2: Quantum physics</span><span data-lang="zh">单元 E2：量子物理HLonly</span></a>
+        <a class="sidebar-course-link" href="Unit_E2_Quantum_Physics.html"><span data-lang="en">Unit E2: Quantum physics</span><span data-lang="zh">单元 E2：量子物理（仅 HL）</span></a>
         <a class="sidebar-course-link" href="Unit_E3_Radioactive_Decay.html"><span data-lang="en">Unit E3: Radioactive decay</span><span data-lang="zh">单元 E3：放射性衰变</span></a>
         <a class="sidebar-course-link" href="Unit_E4_Fission.html"><span data-lang="en">Unit E4: Fission</span><span data-lang="zh">单元 E4：核裂变</span></a>
         <a class="sidebar-course-link" href="Unit_E5_Fusion_and_Stars.html"><span data-lang="en">Unit E5: Fusion and stars</span><span data-lang="zh">单元 E5：聚变与恒星</span></a>
@@ -481,16 +585,24 @@ body.lang-zh       [data-lang="en"] { display: none; }
 
 <section class="hero" id="hero">
   <div class="hero-overline">IB Physics HL · 鼎睿学苑</div>
-  <h1><span data-lang="en">Unit A.4: Rigid Body Mechanics <span class="hl-flag">HL only</span></span><span data-lang="zh">单元 A.4：刚体力学 <span class="hl-flag">HL only</span></span></h1>
+  <h1><span data-lang="en">Unit A.4: Rigid Body Mechanics</span><span data-lang="zh">单元 A.4：刚体力学</span></h1>
   <p class="hero-sub">
-    <span data-lang="en">The HL-only rotational super-topic of Theme A "Space, time and motion". Torque and couples, rotational equilibrium, moment of inertia, the angular suvat equations, Newton's second law for rotation, angular momentum and its conservation, rotational kinetic energy, and rolling without slipping. Every rotational quantity is the rotational analogue of a translational one you already met in A.1–A.3; mastering the analogy is most of the work.</span><span data-lang="zh">主题 A"空间、时间与运动"中仅 HL 的转动超主题。力矩与力偶、转动平衡、转动惯量、角量 suvat 方程、转动的牛顿第二定律、角动量及其守恒、转动动能，以及无滑滚动。每一个转动量都是 A.1–A.3 中已学平动量的转动类比；掌握这一类比就完成了大半。</span>
+    <span data-lang="en">The HL-only rotation topic of Theme A "Space, time and motion": torque and couples, rotational equilibrium, moment of inertia, the angular suvat equations, Newton's second law for rotation, angular momentum and angular impulse, rotational kinetic energy, and rolling without slipping.</span><span data-lang="zh">主题 A"空间、时间与运动"中仅 HL 的转动专题：力矩与力偶、转动平衡、转动惯量、角量 suvat 方程、转动的牛顿第二定律、角动量与角冲量、转动动能，以及无滑滚动。</span>
+  </p>
+  <p class="hero-sub">
+    <span data-lang="en">Every rotational quantity is the analogue of a translational one you already met in A.1 to A.3; mastering the analogy is most of the work.</span><span data-lang="zh">每一个转动量都是 A.1 至 A.3 中已学平动量的类比；掌握这一类比就完成了大半。</span>
   </p>
   <div class="hero-meta">
     <span class="chip chip-maroon">IB Physics · Theme A.4 · First Assessment 2025</span>
-    <span class="chip chip-green">Papers 1 · 2</span>
-    <span class="chip chip-purple"><span data-lang="en">6 Topics · HL only</span><span data-lang="zh">6 个核心专题 · 仅 HL</span></span>
+    <span class="chip chip-gold"><span data-lang="en">HL only</span><span data-lang="zh">仅 HL</span></span>
   </div>
 </section>
+
+<div class="concept-box orange" data-course="sl">
+  <strong><span data-lang="en">This unit is HL only</span><span data-lang="zh">本单元仅限 HL</span></strong>
+  <p data-lang="en">This unit is HL only; SL students can skip it. Rigid body mechanics (topic A.4) is additional higher level content in IB Physics (first assessment 2025), so it is not part of the SL course. Switch the course button at the top of the page to HL to read the full unit.</p>
+  <p data-lang="zh">本单元仅限 HL；SL 学生可以跳过。刚体力学（专题 A.4）是 IB 物理（2025 年首考）的高级附加内容（<code>additional higher level</code>），不在 SL 课程中。如需阅读完整单元，请把页面顶部的课程按钮切换到 HL。</p>
+</div>
 
 
 
@@ -505,53 +617,101 @@ body.lang-zh       [data-lang="en"] { display: none; }
 
 <hr class="sep">
 
-<section class="section" id="s-a4-1">
+<section class="section" id="s-a4-1" data-course="hl">
   <div class="section-label"><span data-lang="en">Topic A4.1 · Torque, Couples &amp; Rotational Equilibrium</span><span data-lang="zh">Topic A4.1 · 力矩、力偶与转动平衡</span></div>
   <h2><span data-lang="en">Torque (Moment), Couples and Equilibrium</span><span data-lang="zh">力矩（转动效应）、力偶与平衡</span> <span class="ib-ref">A.4 HL</span></h2>
 
+  <div class="sg-objectives">
+    <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
+    <ul data-lang="en">
+      <li>Define the torque of a force about an axis and calculate it with $\tau = Fr\sin\theta$, identifying $\theta$ as the angle between $\vec{F}$ and $\vec{r}$.</li>
+      <li>Determine the perpendicular distance from the axis to the line of action of a force, and use $\tau = Fd$.</li>
+      <li>Describe a couple and calculate its torque.</li>
+      <li>State the two conditions for the equilibrium of a rigid body: zero resultant force and zero resultant torque.</li>
+      <li>Apply the principle of moments to find unknown forces, choosing the axis to eliminate an unknown.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li>定义（<code>define</code>）力对某轴的力矩，并用 $\tau = Fr\sin\theta$ 计算（<code>calculate</code>），找出 $\theta$ 是 $\vec{F}$ 与 $\vec{r}$ 之间的夹角。</li>
+      <li>确定（<code>determine</code>）转轴到力的作用线的垂直距离，并使用 $\tau = Fd$。</li>
+      <li>描述（<code>describe</code>）力偶并计算其力矩。</li>
+      <li>陈述（<code>state</code>）刚体平衡的两个条件：合力为零且合力矩为零。</li>
+      <li>应用（<code>apply</code>）力矩原理求未知力，并选取能消去某个未知量的转轴。</li>
+    </ul>
+  </div>
+
   <div class="cram-cheat" data-lang="en">
-    <strong>Torque.</strong> The turning effect of a force about a pivot. From the data booklet, <code>$\tau = Fr\sin\theta$</code>, where $r$ is the distance from pivot to the point of application and $\theta$ the angle between $\vec{F}$ and $\vec{r}$.
-    $$ \tau = F r \sin\theta = F d, \qquad d = r\sin\theta \text{ (perpendicular / "moment arm")}. $$
-    Units $\mathrm{N\,m}$. Maximum torque when $\theta = 90^{\circ}$; zero when the force passes through the pivot.
-    <strong>Couple.</strong> Two equal, antiparallel forces separated by a perpendicular distance $d$. Net force is zero but net torque is $\tau = Fd$ — pure rotation.
+    <strong>Torque.</strong> The turning effect of a force about an axis (pivot): <code>$\tau = Fr\sin\theta$</code>, where $r$ is the distance from the axis to the point of application and $\theta$ the angle between $\vec{F}$ and $\vec{r}$.
+    $$ \tau = F r \sin\theta = F d, \qquad d = r\sin\theta. $$
+    Here $d$ is the perpendicular distance from the axis to the line of action (the "moment arm"). Units $\mathrm{N\,m}$. Maximum torque when $\theta = 90^{\circ}$; zero when the line of action passes through the axis.
+    <strong>Couple.</strong> Two equal, antiparallel forces separated by a perpendicular distance $d$. The resultant force is zero but the resultant torque is $\tau = Fd$: pure rotation.
     <strong>Rotational equilibrium.</strong> A rigid body is in equilibrium when BOTH hold:
-    $$ \Sigma F = 0 \quad\text{and}\quad \Sigma \tau = 0. $$
-    Taking moments about any point gives the same answer; choose the pivot to eliminate an unknown force.
+    $$ \Sigma F = 0, \qquad \Sigma \tau = 0. $$
+    Taking moments about any point gives the same answer; choose the axis to eliminate an unknown force.
   </div>
   <div class="cram-cheat" data-lang="zh">
-    <strong>力矩。</strong>力绕转轴的转动效应。数据手册：<code>$\tau = Fr\sin\theta$</code>，其中 $r$ 为转轴到作用点的距离，$\theta$ 为 $\vec{F}$ 与 $\vec{r}$ 间的夹角。
-    $$ \tau = F r \sin\theta = F d, \qquad d = r\sin\theta \text{（垂直距离 / "力臂"）}. $$
-    单位 $\mathrm{N\,m}$。$\theta = 90^{\circ}$ 时力矩最大；力的作用线过转轴时为零。
-    <strong>力偶。</strong>两个大小相等、方向相反、相距垂直距离 $d$ 的力。合力为零但合力矩为 $\tau = Fd$——纯转动。
+    <strong>力矩。</strong>力绕转轴（支点）的转动效应：<code>$\tau = Fr\sin\theta$</code>，其中 $r$ 为转轴到作用点的距离，$\theta$ 为 $\vec{F}$ 与 $\vec{r}$ 间的夹角。
+    $$ \tau = F r \sin\theta = F d, \qquad d = r\sin\theta. $$
+    其中 $d$ 是转轴到力的作用线的垂直距离（即"力臂"，<code>moment arm</code>）。单位 $\mathrm{N\,m}$。$\theta = 90^{\circ}$ 时力矩最大；力的作用线过转轴时为零。
+    <strong>力偶。</strong>两个大小相等、方向相反、相距垂直距离 $d$ 的力。合力为零，但合力矩为 $\tau = Fd$：纯转动。
     <strong>转动平衡。</strong>刚体平衡时需同时满足：
-    $$ \Sigma F = 0 \quad\text{且}\quad \Sigma \tau = 0. $$
+    $$ \Sigma F = 0, \qquad \Sigma \tau = 0. $$
     对任意点取矩结果相同；选转轴时让某个未知力消去。
   </div>
 
-  <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Worked Example A4.1 (a loaded plank)</span><span data-lang="zh">A4.1 例题（受载的木板）</span></div>
-    <p><span data-lang="en">A uniform plank of weight $200\ \mathrm{N}$ and length $4.0\ \mathrm{m}$ rests on two supports, one at the left end and one $1.0\ \mathrm{m}$ from the right end. A $300\ \mathrm{N}$ box sits $1.0\ \mathrm{m}$ from the left end. Find the force on each support.</span><span data-lang="zh">一块均匀木板，重 $200\ \mathrm{N}$、长 $4.0\ \mathrm{m}$，搁在两个支点上：一个在左端，另一个距右端 $1.0\ \mathrm{m}$。一个 $300\ \mathrm{N}$ 的箱子放在距左端 $1.0\ \mathrm{m}$ 处。求每个支点受力。</span></p>
-  </div>
-  <div class="worked-solution">
-    <p data-lang="en"><strong>Identify.</strong> Static rigid body: use $\Sigma F = 0$ and $\Sigma\tau = 0$. Let the left support force be $R_L$ and the right support force $R_R$ (acting at $x = 3.0\ \mathrm{m}$ from the left). Weight acts at the centre, $x = 2.0\ \mathrm{m}$.</p>
-    <p data-lang="zh"><strong>识别。</strong>静止刚体：用 $\Sigma F = 0$ 与 $\Sigma\tau = 0$。设左支点力为 $R_L$，右支点力为 $R_R$（作用在距左端 $x = 3.0\ \mathrm{m}$ 处）。重力作用在中心 $x = 2.0\ \mathrm{m}$。</p>
-    <p data-lang="en"><strong>Set up.</strong> Take moments about the left support (this eliminates $R_L$). Anticlockwise positive.</p>
-    <p data-lang="zh"><strong>列式。</strong>对左支点取矩（消去 $R_L$）。取逆时针为正。</p>
-    $$ R_R(3.0) - (300)(1.0) - (200)(2.0) = 0. $$
-    <p data-lang="en"><strong>Execute.</strong> $3.0\,R_R = 300 + 400 = 700 \Rightarrow R_R = 233\ \mathrm{N}$. Then $\Sigma F = 0$: $R_L + R_R = 300 + 200 = 500 \Rightarrow R_L = 500 - 233 = 267\ \mathrm{N}$.</p>
-    <p data-lang="zh"><strong>求解。</strong>$3.0\,R_R = 300 + 400 = 700 \Rightarrow R_R = 233\ \mathrm{N}$。再由 $\Sigma F = 0$：$R_L + R_R = 500 \Rightarrow R_L = 267\ \mathrm{N}$。</p>
-    <p data-lang="en"><strong>Evaluate.</strong> The left support carries more because the box is nearer it. Check moments about the right support: $R_L(3.0) = (300)(2.0) + (200)(1.0) = 800 \Rightarrow R_L = 267\ \mathrm{N}$. Consistent.</p>
-    <p data-lang="zh"><strong>评估。</strong>箱子离左支点更近，故左支点承重更多。对右支点验算：$R_L(3.0) = (300)(2.0) + (200)(1.0) = 800 \Rightarrow R_L = 267\ \mathrm{N}$。一致。</p>
+  <h3><span data-lang="en">Where the formula for torque comes from</span><span data-lang="zh">力矩公式从何而来</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: torque from the perpendicular component of a force</span><span data-lang="zh">第一性原理：由力的垂直分量求力矩</span></div>
+    <p data-lang="en"><strong>Principle.</strong> A force turns a body about an axis more strongly when it is larger and when it acts further from the axis. For a force at right angles to the arm, the turning effect is force times distance: $\tau = Fr$.</p>
+    <p data-lang="zh"><strong>原理。</strong>力越大、作用点离转轴越远，它使物体绕轴转动的效果越强。对于与力臂垂直的力，转动效应等于力乘距离：$\tau = Fr$。</p>
+    <p data-lang="en">Now let the force act at an angle $\theta$ to the arm $\vec{r}$. Resolve it into two components. The component along the arm is $F\cos\theta$. The component perpendicular to the arm is $F\sin\theta$.</p>
+    <p data-lang="zh">现在让力与力臂 $\vec{r}$ 成 $\theta$ 角。把它分解为两个分量：沿力臂方向的分量为 $F\cos\theta$，垂直于力臂的分量为 $F\sin\theta$。</p>
+    <p data-lang="en">The component along the arm points straight through the axis, so it only pushes or pulls on the axis: it cannot turn the body. Only the perpendicular component turns it:</p>
+    <p data-lang="zh">沿力臂的分量正好指向转轴，只会推或拉转轴，不能使物体转动。只有垂直分量使物体转动：</p>
+    $$ \tau = (F\sin\theta)\, r = F r \sin\theta. $$
+    <p data-lang="en">Group the same product the other way: $\tau = F\,(r\sin\theta) = Fd$. Here $d = r\sin\theta$ is the perpendicular distance from the axis to the line of action (Figure 1). Both readings give the same number.</p>
+    <p data-lang="zh">把同一个乘积换一种方式组合：$\tau = F\,(r\sin\theta) = Fd$。其中 $d = r\sin\theta$ 是转轴到力的作用线的垂直距离（图 1）。两种理解得到同一个数值。</p>
+    <p data-lang="en">Check the limits. At $\theta = 90^{\circ}$, $\tau = Fr$ (the largest value). At $\theta = 0$, the force points along the arm through the axis and $\tau = 0$.</p>
+    <p data-lang="zh">检验极限情形：$\theta = 90^{\circ}$ 时 $\tau = Fr$（最大值）；$\theta = 0$ 时，力沿力臂穿过转轴，$\tau = 0$。</p>
   </div>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: why the pivot choice is free</span><span data-lang="zh">深入：为何转轴可任选</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">If $\Sigma F = 0$, then the total torque is independent of the chosen reference point. Shifting the pivot by $\vec{c}$ changes each torque by $-\vec{c}\times\vec{F}_i$, and the sum of these changes is $-\vec{c}\times\Sigma\vec{F}_i = 0$. So a body in translational equilibrium has the same net torque about every point.</p>
-      <p data-lang="zh">若 $\Sigma F = 0$，则总力矩与所选参考点无关。把转轴平移 $\vec{c}$ 会使每个力矩改变 $-\vec{c}\times\vec{F}_i$，这些改变之和为 $-\vec{c}\times\Sigma\vec{F}_i = 0$。故平动平衡的物体对每一点的合力矩都相同。</p>
-      <p data-lang="en">Practical upshot: choose the pivot at the line of action of the force you do not know, so its moment is zero and it drops out of your equation. This is the single biggest time-saver in statics questions.</p>
-      <p data-lang="zh">实用结论：把转轴选在你不知道的那个力的作用线上，使其力矩为零、从方程中消去。这是静力学题中最省时的技巧。</p>
-    </div>
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 440 320" role="img" aria-label="Top view of a door hinged at the left. A force of 30 newtons acts at the free edge, 0.80 metres from the hinge, at 60 degrees to the door. The line of action of the force is extended backwards as a dashed line. A dashed perpendicular from the hinge meets the line of action at a right angle; its length is the perpendicular distance d = r sin 60 degrees = 0.69 metres.">
+    <rect class="box" x="50.0" y="224.0" width="300.0" height="12.0" rx="2.0"/>
+    <circle class="dot" cx="50.0" cy="230.0" r="5.0"/>
+    <line class="grid dash" x1="350.0" y1="230.0" x2="420.0" y2="230.0"/>
+    <line class="c2 dash" x1="255.0" y1="65.5" x2="350.0" y2="230.0"/>
+    <line class="arrow c1" x1="350.0" y1="230.0" x2="390.0" y2="299.3"/>
+    <polyline class="arrow c1" points="383.1,294.6 390.0,299.3 389.4,291.0"/>
+    <line class="c3 dash" x1="50.0" y1="230.0" x2="275.0" y2="100.1"/>
+    <path class="ax" d="M 279.50,107.89 L 271.71,112.39 L 267.21,104.60" fill="none"/>
+    <path class="ax" d="M 380.00,230.00 A 30.0 30.0 0 0 1 365.00,255.98" fill="none"/>
+    <text class="lbl" data-lang="en" x="386.0" y="264.0" text-anchor="start">θ = 60°</text><text class="lbl" data-lang="zh" x="386.0" y="264.0" text-anchor="start">θ = 60°</text>
+    <text class="c1t" data-lang="en" x="330.0" y="302.0" text-anchor="end">F = 30 N</text><text class="c1t" data-lang="zh" x="330.0" y="302.0" text-anchor="end">F = 30 N</text>
+    <text class="lbl" data-lang="en" x="60.0" y="256.0" text-anchor="start">hinge (axis)</text><text class="lbl" data-lang="zh" x="60.0" y="256.0" text-anchor="start">铰链（转轴）</text>
+    <text class="lbl" data-lang="en" x="230.0" y="256.0" text-anchor="middle">r = 0.80 m</text><text class="lbl" data-lang="zh" x="230.0" y="256.0" text-anchor="middle">r = 0.80 m</text>
+    <text class="mut" data-lang="en" x="230.0" y="276.0" text-anchor="middle">door, seen from above</text><text class="mut" data-lang="zh" x="230.0" y="276.0" text-anchor="middle">门（俯视图）</text>
+    <text class="c3t" data-lang="en" x="160.0" y="140.0" text-anchor="end">d = r sin θ = 0.69 m</text><text class="c3t" data-lang="zh" x="160.0" y="140.0" text-anchor="end">d = r sin θ = 0.69 m</text>
+    <text class="c2t" data-lang="en" x="273.0" y="52.1" text-anchor="middle">line of action</text><text class="c2t" data-lang="zh" x="273.0" y="52.1" text-anchor="middle">作用线</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 1. Top view of the door in Worked Example A4.1a. The force acts $0.80\ \mathrm{m}$ from the hinge at $60^\circ$ to the door. Extend its line of action (dashed) and drop a perpendicular from the hinge onto it: that perpendicular distance is $d = r\sin\theta = 0.69\ \mathrm{m}$, printed on the figure, so $\tau = Fd \approx 21\ \mathrm{N\,m}$.</span><span data-lang="zh">图 1. 例题 A4.1a 中门的俯视图。力作用在距铰链 $0.80\ \mathrm{m}$ 处，与门成 $60^\circ$。把力的作用线延长（虚线），再从铰链向它作垂线：这段垂直距离为 $d = r\sin\theta = 0.69\ \mathrm{m}$（已标在图上），所以 $\tau = Fd \approx 21\ \mathrm{N\,m}$。</span></figcaption>
+  </figure>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.1a: Torque at an angle on a door</span><span data-lang="zh">例题 A4.1a：斜向推门产生的力矩</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">A force of $30\ \mathrm{N}$ is applied to the free edge of a door, $0.80\ \mathrm{m}$ from the hinge, at $60^{\circ}$ to the plane of the door (Figure 1). Find the torque about the hinge, and the perpendicular distance from the hinge to the line of action.</span><span data-lang="zh">在门的自由边缘、距铰链 $0.80\ \mathrm{m}$ 处施加 $30\ \mathrm{N}$ 的力，力与门面成 $60^{\circ}$（图 1）。求绕铰链的力矩，以及铰链到力的作用线的垂直距离。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> Torque about a fixed axis: $\tau = Fr\sin\theta$, with $\theta$ the angle between the force and the line from the hinge to the point of application.</p>
+    <p data-lang="zh"><strong>识别。</strong>绕固定轴的力矩：$\tau = Fr\sin\theta$，$\theta$ 是力与"铰链到作用点连线"之间的夹角。</p>
+    <p data-lang="en"><strong>Set up.</strong> $F = 30\ \mathrm{N}$, $r = 0.80\ \mathrm{m}$, $\theta = 60^{\circ}$.</p>
+    <p data-lang="zh"><strong>列式。</strong>$F = 30\ \mathrm{N}$、$r = 0.80\ \mathrm{m}$、$\theta = 60^{\circ}$。</p>
+    <p data-lang="en"><strong>Execute.</strong></p>
+    <p data-lang="zh"><strong>计算。</strong></p>
+    $$ \tau = (30)(0.80)\sin 60^{\circ} = 24 \times 0.866 \approx 21\ \mathrm{N\,m}. $$
+    $$ d = r\sin\theta = (0.80)\sin 60^{\circ} \approx 0.69\ \mathrm{m}, \qquad Fd = (30)(0.693) \approx 21\ \mathrm{N\,m}. $$
+    <p data-lang="en"><strong>Evaluate.</strong> Pushing at right angles to the door would give $(30)(0.80) = 24\ \mathrm{N\,m}$, the largest possible torque for this force. Pushing at $60^{\circ}$ loses the component along the door, which points at the hinge.</p>
+    <p data-lang="zh"><strong>评估。</strong>若垂直于门推，力矩为 $(30)(0.80) = 24\ \mathrm{N\,m}$，这是该力能产生的最大力矩。以 $60^{\circ}$ 推时，沿门方向的分量指向铰链，不产生转动效果。</p>
+  </div>
   </details>
 
   <div class="quiz" data-answer="1">
@@ -567,6 +727,51 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
+  <h3><span data-lang="en">Couples and the conditions for equilibrium</span><span data-lang="zh">力偶与平衡条件</span></h3>
+  <p data-lang="en">A couple is a pair of equal and opposite forces whose lines of action do not coincide. The forces cancel, so the resultant force is zero and the centre of mass does not accelerate. The torques add, so the body starts to rotate.</p>
+  <p data-lang="zh">力偶（<code>couple</code>）是一对大小相等、方向相反、作用线不重合的力。两力相消，合力为零，质心不加速；但两力的力矩相加，使物体开始转动。</p>
+  <p data-lang="en">A rigid body is in rotational equilibrium when the resultant torque on it is zero. For full equilibrium it also needs zero resultant force (translational equilibrium). A couple shows why both conditions are needed: it has zero resultant force but is not in equilibrium.</p>
+  <p data-lang="zh">当作用在刚体上的合力矩为零时，刚体处于转动平衡（<code>rotational equilibrium</code>）。要完全平衡，还需合力为零（平动平衡）。力偶说明了为什么两个条件都需要：它的合力为零，却不处于平衡。</p>
+  <p data-lang="en">For forces in one plane, zero resultant torque is the principle of moments: about any axis, the sum of the clockwise torques equals the sum of the anticlockwise torques.</p>
+  <p data-lang="zh">对于同一平面内的力，合力矩为零就是力矩原理：对任意转轴，顺时针力矩之和等于逆时针力矩之和（<code>principle of moments</code>）。</p>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Resultant force</span><span data-lang="zh">合力</span></th><th><span data-lang="en">Resultant torque</span><span data-lang="zh">合力矩</span></th><th><span data-lang="en">What the body does</span><span data-lang="zh">物体的运动</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Zero</span><span data-lang="zh">零</span></td><td><span data-lang="en">Zero</span><span data-lang="zh">零</span></td><td><span data-lang="en">Equilibrium: no linear or angular acceleration (a loaded plank on supports)</span><span data-lang="zh">平衡：既无线加速度也无角加速度（搁在支点上的受载木板）</span></td></tr>
+      <tr><td><span data-lang="en">Zero</span><span data-lang="zh">零</span></td><td><span data-lang="en">Not zero</span><span data-lang="zh">非零</span></td><td><span data-lang="en">Angular acceleration only (a couple on a steering wheel)</span><span data-lang="zh">只有角加速度（作用在方向盘上的力偶）</span></td></tr>
+      <tr><td><span data-lang="en">Not zero</span><span data-lang="zh">非零</span></td><td><span data-lang="en">Zero</span><span data-lang="zh">零</span></td><td><span data-lang="en">Linear acceleration without angular acceleration (a force through the centre of mass)</span><span data-lang="zh">有线加速度而无角加速度（力通过质心）</span></td></tr>
+      <tr><td><span data-lang="en">Not zero</span><span data-lang="zh">非零</span></td><td><span data-lang="en">Not zero</span><span data-lang="zh">非零</span></td><td><span data-lang="en">Both linear and angular acceleration (a ruler struck near one end)</span><span data-lang="zh">同时有线加速度与角加速度（靠近一端被击打的直尺）</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.1b: A loaded plank</span><span data-lang="zh">例题 A4.1b：受载的木板</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">A uniform plank of weight $200\ \mathrm{N}$ and length $4.0\ \mathrm{m}$ rests on two supports, one at the left end and one $1.0\ \mathrm{m}$ from the right end. A $300\ \mathrm{N}$ box sits $1.0\ \mathrm{m}$ from the left end. Find the force on each support.</span><span data-lang="zh">一块均匀木板，重 $200\ \mathrm{N}$、长 $4.0\ \mathrm{m}$，搁在两个支点上：一个在左端，另一个距右端 $1.0\ \mathrm{m}$。一个 $300\ \mathrm{N}$ 的箱子放在距左端 $1.0\ \mathrm{m}$ 处。求每个支点受力。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> Static rigid body: use $\Sigma F = 0$ and $\Sigma\tau = 0$. Let the left support force be $R_L$ and the right support force $R_R$ (acting at $x = 3.0\ \mathrm{m}$ from the left). Weight acts at the centre, $x = 2.0\ \mathrm{m}$.</p>
+    <p data-lang="zh"><strong>识别。</strong>静止刚体：用 $\Sigma F = 0$ 与 $\Sigma\tau = 0$。设左支点力为 $R_L$，右支点力为 $R_R$（作用在距左端 $x = 3.0\ \mathrm{m}$ 处）。重力作用在中心 $x = 2.0\ \mathrm{m}$。</p>
+    <p data-lang="en"><strong>Set up.</strong> Take moments about the left support (this eliminates $R_L$). Anticlockwise positive.</p>
+    <p data-lang="zh"><strong>列式。</strong>对左支点取矩（消去 $R_L$）。取逆时针为正。</p>
+    $$ R_R(3.0) - (300)(1.0) - (200)(2.0) = 0. $$
+    <p data-lang="en"><strong>Execute.</strong> $3.0\,R_R = 300 + 400 = 700 \Rightarrow R_R = 233\ \mathrm{N}$. Then $\Sigma F = 0$: $R_L + R_R = 300 + 200 = 500 \Rightarrow R_L = 500 - 233 = 267\ \mathrm{N}$.</p>
+    <p data-lang="zh"><strong>求解。</strong>$3.0\,R_R = 300 + 400 = 700 \Rightarrow R_R = 233\ \mathrm{N}$。再由 $\Sigma F = 0$：$R_L + R_R = 300 + 200 = 500 \Rightarrow R_L = 500 - 233 = 267\ \mathrm{N}$。</p>
+    <p data-lang="en"><strong>Evaluate.</strong> The left support carries more because the box is nearer it. Check moments about the right support: $R_L(3.0) = (300)(2.0) + (200)(1.0) = 800 \Rightarrow R_L = 267\ \mathrm{N}$. Consistent.</p>
+    <p data-lang="zh"><strong>评估。</strong>箱子离左支点更近，故左支点承重更多。对右支点验算：$R_L(3.0) = (300)(2.0) + (200)(1.0) = 800 \Rightarrow R_L = 267\ \mathrm{N}$。一致。</p>
+  </div>
+  </details>
+
+  <details>
+    <summary><span data-lang="en">Going deeper: why the choice of axis is free</span><span data-lang="zh">深入：为何转轴可任选</span></summary>
+    <div class="detail-body">
+      <p data-lang="en">If $\Sigma F = 0$, then the total torque is independent of the chosen reference point. Shifting the axis by $\vec{c}$ changes each torque by $-\vec{c}\times\vec{F}_i$, and the sum of these changes is $-\vec{c}\times\Sigma\vec{F}_i = 0$. So a body in translational equilibrium has the same resultant torque about every point.</p>
+      <p data-lang="zh">若 $\Sigma F = 0$，则总力矩与所选参考点无关。把转轴平移 $\vec{c}$ 会使每个力矩改变 $-\vec{c}\times\vec{F}_i$，这些改变之和为 $-\vec{c}\times\Sigma\vec{F}_i = 0$。故平动平衡的物体对每一点的合力矩都相同。</p>
+      <p data-lang="en">Practical upshot: choose the axis on the line of action of the force you do not know, so its moment is zero and it drops out of your equation. This is the biggest time-saver in statics questions.</p>
+      <p data-lang="zh">实用结论：把转轴选在你不知道的那个力的作用线上，使其力矩为零、从方程中消去。这是静力学题中最省时的技巧。</p>
+    </div>
+  </details>
+
   <div class="quiz" data-answer="3">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A couple consists of two $12\ \mathrm{N}$ forces acting in opposite directions, separated by $0.30\ \mathrm{m}$. The net force and net torque are:</span><span data-lang="zh">一个力偶由两个方向相反的 $12\ \mathrm{N}$ 力组成，相距 $0.30\ \mathrm{m}$。其合力与合力矩为：</span></div><div class="quiz-number">A4.1 · Q2</div></div>
     <div class="quiz-options">
@@ -579,45 +784,103 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <div class="quiz-explain wrong-exp"><span data-lang="en">A couple has zero net force (the forces cancel) but a net torque $Fd$ using just one force magnitude times the separation.</span><span data-lang="zh">力偶合力为零（两力相消），但有合力矩 $Fd$，用单个力的大小乘以间距。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: Archimedes and the law of the lever</span><span data-lang="zh">历史：阿基米德与杠杆定律</span></div>
+    <p data-lang="en">Levers were used long before anyone wrote down why they work. The Greek mathematician Archimedes (third century BC) gave a geometric proof of the law of the lever in his work <em>On the Equilibrium of Planes</em>.</p>
+    <p data-lang="zh">人们使用杠杆的历史远早于有人写下其原理。古希腊数学家阿基米德（公元前三世纪）在著作《论平面的平衡》（<code>On the Equilibrium of Planes</code>）中给出了杠杆定律的几何证明。</p>
+    <p data-lang="en">In modern terms his law says that weights balance on a lever when weight times distance from the pivot is the same on both sides: the principle of moments. The boast "give me a place to stand and I will move the Earth" is credited to him by later writers.</p>
+    <p data-lang="zh">用现代语言说，他的定律是：当两侧"重量乘以到支点的距离"相等时，杠杆平衡，这就是力矩原理。"给我一个支点，我就能撬动地球"这句豪言，是后世作者归于他的。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Lever" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Lever</span><span data-lang="zh">维基百科：Lever（杠杆）</span></a></p>
+  </div>
+
+  <div class="sg-examtip">
+    <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
+    <p data-lang="en">In an equilibrium question, write down which point you take moments about and which sense (clockwise or anticlockwise) you call positive. Multiply each force by its perpendicular distance from that point, not by the distance along the body. Then use $\Sigma F = 0$ for the remaining unknown, and check with a second axis.</p>
+    <p data-lang="zh">做平衡题时，先写明对哪一点取矩，以及以哪个转向（顺时针或逆时针）为正。每个力要乘以它到该点的垂直距离，而不是沿物体量的距离。然后用 $\Sigma F = 0$ 求剩下的未知量，再换一个转轴验算。</p>
+  </div>
+
+  <div class="sg-check">
+    <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain, using torque, why a door handle is fitted at the edge far from the hinges.</span><span data-lang="zh">用力矩解释：为什么门把手装在远离铰链的一边？</span></summary>
+      <div class="sg-a"><p data-lang="en">The torque needed to open the door is fixed. Since $\tau = Fd$, a larger perpendicular distance $d$ needs a smaller force. Pushing at $0.80\ \mathrm{m}$ instead of $0.10\ \mathrm{m}$ from the hinge needs one eighth of the force.</p><p data-lang="zh">开门所需的力矩是一定的。由 $\tau = Fd$，垂直距离 $d$ 越大，所需的力越小。在距铰链 $0.80\ \mathrm{m}$ 处推，而不是在 $0.10\ \mathrm{m}$ 处推，所需的力只有八分之一。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A driver turns a steering wheel of diameter $0.38\ \mathrm{m}$ by pushing up with $15\ \mathrm{N}$ on one side of the rim and pulling down with $15\ \mathrm{N}$ on the opposite side, both tangential. Find the resultant force and the resultant torque.</span><span data-lang="zh">司机转动直径为 $0.38\ \mathrm{m}$ 的方向盘：在轮缘一侧向上推 $15\ \mathrm{N}$，在对侧向下拉 $15\ \mathrm{N}$，两力都沿切线方向。求合力与合力矩。</span></summary>
+      <div class="sg-a"><p data-lang="en">The two forces form a couple. Resultant force $= 15 - 15 = 0$. Resultant torque $= Fd = (15)(0.38) \approx 5.7\ \mathrm{N\,m}$, where $d$ is the diameter (the perpendicular distance between the lines of action).</p><p data-lang="zh">两力构成力偶。合力 $= 15 - 15 = 0$。合力矩 $= Fd = (15)(0.38) \approx 5.7\ \mathrm{N\,m}$，其中 $d$ 是直径（两条作用线之间的垂直距离）。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A $30\ \mathrm{kg}$ child sits $1.5\ \mathrm{m}$ from the pivot of a seesaw. Where must a $45\ \mathrm{kg}$ child sit on the other side for the seesaw to balance?</span><span data-lang="zh">一个 $30\ \mathrm{kg}$ 的孩子坐在跷跷板上距支点 $1.5\ \mathrm{m}$ 处。$45\ \mathrm{kg}$ 的孩子应坐在另一侧何处，跷跷板才能平衡？</span></summary>
+      <div class="sg-a"><p data-lang="en">Principle of moments about the pivot (the pivot force has no moment there): $(30g)(1.5) = (45g)\,x$, so $x = \dfrac{(30)(1.5)}{45} = 1.0\ \mathrm{m}$ from the pivot. The factor $g$ cancels.</p><p data-lang="zh">对支点用力矩原理（支点力在该点没有力矩）：$(30g)(1.5) = (45g)\,x$，故 $x = \dfrac{(30)(1.5)}{45} = 1.0\ \mathrm{m}$（距支点）。因子 $g$ 约去。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">State the two conditions for a rigid body to be in equilibrium, and explain why a body acted on by a couple alone is not in equilibrium.</span><span data-lang="zh">陈述刚体平衡的两个条件，并解释为什么只受一个力偶作用的物体不处于平衡。</span></summary>
+      <div class="sg-a"><p data-lang="en">The resultant force on it is zero and the resultant torque on it about any axis is zero. A couple meets the first condition (its two forces cancel) but not the second: its torque $Fd$ is not zero, so the body has an angular acceleration.</p><p data-lang="zh">作用在它上面的合力为零，且对任意转轴的合力矩为零。力偶满足第一个条件（两力相消），但不满足第二个：它的力矩 $Fd$ 不为零，所以物体有角加速度。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A force acts on a wheel along a line that passes through the axle. State its torque about the axle and explain.</span><span data-lang="zh">一个力沿通过轮轴的直线作用在轮子上。写出它对轮轴的力矩并解释。</span></summary>
+      <div class="sg-a"><p data-lang="en">Zero. Its line of action passes through the axis, so the perpendicular distance is $d = 0$ and $\tau = Fd = 0$. It can push the axle sideways but cannot turn the wheel.</p><p data-lang="zh">零。它的作用线通过转轴，所以垂直距离 $d = 0$，$\tau = Fd = 0$。它可以把轮轴推向一侧，但不能使轮子转动。</p></div>
+    </details>
+  </div>
 </section>
 
 <hr class="sep">
 
-<section class="section" id="s-a4-2">
+<section class="section" id="s-a4-2" data-course="hl">
   <div class="section-label"><span data-lang="en">Topic A4.2 · Moment of Inertia</span><span data-lang="zh">Topic A4.2 · 转动惯量</span></div>
   <h2><span data-lang="en">Moment of Inertia</span><span data-lang="zh">转动惯量</span> <span class="ib-ref">A.4 HL</span></h2>
 
-  <div class="cram-cheat" data-lang="en">
-    <strong>Definition.</strong> Moment of inertia $I$ measures rotational "laziness" — the rotational analogue of mass. From the data booklet, for a set of point masses, <code>$I = \sum m r^2$</code>:
-    $$ I = \sum_i m_i r_i^2, \qquad \text{units } \mathrm{kg\,m^2}. $$
-    Here $r_i$ is each mass's perpendicular distance from the rotation axis. Mass far from the axis contributes much more ($r^2$).
-    <strong>Standard rigid bodies (data booklet).</strong> Quote, never re-derive in the exam:
-    <ul style="margin: 6px 0 0 22px; font-size: 0.94rem;">
-      <li>Thin rod about its centre: $I = \tfrac{1}{12} M L^2$.</li>
-      <li>Thin rod about one end: $I = \tfrac{1}{3} M L^2$.</li>
-      <li>Solid disc / cylinder about its axis: $I = \tfrac{1}{2} M R^2$.</li>
-      <li>Solid sphere about a diameter: $I = \tfrac{2}{5} M R^2$.</li>
-      <li>Hollow hoop / ring about its axis: $I = M R^2$.</li>
+  <div class="sg-objectives">
+    <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
+    <ul data-lang="en">
+      <li>Define the moment of inertia of a system of point masses, $I = \sum m r^2$, and calculate it about a stated axis.</li>
+      <li>Explain how the moment of inertia depends on how the mass is distributed relative to the axis.</li>
+      <li>Explain why the same body has different moments of inertia about different axes.</li>
+      <li>Use the standard expressions for a uniform rod, solid disc or cylinder, solid sphere and hoop.</li>
     </ul>
-    The same body has different $I$ about different axes — always state the axis.
-  </div>
-  <div class="cram-cheat" data-lang="zh">
-    <strong>定义。</strong>转动惯量 $I$ 衡量转动的"惰性"——质量的转动类比。数据手册中，对一组质点 <code>$I = \sum m r^2$</code>：
-    $$ I = \sum_i m_i r_i^2, \qquad \text{单位 } \mathrm{kg\,m^2}. $$
-    其中 $r_i$ 为每个质量到转轴的垂直距离。离轴越远贡献越大（$r^2$）。
-    <strong>标准刚体（数据手册）。</strong>考试中直接引用，切勿重新推导：
-    <ul style="margin: 6px 0 0 22px; font-size: 0.94rem;">
-      <li>细杆绕中心：$I = \tfrac{1}{12} M L^2$。</li>
-      <li>细杆绕一端：$I = \tfrac{1}{3} M L^2$。</li>
-      <li>实心圆盘 / 圆柱绕轴：$I = \tfrac{1}{2} M R^2$。</li>
-      <li>实心球绕直径：$I = \tfrac{2}{5} M R^2$。</li>
-      <li>空心环绕轴：$I = M R^2$。</li>
+    <ul data-lang="zh">
+      <li>定义（<code>define</code>）质点系的转动惯量 $I = \sum m r^2$，并计算（<code>calculate</code>）它对给定轴的值。</li>
+      <li>解释（<code>explain</code>）转动惯量如何取决于质量相对于转轴的分布。</li>
+      <li>解释（<code>explain</code>）为什么同一物体对不同转轴的转动惯量不同。</li>
+      <li>使用（<code>use</code>）均匀细杆、实心圆盘或圆柱、实心球与圆环的标准表达式。</li>
     </ul>
-    同一物体绕不同轴的 $I$ 不同——务必写明转轴。
   </div>
 
+  <div class="cram-cheat" data-lang="en">
+    <strong>Definition.</strong> Moment of inertia $I$ measures how hard it is to change a body's rotation: the rotational analogue of mass. For a set of point masses, <code>$I = \sum m r^2$</code>:
+    $$ I = \sum_i m_i r_i^2. $$
+    Units $\mathrm{kg\,m^2}$. Here $r_i$ is each mass's perpendicular distance from the axis. Mass far from the axis contributes much more ($r^2$).
+    <strong>Standard rigid bodies.</strong> The expressions in the table below are standard results for uniform bodies; each example in this guide states the one it uses.
+    The same body has a different $I$ about a different axis, so always state the axis.
+  </div>
+  <div class="cram-cheat" data-lang="zh">
+    <strong>定义。</strong>转动惯量 $I$ 衡量改变物体转动状态的难易程度：它是质量的转动类比。对一组质点，<code>$I = \sum m r^2$</code>：
+    $$ I = \sum_i m_i r_i^2. $$
+    单位 $\mathrm{kg\,m^2}$。其中 $r_i$ 为每个质量到转轴的垂直距离。离轴越远贡献越大（$r^2$）。
+    <strong>标准刚体。</strong>下表中的表达式是均匀物体的标准结果；本指南的每道例题都会写明所用的是哪一个。
+    同一物体对不同转轴的 $I$ 不同，所以务必写明转轴。
+  </div>
+
+  <h3><span data-lang="en">It is the distribution of mass that matters</span><span data-lang="zh">关键在于质量的分布</span></h3>
+  <p data-lang="en">Two bodies with the same mass can have very different moments of inertia. What matters is how far from the axis the mass is distributed. Because each mass counts with $r^2$, moving it twice as far from the axis makes its contribution four times as large.</p>
+  <p data-lang="zh">质量相同的两个物体，转动惯量可以相差很大。关键在于质量分布在离转轴多远的地方（<code>distribution of mass</code>）。由于每个质量按 $r^2$ 计入，把它移到离轴两倍远处，它的贡献就变为四倍。</p>
+  <p data-lang="en">A hoop has all its mass at the rim, at distance $R$. A solid disc of the same mass and radius has much of its mass near the centre. So the hoop has the larger moment of inertia: $MR^2$ against $\tfrac{1}{2}MR^2$.</p>
+  <p data-lang="zh">圆环的全部质量都在边缘，距轴 $R$；质量和半径相同的实心圆盘有很多质量靠近中心。所以圆环的转动惯量更大：$MR^2$ 对 $\tfrac{1}{2}MR^2$。</p>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Uniform body</span><span data-lang="zh">均匀物体</span></th><th><span data-lang="en">Axis</span><span data-lang="zh">转轴</span></th><th><span data-lang="en">Moment of inertia</span><span data-lang="zh">转动惯量</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Thin rod, length $L$</span><span data-lang="zh">细杆，长 $L$</span></td><td><span data-lang="en">Through its centre, perpendicular to the rod</span><span data-lang="zh">过中心且垂直于杆</span></td><td>$I = \tfrac{1}{12} M L^2$</td></tr>
+      <tr><td><span data-lang="en">Thin rod, length $L$</span><span data-lang="zh">细杆，长 $L$</span></td><td><span data-lang="en">Through one end, perpendicular to the rod</span><span data-lang="zh">过一端且垂直于杆</span></td><td>$I = \tfrac{1}{3} M L^2$</td></tr>
+      <tr><td><span data-lang="en">Solid disc or cylinder, radius $R$</span><span data-lang="zh">实心圆盘或圆柱，半径 $R$</span></td><td><span data-lang="en">Its central axis</span><span data-lang="zh">中心轴</span></td><td>$I = \tfrac{1}{2} M R^2$</td></tr>
+      <tr><td><span data-lang="en">Solid sphere, radius $R$</span><span data-lang="zh">实心球，半径 $R$</span></td><td><span data-lang="en">A diameter</span><span data-lang="zh">一条直径</span></td><td>$I = \tfrac{2}{5} M R^2$</td></tr>
+      <tr><td><span data-lang="en">Hoop or thin ring, radius $R$</span><span data-lang="zh">圆环或细环，半径 $R$</span></td><td><span data-lang="en">Its central axis</span><span data-lang="zh">中心轴</span></td><td>$I = M R^2$</td></tr>
+    </tbody>
+  </table></div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.2a: Point masses on a light rod</span><span data-lang="zh">例题 A4.2a：轻杆上的质点</span></summary>
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Worked Example A4.2 (point masses on a light rod)</span><span data-lang="zh">A4.2 例题（轻杆上的质点）</span></div>
     <p><span data-lang="en">Two point masses, $2.0\ \mathrm{kg}$ and $3.0\ \mathrm{kg}$, are fixed at the ends of a light (massless) rod of length $1.2\ \mathrm{m}$. Find the moment of inertia about an axis through the $2.0\ \mathrm{kg}$ mass, perpendicular to the rod.</span><span data-lang="zh">两个质点 $2.0\ \mathrm{kg}$ 与 $3.0\ \mathrm{kg}$ 固定在一根长 $1.2\ \mathrm{m}$ 的轻质（无质量）杆两端。求绕过 $2.0\ \mathrm{kg}$ 质点且垂直于杆的轴的转动惯量。</span></p>
   </div>
   <div class="worked-solution">
@@ -628,19 +891,24 @@ body.lang-zh       [data-lang="en"] { display: none; }
     $$ I = m_1 r_1^2 + m_2 r_2^2 = (2.0)(0)^2 + (3.0)(1.2)^2. $$
     <p data-lang="en"><strong>Execute.</strong> $I = 0 + (3.0)(1.44) = 4.32 \approx 4.3\ \mathrm{kg\,m^2}$.</p>
     <p data-lang="zh"><strong>求解。</strong>$I = 0 + (3.0)(1.44) = 4.32 \approx 4.3\ \mathrm{kg\,m^2}$。</p>
-    <p data-lang="en"><strong>Evaluate.</strong> A mass on the axis contributes nothing. About the rod's centre of mass instead, $I$ would be smaller, confirming that $I$ depends on the axis, not just the body.</p>
-    <p data-lang="zh"><strong>评估。</strong>轴上的质量贡献为零。若改绕杆的质心，$I$ 会更小，印证 $I$ 取决于转轴，而非仅取决于物体。</p>
+    <p data-lang="en"><strong>Evaluate.</strong> A mass on the axis contributes nothing. About an axis through the centre of mass instead ($0.72\ \mathrm{m}$ from the $2.0\ \mathrm{kg}$ mass), $I = (2.0)(0.72)^2 + (3.0)(0.48)^2 \approx 1.7\ \mathrm{kg\,m^2}$. So $I$ depends on the axis, not just the body.</p>
+    <p data-lang="zh"><strong>评估。</strong>轴上的质量贡献为零。若改绕过质心的轴（距 $2.0\ \mathrm{kg}$ 质点 $0.72\ \mathrm{m}$），$I = (2.0)(0.72)^2 + (3.0)(0.48)^2 \approx 1.7\ \mathrm{kg\,m^2}$。可见 $I$ 取决于转轴，而非仅取决于物体。</p>
   </div>
+  </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: $\sum m r^2$ for a continuous rod becomes an integral</span><span data-lang="zh">深入：连续细杆的 $\sum m r^2$ 化为积分</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">For a continuous body the sum becomes $I = \int r^2 \, dm$. For a uniform rod of length $L$, mass $M$, linear density $\lambda = M/L$, rotated about its centre:</p>
-      <p data-lang="zh">对连续物体，求和化为 $I = \int r^2 \, dm$。对长 $L$、质量 $M$、线密度 $\lambda = M/L$ 的均匀细杆绕中心：</p>
-      $$ I = \int_{-L/2}^{L/2} x^2 \, \lambda \, dx = \lambda \left[\frac{x^3}{3}\right]_{-L/2}^{L/2} = \frac{M}{L}\cdot\frac{2}{3}\left(\frac{L}{2}\right)^3 = \frac{1}{12} M L^2. $$
-      <p data-lang="en">This reproduces the data-booklet value. The IB exam never asks you to do this integral, but seeing where $\tfrac{1}{12}$ comes from makes the quoted formulae memorable.</p>
-      <p data-lang="zh">这正是数据手册的值。IB 考试不会要求做此积分，但理解 $\tfrac{1}{12}$ 的来源能帮助记住所引用的公式。</p>
-    </div>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.2b: Moving the masses inward</span><span data-lang="zh">例题 A4.2b：把质量向内移动</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">Two $0.50\ \mathrm{kg}$ masses are clamped on a light rod, each $0.40\ \mathrm{m}$ from a central axis perpendicular to the rod. They are then moved to $0.20\ \mathrm{m}$ from the axis. Find the moment of inertia before and after.</span><span data-lang="zh">两个 $0.50\ \mathrm{kg}$ 的质量夹在一根轻杆上，各距垂直于杆的中心轴 $0.40\ \mathrm{m}$。随后把它们移到距轴 $0.20\ \mathrm{m}$ 处。求移动前后的转动惯量。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> Same total mass, different distribution: use $I = \sum m r^2$ twice.</p>
+    <p data-lang="zh"><strong>识别。</strong>总质量不变，分布改变：两次使用 $I = \sum m r^2$。</p>
+    <p data-lang="en"><strong>Set up and execute.</strong></p>
+    <p data-lang="zh"><strong>列式与计算。</strong></p>
+    $$ I_1 = 2(0.50)(0.40)^2 = 0.16\ \mathrm{kg\,m^2}, \qquad I_2 = 2(0.50)(0.20)^2 = 0.040\ \mathrm{kg\,m^2}. $$
+    <p data-lang="en"><strong>Evaluate.</strong> Halving the distance divides $I$ by four, although the mass is unchanged. This is how a skater or diver changes their moment of inertia (Topic A4.5).</p>
+    <p data-lang="zh"><strong>评估。</strong>距离减半使 $I$ 变为四分之一，而质量不变。滑冰者或跳水者正是这样改变自身转动惯量的（专题 A4.5）。</p>
+  </div>
   </details>
 
   <div class="quiz" data-answer="2">
@@ -652,7 +920,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <div class="quiz-opt" data-idx="3">$0.50\ \mathrm{kg\,m^2}$</div>
     </div>
     <div class="quiz-explain correct-exp"><span data-lang="en">Solid sphere about a diameter: $I = \tfrac{2}{5} M R^2 = \tfrac{2}{5}(5.0)(0.10)^2 = (2.0)(0.010) = 0.020\ \mathrm{kg\,m^2}$.</span><span data-lang="zh">实心球绕直径：$I = \tfrac{2}{5} M R^2 = \tfrac{2}{5}(5.0)(0.10)^2 = (2.0)(0.010) = 0.020\ \mathrm{kg\,m^2}$。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">Quote $I = \tfrac{2}{5} M R^2$ from the data booklet. Watch the $R^2 = 0.010$, not $0.10$.</span><span data-lang="zh">从数据手册引用 $I = \tfrac{2}{5} M R^2$。注意 $R^2 = 0.010$，不是 $0.10$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Use the standard result $I = \tfrac{2}{5} M R^2$. Watch the $R^2 = 0.010$, not $0.10$.</span><span data-lang="zh">使用标准结果 $I = \tfrac{2}{5} M R^2$。注意 $R^2 = 0.010$，不是 $0.10$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
@@ -664,60 +932,201 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <div class="quiz-opt" data-idx="2">$1 : 1$</div>
       <div class="quiz-opt" data-idx="3">$1 : 2$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">Contribution is $m r^2$. Ratio $= m(2r)^2 : m r^2 = 4r^2 : r^2 = 4 : 1$. The $r^2$ dependence makes outer mass dominate.</span><span data-lang="zh">贡献为 $m r^2$。比值 $= m(2r)^2 : m r^2 = 4 : 1$。$r^2$ 依赖使外侧质量占主导。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">Contribution is $m r^2$. Ratio $= m(2r)^2 : m r^2 = 4r^2 : r^2 = 4 : 1$. The $r^2$ dependence makes outer mass dominate.</span><span data-lang="zh">贡献为 $m r^2$。比值 $= m(2r)^2 : m r^2 = 4r^2 : r^2 = 4 : 1$。$r^2$ 依赖使外侧质量占主导。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">$I$ contribution scales as $r^2$, so doubling the distance quadruples the contribution: $4 : 1$.</span><span data-lang="zh">$I$ 贡献随 $r^2$ 变化，距离加倍则贡献变 4 倍：$4 : 1$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
+  </div>
+
+  <details>
+    <summary><span data-lang="en">Going deeper (optional mathematical enrichment): the sum for a continuous rod becomes an integral</span><span data-lang="zh">深入（选读数学拓展）：连续细杆的求和化为积分</span></summary>
+    <div class="detail-body">
+      <p data-lang="en">For a continuous body the sum becomes $I = \int r^2 \, dm$. For a uniform rod of length $L$, mass $M$, linear density $\lambda = M/L$, rotated about its centre:</p>
+      <p data-lang="zh">对连续物体，求和化为 $I = \int r^2 \, dm$。对长 $L$、质量 $M$、线密度 $\lambda = M/L$ 的均匀细杆绕中心：</p>
+      $$ I = \int_{-L/2}^{L/2} x^2 \, \lambda \, dx = \lambda \left[\frac{x^3}{3}\right]_{-L/2}^{L/2} = \frac{M}{L}\cdot\frac{2}{3}\left(\frac{L}{2}\right)^3 = \frac{1}{12} M L^2. $$
+      <p data-lang="en">This reproduces the standard value in the table. The course itself is algebra-based, but seeing where the $\tfrac{1}{12}$ comes from makes the result memorable.</p>
+      <p data-lang="zh">这正是表中的标准值。本课程本身以代数为主，但理解 $\tfrac{1}{12}$ 的来源有助于记住这一结果。</p>
+    </div>
+  </details>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: Euler and the moment of inertia</span><span data-lang="zh">历史：欧拉与转动惯量</span></div>
+    <p data-lang="en">Leonhard Euler set out a systematic mechanics of rigid bodies in his 1765 book <em>Theoria motus corporum solidorum seu rigidorum</em>. He is usually credited with introducing the term "moment of inertia".</p>
+    <p data-lang="zh">莱昂哈德·欧拉在 1765 年的著作《刚体运动理论》（<code>Theoria motus corporum solidorum seu rigidorum</code>）中系统地建立了刚体力学。"转动惯量"（<code>moment of inertia</code>）这一术语通常被认为是他引入的。</p>
+    <p data-lang="en">Earlier, Christiaan Huygens had already met sums of the form $\sum m r^2$ in his 1673 study of swinging pendulums.</p>
+    <p data-lang="zh">更早的时候，克里斯蒂安·惠更斯在 1673 年研究摆的摆动时，就已经遇到了形如 $\sum m r^2$ 的求和。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Moment_of_inertia" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Moment of inertia</span><span data-lang="zh">维基百科：Moment of inertia（转动惯量）</span></a></p>
+  </div>
+
+  <div class="sg-examtip">
+    <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
+    <p data-lang="en">Name the axis before you calculate $I$. Measure each $r$ as the perpendicular distance from that axis, and convert centimetres to metres before squaring. When a question supplies an expression for $I$, use the one it gives.</p>
+    <p data-lang="zh">计算 $I$ 之前先写明转轴。每个 $r$ 都是到该轴的垂直距离；先把厘米换成米再平方。若题目给出了 $I$ 的表达式，就用题目给的那一个。</p>
+  </div>
+
+  <div class="sg-check">
+    <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">A uniform rod has mass $0.60\ \mathrm{kg}$ and length $1.0\ \mathrm{m}$. Using the standard results, find its moment of inertia about its centre and about one end. Explain the difference.</span><span data-lang="zh">一根均匀细杆质量 $0.60\ \mathrm{kg}$、长 $1.0\ \mathrm{m}$。用标准结果求它绕中心和绕一端的转动惯量，并解释差别。</span></summary>
+      <div class="sg-a"><p data-lang="en">About the centre: $\tfrac{1}{12}(0.60)(1.0)^2 = 0.050\ \mathrm{kg\,m^2}$. About one end: $\tfrac{1}{3}(0.60)(1.0)^2 = 0.20\ \mathrm{kg\,m^2}$, four times larger. About the end, much of the mass is far from the axis, and distant mass counts with $r^2$.</p><p data-lang="zh">绕中心：$\tfrac{1}{12}(0.60)(1.0)^2 = 0.050\ \mathrm{kg\,m^2}$。绕一端：$\tfrac{1}{3}(0.60)(1.0)^2 = 0.20\ \mathrm{kg\,m^2}$，是前者的四倍。绕一端时，很多质量离轴较远，而远处的质量按 $r^2$ 计入。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A hoop and a solid disc have the same mass and radius. Which has the larger moment of inertia about its central axis, and why?</span><span data-lang="zh">圆环与实心圆盘的质量和半径都相同。哪个绕中心轴的转动惯量更大？为什么？</span></summary>
+      <div class="sg-a"><p data-lang="en">The hoop: $MR^2$ against $\tfrac{1}{2}MR^2$, twice as large. All of the hoop's mass is at the greatest distance $R$, while much of the disc's mass is close to the axis.</p><p data-lang="zh">圆环：$MR^2$ 对 $\tfrac{1}{2}MR^2$，是圆盘的两倍。圆环的全部质量都在最远的距离 $R$ 处，而圆盘有很多质量靠近转轴。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A $0.20\ \mathrm{kg}$ bead on a light rotating rod slides from $0.10\ \mathrm{m}$ to $0.30\ \mathrm{m}$ from the axis. By what factor does its contribution to $I$ change? Give both values.</span><span data-lang="zh">一颗 $0.20\ \mathrm{kg}$ 的珠子在转动的轻杆上从距轴 $0.10\ \mathrm{m}$ 滑到 $0.30\ \mathrm{m}$。它对 $I$ 的贡献变为原来的几倍？写出前后两个值。</span></summary>
+      <div class="sg-a"><p data-lang="en">The distance triples, so the contribution rises by $3^2 = 9$: from $(0.20)(0.10)^2 = 0.0020\ \mathrm{kg\,m^2}$ to $(0.20)(0.30)^2 = 0.018\ \mathrm{kg\,m^2}$.</p><p data-lang="zh">距离变为三倍，贡献变为 $3^2 = 9$ 倍：从 $(0.20)(0.10)^2 = 0.0020\ \mathrm{kg\,m^2}$ 增至 $(0.20)(0.30)^2 = 0.018\ \mathrm{kg\,m^2}$。</p></div>
+    </details>
   </div>
 </section>
 
 <hr class="sep">
 
-<section class="section" id="s-a4-3">
+<section class="section" id="s-a4-3" data-course="hl">
   <div class="section-label"><span data-lang="en">Topic A4.3 · Rotational Kinematics</span><span data-lang="zh">Topic A4.3 · 转动运动学</span></div>
-  <h2><span data-lang="en">Rotational Kinematics — the Angular suvat</span><span data-lang="zh">转动运动学——角量 suvat</span> <span class="ib-ref">A.4 HL</span></h2>
+  <h2><span data-lang="en">Rotational Kinematics: the Angular suvat</span><span data-lang="zh">转动运动学：角量 suvat</span> <span class="ib-ref">A.4 HL</span></h2>
+
+  <div class="sg-objectives">
+    <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
+    <ul data-lang="en">
+      <li>Define angular displacement (in radians), angular velocity and angular acceleration.</li>
+      <li>Convert between linear and angular quantities with $s = r\theta$, $v = r\omega$ and $a = r\alpha$, and between revolutions per minute and $\mathrm{rad\,s^{-1}}$.</li>
+      <li>Use the equations of motion for uniform angular acceleration.</li>
+      <li>Determine the angular acceleration from the gradient, and the angular displacement from the area, of an angular velocity-time graph.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li>定义（<code>define</code>）角位移（以弧度为单位）、角速度与角加速度。</li>
+      <li>用 $s = r\theta$、$v = r\omega$、$a = r\alpha$ 在线量与角量之间换算（<code>convert</code>），并在每分钟转数与 $\mathrm{rad\,s^{-1}}$ 之间换算。</li>
+      <li>使用（<code>use</code>）匀角加速度运动方程。</li>
+      <li>由角速度-时间图像的斜率确定（<code>determine</code>）角加速度，由图线下的面积确定角位移。</li>
+    </ul>
+  </div>
 
   <div class="cram-cheat" data-lang="en">
-    <strong>Angular quantities.</strong> Angular displacement $\theta$ (rad), angular velocity $\omega = d\theta/dt$ ($\mathrm{rad\,s^{-1}}$), angular acceleration $\alpha = d\omega/dt$ ($\mathrm{rad\,s^{-2}}$).
-    <strong>Link to linear.</strong> For a point at radius $r$: $s = r\theta$, $v = r\omega$, $a_t = r\alpha$ (tangential).
-    <strong>Angular suvat (constant $\alpha$).</strong> Direct analogues of the linear suvat:
+    <strong>Angular quantities.</strong> Angular displacement $\theta$ (in radians, rad), angular velocity $\omega = \dfrac{\Delta\theta}{\Delta t}$ ($\mathrm{rad\,s^{-1}}$), angular acceleration $\alpha = \dfrac{\Delta\omega}{\Delta t}$ ($\mathrm{rad\,s^{-2}}$).
+    <strong>Link to linear.</strong> For a point at radius $r$: $s = r\theta$, $v = r\omega$, $a = r\alpha$ (tangential).
+    <strong>Angular suvat (uniform angular acceleration).</strong> Direct analogues of the linear suvat:
     $$ \omega = \omega_0 + \alpha t, \qquad \theta = \omega_0 t + \tfrac{1}{2}\alpha t^2, $$
     $$ \omega^2 = \omega_0^2 + 2\alpha\theta, \qquad \theta = \tfrac{1}{2}(\omega_0 + \omega)t. $$
     Swap $s\!\to\!\theta$, $u\!\to\!\omega_0$, $v\!\to\!\omega$, $a\!\to\!\alpha$ and every A.1 technique carries over.
   </div>
   <div class="cram-cheat" data-lang="zh">
-    <strong>角量。</strong>角位移 $\theta$（rad）、角速度 $\omega = d\theta/dt$（$\mathrm{rad\,s^{-1}}$）、角加速度 $\alpha = d\omega/dt$（$\mathrm{rad\,s^{-2}}$）。
-    <strong>与线量的关系。</strong>对半径 $r$ 处的点：$s = r\theta$、$v = r\omega$、$a_t = r\alpha$（切向）。
-    <strong>角量 suvat（恒定 $\alpha$）。</strong>线量 suvat 的直接类比：
+    <strong>角量。</strong>角位移 $\theta$（单位弧度，rad）、角速度 $\omega = \dfrac{\Delta\theta}{\Delta t}$（$\mathrm{rad\,s^{-1}}$）、角加速度 $\alpha = \dfrac{\Delta\omega}{\Delta t}$（$\mathrm{rad\,s^{-2}}$）。
+    <strong>与线量的关系。</strong>对半径 $r$ 处的点：$s = r\theta$、$v = r\omega$、$a = r\alpha$（切向）。
+    <strong>角量 suvat（匀角加速度）。</strong>线量 suvat 的直接类比：
     $$ \omega = \omega_0 + \alpha t, \qquad \theta = \omega_0 t + \tfrac{1}{2}\alpha t^2, $$
     $$ \omega^2 = \omega_0^2 + 2\alpha\theta, \qquad \theta = \tfrac{1}{2}(\omega_0 + \omega)t. $$
     把 $s\!\to\!\theta$、$u\!\to\!\omega_0$、$v\!\to\!\omega$、$a\!\to\!\alpha$ 替换，A.1 的所有技巧都适用。
   </div>
 
+  <h3><span data-lang="en">Angles in radians, and the link to linear motion</span><span data-lang="zh">以弧度计的角，以及与直线运动的联系</span></h3>
+  <p data-lang="en">One radian is the angle at which the arc length equals the radius. A full turn is $2\pi\ \mathrm{rad}$, so a rate of $N$ revolutions per minute converts as $\omega = \dfrac{2\pi N}{60}$.</p>
+  <p data-lang="zh">1 弧度（<code>radian</code>）是弧长等于半径时所对的角。转一整圈是 $2\pi\ \mathrm{rad}$，所以每分钟 $N$ 转（rpm）换算为 $\omega = \dfrac{2\pi N}{60}$。</p>
+  <p data-lang="en">Every point of a rigid body turns through the same angle in the same time, so the whole body shares one $\theta$, one $\omega$ and one $\alpha$. Points further out travel further: $s = r\theta$, $v = r\omega$ and $a = r\alpha$ hold only with $\theta$ in radians.</p>
+  <p data-lang="zh">刚体上的每一点在相同时间内转过相同的角，所以整个物体共用一个 $\theta$、一个 $\omega$ 和一个 $\alpha$。越靠外的点走得越远：$s = r\theta$、$v = r\omega$、$a = r\alpha$ 只在 $\theta$ 以弧度计时成立。</p>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Linear quantity</span><span data-lang="zh">线量</span></th><th><span data-lang="en">Angular quantity</span><span data-lang="zh">角量</span></th><th><span data-lang="en">Link at a distance from the axis</span><span data-lang="zh">距轴某处一点的关系</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Displacement $s$ in $\mathrm{m}$</span><span data-lang="zh">位移 $s$，单位 $\mathrm{m}$</span></td><td><span data-lang="en">Angular displacement $\theta$ in $\mathrm{rad}$</span><span data-lang="zh">角位移 $\theta$，单位 $\mathrm{rad}$</span></td><td>$s = r\theta$</td></tr>
+      <tr><td><span data-lang="en">Velocity $v$ in $\mathrm{m\,s^{-1}}$</span><span data-lang="zh">速度 $v$，单位 $\mathrm{m\,s^{-1}}$</span></td><td><span data-lang="en">Angular velocity $\omega$ in $\mathrm{rad\,s^{-1}}$</span><span data-lang="zh">角速度 $\omega$，单位 $\mathrm{rad\,s^{-1}}$</span></td><td>$v = r\omega$</td></tr>
+      <tr><td><span data-lang="en">Acceleration $a$ in $\mathrm{m\,s^{-2}}$</span><span data-lang="zh">加速度 $a$，单位 $\mathrm{m\,s^{-2}}$</span></td><td><span data-lang="en">Angular acceleration $\alpha$ in $\mathrm{rad\,s^{-2}}$</span><span data-lang="zh">角加速度 $\alpha$，单位 $\mathrm{rad\,s^{-2}}$</span></td><td>$a = r\alpha$</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3><span data-lang="en">Equations for uniform angular acceleration</span><span data-lang="zh">匀角加速度运动方程</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the angular suvat equations by analogy</span><span data-lang="zh">第一性原理：用类比得出角量 suvat 方程</span></div>
+    <p data-lang="en"><strong>Principle.</strong> The angular definitions have exactly the same form as the linear ones: $\omega = \Delta\theta/\Delta t$ copies $v = \Delta s/\Delta t$, and $\alpha = \Delta\omega/\Delta t$ copies $a = \Delta v/\Delta t$. So the same algebra gives the same equations. This is a mathematical analogy, not a new law of physics.</p>
+    <p data-lang="zh"><strong>原理。</strong>角量的定义与线量的定义形式完全相同：$\omega = \Delta\theta/\Delta t$ 对应 $v = \Delta s/\Delta t$，$\alpha = \Delta\omega/\Delta t$ 对应 $a = \Delta v/\Delta t$。所以同样的代数推导给出同样形式的方程。这是数学上的类比，而不是新的物理定律。</p>
+    <p data-lang="en">With uniform angular acceleration, $\alpha = (\omega - \omega_0)/t$. Rearranging gives the first equation:</p>
+    <p data-lang="zh">在匀角加速度下，$\alpha = (\omega - \omega_0)/t$。整理得到第一个方程：</p>
+    $$ \omega = \omega_0 + \alpha t. $$
+    <p data-lang="en">Because $\omega$ changes at a steady rate, its average is halfway between the start and end values, $\tfrac{1}{2}(\omega_0 + \omega)$. Angle turned is average angular velocity times time:</p>
+    <p data-lang="zh">由于 $\omega$ 匀速变化，它的平均值正好是始末值的中点 $\tfrac{1}{2}(\omega_0 + \omega)$。转过的角等于平均角速度乘时间：</p>
+    $$ \theta = \tfrac{1}{2}(\omega_0 + \omega)t. $$
+    <p data-lang="en">Substitute $\omega = \omega_0 + \alpha t$ to get $\theta = \omega_0 t + \tfrac{1}{2}\alpha t^2$. Substitute $t = (\omega - \omega_0)/\alpha$ instead to eliminate time: $\theta = \dfrac{(\omega + \omega_0)(\omega - \omega_0)}{2\alpha}$, which rearranges to $\omega^2 = \omega_0^2 + 2\alpha\theta$.</p>
+    <p data-lang="zh">代入 $\omega = \omega_0 + \alpha t$，得 $\theta = \omega_0 t + \tfrac{1}{2}\alpha t^2$。若改为代入 $t = (\omega - \omega_0)/\alpha$ 以消去时间：$\theta = \dfrac{(\omega + \omega_0)(\omega - \omega_0)}{2\alpha}$，整理即得 $\omega^2 = \omega_0^2 + 2\alpha\theta$。</p>
+    <p data-lang="en">All four equations need $\alpha$ to be constant, just as the linear suvat need constant $a$.</p>
+    <p data-lang="zh">这四个方程都要求 $\alpha$ 恒定，正如线量 suvat 要求 $a$ 恒定。</p>
+  </div>
+
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 440 260" role="img" aria-label="Angular velocity against time for a wheel that starts from rest. The graph is a straight line from zero to 12 radians per second at 4.0 seconds. A gradient triangle above the line shows a rise of 6.0 radians per second over 2.0 seconds, so the angular acceleration is 3.0 radians per second squared. The shaded triangle under the line has an area of 24 radians, the angular displacement.">
+    <path class="fill1" d="M 48.00,222.00 L 48.00,222.00 L 121.60,183.60 L 195.20,145.20 L 268.80,106.80 L 342.40,68.40 L 342.40,222.00 Z"/>
+    <line class="ax" x1="48.0" y1="222.0" x2="416.0" y2="222.0"/>
+    <polyline class="ax" points="408.5,225.6 416.0,222.0 408.5,218.4"/>
+    <line class="ax" x1="48.0" y1="222.0" x2="48.0" y2="30.0"/>
+    <polyline class="ax" points="51.6,37.5 48.0,30.0 44.4,37.5"/>
+    <text class="lbl" data-lang="en" x="232.0" y="254.0" text-anchor="middle">t / s</text><text class="lbl" data-lang="zh" x="232.0" y="254.0" text-anchor="middle">t / s</text>
+    <text class="lbl" data-lang="en" x="42.0" y="22.0" text-anchor="start">ω / rad s⁻¹</text><text class="lbl" data-lang="zh" x="42.0" y="22.0" text-anchor="start">ω / rad s⁻¹</text>
+    <line class="ax" x1="48.0" y1="218.5" x2="48.0" y2="225.5"/>
+    <text class="mut" data-lang="en" x="48.0" y="237.0" text-anchor="middle">0</text><text class="mut" data-lang="zh" x="48.0" y="237.0" text-anchor="middle">0</text>
+    <line class="ax" x1="121.6" y1="218.5" x2="121.6" y2="225.5"/>
+    <text class="mut" data-lang="en" x="121.6" y="237.0" text-anchor="middle">1.0</text><text class="mut" data-lang="zh" x="121.6" y="237.0" text-anchor="middle">1.0</text>
+    <line class="ax" x1="195.2" y1="218.5" x2="195.2" y2="225.5"/>
+    <text class="mut" data-lang="en" x="195.2" y="237.0" text-anchor="middle">2.0</text><text class="mut" data-lang="zh" x="195.2" y="237.0" text-anchor="middle">2.0</text>
+    <line class="ax" x1="268.8" y1="218.5" x2="268.8" y2="225.5"/>
+    <text class="mut" data-lang="en" x="268.8" y="237.0" text-anchor="middle">3.0</text><text class="mut" data-lang="zh" x="268.8" y="237.0" text-anchor="middle">3.0</text>
+    <line class="ax" x1="342.4" y1="218.5" x2="342.4" y2="225.5"/>
+    <text class="mut" data-lang="en" x="342.4" y="237.0" text-anchor="middle">4.0</text><text class="mut" data-lang="zh" x="342.4" y="237.0" text-anchor="middle">4.0</text>
+    <line class="ax" x1="44.5" y1="222.0" x2="51.5" y2="222.0"/>
+    <line class="ax" x1="44.5" y1="183.6" x2="51.5" y2="183.6"/>
+    <text class="mut" data-lang="en" x="41.0" y="187.6" text-anchor="end">3</text><text class="mut" data-lang="zh" x="41.0" y="187.6" text-anchor="end">3</text>
+    <line class="ax" x1="44.5" y1="145.2" x2="51.5" y2="145.2"/>
+    <text class="mut" data-lang="en" x="41.0" y="149.2" text-anchor="end">6</text><text class="mut" data-lang="zh" x="41.0" y="149.2" text-anchor="end">6</text>
+    <line class="ax" x1="44.5" y1="106.8" x2="51.5" y2="106.8"/>
+    <text class="mut" data-lang="en" x="41.0" y="110.8" text-anchor="end">9</text><text class="mut" data-lang="zh" x="41.0" y="110.8" text-anchor="end">9</text>
+    <line class="ax" x1="44.5" y1="68.4" x2="51.5" y2="68.4"/>
+    <text class="mut" data-lang="en" x="41.0" y="72.4" text-anchor="end">12</text><text class="mut" data-lang="zh" x="41.0" y="72.4" text-anchor="end">12</text>
+    <line class="grid dash" x1="342.4" y1="222.0" x2="342.4" y2="68.4"/>
+    <line class="grid dash" x1="48.0" y1="68.4" x2="342.4" y2="68.4"/>
+    <path class="c1" d="M 48.00,222.00 L 84.80,202.80 L 121.60,183.60 L 158.40,164.40 L 195.20,145.20 L 232.00,126.00 L 268.80,106.80 L 305.60,87.60 L 342.40,68.40"/>
+    <line class="c2 dash" x1="158.4" y1="164.4" x2="158.4" y2="87.6"/>
+    <line class="c2 dash" x1="158.4" y1="87.6" x2="305.6" y2="87.6"/>
+    <text class="c2t" data-lang="en" x="152.5" y="117.0" text-anchor="end">Δω = 6.0</text><text class="c2t" data-lang="zh" x="152.5" y="117.0" text-anchor="end">Δω = 6.0</text>
+    <text class="c2t" data-lang="en" x="152.5" y="133.7" text-anchor="end">rad s⁻¹</text><text class="c2t" data-lang="zh" x="152.5" y="133.7" text-anchor="end">rad s⁻¹</text>
+    <text class="c2t" data-lang="en" x="232.0" y="79.9" text-anchor="middle">Δt = 2.0 s</text><text class="c2t" data-lang="zh" x="232.0" y="79.9" text-anchor="middle">Δt = 2.0 s</text>
+    <text class="c2t" data-lang="en" x="232.0" y="47.9" text-anchor="middle">gradient = α = 3.0 rad s⁻²</text><text class="c2t" data-lang="zh" x="232.0" y="47.9" text-anchor="middle">斜率 = α = 3.0 rad s⁻²</text>
+    <text class="lbl" data-lang="en" x="250.4" y="193.8" text-anchor="middle">area = Δθ = 24 rad</text><text class="lbl" data-lang="zh" x="250.4" y="193.8" text-anchor="middle">面积 = Δθ = 24 rad</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 2. Angular velocity against time for the wheel in Worked Example A4.3a. The gradient of the line is the angular acceleration, $\alpha = 6.0 / 2.0 = 3.0\ \mathrm{rad\,s^{-2}}$. The shaded area under the line is the angular displacement, $\Delta\theta = \tfrac{1}{2}(4.0)(12) = 24\ \mathrm{rad}$. Both values are printed on the figure.</span><span data-lang="zh">图 2. 例题 A4.3a 中轮子的角速度随时间变化的图像。直线的斜率就是角加速度，$\alpha = 6.0 / 2.0 = 3.0\ \mathrm{rad\,s^{-2}}$。直线下的阴影面积就是角位移，$\Delta\theta = \tfrac{1}{2}(4.0)(12) = 24\ \mathrm{rad}$。两个数值都标在图上。</span></figcaption>
+  </figure>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.3a: A spinning-up wheel</span><span data-lang="zh">例题 A4.3a：加速旋转的轮子</span></summary>
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Worked Example A4.3 (a spinning-up wheel)</span><span data-lang="zh">A4.3 例题（加速旋转的轮子）</span></div>
-    <p><span data-lang="en">A wheel starts from rest and accelerates uniformly to $12\ \mathrm{rad\,s^{-1}}$ in $4.0\ \mathrm{s}$. Find the angular acceleration and the number of revolutions made.</span><span data-lang="zh">一个轮子从静止开始均匀加速，在 $4.0\ \mathrm{s}$ 内达到 $12\ \mathrm{rad\,s^{-1}}$。求角加速度与转过的圈数。</span></p>
+    <p><span data-lang="en">A wheel starts from rest and accelerates uniformly to $12\ \mathrm{rad\,s^{-1}}$ in $4.0\ \mathrm{s}$ (Figure 2). Find the angular acceleration and the number of revolutions made.</span><span data-lang="zh">一个轮子从静止开始均匀加速，在 $4.0\ \mathrm{s}$ 内达到 $12\ \mathrm{rad\,s^{-1}}$（图 2）。求角加速度与转过的圈数。</span></p>
   </div>
   <div class="worked-solution">
-    <p data-lang="en"><strong>Identify.</strong> Constant $\alpha$, so use angular suvat. Known: $\omega_0 = 0$, $\omega = 12$, $t = 4.0$. Find $\alpha$ and $\theta$.</p>
-    <p data-lang="zh"><strong>识别。</strong>恒定 $\alpha$，用角量 suvat。已知：$\omega_0 = 0$、$\omega = 12$、$t = 4.0$。求 $\alpha$ 与 $\theta$。</p>
+    <p data-lang="en"><strong>Identify.</strong> Constant $\alpha$, so use angular suvat. Known: $\omega_0 = 0$, $\omega = 12\ \mathrm{rad\,s^{-1}}$, $t = 4.0\ \mathrm{s}$. Find $\alpha$ and $\theta$.</p>
+    <p data-lang="zh"><strong>识别。</strong>恒定 $\alpha$，用角量 suvat。已知：$\omega_0 = 0$、$\omega = 12\ \mathrm{rad\,s^{-1}}$、$t = 4.0\ \mathrm{s}$。求 $\alpha$ 与 $\theta$。</p>
     <p data-lang="en"><strong>Set up.</strong> $\omega = \omega_0 + \alpha t$ gives $\alpha$; $\theta = \tfrac{1}{2}(\omega_0 + \omega)t$ gives the angle.</p>
     <p data-lang="zh"><strong>列式。</strong>$\omega = \omega_0 + \alpha t$ 求 $\alpha$；$\theta = \tfrac{1}{2}(\omega_0 + \omega)t$ 求角度。</p>
     $$ \alpha = \frac{\omega - \omega_0}{t} = \frac{12 - 0}{4.0} = 3.0\ \mathrm{rad\,s^{-2}}. $$
     $$ \theta = \tfrac{1}{2}(0 + 12)(4.0) = 24\ \mathrm{rad}. $$
-    <p data-lang="en"><strong>Execute.</strong> Revolutions $= \theta / 2\pi = 24 / (2\pi) \approx 3.8\ \text{rev}$.</p>
-    <p data-lang="zh"><strong>求解。</strong>圈数 $= \theta / 2\pi = 24 / (2\pi) \approx 3.8\ \text{圈}$。</p>
-    <p data-lang="en"><strong>Evaluate.</strong> $24\ \mathrm{rad}$ is a little under 4 full turns — sensible for a wheel reaching about 2 turns per second after 4 seconds.</p>
-    <p data-lang="zh"><strong>评估。</strong>$24\ \mathrm{rad}$ 略少于 4 整圈——对一个 4 秒后约每秒 2 圈的轮子是合理的。</p>
+    <p data-lang="en"><strong>Execute.</strong> Revolutions $= \theta / 2\pi = 24 / (2\pi) \approx 3.8$ revolutions.</p>
+    <p data-lang="zh"><strong>求解。</strong>圈数 $= \theta / 2\pi = 24 / (2\pi) \approx 3.8$ 圈。</p>
+    <p data-lang="en"><strong>Evaluate.</strong> On Figure 2 the gradient is $3.0\ \mathrm{rad\,s^{-2}}$ and the shaded area is $24\ \mathrm{rad}$: the same answers. $24\ \mathrm{rad}$ is a little under 4 full turns, sensible for a wheel reaching about 2 turns per second after 4 seconds.</p>
+    <p data-lang="zh"><strong>评估。</strong>在图 2 上，斜率为 $3.0\ \mathrm{rad\,s^{-2}}$，阴影面积为 $24\ \mathrm{rad}$：结果相同。$24\ \mathrm{rad}$ 略少于 4 整圈，对一个 4 秒后约每秒 2 圈的轮子是合理的。</p>
   </div>
+  </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: angular suvat is exactly the linear suvat in disguise</span><span data-lang="zh">深入：角量 suvat 实为线量 suvat 的化身</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Because $\omega = d\theta/dt$ and $\alpha = d\omega/dt$ are the rotational copies of $v = ds/dt$ and $a = dv/dt$, every derivation from A.1 transfers symbol-for-symbol. Integrating $\alpha = $ const once gives $\omega = \omega_0 + \alpha t$; integrating again gives $\theta = \omega_0 t + \tfrac{1}{2}\alpha t^2$. Eliminating $t$ yields $\omega^2 = \omega_0^2 + 2\alpha\theta$.</p>
-      <p data-lang="zh">由于 $\omega = d\theta/dt$、$\alpha = d\omega/dt$ 是 $v = ds/dt$、$a = dv/dt$ 的转动版本，A.1 的每个推导都可逐符号迁移。对常数 $\alpha$ 积一次得 $\omega = \omega_0 + \alpha t$；再积一次得 $\theta = \omega_0 t + \tfrac{1}{2}\alpha t^2$；消去 $t$ 得 $\omega^2 = \omega_0^2 + 2\alpha\theta$。</p>
-      <p data-lang="en">The only caveat: these hold only while $\alpha$ is constant. A torque that changes with angle (e.g. a spring-driven wheel) breaks them, just as variable acceleration breaks the linear suvat.</p>
-      <p data-lang="zh">唯一须注意：这些式子仅在 $\alpha$ 恒定时成立。随角度变化的力矩（如弹簧驱动的轮）会使其失效，正如变加速度使线量 suvat 失效一样。</p>
-    </div>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.3b: A disc braking to rest</span><span data-lang="zh">例题 A4.3b：圆盘制动到停止</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">A disc of radius $0.20\ \mathrm{m}$ spins at $30\ \mathrm{rad\,s^{-1}}$. A brake gives it a uniform angular acceleration of $-2.5\ \mathrm{rad\,s^{-2}}$. Find the angle it turns through before stopping, the time taken, and the initial speed and tangential acceleration of a point on its rim.</span><span data-lang="zh">半径 $0.20\ \mathrm{m}$ 的圆盘以 $30\ \mathrm{rad\,s^{-1}}$ 旋转。制动使它获得 $-2.5\ \mathrm{rad\,s^{-2}}$ 的匀角加速度。求它停止前转过的角度、所用时间，以及轮缘上一点的初速度与切向加速度。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> Uniform angular acceleration with no time given, so use $\omega^2 = \omega_0^2 + 2\alpha\theta$ first.</p>
+    <p data-lang="zh"><strong>识别。</strong>匀角加速度，且未给时间，所以先用 $\omega^2 = \omega_0^2 + 2\alpha\theta$。</p>
+    <p data-lang="en"><strong>Set up.</strong> $\omega_0 = 30\ \mathrm{rad\,s^{-1}}$, $\omega = 0$, $\alpha = -2.5\ \mathrm{rad\,s^{-2}}$, $r = 0.20\ \mathrm{m}$.</p>
+    <p data-lang="zh"><strong>列式。</strong>$\omega_0 = 30\ \mathrm{rad\,s^{-1}}$、$\omega = 0$、$\alpha = -2.5\ \mathrm{rad\,s^{-2}}$、$r = 0.20\ \mathrm{m}$。</p>
+    <p data-lang="en"><strong>Execute.</strong></p>
+    <p data-lang="zh"><strong>计算。</strong></p>
+    $$ \theta = \frac{\omega^2 - \omega_0^2}{2\alpha} = \frac{0 - 900}{2(-2.5)} = 180\ \mathrm{rad}, \qquad t = \frac{\omega - \omega_0}{\alpha} = \frac{0 - 30}{-2.5} = 12\ \mathrm{s}. $$
+    $$ v = r\omega_0 = (0.20)(30) = 6.0\ \mathrm{m\,s^{-1}}, \qquad a = r\alpha = (0.20)(-2.5) = -0.50\ \mathrm{m\,s^{-2}}. $$
+    <p data-lang="en"><strong>Evaluate.</strong> $180\ \mathrm{rad}$ is about $29$ revolutions. Check with the average: $\theta = \tfrac{1}{2}(30 + 0)(12) = 180\ \mathrm{rad}$. The negative signs mean the disc is slowing down.</p>
+    <p data-lang="zh"><strong>评估。</strong>$180\ \mathrm{rad}$ 约为 $29$ 圈。用平均值验算：$\theta = \tfrac{1}{2}(30 + 0)(12) = 180\ \mathrm{rad}$。负号表示圆盘在减速。</p>
+  </div>
   </details>
 
   <div class="quiz" data-answer="1">
@@ -745,74 +1154,129 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <div class="quiz-explain wrong-exp"><span data-lang="en">Use $v = r\omega$, so $\omega = v/r$. Dividing by a radius smaller than 1 makes $\omega$ larger than $v$.</span><span data-lang="zh">用 $v = r\omega$，故 $\omega = v/r$。除以小于 1 的半径使 $\omega$ 大于 $v$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
+
+  <details>
+    <summary><span data-lang="en">Going deeper (optional mathematical enrichment): the calculus view of the angular suvat</span><span data-lang="zh">深入（选读数学拓展）：角量 suvat 的微积分视角</span></summary>
+    <div class="detail-body">
+      <p data-lang="en">In calculus notation $\omega = d\theta/dt$ and $\alpha = d\omega/dt$, the rotational copies of $v = ds/dt$ and $a = dv/dt$. Integrating a constant $\alpha$ once gives $\omega = \omega_0 + \alpha t$; integrating again gives $\theta = \omega_0 t + \tfrac{1}{2}\alpha t^2$. Eliminating $t$ yields $\omega^2 = \omega_0^2 + 2\alpha\theta$.</p>
+      <p data-lang="zh">用微积分记号，$\omega = d\theta/dt$、$\alpha = d\omega/dt$，是 $v = ds/dt$、$a = dv/dt$ 的转动版本。对常数 $\alpha$ 积分一次得 $\omega = \omega_0 + \alpha t$；再积分一次得 $\theta = \omega_0 t + \tfrac{1}{2}\alpha t^2$；消去 $t$ 得 $\omega^2 = \omega_0^2 + 2\alpha\theta$。</p>
+      <p data-lang="en">The only caveat: these hold only while $\alpha$ is constant. A torque that changes with angle (for example a spring-driven wheel) breaks them, just as variable acceleration breaks the linear suvat.</p>
+      <p data-lang="zh">唯一须注意：这些式子仅在 $\alpha$ 恒定时成立。随角度变化的力矩（例如弹簧驱动的轮）会使其失效，正如变加速度使线量 suvat 失效一样。</p>
+    </div>
+  </details>
+
+  <div class="sg-examtip">
+    <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
+    <p data-lang="en">List the five angular quantities ($\theta$, $\omega_0$, $\omega$, $\alpha$, $t$), mark the one you do not need, and pick the equation without it. Convert revolutions and rpm to radians first. When a body slows down, give $\alpha$ a negative sign. Divide an angle by $2\pi$ only at the end, if revolutions are asked for.</p>
+    <p data-lang="zh">列出五个角量（$\theta$、$\omega_0$、$\omega$、$\alpha$、$t$），划掉不需要的那个，选不含它的方程。先把圈数和 rpm 换成弧度。物体减速时，$\alpha$ 取负号。只有题目要求圈数时，才在最后把角度除以 $2\pi$。</p>
+  </div>
+
+  <div class="sg-check">
+    <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">Define angular velocity. A drill turns at 300 revolutions per minute: find its angular velocity in $\mathrm{rad\,s^{-1}}$.</span><span data-lang="zh">给出角速度的定义。一台电钻每分钟转 300 圈：求它的角速度（单位 $\mathrm{rad\,s^{-1}}$）。</span></summary>
+      <div class="sg-a"><p data-lang="en">Angular velocity is the rate of change of angular displacement, $\omega = \Delta\theta/\Delta t$, in radians per second. Here $\omega = \dfrac{2\pi \times 300}{60} = 10\pi \approx 31\ \mathrm{rad\,s^{-1}}$: each revolution is $2\pi$ radians and each minute is $60$ seconds.</p><p data-lang="zh">角速度是角位移的变化率，$\omega = \Delta\theta/\Delta t$，单位为弧度每秒。这里 $\omega = \dfrac{2\pi \times 300}{60} = 10\pi \approx 31\ \mathrm{rad\,s^{-1}}$：每圈是 $2\pi$ 弧度，每分钟是 $60$ 秒。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">An angular velocity-time graph is a straight line from $5.0\ \mathrm{rad\,s^{-1}}$ at $t = 0$ to $15\ \mathrm{rad\,s^{-1}}$ at $t = 4.0\ \mathrm{s}$. Find the angular acceleration and the angular displacement.</span><span data-lang="zh">某角速度-时间图像是一条直线，从 $t = 0$ 时的 $5.0\ \mathrm{rad\,s^{-1}}$ 到 $t = 4.0\ \mathrm{s}$ 时的 $15\ \mathrm{rad\,s^{-1}}$。求角加速度与角位移。</span></summary>
+      <div class="sg-a"><p data-lang="en">Angular acceleration is the rate of change of angular velocity, so it is the gradient: $\alpha = \dfrac{15 - 5.0}{4.0} = 2.5\ \mathrm{rad\,s^{-2}}$. The angular displacement (angle turned) is the area under the line, a trapezium: $\Delta\theta = \tfrac{1}{2}(5.0 + 15)(4.0) = 40\ \mathrm{rad}$.</p><p data-lang="zh">角加速度是角速度的变化率，所以它等于斜率：$\alpha = \dfrac{15 - 5.0}{4.0} = 2.5\ \mathrm{rad\,s^{-2}}$。角位移（转过的角）等于图线下的面积，即一个梯形：$\Delta\theta = \tfrac{1}{2}(5.0 + 15)(4.0) = 40\ \mathrm{rad}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A fan spinning at $40\ \mathrm{rad\,s^{-1}}$ is switched off and slows with a uniform angular acceleration of magnitude $2.0\ \mathrm{rad\,s^{-2}}$. How long does it take to stop, and through what angle does it turn?</span><span data-lang="zh">以 $40\ \mathrm{rad\,s^{-1}}$ 旋转的风扇断电后以大小为 $2.0\ \mathrm{rad\,s^{-2}}$ 的匀角加速度减速。它要多久停下？转过多大的角？</span></summary>
+      <div class="sg-a"><p data-lang="en">$t = \dfrac{0 - 40}{-2.0} = 20\ \mathrm{s}$. $\theta = \tfrac{1}{2}(40 + 0)(20) = 400\ \mathrm{rad}$, about $64$ revolutions.</p><p data-lang="zh">$t = \dfrac{0 - 40}{-2.0} = 20\ \mathrm{s}$。$\theta = \tfrac{1}{2}(40 + 0)(20) = 400\ \mathrm{rad}$，约 $64$ 圈。</p></div>
+    </details>
+  </div>
 </section>
 
 <hr class="sep">
 
-<section class="section" id="s-a4-4">
+<section class="section" id="s-a4-4" data-course="hl">
   <div class="section-label"><span data-lang="en">Topic A4.4 · Newton's Second Law for Rotation</span><span data-lang="zh">Topic A4.4 · 转动的牛顿第二定律</span></div>
   <h2><span data-lang="en">Newton's Second Law for Rotation: $\tau = I\alpha$</span><span data-lang="zh">转动的牛顿第二定律：$\tau = I\alpha$</span> <span class="ib-ref">A.4 HL</span></h2>
 
-  <div class="cram-cheat" data-lang="en">
-    <strong>The rotational $F = ma$.</strong> From the data booklet, <code>$\tau = I\alpha$</code>: net torque equals moment of inertia times angular acceleration.
-    $$ \Sigma\tau = I\alpha. $$
-    This is the exact mirror of $\Sigma F = ma$: torque plays the role of force, $I$ the role of mass, $\alpha$ the role of acceleration.
-    <strong>The analogy table.</strong>
-    <div class="table-wrap" style="margin-top:10px;">
-    <table>
-      <tr><th>Translation</th><th>Rotation</th></tr>
-      <tr><td>$x$ (displacement)</td><td>$\theta$ (angle)</td></tr>
-      <tr><td>$v$ (velocity)</td><td>$\omega$ (angular velocity)</td></tr>
-      <tr><td>$a$ (acceleration)</td><td>$\alpha$ (angular acceleration)</td></tr>
-      <tr><td>$m$ (mass)</td><td>$I$ (moment of inertia)</td></tr>
-      <tr><td>$F = ma$</td><td>$\tau = I\alpha$</td></tr>
-      <tr><td>$p = mv$</td><td>$L = I\omega$</td></tr>
-      <tr><td>$E_k = \tfrac12 mv^2$</td><td>$E_k = \tfrac12 I\omega^2$</td></tr>
-    </table>
-    </div>
-  </div>
-  <div class="cram-cheat" data-lang="zh">
-    <strong>转动版 $F = ma$。</strong>数据手册：<code>$\tau = I\alpha$</code>：合力矩等于转动惯量乘以角加速度。
-    $$ \Sigma\tau = I\alpha. $$
-    这是 $\Sigma F = ma$ 的精确镜像：力矩对应力，$I$ 对应质量，$\alpha$ 对应加速度。
-    <strong>类比表。</strong>
-    <div class="table-wrap" style="margin-top:10px;">
-    <table>
-      <tr><th>平动</th><th>转动</th></tr>
-      <tr><td>$x$（位移）</td><td>$\theta$（角度）</td></tr>
-      <tr><td>$v$（速度）</td><td>$\omega$（角速度）</td></tr>
-      <tr><td>$a$（加速度）</td><td>$\alpha$（角加速度）</td></tr>
-      <tr><td>$m$（质量）</td><td>$I$（转动惯量）</td></tr>
-      <tr><td>$F = ma$</td><td>$\tau = I\alpha$</td></tr>
-      <tr><td>$p = mv$</td><td>$L = I\omega$</td></tr>
-      <tr><td>$E_k = \tfrac12 mv^2$</td><td>$E_k = \tfrac12 I\omega^2$</td></tr>
-    </table>
-    </div>
+  <div class="sg-objectives">
+    <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
+    <ul data-lang="en">
+      <li>State Newton's second law for rotation, $\Sigma\tau = I\alpha$, and compare it with $\Sigma F = ma$.</li>
+      <li>Calculate the resultant torque, the moment of inertia or the angular acceleration from $\Sigma\tau = I\alpha$, including a resisting (friction) torque.</li>
+      <li>Combine $\Sigma\tau = I\alpha$ with the equations for uniform angular acceleration.</li>
+      <li>Solve problems that link a translating body to a rotating one through $a = r\alpha$.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li>陈述（<code>state</code>）转动的牛顿第二定律 $\Sigma\tau = I\alpha$，并与 $\Sigma F = ma$ 比较（<code>compare</code>）。</li>
+      <li>由 $\Sigma\tau = I\alpha$ 计算（<code>calculate</code>）合力矩、转动惯量或角加速度，包括有阻力（摩擦）力矩的情形。</li>
+      <li>把 $\Sigma\tau = I\alpha$ 与匀角加速度运动方程结合使用（<code>combine</code>）。</li>
+      <li>求解（<code>solve</code>）通过 $a = r\alpha$ 把平动物体与转动物体联系起来的问题。</li>
+    </ul>
   </div>
 
+  <div class="cram-cheat" data-lang="en">
+    <strong>The rotational $F = ma$.</strong> <code>$\tau = I\alpha$</code>: the resultant torque equals moment of inertia times angular acceleration.
+    $$ \Sigma\tau = I\alpha. $$
+    This is the exact mirror of $\Sigma F = ma$: torque plays the role of force, $I$ the role of mass, $\alpha$ the role of acceleration. The torque and $I$ must be about the same axis.
+  </div>
+  <div class="cram-cheat" data-lang="zh">
+    <strong>转动版 $F = ma$。</strong><code>$\tau = I\alpha$</code>：合力矩等于转动惯量乘以角加速度。
+    $$ \Sigma\tau = I\alpha. $$
+    这是 $\Sigma F = ma$ 的精确镜像：力矩对应力，$I$ 对应质量，$\alpha$ 对应加速度。力矩与 $I$ 必须对同一转轴计算。
+  </div>
+
+  <h3><span data-lang="en">The translation-rotation analogy</span><span data-lang="zh">平动与转动的类比</span></h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Idea</span><span data-lang="zh">概念</span></th><th><span data-lang="en">Translation</span><span data-lang="zh">平动</span></th><th><span data-lang="en">Rotation</span><span data-lang="zh">转动</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Position</span><span data-lang="zh">位置</span></td><td><span data-lang="en">$x$ (displacement)</span><span data-lang="zh">$x$（位移）</span></td><td><span data-lang="en">$\theta$ (angle)</span><span data-lang="zh">$\theta$（角度）</span></td></tr>
+      <tr><td><span data-lang="en">Rate of change of position</span><span data-lang="zh">位置的变化率</span></td><td><span data-lang="en">$v$ (velocity)</span><span data-lang="zh">$v$（速度）</span></td><td><span data-lang="en">$\omega$ (angular velocity)</span><span data-lang="zh">$\omega$（角速度）</span></td></tr>
+      <tr><td><span data-lang="en">Rate of change of velocity</span><span data-lang="zh">速度的变化率</span></td><td><span data-lang="en">$a$ (acceleration)</span><span data-lang="zh">$a$（加速度）</span></td><td><span data-lang="en">$\alpha$ (angular acceleration)</span><span data-lang="zh">$\alpha$（角加速度）</span></td></tr>
+      <tr><td><span data-lang="en">Inertia</span><span data-lang="zh">惯性</span></td><td><span data-lang="en">$m$ (mass)</span><span data-lang="zh">$m$（质量）</span></td><td><span data-lang="en">$I$ (moment of inertia)</span><span data-lang="zh">$I$（转动惯量）</span></td></tr>
+      <tr><td><span data-lang="en">Second law</span><span data-lang="zh">第二定律</span></td><td>$F = ma$</td><td>$\tau = I\alpha$</td></tr>
+      <tr><td><span data-lang="en">Momentum</span><span data-lang="zh">动量</span></td><td>$p = mv$</td><td>$L = I\omega$</td></tr>
+      <tr><td><span data-lang="en">Kinetic energy</span><span data-lang="zh">动能</span></td><td>$E_k = \tfrac12 mv^2$</td><td>$E_k = \tfrac12 I\omega^2$</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: the rotational second law from Newton's second law for each particle</span><span data-lang="zh">第一性原理：由每个粒子的牛顿第二定律推出转动定律</span></div>
+    <p data-lang="en"><strong>Principle.</strong> Treat the body as a set of particles. In a rigid body every particle has the same angular acceleration $\alpha$. Particle $i$ at radius $r_i$ has tangential acceleration $a_i = r_i\alpha$.</p>
+    <p data-lang="zh"><strong>原理。</strong>把物体看作一组粒子。刚体中每个粒子的角加速度 $\alpha$ 都相同。半径 $r_i$ 处的粒子 $i$ 的切向加速度为 $a_i = r_i\alpha$。</p>
+    <p data-lang="en">Newton's second law for that particle needs a tangential force $F_i = m_i a_i = m_i r_i \alpha$. Its torque about the axis is $\tau_i = F_i r_i = m_i r_i^2 \alpha$. Summing over all particles:</p>
+    <p data-lang="zh">对该粒子用牛顿第二定律，需要切向力 $F_i = m_i a_i = m_i r_i \alpha$。它对转轴的力矩为 $\tau_i = F_i r_i = m_i r_i^2 \alpha$。对所有粒子求和：</p>
+    $$ \Sigma\tau = \left(\sum_i m_i r_i^2\right)\alpha = I\alpha. $$
+    <p data-lang="en">The bracket is exactly $I = \sum m r^2$. So the moment of inertia is what appears when you add up the torques needed to give every particle the same angular acceleration. Internal forces between particles come in equal and opposite pairs, so only external torques remain in $\Sigma\tau$.</p>
+    <p data-lang="zh">括号正是 $I = \sum m r^2$。故转动惯量正是把"使每个粒子获得相同角加速度所需的力矩"加起来时出现的量。粒子之间的内力成对出现、大小相等方向相反，所以 $\Sigma\tau$ 中只剩外力矩。</p>
+  </div>
+
+  <h3><span data-lang="en">Worked examples: single bodies</span><span data-lang="zh">例题：单个物体</span></h3>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.4a: Torque on a disc</span><span data-lang="zh">例题 A4.4a：圆盘上的力矩</span></summary>
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Worked Example A4.4 (torque on a disc)</span><span data-lang="zh">A4.4 例题（圆盘上的力矩）</span></div>
-    <p><span data-lang="en">A solid disc of mass $4.0\ \mathrm{kg}$ and radius $0.30\ \mathrm{m}$ is free to rotate about its central axis. A constant tangential force of $6.0\ \mathrm{N}$ is applied at the rim. Find the angular acceleration.</span><span data-lang="zh">一个质量 $4.0\ \mathrm{kg}$、半径 $0.30\ \mathrm{m}$ 的实心圆盘可绕中心轴自由转动。在轮缘施加恒定切向力 $6.0\ \mathrm{N}$。求角加速度。</span></p>
+    <p><span data-lang="en">A solid disc of mass $4.0\ \mathrm{kg}$ and radius $0.30\ \mathrm{m}$ is free to rotate about its central axis. A constant tangential force of $6.0\ \mathrm{N}$ is applied at the rim. Find the angular acceleration (standard result for a solid disc: $I = \tfrac{1}{2}MR^2$).</span><span data-lang="zh">一个质量 $4.0\ \mathrm{kg}$、半径 $0.30\ \mathrm{m}$ 的实心圆盘可绕中心轴自由转动。在轮缘施加恒定切向力 $6.0\ \mathrm{N}$。求角加速度（实心圆盘的标准结果：$I = \tfrac{1}{2}MR^2$）。</span></p>
   </div>
   <div class="worked-solution">
-    <p data-lang="en"><strong>Identify.</strong> Rotational dynamics: $\tau = I\alpha$. Need $\tau$ from the force and $I$ from the data booklet.</p>
-    <p data-lang="zh"><strong>识别。</strong>转动动力学：$\tau = I\alpha$。由力求 $\tau$，由数据手册求 $I$。</p>
+    <p data-lang="en"><strong>Identify.</strong> Rotational dynamics: $\tau = I\alpha$. Find $\tau$ from the force and $I$ from the standard result.</p>
+    <p data-lang="zh"><strong>识别。</strong>转动动力学：$\tau = I\alpha$。由力求 $\tau$，由标准结果求 $I$。</p>
     <p data-lang="en"><strong>Set up.</strong> Tangential force at the rim ($\theta = 90^{\circ}$): $\tau = Fr = (6.0)(0.30) = 1.8\ \mathrm{N\,m}$. Solid disc: $I = \tfrac{1}{2}MR^2 = \tfrac{1}{2}(4.0)(0.30)^2 = 0.18\ \mathrm{kg\,m^2}$.</p>
     <p data-lang="zh"><strong>列式。</strong>轮缘切向力（$\theta = 90^{\circ}$）：$\tau = Fr = (6.0)(0.30) = 1.8\ \mathrm{N\,m}$。实心圆盘：$I = \tfrac{1}{2}MR^2 = \tfrac{1}{2}(4.0)(0.30)^2 = 0.18\ \mathrm{kg\,m^2}$。</p>
     $$ \alpha = \frac{\tau}{I} = \frac{1.8}{0.18} = 10\ \mathrm{rad\,s^{-2}}. $$
-    <p data-lang="en"><strong>Evaluate.</strong> Doubling the radius would change both $\tau$ (up) and $I$ (up by $R^2$), so $\alpha$ would actually fall — a useful sanity-check on rotational intuition.</p>
-    <p data-lang="zh"><strong>评估。</strong>半径加倍会同时改变 $\tau$（增大）与 $I$（按 $R^2$ 增大），故 $\alpha$ 实际会下降——对转动直觉是有用的检验。</p>
+    <p data-lang="en"><strong>Evaluate.</strong> Doubling the radius (same mass and force) would double $\tau$ but multiply $I$ by four, so $\alpha$ would halve. A bigger wheel is harder to spin up.</p>
+    <p data-lang="zh"><strong>评估。</strong>若半径加倍（质量与力不变），$\tau$ 变为两倍而 $I$ 变为四倍，故 $\alpha$ 减半。更大的轮子更难转起来。</p>
   </div>
+  </details>
 
-  <details>
-    <summary><span data-lang="en">Going deeper: deriving $\tau = I\alpha$ from $F = ma$</span><span data-lang="zh">深入：由 $F = ma$ 推出 $\tau = I\alpha$</span></summary>
-    <div class="detail-body">
-      <p data-lang="en">Treat the body as a set of particles. Particle $i$ at radius $r_i$ feels a tangential force $F_i = m_i a_{t,i} = m_i r_i \alpha$ (all share the same $\alpha$ in a rigid body). Its torque is $\tau_i = F_i r_i = m_i r_i^2 \alpha$. Summing:</p>
-      <p data-lang="zh">把物体看作一组粒子。半径 $r_i$ 处的粒子 $i$ 受切向力 $F_i = m_i a_{t,i} = m_i r_i \alpha$（刚体中各粒子 $\alpha$ 相同）。其力矩为 $\tau_i = F_i r_i = m_i r_i^2 \alpha$。求和：</p>
-      $$ \Sigma\tau = \left(\sum_i m_i r_i^2\right)\alpha = I\alpha. $$
-      <p data-lang="en">The bracket is exactly $I = \sum m r^2$. So moment of inertia is what naturally appears when you add up the torques needed to give every particle the same angular acceleration.</p>
-      <p data-lang="zh">括号正是 $I = \sum m r^2$。故转动惯量正是把"使每个粒子获得相同角加速度所需的力矩"加起来时自然出现的量。</p>
-    </div>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.4b: A brake on a grinding wheel</span><span data-lang="zh">例题 A4.4b：砂轮的制动</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">A grinding wheel of moment of inertia $0.12\ \mathrm{kg\,m^2}$ spins at $50\ \mathrm{rad\,s^{-1}}$. A brake pad presses on it, giving a friction force of $4.0\ \mathrm{N}$ at a radius of $0.15\ \mathrm{m}$. Find the angular acceleration, the time to stop and the angle turned while stopping.</span><span data-lang="zh">转动惯量为 $0.12\ \mathrm{kg\,m^2}$ 的砂轮以 $50\ \mathrm{rad\,s^{-1}}$ 旋转。刹车片压在它上面，在半径 $0.15\ \mathrm{m}$ 处产生 $4.0\ \mathrm{N}$ 的摩擦力。求角加速度、停下所需时间，以及停下过程中转过的角度。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> The friction torque is the only torque, so it is the resultant torque. Use $\Sigma\tau = I\alpha$, then the equations for uniform angular acceleration.</p>
+    <p data-lang="zh"><strong>识别。</strong>摩擦力矩是唯一的力矩，所以它就是合力矩。先用 $\Sigma\tau = I\alpha$，再用匀角加速度运动方程。</p>
+    <p data-lang="en"><strong>Set up.</strong> $\tau = -(4.0)(0.15) = -0.60\ \mathrm{N\,m}$ (it opposes the spin).</p>
+    <p data-lang="zh"><strong>列式。</strong>$\tau = -(4.0)(0.15) = -0.60\ \mathrm{N\,m}$（与转动方向相反）。</p>
+    <p data-lang="en"><strong>Execute.</strong></p>
+    <p data-lang="zh"><strong>计算。</strong></p>
+    $$ \alpha = \frac{\tau}{I} = \frac{-0.60}{0.12} = -5.0\ \mathrm{rad\,s^{-2}}, \qquad t = \frac{0 - 50}{-5.0} = 10\ \mathrm{s}, \qquad \theta = \tfrac{1}{2}(50 + 0)(10) = 250\ \mathrm{rad}. $$
+    <p data-lang="en"><strong>Evaluate.</strong> $250\ \mathrm{rad}$ is about $40$ revolutions. Pressing twice as hard doubles the friction force and the torque, which halves the stopping time.</p>
+    <p data-lang="zh"><strong>评估。</strong>$250\ \mathrm{rad}$ 约为 $40$ 圈。把压力加倍，摩擦力和力矩都加倍，停下的时间就减半。</p>
+  </div>
   </details>
 
   <div class="quiz" data-answer="2">
@@ -837,57 +1301,176 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <div class="quiz-opt" data-idx="3"><span data-lang="en">The disc, because its $I$ is smaller ($\tfrac12 MR^2 < MR^2$).</span><span data-lang="zh">圆盘，因其 $I$ 更小（$\tfrac12 MR^2 < MR^2$）。</span></div>
     </div>
     <div class="quiz-explain correct-exp"><span data-lang="en">$\alpha = \tau/I$. The disc has $I = \tfrac12 MR^2$ versus the hoop's $MR^2$, so the disc has the smaller $I$ and the larger $\alpha$.</span><span data-lang="zh">$\alpha = \tau/I$。圆盘 $I = \tfrac12 MR^2$，圆环为 $MR^2$，故圆盘 $I$ 更小、$\alpha$ 更大。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">Same $\tau$ means larger $\alpha$ for smaller $I$. The disc concentrates mass nearer the axis, so $I_\text{disc} < I_\text{hoop}$.</span><span data-lang="zh">相同 $\tau$ 下，$I$ 越小则 $\alpha$ 越大。圆盘质量更靠近轴，故 $I_\text{盘} < I_\text{环}$。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Same $\tau$ means larger $\alpha$ for smaller $I$. The disc concentrates mass nearer the axis, so the disc's $I$ is smaller than the hoop's.</span><span data-lang="zh">相同 $\tau$ 下，$I$ 越小则 $\alpha$ 越大。圆盘质量更靠近轴，故圆盘的 $I$ 更小。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
+  </div>
+
+  <h3><span data-lang="en">Linking translation and rotation</span><span data-lang="zh">平动与转动的联系</span></h3>
+  <p data-lang="en">When a string wrapped round a pulley pulls a hanging mass, two bodies move at once. Write $\Sigma F = ma$ for the body that translates and $\Sigma\tau = I\alpha$ for the body that rotates. If the string does not slip, link them with $a = r\alpha$.</p>
+  <p data-lang="zh">当绕在滑轮上的绳子拉着悬挂的重物时，有两个物体同时运动。对平动的物体写 $\Sigma F = ma$，对转动的物体写 $\Sigma\tau = I\alpha$。若绳子不打滑，用 $a = r\alpha$ 把两者联系起来。</p>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.4c: A mass falling from a pulley</span><span data-lang="zh">例题 A4.4c：从滑轮上下落的重物</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">A light string is wrapped round a pulley, a solid cylinder of mass $4.0\ \mathrm{kg}$ and radius $0.10\ \mathrm{m}$ on a frictionless axle (standard result $I = \tfrac{1}{2}MR^2$). A $2.0\ \mathrm{kg}$ mass hangs from the string and is released. Find its acceleration and the tension. Take $g = 9.81\ \mathrm{m\,s^{-2}}$.</span><span data-lang="zh">一根轻绳绕在滑轮上，滑轮是质量 $4.0\ \mathrm{kg}$、半径 $0.10\ \mathrm{m}$ 的实心圆柱，装在无摩擦的轴上（标准结果 $I = \tfrac{1}{2}MR^2$）。绳上挂一个 $2.0\ \mathrm{kg}$ 的重物，由静止释放。求它的加速度与绳中张力。取 $g = 9.81\ \mathrm{m\,s^{-2}}$。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> Two bodies: the hanging mass $m$ translates, the pulley $M$ rotates. Link them with $a = R\alpha$.</p>
+    <p data-lang="zh"><strong>识别。</strong>两个物体：悬挂的重物 $m$ 平动，滑轮 $M$ 转动。用 $a = R\alpha$ 把它们联系起来。</p>
+    <p data-lang="en"><strong>Set up.</strong> For the mass (down positive): $mg - T = ma$. For the pulley: $TR = I\alpha = \tfrac{1}{2}MR^2 \cdot \dfrac{a}{R}$, so $T = \tfrac{1}{2}Ma$.</p>
+    <p data-lang="zh"><strong>列式。</strong>对重物（向下为正）：$mg - T = ma$。对滑轮：$TR = I\alpha = \tfrac{1}{2}MR^2 \cdot \dfrac{a}{R}$，故 $T = \tfrac{1}{2}Ma$。</p>
+    <p data-lang="en"><strong>Execute.</strong> Add the two equations to eliminate $T$:</p>
+    <p data-lang="zh"><strong>计算。</strong>把两式相加消去 $T$：</p>
+    $$ mg = \left(m + \tfrac{1}{2}M\right)a \;\Rightarrow\; a = \frac{(2.0)(9.81)}{2.0 + 2.0} \approx 4.9\ \mathrm{m\,s^{-2}}, \qquad T = \tfrac{1}{2}(4.0)(4.905) \approx 9.8\ \mathrm{N}. $$
+    <p data-lang="en"><strong>Evaluate.</strong> The tension is less than the weight ($19.6\ \mathrm{N}$), as it must be for the mass to accelerate downward. With a massless pulley ($M = 0$) the mass would fall freely with $a = g$.</p>
+    <p data-lang="zh"><strong>评估。</strong>张力小于重物的重量（$19.6\ \mathrm{N}$），这是重物向下加速的必然要求。若滑轮无质量（$M = 0$），重物将以 $a = g$ 自由下落。</p>
+  </div>
+  </details>
+
+  <div class="sg-examtip">
+    <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
+    <p data-lang="en">In $\Sigma\tau = I\alpha$ the torque is the resultant: subtract any friction torque from the driving torque first. Take every torque and $I$ about the same axis. In a pulley problem, write one equation for each body before you combine them, and never assume the tension equals the weight of the hanging mass.</p>
+    <p data-lang="zh">在 $\Sigma\tau = I\alpha$ 中，力矩是合力矩：先从驱动力矩中减去摩擦力矩。所有力矩和 $I$ 都要对同一转轴。做滑轮题时，先对每个物体各写一个方程再联立，不要默认绳中张力等于悬挂物的重量。</p>
+  </div>
+
+  <div class="sg-check">
+    <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">State Newton's second law for rotation. A resultant torque of $0.80\ \mathrm{N\,m}$ gives a wheel an angular acceleration of $4.0\ \mathrm{rad\,s^{-2}}$: find the wheel's moment of inertia.</span><span data-lang="zh">陈述转动的牛顿第二定律。$0.80\ \mathrm{N\,m}$ 的合力矩使一个轮子获得 $4.0\ \mathrm{rad\,s^{-2}}$ 的角加速度：求轮子的转动惯量。</span></summary>
+      <div class="sg-a"><p data-lang="en">The resultant torque on a rigid body equals its moment of inertia times its angular acceleration, $\Sigma\tau = I\alpha$ (the rotational form of $\Sigma F = ma$). So $I = \dfrac{\tau}{\alpha} = \dfrac{0.80}{4.0} = 0.20\ \mathrm{kg\,m^2}$.</p><p data-lang="zh">刚体所受的合力矩等于它的转动惯量乘以角加速度，$\Sigma\tau = I\alpha$（即 $\Sigma F = ma$ 的转动形式）。所以 $I = \dfrac{\tau}{\alpha} = \dfrac{0.80}{4.0} = 0.20\ \mathrm{kg\,m^2}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A motor applies a torque of $2.0\ \mathrm{N\,m}$ to a flywheel of moment of inertia $0.50\ \mathrm{kg\,m^2}$, while friction at the axle gives a resisting torque of $0.50\ \mathrm{N\,m}$. Starting from rest, how fast is the flywheel turning after $6.0\ \mathrm{s}$?</span><span data-lang="zh">电动机对转动惯量为 $0.50\ \mathrm{kg\,m^2}$ 的飞轮施加 $2.0\ \mathrm{N\,m}$ 的力矩，同时轴上的摩擦产生 $0.50\ \mathrm{N\,m}$ 的阻力矩。飞轮从静止开始，$6.0\ \mathrm{s}$ 后的角速度是多少？</span></summary>
+      <div class="sg-a"><p data-lang="en">Resultant torque $= 2.0 - 0.50 = 1.5\ \mathrm{N\,m}$, so $\alpha = \dfrac{1.5}{0.50} = 3.0\ \mathrm{rad\,s^{-2}}$. Then $\omega = \omega_0 + \alpha t = 0 + (3.0)(6.0) = 18\ \mathrm{rad\,s^{-1}}$.</p><p data-lang="zh">合力矩 $= 2.0 - 0.50 = 1.5\ \mathrm{N\,m}$，故 $\alpha = \dfrac{1.5}{0.50} = 3.0\ \mathrm{rad\,s^{-2}}$。于是 $\omega = \omega_0 + \alpha t = 0 + (3.0)(6.0) = 18\ \mathrm{rad\,s^{-1}}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">In Worked Example A4.4c, the pulley is replaced by a hoop of the same mass and radius ($I = MR^2$). Find the new acceleration of the hanging mass and explain the change.</span><span data-lang="zh">在例题 A4.4c 中，把滑轮换成质量和半径都相同的圆环（$I = MR^2$）。求悬挂重物的新加速度，并解释变化。</span></summary>
+      <div class="sg-a"><p data-lang="en">Now $TR = MR^2 \cdot \dfrac{a}{R}$, so $T = Ma$ and $mg = (m + M)a$: $a = \dfrac{(2.0)(9.81)}{2.0 + 4.0} \approx 3.3\ \mathrm{m\,s^{-2}}$. The hoop has the larger moment of inertia, so it resists the change in rotation more and the mass accelerates less.</p><p data-lang="zh">此时 $TR = MR^2 \cdot \dfrac{a}{R}$，故 $T = Ma$，$mg = (m + M)a$：$a = \dfrac{(2.0)(9.81)}{2.0 + 4.0} \approx 3.3\ \mathrm{m\,s^{-2}}$。圆环的转动惯量更大，更难改变其转动，所以重物的加速度更小。</p></div>
+    </details>
   </div>
 </section>
 
 <hr class="sep">
 
-<section class="section" id="s-a4-5">
+<section class="section" id="s-a4-5" data-course="hl">
   <div class="section-label"><span data-lang="en">Topic A4.5 · Angular Momentum</span><span data-lang="zh">Topic A4.5 · 角动量</span></div>
-  <h2><span data-lang="en">Angular Momentum and Its Conservation</span><span data-lang="zh">角动量及其守恒</span> <span class="ib-ref">A.4 HL</span></h2>
+  <h2><span data-lang="en">Angular Momentum, Angular Impulse and Conservation</span><span data-lang="zh">角动量、角冲量与守恒</span> <span class="ib-ref">A.4 HL</span></h2>
+
+  <div class="sg-objectives">
+    <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
+    <ul data-lang="en">
+      <li>Define the angular momentum of a rotating rigid body, $L = I\omega$, and state its unit.</li>
+      <li>Define angular impulse and use $\Delta L = \tau\Delta t$.</li>
+      <li>State the law of conservation of angular momentum and the condition for it: no resultant external torque.</li>
+      <li>Apply conservation of angular momentum when the moment of inertia of a system changes.</li>
+      <li>Explain why the rotational kinetic energy can rise or fall while angular momentum is conserved.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li>定义（<code>define</code>）转动刚体的角动量 $L = I\omega$，并写出其单位。</li>
+      <li>定义角冲量（<code>angular impulse</code>），并使用 $\Delta L = \tau\Delta t$。</li>
+      <li>陈述（<code>state</code>）角动量守恒定律及其条件：没有合外力矩。</li>
+      <li>在系统转动惯量改变时应用（<code>apply</code>）角动量守恒。</li>
+      <li>解释（<code>explain</code>）为什么角动量守恒时转动动能可以增大或减小。</li>
+    </ul>
+  </div>
 
   <div class="cram-cheat" data-lang="en">
-    <strong>Definition.</strong> From the data booklet, <code>$L = I\omega$</code> — the rotational analogue of $p = mv$.
-    $$ L = I\omega, \qquad \text{units } \mathrm{kg\,m^2\,s^{-1}}. $$
-    <strong>Torque–angular-momentum link.</strong> $\Sigma\tau = dL/dt$ (mirror of $\Sigma F = dp/dt$).
-    <strong>Conservation.</strong> If no external torque acts, $L$ is conserved:
+    <strong>Definition.</strong> <code>$L = I\omega$</code>, the rotational analogue of $p = mv$.
+    $$ L = I\omega. $$
+    Units $\mathrm{kg\,m^2\,s^{-1}}$ (the same as $\mathrm{N\,m\,s}$).
+    <strong>Angular impulse.</strong> A constant resultant torque acting for a time $\Delta t$ changes the angular momentum: $\Delta L = \tau\Delta t$ (mirror of $\Delta p = F\Delta t$).
+    <strong>Conservation.</strong> If no resultant external torque acts, $L$ is conserved:
     $$ I_1\omega_1 = I_2\omega_2. $$
     Reducing $I$ (pulling mass inward) speeds up the spin; increasing $I$ slows it. This is the spinning-skater effect.
   </div>
   <div class="cram-cheat" data-lang="zh">
-    <strong>定义。</strong>数据手册：<code>$L = I\omega$</code>——$p = mv$ 的转动类比。
-    $$ L = I\omega, \qquad \text{单位 } \mathrm{kg\,m^2\,s^{-1}}. $$
-    <strong>力矩—角动量关系。</strong>$\Sigma\tau = dL/dt$（$\Sigma F = dp/dt$ 的镜像）。
-    <strong>守恒。</strong>无外力矩时，$L$ 守恒：
+    <strong>定义。</strong><code>$L = I\omega$</code>，即 $p = mv$ 的转动类比。
+    $$ L = I\omega. $$
+    单位 $\mathrm{kg\,m^2\,s^{-1}}$（与 $\mathrm{N\,m\,s}$ 相同）。
+    <strong>角冲量。</strong>恒定的合力矩作用一段时间 $\Delta t$，会改变角动量：$\Delta L = \tau\Delta t$（$\Delta p = F\Delta t$ 的镜像）。
+    <strong>守恒。</strong>没有合外力矩时，$L$ 守恒：
     $$ I_1\omega_1 = I_2\omega_2. $$
     减小 $I$（把质量收向轴）使转速加快；增大 $I$ 则减慢。这就是旋转滑冰者效应。
   </div>
 
+  <h3><span data-lang="en">Angular impulse and why angular momentum is conserved</span><span data-lang="zh">角冲量，以及角动量为何守恒</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: conservation of angular momentum from zero external torque</span><span data-lang="zh">第一性原理：由外力矩为零推出角动量守恒</span></div>
+    <p data-lang="en"><strong>Principle.</strong> Start from Newton's second law for rotation, $\Sigma\tau = I\alpha$, for a body whose moment of inertia stays fixed. Write the angular acceleration as $\alpha = \Delta\omega/\Delta t$:</p>
+    <p data-lang="zh"><strong>原理。</strong>从转动的牛顿第二定律 $\Sigma\tau = I\alpha$ 出发，考虑转动惯量不变的物体。把角加速度写成 $\alpha = \Delta\omega/\Delta t$：</p>
+    $$ \Sigma\tau = I\frac{\Delta\omega}{\Delta t} \;\Rightarrow\; \Sigma\tau\,\Delta t = I\Delta\omega = \Delta L. $$
+    <p data-lang="en">The left side is the angular impulse. So the change in angular momentum equals the angular impulse of the resultant torque. On a torque-time graph it is the area under the graph.</p>
+    <p data-lang="zh">左边就是角冲量。所以角动量的变化等于合力矩的角冲量。在力矩-时间图像上，它等于图线下的面积。</p>
+    <p data-lang="en">Now take a system of parts that push and pull on each other, such as a skater's arms and body. By Newton's third law the internal forces come in equal and opposite pairs along the same line, so their torques cancel in pairs. Only external torques can change the total $L$.</p>
+    <p data-lang="zh">再考虑由彼此推拉的几个部分组成的系统，例如滑冰者的手臂与身体。根据牛顿第三定律，内力成对出现、大小相等方向相反且共线，所以它们的力矩成对抵消。只有外力矩能改变总的 $L$。</p>
+    <p data-lang="en">Therefore, if the resultant external torque is zero, $\Delta L = 0$: the total angular momentum stays constant, even when the parts move and $I$ changes. That is the law of conservation of angular momentum, $I_1\omega_1 = I_2\omega_2$.</p>
+    <p data-lang="zh">因此，若合外力矩为零，则 $\Delta L = 0$：即使各部分移动、$I$ 改变，总角动量仍保持不变。这就是角动量守恒定律，$I_1\omega_1 = I_2\omega_2$。</p>
+  </div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.5a: Angular impulse on a wheel</span><span data-lang="zh">例题 A4.5a：作用在轮子上的角冲量</span></summary>
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Worked Example A4.5 (the spinning skater)</span><span data-lang="zh">A4.5 例题（旋转的滑冰者）</span></div>
+    <p><span data-lang="en">A wheel of moment of inertia $0.25\ \mathrm{kg\,m^2}$ is at rest. A constant resultant torque of $0.40\ \mathrm{N\,m}$ acts on it for $5.0\ \mathrm{s}$. Find the angular impulse and the final angular velocity.</span><span data-lang="zh">转动惯量为 $0.25\ \mathrm{kg\,m^2}$ 的轮子静止。$0.40\ \mathrm{N\,m}$ 的恒定合力矩作用在它上面 $5.0\ \mathrm{s}$。求角冲量与末角速度。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> Angular impulse equals the change in angular momentum: $\Delta L = \tau\Delta t$.</p>
+    <p data-lang="zh"><strong>识别。</strong>角冲量等于角动量的变化：$\Delta L = \tau\Delta t$。</p>
+    <p data-lang="en"><strong>Set up and execute.</strong></p>
+    <p data-lang="zh"><strong>列式与计算。</strong></p>
+    $$ \Delta L = \tau\Delta t = (0.40)(5.0) = 2.0\ \mathrm{kg\,m^2\,s^{-1}}, \qquad \omega = \frac{\Delta L}{I} = \frac{2.0}{0.25} = 8.0\ \mathrm{rad\,s^{-1}}. $$
+    <p data-lang="en"><strong>Evaluate.</strong> Check with $\Sigma\tau = I\alpha$: $\alpha = 0.40/0.25 = 1.6\ \mathrm{rad\,s^{-2}}$, and $\omega = (1.6)(5.0) = 8.0\ \mathrm{rad\,s^{-1}}$. The same answer, as the derivation above promises.</p>
+    <p data-lang="zh"><strong>评估。</strong>用 $\Sigma\tau = I\alpha$ 验算：$\alpha = 0.40/0.25 = 1.6\ \mathrm{rad\,s^{-2}}$，$\omega = (1.6)(5.0) = 8.0\ \mathrm{rad\,s^{-1}}$。结果相同，正如上面的推导所示。</p>
+  </div>
+  </details>
+
+  <h3><span data-lang="en">Conservation when the moment of inertia changes</span><span data-lang="zh">转动惯量改变时的守恒</span></h3>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.5b: The spinning skater</span><span data-lang="zh">例题 A4.5b：旋转的滑冰者</span></summary>
+  <div class="formula-box">
     <p><span data-lang="en">A skater spins at $2.0\ \mathrm{rad\,s^{-1}}$ with arms out, moment of inertia $4.5\ \mathrm{kg\,m^2}$. She pulls her arms in, reducing her moment of inertia to $1.5\ \mathrm{kg\,m^2}$. Find her new angular velocity.</span><span data-lang="zh">一名滑冰者张开双臂以 $2.0\ \mathrm{rad\,s^{-1}}$ 旋转，转动惯量 $4.5\ \mathrm{kg\,m^2}$。她收回双臂，使转动惯量减至 $1.5\ \mathrm{kg\,m^2}$。求新角速度。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>Identify.</strong> No external torque about the spin axis (friction at the skate is negligible), so angular momentum is conserved: $I_1\omega_1 = I_2\omega_2$.</p>
     <p data-lang="zh"><strong>识别。</strong>绕旋转轴无外力矩（冰刀摩擦可忽略），故角动量守恒：$I_1\omega_1 = I_2\omega_2$。</p>
-    <p data-lang="en"><strong>Set up.</strong> $I_1 = 4.5$, $\omega_1 = 2.0$, $I_2 = 1.5$. Solve for $\omega_2$.</p>
-    <p data-lang="zh"><strong>列式。</strong>$I_1 = 4.5$、$\omega_1 = 2.0$、$I_2 = 1.5$。求 $\omega_2$。</p>
+    <p data-lang="en"><strong>Set up.</strong> $I_1 = 4.5\ \mathrm{kg\,m^2}$, $\omega_1 = 2.0\ \mathrm{rad\,s^{-1}}$, $I_2 = 1.5\ \mathrm{kg\,m^2}$. Solve for $\omega_2$.</p>
+    <p data-lang="zh"><strong>列式。</strong>$I_1 = 4.5\ \mathrm{kg\,m^2}$、$\omega_1 = 2.0\ \mathrm{rad\,s^{-1}}$、$I_2 = 1.5\ \mathrm{kg\,m^2}$。求 $\omega_2$。</p>
     $$ \omega_2 = \frac{I_1\omega_1}{I_2} = \frac{(4.5)(2.0)}{1.5} = \frac{9.0}{1.5} = 6.0\ \mathrm{rad\,s^{-1}}. $$
-    <p data-lang="en"><strong>Evaluate.</strong> Cutting $I$ to a third triples $\omega$. Note the kinetic energy rises ($\tfrac12 I\omega^2$ goes from $9.0$ to $27\ \mathrm{J}$) — the skater's muscles do work pulling the arms in; energy is not conserved here, but angular momentum is.</p>
-    <p data-lang="zh"><strong>评估。</strong>$I$ 减至三分之一使 $\omega$ 增至 3 倍。注意动能上升（$\tfrac12 I\omega^2$ 从 $9.0$ 增至 $27\ \mathrm{J}$）——滑冰者的肌肉在收臂时做功；此处能量不守恒，但角动量守恒。</p>
+    <p data-lang="en"><strong>Evaluate.</strong> Cutting $I$ to a third triples $\omega$. The kinetic energy rises: $\tfrac12 I\omega^2$ goes from $9.0$ to $27\ \mathrm{J}$. The skater's muscles do work pulling the arms in, so kinetic energy is not conserved here, but angular momentum is.</p>
+    <p data-lang="zh"><strong>评估。</strong>$I$ 减至三分之一使 $\omega$ 增至 3 倍。动能上升：$\tfrac12 I\omega^2$ 从 $9.0$ 增至 $27\ \mathrm{J}$。滑冰者的肌肉在收臂时做功，所以这里动能不守恒，但角动量守恒。</p>
   </div>
+  </details>
 
   <details>
     <summary><span data-lang="en">Going deeper: where does the extra kinetic energy come from?</span><span data-lang="zh">深入：多出的动能从何而来？</span></summary>
     <div class="detail-body">
-      <p data-lang="en">Angular momentum is conserved because no external torque acts, but kinetic energy is NOT, because the skater does internal work. As she pulls her arms inward against the outward (centrifugal, in the rotating frame) tendency, her muscles transfer chemical energy into rotational kinetic energy. With $L = I\omega$ fixed, $E_k = \tfrac12 I\omega^2 = \tfrac{L^2}{2I}$, so halving $I$ doubles $E_k$.</p>
-      <p data-lang="zh">角动量守恒是因为无外力矩，但动能不守恒，因为滑冰者做了内部功。她克服向外（在旋转参考系中为离心）趋势把手臂收向身体时，肌肉把化学能转化为转动动能。$L = I\omega$ 固定时，$E_k = \tfrac12 I\omega^2 = \tfrac{L^2}{2I}$，故 $I$ 减半使 $E_k$ 加倍。</p>
-      <p data-lang="en">Reverse the move (arms out) and the muscles do negative work: $E_k$ falls and the spin slows. The exam loves the contrast "$L$ conserved but $E_k$ not" — state it explicitly for the mark.</p>
-      <p data-lang="zh">反向操作（张臂）时肌肉做负功：$E_k$ 下降、转速减慢。考试很喜欢"$L$ 守恒而 $E_k$ 不守恒"的对比——明确写出以得分。</p>
+      <p data-lang="en">Angular momentum is conserved because no external torque acts, but kinetic energy is NOT, because the skater does internal work. Her arms tend to keep moving in a straight line, so she must pull them inward; her muscles transfer chemical energy into rotational kinetic energy. With $L = I\omega$ fixed, $E_k = \tfrac12 I\omega^2 = \tfrac{L^2}{2I}$, so halving $I$ doubles $E_k$.</p>
+      <p data-lang="zh">角动量守恒是因为没有外力矩，但动能不守恒，因为滑冰者做了内部功。她的手臂有沿直线继续运动的趋势，所以她必须把手臂向内拉；肌肉把化学能转化为转动动能。$L = I\omega$ 固定时，$E_k = \tfrac12 I\omega^2 = \tfrac{L^2}{2I}$，故 $I$ 减半使 $E_k$ 加倍。</p>
+      <p data-lang="en">Reverse the move (arms out) and the muscles do negative work: $E_k$ falls and the spin slows. When a question asks about energy here, say explicitly that $L$ is conserved but $E_k$ is not, and name the work done by the skater.</p>
+      <p data-lang="zh">反向操作（张臂）时肌肉做负功：$E_k$ 下降、转速减慢。题目问到这里的能量时，要明确写出"$L$ 守恒而 $E_k$ 不守恒"，并指出滑冰者所做的功。</p>
     </div>
   </details>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.5c: Two discs coupled together</span><span data-lang="zh">例题 A4.5c：两个圆盘耦合在一起</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">Disc A ($I_A = 0.30\ \mathrm{kg\,m^2}$) spins at $10\ \mathrm{rad\,s^{-1}}$ on a frictionless axle. Disc B ($I_B = 0.20\ \mathrm{kg\,m^2}$), not rotating, is dropped onto it on the same axis, and the two soon turn together. Find their common angular velocity and the kinetic energy lost.</span><span data-lang="zh">圆盘 A（$I_A = 0.30\ \mathrm{kg\,m^2}$）在无摩擦的轴上以 $10\ \mathrm{rad\,s^{-1}}$ 旋转。不转动的圆盘 B（$I_B = 0.20\ \mathrm{kg\,m^2}$）沿同一轴落在它上面，两者很快一起转动。求它们的共同角速度与损失的动能。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> The friction between the discs is internal to the two-disc system, and the axle is frictionless, so there is no external torque: $L$ is conserved. This is a rotational "sticking" collision.</p>
+    <p data-lang="zh"><strong>识别。</strong>两圆盘之间的摩擦是双盘系统的内力，轴又无摩擦，所以没有外力矩：$L$ 守恒。这是一次转动中的"粘合"碰撞。</p>
+    <p data-lang="en"><strong>Set up and execute.</strong></p>
+    <p data-lang="zh"><strong>列式与计算。</strong></p>
+    $$ \omega = \frac{I_A\omega_A}{I_A + I_B} = \frac{(0.30)(10)}{0.30 + 0.20} = 6.0\ \mathrm{rad\,s^{-1}}. $$
+    $$ E_{k1} = \tfrac12(0.30)(10)^2 = 15\ \mathrm{J}, \qquad E_{k2} = \tfrac12(0.50)(6.0)^2 = 9.0\ \mathrm{J}, \qquad \Delta E_k = -6.0\ \mathrm{J}. $$
+    <p data-lang="en"><strong>Evaluate.</strong> Angular momentum is conserved, but $6.0\ \mathrm{J}$ of kinetic energy is transferred to thermal energy by the friction while the discs slip over each other. This is the rotational version of a perfectly inelastic collision.</p>
+    <p data-lang="zh"><strong>评估。</strong>角动量守恒，但两盘相互打滑时，摩擦把 $6.0\ \mathrm{J}$ 的动能转化为内能。这是完全非弹性碰撞的转动版本。</p>
+  </div>
+  </details>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Situation</span><span data-lang="zh">情形</span></th><th><span data-lang="en">Angular momentum</span><span data-lang="zh">角动量</span></th><th><span data-lang="en">Rotational kinetic energy</span><span data-lang="zh">转动动能</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Skater pulls arms in (no external torque)</span><span data-lang="zh">滑冰者收臂（无外力矩）</span></td><td><span data-lang="en">Conserved</span><span data-lang="zh">守恒</span></td><td><span data-lang="en">Increases: the muscles do work</span><span data-lang="zh">增大：肌肉做功</span></td></tr>
+      <tr><td><span data-lang="en">Two discs coupled, or clay dropped on a turntable (no external torque)</span><span data-lang="zh">两圆盘耦合，或黏土落到转盘上（无外力矩）</span></td><td><span data-lang="en">Conserved</span><span data-lang="zh">守恒</span></td><td><span data-lang="en">Decreases: friction transfers energy to thermal energy</span><span data-lang="zh">减小：摩擦把能量转为内能</span></td></tr>
+      <tr><td><span data-lang="en">Motor or brake applies an external torque</span><span data-lang="zh">电动机或制动施加外力矩</span></td><td><span data-lang="en">Changes by the angular impulse</span><span data-lang="zh">按角冲量改变</span></td><td><span data-lang="en">Changes by the work done by the torque</span><span data-lang="zh">按该力矩所做的功改变</span></td></tr>
+    </tbody>
+  </table></div>
 
   <div class="quiz" data-answer="0">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A turntable of moment of inertia $0.20\ \mathrm{kg\,m^2}$ spins freely at $3.0\ \mathrm{rad\,s^{-1}}$. A lump of clay is dropped on, raising $I$ to $0.30\ \mathrm{kg\,m^2}$. The new angular velocity is:</span><span data-lang="zh">转动惯量 $0.20\ \mathrm{kg\,m^2}$ 的转盘以 $3.0\ \mathrm{rad\,s^{-1}}$ 自由旋转。落上一块黏土使 $I$ 升至 $0.30\ \mathrm{kg\,m^2}$。新角速度为：</span></div><div class="quiz-number">A4.5 · Q1</div></div>
@@ -914,48 +1497,174 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <div class="quiz-explain wrong-exp"><span data-lang="en">Conservation of $L$ holds (no external torque). Energy is not conserved because the skater's muscles do work; $E_k = L^2/2I$ rises as $I$ falls.</span><span data-lang="zh">$L$ 守恒（无外力矩）。能量不守恒，因肌肉做功；$I$ 减小时 $E_k = L^2/2I$ 上升。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
+
+  <div class="sg-examtip">
+    <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
+    <p data-lang="en">Before writing $I_1\omega_1 = I_2\omega_2$, state that no resultant external torque acts on the system you have chosen. Include every part that ends up rotating (the clay as well as the turntable). Never assume kinetic energy is conserved as well: calculate it before and after if the question asks about energy.</p>
+    <p data-lang="zh">写 $I_1\omega_1 = I_2\omega_2$ 之前，先说明所选系统不受合外力矩。把最终一起转动的每个部分都算进去（黏土和转盘都要算）。不要默认动能也守恒：如果题目问到能量，就分别算出前后的动能。</p>
+  </div>
+
+  <div class="sg-check">
+    <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">Define the angular momentum of a rotating rigid body. A flywheel of moment of inertia $1.5\ \mathrm{kg\,m^2}$ turns at $20\ \mathrm{rad\,s^{-1}}$: find its angular momentum, and show that $\mathrm{kg\,m^2\,s^{-1}}$ is the same unit as $\mathrm{N\,m\,s}$.</span><span data-lang="zh">给出转动刚体角动量的定义。转动惯量 $1.5\ \mathrm{kg\,m^2}$ 的飞轮以 $20\ \mathrm{rad\,s^{-1}}$ 转动：求它的角动量，并说明 $\mathrm{kg\,m^2\,s^{-1}}$ 与 $\mathrm{N\,m\,s}$ 是同一单位。</span></summary>
+      <div class="sg-a"><p data-lang="en">Angular momentum is the product of the moment of inertia and the angular velocity: $L = I\omega = (1.5)(20) = 30\ \mathrm{kg\,m^2\,s^{-1}}$. Since $1\ \mathrm{N} = 1\ \mathrm{kg\,m\,s^{-2}}$, $1\ \mathrm{N\,m\,s} = 1\ \mathrm{kg\,m\,s^{-2}} \times \mathrm{m} \times \mathrm{s} = 1\ \mathrm{kg\,m^2\,s^{-1}}$.</p><p data-lang="zh">角动量等于转动惯量与角速度的乘积：$L = I\omega = (1.5)(20) = 30\ \mathrm{kg\,m^2\,s^{-1}}$。由于 $1\ \mathrm{N} = 1\ \mathrm{kg\,m\,s^{-2}}$，所以 $1\ \mathrm{N\,m\,s} = 1\ \mathrm{kg\,m\,s^{-2}} \times \mathrm{m} \times \mathrm{s} = 1\ \mathrm{kg\,m^2\,s^{-1}}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">The flywheel above is left to coast, and friction at its axle exerts a constant torque of $0.50\ \mathrm{N\,m}$. How long does it take to stop?</span><span data-lang="zh">让上题的飞轮自由滑转，轴上的摩擦施加 $0.50\ \mathrm{N\,m}$ 的恒定力矩。它要多久才停下？</span></summary>
+      <div class="sg-a"><p data-lang="en">The angular impulse must remove all $30\ \mathrm{kg\,m^2\,s^{-1}}$: $\Delta t = \dfrac{\Delta L}{\tau} = \dfrac{30}{0.50} = 60\ \mathrm{s}$.</p><p data-lang="zh">角冲量必须消去全部 $30\ \mathrm{kg\,m^2\,s^{-1}}$：$\Delta t = \dfrac{\Delta L}{\tau} = \dfrac{30}{0.50} = 60\ \mathrm{s}$。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">Explain why a diver who pulls into a tight tuck in mid-air spins faster, and state what happens to her rotational kinetic energy.</span><span data-lang="zh">解释为什么跳水运动员在空中抱紧团身时转得更快，并说明她的转动动能如何变化。</span></summary>
+      <div class="sg-a"><p data-lang="en">In the air her weight acts through her centre of mass, so there is no external torque about it and $L = I\omega$ is conserved. Tucking moves mass closer to the axis, so $I$ falls and $\omega$ rises. Her rotational kinetic energy $\tfrac{L^2}{2I}$ increases, supplied by the work her muscles do.</p><p data-lang="zh">在空中，她的重力通过质心，所以对质心没有外力矩，$L = I\omega$ 守恒。抱紧团身使质量靠近转轴，$I$ 减小，$\omega$ 增大。她的转动动能 $\tfrac{L^2}{2I}$ 增加，来自肌肉所做的功。</p></div>
+    </details>
+  </div>
 </section>
 
 <hr class="sep">
 
-<section class="section" id="s-a4-6">
+<section class="section" id="s-a4-6" data-course="hl">
   <div class="section-label"><span data-lang="en">Topic A4.6 · Rotational KE &amp; Rolling</span><span data-lang="zh">Topic A4.6 · 转动动能与滚动</span></div>
   <h2><span data-lang="en">Rotational Kinetic Energy and Rolling Without Slipping</span><span data-lang="zh">转动动能与无滑滚动</span> <span class="ib-ref">A.4 HL</span></h2>
 
+  <div class="sg-objectives">
+    <div class="sg-label"><span data-lang="en">Learning objectives</span><span data-lang="zh">学习目标</span></div>
+    <ul data-lang="en">
+      <li>Calculate rotational kinetic energy with $E_k = \tfrac12 I\omega^2$, and with $E_k = \dfrac{L^2}{2I}$ when the angular momentum is known.</li>
+      <li>Describe rolling without slipping and use the condition $v = \omega R$.</li>
+      <li>Calculate the total kinetic energy of a rolling body as translational plus rotational kinetic energy.</li>
+      <li>Apply conservation of energy to bodies rolling down a slope, and compare the speeds of different shapes.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li>用 $E_k = \tfrac12 I\omega^2$ 计算（<code>calculate</code>）转动动能；已知角动量时用 $E_k = \dfrac{L^2}{2I}$。</li>
+      <li>描述（<code>describe</code>）无滑滚动，并使用条件 $v = \omega R$。</li>
+      <li>把滚动物体的总动能计算（<code>calculate</code>）为平动动能与转动动能之和。</li>
+      <li>对沿斜坡滚下的物体应用（<code>apply</code>）能量守恒，并比较（<code>compare</code>）不同形状物体的速度。</li>
+    </ul>
+  </div>
+
   <div class="cram-cheat" data-lang="en">
-    <strong>Rotational KE.</strong> From the data booklet, <code>$E_k = \tfrac12 I\omega^2$</code> — the rotational analogue of $\tfrac12 mv^2$.
-    $$ E_{k,\text{rot}} = \tfrac{1}{2} I\omega^2. $$
-    <strong>Rolling without slipping.</strong> The contact point is instantaneously at rest, which forces the constraint
-    $$ v = \omega R \qquad\text{and}\qquad a = \alpha R. $$
-    A rolling body carries BOTH translational and rotational KE:
+    <strong>Rotational KE.</strong> <code>$E_k = \tfrac12 I\omega^2$</code>, the rotational analogue of $\tfrac12 mv^2$.
+    $$ E_{k,\text{rot}} = \tfrac{1}{2} I\omega^2 = \frac{L^2}{2I}. $$
+    <strong>Rolling without slipping.</strong> The contact point is instantaneously at rest, which forces the condition
+    $$ v = \omega R, \qquad a = \alpha R. $$
+    A rolling body carries BOTH translational and rotational kinetic energy:
     $$ E_{k,\text{total}} = \tfrac{1}{2} m v^2 + \tfrac{1}{2} I\omega^2. $$
     <strong>Down a slope.</strong> Energy conservation: $mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2$. Bodies with smaller $I/mR^2$ (e.g. a solid sphere, $\tfrac25$) reach the bottom faster than those with larger (a hoop, $1$).
   </div>
   <div class="cram-cheat" data-lang="zh">
-    <strong>转动动能。</strong>数据手册：<code>$E_k = \tfrac12 I\omega^2$</code>——$\tfrac12 mv^2$ 的转动类比。
-    $$ E_{k,\text{rot}} = \tfrac{1}{2} I\omega^2. $$
-    <strong>无滑滚动。</strong>接触点瞬时静止，给出约束
-    $$ v = \omega R \qquad\text{且}\qquad a = \alpha R. $$
-    滚动体同时具有平动与转动动能：
+    <strong>转动动能。</strong><code>$E_k = \tfrac12 I\omega^2$</code>，即 $\tfrac12 mv^2$ 的转动类比。
+    $$ E_{k,\text{rot}} = \tfrac{1}{2} I\omega^2 = \frac{L^2}{2I}. $$
+    <strong>无滑滚动。</strong>接触点瞬时静止，由此得到条件
+    $$ v = \omega R, \qquad a = \alpha R. $$
+    滚动体同时具有平动动能与转动动能：
     $$ E_{k,\text{total}} = \tfrac{1}{2} m v^2 + \tfrac{1}{2} I\omega^2. $$
     <strong>下斜坡。</strong>能量守恒：$mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2$。$I/mR^2$ 越小（如实心球 $\tfrac25$）越快到底，越大（圆环 $1$）越慢。
   </div>
 
+  <h3><span data-lang="en">Rotational kinetic energy</span><span data-lang="zh">转动动能</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">First principles: rotational kinetic energy from the kinetic energy of each particle</span><span data-lang="zh">第一性原理：由每个粒子的动能推出转动动能</span></div>
+    <p data-lang="en"><strong>Principle.</strong> A rotating body has no new kind of energy. Each of its particles simply moves in a circle, and each has ordinary kinetic energy $\tfrac12 m v^2$.</p>
+    <p data-lang="zh"><strong>原理。</strong>转动的物体并没有新种类的能量。它的每个粒子只是在做圆周运动，各自具有普通的动能 $\tfrac12 m v^2$。</p>
+    <p data-lang="en">Particle $i$ at distance $r_i$ from the axis moves at speed $v_i = \omega r_i$, with the same $\omega$ for every particle. Add up the kinetic energies:</p>
+    <p data-lang="zh">距转轴 $r_i$ 的粒子 $i$ 以速率 $v_i = \omega r_i$ 运动，每个粒子的 $\omega$ 都相同。把各粒子的动能相加：</p>
+    $$ E_k = \sum_i \tfrac12 m_i v_i^2 = \sum_i \tfrac12 m_i \omega^2 r_i^2 = \tfrac12\left(\sum_i m_i r_i^2\right)\omega^2 = \tfrac12 I\omega^2. $$
+    <p data-lang="en">The moment of inertia appears again, for the same reason as in $\tau = I\alpha$. Substituting $\omega = L/I$ gives the momentum form $E_k = \dfrac{L^2}{2I}$, the mirror of $E_k = \dfrac{p^2}{2m}$.</p>
+    <p data-lang="zh">转动惯量再次出现，原因与 $\tau = I\alpha$ 中相同。代入 $\omega = L/I$，得到动量形式 $E_k = \dfrac{L^2}{2I}$，与 $E_k = \dfrac{p^2}{2m}$ 对应。</p>
+  </div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.6a: Energy stored in a flywheel</span><span data-lang="zh">例题 A4.6a：飞轮储存的能量</span></summary>
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">Worked Example A4.6 (sphere rolling down a ramp)</span><span data-lang="zh">A4.6 例题（球沿斜坡滚下）</span></div>
-    <p><span data-lang="en">A solid sphere is released from rest and rolls without slipping down a slope, descending a vertical height of $1.4\ \mathrm{m}$. Find its translational speed at the bottom (take $g = 9.81\ \mathrm{m\,s^{-2}}$).</span><span data-lang="zh">一个实心球从静止释放，无滑滚下斜坡，竖直下降 $1.4\ \mathrm{m}$。求其到达底部的平动速度（取 $g = 9.81\ \mathrm{m\,s^{-2}}$）。</span></p>
+    <p><span data-lang="en">A flywheel of moment of inertia $2.5\ \mathrm{kg\,m^2}$ spins at $40\ \mathrm{rad\,s^{-1}}$. Find its rotational kinetic energy and its angular momentum, and check one against the other.</span><span data-lang="zh">转动惯量为 $2.5\ \mathrm{kg\,m^2}$ 的飞轮以 $40\ \mathrm{rad\,s^{-1}}$ 旋转。求它的转动动能与角动量，并用其中一个验算另一个。</span></p>
   </div>
   <div class="worked-solution">
-    <p data-lang="en"><strong>Identify.</strong> Rolling without slipping, no slipping losses, so use energy conservation with both KE terms. Solid sphere: $I = \tfrac25 mR^2$.</p>
-    <p data-lang="zh"><strong>识别。</strong>无滑滚动、无打滑损耗，故用含两项动能的能量守恒。实心球：$I = \tfrac25 mR^2$。</p>
-    <p data-lang="en"><strong>Set up.</strong> $mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2$. Substitute $I = \tfrac25 mR^2$ and the constraint $\omega = v/R$:</p>
-    <p data-lang="zh"><strong>列式。</strong>$mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2$。代入 $I = \tfrac25 mR^2$ 与约束 $\omega = v/R$：</p>
+    <p data-lang="en"><strong>Identify.</strong> $E_k = \tfrac12 I\omega^2$ and $L = I\omega$; the check is $E_k = L^2/2I$.</p>
+    <p data-lang="zh"><strong>识别。</strong>$E_k = \tfrac12 I\omega^2$，$L = I\omega$；验算用 $E_k = L^2/2I$。</p>
+    <p data-lang="en"><strong>Set up and execute.</strong></p>
+    <p data-lang="zh"><strong>列式与计算。</strong></p>
+    $$ E_k = \tfrac12(2.5)(40)^2 = 2000\ \mathrm{J}, \qquad L = (2.5)(40) = 100\ \mathrm{kg\,m^2\,s^{-1}}, \qquad \frac{L^2}{2I} = \frac{100^2}{2(2.5)} = 2000\ \mathrm{J}. $$
+    <p data-lang="en"><strong>Evaluate.</strong> $2.0\ \mathrm{kJ}$ is stored. Because $E_k \propto \omega^2$, doubling the spin rate would store four times as much energy.</p>
+    <p data-lang="zh"><strong>评估。</strong>储存了 $2.0\ \mathrm{kJ}$。由于 $E_k \propto \omega^2$，转速加倍将储存四倍的能量。</p>
+  </div>
+  </details>
+
+  <h3><span data-lang="en">Rolling without slipping</span><span data-lang="zh">无滑滚动</span></h3>
+  <p data-lang="en">A wheel rolls without slipping when its contact point does not slide over the ground. In one turn the centre then moves forward one circumference, $2\pi R$. So the speed of the centre and the angular velocity are linked by $v = \omega R$.</p>
+  <p data-lang="zh">当车轮的接触点不在地面上滑动时，它就是无滑滚动（<code>rolling without slipping</code>）。这时转一圈，中心正好前进一个周长 $2\pi R$。所以中心的速度与角速度满足 $v = \omega R$。</p>
+  <p data-lang="en">A rolling body has translational and rotational kinetic energy at the same time. How the total is shared depends only on the shape factor $k = I/mR^2$ (Figure 3). Static friction at the contact point does no work, because that point is momentarily at rest.</p>
+  <p data-lang="zh">滚动的物体同时具有平动动能与转动动能。总动能如何分配只取决于形状因子 $k = I/mR^2$（图 3）。接触点处的静摩擦力不做功，因为该点瞬时静止。</p>
+
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 440 250" role="img" aria-label="Horizontal bars, each showing the total kinetic energy of a body at the bottom of a slope split into a translational part and a rotational part. Sliding block without rotation: 100 percent translational. Solid sphere rolling without slipping: 71 percent translational, 29 percent rotational. Solid cylinder: 67 percent and 33 percent. Hoop: 50 percent and 50 percent.">
+    <rect class="fill1" x="122.0" y="14.0" width="16.0" height="12.0" rx="0.0"/>
+    <rect class="c1" x="122.0" y="14.0" width="16.0" height="12.0" rx="0.0"/>
+    <text class="lbl" data-lang="en" x="144.0" y="25.0" text-anchor="start">translational</text><text class="lbl" data-lang="zh" x="144.0" y="25.0" text-anchor="start">平动</text>
+    <rect class="fill2" x="272.0" y="14.0" width="16.0" height="12.0" rx="0.0"/>
+    <rect class="c2" x="272.0" y="14.0" width="16.0" height="12.0" rx="0.0"/>
+    <text class="lbl" data-lang="en" x="294.0" y="25.0" text-anchor="start">rotational</text><text class="lbl" data-lang="zh" x="294.0" y="25.0" text-anchor="start">转动</text>
+    <rect class="fill1" x="122.0" y="50.0" width="300.0" height="30.0" rx="0.0"/>
+    <rect class="c1" x="122.0" y="50.0" width="300.0" height="30.0" rx="0.0"/>
+    <text class="lbl" data-lang="en" x="272.0" y="70.0" text-anchor="middle">100%</text><text class="lbl" data-lang="zh" x="272.0" y="70.0" text-anchor="middle">100%</text>
+    <text class="lbl" data-lang="en" x="114.0" y="70.0" text-anchor="end">sliding block</text><text class="lbl" data-lang="zh" x="114.0" y="70.0" text-anchor="end">滑动木块</text>
+    <rect class="fill1" x="122.0" y="96.0" width="214.3" height="30.0" rx="0.0"/>
+    <rect class="c1" x="122.0" y="96.0" width="214.3" height="30.0" rx="0.0"/>
+    <text class="lbl" data-lang="en" x="229.1" y="116.0" text-anchor="middle">71%</text><text class="lbl" data-lang="zh" x="229.1" y="116.0" text-anchor="middle">71%</text>
+    <rect class="fill2" x="336.3" y="96.0" width="85.7" height="30.0" rx="0.0"/>
+    <rect class="c2" x="336.3" y="96.0" width="85.7" height="30.0" rx="0.0"/>
+    <text class="lbl" data-lang="en" x="379.1" y="116.0" text-anchor="middle">29%</text><text class="lbl" data-lang="zh" x="379.1" y="116.0" text-anchor="middle">29%</text>
+    <text class="lbl" data-lang="en" x="114.0" y="116.0" text-anchor="end">solid sphere</text><text class="lbl" data-lang="zh" x="114.0" y="116.0" text-anchor="end">实心球</text>
+    <rect class="fill1" x="122.0" y="142.0" width="200.0" height="30.0" rx="0.0"/>
+    <rect class="c1" x="122.0" y="142.0" width="200.0" height="30.0" rx="0.0"/>
+    <text class="lbl" data-lang="en" x="222.0" y="162.0" text-anchor="middle">67%</text><text class="lbl" data-lang="zh" x="222.0" y="162.0" text-anchor="middle">67%</text>
+    <rect class="fill2" x="322.0" y="142.0" width="100.0" height="30.0" rx="0.0"/>
+    <rect class="c2" x="322.0" y="142.0" width="100.0" height="30.0" rx="0.0"/>
+    <text class="lbl" data-lang="en" x="372.0" y="162.0" text-anchor="middle">33%</text><text class="lbl" data-lang="zh" x="372.0" y="162.0" text-anchor="middle">33%</text>
+    <text class="lbl" data-lang="en" x="114.0" y="162.0" text-anchor="end">solid cylinder</text><text class="lbl" data-lang="zh" x="114.0" y="162.0" text-anchor="end">实心圆柱</text>
+    <rect class="fill1" x="122.0" y="188.0" width="150.0" height="30.0" rx="0.0"/>
+    <rect class="c1" x="122.0" y="188.0" width="150.0" height="30.0" rx="0.0"/>
+    <text class="lbl" data-lang="en" x="197.0" y="208.0" text-anchor="middle">50%</text><text class="lbl" data-lang="zh" x="197.0" y="208.0" text-anchor="middle">50%</text>
+    <rect class="fill2" x="272.0" y="188.0" width="150.0" height="30.0" rx="0.0"/>
+    <rect class="c2" x="272.0" y="188.0" width="150.0" height="30.0" rx="0.0"/>
+    <text class="lbl" data-lang="en" x="347.0" y="208.0" text-anchor="middle">50%</text><text class="lbl" data-lang="zh" x="347.0" y="208.0" text-anchor="middle">50%</text>
+    <text class="lbl" data-lang="en" x="114.0" y="208.0" text-anchor="end">hoop</text><text class="lbl" data-lang="zh" x="114.0" y="208.0" text-anchor="end">圆环</text>
+    </svg>
+    <figcaption><span data-lang="en">Figure 3. How the kinetic energy of a body at the bottom of a slope is shared between translation and rotation. For rolling without slipping the translational share is $\dfrac{1}{1 + k}$ with $k = \dfrac{I}{mR^2}$: $k = \tfrac{2}{5}$ for a solid sphere, $\tfrac{1}{2}$ for a solid cylinder and $1$ for a hoop. The shares do not depend on the mass, the radius or the height.</span><span data-lang="zh">图 3. 物体到达斜坡底部时，其动能如何在平动与转动之间分配。对无滑滚动，平动所占比例为 $\dfrac{1}{1 + k}$，其中 $k = \dfrac{I}{mR^2}$：实心球 $k = \tfrac{2}{5}$，实心圆柱 $\tfrac{1}{2}$，圆环 $1$。这些比例与质量、半径和高度都无关。</span></figcaption>
+  </figure>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.6b: Kinetic energy of a rolling cylinder</span><span data-lang="zh">例题 A4.6b：滚动圆柱的动能</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">A solid cylinder of mass $3.0\ \mathrm{kg}$ rolls without slipping along level ground at $2.0\ \mathrm{m\,s^{-1}}$ (standard result $I = \tfrac{1}{2}mR^2$). Find its translational, rotational and total kinetic energy.</span><span data-lang="zh">质量 $3.0\ \mathrm{kg}$ 的实心圆柱以 $2.0\ \mathrm{m\,s^{-1}}$ 沿水平地面无滑滚动（标准结果 $I = \tfrac{1}{2}mR^2$）。求它的平动动能、转动动能和总动能。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> Rolling without slipping: $\omega = v/R$. The radius is not given, and it is not needed.</p>
+    <p data-lang="zh"><strong>识别。</strong>无滑滚动：$\omega = v/R$。题目没有给出半径，也不需要半径。</p>
+    <p data-lang="en"><strong>Set up.</strong> $E_{k,\text{rot}} = \tfrac12\left(\tfrac12 mR^2\right)\dfrac{v^2}{R^2} = \tfrac14 mv^2$.</p>
+    <p data-lang="zh"><strong>列式。</strong>$E_{k,\text{rot}} = \tfrac12\left(\tfrac12 mR^2\right)\dfrac{v^2}{R^2} = \tfrac14 mv^2$。</p>
+    <p data-lang="en"><strong>Execute.</strong></p>
+    <p data-lang="zh"><strong>计算。</strong></p>
+    $$ E_{k,\text{trans}} = \tfrac12(3.0)(2.0)^2 = 6.0\ \mathrm{J}, \qquad E_{k,\text{rot}} = \tfrac14(3.0)(2.0)^2 = 3.0\ \mathrm{J}, \qquad E_{k,\text{total}} = 9.0\ \mathrm{J}. $$
+    <p data-lang="en"><strong>Evaluate.</strong> Two thirds of the energy is translational and one third rotational, matching the solid-cylinder bar in Figure 3 ($67\%$ and $33\%$).</p>
+    <p data-lang="zh"><strong>评估。</strong>三分之二的能量是平动动能，三分之一是转动动能，与图 3 中实心圆柱的条形一致（$67\%$ 与 $33\%$）。</p>
+  </div>
+  </details>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example A4.6c: Sphere rolling down a ramp</span><span data-lang="zh">例题 A4.6c：球沿斜坡滚下</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">A solid sphere is released from rest and rolls without slipping down a slope, descending a vertical height of $1.4\ \mathrm{m}$. Find its translational speed at the bottom (standard result $I = \tfrac25 mR^2$; take $g = 9.81\ \mathrm{m\,s^{-2}}$).</span><span data-lang="zh">一个实心球从静止释放，无滑滚下斜坡，竖直下降 $1.4\ \mathrm{m}$。求其到达底部的平动速度（标准结果 $I = \tfrac25 mR^2$；取 $g = 9.81\ \mathrm{m\,s^{-2}}$）。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Identify.</strong> Rolling without slipping, so no energy is lost to sliding friction: use energy conservation with both kinetic energy terms.</p>
+    <p data-lang="zh"><strong>识别。</strong>无滑滚动，没有能量因滑动摩擦而损失：用含两项动能的能量守恒。</p>
+    <p data-lang="en"><strong>Set up.</strong> $mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2$. Substitute $I = \tfrac25 mR^2$ and the condition $\omega = v/R$:</p>
+    <p data-lang="zh"><strong>列式。</strong>$mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2$。代入 $I = \tfrac25 mR^2$ 与条件 $\omega = v/R$：</p>
     $$ mgh = \tfrac12 mv^2 + \tfrac12\left(\tfrac25 mR^2\right)\frac{v^2}{R^2} = \tfrac12 mv^2 + \tfrac15 mv^2 = \tfrac{7}{10} mv^2. $$
     <p data-lang="en"><strong>Execute.</strong> $m$ cancels: $gh = \tfrac{7}{10}v^2 \Rightarrow v = \sqrt{\tfrac{10}{7}gh} = \sqrt{\tfrac{10}{7}(9.81)(1.4)} \approx 4.4\ \mathrm{m\,s^{-1}}$.</p>
     <p data-lang="zh"><strong>求解。</strong>$m$ 约去：$gh = \tfrac{7}{10}v^2 \Rightarrow v = \sqrt{\tfrac{10}{7}gh} = \sqrt{\tfrac{10}{7}(9.81)(1.4)} \approx 4.4\ \mathrm{m\,s^{-1}}$。</p>
     <p data-lang="en"><strong>Evaluate.</strong> A sliding (frictionless) block would reach $v = \sqrt{2gh} \approx 5.2\ \mathrm{m\,s^{-1}}$. The sphere is slower because some energy goes into spin, not translation.</p>
     <p data-lang="zh"><strong>评估。</strong>滑动（无摩擦）滑块会达到 $v = \sqrt{2gh} \approx 5.2\ \mathrm{m\,s^{-1}}$。球较慢，因部分能量转入旋转而非平动。</p>
   </div>
+  </details>
 
   <details>
     <summary><span data-lang="en">Going deeper: why the mass and radius cancel</span><span data-lang="zh">深入：为何质量与半径都约去</span></summary>
@@ -963,14 +1672,24 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <p data-lang="en">Writing $I = k m R^2$ (with $k = \tfrac25$ for a sphere, $\tfrac12$ for a disc, $1$ for a hoop) and using $\omega = v/R$, energy conservation gives $mgh = \tfrac12 mv^2(1 + k)$. Both $m$ and $R$ cancel, leaving</p>
       <p data-lang="zh">写 $I = k m R^2$（球 $k = \tfrac25$、盘 $\tfrac12$、环 $1$），用 $\omega = v/R$，能量守恒给出 $mgh = \tfrac12 mv^2(1 + k)$。$m$ 与 $R$ 都约去，得</p>
       $$ v = \sqrt{\frac{2gh}{1 + k}}. $$
-      <p data-lang="en">So the final speed depends only on $k$ — the mass distribution — not on how big or heavy the body is. This is why a solid sphere ($k = \tfrac25$) always beats a hoop ($k = 1$) down the same slope, regardless of their masses or radii.</p>
-      <p data-lang="zh">故末速度仅取决于 $k$——质量分布——与物体大小或轻重无关。这就是为何实心球（$k = \tfrac25$）在同一斜坡上总是胜过圆环（$k = 1$），无论它们的质量或半径如何。</p>
+      <p data-lang="en">So the final speed depends only on $k$, the mass distribution, not on how big or heavy the body is. This is why a solid sphere ($k = \tfrac25$) always beats a hoop ($k = 1$) down the same slope, regardless of their masses or radii.</p>
+      <p data-lang="zh">故末速度仅取决于 $k$，即质量分布，与物体大小或轻重无关。这就是为何实心球（$k = \tfrac25$）在同一斜坡上总是胜过圆环（$k = 1$），无论它们的质量或半径如何。</p>
     </div>
   </details>
 
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Body rolling without slipping</span><span data-lang="zh">无滑滚动的物体</span></th><th><span data-lang="en">Shape factor</span><span data-lang="zh">形状因子</span></th><th><span data-lang="en">Translational share</span><span data-lang="zh">平动所占比例</span></th><th><span data-lang="en">Speed after falling a height</span><span data-lang="zh">下降一定高度后的速度</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Sliding block (no rotation)</span><span data-lang="zh">滑动木块（不转动）</span></td><td>$k = 0$</td><td>$1$</td><td>$v = \sqrt{2gh}$</td></tr>
+      <tr><td><span data-lang="en">Solid sphere</span><span data-lang="zh">实心球</span></td><td>$k = \tfrac25$</td><td>$\tfrac57$</td><td>$v = \sqrt{\tfrac{10}{7}gh}$</td></tr>
+      <tr><td><span data-lang="en">Solid disc or cylinder</span><span data-lang="zh">实心圆盘或圆柱</span></td><td>$k = \tfrac12$</td><td>$\tfrac23$</td><td>$v = \sqrt{\tfrac{4}{3}gh}$</td></tr>
+      <tr><td><span data-lang="en">Hoop</span><span data-lang="zh">圆环</span></td><td>$k = 1$</td><td>$\tfrac12$</td><td>$v = \sqrt{gh}$</td></tr>
+    </tbody>
+  </table></div>
+
   <div class="concept-box red">
-    <strong style="color: var(--red);"><span data-lang="en">Exam trap: do not forget the rotational term</span><span data-lang="zh">考试陷阱：别漏掉转动项</span></strong>
-    <span data-lang="en">For a rolling body, $mgh = \tfrac12 mv^2$ alone is WRONG — you must include $\tfrac12 I\omega^2$. Forgetting it gives the sliding-block answer $\sqrt{2gh}$, which is always too fast. Markschemes reserve a method mark for the full $mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2$.</span><span data-lang="zh">对滚动体，单写 $mgh = \tfrac12 mv^2$ 是错的——必须包含 $\tfrac12 I\omega^2$。漏掉它会得到滑块答案 $\sqrt{2gh}$，总是偏快。评分会为完整的 $mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2$ 保留方法分。</span>
+    <strong><span data-lang="en">Common mistake: leaving out the rotational term</span><span data-lang="zh">常见错误：漏掉转动项</span></strong>
+    <span data-lang="en">For a rolling body, $mgh = \tfrac12 mv^2$ alone is WRONG: you must include $\tfrac12 I\omega^2$. Forgetting it gives the sliding-block answer $\sqrt{2gh}$, which is always too fast. Write the full equation $mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2$ before substituting.</span><span data-lang="zh">对滚动体，单写 $mgh = \tfrac12 mv^2$ 是错的：必须包含 $\tfrac12 I\omega^2$。漏掉它会得到滑块答案 $\sqrt{2gh}$，总是偏快。代入数值之前，先写出完整方程 $mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2$。</span>
   </div>
 
   <div class="quiz" data-answer="2">
@@ -998,62 +1717,93 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <div class="quiz-explain wrong-exp"><span data-lang="en">Smaller $k = I/mR^2$ means less energy locked in spin and more in translation, so a larger speed. The sphere ($\tfrac25$) beats the hoop ($1$).</span><span data-lang="zh">$k = I/mR^2$ 越小，锁在旋转中的能量越少、平动越多，速度越大。球（$\tfrac25$）胜过环（$1$）。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
+
+  <div class="sg-examtip">
+    <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
+    <p data-lang="en">For anything that rolls, write $mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2$ in full, then replace $\omega$ with $v/R$ so only one unknown remains. State that the body rolls without slipping: that is the condition that justifies $v = \omega R$. If the answer comes out as $\sqrt{2gh}$, the rotational term is missing.</p>
+    <p data-lang="zh">凡是滚动的物体，先完整写出 $mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2$，再把 $\omega$ 换成 $v/R$，只留一个未知量。要写明物体无滑滚动：正是这个条件使 $v = \omega R$ 成立。如果答案算出来是 $\sqrt{2gh}$，说明漏掉了转动项。</p>
+  </div>
+
+  <div class="sg-check">
+    <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
+    <details class="sg-q">
+      <summary><span data-lang="en">A wheel has angular momentum $30\ \mathrm{kg\,m^2\,s^{-1}}$ and moment of inertia $1.5\ \mathrm{kg\,m^2}$. Find its rotational kinetic energy without first finding $\omega$.</span><span data-lang="zh">一个轮子的角动量为 $30\ \mathrm{kg\,m^2\,s^{-1}}$，转动惯量为 $1.5\ \mathrm{kg\,m^2}$。不先求 $\omega$，直接求它的转动动能。</span></summary>
+      <div class="sg-a"><p data-lang="en">$E_k = \dfrac{L^2}{2I} = \dfrac{30^2}{2(1.5)} = 300\ \mathrm{J}$. (Check: $\omega = 20\ \mathrm{rad\,s^{-1}}$ and $\tfrac12(1.5)(20)^2 = 300\ \mathrm{J}$.)</p><p data-lang="zh">$E_k = \dfrac{L^2}{2I} = \dfrac{30^2}{2(1.5)} = 300\ \mathrm{J}$。（验算：$\omega = 20\ \mathrm{rad\,s^{-1}}$，$\tfrac12(1.5)(20)^2 = 300\ \mathrm{J}$。）</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A hoop of mass $0.40\ \mathrm{kg}$ rolls without slipping at $3.0\ \mathrm{m\,s^{-1}}$ (standard result $I = mR^2$). Find its total kinetic energy.</span><span data-lang="zh">质量 $0.40\ \mathrm{kg}$ 的圆环以 $3.0\ \mathrm{m\,s^{-1}}$ 无滑滚动（标准结果 $I = mR^2$）。求它的总动能。</span></summary>
+      <div class="sg-a"><p data-lang="en">$E_{k,\text{rot}} = \tfrac12 (mR^2)\dfrac{v^2}{R^2} = \tfrac12 mv^2$, equal to the translational part. Total $= mv^2 = (0.40)(3.0)^2 = 3.6\ \mathrm{J}$, half translational and half rotational.</p><p data-lang="zh">$E_{k,\text{rot}} = \tfrac12 (mR^2)\dfrac{v^2}{R^2} = \tfrac12 mv^2$，与平动部分相等。总动能 $= mv^2 = (0.40)(3.0)^2 = 3.6\ \mathrm{J}$，平动与转动各占一半。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">A solid cylinder rolls without slipping at $4.0\ \mathrm{m\,s^{-1}}$ and then rolls up a slope. How high does it rise before stopping? Take $g = 9.81\ \mathrm{m\,s^{-2}}$.</span><span data-lang="zh">一个实心圆柱以 $4.0\ \mathrm{m\,s^{-1}}$ 无滑滚动，然后滚上一个斜坡。它停下前上升多高？取 $g = 9.81\ \mathrm{m\,s^{-2}}$。</span></summary>
+      <div class="sg-a"><p data-lang="en">All its kinetic energy, $\tfrac12 mv^2(1 + k)$ with $k = \tfrac12$, becomes $mgh$: $h = \dfrac{(1.5)v^2}{2g} = \dfrac{(1.5)(16)}{2(9.81)} \approx 1.2\ \mathrm{m}$. A sliding block with the same speed would rise only $0.82\ \mathrm{m}$: the cylinder's rotational energy carries it higher.</p><p data-lang="zh">它的全部动能 $\tfrac12 mv^2(1 + k)$（$k = \tfrac12$）都转化为 $mgh$：$h = \dfrac{(1.5)v^2}{2g} = \dfrac{(1.5)(16)}{2(9.81)} \approx 1.2\ \mathrm{m}$。以同样速度滑动的木块只能升高 $0.82\ \mathrm{m}$：圆柱的转动能量使它升得更高。</p></div>
+    </details>
+  </div>
 </section>
 
 <hr class="sep">
 
-<section class="section" id="exam-strategy">
+<section class="section" id="exam-strategy" data-course="hl">
   <div class="section-label"><span data-lang="en">Exam Tactics</span><span data-lang="zh">考试技巧</span></div>
   <h2><span data-lang="en">Exam Strategy and Common Pitfalls</span><span data-lang="zh">考试策略与常见陷阱</span></h2>
 
+  <div class="concept-box">
+    <strong><span data-lang="en">Exam format: HL</span><span data-lang="zh">考试形式：HL</span></strong>
+    <span data-lang="en">IB Physics HL (first assessment 2025): Paper 1 (2 h; Paper 1A multiple choice and Paper 1B data-based and experimental questions) is 36% of the grade. Paper 2 (2 h 30 min; short-answer and extended-response questions) is 44%. The internal assessment (scientific investigation) is 20%. A.4 is HL-only content.</span><span data-lang="zh">IB 物理 HL（2025 年首考）：试卷 1（2 小时；<code>Paper 1A</code> 选择题与 <code>Paper 1B</code> 数据与实验题）占总成绩 36%；试卷 2（2 小时 30 分钟；简答题与论述题）占 44%；内部评估（科学探究，<code>internal assessment</code>）占 20%。A.4 是仅 HL 的内容。</span>
+  </div>
+
   <div class="concept-box orange">
-    <strong style="color: var(--orange);"><span data-lang="en">Use the analogy table (every rotation question)</span><span data-lang="zh">善用类比表（每道转动题）</span></strong>
-    <ul style="margin-top: 8px; padding-left: 22px;">
+    <strong><span data-lang="en">Use the analogy table in every rotation question</span><span data-lang="zh">每道转动题都善用类比表</span></strong>
+    <ul class="sg-list">
       <li data-lang="en"><strong>Whenever you are stuck, write the linear equation and swap each symbol.</strong> $F\!\to\!\tau$, $m\!\to\!I$, $a\!\to\!\alpha$, $v\!\to\!\omega$, $p\!\to\!L$. The rotational law is then immediate.</li>
       <li data-lang="zh"><strong>卡住时先写线量方程再逐符号替换。</strong>$F\!\to\!\tau$、$m\!\to\!I$、$a\!\to\!\alpha$、$v\!\to\!\omega$、$p\!\to\!L$。转动定律即得。</li>
-      <li data-lang="en"><strong>Keep angles in radians.</strong> $s = r\theta$, $v = r\omega$, $a_t = r\alpha$ all require radians, not degrees.</li>
-      <li data-lang="zh"><strong>角度用弧度。</strong>$s = r\theta$、$v = r\omega$、$a_t = r\alpha$ 都需弧度，不是度。</li>
+      <li data-lang="en"><strong>Keep angles in radians.</strong> $s = r\theta$, $v = r\omega$, $a = r\alpha$ all require radians, not degrees.</li>
+      <li data-lang="zh"><strong>角度用弧度。</strong>$s = r\theta$、$v = r\omega$、$a = r\alpha$ 都需弧度，不是度。</li>
     </ul>
   </div>
 
-  <div class="concept-box" style="border-left-color: var(--accent);">
-    <strong style="color: var(--accent);"><span data-lang="en">Torque: get the perpendicular distance right</span><span data-lang="zh">力矩：算对垂直距离</span></strong>
-    <ul style="margin-top: 8px; padding-left: 22px;">
-      <li data-lang="en"><strong>$\tau = Fr\sin\theta$ uses the angle between force and arm.</strong> Mixing up $\sin$ and $\cos$ is the single most common torque error.</li>
-      <li data-lang="zh"><strong>$\tau = Fr\sin\theta$ 用力与力臂的夹角。</strong>混淆 $\sin$ 与 $\cos$ 是最常见的力矩错误。</li>
-      <li data-lang="en"><strong>For equilibrium, choose the pivot on an unknown force's line of action.</strong> That force drops out, leaving one equation in one unknown.</li>
+  <div class="concept-box">
+    <strong><span data-lang="en">Torque: get the perpendicular distance right</span><span data-lang="zh">力矩：算对垂直距离</span></strong>
+    <ul class="sg-list">
+      <li data-lang="en"><strong>$\tau = Fr\sin\theta$ uses the angle between the force and the arm.</strong> Mixing up $\sin$ and $\cos$ is a common torque error: sketch the angle first.</li>
+      <li data-lang="zh"><strong>$\tau = Fr\sin\theta$ 用的是力与力臂之间的夹角。</strong>混淆 $\sin$ 与 $\cos$ 是常见的力矩错误：先画出这个角。</li>
+      <li data-lang="en"><strong>For equilibrium, choose the axis on an unknown force's line of action.</strong> That force drops out, leaving one equation in one unknown.</li>
       <li data-lang="zh"><strong>求平衡时把转轴选在某未知力的作用线上。</strong>该力消去，只剩一个未知量的方程。</li>
     </ul>
   </div>
 
+  <h3><span data-lang="en">Topic by topic</span><span data-lang="zh">分专题提醒</span></h3>
   <div class="concept-box purple">
-    <strong style="color: var(--purple);"><span data-lang="en">Conservation laws: $L$ vs energy</span><span data-lang="zh">守恒律：$L$ 与能量</span></strong>
-    <ul style="margin-top: 8px; padding-left: 22px;">
-      <li data-lang="en"><strong>Angular momentum is conserved when no external torque acts.</strong> State this explicitly before writing $I_1\omega_1 = I_2\omega_2$.</li>
-      <li data-lang="zh"><strong>无外力矩时角动量守恒。</strong>写 $I_1\omega_1 = I_2\omega_2$ 前先明确说明这一点。</li>
-      <li data-lang="en"><strong>Energy is NOT generally conserved when $I$ changes.</strong> A skater pulling arms in gains $E_k$; a clay-on-turntable collision loses it. Say which.</li>
-      <li data-lang="zh"><strong>$I$ 改变时能量通常不守恒。</strong>滑冰者收臂使 $E_k$ 增加；黏土落转盘的碰撞使其损失。要说明哪种。</li>
+    <strong><span data-lang="en">Conservation laws: angular momentum versus energy</span><span data-lang="zh">守恒律：角动量与能量</span></strong>
+    <ul class="sg-list">
+      <li data-lang="en"><strong>Angular momentum is conserved when no resultant external torque acts.</strong> State this explicitly before writing $I_1\omega_1 = I_2\omega_2$.</li>
+      <li data-lang="zh"><strong>没有合外力矩时角动量守恒。</strong>写 $I_1\omega_1 = I_2\omega_2$ 前先明确说明这一点。</li>
+      <li data-lang="en"><strong>Kinetic energy is NOT generally conserved when $I$ changes.</strong> A skater pulling her arms in gains $E_k$; clay dropped on a turntable loses it. Say which.</li>
+      <li data-lang="zh"><strong>$I$ 改变时动能通常不守恒。</strong>滑冰者收臂使 $E_k$ 增加；黏土落到转盘上使其减少。要说明是哪种。</li>
     </ul>
   </div>
 
   <div class="concept-box green">
-    <strong style="color: var(--green);"><span data-lang="en">Rolling problems (Paper 2 standard)</span><span data-lang="zh">滚动问题（Paper 2 常考）</span></strong>
-    <ul style="margin-top: 8px; padding-left: 22px;">
-      <li data-lang="en"><strong>Always include both KE terms: $\tfrac12 mv^2 + \tfrac12 I\omega^2$.</strong> Then apply the constraint $v = \omega R$ to eliminate $\omega$.</li>
-      <li data-lang="zh"><strong>务必包含两项动能 $\tfrac12 mv^2 + \tfrac12 I\omega^2$。</strong>再用约束 $v = \omega R$ 消去 $\omega$。</li>
-      <li data-lang="en"><strong>Quote $I$ from the data booklet; never re-derive.</strong> State the axis explicitly so the marker sees you chose the right one.</li>
-      <li data-lang="zh"><strong>从数据手册引用 $I$，切勿重新推导。</strong>明确写出转轴，让阅卷者看到你选对了。</li>
+    <strong><span data-lang="en">Rolling problems</span><span data-lang="zh">滚动问题</span></strong>
+    <ul class="sg-list">
+      <li data-lang="en"><strong>Always include both kinetic energy terms, $\tfrac12 mv^2 + \tfrac12 I\omega^2$.</strong> Then apply the condition $v = \omega R$ to eliminate $\omega$.</li>
+      <li data-lang="zh"><strong>务必包含两项动能 $\tfrac12 mv^2 + \tfrac12 I\omega^2$。</strong>再用条件 $v = \omega R$ 消去 $\omega$。</li>
+      <li data-lang="en"><strong>Use the moment of inertia the question gives, and name its axis.</strong> The standard results (rod, disc, sphere, hoop) are listed in Topic A4.2.</li>
+      <li data-lang="zh"><strong>使用题目给出的转动惯量，并写明转轴。</strong>标准结果（细杆、圆盘、球、圆环）列在专题 A4.2 中。</li>
     </ul>
   </div>
+
+  <p data-lang="en">Further reading: the free OpenStax textbook <a href="https://openstax.org/details/books/university-physics-volume-1" target="_blank" rel="noopener">University Physics Volume 1</a> covers torque, moment of inertia, angular momentum and rolling motion in its chapters on rotation.</p>
+  <p data-lang="zh">延伸阅读：免费的 OpenStax 教材 <a href="https://openstax.org/details/books/university-physics-volume-1" target="_blank" rel="noopener">University Physics Volume 1</a> 在转动相关的几章中讲解了力矩、转动惯量、角动量与滚动。</p>
 </section>
 
 <hr class="sep">
 
 <section class="section" id="flashcards">
   <div class="section-label"><span data-lang="en">Active Recall</span><span data-lang="zh">主动回忆</span></div>
-  <h2><span data-lang="en">Flashcards</span><span data-lang="zh">闪卡</span></h2>
+  <h2><span data-lang="en">Flashcards (HL unit)</span><span data-lang="zh">闪卡（HL 单元）</span></h2>
   <div class="flashcard-toolbar">
-    <div id="fcCount"><span data-lang="en">0 / 14 flipped</span><span data-lang="zh">已翻 0 / 14</span></div>
+    <div id="fcCount"><span data-lang="en">0 / 17 flipped</span><span data-lang="zh">已翻 0 / 17</span></div>
     <div>
       <button onclick="shuffleFlashcards()"><span data-lang="en">Shuffle</span><span data-lang="zh">打乱</span></button>
       <button onclick="resetFlashcards()"><span data-lang="en">Reset</span><span data-lang="zh">重置</span></button>
@@ -1063,6 +1813,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Torque formula?</span><span data-lang="zh">力矩公式？</span></div><div class="flashcard-back">$$\tau = F r \sin\theta$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Couple torque?</span><span data-lang="zh">力偶矩？</span></div><div class="flashcard-back">$$\tau = F d$$<span data-lang="en">Zero net force.</span><span data-lang="zh">合力为零。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Rotational equilibrium conditions?</span><span data-lang="zh">转动平衡条件？</span></div><div class="flashcard-back">$$\Sigma F = 0,\ \ \Sigma\tau = 0$$</div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Principle of moments?</span><span data-lang="zh">力矩原理？</span></div><div class="flashcard-back"><span data-lang="en">For a body in equilibrium, the sum of the clockwise torques about any axis equals the sum of the anticlockwise torques.</span><span data-lang="zh">处于平衡的物体，对任意转轴，顺时针力矩之和等于逆时针力矩之和。</span></div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Moment of inertia (point masses)?</span><span data-lang="zh">转动惯量（质点）？</span></div><div class="flashcard-back">$$I = \sum m r^2$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$I$ of solid disc about its axis?</span><span data-lang="zh">实心圆盘绕轴的 $I$？</span></div><div class="flashcard-back">$$I = \tfrac{1}{2} M R^2$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">$I$ of solid sphere about a diameter?</span><span data-lang="zh">实心球绕直径的 $I$？</span></div><div class="flashcard-back">$$I = \tfrac{2}{5} M R^2$$</div></div></div>
@@ -1072,7 +1823,9 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Newton's 2nd law for rotation?</span><span data-lang="zh">转动的牛顿第二定律？</span></div><div class="flashcard-back">$$\Sigma\tau = I\alpha$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Angular momentum?</span><span data-lang="zh">角动量？</span></div><div class="flashcard-back">$$L = I\omega$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Conservation of angular momentum?</span><span data-lang="zh">角动量守恒？</span></div><div class="flashcard-back">$$I_1\omega_1 = I_2\omega_2$$<span data-lang="en">No external torque.</span><span data-lang="zh">无外力矩。</span></div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Angular impulse?</span><span data-lang="zh">角冲量？</span></div><div class="flashcard-back">$$\Delta L = \tau\Delta t$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Rotational kinetic energy?</span><span data-lang="zh">转动动能？</span></div><div class="flashcard-back">$$E_k = \tfrac{1}{2} I\omega^2$$</div></div></div>
+    <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Rotational kinetic energy from angular momentum?</span><span data-lang="zh">由角动量求转动动能？</span></div><div class="flashcard-back">$$E_k = \frac{L^2}{2I}$$</div></div></div>
     <div class="flashcard" onclick="flipCard(this)"><div class="flashcard-inner"><div class="flashcard-front"><span data-lang="en">Total KE of a rolling body?</span><span data-lang="zh">滚动体的总动能？</span></div><div class="flashcard-back">$$E_k = \tfrac{1}{2} m v^2 + \tfrac{1}{2} I\omega^2$$</div></div></div>
   </div>
 </section>
@@ -1081,7 +1834,9 @@ body.lang-zh       [data-lang="en"] { display: none; }
 
 <section class="section" id="unit-quiz">
   <div class="section-label"><span data-lang="en">Mixed Practice</span><span data-lang="zh">综合练习</span></div>
-  <h2><span data-lang="en">Unit A.4 Practice Quiz</span><span data-lang="zh">单元 A.4 练习测验</span></h2>
+  <h2><span data-lang="en">Unit A.4 Practice Quiz (HL unit)</span><span data-lang="zh">单元 A.4 练习测验（HL 单元）</span></h2>
+
+  <h3><span data-lang="en">Questions 1 to 3</span><span data-lang="zh">第 1 至 3 题</span></h3>
 
   <div class="quiz" data-answer="1">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A force of $40\ \mathrm{N}$ acts perpendicular to a $0.50\ \mathrm{m}$ lever. The torque about the pivot is:</span><span data-lang="zh">$40\ \mathrm{N}$ 的力垂直作用于 $0.50\ \mathrm{m}$ 的杠杆。绕转轴的力矩为：</span></div><div class="quiz-number">Q1</div></div>
@@ -1104,7 +1859,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <div class="quiz-opt" data-idx="2">$12\ \mathrm{rad\,s^{-1}}$</div>
       <div class="quiz-opt" data-idx="3">$24\ \mathrm{rad\,s^{-1}}$</div>
     </div>
-    <div class="quiz-explain correct-exp"><span data-lang="en">$\alpha = \tau/I = 8.0/2.0 = 4.0\ \mathrm{rad\,s^{-2}}$. Then $\omega = \omega_0 + \alpha t = 0 + (4.0)(3.0) = 12\ \mathrm{rad\,s^{-1}}$.</span><span data-lang="zh">$\alpha = \tau/I = 8.0/2.0 = 4.0\ \mathrm{rad\,s^{-2}}$。再用 $\omega = \omega_0 + \alpha t = (4.0)(3.0) = 12\ \mathrm{rad\,s^{-1}}$。</span></div>
+    <div class="quiz-explain correct-exp"><span data-lang="en">$\alpha = \tau/I = 8.0/2.0 = 4.0\ \mathrm{rad\,s^{-2}}$. Then $\omega = \omega_0 + \alpha t = 0 + (4.0)(3.0) = 12\ \mathrm{rad\,s^{-1}}$.</span><span data-lang="zh">$\alpha = \tau/I = 8.0/2.0 = 4.0\ \mathrm{rad\,s^{-2}}$。再用 $\omega = \omega_0 + \alpha t = 0 + (4.0)(3.0) = 12\ \mathrm{rad\,s^{-1}}$。</span></div>
     <div class="quiz-explain wrong-exp"><span data-lang="en">Two steps: first $\alpha = \tau/I$, then the angular suvat $\omega = \omega_0 + \alpha t$.</span><span data-lang="zh">两步：先 $\alpha = \tau/I$，再用角量 suvat $\omega = \omega_0 + \alpha t$。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
@@ -1122,6 +1877,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
+  <h3><span data-lang="en">Questions 4 and 5</span><span data-lang="zh">第 4 与 5 题</span></h3>
+
   <div class="quiz" data-answer="3">
     <div class="quiz-header"><div class="quiz-q"><span data-lang="en">A uniform ladder leans against a smooth wall. Taking moments to solve for the wall's reaction, the smartest pivot choice is:</span><span data-lang="zh">一架均匀梯子斜靠在光滑墙上。求墙的反作用力时，取矩的最佳转轴选择是：</span></div><div class="quiz-number">Q4</div></div>
     <div class="quiz-options">
@@ -1131,7 +1888,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
       <div class="quiz-opt" data-idx="3"><span data-lang="en">The foot of the ladder, to eliminate the floor forces.</span><span data-lang="zh">梯子底端，以消去地面的力。</span></div>
     </div>
     <div class="quiz-explain correct-exp"><span data-lang="en">Choosing the pivot at the foot puts the (unknown) floor normal and friction forces through the pivot, giving them zero moment. The equation then contains only the wall reaction and the weight.</span><span data-lang="zh">把转轴选在底端，使（未知的）地面法向力与摩擦力过转轴、力矩为零。方程便只含墙反力与重力。</span></div>
-    <div class="quiz-explain wrong-exp"><span data-lang="en">Although moments balance about any point, the smart pivot is where unknown forces act, so they drop out — here, the ladder's foot.</span><span data-lang="zh">虽然对任意点取矩都平衡，但聪明的选择是把转轴放在未知力作用处使其消去——这里是梯子底端。</span></div>
+    <div class="quiz-explain wrong-exp"><span data-lang="en">Although moments balance about any point, the smart pivot is where unknown forces act, so they drop out: here, the ladder's foot.</span><span data-lang="zh">虽然对任意点取矩都平衡，但聪明的选择是把转轴放在未知力作用处使其消去：这里是梯子底端。</span></div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">Retry</span><span data-lang="zh">重试</span></button>
   </div>
 
@@ -1153,20 +1910,22 @@ body.lang-zh       [data-lang="en"] { display: none; }
 
 <section class="section" id="checklist">
   <div class="section-label"><span data-lang="en">Self-check</span><span data-lang="zh">自查</span></div>
-  <h2><span data-lang="en">Readiness Checklist</span><span data-lang="zh">备考清单</span></h2>
+  <h2><span data-lang="en">Readiness Checklist (HL unit)</span><span data-lang="zh">备考清单（HL 单元）</span></h2>
   <p data-lang="en">Tick each item when you can do it cold, without notes, on your first attempt.</p>
   <p data-lang="zh">每一条都要"裸做"做对（不看笔记、一次过）才打勾。</p>
-  <div id="checkProgress" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; font-weight: 600;"><span data-lang="en">0 / 12 mastered</span><span data-lang="zh">已掌握 0 / 12</span></div>
+  <div id="checkProgress" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; font-weight: 600;"><span data-lang="en">0 / 14 mastered</span><span data-lang="zh">已掌握 0 / 14</span></div>
   <ul class="checklist" id="checklistUl">
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Compute torque with $\tau = Fr\sin\theta$, using the correct perpendicular distance</span><span data-lang="zh">用 $\tau = Fr\sin\theta$ 并取正确垂直距离计算力矩</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Recognise a couple and state its torque $Fd$ with zero net force</span><span data-lang="zh">识别力偶并写出其力矩 $Fd$（合力为零）</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply $\Sigma F = 0$ and $\Sigma\tau = 0$, choosing a pivot to eliminate an unknown force</span><span data-lang="zh">用 $\Sigma F = 0$ 与 $\Sigma\tau = 0$，选转轴消去未知力</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Compute $I = \sum m r^2$ for point masses about a stated axis</span><span data-lang="zh">对给定轴用 $I = \sum m r^2$ 计算质点系的转动惯量</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Quote the data-booklet $I$ for a rod, disc, sphere or hoop, stating the axis</span><span data-lang="zh">引用数据手册中杆、盘、球、环的 $I$，并注明转轴</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Use the standard $I$ for a rod, disc, sphere or hoop, stating the axis</span><span data-lang="zh">使用杆、盘、球、环的标准 $I$，并注明转轴</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Use the angular suvat equations for constant-$\alpha$ motion</span><span data-lang="zh">对恒定 $\alpha$ 运动使用角量 suvat 方程</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Read $\alpha$ from the gradient and $\Delta\theta$ from the area of an angular velocity-time graph</span><span data-lang="zh">由角速度-时间图像的斜率读出 $\alpha$，由面积读出 $\Delta\theta$</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Convert between linear and angular quantities via $s = r\theta$, $v = r\omega$, $a = r\alpha$</span><span data-lang="zh">用 $s = r\theta$、$v = r\omega$、$a = r\alpha$ 在线量与角量间换算</span></li>
-    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply $\tau = I\alpha$ and the full rotation-translation analogy table</span><span data-lang="zh">应用 $\tau = I\alpha$ 与完整的转动—平动类比表</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Apply $\tau = I\alpha$ and the full rotation-translation analogy table</span><span data-lang="zh">应用 $\tau = I\alpha$ 与完整的转动-平动类比表</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Use $L = I\omega$ and conserve $L$ when no external torque acts</span><span data-lang="zh">使用 $L = I\omega$，无外力矩时让 $L$ 守恒</span></li>
+    <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Use the angular impulse $\Delta L = \tau\Delta t$ to find a change in angular momentum</span><span data-lang="zh">用角冲量 $\Delta L = \tau\Delta t$ 求角动量的变化</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Explain the spinning-skater effect and why $E_k$ is not conserved while $L$ is</span><span data-lang="zh">解释旋转滑冰者效应以及为何 $L$ 守恒而 $E_k$ 不守恒</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Compute rotational kinetic energy $E_k = \tfrac12 I\omega^2$</span><span data-lang="zh">计算转动动能 $E_k = \tfrac12 I\omega^2$</span></li>
     <li onclick="toggleCheck(this)"><span class="check-icon">✓</span> <span data-lang="en">Solve a rolling-without-slipping problem with $\tfrac12 mv^2 + \tfrac12 I\omega^2$ and $v = \omega R$</span><span data-lang="zh">用 $\tfrac12 mv^2 + \tfrac12 I\omega^2$ 与 $v = \omega R$ 求解无滑滚动问题</span></li>
@@ -1178,8 +1937,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
   <div class="section-label" data-lang="zh">下一步</div>
   <h2><span data-lang="en">IB Paper-Style Practice</span><span data-lang="zh">IB 试卷风格练习</span></h2>
   <div style="background:var(--accent-light);border-left:4px solid var(--accent);border-radius:var(--radius);padding:20px 24px;margin:12px 0;">
-    <p data-lang="en" style="margin-bottom:16px;">A.4 Practice and Solutions are on the roadmap, to ship under <code>Practice Questions/Unit_A4_*.html</code> with the bilingual built-in pattern.</p>
-    <p data-lang="zh" style="margin-bottom:16px;">A.4 配套 Practice 与 Solutions 在排期，上线后位于 <code>Practice Questions/Unit_A4_*.html</code>。</p>
+    <p data-lang="en" style="margin-bottom:16px;">A.4 practice questions and their worked solutions are linked under "This unit" at the end of this page.</p>
+    <p data-lang="zh" style="margin-bottom:16px;">A.4 配套练习题及其详细解答，见本页末尾"本单元"一栏的链接。</p>
   </div>
 </section>
 
@@ -1193,28 +1952,29 @@ body.lang-zh       [data-lang="en"] { display: none; }
 
 
 <!-- __sg_appendix__ relocated syllabus + how-to-use (was top-of-page) -->
-<details class="sg-appendix" id="sg-appendix">
+<details class="sg-appendix" id="sg-appendix" data-course="hl">
   <summary><span data-lang="en">How to use this guide</span><span data-lang="zh">本指南使用说明</span></summary>
   <div class="detail-body">
       <section class="section" id="how-to-use">
   <div class="section-label"><span data-lang="en">Read me first</span><span data-lang="zh">先读这里</span></div>
   <h2><span data-lang="en">How to use this guide</span><span data-lang="zh">本指南使用说明</span></h2>
-  <p><span data-lang="en">A.4 is the "rotational mirror" of the linear mechanics in A.1–A.3. Almost every formula has a translational twin: force becomes torque, mass becomes moment of inertia, linear momentum becomes angular momentum. The marks come from (i) computing torque with the correct perpendicular distance, (ii) quoting the right moment of inertia from the data booklet, and (iii) keeping rotational and translational equations separate but linked by $a = \alpha r$. Learn the analogy table and the rest follows.</span><span data-lang="zh">A.4 是 A.1–A.3 平动力学的"转动镜像"。几乎每个公式都有平动孪生：力变为力矩，质量变为转动惯量，线动量变为角动量。分数来自：(i) 用正确的垂直距离算力矩；(ii) 从数据手册引用正确的转动惯量；(iii) 把转动方程与平动方程分开但用 $a = \alpha r$ 联系起来。背熟类比表，其余自然顺理成章。</span></p>
+  <p><span data-lang="en">A.4 is the "rotational mirror" of the linear mechanics in A.1 to A.3. Almost every formula has a translational twin: force becomes torque, mass becomes moment of inertia, linear momentum becomes angular momentum.</span><span data-lang="zh">A.4 是 A.1 至 A.3 平动力学的"转动镜像"。几乎每个公式都有平动孪生：力变为力矩，质量变为转动惯量，线动量变为角动量。</span></p>
+  <p><span data-lang="en">A complete answer (i) computes torque with the correct perpendicular distance, (ii) uses the right moment of inertia for the stated axis, and (iii) keeps rotational and translational equations separate but linked by $a = \alpha r$. Learn the analogy table and the rest follows.</span><span data-lang="zh">完整的解答要做到：(i) 用正确的垂直距离算力矩；(ii) 对指定转轴使用正确的转动惯量；(iii) 把转动方程与平动方程分开但用 $a = \alpha r$ 联系起来。背熟类比表，其余自然顺理成章。</span></p>
   <div class="two-col">
     <div class="card">
       <div class="card-header"><div class="card-icon icon-orange">!</div><div class="card-title"><span data-lang="en">If you are cramming</span><span data-lang="zh">如果你在临阵磨枪</span></div></div>
-      <p style="font-size: 0.95rem;" data-lang="en">Memorise the analogy table: $\tau = I\alpha$ (mirror of $F=ma$), $L = I\omega$ (mirror of $p=mv$), $E_k = \tfrac12 I\omega^2$ (mirror of $\tfrac12 mv^2$), and the angular suvat $\omega = \omega_0 + \alpha t$. Torque is $\tau = Fr\sin\theta$. For data-booklet $I$, recall: rod about centre $\tfrac{1}{12}ML^2$, solid disc $\tfrac12 MR^2$, solid sphere $\tfrac25 MR^2$.</p>
-      <p style="font-size: 0.95rem;" data-lang="zh">背熟类比表：$\tau = I\alpha$（对应 $F=ma$）、$L = I\omega$（对应 $p=mv$）、$E_k = \tfrac12 I\omega^2$（对应 $\tfrac12 mv^2$），以及角量 suvat $\omega = \omega_0 + \alpha t$。力矩为 $\tau = Fr\sin\theta$。数据手册的 $I$ 要记住：细杆绕中心 $\tfrac{1}{12}ML^2$、实心圆盘 $\tfrac12 MR^2$、实心球 $\tfrac25 MR^2$。</p>
+      <p style="font-size: 0.95rem;" data-lang="en">Memorise the analogy table: $\tau = I\alpha$ (mirror of $F=ma$), $L = I\omega$ (mirror of $p=mv$), $E_k = \tfrac12 I\omega^2$ (mirror of $\tfrac12 mv^2$), and the angular suvat $\omega = \omega_0 + \alpha t$. Torque is $\tau = Fr\sin\theta$. For the standard $I$, recall: rod about centre $\tfrac{1}{12}ML^2$, solid disc $\tfrac12 MR^2$, solid sphere $\tfrac25 MR^2$.</p>
+      <p style="font-size: 0.95rem;" data-lang="zh">背熟类比表：$\tau = I\alpha$（对应 $F=ma$）、$L = I\omega$（对应 $p=mv$）、$E_k = \tfrac12 I\omega^2$（对应 $\tfrac12 mv^2$），以及角量 suvat $\omega = \omega_0 + \alpha t$。力矩为 $\tau = Fr\sin\theta$。标准 $I$ 要记住：细杆绕中心 $\tfrac{1}{12}ML^2$、实心圆盘 $\tfrac12 MR^2$、实心球 $\tfrac25 MR^2$。</p>
     </div>
     <div class="card">
       <div class="card-header"><div class="card-icon icon-purple">★</div><div class="card-title"><span data-lang="en">If you are going for a 7</span><span data-lang="zh">如果你目标是 7 分</span></div></div>
       <p style="font-size: 0.95rem;" data-lang="en">Be able to derive $\tau = I\alpha$ from $\Sigma\tau = \Sigma m r^2 \alpha$, set up rotational equilibrium with the correct <code>pivot</code> choice, and solve coupled rolling problems where translational ($F = ma$) and rotational ($\tau = I\alpha$) equations are linked by the rolling constraint $a = \alpha r$. Explain angular-momentum conservation when no <code>external torque</code> acts, and split a rolling body's energy into $\tfrac12 mv^2 + \tfrac12 I\omega^2$.</p>
-      <p style="font-size: 0.95rem;" data-lang="zh">能从 $\Sigma\tau = \Sigma m r^2 \alpha$ 推出 $\tau = I\alpha$，用正确的<code>pivot</code>（转轴）建立转动平衡，并求解滚动耦合问题——平动方程（$F = ma$）与转动方程（$\tau = I\alpha$）由滚动约束 $a = \alpha r$ 联系。能在无<code>external torque</code>（外力矩）时解释角动量守恒，并把滚动体能量拆为 $\tfrac12 mv^2 + \tfrac12 I\omega^2$。</p>
+      <p style="font-size: 0.95rem;" data-lang="zh">能从 $\Sigma\tau = \Sigma m r^2 \alpha$ 推出 $\tau = I\alpha$，用正确的<code>pivot</code>（转轴）建立转动平衡，并求解滚动耦合问题：平动方程（$F = ma$）与转动方程（$\tau = I\alpha$）由滚动约束 $a = \alpha r$ 联系。能在无<code>external torque</code>（外力矩）时解释角动量守恒，并把滚动体能量拆为 $\tfrac12 mv^2 + \tfrac12 I\omega^2$。</p>
     </div>
   </div>
   <div class="concept-box purple">
-    <strong style="color: var(--purple);"><span data-lang="en">HL flag</span><span data-lang="zh">HL 标记说明</span></strong>
-    <span data-lang="en">Unit A.4 is an <span class="hl-flag">HL only</span> super-topic in its entirety — SL students do not study rigid body mechanics. Every section below is HL-extension content; there is no SL subset.</span><span data-lang="zh">单元 A.4 整体为 <span class="hl-flag">HL only</span> 超主题——SL 学生不学刚体力学。以下每一节都是 HL 扩展内容，没有 SL 子集。</span>
+    <strong><span data-lang="en">HL only</span><span data-lang="zh">仅限 HL</span></strong>
+    <span data-lang="en">Unit A.4 is <span class="hl-flag">HL only</span> in its entirety: SL students do not study rigid body mechanics. Every section of this guide is HL content; there is no SL subset. Boxes marked "Going deeper" are optional enrichment.</span><span data-lang="zh">单元 A.4 整体为 <span class="hl-flag">HL only</span>：SL 学生不学刚体力学。本指南的每一节都是 HL 内容，没有 SL 子集。标为"深入"的框是选读拓展内容。</span>
   </div>
 </section>
   </div>
@@ -1236,7 +1996,7 @@ body.lang-zh       [data-lang="en"] { display: none; }
     <span class="unit-nav__arrow" aria-hidden="true">&rarr;</span>
     <span class="unit-nav__body">
       <span class="unit-nav__hint"><span data-lang="en">Next unit</span><span data-lang="zh">下一单元</span></span>
-      <span class="unit-nav__title"><span data-lang="en">Unit A5: Galilean and special relativity</span><span data-lang="zh">单元 A5：伽利略与狭义相对论HLonly</span></span>
+      <span class="unit-nav__title"><span data-lang="en">Unit A5: Galilean and special relativity</span><span data-lang="zh">单元 A5：伽利略与狭义相对论（仅 HL）</span></span>
     </span>
   </a>
 </nav>
@@ -1503,6 +2263,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -1574,10 +2340,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();
@@ -1668,6 +2474,55 @@ body.dr-locked{overflow:hidden;}
   }
   if(document.readyState!=="loading") applyGate();
   else document.addEventListener("DOMContentLoaded", applyGate);
+})();
+</script>
+<script id="course-variant-js">
+/* course_variant.py: course view from ?course=, cycled by #courseToggle; links keep the view */
+(function () {
+  var meta = document.querySelector('meta[name="dingrui:courses"]');
+  if (!meta) return;
+  var codes = meta.getAttribute('content').split(',');
+  var root = document.documentElement;
+  function shownIn(el, c) {
+    var n = el.closest('[data-course]');
+    while (n) {
+      if ((' ' + n.getAttribute('data-course') + ' ').indexOf(' ' + c + ' ') < 0) return false;
+      n = n.parentElement ? n.parentElement.closest('[data-course]') : null;
+    }
+    return true;
+  }
+  function setCourse(c) {
+    if (codes.indexOf(c) < 0) c = codes[0];
+    root.setAttribute('data-course', c);
+    document.querySelectorAll('#courseToggle [data-course-label]').forEach(function (s) {
+      s.hidden = s.getAttribute('data-course-label') !== c;
+    });
+    document.querySelectorAll('.sidebar a[href^="#"]').forEach(function (a) {
+      var t = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+      a.style.display = (t && !shownIn(t, c)) ? 'none' : '';
+    });
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (!/\.html(\?|#|$)/.test(h) || /^[a-z]+:/i.test(h)) return;
+      try {
+        var u = new URL(h, location.href);
+        if (c === codes[0]) u.searchParams.delete('course'); else u.searchParams.set('course', c);
+        a.setAttribute('href', h.split(/[?#]/)[0] + u.search + u.hash);
+      } catch (e) {}
+    });
+    try {
+      var here = new URL(location.href);
+      if (c === codes[0]) here.searchParams.delete('course'); else here.searchParams.set('course', c);
+      history.replaceState(null, '', here.pathname + here.search + here.hash);
+    } catch (e) {}
+  }
+  window.toggleCourse = function () {
+    var cur = root.getAttribute('data-course');
+    setCourse(codes[(codes.indexOf(cur) + 1) % codes.length]);
+  };
+  var q = null;
+  try { q = new URLSearchParams(location.search).get('course'); } catch (e) {}
+  setCourse(q || codes[0]);
 })();
 </script>
 </body>

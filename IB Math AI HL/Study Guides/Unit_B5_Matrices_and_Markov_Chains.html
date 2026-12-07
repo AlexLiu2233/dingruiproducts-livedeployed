@@ -408,20 +408,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -450,8 +458,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <meta name="dingrui:courses" content="hl,sl">
@@ -475,7 +483,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -496,7 +504,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -540,13 +548,33 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">6 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">26 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
+        <a class="sidebar-course-link" href="Unit_A1_Representation_of_Functions.html"><span data-lang="en">Unit A1: Representation of Functions</span><span data-lang="zh">单元 A1：函数的表示</span></a>
+        <a class="sidebar-course-link" href="Unit_A2_Polynomial_Models.html"><span data-lang="en">Unit A2: Polynomial Models</span><span data-lang="zh">单元 A2：多项式模型</span></a>
+        <a class="sidebar-course-link" href="Unit_A3_Functions_with_Asymptotes.html"><span data-lang="en">Unit A3: Functions with Asymptotes</span><span data-lang="zh">单元 A3：带渐近线的函数</span></a>
+        <a class="sidebar-course-link" href="Unit_A4_Trigonometric_Functions.html"><span data-lang="en">Unit A4: Trigonometric Functions</span><span data-lang="zh">单元 A4：三角函数</span></a>
+        <a class="sidebar-course-link" href="Unit_A5_Piecewise_Functions.html"><span data-lang="en">Unit A5: Piecewise Functions</span><span data-lang="zh">单元 A5：分段函数</span></a>
+        <a class="sidebar-course-link" href="Unit_A6_Transformations_of_Graphs.html"><span data-lang="en">Unit A6: Transformations of Graphs</span><span data-lang="zh">单元 A6：图像变换</span></a>
+        <a class="sidebar-course-link" href="Unit_B1_Approximation_and_Error.html"><span data-lang="en">Unit B1: Approximation and Error</span><span data-lang="zh">单元 B1：近似与误差</span></a>
+        <a class="sidebar-course-link" href="Unit_B2_Sequences_and_Series.html"><span data-lang="en">Unit B2: Sequences and Series</span><span data-lang="zh">单元 B2：数列与级数</span></a>
         <a class="sidebar-course-link" href="Unit_B3_Financial_Mathematics.html"><span data-lang="en">Unit B3: Financial Mathematics</span><span data-lang="zh">单元 B3：金融数学</span></a>
+        <a class="sidebar-course-link" href="Unit_B4_Exponentials_and_Logarithms.html"><span data-lang="en">Unit B4: Exponentials and Logarithms</span><span data-lang="zh">单元 B4：指数与对数</span></a>
         <a class="sidebar-course-link sidebar-course-link--current" href="Unit_B5_Matrices_and_Markov_Chains.html" aria-current="page"><span data-lang="en">Unit B5: Matrices and Markov Chains</span><span data-lang="zh">单元 B5：矩阵与马尔可夫链</span></a>
-        <a class="sidebar-course-link" href="Unit_C1_Straight_Lines_and_Voronoi_Diagrams.html"><span data-lang="en">Unit C1: Straight Lines and Voronoi Diagrams</span><span data-lang="zh">单元 C1：直线与沃罗诺伊图</span></a>
+        <a class="sidebar-course-link" href="Unit_C1_Straight_Lines_and_Voronoi_Diagrams.html"><span data-lang="en">Unit C1: Straight Line Geometry</span><span data-lang="zh">单元 C1：直线几何</span></a>
+        <a class="sidebar-course-link" href="Unit_C2_Surface_Areas_Volumes_and_Circles.html"><span data-lang="en">Unit C2: Surface Areas, Volumes and Circles</span><span data-lang="zh">单元 C2：表面积、体积与圆</span></a>
+        <a class="sidebar-course-link" href="Unit_C3_Trigonometry_and_Applications.html"><span data-lang="en">Unit C3: Trigonometry and its Applications</span><span data-lang="zh">单元 C3：三角学及其应用</span></a>
+        <a class="sidebar-course-link" href="Unit_C4_Vectors_and_Kinematics.html"><span data-lang="en">Unit C4: Vectors and Kinematics</span><span data-lang="zh">单元 C4：向量与运动学</span></a>
         <a class="sidebar-course-link" href="Unit_C5_Graph_Theory.html"><span data-lang="en">Unit C5: Graph Theory</span><span data-lang="zh">单元 C5：图论</span></a>
+        <a class="sidebar-course-link" href="Unit_D1_Univariate_Data_and_Sampling.html"><span data-lang="en">Unit D1: Univariate Data and Sampling</span><span data-lang="zh">单元 D1：单变量数据与抽样</span></a>
+        <a class="sidebar-course-link" href="Unit_D2_Bivariate_Data.html"><span data-lang="en">Unit D2: Bivariate Data</span><span data-lang="zh">单元 D2：双变量数据</span></a>
+        <a class="sidebar-course-link" href="Unit_D3_Probability.html"><span data-lang="en">Unit D3: Probability</span><span data-lang="zh">单元 D3：概率</span></a>
+        <a class="sidebar-course-link" href="Unit_D4_Probability_Distributions.html"><span data-lang="en">Unit D4: Probability Distributions</span><span data-lang="zh">单元 D4：概率分布</span></a>
         <a class="sidebar-course-link" href="Unit_D5_Inferential_Statistics.html"><span data-lang="en">Unit D5: Inferential Statistics</span><span data-lang="zh">单元 D5：推断统计</span></a>
+        <a class="sidebar-course-link" href="Unit_E1_Differential_Calculus_Principles.html"><span data-lang="en">Unit E1: Principles of Differential Calculus</span><span data-lang="zh">单元 E1：微分学原理</span></a>
+        <a class="sidebar-course-link" href="Unit_E2_Differentiation_Techniques.html"><span data-lang="en">Unit E2: Differentiation Techniques</span><span data-lang="zh">单元 E2：微分技巧</span></a>
+        <a class="sidebar-course-link" href="Unit_E3_Integration_Techniques.html"><span data-lang="en">Unit E3: Integration Techniques</span><span data-lang="zh">单元 E3：积分技巧</span></a>
+        <a class="sidebar-course-link" href="Unit_E4_Calculus_Problem_Solving.html"><span data-lang="en">Unit E4: Calculus Problem Solving</span><span data-lang="zh">单元 E4：微积分解决问题</span></a>
         <a class="sidebar-course-link" href="Unit_E5_Differential_Equations_and_Modelling.html"><span data-lang="en">Unit E5: Differential Equations and Modelling</span><span data-lang="zh">单元 E5：微分方程与建模</span></a>
       </div>
     </details>
@@ -561,11 +589,13 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="hero-overline">IB Mathematics: Applications &amp; Interpretation HL · 鼎睿学苑</div>
   <h1><span data-lang="en">Unit B5: Matrices and<br>Markov Chains</span><span data-lang="zh">单元 B5：矩阵与马尔可夫链</span></h1>
   <p class="hero-sub">
-    <span data-lang="en">A matrix is a rectangular array of numbers that stores data, solves systems of equations, moves points in the plane and tracks how a population shifts between states. B5 covers the AHL toolkit: matrix algebra, determinants and inverses, solving systems with $A^{-1}$, transformation matrices and the area scale factor, eigenvalues and eigenvectors, diagonalisation $A = PDP^{-1}$ for powers, and Markov chains with transition matrices and steady states. Technology is expected throughout, so every worked example shows the method and what the GDC does.</span><span data-lang="zh">矩阵是由数排成的矩形数组，可用来存储数据、解方程组、在平面上移动点，以及追踪总体在各状态之间的转移。B5 涵盖 AHL 工具集：矩阵运算、行列式与逆矩阵、用 $A^{-1}$ 解方程组、变换矩阵与面积缩放因子、特征值与特征向量、用对角化 $A = PDP^{-1}$ 求矩阵幂，以及带转移矩阵与稳态的马尔可夫链。本单元全程使用技术工具，所以每道例题都同时展示方法与 GDC 的操作。</span>
+    <span data-lang="en">A matrix is a rectangular array of numbers that stores data, solves systems of equations, moves points in the plane and tracks how a population shifts between states.</span><span data-lang="zh">矩阵是由数排成的矩形数组，可用来存储数据、解方程组、在平面上移动点，以及追踪总体在各状态之间的转移。</span>
+  </p>
+  <p class="hero-sub">
+    <span data-lang="en">B5 covers the AHL toolkit: matrix algebra, determinants and inverses, solving systems with $A^{-1}$, transformation matrices and the area scale factor, eigenvalues and eigenvectors, diagonalisation $A = PDP^{-1}$ for powers, and Markov chains with transition matrices and steady states. Technology is expected throughout, so the worked examples show the method and, where it helps, what the GDC does.</span><span data-lang="zh">B5 涵盖 AHL 工具集：矩阵运算、行列式与逆矩阵、用 $A^{-1}$ 解方程组、变换矩阵与面积缩放因子、特征值与特征向量、用对角化 $A = PDP^{-1}$ 求矩阵幂，以及带转移矩阵与稳态的马尔可夫链。本单元全程使用技术工具，所以例题展示方法，并在有帮助时展示 GDC 的操作。</span>
   </p>
   <div class="hero-meta">
     <span class="chip chip-maroon">IB AI HL · AHL 1.14 · 1.15 · 3.9 · 4.19</span>
-    <span class="chip chip-purple"><span data-lang="en">6 topics · Entire unit</span><span data-lang="zh">6 个主题 · 全单元</span></span>
     <span class="chip chip-gold"><span data-lang="en">HL-only</span><span data-lang="zh">仅 HL</span></span>
   </div>
 </section>
@@ -613,19 +643,25 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <h3><span data-lang="en">Order and elements</span><span data-lang="zh">阶与元素</span></h3>
-  <p data-lang="en">A matrix with $m$ rows and $n$ columns has <strong>order</strong> $m \times n$ (rows first, always). The <strong>order of a matrix</strong> decides which operations are allowed, so state it before you calculate. The element in row $i$ and column $j$ is written $a_{ij}$. Two matrices are <strong>equal</strong> when they have the same order and every pair of corresponding elements is equal, which lets you set up equations element by element. A matrix with one column is a <strong>column vector</strong>; this guide writes points, state vectors and unknowns as column vectors.</p>
-  <p data-lang="zh">有 $m$ 行 $n$ 列的矩阵，其<strong>阶</strong>（<code>order</code>）为 $m \times n$（永远先行后列）。矩阵的阶决定哪些运算可以进行，所以计算前先写出阶。第 $i$ 行第 $j$ 列的元素记作 $a_{ij}$。两个矩阵同阶且对应元素逐一相等时，称它们<strong>相等</strong>，因此可以逐个元素列方程。只有一列的矩阵称为<strong>列向量</strong>（<code>column vector</code>）；本指南中的点、状态向量与未知量都写成列向量。</p>
+  <p data-lang="en">A matrix with $m$ rows and $n$ columns has <strong>order</strong> $m \times n$ (rows first, always). The <strong>order of a matrix</strong> decides which operations are allowed, so state it before you calculate. The element in row $i$ and column $j$ is written $a_{ij}$.</p>
+  <p data-lang="zh">有 $m$ 行 $n$ 列的矩阵，其<strong>阶</strong>（<code>order</code>）为 $m \times n$（永远先行后列）。矩阵的阶决定哪些运算可以进行，所以计算前先写出阶。第 $i$ 行第 $j$ 列的元素记作 $a_{ij}$。</p>
+  <p data-lang="en">Two matrices are <strong>equal</strong> when they have the same order and every pair of corresponding elements is equal, which lets you set up equations element by element. A matrix with one column is a <strong>column vector</strong>; this guide writes points, state vectors and unknowns as column vectors.</p>
+  <p data-lang="zh">两个矩阵同阶且对应元素逐一相等时，称它们<strong>相等</strong>，因此可以逐个元素列方程。只有一列的矩阵称为<strong>列向量</strong>（<code>column vector</code>）；本指南中的点、状态向量与未知量都写成列向量。</p>
 
   <h3><span data-lang="en">Addition, scalar multiples and the product of two matrices</span><span data-lang="zh">加法、数乘与两个矩阵的乘积</span></h3>
-  <p data-lang="en"><strong>Addition and subtraction</strong> work element by element and need matrices of the same order. A <strong>scalar multiple</strong> $kA$ multiplies every element by $k$. <strong>Matrix multiplication</strong> is different: the element in row $i$, column $j$ of $AB$ is row $i$ of $A$ multiplied term by term with column $j$ of $B$, then summed. So the product of two matrices exists only when the number of columns of $A$ equals the number of rows of $B$:</p>
-  <p data-lang="zh"><strong>加减法</strong>逐个元素进行，要求两矩阵同阶。<strong>数乘</strong> $kA$ 把每个元素乘以 $k$。<strong>矩阵乘法</strong>（<code>matrix multiplication</code>）不同：$AB$ 第 $i$ 行第 $j$ 列的元素，是 $A$ 的第 $i$ 行与 $B$ 的第 $j$ 列对应项相乘后求和。所以只有当 $A$ 的列数等于 $B$ 的行数时，两矩阵的乘积才存在：</p>
+  <p data-lang="en"><strong>Addition and subtraction</strong> work element by element and need matrices of the same order. A <strong>scalar multiple</strong> $kA$ multiplies every element by $k$.</p>
+  <p data-lang="zh"><strong>加减法</strong>逐个元素进行，要求两矩阵同阶。<strong>数乘</strong> $kA$ 把每个元素乘以 $k$。</p>
+  <p data-lang="en"><strong>Matrix multiplication</strong> is different: the element in row $i$, column $j$ of $AB$ is row $i$ of $A$ multiplied term by term with column $j$ of $B$, then summed. So the product of two matrices exists only when the number of columns of $A$ equals the number of rows of $B$:</p>
+  <p data-lang="zh"><strong>矩阵乘法</strong>（<code>matrix multiplication</code>）不同：$AB$ 第 $i$ 行第 $j$ 列的元素，是 $A$ 的第 $i$ 行与 $B$ 的第 $j$ 列对应项相乘后求和。所以只有当 $A$ 的列数等于 $B$ 的行数时，两矩阵的乘积才存在：</p>
   <div class="formula-box">
-    $$ (m \times n)\,(n \times p) \;\to\; m \times p, \qquad AB \neq BA \text{ in general}, \qquad AI = IA = A. $$
+    $$ (m \times n)\,(n \times p) \;\to\; m \times p, \qquad AI = IA = A. $$
+    <p data-lang="en">In general $AB \neq BA$: the order of the factors matters.</p>
+    <p data-lang="zh">一般地 $AB \neq BA$：因子的先后顺序很重要。</p>
   </div>
   <p data-lang="en">The <strong>identity matrix</strong> $I$ is square with 1s on the leading diagonal and 0s elsewhere; it plays the role of the number 1. The <strong>zero matrix</strong> $O$ has every element 0. <strong>Common misconception:</strong> because $AB$ and $BA$ are usually different, you cannot "divide" or cancel from either side freely; you must multiply on the same side of both sides of an equation.</p>
   <p data-lang="zh"><strong>单位矩阵</strong>（<code>identity matrix</code>）$I$ 为方阵，主对角线上为 1，其余为 0，作用相当于数字 1。<strong>零矩阵</strong>（<code>zero matrix</code>）$O$ 的所有元素都是 0。<strong>常见误解：</strong>由于 $AB$ 与 $BA$ 通常不同，不能随意在任一侧"相除"或约去；对等式两边做乘法时必须乘在同一侧。</p>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: sums and products of 2 × 2 matrices</span><span data-lang="zh">例题：2 × 2 矩阵的和与积</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: sums and products of 2 × 2 matrices [By hand · GDC check]</span><span data-lang="zh">例题：2 × 2 矩阵的和与积 [手算 · GDC 验算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Let $A = \begin{pmatrix} 2 & -1 \\ 3 & 4 \end{pmatrix}$ and $B = \begin{pmatrix} 1 & 0 \\ -2 & 5 \end{pmatrix}$. Find (a) $2A - B$, (b) $AB$, (c) $BA$, and comment on (b) and (c).</span><span data-lang="zh">设 $A = \begin{pmatrix} 2 & -1 \\ 3 & 4 \end{pmatrix}$，$B = \begin{pmatrix} 1 & 0 \\ -2 & 5 \end{pmatrix}$。求 (a) $2A - B$，(b) $AB$，(c) $BA$，并比较 (b) 与 (c)。</span></p>
   </div>
@@ -643,21 +679,38 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a product of data matrices in context</span><span data-lang="zh">例题：情境中的数据矩阵乘积</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a product of data matrices in context [By hand · GDC check]</span><span data-lang="zh">例题：情境中的数据矩阵乘积 [手算 · GDC 验算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">A café records drinks sold on Saturday and Sunday in $Q = \begin{pmatrix} 40 & 25 & 15 \\ 35 & 30 & 20 \end{pmatrix}$ (rows: days; columns: coffee, tea, juice). The prices, in dollars, are $\mathbf{p} = \begin{pmatrix} 3.5 \\ 2.5 \\ 4 \end{pmatrix}$. (a) State the order of $Q$ and of $Q\mathbf{p}$. (b) Find $Q\mathbf{p}$ and interpret it. (c) Explain why $\mathbf{p}Q$ is not defined.</span><span data-lang="zh">某咖啡馆把周六、周日售出的饮品记为 $Q = \begin{pmatrix} 40 & 25 & 15 \\ 35 & 30 & 20 \end{pmatrix}$（行：日期；列：咖啡、茶、果汁）。价格（单位：美元）为 $\mathbf{p} = \begin{pmatrix} 3.5 \\ 2.5 \\ 4 \end{pmatrix}$。(a) 写出 $Q$ 与 $Q\mathbf{p}$ 的阶。(b) 求 $Q\mathbf{p}$ 并解读。(c) 解释为何 $\mathbf{p}Q$ 无定义。</span></p>
+    <p><span data-lang="en">(d) State the element $q_{23}$ of $Q$ and interpret it.</span><span data-lang="zh">(d) 写出 $Q$ 的元素 $q_{23}$ 并解读。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>(a)</strong> $Q$ is $2 \times 3$ and $\mathbf{p}$ is $3 \times 1$. The inner numbers match (3 and 3), so $Q\mathbf{p}$ exists with order $2 \times 1$.</p>
     <p data-lang="zh"><strong>(a)</strong> $Q$ 为 $2 \times 3$，$\mathbf{p}$ 为 $3 \times 1$。内侧数字相同（3 与 3），所以 $Q\mathbf{p}$ 存在，阶为 $2 \times 1$。</p>
     <p data-lang="en"><strong>(b)</strong> $Q\mathbf{p} = \begin{pmatrix} 40(3.5) + 25(2.5) + 15(4) \\ 35(3.5) + 30(2.5) + 20(4) \end{pmatrix} = \begin{pmatrix} 140 + 62.5 + 60 \\ 122.5 + 75 + 80 \end{pmatrix} = \begin{pmatrix} 262.5 \\ 277.5 \end{pmatrix}$. The café took 262.50 dollars on Saturday and 277.50 dollars on Sunday.</p>
     <p data-lang="zh"><strong>(b)</strong> $Q\mathbf{p} = \begin{pmatrix} 40(3.5) + 25(2.5) + 15(4) \\ 35(3.5) + 30(2.5) + 20(4) \end{pmatrix} = \begin{pmatrix} 140 + 62.5 + 60 \\ 122.5 + 75 + 80 \end{pmatrix} = \begin{pmatrix} 262.5 \\ 277.5 \end{pmatrix}$。即周六收入 262.50 美元，周日收入 277.50 美元。</p>
+    <p data-lang="en">On a GDC, enter $Q$ ($2 \times 3$) and $\mathbf{p}$ ($3 \times 1$) in the matrix editor and evaluate $Q \times \mathbf{p}$ to confirm.</p>
+    <p data-lang="zh">在 GDC 的矩阵编辑器中输入 $Q$（$2 \times 3$）与 $\mathbf{p}$（$3 \times 1$），计算 $Q \times \mathbf{p}$ 加以确认。</p>
     <p data-lang="en"><strong>(c)</strong> $\mathbf{p}Q$ would be $(3 \times 1)(2 \times 3)$: the inner numbers 1 and 2 differ, so the product is not defined.</p>
     <p data-lang="zh"><strong>(c)</strong> $\mathbf{p}Q$ 为 $(3 \times 1)(2 \times 3)$：内侧数字 1 与 2 不同，所以乘积无定义。</p>
+    <p data-lang="en"><strong>(d)</strong> $q_{23}$ is in row 2 (Sunday) and column 3 (juice): $q_{23} = 20$, so the café sold 20 juices on Sunday.</p>
+    <p data-lang="zh"><strong>(d)</strong> $q_{23}$ 位于第 2 行（周日）第 3 列（果汁）：$q_{23} = 20$，即周日售出 20 杯果汁。</p>
     <p data-lang="en"><strong>Why this works.</strong> Each row of $Q$ meets the price column, so each entry is "quantity times price, summed over drinks": the total revenue for one day.</p>
     <p data-lang="zh"><strong>为什么可行。</strong>$Q$ 的每一行与价格列相乘，所以每个元素都是"数量乘价格，对各饮品求和"，即某一天的总收入。</p>
   </div>
   </details>
+
+  <h3><span data-lang="en">Where matrix algebra comes from</span><span data-lang="zh">矩阵代数的由来</span></h3>
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: from arrays of numbers to an algebra</span><span data-lang="zh">历史：从数表到一门代数</span></div>
+    <p data-lang="en">Arrays of coefficients were used to solve linear equations long before matrices had a name. The Chinese text <em>The Nine Chapters on the Mathematical Art</em>, compiled roughly 2000 years ago, already solves systems by working on such arrays.</p>
+    <p data-lang="zh">早在矩阵有名字之前，人们就已经用系数数表解线性方程组。中国的《九章算术》约成书于两千年前，书中已经通过对这类数表进行运算来解方程组。</p>
+    <p data-lang="en">The word "matrix" was introduced by James Joseph Sylvester in 1850. In 1858 Arthur Cayley published <em>A Memoir on the Theory of Matrices</em>, and he is usually credited with treating a matrix as a single quantity that can be added and multiplied.</p>
+    <p data-lang="zh">"矩阵"（<code>matrix</code>）一词由詹姆斯·约瑟夫·西尔维斯特（James Joseph Sylvester）于 1850 年提出。1858 年，阿瑟·凯莱（Arthur Cayley）发表《矩阵理论研究报告》（<em>A Memoir on the Theory of Matrices</em>），人们通常认为是他首先把矩阵当作可以相加、相乘的单一的量来处理。</p>
+    <p data-lang="en">Cayley also pointed out that the product depends on the order of the factors: the $AB \neq BA$ of this section.</p>
+    <p data-lang="zh">凯莱还指出，乘积取决于因子的先后顺序，也就是本节的 $AB \neq BA$。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Arthur_Cayley" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Arthur Cayley</span><span data-lang="zh">维基百科：Arthur Cayley（阿瑟·凯莱）</span></a></p>
+  </div>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
@@ -678,6 +731,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <details class="sg-q">
       <summary><span data-lang="en">For $A = \begin{pmatrix} 2 & -1 \\ 3 & 4 \end{pmatrix}$, show that $AI = A$ and find $A^{2}$.</span><span data-lang="zh">对 $A = \begin{pmatrix} 2 & -1 \\ 3 & 4 \end{pmatrix}$，证明 $AI = A$，并求 $A^{2}$。</span></summary>
       <div class="sg-a"><p data-lang="en">$AI = \begin{pmatrix} 2(1) + (-1)(0) & 2(0) + (-1)(1) \\ 3(1) + 4(0) & 3(0) + 4(1) \end{pmatrix} = \begin{pmatrix} 2 & -1 \\ 3 & 4 \end{pmatrix} = A$. $A^{2} = AA = \begin{pmatrix} 4 - 3 & -2 - 4 \\ 6 + 12 & -3 + 16 \end{pmatrix} = \begin{pmatrix} 1 & -6 \\ 18 & 13 \end{pmatrix}$, which is not the matrix of squared elements.</p><p data-lang="zh">$AI = \begin{pmatrix} 2(1) + (-1)(0) & 2(0) + (-1)(1) \\ 3(1) + 4(0) & 3(0) + 4(1) \end{pmatrix} = \begin{pmatrix} 2 & -1 \\ 3 & 4 \end{pmatrix} = A$。$A^{2} = AA = \begin{pmatrix} 4 - 3 & -2 - 4 \\ 6 + 12 & -3 + 16 \end{pmatrix} = \begin{pmatrix} 1 & -6 \\ 18 & 13 \end{pmatrix}$，它并不是把每个元素平方后得到的矩阵。</p></div>
+    </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">$A$ is $2 \times 2$ and $Q$ is $2 \times 3$. Decide which of $A + Q$, $AQ$, $QA$ and $3Q$ are defined, give the order of each one that is, and write down $A - A$.</span><span data-lang="zh">$A$ 为 $2 \times 2$，$Q$ 为 $2 \times 3$。判断 $A + Q$、$AQ$、$QA$、$3Q$ 中哪些有定义，写出有定义者的阶，并写出 $A - A$。</span></summary>
+      <div class="sg-a"><p data-lang="en">$A + Q$ is not defined: the orders differ. $AQ$ is $(2 \times 2)(2 \times 3)$, defined, of order $2 \times 3$. $QA$ is $(2 \times 3)(2 \times 2)$: the inner numbers 3 and 2 differ, so it is not defined. $3Q$ is always defined, of order $2 \times 3$. Finally $A - A = O$, the $2 \times 2$ zero matrix.</p><p data-lang="zh">$A + Q$ 无定义：两者阶不同。$AQ$ 为 $(2 \times 2)(2 \times 3)$，有定义，阶为 $2 \times 3$。$QA$ 为 $(2 \times 3)(2 \times 2)$：内侧数字 3 与 2 不同，所以无定义。$3Q$ 总有定义，阶为 $2 \times 3$。最后 $A - A = O$，即 $2 \times 2$ 零矩阵。</p></div>
     </details>
   </div>
 </section>
@@ -713,14 +770,52 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="formula-box">
     $$ A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}, \qquad \det A = ad - bc, \qquad A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}. $$
   </div>
-  <p data-lang="en">Swap the leading-diagonal elements, change the signs of the other two, and divide by the determinant. If $\det A \neq 0$, the matrix has an inverse. If $\det A = 0$, there is nothing to divide by and the matrix has no inverse: it is <strong>singular</strong>. For a $3 \times 3$ matrix, find $\det A$ and $A^{-1}$ with the GDC matrix menu; the same rule applies, so check the determinant is non-zero before relying on the inverse.</p>
-  <p data-lang="zh">交换主对角线元素，另两个元素变号，再除以行列式。若 $\det A \neq 0$，矩阵有逆矩阵。若 $\det A = 0$，无法相除，矩阵没有逆矩阵，称为<strong>奇异矩阵</strong>（<code>singular</code>）。对 $3 \times 3$ 矩阵，用 GDC 的矩阵菜单求 $\det A$ 与 $A^{-1}$；规则相同，所以使用逆矩阵前先确认行列式不为零。</p>
+  <p data-lang="en">Swap the leading-diagonal elements, change the signs of the other two, and divide by the determinant. If $\det A \neq 0$, the matrix has an inverse. If $\det A = 0$, there is nothing to divide by and the matrix has no inverse: it is <strong>singular</strong>.</p>
+  <p data-lang="zh">交换主对角线元素，另两个元素变号，再除以行列式。若 $\det A \neq 0$，矩阵有逆矩阵。若 $\det A = 0$，无法相除，矩阵没有逆矩阵，称为<strong>奇异矩阵</strong>（<code>singular</code>）。</p>
+  <p data-lang="en">For a $3 \times 3$ matrix, find $\det A$ and $A^{-1}$ with the GDC matrix menu; the same rule applies, so check the determinant is non-zero before relying on the inverse.</p>
+  <p data-lang="zh">对 $3 \times 3$ 矩阵，用 GDC 的矩阵菜单求 $\det A$ 与 $A^{-1}$；规则相同，所以使用逆矩阵前先确认行列式不为零。</p>
+
+  <h3><span data-lang="en">First principles: where the $2 \times 2$ inverse comes from</span><span data-lang="zh">第一性原理：$2 \times 2$ 逆矩阵从何而来</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: multiply A by an unknown inverse and match with I</span><span data-lang="zh">推导：用未知逆矩阵乘 A，再与 I 逐项比较</span></div>
+    <p data-lang="en">Write the unknown inverse as $\begin{pmatrix} p & q \\ r & s \end{pmatrix}$. Multiplying out $AA^{-1} = I$ gives four linear equations, two for each column:</p>
+    <p data-lang="zh">把未知的逆矩阵写成 $\begin{pmatrix} p & q \\ r & s \end{pmatrix}$。把 $AA^{-1} = I$ 乘开，得到四个线性方程，每一列两个：</p>
+    $$ ap + br = 1, \qquad cp + dr = 0; $$
+    $$ aq + bs = 0, \qquad cq + ds = 1. $$
+    <p data-lang="en">Eliminate $r$ from the first pair: multiply the first equation by $d$, the second by $b$, and subtract. This leaves $(ad - bc)p = d$. Eliminating in the same way for the other three unknowns gives</p>
+    <p data-lang="zh">从第一对方程中消去 $r$：第一式乘以 $d$，第二式乘以 $b$，再相减，剩下 $(ad - bc)p = d$。对另外三个未知数用同样的方法消元，得</p>
+    $$ (ad - bc)p = d, \qquad (ad - bc)q = -b, $$
+    $$ (ad - bc)r = -c, \qquad (ad - bc)s = a. $$
+    <p data-lang="en">If $ad - bc \neq 0$, divide each equation by it. The four entries are exactly the formula above: $A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$.</p>
+    <p data-lang="zh">若 $ad - bc \neq 0$，每个方程都除以它。四个元素恰好就是上面的公式：$A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$。</p>
+    <p data-lang="en">Now suppose $ad - bc = 0$ and an inverse existed. The four equations would say $d = 0$, $-b = 0$, $-c = 0$ and $a = 0$, so $A = O$. But $OX = O \neq I$ for every $X$, a contradiction. So a matrix with $\det A = 0$ has no inverse. $\blacksquare$</p>
+    <p data-lang="zh">再设 $ad - bc = 0$ 而逆矩阵存在。四个方程就给出 $d = 0$、$-b = 0$、$-c = 0$ 与 $a = 0$，于是 $A = O$。但 $OX = O \neq I$ 对任意 $X$ 都成立，矛盾。所以 $\det A = 0$ 的矩阵没有逆矩阵。$\blacksquare$</p>
+  </div>
+
+  <h3><span data-lang="en">Summary: when each operation is defined</span><span data-lang="zh">小结：各运算何时有定义</span></h3>
+  <p data-lang="en">The table collects the conditions from B5.1 and B5.2. Check them before you calculate, by hand or on a GDC.</p>
+  <p data-lang="zh">下表汇总 B5.1 与 B5.2 中的条件。无论手算还是用 GDC，计算前都先检查这些条件。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Operation</span><span data-lang="zh">运算</span></th><th><span data-lang="en">Defined when</span><span data-lang="zh">何时有定义</span></th><th><span data-lang="en">Result</span><span data-lang="zh">结果</span></th></tr></thead>
+    <tbody>
+      <tr><td>$A + B$, $A - B$</td><td><span data-lang="en">$A$ and $B$ have the same order $m \times n$</span><span data-lang="zh">$A$ 与 $B$ 同阶 $m \times n$</span></td><td>$m \times n$</td></tr>
+      <tr><td>$kA$</td><td><span data-lang="en">always</span><span data-lang="zh">总有定义</span></td><td><span data-lang="en">same order as $A$</span><span data-lang="zh">与 $A$ 同阶</span></td></tr>
+      <tr><td>$AB$</td><td><span data-lang="en">$A$ is $m \times n$ and $B$ is $n \times p$</span><span data-lang="zh">$A$ 为 $m \times n$，$B$ 为 $n \times p$</span></td><td>$m \times p$</td></tr>
+      <tr><td>$\det A$</td><td><span data-lang="en">$A$ is square</span><span data-lang="zh">$A$ 为方阵</span></td><td><span data-lang="en">a number</span><span data-lang="zh">一个数</span></td></tr>
+      <tr><td>$A^{-1}$</td><td><span data-lang="en">$A$ is square and $\det A \neq 0$</span><span data-lang="zh">$A$ 为方阵且 $\det A \neq 0$</span></td><td><span data-lang="en">same order as $A$</span><span data-lang="zh">与 $A$ 同阶</span></td></tr>
+      <tr><td>$A^{n}$</td><td><span data-lang="en">$A$ is square</span><span data-lang="zh">$A$ 为方阵</span></td><td><span data-lang="en">same order as $A$</span><span data-lang="zh">与 $A$ 同阶</span></td></tr>
+    </tbody>
+  </table></div>
 
   <h3><span data-lang="en">Solving a system of linear equations</span><span data-lang="zh">解线性方程组</span></h3>
-  <p data-lang="en">A system of linear equations with as many equations as unknowns can be written $A\mathbf{x} = \mathbf{b}$, where $A$ is the coefficient matrix, $\mathbf{x}$ the column of unknowns and $\mathbf{b}$ the column of constants. Multiplying both sides <em>on the left</em> by $A^{-1}$ gives $A^{-1}A\mathbf{x} = A^{-1}\mathbf{b}$, so $\mathbf{x} = A^{-1}\mathbf{b}$. For $XA = B$, multiply on the right instead: $X = BA^{-1}$. <strong>Common misconception:</strong> $\mathbf{b}A^{-1}$ is not the same as $A^{-1}\mathbf{b}$ (for a column $\mathbf{b}$ it is not even defined). If $\det A = 0$, this method fails; the system then has either no solution or infinitely many, and you must say which by examining the equations.</p>
-  <p data-lang="zh">方程个数与未知数个数相同的线性方程组（<code>system of linear equations</code>）可写成 $A\mathbf{x} = \mathbf{b}$，其中 $A$ 为系数矩阵，$\mathbf{x}$ 为未知数列向量，$\mathbf{b}$ 为常数列向量。两边<em>左乘</em> $A^{-1}$ 得 $A^{-1}A\mathbf{x} = A^{-1}\mathbf{b}$，所以 $\mathbf{x} = A^{-1}\mathbf{b}$。对 $XA = B$，则要右乘：$X = BA^{-1}$。<strong>常见误解：</strong>$\mathbf{b}A^{-1}$ 与 $A^{-1}\mathbf{b}$ 不同（当 $\mathbf{b}$ 是列向量时前者甚至无定义）。若 $\det A = 0$，此方法失效；方程组要么无解，要么有无穷多解，需要检查方程才能判断是哪一种。</p>
+  <p data-lang="en">A system of linear equations with as many equations as unknowns can be written $A\mathbf{x} = \mathbf{b}$, where $A$ is the coefficient matrix, $\mathbf{x}$ the column of unknowns and $\mathbf{b}$ the column of constants.</p>
+  <p data-lang="zh">方程个数与未知数个数相同的线性方程组（<code>system of linear equations</code>）可写成 $A\mathbf{x} = \mathbf{b}$，其中 $A$ 为系数矩阵，$\mathbf{x}$ 为未知数列向量，$\mathbf{b}$ 为常数列向量。</p>
+  <p data-lang="en">Multiplying both sides <em>on the left</em> by $A^{-1}$ gives $A^{-1}A\mathbf{x} = A^{-1}\mathbf{b}$, so $\mathbf{x} = A^{-1}\mathbf{b}$. For $XA = B$, multiply on the right instead: $X = BA^{-1}$.</p>
+  <p data-lang="zh">两边<em>左乘</em> $A^{-1}$ 得 $A^{-1}A\mathbf{x} = A^{-1}\mathbf{b}$，所以 $\mathbf{x} = A^{-1}\mathbf{b}$。对 $XA = B$，则要右乘：$X = BA^{-1}$。</p>
+  <p data-lang="en"><strong>Common misconception:</strong> $\mathbf{b}A^{-1}$ is not the same as $A^{-1}\mathbf{b}$ (for a column $\mathbf{b}$ it is not even defined). If $\det A = 0$, this method fails; the system then has either no solution or infinitely many, and you must say which by examining the equations.</p>
+  <p data-lang="zh"><strong>常见误解：</strong>$\mathbf{b}A^{-1}$ 与 $A^{-1}\mathbf{b}$ 不同（当 $\mathbf{b}$ 是列向量时前者甚至无定义）。若 $\det A = 0$，此方法失效；方程组要么无解，要么有无穷多解，需要检查方程才能判断是哪一种。</p>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a 2 × 2 inverse by hand and a system</span><span data-lang="zh">例题：手算 2 × 2 逆矩阵并解方程组</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a 2 × 2 inverse by hand and a system [By hand]</span><span data-lang="zh">例题：手算 2 × 2 逆矩阵并解方程组 [手算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Solve $3x + 2y = 7$ and $5x + 4y = 11$ using an inverse matrix.</span><span data-lang="zh">用逆矩阵解方程组 $3x + 2y = 7$，$5x + 4y = 11$。</span></p>
   </div>
@@ -740,7 +835,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: three unknowns with a GDC</span><span data-lang="zh">例题：用 GDC 解三元方程组</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: three unknowns with a GDC [GDC]</span><span data-lang="zh">例题：用 GDC 解三元方程组 [GDC]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">At a market, Ana pays 17 dollars for 2 kg of apples, 1 kg of pears and 3 kg of plums; Ben pays 27 dollars for 1 kg, 4 kg and 2 kg; Chen pays 21 dollars for 3 kg, 2 kg and 1 kg. Let the prices per kg be $x$, $y$ and $z$ dollars. Write the system as a matrix equation and solve it.</span><span data-lang="zh">在市场上，Ana 买 2 千克苹果、1 千克梨、3 千克李子共付 17 美元；Ben 买 1、4、2 千克共付 27 美元；Chen 买 3、2、1 千克共付 21 美元。设每千克价格分别为 $x$、$y$、$z$ 美元。把方程组写成矩阵方程并求解。</span></p>
   </div>
@@ -807,21 +902,31 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <h3><span data-lang="en">A matrix moves points</span><span data-lang="zh">矩阵移动点</span></h3>
-  <p data-lang="en">Write the point $(x, y)$ as the column vector $\binom{x}{y}$. The matrix $M = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ sends it to $M\binom{x}{y} = \binom{ax + by}{cx + dy}$. The origin never moves, and $M\binom{1}{0} = \binom{a}{c}$, $M\binom{0}{1} = \binom{b}{d}$: <strong>the columns of $M$ are the images of the two unit vectors</strong>. That is the fastest way to build any transformation matrix: decide where $\binom{1}{0}$ and $\binom{0}{1}$ go and write them as columns. A translation by $\binom{p}{q}$ is not a matrix product; it is added: $\binom{x'}{y'} = M\binom{x}{y} + \binom{p}{q}$.</p>
-  <p data-lang="zh">把点 $(x, y)$ 写成列向量 $\binom{x}{y}$。矩阵 $M = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ 把它映到 $M\binom{x}{y} = \binom{ax + by}{cx + dy}$。原点不动，且 $M\binom{1}{0} = \binom{a}{c}$，$M\binom{0}{1} = \binom{b}{d}$：<strong>$M$ 的两列就是两个单位向量的像</strong>。这是构造任何变换矩阵最快的方法：确定 $\binom{1}{0}$ 与 $\binom{0}{1}$ 被映到哪里，再把它们写成两列。平移 $\binom{p}{q}$（<code>translation</code>）不是矩阵乘法，而是相加：$\binom{x'}{y'} = M\binom{x}{y} + \binom{p}{q}$。</p>
+  <p data-lang="en">Write the point $(x, y)$ as the column vector $\binom{x}{y}$. The matrix $M = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ sends it to $M\binom{x}{y} = \binom{ax + by}{cx + dy}$. The origin never moves, and $M\binom{1}{0} = \binom{a}{c}$, $M\binom{0}{1} = \binom{b}{d}$: <strong>the columns of $M$ are the images of the two unit vectors</strong>.</p>
+  <p data-lang="zh">把点 $(x, y)$ 写成列向量 $\binom{x}{y}$。矩阵 $M = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ 把它映到 $M\binom{x}{y} = \binom{ax + by}{cx + dy}$。原点不动，且 $M\binom{1}{0} = \binom{a}{c}$，$M\binom{0}{1} = \binom{b}{d}$：<strong>$M$ 的两列就是两个单位向量的像</strong>。</p>
+  <p data-lang="en">That is the fastest way to build any transformation matrix: decide where $\binom{1}{0}$ and $\binom{0}{1}$ go and write them as columns. A translation by $\binom{p}{q}$ is not a matrix product; it is added: $\binom{x'}{y'} = M\binom{x}{y} + \binom{p}{q}$.</p>
+  <p data-lang="zh">这是构造任何变换矩阵最快的方法：确定 $\binom{1}{0}$ 与 $\binom{0}{1}$ 被映到哪里，再把它们写成两列。平移 $\binom{p}{q}$（<code>translation</code>）不是矩阵乘法，而是相加：$\binom{x'}{y'} = M\binom{x}{y} + \binom{p}{q}$。</p>
 
-  <div class="formula-box">
-    <p data-lang="en"><strong>Standard matrices</strong> (all about the origin; $\theta$ anticlockwise):</p>
-    <p data-lang="zh"><strong>标准矩阵</strong>（均以原点为中心；$\theta$ 为逆时针方向）：</p>
-    $$ \text{rotation by } \theta: \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}, \qquad \text{reflection in } y = (\tan\theta)x: \begin{pmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{pmatrix} $$
-    $$ \text{enlargement, factor } k: \begin{pmatrix} k & 0 \\ 0 & k \end{pmatrix}, \qquad \text{horizontal stretch, factor } k: \begin{pmatrix} k & 0 \\ 0 & 1 \end{pmatrix}, \qquad \text{vertical stretch, factor } k: \begin{pmatrix} 1 & 0 \\ 0 & k \end{pmatrix} $$
-  </div>
+  <p data-lang="en"><strong>Standard matrices</strong> (all about the origin; $\theta$ anticlockwise). Each row also gives the determinant, which this section uses below as the area scale factor.</p>
+  <p data-lang="zh"><strong>标准矩阵</strong>（均以原点为中心；$\theta$ 为逆时针方向）。每一行也给出行列式，本节下文把它用作面积缩放因子。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Transformation</span><span data-lang="zh">变换</span></th><th><span data-lang="en">Matrix</span><span data-lang="zh">矩阵</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Rotation by $\theta$ anticlockwise about $O$<br>$\det = 1$</span><span data-lang="zh">绕 $O$ 逆时针旋转 $\theta$<br>$\det = 1$</span></td><td>$\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$</td></tr>
+      <tr><td><span data-lang="en">Reflection in the line $y = (\tan\theta)x$<br>$\det = -1$</span><span data-lang="zh">关于直线 $y = (\tan\theta)x$ 的反射<br>$\det = -1$</span></td><td>$\begin{pmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{pmatrix}$</td></tr>
+      <tr><td><span data-lang="en">Enlargement, centre $O$, scale factor $k$<br>$\det = k^{2}$</span><span data-lang="zh">放大，中心 $O$，比例因子 $k$<br>$\det = k^{2}$</span></td><td>$\begin{pmatrix} k & 0 \\ 0 & k \end{pmatrix}$</td></tr>
+      <tr><td><span data-lang="en">Horizontal stretch (parallel to the $x$-axis), scale factor $k$<br>$\det = k$</span><span data-lang="zh">水平伸缩（平行于 $x$ 轴），比例因子 $k$<br>$\det = k$</span></td><td>$\begin{pmatrix} k & 0 \\ 0 & 1 \end{pmatrix}$</td></tr>
+      <tr><td><span data-lang="en">Vertical stretch (parallel to the $y$-axis), scale factor $k$<br>$\det = k$</span><span data-lang="zh">竖直伸缩（平行于 $y$ 轴），比例因子 $k$<br>$\det = k$</span></td><td>$\begin{pmatrix} 1 & 0 \\ 0 & k \end{pmatrix}$</td></tr>
+    </tbody>
+  </table></div>
   <p data-lang="en">Special cases worth knowing: reflection in the $x$-axis $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$, in the $y$-axis $\begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}$, in $y = x$ $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$; rotation $90^{\circ}$ anticlockwise $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. A rotation by $\theta$ clockwise is a rotation by $-\theta$ anticlockwise.</p>
   <p data-lang="zh">值得记住的特例：关于 $x$ 轴的反射（<code>reflection</code>）$\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$，关于 $y$ 轴 $\begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}$，关于 $y = x$ $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$；逆时针旋转（<code>rotation</code>）$90^{\circ}$ 为 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$。顺时针旋转 $\theta$ 即逆时针旋转 $-\theta$。</p>
 
   <h3><span data-lang="en">Composite transformations and the area scale factor</span><span data-lang="zh">复合变换与面积缩放因子</span></h3>
-  <p data-lang="en">If $M_{1}$ is applied first and $M_{2}$ second, the image is $M_{2}(M_{1}\mathbf{x}) = (M_{2}M_{1})\mathbf{x}$, so the single matrix for the <strong>composite transformation</strong> is $M_{2}M_{1}$: the first transformation sits on the right. Because matrix products do not commute, reversing the order usually gives a different transformation. Every shape's area is multiplied by the same number, the <strong>area scale factor</strong> $|\det M|$. A negative determinant means the transformation also reverses orientation (as a reflection does); a zero determinant squashes the plane onto a line or a point, so there is no inverse transformation.</p>
-  <p data-lang="zh">若先作 $M_{1}$ 再作 $M_{2}$，像为 $M_{2}(M_{1}\mathbf{x}) = (M_{2}M_{1})\mathbf{x}$，所以<strong>复合变换</strong>（<code>composite transformation</code>）的单一矩阵是 $M_{2}M_{1}$：先作的变换写在右边。由于矩阵乘法不满足交换律，颠倒顺序通常得到不同的变换。所有图形的面积都乘以同一个数，即<strong>面积缩放因子</strong>（<code>area scale factor</code>）$|\det M|$。行列式为负，说明变换还翻转了定向（与反射一样）；行列式为零，则平面被压到一条直线或一个点上，不存在逆变换。</p>
+  <p data-lang="en">If $M_{1}$ is applied first and $M_{2}$ second, the image is $M_{2}(M_{1}\mathbf{x}) = (M_{2}M_{1})\mathbf{x}$, so the single matrix for the <strong>composite transformation</strong> is $M_{2}M_{1}$: the first transformation sits on the right. Because matrix products do not commute, reversing the order usually gives a different transformation.</p>
+  <p data-lang="zh">若先作 $M_{1}$ 再作 $M_{2}$，像为 $M_{2}(M_{1}\mathbf{x}) = (M_{2}M_{1})\mathbf{x}$，所以<strong>复合变换</strong>（<code>composite transformation</code>）的单一矩阵是 $M_{2}M_{1}$：先作的变换写在右边。由于矩阵乘法不满足交换律，颠倒顺序通常得到不同的变换。</p>
+  <p data-lang="en">Every shape's area is multiplied by the same number, the <strong>area scale factor</strong> $|\det M|$. A negative determinant means the transformation also reverses orientation (as a reflection does); a zero determinant squashes the plane onto a line or a point, so there is no inverse transformation.</p>
+  <p data-lang="zh">所有图形的面积都乘以同一个数，即<strong>面积缩放因子</strong>（<code>area scale factor</code>）$|\det M|$。行列式为负，说明变换还翻转了定向（与反射一样）；行列式为零，则平面被压到一条直线或一个点上，不存在逆变换。</p>
 
   <figure class="sg-fig" role="group">
     <svg viewBox="0 0 420 256" role="img" aria-label="To scale, 50 pixels per unit in both panels. Left: the unit square with vertices O, (1, 0), (1, 1) and (0, 1), area 1. An arrow labelled M with det M = 3 points to the right panel. Right: its image under M = [[2, 1], [1, 2]], the parallelogram with vertices O, (2, 1), (3, 3) and (1, 2), area 3.">
@@ -871,7 +976,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <figcaption><span data-lang="en">Figure 1. The unit square and its image under $M = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$, drawn to scale (same unit length in both panels). Read off: $\binom{1}{0}$ goes to $\binom{2}{1}$ and $\binom{0}{1}$ goes to $\binom{1}{2}$, the two columns of $M$; the corner $(1, 1)$ goes to $(3, 3)$. The image is a parallelogram of area $3 = |\det M| = |2(2) - 1(1)|$, so every shape's area is tripled.</span><span data-lang="zh">图 1. 单位正方形及其在 $M = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ 下的像，按比例绘制（两图单位长度相同）。读图：$\binom{1}{0}$ 映到 $\binom{2}{1}$，$\binom{0}{1}$ 映到 $\binom{1}{2}$，正是 $M$ 的两列；顶点 $(1, 1)$ 映到 $(3, 3)$。像是面积为 $3 = |\det M| = |2(2) - 1(1)|$ 的平行四边形，所以任何图形的面积都变为原来的 3 倍。</span></figcaption>
   </figure>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: image of a triangle under a rotation</span><span data-lang="zh">例题：三角形在旋转下的像</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: image of a triangle under a rotation [By hand]</span><span data-lang="zh">例题：三角形在旋转下的像 [手算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Triangle $PQR$ has vertices $P(1, 1)$, $Q(3, 1)$ and $R(1, 4)$. It is rotated $90^{\circ}$ anticlockwise about the origin. Find the vertices of the image and its area.</span><span data-lang="zh">三角形 $PQR$ 的顶点为 $P(1, 1)$、$Q(3, 1)$、$R(1, 4)$。将它绕原点逆时针旋转 $90^{\circ}$。求像的顶点与面积。</span></p>
   </div>
@@ -887,7 +992,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a composite transformation, in both orders</span><span data-lang="zh">例题：两种顺序的复合变换</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a composite transformation, in both orders [By hand]</span><span data-lang="zh">例题：两种顺序的复合变换 [手算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">A rotation of $90^{\circ}$ anticlockwise about the origin is followed by a reflection in the $x$-axis. (a) Find the single matrix and describe the combined transformation. (b) Repeat with the order reversed.</span><span data-lang="zh">先绕原点逆时针旋转 $90^{\circ}$，再关于 $x$ 轴反射。(a) 求单一矩阵并描述复合变换。(b) 颠倒顺序再做一次。</span></p>
   </div>
@@ -910,12 +1015,12 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <div class="sg-check">
     <div class="sg-label"><span data-lang="en">Check your understanding</span><span data-lang="zh">自我检测</span></div>
     <details class="sg-q">
-      <summary><span data-lang="en">Write down the matrix of a vertical stretch with scale factor 3, and the matrix of a reflection in $y = x$.</span><span data-lang="zh">写出比例因子为 3 的竖直伸缩矩阵，以及关于 $y = x$ 的反射矩阵。</span></summary>
-      <div class="sg-a"><p data-lang="en">Vertical stretch: $\begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}$ ($\binom{1}{0}$ stays, $\binom{0}{1} \mapsto \binom{0}{3}$). Reflection in $y = x$: $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ (it swaps $x$ and $y$).</p><p data-lang="zh">竖直伸缩：$\begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}$（$\binom{1}{0}$ 不变，$\binom{0}{1} \mapsto \binom{0}{3}$）。关于 $y = x$ 的反射：$\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$（交换 $x$ 与 $y$）。</p></div>
+      <summary><span data-lang="en">Write down the matrices of a vertical stretch with scale factor 3, a reflection in $y = x$, and an enlargement with centre $O$ and scale factor 2.</span><span data-lang="zh">写出比例因子为 3 的竖直伸缩、关于 $y = x$ 的反射，以及中心为 $O$、比例因子为 2 的放大的矩阵。</span></summary>
+      <div class="sg-a"><p data-lang="en">Vertical stretch: $\begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}$ ($\binom{1}{0}$ stays, $\binom{0}{1} \mapsto \binom{0}{3}$). Reflection in $y = x$: $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ (it swaps $x$ and $y$). Enlargement: $\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$, which multiplies areas by $\det = 4$.</p><p data-lang="zh">竖直伸缩：$\begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}$（$\binom{1}{0}$ 不变，$\binom{0}{1} \mapsto \binom{0}{3}$）。关于 $y = x$ 的反射：$\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$（交换 $x$ 与 $y$）。放大：$\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$，面积乘以 $\det = 4$。</p></div>
     </details>
     <details class="sg-q">
-      <summary><span data-lang="en">A shape of area $5\text{ cm}^{2}$ is transformed by $\begin{pmatrix} 3 & 1 \\ -2 & 4 \end{pmatrix}$. Find the area of the image.</span><span data-lang="zh">面积为 $5\text{ cm}^{2}$ 的图形经 $\begin{pmatrix} 3 & 1 \\ -2 & 4 \end{pmatrix}$ 变换。求像的面积。</span></summary>
-      <div class="sg-a"><p data-lang="en">$\det = 3(4) - 1(-2) = 14$, so the image has area $14 \times 5 = 70\text{ cm}^{2}$.</p><p data-lang="zh">$\det = 3(4) - 1(-2) = 14$，所以像的面积为 $14 \times 5 = 70\text{ cm}^{2}$。</p></div>
+      <summary><span data-lang="en">A shape of area $5\,\mathrm{cm}^{2}$ is transformed by $\begin{pmatrix} 3 & 1 \\ -2 & 4 \end{pmatrix}$. Find the area of the image.</span><span data-lang="zh">面积为 $5\,\mathrm{cm}^{2}$ 的图形经 $\begin{pmatrix} 3 & 1 \\ -2 & 4 \end{pmatrix}$ 变换。求像的面积。</span></summary>
+      <div class="sg-a"><p data-lang="en">$\det = 3(4) - 1(-2) = 14$, so the image has area $14 \times 5 = 70\,\mathrm{cm}^{2}$.</p><p data-lang="zh">$\det = 3(4) - 1(-2) = 14$，所以像的面积为 $14 \times 5 = 70\,\mathrm{cm}^{2}$。</p></div>
     </details>
     <details class="sg-q">
       <summary><span data-lang="en">Find the image of $(2, 0)$ under a rotation of $60^{\circ}$ anticlockwise about the origin, in exact form.</span><span data-lang="zh">求点 $(2, 0)$ 绕原点逆时针旋转 $60^{\circ}$ 后的像（精确值）。</span></summary>
@@ -948,8 +1053,12 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <h3><span data-lang="en">Definition and meaning</span><span data-lang="zh">定义与意义</span></h3>
-  <p data-lang="en">A non-zero vector $\mathbf{v}$ is an <strong>eigenvector</strong> of a square matrix $A$ when $A\mathbf{v} = \lambda\mathbf{v}$ for some number $\lambda$, the <strong>eigenvalue</strong> belonging to $\mathbf{v}$. Geometrically, $A$ does not turn $\mathbf{v}$: it only scales it by $\lambda$ (and reverses it if $\lambda &lt; 0$). So the line through the origin in the direction of $\mathbf{v}$ is mapped onto itself. In Figure 1, $M\binom{1}{1} = \binom{3}{3} = 3\binom{1}{1}$: the diagonal $y = x$ is stretched by factor 3, so $\binom{1}{1}$ is an eigenvector with eigenvalue 3. Any non-zero multiple of an eigenvector is also an eigenvector for the same eigenvalue.</p>
-  <p data-lang="zh">若对某个数 $\lambda$ 有 $A\mathbf{v} = \lambda\mathbf{v}$，则非零向量 $\mathbf{v}$ 称为方阵 $A$ 的<strong>特征向量</strong>（<code>eigenvector</code>），这个数就是属于 $\mathbf{v}$ 的<strong>特征值</strong>（<code>eigenvalue</code>）。几何上，$A$ 不改变 $\mathbf{v}$ 的方向，只把它缩放 $\lambda$ 倍（$\lambda &lt; 0$ 时反向）。所以过原点、沿 $\mathbf{v}$ 方向的直线被映到自身。在图 1 中，$M\binom{1}{1} = \binom{3}{3} = 3\binom{1}{1}$：对角线 $y = x$ 被拉伸 3 倍，所以 $\binom{1}{1}$ 是特征值为 3 的特征向量。特征向量的任何非零倍数，也是同一特征值的特征向量。</p>
+  <p data-lang="en">A non-zero vector $\mathbf{v}$ is an <strong>eigenvector</strong> of a square matrix $A$ when $A\mathbf{v} = \lambda\mathbf{v}$ for some number $\lambda$, the <strong>eigenvalue</strong> belonging to $\mathbf{v}$. Geometrically, $A$ does not turn $\mathbf{v}$: it only scales it by $\lambda$ (and reverses it if $\lambda &lt; 0$). So the line through the origin in the direction of $\mathbf{v}$ is mapped onto itself.</p>
+  <p data-lang="zh">若对某个数 $\lambda$ 有 $A\mathbf{v} = \lambda\mathbf{v}$，则非零向量 $\mathbf{v}$ 称为方阵 $A$ 的<strong>特征向量</strong>（<code>eigenvector</code>），这个数就是属于 $\mathbf{v}$ 的<strong>特征值</strong>（<code>eigenvalue</code>）。几何上，$A$ 不改变 $\mathbf{v}$ 的方向，只把它缩放 $\lambda$ 倍（$\lambda &lt; 0$ 时反向）。所以过原点、沿 $\mathbf{v}$ 方向的直线被映到自身。</p>
+  <p data-lang="en">In Figure 1, $M\binom{1}{1} = \binom{3}{3} = 3\binom{1}{1}$: the diagonal $y = x$ is stretched by factor 3, so $\binom{1}{1}$ is an eigenvector with eigenvalue 3. Any non-zero multiple of an eigenvector is also an eigenvector for the same eigenvalue.</p>
+  <p data-lang="zh">在图 1 中，$M\binom{1}{1} = \binom{3}{3} = 3\binom{1}{1}$：对角线 $y = x$ 被拉伸 3 倍，所以 $\binom{1}{1}$ 是特征值为 3 的特征向量。特征向量的任何非零倍数，也是同一特征值的特征向量。</p>
+
+  <p><span data-lang="en">Going further: the open textbook <a href="https://textbooks.math.gatech.edu/ila/" target="_blank" rel="noopener"><em>Interactive Linear Algebra</em></a> by Margalit and Rabinoff has interactive figures of matrix transformations and eigenvectors.</span><span data-lang="zh">延伸阅读：Margalit 与 Rabinoff 的开放教材 <a href="https://textbooks.math.gatech.edu/ila/" target="_blank" rel="noopener"><em>Interactive Linear Algebra</em></a>（交互式线性代数）有矩阵变换与特征向量的交互图示。</span></p>
 
   <h3><span data-lang="en">The characteristic equation</span><span data-lang="zh">特征方程</span></h3>
   <p data-lang="en">Rewrite $A\mathbf{v} = \lambda\mathbf{v}$ as $(A - \lambda I)\mathbf{v} = \mathbf{0}$. A non-zero solution $\mathbf{v}$ can exist only if $A - \lambda I$ has no inverse (otherwise multiplying by the inverse would force $\mathbf{v} = \mathbf{0}$), so $\det(A - \lambda I) = 0$. For $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ this <strong>characteristic equation</strong> is</p>
@@ -960,7 +1069,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   <p data-lang="en">The left side is the characteristic polynomial. Its two roots satisfy $\lambda_{1} + \lambda_{2} = a + d$ (the trace) and $\lambda_{1}\lambda_{2} = \det A$, a quick check on your eigenvalues. A GDC polynomial solver gives the roots; some models also have an eigenvalue command. <strong>Common misconception:</strong> $\mathbf{v} = \mathbf{0}$ always satisfies $A\mathbf{v} = \lambda\mathbf{v}$, which is why it is excluded; an eigenvector must be non-zero.</p>
   <p data-lang="zh">左边就是特征多项式。两根满足 $\lambda_{1} + \lambda_{2} = a + d$（迹，<code>trace</code>）与 $\lambda_{1}\lambda_{2} = \det A$，可用来快速检验特征值。GDC 的多项式求解器可给出根；有些型号也有直接求特征值的命令。<strong>常见误解：</strong>$\mathbf{v} = \mathbf{0}$ 总满足 $A\mathbf{v} = \lambda\mathbf{v}$，正因如此才被排除；特征向量必须是非零向量。</p>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: eigenvalues and eigenvectors of the Figure 1 matrix</span><span data-lang="zh">例题：图 1 矩阵的特征值与特征向量</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: eigenvalues and eigenvectors of the Figure 1 matrix [By hand]</span><span data-lang="zh">例题：图 1 矩阵的特征值与特征向量 [手算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Find the eigenvalues and corresponding eigenvectors of $M = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$.</span><span data-lang="zh">求 $M = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ 的特征值及对应的特征向量。</span></p>
   </div>
@@ -976,7 +1085,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a non-symmetric matrix, checked with a GDC</span><span data-lang="zh">例题：非对称矩阵，用 GDC 检验</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a non-symmetric matrix, checked with a GDC [By hand · GDC check]</span><span data-lang="zh">例题：非对称矩阵，用 GDC 检验 [手算 · GDC 验算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Find the eigenvalues and eigenvectors of $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$.</span><span data-lang="zh">求 $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$ 的特征值与特征向量。</span></p>
   </div>
@@ -1041,15 +1150,31 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <h3><span data-lang="en">Why diagonalise</span><span data-lang="zh">为什么要对角化</span></h3>
-  <p data-lang="en">Put eigenvectors $\mathbf{v}_{1}$, $\mathbf{v}_{2}$ as the columns of $P$ and the matching eigenvalues on the diagonal of $D$, in the same order. Then $AP = PD$ (column by column this is just $A\mathbf{v}_{i} = \lambda_{i}\mathbf{v}_{i}$), and when $P$ has an inverse, $A = PDP^{-1}$. To <strong>diagonalise</strong> $A$ is to find such a $P$ and $D$. This course uses the case of two distinct real eigenvalues; distinct eigenvalues guarantee two independent eigenvectors, so $P$ is invertible.</p>
-  <p data-lang="zh">把特征向量 $\mathbf{v}_{1}$、$\mathbf{v}_{2}$ 作为 $P$ 的两列，把对应的特征值按相同顺序放在 $D$ 的对角线上。于是 $AP = PD$（逐列看，这正是 $A\mathbf{v}_{i} = \lambda_{i}\mathbf{v}_{i}$），当 $P$ 可逆时，$A = PDP^{-1}$。<strong>对角化</strong>（<code>diagonalise</code>）$A$，就是求出这样的 $P$ 与 $D$。本课程只处理两个不同实特征值的情形；不同的特征值保证有两个线性无关的特征向量，所以 $P$ 可逆。</p>
+  <p data-lang="en">Put eigenvectors $\mathbf{v}_{1}$, $\mathbf{v}_{2}$ as the columns of $P$ and the matching eigenvalues on the diagonal of $D$, in the same order. Then $AP = PD$ (column by column this is just $A\mathbf{v}_{i} = \lambda_{i}\mathbf{v}_{i}$), and when $P$ has an inverse, $A = PDP^{-1}$.</p>
+  <p data-lang="zh">把特征向量 $\mathbf{v}_{1}$、$\mathbf{v}_{2}$ 作为 $P$ 的两列，把对应的特征值按相同顺序放在 $D$ 的对角线上。于是 $AP = PD$（逐列看，这正是 $A\mathbf{v}_{i} = \lambda_{i}\mathbf{v}_{i}$），当 $P$ 可逆时，$A = PDP^{-1}$。</p>
+  <p data-lang="en">To <strong>diagonalise</strong> $A$ is to find such a $P$ and $D$. This course uses the case of two distinct real eigenvalues; distinct eigenvalues guarantee two independent eigenvectors, so $P$ is invertible.</p>
+  <p data-lang="zh"><strong>对角化</strong>（<code>diagonalise</code>）$A$，就是求出这样的 $P$ 与 $D$。本课程只处理两个不同实特征值的情形；不同的特征值保证有两个线性无关的特征向量，所以 $P$ 可逆。</p>
   <div class="formula-box">
     $$ A = PDP^{-1} \quad\Rightarrow\quad A^{n} = (PDP^{-1})(PDP^{-1})\cdots(PDP^{-1}) = PD^{n}P^{-1}, \qquad D^{n} = \begin{pmatrix} \lambda_{1}^{n} & 0 \\ 0 & \lambda_{2}^{n} \end{pmatrix}. $$
   </div>
-  <p data-lang="en">Every inner $P^{-1}P$ collapses to $I$, and a diagonal matrix is raised to a power element by element. So $A^{n}$ becomes a formula in $n$. In the long run the term with the largest $|\lambda|$ dominates: a power $\lambda^{n}$ with $|\lambda| &lt; 1$ tends to $0$. <strong>Common misconception:</strong> swapping the columns of $P$ without swapping the diagonal of $D$ gives a wrong product; the $i$th column of $P$ must belong to the $i$th diagonal entry of $D$.</p>
-  <p data-lang="zh">中间每个 $P^{-1}P$ 都化为 $I$，而对角矩阵的幂只需对各对角元素取幂。所以 $A^{n}$ 变成关于 $n$ 的公式。长期来看，$|\lambda|$ 最大的项占主导：当 $|\lambda| &lt; 1$ 时 $\lambda^{n}$ 趋于 $0$。<strong>常见误解：</strong>交换 $P$ 的两列而不交换 $D$ 的对角元素，乘积就错了；$P$ 的第 $i$ 列必须对应 $D$ 的第 $i$ 个对角元素。</p>
+  <p data-lang="en">Every inner $P^{-1}P$ collapses to $I$, and a diagonal matrix is raised to a power element by element. So $A^{n}$ becomes a formula in $n$. In the long run the term with the largest $|\lambda|$ dominates: a power $\lambda^{n}$ with $|\lambda| &lt; 1$ tends to $0$.</p>
+  <p data-lang="zh">中间每个 $P^{-1}P$ 都化为 $I$，而对角矩阵的幂只需对各对角元素取幂。所以 $A^{n}$ 变成关于 $n$ 的公式。长期来看，$|\lambda|$ 最大的项占主导：当 $|\lambda| &lt; 1$ 时 $\lambda^{n}$ 趋于 $0$。</p>
+  <p data-lang="en"><strong>Common misconception:</strong> swapping the columns of $P$ without swapping the diagonal of $D$ gives a wrong product; the $i$th column of $P$ must belong to the $i$th diagonal entry of $D$.</p>
+  <p data-lang="zh"><strong>常见误解：</strong>交换 $P$ 的两列而不交换 $D$ 的对角元素，乘积就错了；$P$ 的第 $i$ 列必须对应 $D$ 的第 $i$ 个对角元素。</p>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a formula for A to the power n</span><span data-lang="zh">例题：A 的 n 次幂公式</span></summary>
+  <h3><span data-lang="en">First principles: why $A^{n} = PD^{n}P^{-1}$</span><span data-lang="zh">第一性原理：为何 $A^{n} = PD^{n}P^{-1}$</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: from the eigenvector equations, then induction</span><span data-lang="zh">证明：从特征向量方程出发，再用归纳法</span></div>
+    <p data-lang="en"><strong>Why $AP = PD$.</strong> Column $i$ of $AP$ is $A\mathbf{v}_{i}$. Column $i$ of $PD$ is $\lambda_{i}\mathbf{v}_{i}$, because $D$ only scales each column of $P$. These are equal by the definition of an eigenvector. Multiplying $AP = PD$ on the right by $P^{-1}$ gives $A = PDP^{-1}$.</p>
+    <p data-lang="zh"><strong>为何 $AP = PD$。</strong>$AP$ 的第 $i$ 列是 $A\mathbf{v}_{i}$。$PD$ 的第 $i$ 列是 $\lambda_{i}\mathbf{v}_{i}$，因为 $D$ 只是把 $P$ 的每一列缩放。由特征向量的定义，两者相等。把 $AP = PD$ 两边右乘 $P^{-1}$，得 $A = PDP^{-1}$。</p>
+    <p data-lang="en"><strong>Base case.</strong> For $n = 1$, the claim $A^{1} = PD^{1}P^{-1}$ is the line above. <strong>Inductive step.</strong> Suppose $A^{k} = PD^{k}P^{-1}$ for some $k \geq 1$. Then</p>
+    <p data-lang="zh"><strong>基础步。</strong>$n = 1$ 时，$A^{1} = PD^{1}P^{-1}$ 就是上一行。<strong>归纳步。</strong>设对某个 $k \geq 1$ 有 $A^{k} = PD^{k}P^{-1}$。则</p>
+    $$ \begin{aligned} A^{k+1} &= A^{k}A = (PD^{k}P^{-1})(PDP^{-1}) \\ &= PD^{k}(P^{-1}P)DP^{-1} = PD^{k}IDP^{-1} \\ &= PD^{k+1}P^{-1}. \end{aligned} $$
+    <p data-lang="en">So the formula holds for every positive integer $n$. Finally, multiplying diagonal matrices multiplies their diagonal entries, so $D^{n}$ has $\lambda_{1}^{n}$ and $\lambda_{2}^{n}$ on its diagonal. $\blacksquare$</p>
+    <p data-lang="zh">所以公式对每个正整数 $n$ 成立。最后，对角矩阵相乘就是对角元素相乘，所以 $D^{n}$ 的对角线上是 $\lambda_{1}^{n}$ 与 $\lambda_{2}^{n}$。$\blacksquare$</p>
+  </div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a formula for A to the power n [By hand · GDC check]</span><span data-lang="zh">例题：A 的 n 次幂公式 [手算 · GDC 验算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">For $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$ (eigenvalues $5$ and $2$, eigenvectors $\binom{1}{1}$ and $\binom{1}{-2}$, from B5.4): (a) write $A = PDP^{-1}$; (b) find $A^{n}$; (c) check $A^{3}$ with a GDC.</span><span data-lang="zh">对 $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$（由 B5.4，特征值为 $5$ 与 $2$，特征向量为 $\binom{1}{1}$ 与 $\binom{1}{-2}$）：(a) 写出 $A = PDP^{-1}$；(b) 求 $A^{n}$；(c) 用 GDC 检验 $A^{3}$。</span></p>
   </div>
@@ -1068,7 +1193,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: powers of a transition matrix and the long run</span><span data-lang="zh">例题：转移矩阵的幂与长期行为</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: powers of a transition matrix and the long run [By hand]</span><span data-lang="zh">例题：转移矩阵的幂与长期行为 [手算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">$T = \begin{pmatrix} 0.8 & 0.3 \\ 0.2 & 0.7 \end{pmatrix}$. (a) Show that the eigenvalues are $1$ and $0.5$ and find eigenvectors. (b) Find $T^{n}$. (c) Find the limit of $T^{n}$ as $n \to \infty$.</span><span data-lang="zh">$T = \begin{pmatrix} 0.8 & 0.3 \\ 0.2 & 0.7 \end{pmatrix}$。(a) 证明特征值为 $1$ 与 $0.5$，并求特征向量。(b) 求 $T^{n}$。(c) 求 $n \to \infty$ 时 $T^{n}$ 的极限。</span></p>
   </div>
@@ -1107,6 +1232,10 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <summary><span data-lang="en">A $2 \times 2$ matrix has eigenvalues $1$ and $0.4$. Describe what happens to $A^{n}$ as $n$ grows, and why.</span><span data-lang="zh">某 $2 \times 2$ 矩阵的特征值为 $1$ 与 $0.4$。描述 $n$ 增大时 $A^{n}$ 的变化，并说明原因。</span></summary>
       <div class="sg-a"><p data-lang="en">$A^{n} = P\begin{pmatrix} 1 & 0 \\ 0 & 0.4^{n} \end{pmatrix}P^{-1}$ and $0.4^{n} \to 0$, so $A^{n}$ approaches the fixed matrix $P\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}P^{-1}$: it converges instead of growing or shrinking to zero.</p><p data-lang="zh">$A^{n} = P\begin{pmatrix} 1 & 0 \\ 0 & 0.4^{n} \end{pmatrix}P^{-1}$，且 $0.4^{n} \to 0$，所以 $A^{n}$ 趋于固定矩阵 $P\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}P^{-1}$：它收敛，既不发散也不趋于零。</p></div>
     </details>
+    <details class="sg-q">
+      <summary><span data-lang="en">If $A = PDP^{-1}$, show that $A^{2} = PD^{2}P^{-1}$, and explain why this makes $A^{n}$ quick to find.</span><span data-lang="zh">若 $A = PDP^{-1}$，证明 $A^{2} = PD^{2}P^{-1}$，并解释为何这让 $A^{n}$ 容易求出。</span></summary>
+      <div class="sg-a"><p data-lang="en">$A^{2} = (PDP^{-1})(PDP^{-1}) = PD(P^{-1}P)DP^{-1} = PDIDP^{-1} = PD^{2}P^{-1}$. Repeating the step gives $A^{n} = PD^{n}P^{-1}$, and $D^{n}$ only needs each diagonal entry raised to the power $n$, so two matrix products replace $n - 1$ of them.</p><p data-lang="zh">$A^{2} = (PDP^{-1})(PDP^{-1}) = PD(P^{-1}P)DP^{-1} = PDIDP^{-1} = PD^{2}P^{-1}$。重复这一步得 $A^{n} = PD^{n}P^{-1}$，而 $D^{n}$ 只需把每个对角元素取 $n$ 次幂，所以两次矩阵乘法就代替了 $n - 1$ 次。</p></div>
+    </details>
   </div>
 </section>
 
@@ -1136,19 +1265,79 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <h3><span data-lang="en">Markov chains and the column convention</span><span data-lang="zh">马尔可夫链与列约定</span></h3>
-  <p data-lang="en">A <strong>Markov chain</strong> is a process that moves between a fixed set of states in steps, where the probability of the next state depends only on the current state, not on the earlier history. The <strong>transition matrix</strong> $T$ stores these probabilities. <strong>This guide uses the column convention throughout:</strong> the element in row $i$, column $j$ is the probability of moving <em>from</em> state $j$ <em>to</em> state $i$, so each column lists where everything in one state goes and <strong>each column sums to 1</strong>. The <strong>state vector</strong> $\mathbf{s}_{n}$ is a column of probabilities (or counts) for each state after $n$ steps, starting from the <strong>initial state</strong> $\mathbf{s}_{0}$:</p>
-  <p data-lang="zh"><strong>马尔可夫链</strong>（<code>Markov chain</code>）是按步在一组固定状态之间转移的过程，下一状态的概率只取决于当前状态，与更早的历史无关。<strong>转移矩阵</strong>（<code>transition matrix</code>）$T$ 存放这些概率。<strong>本指南全程使用列约定：</strong>第 $i$ 行第 $j$ 列的元素是<em>从</em>状态 $j$ 转移<em>到</em>状态 $i$ 的概率，所以每一列列出某一状态中的全部去向，且<strong>每一列之和为 1</strong>。<strong>状态向量</strong>（<code>state vector</code>）$\mathbf{s}_{n}$ 是 $n$ 步后各状态的概率（或数量）组成的列向量，从<strong>初始状态</strong>（<code>initial state</code>）$\mathbf{s}_{0}$ 出发：</p>
+  <p data-lang="en">A <strong>Markov chain</strong> is a process that moves between a fixed set of states in steps, where the probability of the next state depends only on the current state, not on the earlier history. The <strong>transition matrix</strong> $T$ stores these probabilities.</p>
+  <p data-lang="zh"><strong>马尔可夫链</strong>（<code>Markov chain</code>）是按步在一组固定状态之间转移的过程，下一状态的概率只取决于当前状态，与更早的历史无关。<strong>转移矩阵</strong>（<code>transition matrix</code>）$T$ 存放这些概率。</p>
+  <p data-lang="en"><strong>This guide uses the column convention throughout:</strong> the element in row $i$, column $j$ is the probability of moving <em>from</em> state $j$ <em>to</em> state $i$, so each column lists where everything in one state goes and <strong>each column sums to 1</strong>.</p>
+  <p data-lang="zh"><strong>本指南全程使用列约定：</strong>第 $i$ 行第 $j$ 列的元素是<em>从</em>状态 $j$ 转移<em>到</em>状态 $i$ 的概率，所以每一列列出某一状态中的全部去向，且<strong>每一列之和为 1</strong>。</p>
+  <p data-lang="en">The <strong>state vector</strong> $\mathbf{s}_{n}$ is a column of probabilities (or counts) for each state after $n$ steps, starting from the <strong>initial state</strong> $\mathbf{s}_{0}$:</p>
+  <p data-lang="zh"><strong>状态向量</strong>（<code>state vector</code>）$\mathbf{s}_{n}$ 是 $n$ 步后各状态的概率（或数量）组成的列向量，从<strong>初始状态</strong>（<code>initial state</code>）$\mathbf{s}_{0}$ 出发：</p>
   <div class="formula-box">
-    $$ \mathbf{s}_{n+1} = T\mathbf{s}_{n}, \qquad \mathbf{s}_{n} = T^{n}\mathbf{s}_{0}, \qquad T\mathbf{s} = \mathbf{s} \text{ with entries summing to } 1 \text{ (steady state)}. $$
+    $$ \mathbf{s}_{n+1} = T\mathbf{s}_{n}, \qquad \mathbf{s}_{n} = T^{n}\mathbf{s}_{0}, \qquad T\mathbf{s} = \mathbf{s}. $$
+    <p data-lang="en">The third equation, together with entries of $\mathbf{s}$ that sum to 1, defines the steady state.</p>
+    <p data-lang="zh">第三个方程，再加上 $\mathbf{s}$ 的各元素之和为 1，就定义了稳态。</p>
   </div>
-  <p data-lang="en">Some books write the transpose instead: rows sum to 1, the state is a row vector and $\mathbf{s}_{n} = \mathbf{s}_{0}T^{n}$. The two conventions give the same probabilities, but mixing them gives nonsense. <strong>Common misconception:</strong> multiplying a row-convention matrix by a column state vector silently produces wrong numbers, so add up a column of the given matrix before you start; if the columns do not sum to 1 but the rows do, transpose it.</p>
-  <p data-lang="zh">有些书使用转置的写法：每一行之和为 1，状态是行向量，$\mathbf{s}_{n} = \mathbf{s}_{0}T^{n}$。两种约定得到相同的概率，但混用就会出错。<strong>常见误解：</strong>把行约定的矩阵乘以列状态向量，不会报错却会得到错误的数，所以开始前先把给定矩阵的一列加起来；若各列之和不为 1 而各行之和为 1，就先转置。</p>
+  <p data-lang="en">Some books write the transpose instead: rows sum to 1, the state is a row vector and $\mathbf{s}_{n} = \mathbf{s}_{0}T^{n}$. The two conventions give the same probabilities, but mixing them gives nonsense.</p>
+  <p data-lang="zh">有些书使用转置的写法：每一行之和为 1，状态是行向量，$\mathbf{s}_{n} = \mathbf{s}_{0}T^{n}$。两种约定得到相同的概率，但混用就会出错。</p>
+  <p data-lang="en"><strong>Common misconception:</strong> multiplying a row-convention matrix by a column state vector silently produces wrong numbers, so add up a column of the given matrix before you start; if the columns do not sum to 1 but the rows do, transpose it.</p>
+  <p data-lang="zh"><strong>常见误解：</strong>把行约定的矩阵乘以列状态向量，不会报错却会得到错误的数，所以开始前先把给定矩阵的一列加起来；若各列之和不为 1 而各行之和为 1，就先转置。</p>
+
+  <h3><span data-lang="en">First principles: why $\mathbf{s}_{n} = T^{n}\mathbf{s}_{0}$</span><span data-lang="zh">第一性原理：为何 $\mathbf{s}_{n} = T^{n}\mathbf{s}_{0}$</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: total probability, then induction</span><span data-lang="zh">推导：全概率，再用归纳法</span></div>
+    <p data-lang="en">Let $(\mathbf{s}_{n})_{j}$ be the probability of being in state $j$ after $n$ steps, and $t_{ij}$ the probability of moving from $j$ to $i$ in one step. To be in state $i$ next, the process must be in some state $j$ now and then move to $i$. Adding over all $j$:</p>
+    <p data-lang="zh">设 $(\mathbf{s}_{n})_{j}$ 为 $n$ 步后处于状态 $j$ 的概率，$t_{ij}$ 为一步内从 $j$ 转移到 $i$ 的概率。下一步要处于状态 $i$，过程现在必须处于某个状态 $j$，然后转移到 $i$。对所有 $j$ 求和：</p>
+    $$ (\mathbf{s}_{n+1})_{i} = \sum_{j} t_{ij}\,(\mathbf{s}_{n})_{j}. $$
+    <p data-lang="en">The right side is row $i$ of $T\mathbf{s}_{n}$, so $\mathbf{s}_{n+1} = T\mathbf{s}_{n}$: the law of total probability written as a matrix product. It works because the next step depends only on the current state.</p>
+    <p data-lang="zh">右边正是 $T\mathbf{s}_{n}$ 的第 $i$ 行，所以 $\mathbf{s}_{n+1} = T\mathbf{s}_{n}$：这就是写成矩阵乘积的全概率公式（<code>law of total probability</code>）。它成立，是因为下一步只取决于当前状态。</p>
+    <p data-lang="en"><strong>Induction.</strong> For $n = 1$, $\mathbf{s}_{1} = T\mathbf{s}_{0} = T^{1}\mathbf{s}_{0}$. If $\mathbf{s}_{k} = T^{k}\mathbf{s}_{0}$, then $\mathbf{s}_{k+1} = T\mathbf{s}_{k} = T(T^{k}\mathbf{s}_{0}) = T^{k+1}\mathbf{s}_{0}$. So $\mathbf{s}_{n} = T^{n}\mathbf{s}_{0}$ for every $n \geq 1$. $\blacksquare$</p>
+    <p data-lang="zh"><strong>归纳法。</strong>$n = 1$ 时，$\mathbf{s}_{1} = T\mathbf{s}_{0} = T^{1}\mathbf{s}_{0}$。若 $\mathbf{s}_{k} = T^{k}\mathbf{s}_{0}$，则 $\mathbf{s}_{k+1} = T\mathbf{s}_{k} = T(T^{k}\mathbf{s}_{0}) = T^{k+1}\mathbf{s}_{0}$。所以对每个 $n \geq 1$ 都有 $\mathbf{s}_{n} = T^{n}\mathbf{s}_{0}$。$\blacksquare$</p>
+    <p data-lang="en">The same sum explains two-step probabilities: the element in row $i$, column $j$ of $T^{2}$ is $\sum_{k} t_{ik}t_{kj}$, the total over all paths $j \to k \to i$.</p>
+    <p data-lang="zh">同样的求和也解释了两步概率：$T^{2}$ 第 $i$ 行第 $j$ 列的元素是 $\sum_{k} t_{ik}t_{kj}$，即对所有路径 $j \to k \to i$ 求和。</p>
+  </div>
 
   <h3><span data-lang="en">The steady state</span><span data-lang="zh">稳态</span></h3>
-  <p data-lang="en">A <strong>steady-state</strong> vector $\mathbf{s}$ does not change from one step to the next: $T\mathbf{s} = \mathbf{s}$. That says $\mathbf{s}$ is an eigenvector of $T$ for eigenvalue 1, scaled so its entries sum to 1. To find it, solve $(T - I)\mathbf{s} = \mathbf{0}$: these equations are dependent, so replace one of them by "entries sum to 1". For a chain in which some power of $T$ has every entry positive (true for every chain in this unit), $\mathbf{s}_{n}$ approaches this same steady state from every initial state, so it gives the long-run proportion of time, or of the population, in each state.</p>
-  <p data-lang="zh"><strong>稳态</strong>（<code>steady state</code>）向量 $\mathbf{s}$ 从一步到下一步保持不变：$T\mathbf{s} = \mathbf{s}$。这说明 $\mathbf{s}$ 是 $T$ 关于特征值 1 的特征向量，并按元素和为 1 缩放。求法是解 $(T - I)\mathbf{s} = \mathbf{0}$：这些方程线性相关，所以用"各元素之和为 1"替换其中一个。若 $T$ 的某次幂所有元素都为正（本单元所有链都满足），则无论初始状态如何，$\mathbf{s}_{n}$ 都趋于同一个稳态，所以它给出长期处于各状态的时间比例或总体比例。</p>
+  <p data-lang="en">A <strong>steady-state</strong> vector $\mathbf{s}$ does not change from one step to the next: $T\mathbf{s} = \mathbf{s}$. That says $\mathbf{s}$ is an eigenvector of $T$ for eigenvalue 1, scaled so its entries sum to 1.</p>
+  <p data-lang="zh"><strong>稳态</strong>（<code>steady state</code>）向量 $\mathbf{s}$ 从一步到下一步保持不变：$T\mathbf{s} = \mathbf{s}$。这说明 $\mathbf{s}$ 是 $T$ 关于特征值 1 的特征向量，并按元素和为 1 缩放。</p>
+  <p data-lang="en">To find it, solve $(T - I)\mathbf{s} = \mathbf{0}$: these equations are dependent, so replace one of them by "entries sum to 1".</p>
+  <p data-lang="zh">求法是解 $(T - I)\mathbf{s} = \mathbf{0}$：这些方程线性相关，所以用"各元素之和为 1"替换其中一个。</p>
+  <p data-lang="en">For a chain in which some power of $T$ has every entry positive (true for every chain in this unit), $\mathbf{s}_{n}$ approaches this same steady state from every initial state, so it gives the long-run proportion of time, or of the population, in each state.</p>
+  <p data-lang="zh">若 $T$ 的某次幂所有元素都为正（本单元所有链都满足），则无论初始状态如何，$\mathbf{s}_{n}$ 都趋于同一个稳态，所以它给出长期处于各状态的时间比例或总体比例。</p>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a two-state chain, step by step and in the long run</span><span data-lang="zh">例题：两状态链的逐步计算与长期行为</span></summary>
+  <h3><span data-lang="en">First principles: why the steady state is an eigenvector</span><span data-lang="zh">第一性原理：为何稳态是特征向量</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Derivation: a vector that one step leaves unchanged</span><span data-lang="zh">推导：走一步后保持不变的向量</span></div>
+    <p data-lang="en">If the state vectors settle down to a limit $\mathbf{s}$, let $n \to \infty$ in $\mathbf{s}_{n+1} = T\mathbf{s}_{n}$. Both sides tend to the same limit, so</p>
+    <p data-lang="zh">若状态向量趋于某个极限 $\mathbf{s}$，在 $\mathbf{s}_{n+1} = T\mathbf{s}_{n}$ 中令 $n \to \infty$。两边趋于同一极限，所以</p>
+    $$ T\mathbf{s} = \mathbf{s} = 1\,\mathbf{s}. $$
+    <p data-lang="en">Its entries sum to 1, so $\mathbf{s} \neq \mathbf{0}$. Therefore $\mathbf{s}$ is an eigenvector of $T$ with eigenvalue $\lambda = 1$, exactly as defined in B5.4.</p>
+    <p data-lang="zh">它的各元素之和为 1，所以 $\mathbf{s} \neq \mathbf{0}$。因此 $\mathbf{s}$ 是 $T$ 的特征值为 $\lambda = 1$ 的特征向量，正如 B5.4 的定义。</p>
+    <p data-lang="en"><strong>Why $\lambda = 1$ is always there.</strong> Each column of $T$ sums to 1, so each column of $T - I$ sums to 0. Adding all the rows of $T - I$ therefore gives a row of zeros. The rows are dependent, so $\det(T - I) = 0$ and 1 is an eigenvalue of every transition matrix.</p>
+    <p data-lang="zh"><strong>为何总有 $\lambda = 1$。</strong>$T$ 的每一列之和为 1，所以 $T - I$ 的每一列之和为 0。因此把 $T - I$ 的所有行相加得到零行。各行线性相关，所以 $\det(T - I) = 0$，1 是每个转移矩阵的特征值。</p>
+    <p data-lang="en">This is also why the equations $(T - I)\mathbf{s} = \mathbf{0}$ are dependent, and why one of them is replaced by the condition that the entries sum to 1. $\blacksquare$</p>
+    <p data-lang="zh">这也说明了方程组 $(T - I)\mathbf{s} = \mathbf{0}$ 为何线性相关，以及为何要用各元素之和为 1 的条件替换其中一个方程。$\blacksquare$</p>
+  </div>
+
+  <!-- dingrui:runner ibmath-ai-b5-markov-explorer -->
+  <p data-lang="en">Explore it: the <a href="../Runners/ibmath-ai-b5-markov-explorer.html" data-runner-link="ibmath-ai-b5-markov-explorer">Markov chain explorer</a> applies a transition matrix one step at a time and shows the state vector approaching the steady state.</p>
+  <p data-lang="zh">动手探索：<a href="../Runners/ibmath-ai-b5-markov-explorer.html" data-runner-link="ibmath-ai-b5-markov-explorer">马尔可夫链探索工具</a>一步一步地应用转移矩阵，显示状态向量趋近稳态。</p>
+  <!-- /dingrui:runner -->
+
+  <h3><span data-lang="en">Summary: the Markov chain toolkit</span><span data-lang="zh">小结：马尔可夫链工具箱</span></h3>
+  <p data-lang="en">Every entry uses this guide's column convention: columns sum to 1 and $\mathbf{s}_{n+1} = T\mathbf{s}_{n}$.</p>
+  <p data-lang="zh">表中每一项都使用本指南的列约定：各列之和为 1，$\mathbf{s}_{n+1} = T\mathbf{s}_{n}$。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Object</span><span data-lang="zh">对象</span></th><th><span data-lang="en">Meaning</span><span data-lang="zh">含义</span></th><th><span data-lang="en">How to find it</span><span data-lang="zh">求法</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Transition matrix $T$</span><span data-lang="zh">转移矩阵 $T$</span></td><td><span data-lang="en">Row $i$, column $j$: probability of moving from $j$ to $i$ in one step</span><span data-lang="zh">第 $i$ 行第 $j$ 列：一步内从 $j$ 转移到 $i$ 的概率</span></td><td><span data-lang="en">One column per "from" state; check that each column sums to 1</span><span data-lang="zh">每个"出发"状态对应一列；检查每列之和为 1</span></td></tr>
+      <tr><td><span data-lang="en">Initial state $\mathbf{s}_{0}$</span><span data-lang="zh">初始状态 $\mathbf{s}_{0}$</span></td><td><span data-lang="en">Probabilities or counts at step 0</span><span data-lang="zh">第 0 步的概率或数量</span></td><td><span data-lang="en">From the question, in the same state order as $T$</span><span data-lang="zh">由题目给出，状态顺序与 $T$ 相同</span></td></tr>
+      <tr><td><span data-lang="en">State after $n$ steps</span><span data-lang="zh">$n$ 步后的状态</span></td><td>$\mathbf{s}_{n} = T^{n}\mathbf{s}_{0}$</td><td><span data-lang="en">GDC: evaluate $T^{n}\mathbf{s}_{0}$. By hand: apply $T$ once per step</span><span data-lang="zh">GDC：计算 $T^{n}\mathbf{s}_{0}$。手算：每一步乘一次 $T$</span></td></tr>
+      <tr><td><span data-lang="en">$n$-step probability</span><span data-lang="zh">$n$ 步转移概率</span></td><td><span data-lang="en">Row $i$, column $j$ of $T^{n}$: from $j$ to $i$ in $n$ steps</span><span data-lang="zh">$T^{n}$ 第 $i$ 行第 $j$ 列：$n$ 步内从 $j$ 到 $i$</span></td><td><span data-lang="en">GDC: $T^{n}$. By hand for $n = 2$: add the products along every path</span><span data-lang="zh">GDC：$T^{n}$。$n = 2$ 时手算：把每条路径上的乘积相加</span></td></tr>
+      <tr><td><span data-lang="en">Steady state $\mathbf{s}$</span><span data-lang="zh">稳态 $\mathbf{s}$</span></td><td><span data-lang="en">$T\mathbf{s} = \mathbf{s}$ with entries summing to 1: the eigenvector for $\lambda = 1$</span><span data-lang="zh">$T\mathbf{s} = \mathbf{s}$ 且元素之和为 1：$\lambda = 1$ 的特征向量</span></td><td><span data-lang="en">Solve $(T - I)\mathbf{s} = \mathbf{0}$ with the sum condition, by hand or on a GDC; a column of a high power such as $T^{50}$ is a check</span><span data-lang="zh">解 $(T - I)\mathbf{s} = \mathbf{0}$ 并加上求和条件，手算或用 GDC；高次幂如 $T^{50}$ 的一列可作检验</span></td></tr>
+      <tr><td><span data-lang="en">Long-run numbers</span><span data-lang="zh">长期数量</span></td><td><span data-lang="en">Expected number in each state in the long run</span><span data-lang="zh">长期各状态的期望数量</span></td><td><span data-lang="en">Multiply each entry of $\mathbf{s}$ by the total population</span><span data-lang="zh">把 $\mathbf{s}$ 的每个元素乘以总数</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a two-state chain, step by step and in the long run [By hand · GDC check]</span><span data-lang="zh">例题：两状态链的逐步计算与长期行为 [手算 · GDC 验算]</span></summary>
   <div class="formula-box">
     <p><span data-lang="en">Each week a gym member either attends ($G$) or does not ($N$). Of those who attend one week, 80% attend the next; of those who do not, 30% attend the next. Of 1000 members, 200 attend in week 0. (a) Write down $T$ (states in the order $G$, $N$). (b) Find the numbers attending in weeks 1, 2 and 3. (c) Find the long-run number attending.</span><span data-lang="zh">每周健身房会员要么去（$G$），要么不去（$N$）。本周去的人中 80% 下周还去；本周不去的人中 30% 下周会去。1000 名会员中，第 0 周有 200 人去。(a) 写出 $T$（状态顺序为 $G$、$N$）。(b) 求第 1、2、3 周去的人数。(c) 求长期去的人数。</span></p>
   </div>
@@ -1205,15 +1394,16 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <figcaption><span data-lang="en">Figure 2. Transition diagram for hire bikes moving between depots $A$, $B$ and $C$ each day. Read off: the three arrows leaving each depot (including its loop) carry probabilities that sum to 1, and each depot's outgoing probabilities form one column of $T$; for example, depot $A$ gives the column $\begin{pmatrix} 0.6 \\ 0.3 \\ 0.1 \end{pmatrix}$.</span><span data-lang="zh">图 2. 共享单车每天在站点 $A$、$B$、$C$ 之间移动的转移图（<code>transition diagram</code>）。读图：离开每个站点的三支箭头（含自环）上的概率之和为 1，每个站点的出发概率构成 $T$ 的一列；例如站点 $A$ 给出列 $\begin{pmatrix} 0.6 \\ 0.3 \\ 0.1 \end{pmatrix}$。</span></figcaption>
   </figure>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a three-state chain with a GDC</span><span data-lang="zh">例题：用 GDC 处理三状态链</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: a three-state chain with a GDC [GDC]</span><span data-lang="zh">例题：用 GDC 处理三状态链 [GDC]</span></summary>
   <div class="formula-box">
-    <p><span data-lang="en">Use Figure 2. (a) Write down $T$ with states in the order $A$, $B$, $C$. (b) A bike is at $A$ today. Find the probability that it is at $B$ in two days. (c) A fleet of 150 bikes starts with 50 at each depot. Find the distribution after two days. (d) Find the steady state and the long-run number of bikes at each depot.</span><span data-lang="zh">使用图 2。(a) 按状态顺序 $A$、$B$、$C$ 写出 $T$。(b) 一辆单车今天在 $A$，求两天后在 $B$ 的概率。(c) 150 辆单车开始时每个站点 50 辆，求两天后的分布。(d) 求稳态，以及长期每个站点的单车数量。</span></p>
+    <p><span data-lang="en">Use Figure 2. (a) Write down $T$ with states in the order $A$, $B$, $C$. (b) A bike is at $A$ today. Find the probability that it is at $B$ in two days.</span><span data-lang="zh">使用图 2。(a) 按状态顺序 $A$、$B$、$C$ 写出 $T$。(b) 一辆单车今天在 $A$，求两天后在 $B$ 的概率。</span></p>
+    <p><span data-lang="en">(c) A fleet of 150 bikes starts with 50 at each depot. Find the distribution after two days. (d) Find the steady state and the long-run number of bikes at each depot.</span><span data-lang="zh">(c) 150 辆单车开始时每个站点 50 辆，求两天后的分布。(d) 求稳态，以及长期每个站点的单车数量。</span></p>
   </div>
   <div class="worked-solution">
     <p data-lang="en"><strong>(a)</strong> One column per depot it leaves: $T = \begin{pmatrix} 0.6 & 0.2 & 0.2 \\ 0.3 & 0.7 & 0.2 \\ 0.1 & 0.1 & 0.6 \end{pmatrix}$. Column sums: $1$, $1$, $1$.</p>
     <p data-lang="zh"><strong>(a)</strong> 每个出发站点对应一列：$T = \begin{pmatrix} 0.6 & 0.2 & 0.2 \\ 0.3 & 0.7 & 0.2 \\ 0.1 & 0.1 & 0.6 \end{pmatrix}$。各列之和：$1$、$1$、$1$。</p>
-    <p data-lang="en"><strong>(b)</strong> $T^{2}\begin{pmatrix} 1 \ 0 \ 0 \end{pmatrix}$ is the first column of $T^{2}$, which the GDC gives as $\begin{pmatrix} 0.44 \\ 0.41 \\ 0.15 \end{pmatrix}$. So the probability is $0.41$. By paths: $A \to A \to B$, $A \to B \to B$, $A \to C \to B$ give $0.6(0.3) + 0.3(0.7) + 0.1(0.2) = 0.18 + 0.21 + 0.02 = 0.41$.</p>
-    <p data-lang="zh"><strong>(b)</strong> $T^{2}\begin{pmatrix} 1 \ 0 \ 0 \end{pmatrix}$ 即 $T^{2}$ 的第一列，GDC 给出 $\begin{pmatrix} 0.44 \\ 0.41 \\ 0.15 \end{pmatrix}$。所以概率为 $0.41$。按路径计算：$A \to A \to B$、$A \to B \to B$、$A \to C \to B$ 给出 $0.6(0.3) + 0.3(0.7) + 0.1(0.2) = 0.18 + 0.21 + 0.02 = 0.41$。</p>
+    <p data-lang="en"><strong>(b)</strong> $T^{2}\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$ is the first column of $T^{2}$, which the GDC gives as $\begin{pmatrix} 0.44 \\ 0.41 \\ 0.15 \end{pmatrix}$. So the probability is $0.41$. By paths: $A \to A \to B$, $A \to B \to B$, $A \to C \to B$ give $0.6(0.3) + 0.3(0.7) + 0.1(0.2) = 0.18 + 0.21 + 0.02 = 0.41$.</p>
+    <p data-lang="zh"><strong>(b)</strong> $T^{2}\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$ 即 $T^{2}$ 的第一列，GDC 给出 $\begin{pmatrix} 0.44 \\ 0.41 \\ 0.15 \end{pmatrix}$。所以概率为 $0.41$。按路径计算：$A \to A \to B$、$A \to B \to B$、$A \to C \to B$ 给出 $0.6(0.3) + 0.3(0.7) + 0.1(0.2) = 0.18 + 0.21 + 0.02 = 0.41$。</p>
     <p data-lang="en"><strong>(c)</strong> $\mathbf{s}_{1} = T\begin{pmatrix} 50 \\ 50 \\ 50 \end{pmatrix} = \begin{pmatrix} 50 \\ 60 \\ 40 \end{pmatrix}$ and $\mathbf{s}_{2} = T\mathbf{s}_{1} = \begin{pmatrix} 30 + 12 + 8 \\ 15 + 42 + 8 \\ 5 + 6 + 24 \end{pmatrix} = \begin{pmatrix} 50 \\ 65 \\ 35 \end{pmatrix}$: 50 at $A$, 65 at $B$, 35 at $C$.</p>
     <p data-lang="zh"><strong>(c)</strong> $\mathbf{s}_{1} = T\begin{pmatrix} 50 \\ 50 \\ 50 \end{pmatrix} = \begin{pmatrix} 50 \\ 60 \\ 40 \end{pmatrix}$，$\mathbf{s}_{2} = T\mathbf{s}_{1} = \begin{pmatrix} 30 + 12 + 8 \\ 15 + 42 + 8 \\ 5 + 6 + 24 \end{pmatrix} = \begin{pmatrix} 50 \\ 65 \\ 35 \end{pmatrix}$：$A$ 有 50 辆，$B$ 有 65 辆，$C$ 有 35 辆。</p>
     <p data-lang="en"><strong>(d)</strong> $(T - I)\mathbf{s} = \mathbf{0}$ with $\mathbf{s} = \begin{pmatrix} a \\ b \\ c \end{pmatrix}$: row 3 gives $0.1a + 0.1b - 0.4c = 0$, so $c = \tfrac{a + b}{4}$; row 1 gives $-0.4a + 0.2b + 0.2c = 0$, so $-0.35a + 0.25b = 0$ and $b = 1.4a$, then $c = 0.6a$. With $a + b + c = 3a = 1$: $\mathbf{s} = \begin{pmatrix} 1/3 \\ 7/15 \\ 1/5 \end{pmatrix} \approx \begin{pmatrix} 0.333 \\ 0.467 \\ 0.200 \end{pmatrix}$. Row 2 checks: $0.1 - 0.14 + 0.04 = 0$. Long run: $150\mathbf{s} = \begin{pmatrix} 50 \\ 70 \\ 30 \end{pmatrix}$ bikes. (GDC route: solve the system, or raise $T$ to a large power such as $T^{50}$ and read any column.)</p>
@@ -1223,10 +1413,24 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
   </details>
 
+  <h3><span data-lang="en">Where Markov chains come from</span><span data-lang="zh">马尔可夫链的由来</span></h3>
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: chains of dependent trials</span><span data-lang="zh">历史：相依试验之链</span></div>
+    <p data-lang="en">Laws of large numbers were first proved for independent trials, such as repeated coin tosses. In 1906 the Russian mathematician Andrey Markov published a paper showing that a law of large numbers can still hold when each trial depends on the one before.</p>
+    <p data-lang="zh">大数定律最初是针对独立试验（如反复抛硬币）证明的。1906 年，俄国数学家安德烈·马尔可夫（Andrey Markov）发表论文，证明即使每次试验都依赖于前一次，大数定律仍可能成立。</p>
+    <p data-lang="en">The dependent sequences he studied are now called Markov chains. In 1913 he applied the idea to text, counting how vowels and consonants follow one another in Pushkin's verse novel <em>Eugene Onegin</em>.</p>
+    <p data-lang="zh">他研究的这类相依序列，如今称为马尔可夫链。1913 年，他把这一思想用于文本，统计普希金的诗体小说《叶甫盖尼·奥涅金》（<em>Eugene Onegin</em>）中元音与辅音如何前后相接。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Andrey_Markov" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Andrey Markov</span><span data-lang="zh">维基百科：Andrey Markov（安德烈·马尔可夫）</span></a></p>
+  </div>
+
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Label the rows and columns of your transition matrix with the state names (and "from" across the top, "to" down the side) before using it, and check every column sums to 1. For a steady state, show the equation $T\mathbf{s} = \mathbf{s}$ (or $(T - I)\mathbf{s} = \mathbf{0}$) with the condition that the entries sum to 1; reading a column of $T^{50}$ from a GDC is a good check but on its own does not show why the vector is steady. Give answers in context: "in the long run about 47% of bikes are at depot $B$".</p>
-    <p data-lang="zh">使用转移矩阵前，先用状态名标注行与列（顶部写"从"，侧边写"到"），并检查每列之和为 1。求稳态时，写出方程 $T\mathbf{s} = \mathbf{s}$（或 $(T - I)\mathbf{s} = \mathbf{0}$）以及元素之和为 1 的条件；从 GDC 读取 $T^{50}$ 的一列是很好的检验，但单凭它不能说明该向量为何是稳态。结合情境作答："长期约有 47% 的单车在站点 $B$"。</p>
+    <p data-lang="en">Label the rows and columns of your transition matrix with the state names (and "from" across the top, "to" down the side) before using it, and check every column sums to 1.</p>
+    <p data-lang="zh">使用转移矩阵前，先用状态名标注行与列（顶部写"从"，侧边写"到"），并检查每列之和为 1。</p>
+    <p data-lang="en">For a steady state, show the equation $T\mathbf{s} = \mathbf{s}$ (or $(T - I)\mathbf{s} = \mathbf{0}$) with the condition that the entries sum to 1; reading a column of $T^{50}$ from a GDC is a good check but on its own does not show why the vector is steady.</p>
+    <p data-lang="zh">求稳态时，写出方程 $T\mathbf{s} = \mathbf{s}$（或 $(T - I)\mathbf{s} = \mathbf{0}$）以及元素之和为 1 的条件；从 GDC 读取 $T^{50}$ 的一列是很好的检验，但单凭它不能说明该向量为何是稳态。</p>
+    <p data-lang="en">Give answers in context: "in the long run about 47% of bikes are at depot $B$".</p>
+    <p data-lang="zh">结合情境作答："长期约有 47% 的单车在站点 $B$"。</p>
   </div>
 
   <div class="sg-check">
@@ -1281,8 +1485,20 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
   <div class="concept-box orange">
     <strong><span data-lang="en">Exam format (HL)</span><span data-lang="zh">考试形式（HL）</span></strong>
-    <p data-lang="en">For exams sat under the 2021 syllabus (through November 2028), IB Mathematics: Applications and Interpretation HL has three papers, and technology is required on Papers 1, 2 and 3. Paper 1 (2 hours, 110 marks, 30%) has compulsory short-response questions; Paper 2 (2 hours, 110 marks, 30%) has compulsory extended-response questions; Paper 3 (55 marks, 20%) has two compulsory extended-response problems. The internal assessment, a mathematical exploration, is the remaining 20%. Because a GDC is always available, practise entering matrices quickly and use it for determinants, inverses, powers and $3 \times 3$ systems, while still writing the matrix equation that shows your method.</p>
-    <p data-lang="zh">按 2021 年大纲参加考试（至 2028 年 11 月）时，IB 数学：应用与解释 HL 共有三份试卷，Papers 1、2 与 3 都要求使用技术工具。Paper 1（2 小时，110 分，占 30%）为必答短答题；Paper 2（2 小时，110 分，占 30%）为必答长答题；Paper 3（55 分，占 20%）有两道必答的长答题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。由于始终可以使用 GDC，要练习快速输入矩阵，用它计算行列式、逆矩阵、矩阵幂与 $3 \times 3$ 方程组，同时仍写出体现方法的矩阵方程。</p>
+    <p data-lang="en">For exams sat under the 2021 syllabus (through November 2028), IB Mathematics: Applications and Interpretation HL has three papers, and technology is required on Papers 1, 2 and 3.</p>
+    <p data-lang="zh">按 2021 年大纲参加考试（至 2028 年 11 月）时，IB 数学：应用与解释 HL 共有三份试卷，Papers 1、2 与 3 都要求使用技术工具。</p>
+    <ul class="sg-list">
+      <li data-lang="en"><strong>Paper 1</strong> (2 hours, 110 marks, 30%): compulsory short-response questions.</li>
+      <li data-lang="zh"><strong>Paper 1</strong>（2 小时，110 分，占 30%）：必答短答题。</li>
+      <li data-lang="en"><strong>Paper 2</strong> (2 hours, 110 marks, 30%): compulsory extended-response questions.</li>
+      <li data-lang="zh"><strong>Paper 2</strong>（2 小时，110 分，占 30%）：必答长答题。</li>
+      <li data-lang="en"><strong>Paper 3</strong> (55 marks, 20%): two compulsory extended-response problems.</li>
+      <li data-lang="zh"><strong>Paper 3</strong>（55 分，占 20%）：两道必答的长答题。</li>
+      <li data-lang="en"><strong>Internal assessment</strong>: a mathematical exploration, the remaining 20%.</li>
+      <li data-lang="zh"><strong>内部评估</strong>（<code>internal assessment</code>）：数学探究（<code>mathematical exploration</code>），占其余 20%。</li>
+    </ul>
+    <p data-lang="en">Because a GDC is always available, practise entering matrices quickly. Use it for determinants, inverses, powers and $3 \times 3$ systems, while still writing the matrix equation that shows your method.</p>
+    <p data-lang="zh">由于始终可以使用 GDC，要练习快速输入矩阵。用它计算行列式、逆矩阵、矩阵幂与 $3 \times 3$ 方程组，同时仍写出体现方法的矩阵方程。</p>
   </div>
 </section>
 
@@ -1375,7 +1591,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="quiz" data-answer="3">
-    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Using the column convention, the steady-state vector of $T = \begin{pmatrix} 0.9 & 0.4 \\ 0.1 & 0.6 \end{pmatrix}$ is:</span><span data-lang="zh">在列约定下，$T = \begin{pmatrix} 0.9 & 0.4 \\ 0.1 & 0.6 \end{pmatrix}$ 的稳态向量为：</span></div><div class="quiz-number">Q5</div></div>
+    <div class="quiz-header"><div class="quiz-q"><span data-lang="en">Using the column convention (columns sum to 1), the steady-state vector of $T = \begin{pmatrix} 0.9 & 0.4 \\ 0.1 & 0.6 \end{pmatrix}$ is:</span><span data-lang="zh">在列约定（各列之和为 1）下，$T = \begin{pmatrix} 0.9 & 0.4 \\ 0.1 & 0.6 \end{pmatrix}$ 的稳态向量为：</span></div><div class="quiz-number">Q5</div></div>
     <div class="quiz-options">
       <div class="quiz-opt" data-idx="0">$\binom{0.5}{0.5}$</div>
       <div class="quiz-opt" data-idx="1">$\binom{0.2}{0.8}$</div>
@@ -1446,7 +1662,8 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
       <section class="section" id="how-to-use" data-course="hl">
   <div class="section-label"><span data-lang="en">Read me first</span><span data-lang="zh">先读这里</span></div>
   <h2><span data-lang="en">How to use this guide</span><span data-lang="zh">本指南使用说明</span></h2>
-  <p><span data-lang="en">B5 is one of the HL-only units of this course: it covers the 2021 sub-topics AHL 1.14 (matrices, determinants, inverses, systems), AHL 1.15 (eigenvalues, eigenvectors, diagonalisation, powers), AHL 3.9 (matrix transformations) and AHL 4.19 (Markov chains). The sections build on each other: products and inverses (B5.1, B5.2) feed transformations (B5.3); eigenvectors (B5.4) explain both the invariant lines of a transformation and the powers of a matrix (B5.5); and the steady state of a Markov chain (B5.6) is the eigenvector for eigenvalue 1.</span><span data-lang="zh">B5 是本课程的纯 HL 单元之一，涵盖 2021 年大纲子主题 AHL 1.14（矩阵、行列式、逆矩阵、方程组）、AHL 1.15（特征值、特征向量、对角化、矩阵幂）、AHL 3.9（矩阵变换）与 AHL 4.19（马尔可夫链）。各节层层递进：乘积与逆矩阵（B5.1、B5.2）用于几何变换（B5.3）；特征向量（B5.4）既解释变换的不变直线，也解释矩阵的幂（B5.5）；而马尔可夫链的稳态（B5.6）正是特征值 1 的特征向量。</span></p>
+  <p><span data-lang="en">B5 is one of the HL-only units of this course: it covers the 2021 sub-topics AHL 1.14 (matrices, determinants, inverses, systems), AHL 1.15 (eigenvalues, eigenvectors, diagonalisation, powers), AHL 3.9 (matrix transformations) and AHL 4.19 (Markov chains).</span><span data-lang="zh">B5 是本课程的纯 HL 单元之一，涵盖 2021 年大纲子主题 AHL 1.14（矩阵、行列式、逆矩阵、方程组）、AHL 1.15（特征值、特征向量、对角化、矩阵幂）、AHL 3.9（矩阵变换）与 AHL 4.19（马尔可夫链）。</span></p>
+  <p><span data-lang="en">The sections build on each other: products and inverses (B5.1, B5.2) feed transformations (B5.3); eigenvectors (B5.4) explain both the invariant lines of a transformation and the powers of a matrix (B5.5); and the steady state of a Markov chain (B5.6) is the eigenvector for eigenvalue 1.</span><span data-lang="zh">各节层层递进：乘积与逆矩阵（B5.1、B5.2）用于几何变换（B5.3）；特征向量（B5.4）既解释变换的不变直线，也解释矩阵的幂（B5.5）；而马尔可夫链的稳态（B5.6）正是特征值 1 的特征向量。</span></p>
 
   <div class="two-col">
     <div class="card">
@@ -1474,11 +1691,11 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 
 <!-- BEGIN unit-nav -->
 <nav class="unit-nav" aria-label="Course navigation">
-  <a class="unit-nav__link unit-nav__link--prev" href="Unit_B3_Financial_Mathematics.html">
+  <a class="unit-nav__link unit-nav__link--prev" href="Unit_B4_Exponentials_and_Logarithms.html">
     <span class="unit-nav__arrow" aria-hidden="true">&larr;</span>
     <span class="unit-nav__body">
       <span class="unit-nav__hint"><span data-lang="en">Previous unit</span><span data-lang="zh">上一单元</span></span>
-      <span class="unit-nav__title"><span data-lang="en">Unit B3: Financial Mathematics</span><span data-lang="zh">单元 B3：金融数学</span></span>
+      <span class="unit-nav__title"><span data-lang="en">Unit B4: Exponentials and Logarithms</span><span data-lang="zh">单元 B4：指数与对数</span></span>
     </span>
   </a>
   <a class="unit-nav__link unit-nav__link--next" href="Unit_C1_Straight_Lines_and_Voronoi_Diagrams.html">
@@ -1844,6 +2061,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -1915,10 +2138,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();

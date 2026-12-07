@@ -788,20 +788,28 @@ body.lang-zh       [data-lang="en"] { display: none; }
 /* Textbook components (scripts/sg_textbook_components.py; gate: scripts/sg_textbook_gate.py) */
 /* Fallback aliases: families name some tokens differently (AP Calculus U7 has --text-primary, not --text;
    U8 has --card-bg/--border-color/--card-shadow; ACT/SAT/AP Stats 9U have no --gold), and an undefined var() silently drops the property. */
-.sg-objectives, .sg-examtip, .sg-check, .sg-fig, .concept-box, .formula-box {
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist, .sg-fig, .concept-box, .formula-box {
   --sg-text: var(--text, var(--text-primary, #1a1a1a)); --sg-bg: var(--bg, var(--bg-primary, #fafafa));
   --sg-shadow: var(--shadow, var(--shadow-sm, var(--card-shadow, none))); --sg-gold: var(--gold, #b8860b);
   --sg-card: var(--bg-card, var(--card-bg, transparent)); --sg-border: var(--border, var(--border-color, #d0d0d0));
-  --sg-radius: var(--radius, 12px); }
-.sg-objectives, .sg-examtip, .sg-check { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
+  --sg-radius: var(--radius, 12px); --sg-purple: var(--purple, #5E3D7A); --sg-pop: var(--pop, #006FD6); }
+.sg-objectives, .sg-examtip, .sg-check, .sg-fp { margin: 20px 0; padding: 16px 20px; border-radius: var(--sg-radius);
   background: var(--sg-card); border: 1px solid var(--sg-border); box-shadow: var(--sg-shadow); }
 .sg-objectives { border-top: 4px solid var(--accent); }
 .sg-examtip { border-left: 5px solid var(--sg-gold); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
+.sg-fp { border-left: 5px solid var(--sg-purple); border-radius: 0 var(--sg-radius) var(--sg-radius) 0; }
 .sg-check { border-top: 4px solid var(--green); }
+.sg-hist { margin: 18px 0; padding: 14px 18px; border-radius: var(--sg-radius); background: var(--sg-card);
+  border: 1px dashed var(--sg-border); font-size: 0.94rem; line-height: 1.6; }
 .sg-label { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .sg-examtip .sg-label { color: var(--sg-gold); }
+.sg-fp .sg-label { color: var(--sg-purple); }
 .sg-check .sg-label { color: var(--green); }
+.sg-hist .sg-label { color: var(--text-secondary, #585858); margin-bottom: 6px; }
+.sg-hist p, .sg-fp p { margin: 0 0 8px; } .sg-hist p:last-child, .sg-fp p:last-child { margin-bottom: 0; }
+.sg-hist a, .sg-fp a { color: var(--sg-pop); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.table-wrap { position: relative; overflow-x: auto; }
 .sg-objectives ul { margin: 0; padding-left: 1.2em; }
 .sg-objectives li { margin: 4px 0; }
 .sg-examtip p { margin: 0; }
@@ -830,8 +838,8 @@ body.lang-zh       [data-lang="en"] { display: none; }
 .formula-box.gold { border-top-color: var(--sg-gold); }
 .sg-list { margin: 8px 0 0 20px; line-height: 1.7; }
 .sg-steps { margin-left: 24px; line-height: 1.8; }
-@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check { padding: 12px 14px; } }
-@media print { .sg-objectives, .sg-examtip, .sg-check { break-inside: avoid; box-shadow: none; border-color: #000; }
+@media (max-width: 600px) { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { padding: 12px 14px; } }
+@media print { .sg-objectives, .sg-examtip, .sg-check, .sg-fp, .sg-hist { break-inside: avoid; box-shadow: none; border-color: #000; }
   .sg-check details.sg-q { display: block; } .sg-check details.sg-q > .sg-a { display: block; } }
 </style>
 <meta name="dingrui:courses" content="hl,sl">
@@ -855,7 +863,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   --sg-radius: var(--radius, 12px); }
 .sg-fig { margin: 24px auto; padding: 14px 16px 10px; max-width: 640px; background: var(--sg-card);
   border: 1px solid var(--sg-border); border-radius: var(--sg-radius); box-shadow: var(--sg-shadow); }
-.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sg-fig > svg { display: block; width: 100%; height: auto; overflow: visible; }  /* direct child only: KaTeX draws sqrt etc. as inline <svg> inside figcaption (HS-W1 U4) */
 .sg-fig figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45; }
 .sg-fig .ax { stroke: var(--sg-text); stroke-width: 1.4; fill: none; }
 .sg-fig .grid { stroke: var(--sg-border); stroke-width: 1; fill: none; }
@@ -876,7 +884,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 .sg-fig .c1t { fill: var(--accent); } .sg-fig .c2t { fill: var(--pop); }
 .sg-fig .c3t { fill: var(--green); } .sg-fig .c4t { fill: var(--orange); }
 .sg-fig .mono { font-family: var(--font-mono); font-size: 12px; }
-.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90) */
+.sg-fig .vt { writing-mode: vertical-rl; }  /* upright CJK y-axis label, instead of rotate(-90); CJK only: a Latin letter such as y turns sideways */
 @media print { .sg-fig { break-inside: avoid; box-shadow: none; border-color: #000; } }
 </style>
 </head>
@@ -922,7 +930,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
 <!-- BEGIN toc-course-nav -->
   <div class="sidebar-course-nav">
     <details>
-      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">23 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
+      <summary><span data-lang="en">This Course</span><span data-lang="zh">本课程</span> <span class="sidebar-course-count">22 <span data-lang="en">units</span><span data-lang="zh">个单元</span></span></summary>
       <div class="sidebar-course-list">
         <a class="sidebar-course-link sidebar-course-link--current" href="Unit_A1_Sequences_and_Series.html" aria-current="page"><span data-lang="en">Unit A1: Sequences &amp; Series</span><span data-lang="zh">单元 A1：数列与级数</span></a>
         <a class="sidebar-course-link" href="Unit_A2_Exponents_and_Logarithms.html"><span data-lang="en">Unit A2: Exponents &amp; Logarithms</span><span data-lang="zh">单元 A2：指数与对数</span></a>
@@ -934,7 +942,6 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
         <a class="sidebar-course-link" href="Unit_B3_Functions_with_Asymptotes.html"><span data-lang="en">Unit B3: Functions with Asymptotes</span><span data-lang="zh">单元 B3：含渐近线的函数</span></a>
         <a class="sidebar-course-link" href="Unit_B4_Trigonometric_Functions.html"><span data-lang="en">Unit B4: Trigonometric Functions</span><span data-lang="zh">单元 B4：三角函数</span></a>
         <a class="sidebar-course-link" href="Unit_B5_Transformations_of_Graphs_and_Functions.html"><span data-lang="en">Unit B5: Transformations of Graphs and Functions</span><span data-lang="zh">单元 B5：图像与函数的变换</span></a>
-        <a class="sidebar-course-link" href="https://www.dingruischolars.com/signup?utm_source=notes&utm_medium=crosslink_lock&utm_campaign=ib_math_hl&utm_content=unit_a1_sequences_and_series__gated_en"><span data-lang="en">Unit C: Geometry</span><span data-lang="zh">单元 C：几何</span></a>
         <a class="sidebar-course-link" href="Unit_C1_Surface_Areas_Volumes_Circles.html"><span data-lang="en">Unit C1: Surface Areas, Volumes and Measurement in Circles</span><span data-lang="zh">单元 C1：表面积、体积与圆的度量</span></a>
         <a class="sidebar-course-link" href="Unit_C2_Trigonometry_Applications.html"><span data-lang="en">Unit C2: Trigonometry and its Applications</span><span data-lang="zh">单元 C2：三角学及其应用</span></a>
         <a class="sidebar-course-link" href="Unit_C3_Vectors.html"><span data-lang="en">Unit C3: Vectors</span><span data-lang="zh">单元 C3：向量</span></a>
@@ -1029,7 +1036,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
   </div>
 
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">$n$-th Term Formula</span><span data-lang="zh">通项公式</span></div>
+    <div class="formula-label"><span data-lang="en">General Term Formula</span><span data-lang="zh">通项公式</span></div>
     $$ u_n = u_1 + (n-1)d $$
   </div>
 
@@ -1046,7 +1053,7 @@ html[data-course="sl"] [data-course]:not([data-course~="sl"]) { display: none !i
     <strong>(3)</strong> 对称性：在前 $n$ 项中，$u_k + u_{n-k+1}$ 对所有 $k$ 都相等。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Find a specific term</span><span data-lang="zh">例题：求指定项</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Find a specific term [Paper 1 · No Calc]</span><span data-lang="zh">例题：求指定项 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> An arithmetic sequence has $u_3 = 11$ and $u_8 = 26$. Find $u_{20}$.</p>
     <p><strong>Set up.</strong> Two facts in two unknowns. From identity (1):</p>
@@ -1093,7 +1100,7 @@ $$ u_3 = 11 \;\;\text{and}\;\; u_2 + u_4 = 22 $$
     </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Is a number a term?</span><span data-lang="zh">例题：某数是否为数列中的项？</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Is a number a term? [Paper 1 · No Calc]</span><span data-lang="zh">例题：某数是否为数列中的项？ [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> The arithmetic sequence $7, 11, 15, \ldots$ continues. (a) Is $303$ a term? (b) Is $300$ a term? (c) Find the first term greater than $500$.</p>
     <p><strong>General term.</strong> $u_1 = 7$, $d = 11 - 7 = 4$, so $u_n = 7 + 4(n-1) = 4n + 3$.</p>
@@ -1114,8 +1121,10 @@ $$ u_3 = 11 \;\;\text{and}\;\; u_2 + u_4 = 22 $$
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">When a question gives two terms, write each as an equation in $u_1$ and $d$ on its own line before solving. For "first term greater than" questions, show the inequality, the decimal bound for $n$, and then the integer you choose with the value of that term: an answer of $n &gt; 124.25$ alone does not answer the question. Paper 1 allows no technology, so keep $d$ as an exact fraction when it is not a whole number.</p>
-    <p data-lang="zh">题目给出两项时，先把每一项各写成一行关于 $u_1$ 与 $d$ 的方程再求解。遇到"第一个大于……的项"，要写出不等式、$n$ 的小数界限，再写出所取的整数及该项的值：只写 $n &gt; 124.25$ 并没有回答问题。Paper 1 不允许使用技术工具（<code>no technology</code>），所以 $d$ 不是整数时保留精确分数。</p>
+    <p data-lang="en">When a question gives two terms, write each as an equation in $u_1$ and $d$ on its own line before solving. Paper 1 allows no technology, so keep $d$ as an exact fraction when it is not a whole number.</p>
+    <p data-lang="zh">题目给出两项时，先把每一项各写成一行关于 $u_1$ 与 $d$ 的方程再求解。Paper 1 不允许使用技术工具（<code>no technology</code>），所以 $d$ 不是整数时保留精确分数。</p>
+    <p data-lang="en">For "first term greater than" questions, show the inequality, the decimal bound for $n$, and then the integer you choose with the value of that term: an answer of $n &gt; 124.25$ alone does not answer the question.</p>
+    <p data-lang="zh">遇到"第一个大于……的项"，要写出不等式、$n$ 的小数界限，再写出所取的整数及该项的值：只写 $n &gt; 124.25$ 并没有回答问题。</p>
   </div>
 
   <div class="sg-check">
@@ -1199,9 +1208,9 @@ $$ u_3 = 11 \;\;\text{and}\;\; u_2 + u_4 = 22 $$
     把第一式改写为 $S_n = n \times \tfrac{u_1 + u_n}{2}$：和等于项数乘以首项与末项的算术平均（<code>arithmetic mean of the first and last terms</code>）。各项以相等的步长递增（或递减），均匀分布在这个平均值两侧，所以全部 $n$ 项的平均值等于两端两项的平均值。例如 $3 + 5 + 7 + 9$：首末两项的平均为 $6$，$4 \times 6 = 24$。
   </div>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: The Gauss-pairing derivation</span><span data-lang="zh">▸ 深入：高斯配对推导</span></summary>
-    <div class="detail-body">
+  <h3><span data-lang="en">First Principles: Reverse and Add</span><span data-lang="zh">第一性原理：倒序相加</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: the arithmetic sum by reverse-and-add (Gauss pairing)</span><span data-lang="zh">证明：用倒序相加（高斯配对）推导等差级数和</span></div>
 <div data-lang="en">
 <p>Write the sum forwards and backwards on top of each other:</p>
 $$
@@ -1210,9 +1219,10 @@ S_n &= u_1 + (u_1 + d) + (u_1 + 2d) + \cdots + (u_1 + (n-1)d) \\
 S_n &= u_n + (u_n - d) + (u_n - 2d) + \cdots + (u_n - (n-1)d).
 \end{aligned}
 $$
-<p>Add column-wise. Each column gives $u_1 + u_n$, and there are $n$ columns:</p>
+<p>Add column-wise. In each column one entry rises by $d$ exactly as the other falls by $d$, so every column gives $u_1 + u_n$, and there are $n$ columns:</p>
 $$ 2 S_n = n(u_1 + u_n) \;\Rightarrow\; S_n = \tfrac{n}{2}(u_1 + u_n). $$
-<p>Substituting $u_n = u_1 + (n-1)d$ gives the second form. The trick is named for Gauss who reportedly used it as a child to sum $1 + 2 + \cdots + 100$ in seconds: pair $1$ with $100$, $2$ with $99$, etc., to get $50$ pairs each summing to $101$.</p>
+<p>Substituting $u_n = u_1 + (n-1)d$ gives the second form. The trick is named for Gauss (see the history note below).</p>
+<p><strong>Check.</strong> For $1 + 2 + \cdots + 100$, pair $1$ with $100$, $2$ with $99$, etc., to get $50$ pairs each summing to $101$: the total is $5050$, which is $\tfrac{100}{2}(1 + 100)$.</p>
 </div>
 <div data-lang="zh">
 <p>把同一个和正序、逆序上下对齐写：</p>
@@ -1222,20 +1232,33 @@ S_n &= u_1 + (u_1 + d) + (u_1 + 2d) + \cdots + (u_1 + (n-1)d) \\
 S_n &= u_n + (u_n - d) + (u_n - 2d) + \cdots + (u_n - (n-1)d).
 \end{aligned}
 $$
-<p>按列相加，每一列都是 $u_1 + u_n$，共 $n$ 列：</p>
+<p>按列相加。每一列中一项增加 $d$，另一项恰好减少 $d$，所以每一列都是 $u_1 + u_n$，共 $n$ 列：</p>
 $$ 2 S_n = n(u_1 + u_n) \;\Rightarrow\; S_n = \tfrac{n}{2}(u_1 + u_n). $$
-<p>代入 $u_n = u_1 + (n-1)d$ 即得第二式。这一技巧得名于高斯：传说他童年时几秒内就算出了 $1 + 2 + \cdots + 100$：把 $1$ 与 $100$、$2$ 与 $99$ 等两两配对，得到 $50$ 对，每对之和都是 $101$。</p>
+<p>代入 $u_n = u_1 + (n-1)d$ 即得第二式。这一技巧以高斯命名（见下方的历史注记）。</p>
+<p><strong>验算。</strong>对 $1 + 2 + \cdots + 100$，把 $1$ 与 $100$、$2$ 与 $99$ 等两两配对，得到 $50$ 对，每对之和都是 $101$：总和为 $5050$，正是 $\tfrac{100}{2}(1 + 100)$。</p>
 </div>
-    </div>
-  </details>
+  </div>
+
+  <div class="sg-hist">
+    <div class="sg-label"><span data-lang="en">History: Gauss and the classroom sum</span><span data-lang="zh">历史：高斯与课堂上的求和</span></div>
+    <p data-lang="en">A well-known story, told by Gauss's friend Wolfgang Sartorius von Waltershausen in a memoir published in 1856, says that the young Carl Friedrich Gauss (1777-1855) summed an arithmetic series set by his schoolteacher almost at once.</p>
+    <p data-lang="zh">高斯的朋友沃尔夫冈·萨托里乌斯·冯·瓦尔特斯豪森在 1856 年出版的回忆录中讲过一个著名的故事：少年时代的卡尔·弗里德里希·高斯（1777-1855）几乎立刻就算出了老师布置的一个等差级数之和。</p>
+    <p data-lang="en">Retellings usually make the sum $1 + 2 + \cdots + 100$, but the original account does not record the exact numbers or how he did it. The reverse-and-add pairing above is the standard explanation of how such a sum can be done in seconds.</p>
+    <p data-lang="zh">后来的转述通常把这个和说成 $1 + 2 + \cdots + 100$，但原始记载并没有记下具体的数，也没有记下他的方法。上面的倒序相加配对法，是对"几秒钟算出这种和"的标准解释。</p>
+    <p><a href="https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss" target="_blank" rel="noopener"><span data-lang="en">Wikipedia: Carl Friedrich Gauss (life and work)</span><span data-lang="zh">维基百科：Carl Friedrich Gauss（生平与工作）</span></a></p>
+  </div>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">For a "$u_p = a$ and $S_q = b$" question, translate both conditions into linear equations in $u_1$ and $d$, label them (1) and (2), solve the $2\times 2$ system, then answer what was asked (often a third quantity, not $u_1$ or $d$). The same recipe handles prompts such as "the $1$st, $3$rd and $9$th terms of an AP with $d \ne 0$ form a GP": write each term as $u_1 + (n-1)d$ and use $b^2 = ac$, which gives $d = u_1$ (for example $1, 3, 9$ from $1, 2, 3, \ldots$). Before summing, find $n$ from $u_n = u_1 + (n-1)d$: counting terms by subtraction alone is off by one.</p>
-    <p data-lang="zh">遇到"$u_p = a$ 且 $S_q = b$"的题目，把两条条件都翻译成关于 $u_1$ 和 $d$ 的线性方程，标为 (1)、(2)，解 $2\times 2$ 方程组，再回答题目真正所问（常常是第三个量，而不是 $u_1$ 或 $d$）。类似"第 $1$、$3$、$9$ 项（AP 的 $d \ne 0$）构成 GP"的题目也走同一套路：把每一项写成 $u_1 + (n-1)d$，再用 $b^2 = ac$，得到 $d = u_1$（例如由 $1, 2, 3, \ldots$ 取出 $1, 3, 9$）。求和前先由 $u_n = u_1 + (n-1)d$ 求出 $n$：只靠相减来数项数会差一。</p>
+    <p data-lang="en">For a "$u_p = a$ and $S_q = b$" question, translate both conditions into linear equations in $u_1$ and $d$, label them (1) and (2), and solve the $2\times 2$ system. Then answer what was asked (often a third quantity, not $u_1$ or $d$).</p>
+    <p data-lang="zh">遇到"$u_p = a$ 且 $S_q = b$"的题目，把两条条件都翻译成关于 $u_1$ 和 $d$ 的线性方程，标为 (1)、(2)，解 $2\times 2$ 方程组。然后回答题目真正所问（常常是第三个量，而不是 $u_1$ 或 $d$）。</p>
+    <p data-lang="en">The same recipe handles prompts such as "the $1$st, $3$rd and $9$th terms of an AP with $d \ne 0$ form a GP": write each term as $u_1 + (n-1)d$ and use $b^2 = ac$, which gives $d = u_1$ (for example $1, 3, 9$ from $1, 2, 3, \ldots$).</p>
+    <p data-lang="zh">类似"第 $1$、$3$、$9$ 项（AP 的 $d \ne 0$）构成 GP"的题目也走同一套路：把每一项写成 $u_1 + (n-1)d$，再用 $b^2 = ac$，得到 $d = u_1$（例如由 $1, 2, 3, \ldots$ 取出 $1, 3, 9$）。</p>
+    <p data-lang="en">Before summing, find $n$ from $u_n = u_1 + (n-1)d$: counting terms by subtraction alone is off by one.</p>
+    <p data-lang="zh">求和前先由 $u_n = u_1 + (n-1)d$ 求出 $n$：只靠相减来数项数会差一。</p>
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: System for $u_1$ and $d$</span><span data-lang="zh">例题：求 $u_1$ 与 $d$ 的方程组</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: System for $u_1$ and $d$ [Paper 1 · No Calc]</span><span data-lang="zh">例题：求 $u_1$ 与 $d$ 的方程组 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> An arithmetic sequence has $u_4 = 11$ and $S_8 = 76$. Find $u_1$ and $d$.</p>
     <p>Translate:</p>
@@ -1256,7 +1279,7 @@ $$ 2 S_n = n(u_1 + u_n) \;\Rightarrow\; S_n = \tfrac{n}{2}(u_1 + u_n). $$
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Sum of integers in a range</span><span data-lang="zh">例题：区间内整数求和</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Sum of integers in a range [Paper 1 · No Calc]</span><span data-lang="zh">例题：区间内整数求和 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> Find the sum of all multiples of $7$ between $100$ and $400$ inclusive.</p>
     <p><strong>Find $u_1$, $u_n$, $n$.</strong> First multiple $\ge 100$ is $105 = 7\cdot 15$; last $\le 400$ is $399 = 7 \cdot 57$. Number of terms: $57 - 15 + 1 = 43$.</p>
@@ -1356,7 +1379,7 @@ $$ 2 S_n = n(u_1 + u_n) \;\Rightarrow\; S_n = \tfrac{n}{2}(u_1 + u_n). $$
   </div>
 
   <div class="formula-box">
-    <div class="formula-label"><span data-lang="en">$n$-th Term of a GP</span><span data-lang="zh">等比数列通项公式</span></div>
+    <div class="formula-label"><span data-lang="en">General Term of a GP</span><span data-lang="zh">等比数列通项公式</span></div>
     $$ u_n = u_1 \, r^{\,n-1} $$
   </div>
 
@@ -1384,7 +1407,68 @@ $$ 2 S_n = n(u_1 + u_n) \;\Rightarrow\; S_n = \tfrac{n}{2}(u_1 + u_n). $$
     <strong>$r < 0$：</strong>项的符号交替。所以 $r = -\tfrac{1}{2}$ 同时缩小且交替变号。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Finding $r$ and $u_1$ from two terms</span><span data-lang="zh">例题：由两项求 $r$ 与 $u_1$</span></summary>
+  <figure class="sg-fig" role="group">
+    <svg viewBox="0 0 440 260" role="img" aria-label="First seven terms of the arithmetic sequence 4n and the geometric sequence 2 to the power n minus 1; the geometric sequence is larger from n = 6">
+    <line class="ax" x1="52.0" y1="222.0" x2="416.0" y2="222.0"/>
+    <polyline class="ax" points="408.5,225.6 416.0,222.0 408.5,218.4"/>
+    <line class="ax" x1="52.0" y1="222.0" x2="52.0" y2="22.0"/>
+    <polyline class="ax" points="55.6,29.5 52.0,22.0 48.4,29.5"/>
+    <line class="ax" x1="91.6" y1="218.5" x2="91.6" y2="225.5"/>
+    <text class="mut" data-lang="en" x="91.6" y="237.0" text-anchor="middle">1</text><text class="mut" data-lang="zh" x="91.6" y="237.0" text-anchor="middle">1</text>
+    <line class="ax" x1="131.1" y1="218.5" x2="131.1" y2="225.5"/>
+    <text class="mut" data-lang="en" x="131.1" y="237.0" text-anchor="middle">2</text><text class="mut" data-lang="zh" x="131.1" y="237.0" text-anchor="middle">2</text>
+    <line class="ax" x1="170.7" y1="218.5" x2="170.7" y2="225.5"/>
+    <text class="mut" data-lang="en" x="170.7" y="237.0" text-anchor="middle">3</text><text class="mut" data-lang="zh" x="170.7" y="237.0" text-anchor="middle">3</text>
+    <line class="ax" x1="210.3" y1="218.5" x2="210.3" y2="225.5"/>
+    <text class="mut" data-lang="en" x="210.3" y="237.0" text-anchor="middle">4</text><text class="mut" data-lang="zh" x="210.3" y="237.0" text-anchor="middle">4</text>
+    <line class="ax" x1="249.8" y1="218.5" x2="249.8" y2="225.5"/>
+    <text class="mut" data-lang="en" x="249.8" y="237.0" text-anchor="middle">5</text><text class="mut" data-lang="zh" x="249.8" y="237.0" text-anchor="middle">5</text>
+    <line class="ax" x1="289.4" y1="218.5" x2="289.4" y2="225.5"/>
+    <text class="mut" data-lang="en" x="289.4" y="237.0" text-anchor="middle">6</text><text class="mut" data-lang="zh" x="289.4" y="237.0" text-anchor="middle">6</text>
+    <line class="ax" x1="329.0" y1="218.5" x2="329.0" y2="225.5"/>
+    <text class="mut" data-lang="en" x="329.0" y="237.0" text-anchor="middle">7</text><text class="mut" data-lang="zh" x="329.0" y="237.0" text-anchor="middle">7</text>
+    <line class="ax" x1="48.5" y1="176.3" x2="55.5" y2="176.3"/>
+    <line class="grid" x1="52.0" y1="176.3" x2="408.1" y2="176.3"/>
+    <text class="mut" data-lang="en" x="45.0" y="180.3" text-anchor="end">16</text><text class="mut" data-lang="zh" x="45.0" y="180.3" text-anchor="end">16</text>
+    <line class="ax" x1="48.5" y1="130.6" x2="55.5" y2="130.6"/>
+    <line class="grid" x1="52.0" y1="130.6" x2="408.1" y2="130.6"/>
+    <text class="mut" data-lang="en" x="45.0" y="134.6" text-anchor="end">32</text><text class="mut" data-lang="zh" x="45.0" y="134.6" text-anchor="end">32</text>
+    <line class="ax" x1="48.5" y1="84.9" x2="55.5" y2="84.9"/>
+    <line class="grid" x1="52.0" y1="84.9" x2="408.1" y2="84.9"/>
+    <text class="mut" data-lang="en" x="45.0" y="88.9" text-anchor="end">48</text><text class="mut" data-lang="zh" x="45.0" y="88.9" text-anchor="end">48</text>
+    <line class="ax" x1="48.5" y1="39.1" x2="55.5" y2="39.1"/>
+    <line class="grid" x1="52.0" y1="39.1" x2="408.1" y2="39.1"/>
+    <text class="mut" data-lang="en" x="45.0" y="43.1" text-anchor="end">64</text><text class="mut" data-lang="zh" x="45.0" y="43.1" text-anchor="end">64</text>
+    <text class="mut" data-lang="en" x="45.0" y="226.0" text-anchor="end">0</text><text class="mut" data-lang="zh" x="45.0" y="226.0" text-anchor="end">0</text>
+    <text class="lbl" data-lang="en" x="418.0" y="237.0" text-anchor="end">n</text><text class="lbl" data-lang="zh" x="418.0" y="237.0" text-anchor="end">n</text>
+    <text class="lbl" data-lang="en" x="60.0" y="26.0" text-anchor="start">u<tspan baseline-shift="sub" font-size="10">n</tspan></text><text class="lbl" data-lang="zh" x="60.0" y="26.0" text-anchor="start">u<tspan baseline-shift="sub" font-size="10">n</tspan></text>
+    <polyline class="c1 thin dash" points="91.6,210.6 131.1,199.1 170.7,187.7 210.3,176.3 249.8,164.9 289.4,153.4 329.0,142.0"/>
+    <polyline class="c2 thin dash" points="91.6,219.1 131.1,216.3 170.7,210.6 210.3,199.1 249.8,176.3 289.4,130.6 329.0,39.1"/>
+    <circle class="c1t" cx="91.6" cy="210.6" r="4.0"/>
+    <circle class="c1t" cx="131.1" cy="199.1" r="4.0"/>
+    <circle class="c1t" cx="170.7" cy="187.7" r="4.0"/>
+    <circle class="c1t" cx="210.3" cy="176.3" r="4.0"/>
+    <circle class="c1t" cx="249.8" cy="164.9" r="4.0"/>
+    <circle class="c1t" cx="289.4" cy="153.4" r="4.0"/>
+    <circle class="c1t" cx="329.0" cy="142.0" r="4.0"/>
+    <rect class="c2t" x="88.0" y="215.5" width="7.2" height="7.2" rx="1.0"/>
+    <rect class="c2t" x="127.5" y="212.7" width="7.2" height="7.2" rx="1.0"/>
+    <rect class="c2t" x="167.1" y="207.0" width="7.2" height="7.2" rx="1.0"/>
+    <rect class="c2t" x="206.7" y="195.5" width="7.2" height="7.2" rx="1.0"/>
+    <rect class="c2t" x="246.2" y="172.7" width="7.2" height="7.2" rx="1.0"/>
+    <rect class="c2t" x="285.8" y="127.0" width="7.2" height="7.2" rx="1.0"/>
+    <rect class="c2t" x="325.4" y="35.5" width="7.2" height="7.2" rx="1.0"/>
+    <text class="c1t" data-lang="en" x="340.8" y="144.9" text-anchor="start">AP, d = 4</text><text class="c1t" data-lang="zh" x="340.8" y="144.9" text-anchor="start">等差 AP，d = 4</text>
+    <text class="c2t" data-lang="en" x="340.8" y="44.9" text-anchor="start">GP, r = 2</text><text class="c2t" data-lang="zh" x="340.8" y="44.9" text-anchor="start">等比 GP，r = 2</text>
+    <text class="lbl" data-lang="en" x="67.8" y="73.4" text-anchor="start">From n = 6 on,</text><text class="lbl" data-lang="zh" x="67.8" y="73.4" text-anchor="start">从 n = 6 起，</text>
+    <text class="lbl" data-lang="en" x="67.8" y="90.6" text-anchor="start">the GP is larger</text><text class="lbl" data-lang="zh" x="67.8" y="90.6" text-anchor="start">GP 的项更大</text>
+    <line class="arrow" x1="182.6" y1="87.7" x2="277.5" y2="126.3"/>
+    <polyline class="arrow" points="269.2,126.8 277.5,126.3 271.9,120.1"/>
+    </svg>
+    <figcaption><span data-lang="en">Figure 1. The first seven terms of the arithmetic sequence $u_n = 4n$ (circles: $u_1 = 4,\ d = 4$) and the geometric sequence $u_n = 2^{n-1}$ (squares: $u_1 = 1,\ r = 2$). Only the marked points are terms; the dashed lines just guide the eye. The AP adds the same $4$ each step, while the GP doubles: it is smaller up to $n = 5$ ($16 &lt; 20$) and larger from $n = 6$ on ($32 &gt; 24$).</span><span data-lang="zh">图 1。等差数列 $u_n = 4n$（圆点：$u_1 = 4,\ d = 4$）与等比数列 $u_n = 2^{n-1}$（方块：$u_1 = 1,\ r = 2$）的前七项。只有标出的点才是数列的项，虚线只是辅助观察。AP 每步加同样的 $4$，GP 每步翻倍：到 $n = 5$ 为止 GP 较小（$16 &lt; 20$），从 $n = 6$ 起 GP 较大（$32 &gt; 24$）。</span></figcaption>
+  </figure>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Finding $r$ and $u_1$ from two terms [Paper 1 · No Calc]</span><span data-lang="zh">例题：由两项求 $r$ 与 $u_1$ [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> A geometric sequence has $u_2 = 6$ and $u_5 = 48$. Find $u_1$ and $u_{10}$.</p>
     <p><strong>Eliminate $u_1$.</strong> Take ratios:</p>
@@ -1401,20 +1485,20 @@ $$ 2 S_n = n(u_1 + u_n) \;\Rightarrow\; S_n = \tfrac{n}{2}(u_1 + u_n). $$
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: "Smallest $n$ such that"</span><span data-lang="zh">例题："使……的最小 $n$"</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: "Smallest $n$ such that" [Paper 2 · GDC]</span><span data-lang="zh">例题："使……的最小 $n$" [试卷 2 · GDC]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> A GP has $u_1 = 5$ and $r = 3$. Find the smallest $n$ such that $u_n > 10\,000$.</p>
     $$ u_n = 5 \cdot 3^{\,n-1} > 10\,000 \;\Rightarrow\; 3^{\,n-1} > 2000. $$
     <p>Take log:</p>
     $$ (n-1)\log 3 > \log 2000 \;\Rightarrow\; n - 1 > \frac{\log 2000}{\log 3} \approx 6.92. $$
-    <p>So $n - 1 \ge 7 \Rightarrow n = 8$. Check: $u_8 = 5\cdot 3^7 = 10\,935 > 10\,000$. ✓</p>
+    <p>So $n - 1 \ge 7 \Rightarrow n = 8$. Check both sides of the boundary: $u_7 = 5\cdot 3^6 = 3645 &lt; 10\,000$ and $u_8 = 5\cdot 3^7 = 10\,935 > 10\,000$. ✓</p>
   </div>
   <div class="worked-solution" data-lang="zh">
     <p><strong>题目：</strong>GP 满足 $u_1 = 5$，$r = 3$。求使 $u_n > 10\,000$ 的最小 $n$。</p>
     $$ u_n = 5 \cdot 3^{\,n-1} > 10\,000 \;\Rightarrow\; 3^{\,n-1} > 2000. $$
     <p>取对数：</p>
     $$ (n-1)\log 3 > \log 2000 \;\Rightarrow\; n - 1 > \frac{\log 2000}{\log 3} \approx 6.92. $$
-    <p>故 $n - 1 \ge 7 \Rightarrow n = 8$。验证：$u_8 = 5\cdot 3^7 = 10\,935 > 10\,000$。✓</p>
+    <p>故 $n - 1 \ge 7 \Rightarrow n = 8$。验算边界两侧：$u_7 = 5\cdot 3^6 = 3645 &lt; 10\,000$，而 $u_8 = 5\cdot 3^7 = 10\,935 > 10\,000$。✓</p>
   </div>
   </details>
 
@@ -1428,8 +1512,10 @@ $$ 2 S_n = n(u_1 + u_n) \;\Rightarrow\; S_n = \tfrac{n}{2}(u_1 + u_n). $$
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">When you divide two terms to find $r$, an even power such as $r^2 = 9$ gives two values, $r = \pm 3$: keep both unless the question rules one out (for example "all terms are positive"). For "smallest $n$" questions, write the inequality, solve it with logs, then check the term on each side of the boundary ($u_7$ and $u_8$ in the example above). Dividing by $\log r$ when $0 &lt; r &lt; 1$ reverses the inequality, because $\log r &lt; 0$.</p>
-    <p data-lang="zh">两项相除求 $r$ 时，偶次幂如 $r^2 = 9$ 会给出两个值 $r = \pm 3$：除非题目排除其一（例如"所有项为正"），否则两个都要保留。"最小 $n$"类题目要写出不等式、用对数求解，再验算边界两侧的项（如上例中的 $u_7$ 与 $u_8$）。当 $0 &lt; r &lt; 1$ 时除以 $\log r$ 要变号，因为 $\log r &lt; 0$。</p>
+    <p data-lang="en">When you divide two terms to find $r$, an even power such as $r^2 = 9$ gives two values, $r = \pm 3$: keep both unless the question rules one out (for example "all terms are positive").</p>
+    <p data-lang="zh">两项相除求 $r$ 时，偶次幂如 $r^2 = 9$ 会给出两个值 $r = \pm 3$：除非题目排除其一（例如"所有项为正"），否则两个都要保留。</p>
+    <p data-lang="en">For "smallest $n$" questions, write the inequality, solve it with logs, then check the term on each side of the boundary ($u_7$ and $u_8$ in the example above). Dividing by $\log r$ when $0 &lt; r &lt; 1$ reverses the inequality, because $\log r &lt; 0$.</p>
+    <p data-lang="zh">"最小 $n$"类题目要写出不等式、用对数求解，再验算边界两侧的项（如上例中的 $u_7$ 与 $u_8$）。当 $0 &lt; r &lt; 1$ 时除以 $\log r$ 要变号，因为 $\log r &lt; 0$。</p>
   </div>
 
   <div class="sg-check">
@@ -1506,9 +1592,9 @@ $$ 2 S_n = n(u_1 + u_n) \;\Rightarrow\; S_n = \tfrac{n}{2}(u_1 + u_n). $$
     <p data-lang="zh">$r = 1$ 时每项都等于 $u_1$，故 $S_n = nu_1$。</p>
   </div>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: Derivation by $S_n - rS_n$</span><span data-lang="zh">▸ 深入：用 $S_n - rS_n$ 推导</span></summary>
-    <div class="detail-body">
+  <h3><span data-lang="en">First Principles: Multiply by $r$ and Subtract</span><span data-lang="zh">第一性原理：乘以 $r$ 再相减</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: the geometric sum formula by multiplying and subtracting</span><span data-lang="zh">证明：乘以公比再相减，推出等比级数和</span></div>
 <div data-lang="en">
 <p>Write the sum:</p>
 $$ S_n = u_1 + u_1 r + u_1 r^2 + \cdots + u_1 r^{n-1}. $$
@@ -1519,6 +1605,7 @@ $$ S_n - r S_n = u_1 - u_1 r^n \;\Rightarrow\; (1 - r) S_n = u_1(1 - r^n). $$
 <p>Divide by $(1 - r)$ (legal since $r \ne 1$):</p>
 $$ S_n = \frac{u_1(1 - r^n)}{1 - r}. $$
 <p>The other form follows from multiplying numerator and denominator by $-1$.</p>
+<p><strong>Check.</strong> With $u_1 = 1$, $r = 2$, $n = 3$: $\dfrac{1 - 2^3}{1 - 2} = 7 = 1 + 2 + 4$.</p>
 </div>
 <div data-lang="zh">
 <p>写出和式：</p>
@@ -1530,11 +1617,11 @@ $$ S_n - r S_n = u_1 - u_1 r^n \;\Rightarrow\; (1 - r) S_n = u_1(1 - r^n). $$
 <p>两边除以 $(1 - r)$（因 $r \ne 1$ 合法）：</p>
 $$ S_n = \frac{u_1(1 - r^n)}{1 - r}. $$
 <p>另一形式只需分子分母同乘 $-1$ 即可。</p>
+<p><strong>验算。</strong>取 $u_1 = 1$，$r = 2$，$n = 3$：$\dfrac{1 - 2^3}{1 - 2} = 7 = 1 + 2 + 4$。</p>
 </div>
-    </div>
-  </details>
+  </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Direct sum</span><span data-lang="zh">例题：直接求和</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Direct sum [Paper 1 · No Calc]</span><span data-lang="zh">例题：直接求和 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> Compute $2 + 6 + 18 + \cdots$ for the first $10$ terms.</p>
     <p>$u_1 = 2$, $r = 3$, $n = 10$. Use the form with $r > 1$:</p>
@@ -1547,25 +1634,27 @@ $$ S_n = \frac{u_1(1 - r^n)}{1 - r}. $$
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Solving for $n$</span><span data-lang="zh">例题：反解 $n$</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Solving for $n$ [Paper 2 · GDC]</span><span data-lang="zh">例题：反解 $n$ [试卷 2 · GDC]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> A GP has $u_1 = 4$ and $r = \tfrac{3}{2}$. Find the smallest $n$ such that $S_n > 200$.</p>
     $$ S_n = \frac{4\bigl((3/2)^n - 1\bigr)}{(3/2) - 1} = 8\bigl((3/2)^n - 1\bigr) > 200. $$
     $$ (3/2)^n > 26 \;\Rightarrow\; n > \frac{\log 26}{\log(3/2)} \approx 8.04. $$
-    <p>So $n = 9$. Check: $S_9 = 8((3/2)^9 - 1) \approx 8(25.629) \approx 205.0 > 200$. ✓</p>
+    <p>So $n = 9$. Check: $S_8 = 8((3/2)^8 - 1) \approx 8(24.629) \approx 197.0 &lt; 200$ and $S_9 = 8((3/2)^9 - 1) \approx 8(37.443) \approx 299.5 > 200$. ✓</p>
   </div>
   <div class="worked-solution" data-lang="zh">
     <p><strong>题目：</strong>GP 满足 $u_1 = 4$，$r = \tfrac{3}{2}$。求使 $S_n > 200$ 的最小 $n$。</p>
     $$ S_n = \frac{4\bigl((3/2)^n - 1\bigr)}{(3/2) - 1} = 8\bigl((3/2)^n - 1\bigr) > 200. $$
     $$ (3/2)^n > 26 \;\Rightarrow\; n > \frac{\log 26}{\log(3/2)} \approx 8.04. $$
-    <p>故 $n = 9$。验证：$S_9 = 8((3/2)^9 - 1) \approx 8(25.629) \approx 205.0 > 200$。✓</p>
+    <p>故 $n = 9$。验证：$S_8 = 8((3/2)^8 - 1) \approx 8(24.629) \approx 197.0 &lt; 200$，$S_9 = 8((3/2)^9 - 1) \approx 8(37.443) \approx 299.5 > 200$。✓</p>
   </div>
   </details>
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Write $u_1$, $r$ and $n$ before you substitute, and use $\dfrac{u_1(r^n - 1)}{r - 1}$ when $r &gt; 1$ and $\dfrac{u_1(1 - r^n)}{1 - r}$ when $r &lt; 1$, so the numerator and denominator stay positive. Paper 1 allows no technology: leave powers such as $3^{10}$ unevaluated until the last line, and simplify the fraction before multiplying out. If $S_n$ is given and $r$ is unknown, expect a polynomial equation in $r$; check every root against the conditions.</p>
-    <p data-lang="zh">代入前先写出 $u_1$、$r$ 和 $n$；$r &gt; 1$ 时用 $\dfrac{u_1(r^n - 1)}{r - 1}$，$r &lt; 1$ 时用 $\dfrac{u_1(1 - r^n)}{1 - r}$，让分子分母都保持为正。Paper 1 不允许使用技术工具：像 $3^{10}$ 这样的幂留到最后一行再算，先约分再展开相乘。若已知 $S_n$ 而 $r$ 未知，会得到关于 $r$ 的多项式方程；每个根都要对照条件检验。</p>
+    <p data-lang="en">Write $u_1$, $r$ and $n$ before you substitute, and use $\dfrac{u_1(r^n - 1)}{r - 1}$ when $r &gt; 1$ and $\dfrac{u_1(1 - r^n)}{1 - r}$ when $r &lt; 1$, so the numerator and denominator stay positive.</p>
+    <p data-lang="zh">代入前先写出 $u_1$、$r$ 和 $n$；$r &gt; 1$ 时用 $\dfrac{u_1(r^n - 1)}{r - 1}$，$r &lt; 1$ 时用 $\dfrac{u_1(1 - r^n)}{1 - r}$，让分子分母都保持为正。</p>
+    <p data-lang="en">Paper 1 allows no technology: leave powers such as $3^{10}$ unevaluated until the last line, and simplify the fraction before multiplying out. If $S_n$ is given and $r$ is unknown, expect a polynomial equation in $r$; check every root against the conditions.</p>
+    <p data-lang="zh">Paper 1 不允许使用技术工具：像 $3^{10}$ 这样的幂留到最后一行再算，先约分再展开相乘。若已知 $S_n$ 而 $r$ 未知，会得到关于 $r$ 的多项式方程；每个根都要对照条件检验。</p>
   </div>
 
   <div class="sg-check">
@@ -1665,7 +1754,7 @@ $$ S_n = \frac{u_1(1 - r^n)}{1 - r}. $$
     <strong>混合式：</strong>用线性性拆开，例如 $\sum (3k + 2 \cdot 5^k) = 3\sum k + 2\sum 5^k$。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Linear summand (AP)</span><span data-lang="zh">例题：一次式被加项（AP）</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Linear summand (AP) [Paper 1 · No Calc]</span><span data-lang="zh">例题：一次式被加项（AP） [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Evaluate:</strong> $\displaystyle\sum_{k=1}^{15}(4k - 3)$.</p>
     <p>Arithmetic with $u_1 = 4(1) - 3 = 1$, $u_{15} = 4(15) - 3 = 57$, $n = 15$.</p>
@@ -1678,7 +1767,7 @@ $$ S_n = \frac{u_1(1 - r^n)}{1 - r}. $$
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Exponential summand (GP)</span><span data-lang="zh">例题：指数式被加项（GP）</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Exponential summand (GP) [Paper 1 · No Calc]</span><span data-lang="zh">例题：指数式被加项（GP） [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Evaluate:</strong> $\displaystyle\sum_{k=1}^{8} 3 \cdot 2^{\,k-1}$.</p>
     <p>Geometric with $u_1 = 3$, $r = 2$, $n = 8$.</p>
@@ -1715,8 +1804,10 @@ $$ \sum_{k=m}^{n} a_k = \sum_{k=1}^{n} a_k - \sum_{k=1}^{m-1} a_k. $$
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Before using a formula, write out the first two or three terms of the sum and the last term: this shows the reader (and you) whether the series is arithmetic or geometric, what $u_1$ is, and how many terms there are. A sum that starts at $k = 0$ or $k = 3$ has $n - m + 1$ terms, not $n$; for $\sum_{k=1}^{n} 2^k$ the first term is $u_1 = 2$, not $1$.</p>
-    <p data-lang="zh">套公式前先写出和式的前两三项与最后一项：这样读者（和你自己）能看出级数是等差还是等比、$u_1$ 是多少、共有几项。从 $k = 0$ 或 $k = 3$ 开始的和式有 $n - m + 1$ 项，而不是 $n$ 项；$\sum_{k=1}^{n} 2^k$ 的首项是 $u_1 = 2$，不是 $1$。</p>
+    <p data-lang="en">Before using a formula, write out the first two or three terms of the sum and the last term: this shows the reader (and you) whether the series is arithmetic or geometric, what $u_1$ is, and how many terms there are.</p>
+    <p data-lang="zh">套公式前先写出和式的前两三项与最后一项：这样读者（和你自己）能看出级数是等差还是等比、$u_1$ 是多少、共有几项。</p>
+    <p data-lang="en">A sum that starts at $k = 0$ or $k = 3$ has $n - m + 1$ terms, not $n$; for $\sum_{k=1}^{n} 2^k$ the first term is $u_1 = 2$, not $1$.</p>
+    <p data-lang="zh">从 $k = 0$ 或 $k = 3$ 开始的和式有 $n - m + 1$ 项，而不是 $n$ 项；$\sum_{k=1}^{n} 2^k$ 的首项是 $u_1 = 2$，不是 $1$。</p>
   </div>
 
   <div class="sg-check">
@@ -1804,35 +1895,59 @@ $$ \sum_{k=m}^{n} a_k = \sum_{k=1}^{n} a_k - \sum_{k=1}^{m-1} a_k. $$
     $$ S_\infty = \frac{u_1}{1 - r}, \qquad |r| < 1. $$
   </div>
 
-  <details>
-    <summary><span data-lang="en">▸ Going deeper: Why the condition is $|r| < 1$ and not just $r &lt; 1$</span><span data-lang="zh">▸ 深入：为何条件是 $|r| < 1$ 而非仅 $r < 1$</span></summary>
-    <div class="detail-body">
+  <!-- dingrui:runner ibmath-aa-a1-series-convergence -->
+  <p data-lang="en">Explore it: the <a href="../Runners/ibmath-aa-a1-series-convergence.html" data-runner-link="ibmath-aa-a1-series-convergence">geometric series explorer</a> adds one term at a time and shows when the partial sums settle on the sum to infinity.</p>
+  <p data-lang="zh">动手探索：<a href="../Runners/ibmath-aa-a1-series-convergence.html" data-runner-link="ibmath-aa-a1-series-convergence">等比级数探索工具</a>一次加一项，显示部分和何时稳定在无穷和上。</p>
+  <!-- /dingrui:runner -->
+
+  <h3><span data-lang="en">Synthesis: The Three Sums Side by Side</span><span data-lang="zh">综合：三种求和公式对照</span></h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Series</span><span data-lang="zh">级数</span></th><th><span data-lang="en">General term and sum</span><span data-lang="zh">通项与求和</span></th><th><span data-lang="en">Condition</span><span data-lang="zh">条件</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Arithmetic (AP)</span><span data-lang="zh">等差（AP）</span></td><td>$u_n = u_1 + (n-1)d$<br>$S_n = \tfrac{n}{2}(u_1 + u_n)$</td><td><span data-lang="en">Any $d$. An infinite AP has no finite sum unless every term is $0$.</span><span data-lang="zh">$d$ 任意。无穷 AP 没有有限和，除非每一项都是 $0$。</span></td></tr>
+      <tr><td><span data-lang="en">Geometric (GP), first $n$ terms</span><span data-lang="zh">等比（GP），前 $n$ 项</span></td><td>$u_n = u_1 r^{n-1}$<br>$S_n = \tfrac{u_1(1 - r^n)}{1 - r}$</td><td><span data-lang="en">$r \ne 1$; if $r = 1$, $S_n = n u_1$.</span><span data-lang="zh">$r \ne 1$；若 $r = 1$，则 $S_n = n u_1$。</span></td></tr>
+      <tr><td><span data-lang="en">Infinite geometric</span><span data-lang="zh">无穷等比</span></td><td>$S_\infty = \tfrac{u_1}{1 - r}$</td><td><span data-lang="en">Only when $|r| &lt; 1$; otherwise the series diverges ($u_1 \ne 0$).</span><span data-lang="zh">仅当 $|r| &lt; 1$；否则级数发散（$u_1 \ne 0$）。</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3><span data-lang="en">First Principles: The Sum to Infinity as a Limit</span><span data-lang="zh">第一性原理：无穷和是部分和的极限</span></h3>
+  <div class="sg-fp">
+    <div class="sg-label"><span data-lang="en">Proof: the sum to infinity formula, and why the ratio condition needs an absolute value</span><span data-lang="zh">证明：无穷和公式，以及公比条件为何要取绝对值</span></div>
 <div data-lang="en">
+<p>Goal: show that $S_\infty = \tfrac{u_1}{1 - r}$, and that the condition is $|r| &lt; 1$, not just $r &lt; 1$.</p>
 <p>Recall the partial sum:</p>
 $$ S_n = \frac{u_1(1 - r^n)}{1 - r}. $$
 <p>For $S_n$ to settle to a finite limit as $n \to \infty$, the term $r^n$ must approach a finite value. Examine cases:</p>
-<ul style="margin: 8px 0 8px 22px;">
+<ul class="sg-list">
   <li><strong>$|r| &lt; 1$:</strong> $r^n \to 0$, so $S_n \to \tfrac{u_1}{1 - r}$. ✓ Converges.</li>
   <li><strong>$r = 1$:</strong> the formula breaks (denominator is $0$); each term equals $u_1$, so $S_n = nu_1$ which is unbounded if $u_1 \ne 0$.</li>
   <li><strong>$r = -1$:</strong> $r^n$ alternates $\{-1, 1, -1, \ldots\}$, never settling. $S_n$ alternates between $u_1$ and $0$.</li>
   <li><strong>$|r| &gt; 1$:</strong> $|r^n| \to \infty$, so $|S_n| \to \infty$.</li>
 </ul>
 <p>Only the first case yields a finite limit. The condition is therefore $|r| &lt; 1$, strict on both sides.</p>
+<p><strong>How close is $S_n$?</strong> Split the partial sum into the limit minus a gap:</p>
+$$ S_n = \frac{u_1}{1 - r} - \frac{u_1 r^n}{1 - r}, \qquad S_\infty - S_n = \frac{u_1 r^n}{1 - r}. $$
+<p>When $|r| &lt; 1$ the gap shrinks to $0$ by a factor of $r$ each step. For $u_1 = 8$, $r = \tfrac{1}{2}$ (Figure 2) the gap after $3$ terms is $\tfrac{8 \cdot (1/2)^3}{1/2} = 2$, and indeed $S_3 = 14 = 16 - 2$.</p>
+<p><a href="https://openstax.org/details/books/precalculus-2e" target="_blank" rel="noopener">OpenStax Precalculus 2e (free textbook): its sequences and series chapter covers arithmetic, geometric and infinite geometric series</a></p>
 </div>
 <div data-lang="zh">
+<p>目标：证明 $S_\infty = \tfrac{u_1}{1 - r}$，并说明条件是 $|r| &lt; 1$ 而非仅 $r &lt; 1$。</p>
 <p>回顾部分和：</p>
 $$ S_n = \frac{u_1(1 - r^n)}{1 - r}. $$
 <p>$S_n$ 当 $n \to \infty$ 时要收敛到有限值，关键看 $r^n$ 的极限。分情况：</p>
-<ul style="margin: 8px 0 8px 22px;">
+<ul class="sg-list">
   <li><strong>$|r| &lt; 1$：</strong>$r^n \to 0$，故 $S_n \to \tfrac{u_1}{1 - r}$。✓ 收敛。</li>
   <li><strong>$r = 1$：</strong>公式失效（分母为 $0$）；每项都等于 $u_1$，$S_n = nu_1$，$u_1 \ne 0$ 时无界。</li>
   <li><strong>$r = -1$：</strong>$r^n$ 在 $\{-1, 1, -1, \ldots\}$ 间交替，永不稳定。$S_n$ 在 $u_1$ 和 $0$ 间反复。</li>
   <li><strong>$|r| &gt; 1$：</strong>$|r^n| \to \infty$，故 $|S_n| \to \infty$。</li>
 </ul>
 <p>只有第一种情形给出有限极限。所以条件就是 $|r| &lt; 1$，两端严格不等。</p>
+<p><strong>$S_n$ 离极限有多近？</strong>把部分和拆成"极限减去差距"：</p>
+$$ S_n = \frac{u_1}{1 - r} - \frac{u_1 r^n}{1 - r}, \qquad S_\infty - S_n = \frac{u_1 r^n}{1 - r}. $$
+<p>当 $|r| &lt; 1$ 时，这个差距每多一项就乘以 $r$，最终缩小到 $0$。以 $u_1 = 8$，$r = \tfrac{1}{2}$（图 2）为例，前 $3$ 项之后的差距为 $\tfrac{8 \cdot (1/2)^3}{1/2} = 2$，而确实 $S_3 = 14 = 16 - 2$。</p>
+<p><a href="https://openstax.org/details/books/precalculus-2e" target="_blank" rel="noopener">OpenStax Precalculus 2e（免费教材）：其数列与级数一章讲解等差级数、等比级数与无穷等比级数</a></p>
 </div>
-    </div>
-  </details>
+  </div>
 
   <div class="concept-box green" data-lang="en">
     <strong style="color: var(--green);">Geometric intuition</strong>
@@ -1868,10 +1983,10 @@ $$ S_n = \frac{u_1(1 - r^n)}{1 - r}. $$
       <text class="c2t" data-lang="en" x="225" y="200" text-anchor="start">r = −0.5: S<tspan baseline-shift="sub" font-size="10">n</tspan> settles at 16/3</text>
       <text class="c2t" data-lang="zh" x="225" y="200" text-anchor="start">r = −0.5：S<tspan baseline-shift="sub" font-size="10">n</tspan> 稳定于 16/3</text>
     </svg>
-    <figcaption><span data-lang="en">Figure 1. Partial sums $S_n$ of two geometric series with $u_1 = 8$. With $r = 0.5$ the sums climb $8, 12, 14, 15, \ldots$ towards the dashed line at $16$; with $r = -0.5$ they swing above and below the dashed line at $\tfrac{16}{3}$. Read off: each dashed line is $S_\infty = \tfrac{u_1}{1 - r}$, the value the partial sums settle on because $|r| &lt; 1$.</span><span data-lang="zh">图 1。首项 $u_1 = 8$ 的两个等比级数的部分和 $S_n$。$r = 0.5$ 时部分和 $8, 12, 14, 15, \ldots$ 逐步上升，趋近虚线 $16$；$r = -0.5$ 时部分和在虚线 $\tfrac{16}{3}$ 上下摆动。读图要点：每条虚线都是 $S_\infty = \tfrac{u_1}{1 - r}$，因为 $|r| &lt; 1$，部分和最终稳定在这个值上。</span></figcaption>
+    <figcaption><span data-lang="en">Figure 2. Partial sums $S_n$ of two geometric series with $u_1 = 8$. With $r = 0.5$ the sums climb $8, 12, 14, 15, \ldots$ towards the dashed line at $16$; with $r = -0.5$ they swing above and below the dashed line at $\tfrac{16}{3}$. Read off: each dashed line is $S_\infty = \tfrac{u_1}{1 - r}$, the value the partial sums settle on because $|r| &lt; 1$.</span><span data-lang="zh">图 2。首项 $u_1 = 8$ 的两个等比级数的部分和 $S_n$。$r = 0.5$ 时部分和 $8, 12, 14, 15, \ldots$ 逐步上升，趋近虚线 $16$；$r = -0.5$ 时部分和在虚线 $\tfrac{16}{3}$ 上下摆动。读图要点：每条虚线都是 $S_\infty = \tfrac{u_1}{1 - r}$，因为 $|r| &lt; 1$，部分和最终稳定在这个值上。</span></figcaption>
   </figure>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Recurring decimal as a fraction</span><span data-lang="zh">例题：循环小数化分数</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Recurring decimal as a fraction [Paper 1 · No Calc]</span><span data-lang="zh">例题：循环小数化分数 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> Express $0.\overline{63} = 0.636363\ldots$ as a fraction in lowest terms.</p>
     <p>Write as a geometric series:</p>
@@ -1888,24 +2003,24 @@ $$ S_n = \frac{u_1(1 - r^n)}{1 - r}. $$
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Geometric series with given infinite sum</span><span data-lang="zh">例题：已知无穷和求 GP</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Geometric series with given infinite sum [Paper 1 · No Calc]</span><span data-lang="zh">例题：已知无穷和求 GP [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> A convergent GP has $u_1 = 12$ and $S_\infty = 18$. Find $r$, and the sum of the first $5$ terms.</p>
     $$ S_\infty = \frac{12}{1 - r} = 18 \;\Rightarrow\; 1 - r = \tfrac{12}{18} = \tfrac{2}{3} \;\Rightarrow\; r = \tfrac{1}{3}. $$
     <p>Check $|r| &lt; 1$. ✓ Then</p>
-    $$ S_5 = \frac{12\bigl(1 - (1/3)^5\bigr)}{1 - 1/3} = \frac{12(1 - 1/243)}{2/3} = 18 \cdot \tfrac{242}{243} = \tfrac{1452}{81} \approx 17.93. $$
+    $$ S_5 = \frac{12\bigl(1 - (1/3)^5\bigr)}{1 - 1/3} = \frac{12(1 - 1/243)}{2/3} = 18 \cdot \tfrac{242}{243} = \tfrac{484}{27} \approx 17.93. $$
     <p>(Sanity: $S_5$ should be close to but less than $S_\infty = 18$. ✓)</p>
   </div>
   <div class="worked-solution" data-lang="zh">
     <p><strong>题目：</strong>收敛的 GP 满足 $u_1 = 12$，$S_\infty = 18$。求 $r$ 和前 $5$ 项之和。</p>
     $$ S_\infty = \frac{12}{1 - r} = 18 \;\Rightarrow\; 1 - r = \tfrac{12}{18} = \tfrac{2}{3} \;\Rightarrow\; r = \tfrac{1}{3}. $$
     <p>检验 $|r| &lt; 1$ ✓。再算</p>
-    $$ S_5 = \frac{12\bigl(1 - (1/3)^5\bigr)}{1 - 1/3} = \frac{12(1 - 1/243)}{2/3} = 18 \cdot \tfrac{242}{243} = \tfrac{1452}{81} \approx 17.93. $$
+    $$ S_5 = \frac{12\bigl(1 - (1/3)^5\bigr)}{1 - 1/3} = \frac{12(1 - 1/243)}{2/3} = 18 \cdot \tfrac{242}{243} = \tfrac{484}{27} \approx 17.93. $$
     <p>（验算：$S_5$ 应接近但小于 $S_\infty = 18$。✓）</p>
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Bouncing ball</span><span data-lang="zh">例题：弹跳球</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Bouncing ball [Paper 1 · No Calc]</span><span data-lang="zh">例题：弹跳球 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> A ball is dropped from $5$ m. Each bounce returns to $80\%$ of the previous height. Find the total vertical distance travelled before it comes to rest.</p>
     <p>Down distances: $5, 4, 3.2, \ldots$ (a GP with $u_1 = 5$, $r = 0.8$).</p>
@@ -1926,8 +2041,10 @@ $$ S_n = \frac{u_1(1 - r^n)}{1 - r}. $$
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Write the value of $r$ and the statement $|r| &lt; 1$ on the line before $S_\infty = \tfrac{u_1}{1 - r}$: the condition is part of a complete answer, not decoration. When the ratio contains a variable (for example $r = 2x$), "find the values of $x$ for which the series converges" means solve $|2x| &lt; 1$, giving $-\tfrac{1}{2} &lt; x &lt; \tfrac{1}{2}$. In a bouncing-ball question, sum the down and up distances as two separate series.</p>
-    <p data-lang="zh">在写 $S_\infty = \tfrac{u_1}{1 - r}$ 之前一行写出 $r$ 的值和 $|r| &lt; 1$：这个条件是完整答案的一部分，而不是装饰。当公比含变量时（例如 $r = 2x$），"求使级数收敛的 $x$ 的取值"就是解 $|2x| &lt; 1$，得 $-\tfrac{1}{2} &lt; x &lt; \tfrac{1}{2}$。弹跳球题要把下落和上升距离当作两个独立的级数分别求和。</p>
+    <p data-lang="en">Write the value of $r$ and the statement $|r| &lt; 1$ on the line before $S_\infty = \tfrac{u_1}{1 - r}$: the condition is part of a complete answer, not decoration.</p>
+    <p data-lang="zh">在写 $S_\infty = \tfrac{u_1}{1 - r}$ 之前一行写出 $r$ 的值和 $|r| &lt; 1$：这个条件是完整答案的一部分，而不是装饰。</p>
+    <p data-lang="en">When the ratio contains a variable (for example $r = 2x$), "find the values of $x$ for which the series converges" means solve $|2x| &lt; 1$, giving $-\tfrac{1}{2} &lt; x &lt; \tfrac{1}{2}$. In a bouncing-ball question, sum the down and up distances as two separate series.</p>
+    <p data-lang="zh">当公比含变量时（例如 $r = 2x$），"求使级数收敛的 $x$ 的取值"就是解 $|2x| &lt; 1$，得 $-\tfrac{1}{2} &lt; x &lt; \tfrac{1}{2}$。弹跳球题要把下落和上升距离当作两个独立的级数分别求和。</p>
   </div>
 
   <div class="sg-check">
@@ -2011,35 +2128,46 @@ $$ S_n = \frac{u_1(1 - r^n)}{1 - r}. $$
     <p data-lang="zh">$V_0$ = 初值，$r$ = 每期折旧率，$n$ = 期数，$V$ = 终值。</p>
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Compound interest, quarterly</span><span data-lang="zh">例题：按季度复利</span></summary>
+  <h3><span data-lang="en">Finance as Sequences: The Mapping</span><span data-lang="zh">把金融问题看成数列：对应关系</span></h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th><span data-lang="en">Situation</span><span data-lang="zh">情境</span></th><th><span data-lang="en">Model</span><span data-lang="zh">模型</span></th><th><span data-lang="en">Sequence and parameters</span><span data-lang="zh">数列与参数</span></th></tr></thead>
+    <tbody>
+      <tr><td><span data-lang="en">Compound interest, $k$ times a year for $t$ years</span><span data-lang="zh">复利，每年 $k$ 次，共 $t$ 年</span></td><td>$A = P\left(1 + \tfrac{r}{k}\right)^{kt}$</td><td><span data-lang="en">GP with ratio $1 + \tfrac{r}{k}$, starting from $P$; $A$ is the value after $kt$ periods.</span><span data-lang="zh">GP，公比 $1 + \tfrac{r}{k}$，从 $P$ 开始；$A$ 是 $kt$ 期之后的值。</span></td></tr>
+      <tr><td><span data-lang="en">Annual depreciation at rate $r$</span><span data-lang="zh">按年折旧，折旧率 $r$</span></td><td>$V = V_0(1 - r)^n$</td><td><span data-lang="en">GP with ratio $1 - r$, between $0$ and $1$, so the values fall towards $0$.</span><span data-lang="zh">GP，公比 $1 - r$，介于 $0$ 与 $1$ 之间，所以价值逐年下降并趋近 $0$。</span></td></tr>
+      <tr><td><span data-lang="en">Simple interest (for contrast)</span><span data-lang="zh">单利（作对比）</span></td><td>$A = P(1 + rt)$</td><td><span data-lang="en">AP: the balance rises by the same $Pr$ each year, so $d = Pr$.</span><span data-lang="zh">AP：余额每年增加相同的 $Pr$，即 $d = Pr$。</span></td></tr>
+      <tr><td><span data-lang="en">Equal payment $P$ at the end of each period (going deeper)</span><span data-lang="zh">每期末等额支付 $P$（深入内容）</span></td><td>$FV = P\,\tfrac{(1 + r)^n - 1}{r}$</td><td><span data-lang="en">Geometric series of $n$ terms: first term $P$, ratio $1 + r$, with $r$ the per-period rate.</span><span data-lang="zh">$n$ 项等比级数：首项 $P$，公比 $1 + r$，$r$ 为每期利率。</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Compound interest, quarterly [Paper 2 · GDC]</span><span data-lang="zh">例题：按季度复利 [试卷 2 · GDC]</span></summary>
   <div class="worked-solution" data-lang="en">
-    <p><strong>Problem:</strong> $\$5000$ invested at $4\%$ p.a. compounded quarterly. Find the value after $7$ years.</p>
+    <p><strong>Problem:</strong> $5000$ dollars invested at $4\%$ p.a. compounded quarterly. Find the value after $7$ years.</p>
     <p>Per-period rate $\tfrac{r}{k} = \tfrac{0.04}{4} = 0.01$; periods $kt = 28$.</p>
-    $$ A = 5000(1.01)^{28} \approx \$6606.45. $$
-    <p>The balance is the GP $P, P(1.01), P(1.01)^2, \ldots$ ; the formula reads off the term after $28$ compoundings.</p>
+    $$ A = 5000(1.01)^{28} \approx 6606.45 $$
+    <p>The value after $7$ years is about $6606.45$ dollars. The balance is the GP $P, P(1.01), P(1.01)^2, \ldots$ ; the formula reads off the term after $28$ compoundings.</p>
   </div>
   <div class="worked-solution" data-lang="zh">
-    <p><strong>题目：</strong>$\$5000$ 投资，年利率 $4\%$，按季度（每年 4 次）复利。求 $7$ 年后的本利和。</p>
+    <p><strong>题目：</strong>$5000$ 美元投资，年利率 $4\%$，按季度（每年 4 次）复利。求 $7$ 年后的本利和。</p>
     <p>每期利率 $\tfrac{r}{k} = \tfrac{0.04}{4} = 0.01$；总期数 $kt = 28$。</p>
-    $$ A = 5000(1.01)^{28} \approx \$6606.45. $$
-    <p>余额本身就是 GP $P, P(1.01), P(1.01)^2, \ldots$；公式给出第 $28$ 期之后的那一项。</p>
+    $$ A = 5000(1.01)^{28} \approx 6606.45 $$
+    <p>$7$ 年后的价值约为 $6606.45$ 美元。余额本身就是 GP $P, P(1.01), P(1.01)^2, \ldots$；公式给出第 $28$ 期之后的那一项。</p>
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Depreciation</span><span data-lang="zh">例题：折旧</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Depreciation [Paper 2 · GDC]</span><span data-lang="zh">例题：折旧 [试卷 2 · GDC]</span></summary>
   <div class="worked-solution" data-lang="en">
-    <p><strong>Problem:</strong> A car bought for $\$24\,000$ depreciates by $15\%$ each year. How long until its value drops below $\$10\,000$?</p>
+    <p><strong>Problem:</strong> A car bought for $24\,000$ dollars depreciates by $15\%$ each year. How long until its value drops below $10\,000$ dollars?</p>
     $$ 24\,000(0.85)^n &lt; 10\,000 \;\Rightarrow\; (0.85)^n &lt; \tfrac{5}{12}. $$
     <p>Take log (note $\log 0.85 &lt; 0$, so flip the inequality):</p>
     $$ n \log 0.85 &lt; \log(5/12) \;\Rightarrow\; n &gt; \frac{\log(5/12)}{\log(0.85)} \approx 5.39. $$
-    <p>So in the $6$th year. (Year $5$ value: $24000 \cdot 0.85^5 \approx \$10{,}649$; Year $6$: $\approx \$9051$.)</p>
+    <p>So $n = 6$: the value first falls below $10\,000$ dollars after $6$ years. Check: after $5$ years it is $24\,000(0.85)^5 \approx 10\,649$ dollars, and after $6$ years it is $24\,000(0.85)^6 \approx 9052$ dollars.</p>
   </div>
   <div class="worked-solution" data-lang="zh">
-    <p><strong>题目：</strong>$\$24\,000$ 购入的车每年折旧 $15\%$。多少年后价值首次低于 $\$10\,000$？</p>
+    <p><strong>题目：</strong>$24\,000$ 美元购入的车每年折旧 $15\%$。多少年后价值首次低于 $10\,000$ 美元？</p>
     $$ 24\,000(0.85)^n &lt; 10\,000 \;\Rightarrow\; (0.85)^n &lt; \tfrac{5}{12}. $$
     <p>取对数（注意 $\log 0.85 &lt; 0$，除以负数要变号）：</p>
     $$ n \log 0.85 &lt; \log(5/12) \;\Rightarrow\; n &gt; \frac{\log(5/12)}{\log(0.85)} \approx 5.39. $$
-    <p>故在第 $6$ 年。（第 $5$ 年值 $24000 \cdot 0.85^5 \approx \$10{,}649$；第 $6$ 年值 $\approx \$9051$。）</p>
+    <p>故 $n = 6$：$6$ 年后价值首次低于 $10\,000$ 美元。验算：$5$ 年后价值为 $24\,000(0.85)^5 \approx 10\,649$ 美元，$6$ 年后为 $24\,000(0.85)^6 \approx 9052$ 美元。</p>
   </div>
   </details>
 
@@ -2076,8 +2204,10 @@ $$ PV = \frac{P}{(1+r)} + \frac{P}{(1+r)^2} + \cdots + \frac{P}{(1+r)^n} = P \cd
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">Make your first line of working "per-period rate $= \ldots$, number of periods $= \ldots$" and convert percentages to decimals there. Round money only at the end, to the accuracy the question asks for. For "how long until" questions the answer is a whole number of periods: solve the inequality, round $n$ up, and say what the unit is (years, months, quarters). Paper 2 requires technology, so you can confirm $n$ by evaluating the balance on each side of your answer.</p>
-    <p data-lang="zh">第一行写"每期利率 $= \ldots$，总期数 $= \ldots$"，并在这一步把百分数化为小数。金额只在最后一步按题目要求的精度取整。"多久之后"类问题的答案是整数个期数：解不等式后把 $n$ 向上取整，并写明单位（年、月、季度）。Paper 2 要求使用技术工具（<code>technology required</code>），可以计算答案前后两期的余额来验证 $n$。</p>
+    <p data-lang="en">Make your first line of working "per-period rate $= \ldots$, number of periods $= \ldots$" and convert percentages to decimals there. Round money only at the end, to the accuracy the question asks for.</p>
+    <p data-lang="zh">第一行写"每期利率 $= \ldots$，总期数 $= \ldots$"，并在这一步把百分数化为小数。金额只在最后一步按题目要求的精度取整。</p>
+    <p data-lang="en">For "how long until" questions the answer is a whole number of periods: solve the inequality, round $n$ up, and say what the unit is (years, months, quarters). Paper 2 requires technology, so you can confirm $n$ by evaluating the balance on each side of your answer.</p>
+    <p data-lang="zh">"多久之后"类问题的答案是整数个期数：解不等式后把 $n$ 向上取整，并写明单位（年、月、季度）。Paper 2 要求使用技术工具（<code>technology required</code>），可以计算答案前后两期的余额来验证 $n$。</p>
   </div>
 
   <div class="sg-check">
@@ -2098,7 +2228,7 @@ $$ PV = \frac{P}{(1+r)} + \frac{P}{(1+r)^2} + \cdots + \frac{P}{(1+r)^n} = P \cd
 
   <div class="quiz" data-answer="1">
     <div class="quiz-header">
-      <div class="quiz-q"><span data-lang="en">$\$2000$ is invested at $5\%$ per annum compounded annually. After how many full years does the balance first exceed $\$3000$?</span><span data-lang="zh">$\$2000$ 以年利率 $5\%$ 按年复利投资。多少整年后余额首次超过 $\$3000$？</span></div>
+      <div class="quiz-q"><span data-lang="en">$2000$ dollars are invested at $5\%$ per annum compounded annually. After how many full years does the balance first exceed $3000$ dollars?</span><span data-lang="zh">$2000$ 美元以年利率 $5\%$ 按年复利投资。多少整年后余额首次超过 $3000$ 美元？</span></div>
       <span class="quiz-number">A1.7</span>
     </div>
     <div class="quiz-options">
@@ -2185,7 +2315,7 @@ $$ u_n + d = r\, u_n \;\Longrightarrow\; d = (r - 1)\, u_n. $$
     插入等比中项（<code>geometric means</code>）时，把差换成比：$r = \bigl(\tfrac{b}{a}\bigr)^{1/(k+1)}$，要求 $a, b$ 同号。
   </div>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Inserting three means</span><span data-lang="zh">例题：插入三个中项</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Inserting three means [Paper 1 · No Calc]</span><span data-lang="zh">例题：插入三个中项 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> Insert three numbers between $2$ and $32$ so that the five numbers form (a) an arithmetic sequence, (b) a geometric sequence.</p>
     <p><strong>Set up.</strong> Five numbers means $u_1 = 2$ and $u_5 = 32$, with $4$ steps between them.</p>
@@ -2202,7 +2332,7 @@ $$ u_n + d = r\, u_n \;\Longrightarrow\; d = (r - 1)\, u_n. $$
   </div>
   </details>
 
-  <details class="sg-we" open><summary><span data-lang="en">Worked Example: System with sum + term condition</span><span data-lang="zh">例题：同时含和与项的方程组</span></summary>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: System with sum + term condition [Paper 1 · No Calc]</span><span data-lang="zh">例题：同时含和与项的方程组 [试卷 1 · 无计算器]</span></summary>
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> A GP has $u_1 + u_2 + u_3 = 14$ and $u_3 = 8$. Find all possible values of $r$.</p>
     <p>Use $u_2 = u_1 r$, $u_3 = u_1 r^2 = 8$:</p>
@@ -2239,8 +2369,10 @@ $$ u_n + d = r\, u_n \;\Longrightarrow\; d = (r - 1)\, u_n. $$
 
   <div class="sg-examtip">
     <div class="sg-label"><span data-lang="en">Exam tip</span><span data-lang="zh">考试提示</span></div>
-    <p data-lang="en">In a mixed question, label each condition with the pattern it uses ("AP: $2b = a + c$", "GP: $b^2 = ac$") before you write equations. When you divide one equation by another to eliminate $u_1$, note that the divisor is not zero. Quadratics in $r$ often give two roots: substitute each back into the original conditions and keep every one that works, stating any you reject and why (for example "$r &gt; 0$ is given").</p>
-    <p data-lang="zh">综合题中，先给每个条件标明所用的模式（"AP：$2b = a + c$"，"GP：$b^2 = ac$"），再列方程。用一个方程除以另一个来消去 $u_1$ 时，要说明除数不为零。关于 $r$ 的二次方程常有两个根：逐一代回原条件，保留所有成立的根；舍去某个根时要写明理由（例如"题设 $r &gt; 0$"）。</p>
+    <p data-lang="en">In a mixed question, label each condition with the pattern it uses ("AP: $2b = a + c$", "GP: $b^2 = ac$") before you write equations. When you divide one equation by another to eliminate $u_1$, note that the divisor is not zero.</p>
+    <p data-lang="zh">综合题中，先给每个条件标明所用的模式（"AP：$2b = a + c$"，"GP：$b^2 = ac$"），再列方程。用一个方程除以另一个来消去 $u_1$ 时，要说明除数不为零。</p>
+    <p data-lang="en">Quadratics in $r$ often give two roots: substitute each back into the original conditions and keep every one that works, stating any you reject and why (for example "$r &gt; 0$ is given").</p>
+    <p data-lang="zh">关于 $r$ 的二次方程常有两个根：逐一代回原条件，保留所有成立的根；舍去某个根时要写明理由（例如"题设 $r &gt; 0$"）。</p>
   </div>
 
   <div class="sg-check">
@@ -2272,8 +2404,8 @@ $$ u_n + d = r\, u_n \;\Longrightarrow\; d = (r - 1)\, u_n. $$
     </div>
     <div class="quiz-explain correct-exp" data-lang="en">Correct! Both AP and GP forces $d = 0$ and $r = 1$, i.e. a constant sequence, so all three values are equal.</div>
     <div class="quiz-explain correct-exp" data-lang="zh">正确！同时是 AP 与 GP 强制 $d = 0$ 且 $r = 1$，即常数列，三数相等。</div>
-    <div class="quiz-explain wrong-exp" data-lang="en">For $a, b, c$ in AP, $b = \tfrac{a + c}{2}$; in GP, $b^{2} = ac$. Together $\bigl(\tfrac{a + c}{2}\bigr)^{2} = ac$, so $(a - c)^{2} = 0$ and $a = c = b$: $d = 0$ and $r = 1$. So (B) fails ($d = 0$, not positive), (C) fails ($r = 1$, not greater than 1), and (D) fails because $2, 2, 2$ works.</div>
-    <div class="quiz-explain wrong-exp" data-lang="zh">若 $a, b, c$ 成 AP，则 $b = \tfrac{a + c}{2}$；成 GP，则 $b^{2} = ac$。合起来 $\bigl(\tfrac{a + c}{2}\bigr)^{2} = ac$，即 $(a - c)^{2} = 0$，所以 $a = c = b$：$d = 0$ 且 $r = 1$。因此 (B) 错（$d = 0$，不是正数），(C) 错（$r = 1$，不大于 1），(D) 错，因为 $2, 2, 2$ 就满足。</div>
+    <div class="quiz-explain wrong-exp" data-lang="en">For $a, b, c$ in AP, $b = \tfrac{a + c}{2}$; in GP, $b^{2} = ac$. Together $\bigl(\tfrac{a + c}{2}\bigr)^{2} = ac$, so $(a - c)^{2} = 0$ and $a = c = b$: $d = 0$ and $r = 1$. So "The common difference is positive" fails ($d = 0$, not positive), "The common ratio is greater than 1" fails ($r = 1$, not greater than 1), and "No such sequence exists" fails because $2, 2, 2$ works.</div>
+    <div class="quiz-explain wrong-exp" data-lang="zh">若 $a, b, c$ 成 AP，则 $b = \tfrac{a + c}{2}$；成 GP，则 $b^{2} = ac$。合起来 $\bigl(\tfrac{a + c}{2}\bigr)^{2} = ac$，即 $(a - c)^{2} = 0$，所以 $a = c = b$：$d = 0$ 且 $r = 1$。因此"公差为正数"错（$d = 0$，不是正数），"公比大于 1"错（$r = 1$，不大于 1），"不存在这样的数列"也错，因为 $2, 2, 2$ 就满足。</div>
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">↻ Try Again</span><span data-lang="zh">↻ 重试</span></button>
   </div>
 </section>
@@ -2336,7 +2468,7 @@ $$ u_n + d = r\, u_n \;\Longrightarrow\; d = (r - 1)\, u_n. $$
   <div class="concept-box red" data-lang="en">
     <strong style="color: var(--red);">Top student errors</strong>
     <strong>1.</strong> Using $S_\infty$ without verifying $|r| &lt; 1$.<br>
-    <strong>2.</strong> Off-by-one on the index: confusing $u_5$ ("$5$th term") with $u_4 = u_1 + 3d$ ("$4$ steps from $u_1$").<br>
+    <strong>2.</strong> Off-by-one on the index: $u_5 = u_1 + 4d$ is the $5$th term but only $4$ steps from $u_1$; writing $u_1 + 5d$ gives $u_6$.<br>
     <strong>3.</strong> Forgetting the $r = 1$ case in geometric sums (formula divides by zero).<br>
     <strong>4.</strong> Mis-identifying a sequence: $\{1, 2, 4, 7, 11, \ldots\}$ has differences $1, 2, 3, 4, \ldots$, so it is <em>quadratic</em>, neither AP nor GP.<br>
     <strong>5.</strong> In compound interest, plugging the annual rate without dividing by the compounding frequency.<br>
@@ -2346,7 +2478,7 @@ $$ u_n + d = r\, u_n \;\Longrightarrow\; d = (r - 1)\, u_n. $$
   <div class="concept-box red" data-lang="zh">
     <strong style="color: var(--red);">学生高频错误</strong>
     <strong>1.</strong> 不验证 $|r| &lt; 1$ 就用 $S_\infty$。<br>
-    <strong>2.</strong> 指标差一：把 $u_5$（"第 $5$ 项"）和 $u_4 = u_1 + 3d$（"从 $u_1$ 走 $4$ 步"）搞混。<br>
+    <strong>2.</strong> 指标差一：$u_5 = u_1 + 4d$ 是第 $5$ 项，但从 $u_1$ 只走了 $4$ 步；写成 $u_1 + 5d$ 得到的是 $u_6$。<br>
     <strong>3.</strong> 忘记 GP 求和的 $r = 1$ 情形（公式分母为零）。<br>
     <strong>4.</strong> 误判数列性质：$\{1, 2, 4, 7, 11, \ldots\}$ 的差是 $1, 2, 3, 4, \ldots$，这是<em>二次</em>，既非 AP 也非 GP。<br>
     <strong>5.</strong> 复利题里没把年利率除以复利频率，直接套年利率。<br>
@@ -2356,13 +2488,17 @@ $$ u_n + d = r\, u_n \;\Longrightarrow\; d = (r - 1)\, u_n. $$
 
   <div class="concept-box orange" data-course="hl">
     <strong><span data-lang="en">Exam format (HL)</span><span data-lang="zh">考试形式（HL）</span></strong>
-    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 2 hours and are each worth 30%; each has a compulsory Section A (short response) and Section B (extended response). Paper 3 (technology required, 1 hour, 20%) has two compulsory extended-response questions. The internal assessment, a mathematical exploration, is the remaining 20%. Practise every formula in this unit by hand with exact values, since Paper 1 allows no technology.</p>
-    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 2 小时，各占 30%；两份试卷都有必答的 Section A（短答）和 Section B（长答）。Paper 3（要求使用技术工具，1 小时，占 20%）有两道必答的长答题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。由于 Paper 1 不允许使用技术工具，本单元每个公式都要练到能用精确值手算。</p>
+    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 2 hours and are each worth 30%; each has a compulsory Section A (short response) and Section B (extended response).</p>
+    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 2 小时，各占 30%；两份试卷都有必答的 Section A（短答）和 Section B（长答）。</p>
+    <p data-lang="en">Paper 3 (technology required, 20%) has two compulsory extended-response questions. The internal assessment, a mathematical exploration, is the remaining 20%. Practise every formula in this unit by hand with exact values, since Paper 1 allows no technology.</p>
+    <p data-lang="zh">Paper 3（要求使用技术工具，占 20%）有两道必答的长答题。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。由于 Paper 1 不允许使用技术工具，本单元每个公式都要练到能用精确值手算。</p>
   </div>
   <div class="concept-box orange" data-course="sl">
     <strong><span data-lang="en">Exam format (SL)</span><span data-lang="zh">考试形式（SL）</span></strong>
-    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 1 hour 30 minutes and are each worth 40%; each has a compulsory Section A (short response) and Section B (extended response). There is no Paper 3 at SL. The internal assessment, a mathematical exploration, is the remaining 20%. Practise every formula in this unit by hand with exact values, since Paper 1 allows no technology.</p>
-    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 1 小时 30 分钟，各占 40%；两份试卷都有必答的 Section A（短答）和 Section B（长答）。SL 没有 Paper 3。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。由于 Paper 1 不允许使用技术工具，本单元每个公式都要练到能用精确值手算。</p>
+    <p data-lang="en">Paper 1 (no technology) and Paper 2 (technology required) each last 1 hour 30 minutes and are each worth 40%; each has a compulsory Section A (short response) and Section B (extended response).</p>
+    <p data-lang="zh">Paper 1（不允许使用技术工具）与 Paper 2（要求使用技术工具）各 1 小时 30 分钟，各占 40%；两份试卷都有必答的 Section A（短答）和 Section B（长答）。</p>
+    <p data-lang="en">There is no Paper 3 at SL. The internal assessment, a mathematical exploration, is the remaining 20%. Practise every formula in this unit by hand with exact values, since Paper 1 allows no technology.</p>
+    <p data-lang="zh">SL 没有 Paper 3。其余 20% 是内部评估（<code>internal assessment</code>），即数学探究（<code>mathematical exploration</code>）。由于 Paper 1 不允许使用技术工具，本单元每个公式都要练到能用精确值手算。</p>
   </div>
 </section>
 
@@ -2465,6 +2601,7 @@ $$ u_n + d = r\, u_n \;\Longrightarrow\; d = (r - 1)\, u_n. $$
   <h2><span data-lang="en">Unit A1: Practice Quiz</span><span data-lang="zh">单元 A1：练习测验</span></h2>
   <p style="color: var(--text-secondary); margin-bottom: 20px;"><span data-lang="en">Ten mixed-difficulty items. Your score updates in real time at the top of the page. Aim for 8/10 before exam day.</span><span data-lang="zh">十道难度不一的题。得分实时显示在页面顶部。考前目标 8/10。</span></p>
 
+  <h3><span data-lang="en">Questions 1 to 5</span><span data-lang="zh">第 1 至 5 题</span></h3>
   <div class="quiz" data-answer="2">
     <div class="quiz-header">
       <div class="quiz-q"><span data-lang="en">1. In an arithmetic sequence, $u_3 = 10$ and $u_7 = 22$. Then $u_{15}$ equals:</span><span data-lang="zh">1. 某等差数列满足 $u_3 = 10$，$u_7 = 22$。则 $u_{15} = $</span></div>
@@ -2555,6 +2692,7 @@ $$ u_n + d = r\, u_n \;\Longrightarrow\; d = (r - 1)\, u_n. $$
     <button class="quiz-retry" onclick="retryQuiz(this)"><span data-lang="en">↻ Try Again</span><span data-lang="zh">↻ 重试</span></button>
   </div>
 
+  <h3><span data-lang="en">Questions 6 to 10</span><span data-lang="zh">第 6 至 10 题</span></h3>
   <div class="quiz" data-answer="2">
     <div class="quiz-header">
       <div class="quiz-q"><span data-lang="en">6. $0.\overline{27} = 0.272727\ldots$ as a fraction in lowest terms is:</span><span data-lang="zh">6. 将 $0.\overline{27} = 0.272727\ldots$ 化为最简分数为</span></div>
@@ -2575,14 +2713,14 @@ $$ u_n + d = r\, u_n \;\Longrightarrow\; d = (r - 1)\, u_n. $$
 
   <div class="quiz" data-answer="3">
     <div class="quiz-header">
-      <div class="quiz-q"><span data-lang="en">7. $\$8000$ is invested at $6\%$ p.a. compounded monthly. The balance after $4$ years is closest to:</span><span data-lang="zh">7. 将 $\$8000$ 以年利率 $6\%$ 按月计复利投资。$4$ 年后余额最接近</span></div>
+      <div class="quiz-q"><span data-lang="en">7. $8000$ dollars are invested at $6\%$ p.a. compounded monthly. The balance after $4$ years, in dollars, is closest to:</span><span data-lang="zh">7. 将 $8000$ 美元以年利率 $6\%$ 按月计复利投资。$4$ 年后余额（美元）最接近</span></div>
       <span class="quiz-number">Q7</span>
     </div>
     <div class="quiz-options">
-      <div class="quiz-opt" data-idx="0">$\$9000$</div>
-      <div class="quiz-opt" data-idx="1">$\$9500$</div>
-      <div class="quiz-opt" data-idx="2">$\$9920$</div>
-      <div class="quiz-opt" data-idx="3">$\$10\,164$</div>
+      <div class="quiz-opt" data-idx="0">$9000$</div>
+      <div class="quiz-opt" data-idx="1">$9500$</div>
+      <div class="quiz-opt" data-idx="2">$9920$</div>
+      <div class="quiz-opt" data-idx="3">$10\,164$</div>
     </div>
     <div class="quiz-explain correct-exp" data-lang="en">Correct! Per-period rate $0.06/12 = 0.005$, periods $48$. $A = 8000(1.005)^{48} \approx 8000 \cdot 1.27049 \approx 10164$.</div>
     <div class="quiz-explain correct-exp" data-lang="zh">正确！每期利率 $0.06/12 = 0.005$，期数 $48$。$A = 8000(1.005)^{48} \approx 8000 \cdot 1.27049 \approx 10164$。</div>
@@ -3162,6 +3300,12 @@ body.dr-locked{overflow:hidden;}
 .dr-cta:hover{text-decoration:underline;}
 @media (max-width:440px){#dr-card{padding:28px 22px 22px;}#dr-card h3{font-size:1.44rem;}}
 @media (prefers-reduced-motion:reduce){#dr-wall,#dr-card{animation:none;}#dr-email,#dr-btn{transition:none;}}
+#dr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+#dr-controls .dr-ctl{font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer;padding:7px 14px;min-height:36px;
+  color:var(--ink,#1a1a1a);background:var(--bg,#fff);border:1px solid var(--border,#d6d0d0);border-radius:999px;}
+#dr-controls .dr-ctl:hover{border-color:var(--accent,#623A39);color:var(--accent,#623A39);}
+#dr-controls .dr-ctl:focus-visible{outline:3px solid var(--accent,#623A39);outline-offset:2px;}
+#dr-controls .dr-ctl[hidden]{display:none;}
 </style>
 <script id="dr-freemium-gate-js">
 (function(){
@@ -3233,10 +3377,50 @@ body.dr-locked{overflow:hidden;}
       +   '<br>'+bl("Want 1-on-1 help?","需要一对一辅导？")+' '+cta("gate_wall_cta")+'</div>'
       + '</div>';
     document.body.appendChild(wall);
+    // After every load listener, so a Statistics bar built in the same pass wins.
+    setTimeout(function(){ controls(document.getElementById("dr-card")); }, 0);
+    document.addEventListener("keydown", trap);
     var em=document.getElementById("dr-email"); if(em){ try{ em.focus(); }catch(e){} }
     document.getElementById("dr-form").addEventListener("submit", submit);
   }
+  // The page's own language/theme/course toggles sit under the wall (most live in a
+  // fixed nav that is its own stacking context, so z-index cannot lift them out), so
+  // the dialog carries proxy buttons that click the native ones. AP Statistics may add
+  // its own bar (scripts/statistics_gate.py); skip when one exists, never build two.
+  function controls(card){
+    if(!card || !card.isConnected || document.getElementById("dr-controls")) return;
+    var bar=document.createElement("div"); bar.id="dr-controls";
+    [["langToggle","dr-ctl-lang"],["themeToggle","dr-ctl-theme"],["courseToggle","dr-ctl-course"]].forEach(function(ids){
+      var nat=document.getElementById(ids[0]); if(!nat) return;
+      var b=document.createElement("button"); b.type="button"; b.id=ids[1]; b.className="dr-ctl";
+      function sync(){
+        var c=nat.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+        b.innerHTML=c.innerHTML;
+        var lbl=nat.getAttribute("aria-label")||nat.getAttribute("title");
+        if(lbl) b.setAttribute("aria-label",lbl); else b.removeAttribute("aria-label");
+        b.hidden=nat.hidden;
+      }
+      b.addEventListener("click", function(){ nat.click(); sync(); });
+      sync(); bar.appendChild(b);
+      if(window.MutationObserver) new MutationObserver(sync).observe(nat,{childList:true,characterData:true,subtree:true,attributes:true});
+    });
+    if(bar.children.length) card.insertBefore(bar, card.firstChild);
+  }
+  // aria-modal: keep Tab focus inside the dialog while the page is locked.
+  function trap(e){
+    if(e.key!=="Tab" || !document.body.classList.contains("dr-locked")) return;
+    var card=document.getElementById("dr-card"); if(!card) return;
+    var f=Array.prototype.filter.call(card.querySelectorAll("a[href],button,input"), function(n){
+      return !n.disabled && n.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], a=document.activeElement;
+    if(!card.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+    else if(e.shiftKey && a===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
   function reveal(){
+    document.removeEventListener("keydown", trap);
     document.querySelectorAll(".dr-hidden").forEach(function(el){el.classList.remove("dr-hidden");});
     document.body.classList.remove("dr-locked");
     var w=document.getElementById("dr-wall"); if(w) w.remove();
