@@ -35,7 +35,7 @@
   --bg-card: #FFFFFF;
   --text: #0F0F0F;
   --text-secondary: #585858;
-  --accent: #623A39; --pop: #0099FF; --pop-light: #E8F4FF; --ink: #0F0F0F;
+  --link-aa: #006FD6; --accent: #623A39; --pop: #0099FF; --pop-light: #E8F4FF; --ink: #0F0F0F;
   --accent-light: #E8DCD9;
   --accent-dark: #4C2D2C;
   --green: #2E6B4F;
@@ -62,7 +62,7 @@
   --bg-card: #1A1A1A;
   --text: #FAFAFA;
   --text-secondary: #A0A0A0;
-  --accent: #C87070; --pop: #4DB2FF; --pop-light: #12283A; --ink: #FAFAFA;
+  --link-aa: #4DB2FF; --accent: #C87070; --pop: #4DB2FF; --pop-light: #12283A; --ink: #FAFAFA;
   --accent-light: #3A1818;
   --accent-dark: #E89090;
   --green: #5CB88A;
@@ -320,6 +320,24 @@ body.lang-zh [data-zh-ready="false"] { display: none; }
   white-space: nowrap;
 }
 
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.card__courses {
+  margin: 2px 0 8px;
+  font-size: 0.78rem; line-height: 1.4;
+  color: var(--text-secondary);
+}
+.card__course { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.subject-group__toggle:has(.subject-group__scope) { flex-wrap: wrap; }
+.subject-group__scope {
+  flex: 1 0 100%;
+  padding-left: 36px;
+  font-size: 0.8rem; line-height: 1.4;
+  color: var(--text-secondary);
+}
+
 .subject-group__body {
   padding: 0 22px 22px;
 }
@@ -550,7 +568,7 @@ footer {
 .hero-cta__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hero-cta__note { margin: 13px auto 0; max-width: 54ch; font-size: 0.86rem; color: var(--text-secondary); }
 .footer-cta { font-size: 0.92rem; text-transform: none; letter-spacing: 0; margin-bottom: 14px; }
-.footer-cta a { color: var(--pop); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--pop); }
+.footer-cta a { color: var(--link-aa); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--link-aa); }
 .footer-cta a:hover { opacity: 0.8; }
 
 /* Responsive */
@@ -572,6 +590,88 @@ footer {
   .hero-cta { margin-top: 8px; }
   .notes-access__row { flex-direction: column; }
   .notes-access button { width: 100%; }
+}
+/* Skip link (F5): hidden until keyboard focus */
+.skip-link { position: absolute; left: 12px; top: -64px; z-index: 300; padding: 10px 16px; border-radius: var(--catalog-radius); background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; }
+.skip-link:focus, .skip-link:focus-visible { top: 8px; outline: 3px solid var(--link-aa); outline-offset: 2px; }
+
+/* Phones (F2): search + tier pills first, then the access form; same DOM order */
+@media (max-width: 520px) {
+  .wrap { padding-top: 64px; }
+  .hero { display: flex; flex-direction: column; padding: 10px 14px; margin-bottom: 8px; }
+  .hero-overline { order: 0; margin-bottom: 0; font-size: .72rem; }
+  .hero h1 { order: 1; font-size: 1.7rem; margin-bottom: 4px; }
+  .hero-sub { order: 2; font-size: .95rem; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .catalog-search { order: 3; margin-top: 8px; }
+  .catalog-search label { margin-bottom: 4px; }
+  .catalog-search input { padding: 6px 0; }
+  .search-status { margin-top: 4px; min-height: 0; font-size: .8rem; }
+  .tier-nav { order: 4; margin-top: 6px; gap: 6px; }
+  .tier-pill { padding: 4px 10px 4px 8px; }
+  .notes-access { order: 5; margin-top: 10px; }
+  .notes-access label { margin-bottom: 4px; }
+  .notes-access__row { gap: 6px; }
+  .notes-access__help { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; margin-top: 6px; font-size: .8rem; line-height: 1.4; }
+  .notes-access__status { margin-top: 2px; min-height: 0; }
+  .hero-stats { order: 6; display: none; }
+  .hero-cta { order: 7; margin-top: 4px; }
+  .hero .hero-cta__note { display: none; }
+  .hero-cta__btn { padding: 4px 0; }
+  .tier__head { margin-bottom: 14px; padding-bottom: 10px; }
+}
+/* ── Main-site structure over the original palette (owner, 2026-11-15) ──
+   Colours, hero, cards, tiers and fonts above are the original design (owner, 2026-11-23: keep
+   the original fonts). This layer only adds the main site's nav links and footer columns. */
+body.lang-zh .nav-link { letter-spacing: 0; }
+
+.top-nav { height: 64px; }
+.nav-left { min-width: 0; }
+.nav-wordmark {
+  font-style: normal; font-weight: 700; font-size: 1.2rem; letter-spacing: -0.04em;
+  color: var(--accent); text-decoration: none; white-space: nowrap;
+}
+.nav-wordmark:hover { text-decoration: underline; text-underline-offset: 4px; }
+.nav-links { display: flex; align-items: center; gap: 22px; margin-right: 10px; }
+.nav-link {
+  font-size: 0.98rem; font-weight: 500; letter-spacing: -0.01em;
+  color: var(--text-secondary); text-decoration: none; white-space: nowrap;
+  transition: color 0.18s;
+}
+.nav-link:hover { color: var(--accent); }
+.nav-link[aria-current="page"] { color: var(--accent); font-weight: 600; }
+.nav-btn { text-decoration: none; white-space: nowrap; }
+.nav-btn--solid { background: var(--accent); border-color: var(--accent); color: #fff; }
+[data-theme="dark"] .nav-btn--solid { color: #0F0F0F; }
+.nav-btn--solid:hover { background: var(--accent); border-color: var(--accent); filter: brightness(1.12); }
+.nav-site-link { display: none; }
+.nav-wordmark:focus-visible, .nav-link:focus-visible, .nav-btn:focus-visible { outline: 2px solid var(--link-aa); outline-offset: 3px; border-radius: 6px; }
+
+footer {
+  padding: 36px 0 0; font-size: 0.95rem;
+  text-align: left; letter-spacing: 0; text-transform: none;
+}
+.footer-cta { margin: 0 0 32px; text-align: center; font-size: 1rem; color: var(--text); }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 28px; }
+.footer-brand__name { margin: 0 0 10px; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.03em; color: var(--accent); }
+.footer-col p { margin: 0 0 10px; }
+.footer-col__title { margin: 0 0 14px; font-size: 1rem; font-weight: 600; color: var(--text); }
+.footer-col a { color: inherit; text-decoration: none; }
+.footer-col a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.footer-col a:focus-visible { outline: 2px solid var(--link-aa); outline-offset: 2px; border-radius: 4px; }
+.footer-legal { margin: 28px 0 0; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.85rem; text-align: center; }
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-site-link { display: inline-block; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .top-nav { height: 56px; padding: 0 14px; }
+  .nav-group { gap: 6px; }
+  .nav-btn { padding: 6px 10px; }
+}
+@media (max-width: 520px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 20px; }
 }
 
 </style>
@@ -664,45 +764,45 @@ footer {
       <div class="card__num"><span data-lang="en">Unit A4</span><span data-lang="zh">单元 A4</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Derivatives of Transcendental Functions</span><span data-lang="zh">超越函数的导数</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_A4_Derivatives_of_Transcendental_Functions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_A4_Derivatives_of_Transcendental_Functions_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_A4_Derivatives_of_Transcendental_Functions_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_A4_Derivatives_of_Transcendental_Functions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_A4_Derivatives_of_Transcendental_Functions_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_A4_Derivatives_of_Transcendental_Functions_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit A5</span><span data-lang="zh">单元 A5</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Implicit Differentiation and Related Rates</span><span data-lang="zh">隐函数求导与相关变化率</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_A5_Implicit_Differentiation_and_Related_Rates.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_A5_Implicit_Differentiation_and_Related_Rates_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_A5_Implicit_Differentiation_and_Related_Rates_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_A5_Implicit_Differentiation_and_Related_Rates.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_A5_Implicit_Differentiation_and_Related_Rates_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_A5_Implicit_Differentiation_and_Related_Rates_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit A6</span><span data-lang="zh">单元 A6</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Linear Approximation, Differentials, and L’Hopital</span><span data-lang="zh">线性近似、微分与洛必达</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_A6_Linear_Approximation_and_LHopital.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_A6_Linear_Approximation_and_LHopital_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_A6_Linear_Approximation_and_LHopital_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_A6_Linear_Approximation_and_LHopital.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_A6_Linear_Approximation_and_LHopital_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_A6_Linear_Approximation_and_LHopital_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit A7</span><span data-lang="zh">单元 A7</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Curve Sketching and Optimization</span><span data-lang="zh">曲线描绘与最优化</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_A7_Curve_Sketching_and_Optimization.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_A7_Curve_Sketching_and_Optimization_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_A7_Curve_Sketching_and_Optimization_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_A7_Curve_Sketching_and_Optimization.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_A7_Curve_Sketching_and_Optimization_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_A7_Curve_Sketching_and_Optimization_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit A8</span><span data-lang="zh">单元 A8</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Antiderivatives and the Definite Integral</span><span data-lang="zh">原函数与定积分</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_A8_Antiderivatives_and_the_Definite_Integral.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_A8_Antiderivatives_and_the_Definite_Integral_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_A8_Antiderivatives_and_the_Definite_Integral_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_A8_Antiderivatives_and_the_Definite_Integral.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_A8_Antiderivatives_and_the_Definite_Integral_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_A8_Antiderivatives_and_the_Definite_Integral_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
           </div>
@@ -748,45 +848,45 @@ footer {
       <div class="card__num"><span data-lang="en">Unit B4</span><span data-lang="zh">单元 B4</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Applications of Integration: Area, Volume, Arc Length</span><span data-lang="zh">积分的应用——面积、体积、弧长</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_B4_Applications_of_Integration.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B4_Applications_of_Integration_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B4_Applications_of_Integration_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_B4_Applications_of_Integration.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B4_Applications_of_Integration_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B4_Applications_of_Integration_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit B5</span><span data-lang="zh">单元 B5</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Further Applications: Work, Center of Mass, Probability</span><span data-lang="zh">积分的进一步应用：功、质心、概率</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_B5_Further_Applications.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B5_Further_Applications_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B5_Further_Applications_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_B5_Further_Applications.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B5_Further_Applications_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B5_Further_Applications_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit B6</span><span data-lang="zh">单元 B6</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Sequences and Infinite Series</span><span data-lang="zh">数列（sequence）与无穷级数（series）</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_B6_Sequences_and_Infinite_Series.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B6_Sequences_and_Infinite_Series_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B6_Sequences_and_Infinite_Series_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_B6_Sequences_and_Infinite_Series.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B6_Sequences_and_Infinite_Series_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B6_Sequences_and_Infinite_Series_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit B7</span><span data-lang="zh">单元 B7</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Power, Taylor, and Maclaurin Series</span><span data-lang="zh">幂级数、泰勒级数与麦克劳林级数</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_B7_Power_Taylor_and_Maclaurin_Series.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B7_Power_Taylor_and_Maclaurin_Series_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B7_Power_Taylor_and_Maclaurin_Series_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_B7_Power_Taylor_and_Maclaurin_Series.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B7_Power_Taylor_and_Maclaurin_Series_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B7_Power_Taylor_and_Maclaurin_Series_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit B8</span><span data-lang="zh">单元 B8</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Parametric Equations and Polar Coordinates</span><span data-lang="zh">参数方程与极坐标</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_B8_Parametric_Equations_and_Polar_Coordinates.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B8_Parametric_Equations_and_Polar_Coordinates_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B8_Parametric_Equations_and_Polar_Coordinates_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_B8_Parametric_Equations_and_Polar_Coordinates.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_B8_Parametric_Equations_and_Polar_Coordinates_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_B8_Parametric_Equations_and_Polar_Coordinates_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
           </div>
@@ -832,45 +932,45 @@ footer {
       <div class="card__num"><span data-lang="en">Unit C4</span><span data-lang="zh">单元 C4</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Directional Derivatives, Tangent Planes, Linearization</span><span data-lang="zh">方向导数（directionalderivative）、切平面（tangentplane）与线性化（linearization）</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_C4_Directional_Derivatives_and_Tangent_Planes.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C4_Directional_Derivatives_and_Tangent_Planes_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C4_Directional_Derivatives_and_Tangent_Planes_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_C4_Directional_Derivatives_and_Tangent_Planes.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C4_Directional_Derivatives_and_Tangent_Planes_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C4_Directional_Derivatives_and_Tangent_Planes_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit C5</span><span data-lang="zh">单元 C5</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Optimization and Lagrange Multipliers</span><span data-lang="zh">最优化与拉格朗日乘数</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_C5_Optimization_and_Lagrange_Multipliers.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C5_Optimization_and_Lagrange_Multipliers_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C5_Optimization_and_Lagrange_Multipliers_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_C5_Optimization_and_Lagrange_Multipliers.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C5_Optimization_and_Lagrange_Multipliers_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C5_Optimization_and_Lagrange_Multipliers_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit C6</span><span data-lang="zh">单元 C6</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Multiple Integrals</span><span data-lang="zh">多重积分</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_C6_Multiple_Integrals.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C6_Multiple_Integrals_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C6_Multiple_Integrals_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_C6_Multiple_Integrals.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C6_Multiple_Integrals_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C6_Multiple_Integrals_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit C7</span><span data-lang="zh">单元 C7</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Vector Fields, Line Integrals, and Green&#x27;s Theorem</span><span data-lang="zh">向量场、线积分与格林定理</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_C7_Line_Integrals_and_Greens_Theorem.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C7_Line_Integrals_and_Greens_Theorem_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C7_Line_Integrals_and_Greens_Theorem_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_C7_Line_Integrals_and_Greens_Theorem.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C7_Line_Integrals_and_Greens_Theorem_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C7_Line_Integrals_and_Greens_Theorem_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit C8</span><span data-lang="zh">单元 C8</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Surface Integrals, Stokes’, and the Divergence Theorem</span><span data-lang="zh">曲面积分（surfaceintegral）、斯托克斯定理（Stokes&#x27;theorem）与散度定理（divergencetheorem）</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_C8_Surface_Integrals_Stokes_and_Divergence.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C8_Surface_Integrals_Stokes_and_Divergence_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C8_Surface_Integrals_Stokes_and_Divergence_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_C8_Surface_Integrals_Stokes_and_Divergence.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_C8_Surface_Integrals_Stokes_and_Divergence_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_C8_Surface_Integrals_Stokes_and_Divergence_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
           </div>
@@ -916,45 +1016,45 @@ footer {
       <div class="card__num"><span data-lang="en">Unit D4</span><span data-lang="zh">单元 D4</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title">Nonhomogeneous Second-Order ODEs</h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_D4_Nonhomogeneous_Second_Order_ODEs.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D4_Nonhomogeneous_Second_Order_ODEs_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D4_Nonhomogeneous_Second_Order_ODEs_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_D4_Nonhomogeneous_Second_Order_ODEs.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D4_Nonhomogeneous_Second_Order_ODEs_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D4_Nonhomogeneous_Second_Order_ODEs_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit D5</span><span data-lang="zh">单元 D5</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Mechanical and Electrical Vibrations</span><span data-lang="zh">机械振动与电学振动</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_D5_Mechanical_and_Electrical_Vibrations.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D5_Mechanical_and_Electrical_Vibrations_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D5_Mechanical_and_Electrical_Vibrations_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_D5_Mechanical_and_Electrical_Vibrations.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D5_Mechanical_and_Electrical_Vibrations_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D5_Mechanical_and_Electrical_Vibrations_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit D6</span><span data-lang="zh">单元 D6</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title">The Laplace Transform</h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_D6_The_Laplace_Transform.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D6_The_Laplace_Transform_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D6_The_Laplace_Transform_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_D6_The_Laplace_Transform.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D6_The_Laplace_Transform_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D6_The_Laplace_Transform_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit D7</span><span data-lang="zh">单元 D7</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Systems of First-Order Linear ODEs</span><span data-lang="zh">一阶线性微分方程组</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_D7_Systems_of_First_Order_Linear_ODEs.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D7_Systems_of_First_Order_Linear_ODEs_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D7_Systems_of_First_Order_Linear_ODEs_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_D7_Systems_of_First_Order_Linear_ODEs.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D7_Systems_of_First_Order_Linear_ODEs_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D7_Systems_of_First_Order_Linear_ODEs_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
     <article class="card card--locked">
       <div class="card__num"><span data-lang="en">Unit D8</span><span data-lang="zh">单元 D8</span> <span class="card__lock" aria-hidden="true">&#128274;</span></div>
       <h3 class="card__title"><span data-lang="en">Series Solutions and Numerical Methods</span><span data-lang="zh">级数解与数值方法</span></h3>
       <div class="card__docs">
-        <a class="card__doc is-gated" href="Study%20Guides/Unit_D8_Series_Solutions_and_Numerical_Methods.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D8_Series_Solutions_and_Numerical_Methods_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D8_Series_Solutions_and_Numerical_Methods_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Study%20Guides/Unit_D8_Series_Solutions_and_Numerical_Methods.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Study guide</span><span data-lang="zh">学习指南</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Unit_D8_Series_Solutions_and_Numerical_Methods_Practice.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Practice</span><span data-lang="zh">练习</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="card__doc is-gated" href="Practice%20Questions/Solutions/Unit_D8_Series_Solutions_and_Numerical_Methods_Solutions.html"><span class="card__doc-lock" aria-hidden="true">&#128274;</span> <span data-lang="en">Solutions</span><span data-lang="zh">解答</span> <span class="sr-only"><span data-lang="en">(locked, free with email)</span><span data-lang="zh">（需邮箱解锁）</span></span><span class="card__doc-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
           </div>

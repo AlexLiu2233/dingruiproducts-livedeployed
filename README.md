@@ -4,7 +4,7 @@
 
 📖 **Read online:** <https://notes.dingruischolars.com>  
 <!-- catalog-stats:start -->
-🗂️ **Full catalog:** [PRODUCTS.md](PRODUCTS.md) lists all 668 products across 18 courses and shows which ones are free.
+🗂️ **Full catalog:** [PRODUCTS.md](PRODUCTS.md) lists all 726 products across 18 courses and shows which ones are free.
 <!-- catalog-stats:end -->
 ✍️ **Get full access:** [Sign up](https://www.dingruischolars.com/signup) · [中文报名](https://www.dingruischolars.com/signup-ch)
 
@@ -45,14 +45,14 @@ Every page is one self-contained web app:
 <!-- counts:start -->
 | Course | 🆓 Free preview | 🔒 Unlockable | Total |
 |---|---:|---:|---:|
-| AP Calculus | 9 | 21 | 30 |
+| AP Calculus | 12 | 24 | 36 |
 | AP CSA | 11 | 5 | 16 |
 | AP CSP | 15 | 6 | 21 |
 | AP Physics | 9 | 15 | 24 |
 | AP Physics C E&M | 18 | 12 | 30 |
 | AP Statistics | 18 | 30 | 48 |
 | IB Math HL | 10 | 57 | 67 |
-| IB Math AI HL | 4 | 23 | 27 |
+| IB Math AI HL | 10 | 69 | 79 |
 | IB Physics HL | 10 | 63 | 73 |
 | IB Chemistry HL | 12 | 18 | 30 |
 | High School Math | 9 | 36 | 45 |
@@ -63,7 +63,7 @@ Every page is one self-contained web app:
 | University Calculus | 36 | 60 | 96 |
 | ACT Math | 3 | 1 | 4 |
 | SAT Math | 3 | 1 | 4 |
-| **Total** | **203** | **465** | **668** |
+| **Total** | **212** | **514** | **726** |
 <!-- counts:end -->
 
 The first 3 units of every course are **free**, with no account needed. The rest of the catalog unlocks on the live site with an approved student email. For a unit-by-unit list, see **[PRODUCTS.md](PRODUCTS.md)**.

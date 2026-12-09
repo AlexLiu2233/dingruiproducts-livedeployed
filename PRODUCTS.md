@@ -13,7 +13,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | ACT Math | 3 | 1 | 4 |
 | AP CSA | 11 | 5 | 16 |
 | AP CSP | 15 | 6 | 21 |
-| AP Calculus | 9 | 21 | 30 |
+| AP Calculus | 12 | 24 | 36 |
 | AP Physics | 9 | 15 | 24 |
 | AP Physics C E&M | 18 | 12 | 30 |
 | AP Statistics | 18 | 30 | 48 |
@@ -23,12 +23,12 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | High School Math | 9 | 36 | 45 |
 | High School Physics | 9 | 27 | 36 |
 | IB Chemistry HL | 12 | 18 | 30 |
-| IB Math AI HL | 4 | 23 | 27 |
+| IB Math AI HL | 10 | 69 | 79 |
 | IB Math HL | 10 | 57 | 67 |
 | IB Physics HL | 10 | 63 | 73 |
 | SAT Math | 3 | 1 | 4 |
 | University Calculus | 36 | 60 | 96 |
-| **Grand total** | **203** | **465** | **668** |
+| **Grand total** | **212** | **514** | **726** |
 
 ## Legend
 
@@ -156,6 +156,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit 1: Limits and Continuity](https://notes.dingruischolars.com/AP%20Calculus/Study%20Guides/Unit_1_Limits_and_Continuity.html) | Study Guide | 🆓 Free preview |
 | [Chapter 1: Limits & Continuity, AP-Style Practice](https://notes.dingruischolars.com/AP%20Calculus/Practice%20Questions/Unit_1_Limits_and_Continuity_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
 | [Chapter 1: Limits & Continuity, Worked Solutions](https://notes.dingruischolars.com/AP%20Calculus/Practice%20Questions/Solutions/Unit_1_Limits_and_Continuity_Solutions.html) | Solutions | 🆓 Free preview |
+| [AP Calculus](https://notes.dingruischolars.com/AP%20Calculus/Runners/calc-u1-limit-explorer.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 2: Differentiation: Definition and Fundamental Properties
 
@@ -164,6 +165,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit 2: Differentiation: Definition and Fundamental Properties](https://notes.dingruischolars.com/AP%20Calculus/Study%20Guides/Unit_2_Differentiation_Definition_Fundamental_Properties.html) | Study Guide | 🆓 Free preview |
 | [Chapter 2 Differentiation - AP-Style Practice](https://notes.dingruischolars.com/AP%20Calculus/Practice%20Questions/Unit_2_Differentiation_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
 | [Chapter 2: Differentiation, Worked Solutions](https://notes.dingruischolars.com/AP%20Calculus/Practice%20Questions/Solutions/Unit_2_Differentiation_Solutions.html) | Solutions | 🆓 Free preview |
+| [AP Calculus](https://notes.dingruischolars.com/AP%20Calculus/Runners/calc-u2-derivative-secant-tangent.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 3: Composite, Implicit, and Inverse Functions
 
@@ -172,6 +174,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit 3: Composite, Implicit, and Inverse Functions](https://notes.dingruischolars.com/AP%20Calculus/Study%20Guides/Unit_3_Composite__Implicit____Inverse_Functions.html) | Study Guide | 🆓 Free preview |
 | [Chapter 3: Composite, Implicit & Inverse, AP-Style Practice](https://notes.dingruischolars.com/AP%20Calculus/Practice%20Questions/Unit_3_Composite_Implicit_Inverse_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
 | [Chapter 3: Composite, Implicit & Inverse, Worked Solutions](https://notes.dingruischolars.com/AP%20Calculus/Practice%20Questions/Solutions/Unit_3_Composite_Implicit_Inverse_Solutions.html) | Solutions | 🆓 Free preview |
+| [AP Calculus](https://notes.dingruischolars.com/AP%20Calculus/Runners/calc-u3-chain-rule-stepper.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 4: Contextual Applications of Differentiation
 
@@ -196,6 +199,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | Unit 6: Integration and Accumulation of Change | Study Guide | 🔒 Unlockable |
 | Chapter 6: Integration & Accumulation of Change - AP-Style Practice | Practice Questions | 🔒 Unlockable |
 | Chapter 6: Integration & Accumulation of Change, Worked Solutions | Solutions | 🔒 Unlockable |
+| AP Calculus | Code Runner | 🔒 Unlockable |
 
 ### Unit 7: Differential Equations
 
@@ -204,6 +208,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | Unit 7: Differential Equations | Study Guide | 🔒 Unlockable |
 | Chapter 7: Differential Equations, AP-Style Practice | Practice Questions | 🔒 Unlockable |
 | Chapter 7: Differential Equations, Worked Solutions | Solutions | 🔒 Unlockable |
+| AP Calculus | Code Runner | 🔒 Unlockable |
 
 ### Unit 8: Applications of Integration
 
@@ -228,6 +233,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | Unit 10: Infinite Sequences and Series | Study Guide | 🔒 Unlockable |
 | Chapter 10: Sequences & Series, AP-Style Practice | Practice Questions | 🔒 Unlockable |
 | Chapter 10: Sequences & Series, Worked Solutions | Solutions | 🔒 Unlockable |
+| AP Calculus | Code Runner | 🔒 Unlockable |
 
 ## AP Physics
 
@@ -1109,66 +1115,88 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | Product | Type | Tier |
 |---|---|---|
 | Unit A1: Representation of Functions | Study Guide | 🔒 Unlockable |
+| Unit A1: Representation of Functions — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit A1: Representation of Functions — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit A2: Polynomial Models
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit A2: Polynomial Models | Study Guide | 🔒 Unlockable |
+| Unit A2: Polynomial Models — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit A2: Polynomial Models — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit A3: Functions with Asymptotes
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit A3: Functions with Asymptotes | Study Guide | 🔒 Unlockable |
+| Unit A3: Functions with Asymptotes — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit A3: Functions with Asymptotes — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit A4: Trigonometric Functions
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit A4: Trigonometric Functions | Study Guide | 🔒 Unlockable |
+| Unit A4: Trigonometric Functions — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit A4: Trigonometric Functions — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit A5: Piecewise Functions
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit A5: Piecewise Functions | Study Guide | 🔒 Unlockable |
+| Unit A5: Piecewise Functions — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit A5: Piecewise Functions — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit A6: Transformations of Graphs
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit A6: Transformations of Graphs | Study Guide | 🔒 Unlockable |
+| Unit A6: Transformations of Graphs — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit A6: Transformations of Graphs — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit B1: Approximation and Error
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit B1: Approximation and Error | Study Guide | 🔒 Unlockable |
+| Unit B1: Approximation and Error — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit B1: Approximation and Error — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit B2: Sequences and Series
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit B2: Sequences and Series | Study Guide | 🔒 Unlockable |
+| Unit B2: Sequences and Series — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit B2: Sequences and Series — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit B3: Financial Mathematics
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit B3: Financial Mathematics | Study Guide | 🔒 Unlockable |
+| Unit B3: Financial Mathematics — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit B3: Financial Mathematics — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit B4: Exponentials and Logarithms
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit B4: Exponentials and Logarithms | Study Guide | 🔒 Unlockable |
+| Unit B4: Exponentials and Logarithms — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit B4: Exponentials and Logarithms — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit B5: Matrices and Markov Chains
 
 | Product | Type | Tier |
 |---|---|---|
 | [Unit B5: Matrices and Markov Chains](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Study%20Guides/Unit_B5_Matrices_and_Markov_Chains.html) | Study Guide | 🆓 Free preview |
+| [Unit B5: Matrices and Markov Chains — IB-Style Practice](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Practice%20Questions/Unit_B5_Matrices_and_Markov_Chains_Practice.html) | Practice Questions | 🆓 Free preview |
+| [Unit B5: Matrices and Markov Chains — Solutions](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Practice%20Questions/Solutions/Unit_B5_Matrices_and_Markov_Chains_Solutions.html) | Solutions | 🆓 Free preview |
 | [IB Math AI HL](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Runners/ibmath-ai-b5-markov-explorer.html) | Code Runner | 🆓 Free preview |
 
 ### Unit C1: Straight Line Geometry
@@ -1176,90 +1204,120 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | Product | Type | Tier |
 |---|---|---|
 | Unit C1: Straight Line Geometry | Study Guide | 🔒 Unlockable |
+| Unit C1: Straight Line Geometry — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit C1: Straight Line Geometry — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit C2: Surface Areas, Volumes and Circles
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit C2: Surface Areas, Volumes and Circles | Study Guide | 🔒 Unlockable |
+| Unit C2: Surface Areas, Volumes and Circles — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit C2: Surface Areas, Volumes and Circles — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit C3: Trigonometry and its Applications
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit C3: Trigonometry and its Applications | Study Guide | 🔒 Unlockable |
+| Unit C3: Trigonometry and Applications — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit C3: Trigonometry and Applications — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit C4: Vectors and Kinematics
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit C4: Vectors and Kinematics | Study Guide | 🔒 Unlockable |
+| Unit C4: Vectors and Kinematics — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit C4: Vectors and Kinematics — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit C5: Graph Theory
 
 | Product | Type | Tier |
 |---|---|---|
 | [Unit C5: Graph Theory](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Study%20Guides/Unit_C5_Graph_Theory.html) | Study Guide | 🆓 Free preview |
+| [Unit C5: Graph Theory — IB-Style Practice](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Practice%20Questions/Unit_C5_Graph_Theory_Practice.html) | Practice Questions | 🆓 Free preview |
+| [Unit C5: Graph Theory — Solutions](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Practice%20Questions/Solutions/Unit_C5_Graph_Theory_Solutions.html) | Solutions | 🆓 Free preview |
 
 ### Unit D1: Univariate Data and Sampling
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit D1: Univariate Data and Sampling | Study Guide | 🔒 Unlockable |
+| Unit D1: Univariate Data and Sampling — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit D1: Univariate Data and Sampling — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit D2: Bivariate Data
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit D2: Bivariate Data | Study Guide | 🔒 Unlockable |
+| Unit D2: Bivariate Data — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit D2: Bivariate Data — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit D3: Probability
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit D3: Probability | Study Guide | 🔒 Unlockable |
+| Unit D3: Probability — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit D3: Probability — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit D4: Probability Distributions
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit D4: Probability Distributions | Study Guide | 🔒 Unlockable |
+| Unit D4: Probability Distributions — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit D4: Probability Distributions — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit D5: Inferential Statistics
 
 | Product | Type | Tier |
 |---|---|---|
 | [Unit D5: Inferential Statistics](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Study%20Guides/Unit_D5_Inferential_Statistics.html) | Study Guide | 🆓 Free preview |
+| [Unit D5: Inferential Statistics — IB-Style Practice](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Practice%20Questions/Unit_D5_Inferential_Statistics_Practice.html) | Practice Questions | 🆓 Free preview |
+| [Unit D5: Inferential Statistics — Solutions](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Practice%20Questions/Solutions/Unit_D5_Inferential_Statistics_Solutions.html) | Solutions | 🆓 Free preview |
 
 ### Unit E1: Principles of Differential Calculus
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit E1: Principles of Differential Calculus | Study Guide | 🔒 Unlockable |
+| Unit E1: Principles of Differential Calculus — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit E1: Principles of Differential Calculus — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit E2: Differentiation Techniques
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit E2: Differentiation Techniques | Study Guide | 🔒 Unlockable |
+| Unit E2: Differentiation Techniques — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit E2: Differentiation Techniques — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit E3: Integration Techniques
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit E3: Integration Techniques | Study Guide | 🔒 Unlockable |
+| Unit E3: Integration Techniques — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit E3: Integration Techniques — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit E4: Calculus Problem Solving
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit E4: Calculus Problem Solving | Study Guide | 🔒 Unlockable |
+| Unit E4: Calculus Problem Solving — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit E4: Calculus Problem Solving — Solutions | Solutions | 🔒 Unlockable |
 
 ### Unit E5: Differential Equations and Modelling
 
 | Product | Type | Tier |
 |---|---|---|
 | Unit E5: Differential Equations and Modelling | Study Guide | 🔒 Unlockable |
+| Unit E5: Differential Equations and Modelling — IB-Style Practice | Practice Questions | 🔒 Unlockable |
+| Unit E5: Differential Equations and Modelling — Solutions | Solutions | 🔒 Unlockable |
 
 ## IB Math HL
 

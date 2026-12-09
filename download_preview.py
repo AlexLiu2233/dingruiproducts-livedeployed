@@ -40,15 +40,31 @@ Usage
     --port N     Port for --serve (or for the "next step" instructions printed
                  without --serve). Default: 8000
     --force      Re-download every file even if it already exists locally.
+    --no-revalidate
+                 Trust files already on disk without asking the site whether
+                 they changed (fully offline re-runs; may keep stale copies).
+
+Re-running and staleness
+------------------------
+The site is redeployed whenever notes change, so a copy saved last month can
+be out of date. On a re-run, every file already on disk is revalidated with a
+conditional request (If-None-Match / If-Modified-Since, using the ETag and
+Last-Modified the site sent last time, kept in DEST/.dingrui-preview-cache.json).
+Unchanged files cost one small "304 Not Modified" reply and are not downloaded
+again; changed files are replaced. Files are written to a temporary name and
+renamed into place, so an interrupted run never leaves a half-written page
+that a later run would mistake for a finished one.
 
 Requires only the Python standard library. Python 3.8+, any OS.
 """
+
 from __future__ import annotations
 
 import argparse
 import functools
 import html.parser
 import http.server
+import json
 import os
 import re
 import sys
@@ -60,6 +76,7 @@ import urllib.request
 DEFAULT_SITE = "https://notes.dingruischolars.com"
 DEFAULT_DEST = "dingrui-preview"
 MANIFEST_NAME = "preview-manifest.json"
+CACHE_NAME = ".dingrui-preview-cache.json"
 RETRIES = 3
 RETRY_SLEEP_SECONDS = 1.0
 TIMEOUT_SECONDS = 20
@@ -71,7 +88,15 @@ TIMEOUT_SECONDS = 20
 # why the legacy .woff/.ttf/.otf/.eot @font-face fallbacks are filtered out
 # before we ever queue them, rather than left to 404 here).
 ASSET_EXTENSIONS = (
-    ".css", ".js", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico", ".gif",
+    ".css",
+    ".js",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".svg",
+    ".ico",
+    ".gif",
     ".woff2",
 )
 
@@ -194,6 +219,22 @@ def repo_path_to_url(site, repo_path):
     return site.rstrip("/") + "/" + encoded
 
 
+def safe_repo_path(repo_path):
+    """Return `repo_path` if it is a clean relative posix path, else None.
+
+    Manifest entries come from the network, so a path such as "../x",
+    "/etc/x", "C:/x" or one with backslashes must never be turned into a
+    local filename outside DEST."""
+    if not isinstance(repo_path, str) or not repo_path:
+        return None
+    if "\\" in repo_path or repo_path.startswith("/") or re.match(r"^[A-Za-z]:", repo_path):
+        return None
+    parts = repo_path.split("/")
+    if any(seg in ("", ".", "..") for seg in parts):
+        return None
+    return repo_path
+
+
 def local_fs_path(dest, repo_path):
     return os.path.join(dest, *repo_path.split("/"))
 
@@ -213,48 +254,134 @@ def winlong(path):
     return "\\\\?\\" + abs_path
 
 
-def fetch(url):
-    """GET url, returning raw bytes. Raises on failure after caller retries."""
-    req = urllib.request.Request(url, headers={"User-Agent": "dingrui-preview-downloader/1.0"})
-    with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
-        return resp.read()
+NOT_MODIFIED = object()  # sentinel body for a 304 reply
 
 
-def fetch_with_retries(url, retries=RETRIES):
+def fetch(url, validators=None):
+    """GET url; return (body_bytes_or_NOT_MODIFIED, response_validators).
+
+    `validators` is a dict that may hold "etag" / "last_modified" from an
+    earlier reply; they are sent as a conditional request so an unchanged
+    file costs a 304 instead of a full download. Raises on failure."""
+    headers = {"User-Agent": "dingrui-preview-downloader/1.1"}
+    if validators:
+        if validators.get("etag"):
+            headers["If-None-Match"] = validators["etag"]
+        if validators.get("last_modified"):
+            headers["If-Modified-Since"] = validators["last_modified"]
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
+            body = resp.read()
+            info = resp.headers
+    except urllib.error.HTTPError as exc:
+        if exc.code == 304:
+            return NOT_MODIFIED, dict(validators or {})
+        raise
+    got = {}
+    if info.get("ETag"):
+        got["etag"] = info.get("ETag")
+    if info.get("Last-Modified"):
+        got["last_modified"] = info.get("Last-Modified")
+    return body, got
+
+
+def fetch_with_retries(url, retries=RETRIES, validators=None):
+    """Return (body, validators, error); body may be NOT_MODIFIED."""
     last_err = None
     for attempt in range(1, retries + 1):
         try:
-            return fetch(url), None
-        except (urllib.error.URLError, urllib.error.HTTPError, OSError) as exc:
+            body, got = fetch(url, validators)
+            return body, got, None
+        except urllib.error.HTTPError as exc:
+            last_err = exc
+            if 400 <= exc.code < 500 and exc.code not in (408, 429):
+                break  # a missing file will not appear on retry
+            if attempt < retries:
+                time.sleep(RETRY_SLEEP_SECONDS)
+        except (urllib.error.URLError, OSError) as exc:
             last_err = exc
             if attempt < retries:
                 time.sleep(RETRY_SLEEP_SECONDS)
-    return None, last_err
+    return None, None, last_err
 
 
-def download_one(site, dest, repo_path, force, seen, errors, downloaded):
+def load_cache(dest):
+    try:
+        with open(winlong(os.path.join(dest, CACHE_NAME)), "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_cache(dest, cache):
+    path = os.path.join(dest, CACHE_NAME)
+    atomic_write(path, json.dumps(cache, indent=1, sort_keys=True).encode("utf-8"))
+
+
+def atomic_write(local_path, data):
+    """Write to a sibling temp file and rename over the target, so an
+    interrupted run never leaves a truncated file behind."""
+    safe_path = winlong(local_path)
+    os.makedirs(winlong(os.path.dirname(local_path)) or ".", exist_ok=True)
+    tmp = safe_path + ".part"
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.replace(tmp, safe_path)
+
+
+def download_one(site, dest, repo_path, opts, seen, errors, downloaded, cache=None):
     """Download one repo-relative path if not already handled. Returns the
-    local file path (or None on failure)."""
+    local file path (or None on failure).
+
+    `opts` is a dict with "force" and "revalidate" booleans (a bare bool is
+    accepted as the old `force` flag). An existing file is kept as-is when
+    revalidate is off, revalidated with its stored ETag/Last-Modified when
+    on, and always replaced with --force."""
+    if not isinstance(opts, dict):
+        opts = {"force": bool(opts), "revalidate": False}
+    if cache is None:
+        cache = {}
     if repo_path in seen:
         return seen[repo_path]
     seen[repo_path] = None  # placeholder to prevent re-entry/dup work
 
+    if safe_repo_path(repo_path) is None:
+        errors[repo_path] = "unsafe path refused"
+        return None
+
     local_path = local_fs_path(dest, repo_path)
     safe_path = winlong(local_path)
-    if not force and os.path.isfile(safe_path) and os.path.getsize(safe_path) > 0:
-        seen[repo_path] = local_path
-        return local_path
+    have = os.path.isfile(safe_path) and os.path.getsize(safe_path) > 0
+    validators = None
+    if have and not opts.get("force"):
+        if not opts.get("revalidate"):
+            seen[repo_path] = local_path
+            return local_path
+        validators = cache.get(repo_path)  # None = no record: full re-fetch once
 
     url = repo_path_to_url(site, repo_path)
-    data, err = fetch_with_retries(url)
+    data, got, err = fetch_with_retries(url, validators=validators)
     if err is not None:
+        if have:
+            # Keep the copy we already have rather than lose it to a blip.
+            errors.setdefault("_kept_stale", []).append(repo_path)
+            seen[repo_path] = local_path
+            return local_path
         errors[repo_path] = str(err)
         seen[repo_path] = None
         return None
 
-    os.makedirs(winlong(os.path.dirname(local_path)) or ".", exist_ok=True)
-    with open(safe_path, "wb") as f:
-        f.write(data)
+    if got:
+        cache[repo_path] = got
+    else:
+        cache.pop(repo_path, None)
+    if data is NOT_MODIFIED:
+        seen[repo_path] = local_path
+        return local_path
+
+    atomic_write(local_path, data)
     seen[repo_path] = local_path
     downloaded.append(repo_path)
     return local_path
@@ -290,15 +417,14 @@ def discover_and_queue_assets(repo_path, data, queue, seen_queued):
         queue.append(resolved)
 
 
-def run_download(site, dest, force):
+def run_download(site, dest, force, revalidate=True):
     manifest_url = site.rstrip("/") + "/" + MANIFEST_NAME
     print("Fetching manifest: %s" % manifest_url)
-    data, err = fetch_with_retries(manifest_url)
+    data, _got, err = fetch_with_retries(manifest_url)
     if err is not None:
         print("ERROR: could not fetch %s: %s" % (manifest_url, err), file=sys.stderr)
         return 1
 
-    import json
     try:
         manifest = json.loads(data.decode("utf-8"))
     except Exception as exc:
@@ -312,6 +438,8 @@ def run_download(site, dest, force):
 
     os.makedirs(dest, exist_ok=True)
 
+    opts = {"force": force, "revalidate": revalidate}
+    cache = {} if force else load_cache(dest)
     seen = {}
     errors = {}
     downloaded = []
@@ -319,7 +447,9 @@ def run_download(site, dest, force):
     manifest_failures = []
     page_count = 0
     for repo_path in manifest_files:
-        local_path = download_one(site, dest, repo_path, force, seen, errors, downloaded)
+        local_path = download_one(
+            site, dest, repo_path, opts, seen, errors, downloaded, cache
+        )
         if local_path is None:
             manifest_failures.append(repo_path)
         elif repo_path.lower().endswith(".html"):
@@ -333,7 +463,9 @@ def run_download(site, dest, force):
         if local_path is None:
             continue
         lower = repo_path.lower()
-        if not (lower.endswith(".html") or lower.endswith(".htm") or lower.endswith(".css")):
+        if not (
+            lower.endswith(".html") or lower.endswith(".htm") or lower.endswith(".css")
+        ):
             continue
         try:
             with open(winlong(local_path), "rb") as f:
@@ -345,7 +477,9 @@ def run_download(site, dest, force):
     asset_failures = []
     while asset_queue:
         repo_path = asset_queue.pop(0)
-        local_path = download_one(site, dest, repo_path, force, seen, errors, downloaded)
+        local_path = download_one(
+            site, dest, repo_path, opts, seen, errors, downloaded, cache
+        )
         if local_path is None:
             asset_failures.append(repo_path)
             continue
@@ -357,15 +491,36 @@ def run_download(site, dest, force):
                 continue
             discover_and_queue_assets(repo_path, file_data, asset_queue, seen_queued)
 
+    try:
+        save_cache(dest, cache)
+    except OSError as exc:
+        print("Warning: could not save revalidation cache: %s" % exc)
+
     manifest_pages = [p for p in manifest_files if p.lower().endswith(".html")]
     manifest_non_html = [p for p in manifest_files if not p.lower().endswith(".html")]
     asset_paths_attempted = [p for p in seen if p not in manifest_files]
     asset_paths_ok = [p for p in asset_paths_attempted if seen.get(p) is not None]
 
     print("")
-    print("Downloaded %d manifest page(s), %d manifest shell asset(s), %d discovered asset(s)."
-          % (len(manifest_pages), len(manifest_non_html), len(asset_paths_ok)))
+    print(
+        "Downloaded %d manifest page(s), %d manifest shell asset(s), %d discovered asset(s)."
+        % (len(manifest_pages), len(manifest_non_html), len(asset_paths_ok))
+    )
+    print(
+        "Fetched %d new or changed file(s); everything else was already up to date."
+        % len(downloaded)
+    )
     print("Destination: %s" % os.path.abspath(dest))
+
+    kept = errors.pop("_kept_stale", [])
+    if kept:
+        print("")
+        print(
+            "Warning: %d file(s) could not be rechecked and were kept as they were:"
+            % len(kept)
+        )
+        for p in kept:
+            print("  %s" % p)
 
     if manifest_failures:
         print("")
@@ -375,8 +530,10 @@ def run_download(site, dest, force):
 
     if asset_failures:
         print("")
-        print("Warning: %d discovered asset(s) could not be downloaded (non-fatal):"
-              % len(asset_failures))
+        print(
+            "Warning: %d discovered asset(s) could not be downloaded (non-fatal):"
+            % len(asset_failures)
+        )
         for p in asset_failures:
             print("  %s -- %s" % (p, errors.get(p, "unknown error")))
 
@@ -392,7 +549,10 @@ class _RootedHandler(http.server.SimpleHTTPRequestHandler):
 def serve(dest, port):
     handler = functools.partial(_RootedHandler, directory=dest)
     with http.server.ThreadingHTTPServer(("", port), handler) as httpd:
-        print("Serving %s at http://localhost:%d/  (Ctrl+C to stop)" % (os.path.abspath(dest), port))
+        print(
+            "Serving %s at http://localhost:%d/  (Ctrl+C to stop)"
+            % (os.path.abspath(dest), port)
+        )
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
@@ -405,16 +565,43 @@ def main(argv=None):
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
     )
-    parser.add_argument("--dest", default=DEFAULT_DEST, help="Output directory (default: %(default)s)")
-    parser.add_argument("--site", default=DEFAULT_SITE, help="Site origin to download from (default: %(default)s)")
-    parser.add_argument("--serve", action="store_true", help="Start a local HTTP server rooted at DEST after downloading")
-    parser.add_argument("--port", type=int, default=8000, help="Port for --serve / for the printed next-step instructions (default: %(default)s)")
-    parser.add_argument("--force", action="store_true", help="Re-download files even if already present locally")
+    parser.add_argument(
+        "--dest", default=DEFAULT_DEST, help="Output directory (default: %(default)s)"
+    )
+    parser.add_argument(
+        "--site",
+        default=DEFAULT_SITE,
+        help="Site origin to download from (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--serve",
+        action="store_true",
+        help="Start a local HTTP server rooted at DEST after downloading",
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=8000,
+        help="Port for --serve / for the printed next-step instructions (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Re-download files even if already present locally",
+    )
+    parser.add_argument(
+        "--no-revalidate",
+        action="store_true",
+        help="Keep files already on disk without checking the site for changes",
+    )
     args = parser.parse_args(argv)
 
-    rc = run_download(args.site, args.dest, args.force)
+    rc = run_download(args.site, args.dest, args.force, not args.no_revalidate)
     if rc != 0:
-        print("\nOne or more manifest files failed to download; see errors above.", file=sys.stderr)
+        print(
+            "\nOne or more manifest files failed to download; see errors above.",
+            file=sys.stderr,
+        )
         return rc
 
     print("")
