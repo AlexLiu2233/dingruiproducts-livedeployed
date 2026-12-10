@@ -10,6 +10,8 @@
 <meta name="theme-color" content="#623A39">
 <meta name="color-scheme" content="light dark">
 <title>Study Guides | Dingrui Scholars</title>
+<link rel="preload" href="/vendor/fonts/dm-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts/source-sans-3-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://notes.dingruischolars.com/index.html">
 <link rel="alternate" hreflang="en" href="https://notes.dingruischolars.com/">
 <link rel="alternate" hreflang="zh" href="https://notes.dingruischolars.com/?lang=zh">
@@ -678,6 +680,54 @@ footer {
 @media (max-width: 520px) {
   .footer-grid { grid-template-columns: 1fr; gap: 20px; }
 }
+/* ---- Landing hero (run UIUX-SELLABLE W3): copy, search and tiers beside a dark animation panel; the email
+   form sits below them. The panel is the only dark surface; the page keeps its beige and maroon. ---- */
+.hero-top { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(24px, 3.5vw, 44px); align-items: stretch; position: relative; }
+.hero-copy { min-width: 0; }
+.hero-art { position: relative; min-height: 300px; background: #101216; border: 1px solid rgba(255, 255, 255, .08); border-radius: var(--catalog-radius); overflow: hidden; }
+.hero-art svg, .hero-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-art canvas { display: none; }
+.hero-art.is-live canvas { display: block; }
+.hero-art.is-live svg { display: none; }
+.hero--home .notes-access { max-width: none; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--paper-border); }
+.hero--home .notes-access__row, .hero--home .notes-access__help { max-width: 640px; }
+.hero--home .hero-stats { margin-top: 14px; max-width: none; }
+@media (min-width: 901px) {
+  .hero--home h1 { font-size: clamp(2.1rem, 3.4vw, 3rem); }               /* two lines beside the panel */
+  body.lang-zh .hero--home h1 { font-size: clamp(2rem, 3.4vw, 2.75rem); }  /* nine characters on one line */
+}
+/* One small line glyph per discipline before each course title. CSS only: build-index.py owns the row markup.
+   The glyph is a mask, so it takes the accent colour in both themes and on the rebranded live site. */
+.subject-group__title::before { content: ''; display: inline-block; width: 22px; height: 22px; margin-right: 10px; vertical-align: -4px; background: var(--accent); -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat; }
+.subject-group { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4v16h16'/%3E%3Cpath d='M7 17c4 0 5-10 12-10'/%3E%3C/svg%3E"); }
+/* matched on the course folder at the start of the link, never on a unit's file name */
+.subject-group:has(.card__doc:is([href^="AP%20Physics"], [href^="IB%20Physics"], [href^="High%20School%20Physics/"])) { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='2.25'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='4.25' transform='rotate(-30 12 12)'/%3E%3C/svg%3E"); }
+.subject-group:has(.card__doc:is([href^="IB%20Chemistry"], [href^="High%20School%20Chemistry/"])) { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z'/%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3C/svg%3E"); }
+.subject-group:has(.card__doc[href^="High%20School%20Biology/"]) { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19C5 10 10 5 19 5c0 9-5 14-14 14z'/%3E%3Cpath d='M5 19l8.5-8.5'/%3E%3C/svg%3E"); }
+.subject-group:has(.card__doc:is([href^="High%20School%20Computer%20Science/"], [href^="AP%20CSA/"], [href^="AP%20CSP/"])) { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14'/%3E%3C/svg%3E"); }
+.subject-group:has(.card__doc[href^="AP%20Statistics/"]) { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h16M7.5 20v-6M12 20V7M16.5 20v-9.5'/%3E%3C/svg%3E"); }
+@media (max-width: 600px) { .subject-group__title::before { display: none; } }   /* a phone row has no room: titles wrap */
+body.lang-zh .hero.hero--home h1 { font-weight: 400; }   /* the same light Chinese face as the tier headings below */
+@media (max-width: 900px) {
+  .hero--home { display: flex; flex-direction: column; }
+  .hero-top, .hero-copy { display: contents; }
+  .hero--home .hero-overline { order: 0; }
+  .hero--home h1 { order: 1; }
+  .hero--home .hero-art { order: 2; aspect-ratio: 16 / 10; min-height: 0; margin: 10px 0 12px; }
+  .hero--home .hero-sub { order: 3; }
+  .hero--home .catalog-search { order: 4; }
+  .hero--home .tier-nav { order: 5; }
+  .hero--home .notes-access { order: 6; margin-top: 16px; padding-top: 14px; }
+  .hero--home .hero-stats { order: 7; }
+  .hero--home .hero-cta { order: 8; }
+}
+/* tight enough that the three tier links stay on one row in the fallback font too, so nothing moves when the web font arrives */
+@media (max-width: 520px) { .hero--home .tier-nav { gap: 4px; } .hero--home .tier-pill { padding: 4px 8px 4px 7px; gap: 8px; } }
+@media print {
+  .hero-art canvas { display: none !important; }
+  .subject-group__title::before { display: none; }
+  .hero-art svg { display: block !important; }
+}
 </style>
 
 <script type="application/ld+json">
@@ -692,6 +742,7 @@ footer {
   ]
 }
 </script>
+<style id="dr-polish-css">/* dr-polish v1 (scripts/sg_polish_layer.py; generated, do not hand-edit) */@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/vendor/fonts/dm-serif-display-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'DM Serif Display';font-style:italic;font-weight:400;font-display:swap;src:url(/vendor/fonts/dm-serif-display-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;src:url(/vendor/fonts/source-sans-3-var.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:italic;font-weight:200 900;font-display:swap;src:url(/vendor/fonts/source-sans-3-var-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;src:url(/vendor/fonts/source-sans-3-var-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/vendor/fonts/jetbrains-mono-var.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@media screen{:root{--font-display:'DM Serif Display',Georgia,'Times New Roman','PingFang SC','Hiragino Sans GB','Microsoft YaHei',serif;--font-body:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}:is(.hero,.section,.main-wrap) :is(h1,h2,h3),.chapter-title,.section-head{font-weight:400;font-synthesis:none;text-wrap:balance}body.lang-zh :is(.hero,.section,.main-wrap) :is(h1,h2,h3),body.lang-zh .chapter-title,body.lang-zh .section-head{font-weight:700}h1,h2,h3,.sidebar strong,.sidebar summary,.nav-wordmark{font-synthesis:none}.nav-btn{border-radius:6px;white-space:nowrap}a.nav-btn{text-decoration:none}.nav-btn:hover{transform:none}.score-badge::before{content:'Score\00a0';font-weight:600}body.lang-zh .score-badge::before{content:'得分\00a0'}.sidebar details{box-shadow:none;border:0;border-radius:0;background:transparent;margin:0}.sidebar summary{background:transparent}.sidebar-course-nav summary::before{content:none}.main-wrap{max-width:calc(72rem + 48px)}.main-wrap>.section,.main-wrap>*>.section{border-top:1px solid var(--border);padding-top:28px}.section h2{display:block;font-size:2rem;line-height:1.2;border-bottom:0;padding-bottom:0;margin-bottom:20px}.section h3{font-size:1.4rem}.main-wrap .sep{display:none}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .hero{background:none;border-radius:0;padding-bottom:32px}[data-theme="dark"] :is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .hero{background:none}.hero .chip{box-shadow:none;background:transparent;border-color:var(--border);color:var(--text-secondary)}.section-label,.hero-overline,.formula-box .formula-label,.qref-title,.step-label,.explorer-title,.sg-label,.unit-nav__hint,.dr-related .dr-related__label,.concept-box>strong:first-child,.hero .overline,nav.topnav~main .box strong:first-child,nav.topnav~main .worked-title,.topnav .badge{font-family:var(--font-body);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}.concept-box>strong:first-child:not([data-lang]),body:not(.lang-zh) .concept-box>strong[data-lang="en"]:first-child,body.lang-zh .concept-box>strong[data-lang="zh"]:nth-child(2){display:block;margin-bottom:.5rem}.ib-ref{font-family:var(--font-body);letter-spacing:.08em}:is(.section-label,.hero-overline,.formula-label,.qref-title,.step-label,.sg-label,.concept-box>strong) .katex{letter-spacing:normal;text-transform:none}.formula-box .formula-label{color:var(--text-secondary)}.course-flag{border-color:var(--border);color:var(--text-secondary);border-radius:4px;font-weight:600;letter-spacing:.02em;text-transform:none;padding:0 6px}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) :is(.concept-box,.sg-examtip,.sg-fp,.sg-hist){background:transparent;box-shadow:none;border-radius:0;border-top:0;border-right:0;border-bottom:0;border-left-width:3px;border-left-style:solid;padding:2px 0 2px 20px}nav.topnav~main div.box{background:transparent;box-shadow:none;border-radius:0;border-top:0;border-right:0;border-bottom:0;border-left-width:3px;border-left-style:solid;padding:2px 0 2px 20px}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .sg-hist{border-left-color:var(--border)}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .formula-box,nav.topnav~main .formula{background:color-mix(in srgb,var(--accent) 5%,transparent);border:0;box-shadow:none;border-radius:8px;padding:20px 24px}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .formula-box p{color:var(--text)}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .sg-objectives{background:color-mix(in srgb,var(--accent) 5%,transparent);border:0;box-shadow:none;border-radius:8px;padding:18px 22px}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) :is(details,.quiz,.card,.sg-check,.qref,.worked,.site-footer-card){box-shadow:none;border:1px solid var(--border);border-radius:8px}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .card:hover,:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .result-card:hover{transform:none;box-shadow:none}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) summary{background:transparent;list-style:none}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) summary::-webkit-details-marker{display:none}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) details[open]>summary{border-bottom-color:transparent}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) :is(details,.sg-check,.quiz,.card,.worked) :is(details,.card,.example-card,.worked-solution,.quiz,.formula-box,.formula){border:0;box-shadow:none;border-radius:0;background:transparent}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) :is(details,.sg-check) details{border-top:1px solid var(--border);margin:0}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) :is(details,.sg-check) details>summary{padding:12px 0}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) :is(details,.sg-check) details>.sg-a{padding:4px 0 14px}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) details>.worked-solution{margin-top:0;padding-top:0}.hero-overline{text-wrap:balance}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .quiz-opt{border-width:1px;background:var(--bg-card)}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) :is(.flashcard-front,.flashcard-back){box-shadow:none}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .worked-step{background:none;border-left:2px solid var(--border);border-radius:0}[data-theme="dark"] :is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .worked-step{background:none}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .worked-problem{background:transparent;color:var(--text);border-left:0;border-radius:0;padding:0}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .table-wrap{border:0;border-radius:0}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) table{background:transparent}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) th{background:transparent;border-bottom:1.5px solid var(--text);text-transform:none;letter-spacing:0;font-size:.9rem}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) tr:hover td{background:transparent}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) :not(pre)>code{background:color-mix(in srgb,var(--text) 6%,transparent);color:inherit;font-weight:400;font-size:.86em;padding:1px 5px}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) pre{box-shadow:none;border-radius:8px}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .consult-cta{border:1px solid var(--border);background:color-mix(in srgb,var(--accent) 5%,transparent)}figure.sg-fig{margin:28px auto;padding:0;max-width:680px;background:none;border:0;border-radius:0;box-shadow:none}figure.sg-fig figcaption{margin-top:10px;font-size:.875rem;line-height:1.5}figure.sg-fig .ax{stroke-width:1.8}figure.sg-fig .arrow{stroke-width:1.6}figure.sg-fig .grid{opacity:.75}figure.sg-fig :is(.c1,.c2,.c3,.c4){stroke-width:3;stroke-linecap:round;stroke-linejoin:round}figure.sg-fig .box{stroke-width:1.6}figure.sg-fig .thin{stroke-width:1.5}figure.sg-fig :is(.fill1,.fill2,.fill3){opacity:.16}figure.sg-fig .dash{stroke-linecap:butt;stroke-dasharray:7 5}figure.sg-fig :is([marker-end],[marker-start]){stroke-linecap:butt}figure.sg-fig circle:is(.c1,.c2,.c3,.c4){stroke-width:2.4}@media (max-width:600px){figure.sg-fig{padding:0 4px}}@media (max-width:600px){.top-nav{padding:0 10px}.nav-left{flex:0 0 auto}.nav-logo{height:28px}.nav-right{flex:0 1 auto;min-width:0;flex-wrap:nowrap}.nav-right .nav-btn{display:inline-flex;align-items:center;min-height:34px}.nav-right a.nav-btn[aria-label="Back to all units"],.topnav .actions a.nav-btn:not(.nav-hub){display:none}.topnav .actions .nav-btn{display:inline-flex;align-items:center;min-height:34px}.nav-right a.nav-btn[aria-label*="hub"] span{font-size:0}.nav-right a.nav-btn[aria-label*="hub"]::before{content:'\2190';font-size:1rem;line-height:1}body:not(.lang-zh) .nav-right .nav-btn span[data-lang="en"],body.lang-zh .nav-right .nav-btn span[data-lang="zh"]{display:inline}.topnav:has(>.topnav-actions){height:56px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}.topnav:has(>.topnav-actions) .topnav-brand{flex:1 1 auto;min-width:0;justify-content:flex-start;gap:8px}.topnav:has(>.topnav-actions) .topnav-brand .unit-badge{flex:none}.topnav:has(>.topnav-actions) .topnav-brand>span[data-lang]{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.topnav:has(>.topnav-actions) .topnav-actions{width:auto;flex:none;display:flex;gap:4px}.topnav:has(>.topnav-actions) .topnav-actions :is(button,.back-link){display:inline-flex;align-items:center;min-height:34px;padding:6px 9px;font-size:.78rem}.topnav:has(>.topnav-actions) .topnav-actions .back-link[aria-label="Back to all units"]{display:none}.topnav:has(>.topnav-actions) .topnav-actions .back-link[aria-label*="hub"] span{font-size:0}.topnav:has(>.topnav-actions) .topnav-actions .back-link[aria-label*="hub"]::before{content:'\2190';font-size:1rem;line-height:1}html:has(.topnav>.topnav-actions){scroll-padding-top:72px}.topnav:has(>.topnav-actions)~.progress-track{top:56px}.topnav:has(>.topnav-actions)~.sidebar{top:59px}body:has(>.topnav>.topnav-actions) .main-wrap{margin-top:64px!important}.section h2{font-size:1.6rem!important}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .formula-box,:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) .sg-objectives,nav.topnav~main .formula{padding:14px 14px!important}:is(.main-wrap,.section,nav.topnav~main,nav.top-nav~:is(.main-content,.main)) :is(.concept-box,.sg-examtip,.sg-fp,.sg-hist),nav.topnav~main div.box{padding:2px 0 2px 14px!important}}@media (max-width:400px){#tocToggle span{font-size:0}#tocToggle::before{content:'\2630';font-size:1rem;line-height:1}}body:has(.q-head,.chapter-title){font-family:var(--font-body);font-size:1.0625rem;line-height:1.6}body:has(.q-head,.chapter-title) .q-body{font-size:inherit}body:has(.q-head,.chapter-title) .q{border:0;border-top:1px solid #d9d5cf;border-radius:0;background:transparent;padding:18px 0 8px!important}body:has(.q-head,.chapter-title) .q-head{gap:6px 10px;margin-bottom:10px}body:has(.q-head,.chapter-title) .q-head .pill{font-size:.72rem;letter-spacing:.06em;padding:2px 9px;border-radius:3px}body:has(.q-head,.chapter-title) .q-head .pill:is(.topic,.calc,.nocalc){background:transparent;border:1px solid #d9d5cf;color:var(--muted,#555);font-weight:600;letter-spacing:.02em}body:has(.q-head,.chapter-title) .opts li .lbl{flex:none;white-space:nowrap}body:has(.q-head,.chapter-title) .solution :is(.insight,.distractors,.rubric,.traps,.flag){background:transparent;border:0;border-top:1px solid rgba(0,0,0,.1);border-radius:0;padding:10px 0 0}@media (max-width:1100px){body>#drPqBackLink,body>#drPqCourseHubLink,body>#langToggle,body>#courseToggle,body>#langToggle+#courseToggle{position:absolute}}@media (max-width:600px){body:has(.q-head,.chapter-title):not(:has(>nav[aria-label="Page controls"])){padding:56px 16px 40px}body>#drPqCourseHubLink{top:10px;left:50%;transform:translateX(-50%)}body:has(.q-head,.chapter-title):has(>#courseToggle){padding-top:88px}}}</style>
 </head>
 <body>
 <a class="skip-link" href="#main"><span data-lang="en">Skip to courses</span><span data-lang="zh">跳到课程</span></a>
@@ -717,24 +768,13 @@ footer {
 <div class="wrap">
 
   <main id="main">
-  <section class="hero">
-    <div class="hero-overline"><span data-lang="en">Dingrui Scholars · Study Guides</span><span data-lang="zh">鼎睿学苑 · 学习指南</span></div>
+  <section class="hero hero--home">
+ <div class="hero-top">
+ <div class="hero-copy">
+ <div class="hero-overline"><span data-lang="en">Dingrui Scholars · Study Guides</span><span data-lang="zh">鼎睿学苑 · 学习指南</span></div>
     <h1><span data-lang="en">Free study guides for Dingrui students</span><span data-lang="zh">鼎睿学员免费学习指南</span></h1>
     <p class="hero-sub"><span data-lang="en">From high school to AP, IB, and university: bilingual notes, worked examples, practice, and full solutions. Explore the free previews, then leave your email to request the complete collection.</span><span data-lang="zh">从高中到 AP、IB 和大学课程，这里有中英双语讲解、例题、练习与完整解析。先看开放章节，再留下邮箱申请完整资料。</span></p>
-    <form id="notesAccessForm" class="notes-access" novalidate>
-      <label for="notesAccessEmail"><span data-lang="en">Your email</span><span data-lang="zh">您的邮箱</span></label>
-      <div class="notes-access__row">
-        <input id="notesAccessEmail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="notesAccessHelp notesAccessStatus">
-        <button id="notesAccessSubmit" type="submit"><span data-lang="en">Request free guides</span><span data-lang="zh">申请免费学习指南</span></button>
-      </div>
-      <p id="notesAccessHelp" class="notes-access__help"><span data-lang="en">We’ll email you an unlock address right away. Paste it into the unlock box on any locked guide to open the full collection.</span><span data-lang="zh">我们会立即通过邮件发送一个解锁邮箱。在任意带锁的学习指南中，把它粘贴到解锁框里，即可打开完整资料。</span></p>
-      <p id="notesAccessStatus" class="notes-access__status" role="status" aria-live="polite" aria-atomic="true"></p>
-    </form>
-    <p class="hero-stats">
-      <!-- BEGIN stats:home -->
-      <span data-lang="en">236 study guides &middot; 229 practice sets &middot; 229 full solution sets &middot; bilingual EN / 中文</span><span data-lang="zh">236 份学习指南 &middot; 229 套练习 &middot; 229 套完整解答 &middot; 中英双语</span>
-    <!-- END stats:home -->
-    </p>
+    
     <div class="catalog-search" role="search">
       <label for="catalogSearch"><span data-lang="en">Find your next topic</span><span data-lang="zh">查找学习主题</span></label>
       <div class="catalog-search__box">
@@ -759,12 +799,32 @@ footer {
         <span class="tier-pill__name"><span data-lang="en">University</span><span data-lang="zh">大学</span></span>
       </a>
     </nav>
-    <div class="hero-cta">
+ </div>
+ <div class="hero-art" aria-hidden="true">
+ <svg viewBox="0 0 520 416" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" focusable="false"><rect width="520" height="416" fill="#101216"/><polygon fill="#5CC8E8" fill-opacity=".3" points="90.2,386.0 90.2,190.0 96.1,182.2 102.0,174.5 107.9,167.0 113.9,159.7 119.8,152.7 125.7,146.0 131.7,139.6 137.6,133.6 143.5,128.0 149.4,122.8 155.4,118.0 161.3,113.6 167.2,109.7 173.2,106.3 179.1,103.4 185.0,101.0 190.9,99.1 196.9,97.8 202.8,96.9 208.7,96.6 214.6,96.8 220.6,97.5 226.5,98.7 232.4,100.5 238.4,102.7 244.3,105.4 250.2,108.5 256.1,112.1 262.1,116.1 268.0,120.5 273.9,125.3 279.9,130.4 285.8,135.9 291.7,141.6 297.6,147.6 303.6,153.8 309.5,160.2 315.4,166.8 321.4,173.4 327.3,180.2 333.2,187.0 339.1,193.9 345.1,200.7 351.0,207.4 356.9,214.1 362.8,220.6 368.8,226.9 374.7,233.1 380.6,239.0 386.6,244.7 392.5,250.0 398.4,255.0 404.3,259.7 410.3,264.0 416.2,267.9 422.1,271.4 428.1,274.4 434.0,277.0 439.9,279.1 445.8,280.6 445.8,386.0"/><g fill="none" stroke="#8C929B" stroke-width="1.25"><path d="M34.0 36.6V386.0H502.0"/><path d="M127.6 386.0v4"/><path d="M221.2 386.0v4"/><path d="M314.8 386.0v4"/><path d="M408.4 386.0v4"/></g><polyline fill="none" stroke="#F2EFE8" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" points="34.0,266.2 38.7,260.2 43.4,254.0 48.0,247.7 52.7,241.4 57.4,235.0 62.1,228.5 66.8,222.1 71.4,215.6 76.1,209.1 80.8,202.7 85.5,196.3 90.2,190.0 94.8,183.8 99.5,177.7 104.2,171.7 108.9,165.8 113.6,160.1 118.2,154.5 122.9,149.1 127.6,144.0 132.3,139.0 137.0,134.2 141.6,129.7 146.3,125.5 151.0,121.5 155.7,117.7 160.4,114.3 165.0,111.1 169.7,108.3 174.4,105.7 179.1,103.4 183.8,101.5 188.4,99.9 193.1,98.6 197.8,97.6 202.5,97.0 207.2,96.6 211.8,96.6 216.5,97.0 221.2,97.6 225.9,98.6 230.6,99.9 235.2,101.5 239.9,103.3 244.6,105.5 249.3,108.0 254.0,110.7 258.6,113.7 263.3,117.0 268.0,120.5 272.7,124.3 277.4,128.2 282.0,132.4 286.7,136.8 291.4,141.3 296.1,146.0 300.8,150.8 305.4,155.8 310.1,160.9 314.8,166.1 319.5,171.3 324.2,176.6 328.8,182.0 333.5,187.4 338.2,192.8 342.9,198.2 347.6,203.5 352.2,208.8 356.9,214.1 361.6,219.2 366.3,224.3 371.0,229.2 375.6,234.0 380.3,238.7 385.0,243.2 389.7,247.5 394.4,251.6 399.0,255.6 403.7,259.2 408.4,262.7 413.1,265.9 417.8,268.9 422.4,271.6 427.1,274.0 431.8,276.1 436.5,277.9 441.2,279.4 445.8,280.6 450.5,281.5 455.2,282.1 459.9,282.4 464.6,282.3 469.2,281.9 473.9,281.2 478.6,280.2 483.3,278.8 488.0,277.1 492.6,275.1 497.3,272.8 502.0,270.1"/><path stroke="#F5D547" stroke-width="2.25" stroke-linecap="round" d="M38.7 240.4L216.5 47.5"/><circle cx="127.6" cy="144.0" r="4.5" fill="#F5D547" stroke="#101216" stroke-width="1.5"/><g font-family="'Times New Roman',Georgia,serif" font-style="italic" font-size="21"><g fill="#F5D547" text-anchor="middle"><text x="64" y="38">dy</text><text x="64" y="64">dx</text><path stroke="#F5D547" stroke-width="1.25" d="M50 44h28"/></g><text fill="#5CC8E8" x="268" y="302" text-anchor="middle"><tspan font-size="34" dy="6">∫</tspan><tspan dx="6" dy="-6">f(x) dx</tspan></text></g></svg>
+ <canvas></canvas>
+ </div>
+ </div>
+ <form id="notesAccessForm" class="notes-access" novalidate>
+      <label for="notesAccessEmail"><span data-lang="en">Your email</span><span data-lang="zh">您的邮箱</span></label>
+      <div class="notes-access__row">
+        <input id="notesAccessEmail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="notesAccessHelp notesAccessStatus">
+        <button id="notesAccessSubmit" type="submit"><span data-lang="en">Request free guides</span><span data-lang="zh">申请免费学习指南</span></button>
+      </div>
+      <p id="notesAccessHelp" class="notes-access__help"><span data-lang="en">We’ll email you an unlock address right away. Paste it into the unlock box on any locked guide to open the full collection.</span><span data-lang="zh">我们会立即通过邮件发送一个解锁邮箱。在任意带锁的学习指南中，把它粘贴到解锁框里，即可打开完整资料。</span></p>
+      <p id="notesAccessStatus" class="notes-access__status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </form>
+ <p class="hero-stats">
+      <!-- BEGIN stats:home -->
+      <span data-lang="en">236 study guides &middot; 229 practice sets &middot; 229 full solution sets &middot; bilingual EN / 中文</span><span data-lang="zh">236 份学习指南 &middot; 229 套练习 &middot; 229 套完整解答 &middot; 中英双语</span>
+    <!-- END stats:home -->
+    </p>
+ <div class="hero-cta">
       <a class="hero-cta__btn" data-lang="en" href="https://www.dingruischolars.com/signup?utm_source=notes&utm_medium=cta&utm_campaign=landing&utm_content=hero__landing__en" target="_blank" rel="noopener">Meet Allen for a free consultation &rarr;</a>
       <a class="hero-cta__btn" data-lang="zh" href="https://www.dingruischolars.com/signup-ch?utm_source=notes&utm_medium=cta&utm_campaign=landing&utm_content=hero__landing__zh" target="_blank" rel="noopener">了解与 Allen 的免费咨询 &rarr;</a>
       <p class="hero-cta__note"><span data-lang="en">Talk through your goals with Allen, our liaison, in a free 30-minute consultation. A free online trial may follow.</span><span data-lang="zh">与联络顾问 Allen 免费聊 30 分钟，谈谈学习目标和下一步计划。之后可视情况安排免费线上试听课。</span></p>
     </div>
-  </section>
+ </section>
 
   <section class="tier tier-1" id="tier-1">
     <header class="tier__head">
@@ -3712,5 +3772,138 @@ function toggleLang() {
     a.setAttribute('href',href+(href.indexOf('?')>=0?'&':'?')+'lang=zh'+hash);
   },true);
 })();</script>
+<script>
+(function () {
+/* Dingrui hero art: a curve from first principles (secant to tangent, rectangles to area).
+   Hand-written canvas, no library. Runs only while the panel is on screen and the tab is visible;
+   under prefers-reduced-motion, without JS and in print the inline SVG still is shown instead. */
+function drHeroArt(root) {
+  var cv = root.querySelector('canvas'); if (!cv || !cv.getContext) return null;
+  var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1;
+  var INK = '#F2EFE8', DIM = '#8C929B', GOLD = '#F5D547', BLUE = '#5CC8E8';
+  var X0 = 0, X1 = 5, Y0 = 0, Y1 = 2.7, LOOP = 17;
+  function f(x) { return 1.2 + 0.8 * Math.sin(1.1 * x - 0.4) + 0.08 * x; }
+  function df(x) { return 0.88 * Math.cos(1.1 * x - 0.4) + 0.08; }
+  var m = { l: 34, r: 18, t: 22, b: 30 };
+  function px(x) { return m.l + (x - X0) / (X1 - X0) * (W - m.l - m.r); }
+  function py(y) { return H - m.b - (y - Y0) / (Y1 - Y0) * (H - m.t - m.b); }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(v) { v = clamp(v); return v * v * (3 - 2 * v); }
+  function seg(t, a, b) { return clamp((t - a) / (b - a)); }      // 0..1 progress of t through [a,b]
+  function fade(t, a, b, c, d) { return Math.min(ease(seg(t, a, b)), 1 - ease(seg(t, c, d))); }
+  function size() {
+    var r = root.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(200, Math.round(r.width)); H = Math.max(150, Math.round(r.height));
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    m.l = W < 380 ? 26 : 34; m.b = W < 380 ? 26 : 30;
+  }
+  function line(x1, y1, x2, y2, col, w, a, dash) {
+    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
+  }
+  function curve(to, col, w, a) {
+    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (var i = 0, n = 120; i <= n; i++) { var x = X0 + (to - X0) * i / n; i ? ctx.lineTo(px(x), py(f(x))) : ctx.moveTo(px(x), py(f(x))); }
+    ctx.stroke(); ctx.restore();
+  }
+  function dot(x, col, a) {
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px(x), py(f(x)), 4.5, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#101216'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
+  }
+  function through(x, slope, col, a, half) {                       // a line through (x, f(x)) with a given slope
+    var k = (W - m.l - m.r) / (X1 - X0) / ((H - m.t - m.b) / (Y1 - Y0)), d = half / Math.sqrt(1 + slope * slope / (k * k)) / ((W - m.l - m.r) / (X1 - X0));
+    function end(sign) {                                           // each end stops inside the plot
+      var dd = d, y = f(x) + sign * slope * dd, lo = 0.06, hi = Y1 * 0.94;
+      if (y > hi && slope) dd = Math.abs((hi - f(x)) / slope); else if (y < lo && slope) dd = Math.abs((f(x) - lo) / slope);
+      var xx = x + sign * dd; if (xx < X0 + 0.04) dd = x - X0 - 0.04; if (xx > X1 - 0.04) dd = X1 - 0.04 - x;
+      return [px(x + sign * dd), py(f(x) + sign * slope * dd)];
+    }
+    var e0 = end(-1), e1 = end(1); line(e0[0], e0[1], e1[0], e1[1], col, 2.25, a);
+  }
+  var SERIF = 'italic 400 ', FACE = 'px "Times New Roman", Georgia, serif';
+  function text(s, x, y, col, a, sz, align) {
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.font = SERIF + sz + FACE; ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(s, x, y); ctx.restore();
+  }
+  function frac(top, bot, x, y, col, a, sz) {
+    ctx.save(); ctx.font = SERIF + sz + FACE; var w = Math.max(ctx.measureText(top).width, ctx.measureText(bot).width) + 6; ctx.restore();
+    text(top, x + w / 2, y - sz * 0.62, col, a, sz, 'center'); text(bot, x + w / 2, y + sz * 0.68, col, a, sz, 'center');
+    line(x, y, x + w, y, col, 1.25, a); return w;
+  }
+  function draw(t) {
+    t = ((t % LOOP) + LOOP) % LOOP;
+    var all = 1 - ease(seg(t, 15.8, 16.8)), big = W < 380 ? 17 : 21, i;
+    ctx.clearRect(0, 0, W, H);
+    // axes
+    var ax = ease(seg(t, 0, 0.7)) * all;
+    line(px(X0), py(0), px(X0) + (px(X1) - px(X0)) * ax, py(0), DIM, 1.25, all);
+    line(px(X0), py(0), px(X0), py(0) + (py(Y1 * 0.96) - py(0)) * ax, DIM, 1.25, all);
+    for (i = 1; i < 5; i++) line(px(i), py(0), px(i), py(0) + 4, DIM, 1.25, ax * 0.8);
+    // area act: rectangles 4, 8, 16, 32, then the smooth area
+    var A = 0.6, B = 4.4, steps = [4, 8, 16, 32], t0 = 9.4, per = 1.0;
+    for (i = 0; i < steps.length; i++) {
+      var a = fade(t, t0 + i * per, t0 + i * per + 0.35, t0 + (i + 1) * per, t0 + (i + 1) * per + 0.35) * all;
+      if (a <= 0.01) continue;
+      var n = steps[i], dx = (B - A) / n;
+      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(92,200,232,.22)'; ctx.strokeStyle = BLUE; ctx.lineWidth = 1;
+      for (var j = 0; j < n; j++) {
+        var xl = A + j * dx, yy = f(xl + dx / 2), X = px(xl), Yt = py(yy), wd = px(xl + dx) - X, hg = py(0) - Yt;
+        ctx.fillRect(X, Yt, wd, hg); ctx.strokeRect(X + 0.5, Yt + 0.5, wd - 1, hg - 0.5);
+      }
+      ctx.restore();
+    }
+    var area = ease(seg(t, t0 + 4 * per, t0 + 4 * per + 0.5)) * all;
+    if (area > 0.01) {
+      ctx.save(); ctx.globalAlpha = area; ctx.fillStyle = 'rgba(92,200,232,.30)'; ctx.beginPath(); ctx.moveTo(px(A), py(0));
+      for (i = 0; i <= 80; i++) { var xa = A + (B - A) * i / 80; ctx.lineTo(px(xa), py(f(xa))); }
+      ctx.lineTo(px(B), py(0)); ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+    // the curve
+    var c = ease(seg(t, 0.5, 2.7));
+    if (c > 0) curve(X0 + (X1 - X0) * c, INK, 2.75, all);
+    // derivative act: secant through P and Q, h shrinking to 0, then the tangent slides along the curve
+    var P = 1.0, sec = fade(t, 3.4, 3.9, 8.9, 9.4) * all;
+    if (sec > 0.01) {
+      var h = 1.7 * (1 - ease(seg(t, 4.1, 6.6))) + 0.001, slide = ease(seg(t, 7.0, 8.9)), xp = P + 2.7 * slide;
+      var slope = h > 0.01 ? (f(xp + h) - f(xp)) / h : df(xp), legs = (1 - ease(seg(t, 5.9, 6.6))) * sec;
+      if (legs > 0.01) {
+        line(px(xp), py(f(xp)), px(xp + h), py(f(xp)), DIM, 1.25, legs, [4, 4]);
+        line(px(xp + h), py(f(xp)), px(xp + h), py(f(xp + h)), DIM, 1.25, legs, [4, 4]);
+        dot(xp + h, INK, legs);
+      }
+      through(xp, slope, GOLD, sec, Math.min(W, H) * 0.42);
+      dot(xp, GOLD, sec);
+    }
+    // labels: the difference quotient becomes the derivative; the sum becomes the integral
+    var lx = px(X0) + 14, ly = m.t + big * 1.2, q = ease(seg(t, 6.1, 6.7));
+    var la = fade(t, 3.6, 4.1, 8.9, 9.4) * all;
+    if (la > 0.01) { frac('Δy', 'Δx', lx, ly, GOLD, la * (1 - q), big); frac('dy', 'dx', lx, ly, GOLD, la * q, big); }
+    var s = ease(seg(t, t0 + 4 * per, t0 + 4 * per + 0.5)), sa = ease(seg(t, t0, t0 + 0.4)) * all;
+    if (sa > 0.01) {
+      text('Σ f(x) Δx', lx, ly, BLUE, sa * (1 - s), big);
+      text('∫', lx, ly, BLUE, sa * s, big * 1.7); text('f(x) dx', lx + big * 0.9, ly, BLUE, sa * s, big);
+    }
+  }
+  var run = false, last = 0, clock = 1.7, raf = 0, seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick(now) { if (!run) return; clock += Math.min(0.05, (now - last) / 1000); last = now; draw(clock); raf = requestAnimationFrame(tick); }
+  function set(on) {
+    on = on && seen && !document.hidden && !still;
+    if (on === run) return; run = on;
+    if (run) { last = performance.now(); raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf);
+  }
+  if (still) return { draw: draw, size: size };                    // the SVG still stays
+  size(); root.classList.add('is-live'); draw(clock);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; set(true); }, { threshold: 0.15 }).observe(root);
+  else { seen = true; set(true); }
+  document.addEventListener('visibilitychange', function () { set(true); });
+  var rz; function fit() { clearTimeout(rz); rz = setTimeout(function () { size(); draw(clock); }, 60); }
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root); else window.addEventListener('resize', fit);
+  return { draw: function (t) { run = false; cancelAnimationFrame(raf); still = true; size(); draw(t); }, size: size };
+}
+var el = document.querySelector('.hero-art'); if (el) drHeroArt(el);
+})();
+</script>
 </body>
 </html>
