@@ -3774,133 +3774,371 @@ function toggleLang() {
 })();</script>
 <script>
 (function () {
-/* Dingrui hero art: a curve from first principles (secant to tangent, rectangles to area).
-   Hand-written canvas, no library. Runs only while the panel is on screen and the tab is visible;
-   under prefers-reduced-motion, without JS and in print the inline SVG still is shown instead. */
+/* Dingrui hero art: five short scenes, one per course family on this page, drawn from first principles:
+   a curve (secant to tangent, rectangles to area), samples piling into a normal curve, the field of two
+   charges, a reaction settling at equilibrium, and a merge sort. Each names its course in the corner.
+   Hand-written canvas, no library; every scene is a pure function of its own clock. Runs only while the
+   panel is on screen and the tab is visible; a click moves to the next scene. Under
+   prefers-reduced-motion, without JS and in print the inline SVG still is shown instead. */
 function drHeroArt(root) {
   var cv = root.querySelector('canvas'); if (!cv || !cv.getContext) return null;
-  var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1;
-  var INK = '#F2EFE8', DIM = '#8C929B', GOLD = '#F5D547', BLUE = '#5CC8E8';
-  var X0 = 0, X1 = 5, Y0 = 0, Y1 = 2.7, LOOP = 17;
-  function f(x) { return 1.2 + 0.8 * Math.sin(1.1 * x - 0.4) + 0.08 * x; }
-  function df(x) { return 0.88 * Math.cos(1.1 * x - 0.4) + 0.08; }
+  var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, big = 21, band = 46;
+  var BG = '#101216', INK = '#F2EFE8', DIM = '#8C929B', GOLD = '#F5D547', BLUE = '#5CC8E8', RED = '#FF8674';
   var m = { l: 34, r: 18, t: 22, b: 30 };
-  function px(x) { return m.l + (x - X0) / (X1 - X0) * (W - m.l - m.r); }
-  function py(y) { return H - m.b - (y - Y0) / (Y1 - Y0) * (H - m.t - m.b); }
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ease(v) { v = clamp(v); return v * v * (3 - 2 * v); }
   function seg(t, a, b) { return clamp((t - a) / (b - a)); }      // 0..1 progress of t through [a,b]
   function fade(t, a, b, c, d) { return Math.min(ease(seg(t, a, b)), 1 - ease(seg(t, c, d))); }
+  function rng(s) { return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }   // seeded: the same picture on every visit
   function size() {
     var r = root.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = Math.max(200, Math.round(r.width)); H = Math.max(150, Math.round(r.height));
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    m.l = W < 380 ? 26 : 34; m.b = W < 380 ? 26 : 30;
+    m.l = W < 380 ? 26 : 34; m.b = W < 380 ? 26 : 30; big = W < 380 ? 17 : 21; band = W < 380 ? 36 : 46;
   }
   function line(x1, y1, x2, y2, col, w, a, dash) {
     ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
     if (dash) ctx.setLineDash(dash);
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
   }
-  function curve(to, col, w, a) {
-    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.beginPath();
-    for (var i = 0, n = 120; i <= n; i++) { var x = X0 + (to - X0) * i / n; i ? ctx.lineTo(px(x), py(f(x))) : ctx.moveTo(px(x), py(f(x))); }
-    ctx.stroke(); ctx.restore();
-  }
-  function dot(x, col, a) {
-    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px(x), py(f(x)), 4.5, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#101216'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
-  }
-  function through(x, slope, col, a, half) {                       // a line through (x, f(x)) with a given slope
-    var k = (W - m.l - m.r) / (X1 - X0) / ((H - m.t - m.b) / (Y1 - Y0)), d = half / Math.sqrt(1 + slope * slope / (k * k)) / ((W - m.l - m.r) / (X1 - X0));
-    function end(sign) {                                           // each end stops inside the plot
-      var dd = d, y = f(x) + sign * slope * dd, lo = 0.06, hi = Y1 * 0.94;
-      if (y > hi && slope) dd = Math.abs((hi - f(x)) / slope); else if (y < lo && slope) dd = Math.abs((f(x) - lo) / slope);
-      var xx = x + sign * dd; if (xx < X0 + 0.04) dd = x - X0 - 0.04; if (xx > X1 - 0.04) dd = X1 - 0.04 - x;
-      return [px(x + sign * dd), py(f(x) + sign * slope * dd)];
-    }
-    var e0 = end(-1), e1 = end(1); line(e0[0], e0[1], e1[0], e1[1], col, 2.25, a);
-  }
   var SERIF = 'italic 400 ', FACE = 'px "Times New Roman", Georgia, serif';
+  var SANS = 'px "Source Sans 3", -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif';
   function text(s, x, y, col, a, sz, align) {
     ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.font = SERIF + sz + FACE; ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle';
     ctx.fillText(s, x, y); ctx.restore();
   }
+  function width(s, sz) { ctx.save(); ctx.font = SERIF + sz + FACE; var w = ctx.measureText(s).width; ctx.restore(); return w; }
   function frac(top, bot, x, y, col, a, sz) {
-    ctx.save(); ctx.font = SERIF + sz + FACE; var w = Math.max(ctx.measureText(top).width, ctx.measureText(bot).width) + 6; ctx.restore();
+    var w = Math.max(width(top, sz), width(bot, sz)) + 6;
     text(top, x + w / 2, y - sz * 0.62, col, a, sz, 'center'); text(bot, x + w / 2, y + sz * 0.68, col, a, sz, 'center');
     line(x, y, x + w, y, col, 1.25, a); return w;
   }
-  function draw(t) {
-    t = ((t % LOOP) + LOOP) % LOOP;
-    var all = 1 - ease(seg(t, 15.8, 16.8)), big = W < 380 ? 17 : 21, i;
-    ctx.clearRect(0, 0, W, H);
-    // axes
-    var ax = ease(seg(t, 0, 0.7)) * all;
-    line(px(X0), py(0), px(X0) + (px(X1) - px(X0)) * ax, py(0), DIM, 1.25, all);
-    line(px(X0), py(0), px(X0), py(0) + (py(Y1 * 0.96) - py(0)) * ax, DIM, 1.25, all);
-    for (i = 1; i < 5; i++) line(px(i), py(0), px(i), py(0) + 4, DIM, 1.25, ax * 0.8);
-    // area act: rectangles 4, 8, 16, 32, then the smooth area
-    var A = 0.6, B = 4.4, steps = [4, 8, 16, 32], t0 = 9.4, per = 1.0;
-    for (i = 0; i < steps.length; i++) {
-      var a = fade(t, t0 + i * per, t0 + i * per + 0.35, t0 + (i + 1) * per, t0 + (i + 1) * per + 0.35) * all;
-      if (a <= 0.01) continue;
-      var n = steps[i], dx = (B - A) / n;
-      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(92,200,232,.22)'; ctx.strokeStyle = BLUE; ctx.lineWidth = 1;
-      for (var j = 0; j < n; j++) {
-        var xl = A + j * dx, yy = f(xl + dx / 2), X = px(xl), Yt = py(yy), wd = px(xl + dx) - X, hg = py(0) - Yt;
-        ctx.fillRect(X, Yt, wd, hg); ctx.strokeRect(X + 0.5, Yt + 0.5, wd - 1, hg - 0.5);
+  function labelAt() { return [m.l + 14, m.t + big * 1.2]; }       // where every scene writes its formula
+
+  /* 1. Calculus: the difference quotient becomes the derivative; the sum becomes the integral. */
+  function calculus() {
+    var X0 = 0, X1 = 5, Y0 = 0, Y1 = 2.7;
+    function f(x) { return 1.2 + 0.8 * Math.sin(1.1 * x - 0.4) + 0.08 * x; }
+    function df(x) { return 0.88 * Math.cos(1.1 * x - 0.4) + 0.08; }
+    function px(x) { return m.l + (x - X0) / (X1 - X0) * (W - m.l - m.r); }
+    function py(y) { return H - m.b - (y - Y0) / (Y1 - Y0) * (H - m.t - m.b); }
+    function curve(to, col, w, a) {
+      ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (var i = 0, n = 120; i <= n; i++) { var x = X0 + (to - X0) * i / n; i ? ctx.lineTo(px(x), py(f(x))) : ctx.moveTo(px(x), py(f(x))); }
+      ctx.stroke(); ctx.restore();
+    }
+    function dot(x, col, a) {
+      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px(x), py(f(x)), 4.5, 0, 7); ctx.fill();
+      ctx.strokeStyle = BG; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
+    }
+    function through(x, slope, col, a, half) {                     // a line through (x, f(x)) with a given slope
+      var k = (W - m.l - m.r) / (X1 - X0) / ((H - m.t - m.b) / (Y1 - Y0)), d = half / Math.sqrt(1 + slope * slope / (k * k)) / ((W - m.l - m.r) / (X1 - X0));
+      function end(sign) {                                         // each end stops inside the plot
+        var dd = d, y = f(x) + sign * slope * dd, lo = 0.06, hi = Y1 * 0.94;
+        if (y > hi && slope) dd = Math.abs((hi - f(x)) / slope); else if (y < lo && slope) dd = Math.abs((f(x) - lo) / slope);
+        var xx = x + sign * dd; if (xx < X0 + 0.04) dd = x - X0 - 0.04; if (xx > X1 - 0.04) dd = X1 - 0.04 - x;
+        return [px(x + sign * dd), py(f(x) + sign * slope * dd)];
+      }
+      var e0 = end(-1), e1 = end(1); line(e0[0], e0[1], e1[0], e1[1], col, 2.25, a);
+    }
+    return function (t) {
+      var all = 1 - ease(seg(t, 15.8, 16.8)), i;
+      // axes
+      var ax = ease(seg(t, 0, 0.7)) * all;
+      line(px(X0), py(0), px(X0) + (px(X1) - px(X0)) * ax, py(0), DIM, 1.25, all);
+      line(px(X0), py(0), px(X0), py(0) + (py(Y1 * 0.96) - py(0)) * ax, DIM, 1.25, all);
+      for (i = 1; i < 5; i++) line(px(i), py(0), px(i), py(0) + 4, DIM, 1.25, ax * 0.8);
+      // area act: rectangles 4, 8, 16, 32, then the smooth area
+      var A = 0.6, B = 4.4, steps = [4, 8, 16, 32], t0 = 9.4, per = 1.0;
+      for (i = 0; i < steps.length; i++) {
+        var a = fade(t, t0 + i * per, t0 + i * per + 0.35, t0 + (i + 1) * per, t0 + (i + 1) * per + 0.35) * all;
+        if (a <= 0.01) continue;
+        var n = steps[i], dx = (B - A) / n;
+        ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(92,200,232,.22)'; ctx.strokeStyle = BLUE; ctx.lineWidth = 1;
+        for (var j = 0; j < n; j++) {
+          var xl = A + j * dx, yy = f(xl + dx / 2), X = px(xl), Yt = py(yy), wd = px(xl + dx) - X, hg = py(0) - Yt;
+          ctx.fillRect(X, Yt, wd, hg); ctx.strokeRect(X + 0.5, Yt + 0.5, wd - 1, hg - 0.5);
+        }
+        ctx.restore();
+      }
+      var area = ease(seg(t, t0 + 4 * per, t0 + 4 * per + 0.5)) * all;
+      if (area > 0.01) {
+        ctx.save(); ctx.globalAlpha = area; ctx.fillStyle = 'rgba(92,200,232,.30)'; ctx.beginPath(); ctx.moveTo(px(A), py(0));
+        for (i = 0; i <= 80; i++) { var xa = A + (B - A) * i / 80; ctx.lineTo(px(xa), py(f(xa))); }
+        ctx.lineTo(px(B), py(0)); ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+      // the curve
+      var c = ease(seg(t, 0.5, 2.7));
+      if (c > 0) curve(X0 + (X1 - X0) * c, INK, 2.75, all);
+      // derivative act: secant through P and Q, h shrinking to 0, then the tangent slides along the curve
+      var P = 1.0, sec = fade(t, 3.4, 3.9, 8.9, 9.4) * all;
+      if (sec > 0.01) {
+        var h = 1.7 * (1 - ease(seg(t, 4.1, 6.6))) + 0.001, slide = ease(seg(t, 7.0, 8.9)), xp = P + 2.7 * slide;
+        var slope = h > 0.01 ? (f(xp + h) - f(xp)) / h : df(xp), legs = (1 - ease(seg(t, 5.9, 6.6))) * sec;
+        if (legs > 0.01) {
+          line(px(xp), py(f(xp)), px(xp + h), py(f(xp)), DIM, 1.25, legs, [4, 4]);
+          line(px(xp + h), py(f(xp)), px(xp + h), py(f(xp + h)), DIM, 1.25, legs, [4, 4]);
+          dot(xp + h, INK, legs);
+        }
+        through(xp, slope, GOLD, sec, Math.min(W, H) * 0.42);
+        dot(xp, GOLD, sec);
+      }
+      // labels
+      var lx = px(X0) + 14, ly = m.t + big * 1.2, q = ease(seg(t, 6.1, 6.7));
+      var la = fade(t, 3.6, 4.1, 8.9, 9.4) * all;
+      if (la > 0.01) { frac('Δy', 'Δx', lx, ly, GOLD, la * (1 - q), big); frac('dy', 'dx', lx, ly, GOLD, la * q, big); }
+      var s = ease(seg(t, t0 + 4 * per, t0 + 4 * per + 0.5)), sa = ease(seg(t, t0, t0 + 0.4)) * all;
+      if (sa > 0.01) {
+        text('Σ f(x) Δx', lx, ly, BLUE, sa * (1 - s), big);
+        text('∫', lx, ly, BLUE, sa * s, big * 1.7); text('f(x) dx', lx + big * 0.9, ly, BLUE, sa * s, big);
+      }
+    };
+  }
+
+  /* 2. Statistics: 140 samples drop into bins one at a time and the pile takes the shape of the normal curve. */
+  function sampling() {
+    var N = 140, BINS = 21, R = 3.15, DUR = 12.5, T0 = 0.7, T1 = 6.6, FALL = 0.7;
+    var r = rng(34), bin = [], k = [], cnt = [], peak = 0, i, j;
+    for (i = 0; i < BINS; i++) cnt[i] = 0;
+    for (i = 0; i < N; i++) {
+      var s = 0; for (j = 0; j < 6; j++) s += r();                  // six uniforms: close to normal, sd 0.7071
+      var b = Math.floor(((s - 3) / 0.7071 + R) / (2 * R) * BINS); b = b < 0 ? 0 : b > BINS - 1 ? BINS - 1 : b;
+      bin[i] = b; k[i] = cnt[b]++; if (cnt[b] > peak) peak = cnt[b];
+    }
+    function start(i) { return T0 + (T1 - T0) * Math.pow(i / N, 0.72); }   // a few single drops, then a rain
+    function phi(z) { return 0.39894 * Math.exp(-z * z / 2); }
+    return function (t) {
+      var all = 1 - ease(seg(t, DUR - 1.2, DUR - 0.3)), x0 = m.l, x1 = W - m.r, base = H - m.b, top = m.t + band;
+      var bw = (x1 - x0) / BINS, rows = Math.max(peak, N * 2 * R / BINS * 0.4) + 1.5, d = Math.min(bw * 0.8, (base - top) / rows);
+      var gap = Math.max(1, d * 0.14), unit = (x1 - x0) / (2 * R), xc = (x0 + x1) / 2, n = 0, z, lab = W < 380 ? 11 : 13;
+      function cy(zz) { return base - N * 2 * R / BINS * phi(zz) * d; }
+      // the pile
+      ctx.save();
+      for (i = 0; i < N; i++) {
+        var st = start(i); if (t < st) break; n++;
+        var p = seg(t, st, st + FALL), rest = base - (k[i] + 1) * d + gap, y = top - d + (rest - top + d) * p * p;
+        ctx.globalAlpha = all * Math.min(1, p * 6) * (p < 1 ? 1 : 0.82); ctx.fillStyle = p < 1 ? INK : BLUE;
+        ctx.fillRect(x0 + bin[i] * bw + bw * 0.11, y, bw * 0.78, d - gap);
       }
       ctx.restore();
-    }
-    var area = ease(seg(t, t0 + 4 * per, t0 + 4 * per + 0.5)) * all;
-    if (area > 0.01) {
-      ctx.save(); ctx.globalAlpha = area; ctx.fillStyle = 'rgba(92,200,232,.30)'; ctx.beginPath(); ctx.moveTo(px(A), py(0));
-      for (i = 0; i <= 80; i++) { var xa = A + (B - A) * i / 80; ctx.lineTo(px(xa), py(f(xa))); }
-      ctx.lineTo(px(B), py(0)); ctx.closePath(); ctx.fill(); ctx.restore();
-    }
-    // the curve
-    var c = ease(seg(t, 0.5, 2.7));
-    if (c > 0) curve(X0 + (X1 - X0) * c, INK, 2.75, all);
-    // derivative act: secant through P and Q, h shrinking to 0, then the tangent slides along the curve
-    var P = 1.0, sec = fade(t, 3.4, 3.9, 8.9, 9.4) * all;
-    if (sec > 0.01) {
-      var h = 1.7 * (1 - ease(seg(t, 4.1, 6.6))) + 0.001, slide = ease(seg(t, 7.0, 8.9)), xp = P + 2.7 * slide;
-      var slope = h > 0.01 ? (f(xp + h) - f(xp)) / h : df(xp), legs = (1 - ease(seg(t, 5.9, 6.6))) * sec;
-      if (legs > 0.01) {
-        line(px(xp), py(f(xp)), px(xp + h), py(f(xp)), DIM, 1.25, legs, [4, 4]);
-        line(px(xp + h), py(f(xp)), px(xp + h), py(f(xp + h)), DIM, 1.25, legs, [4, 4]);
-        dot(xp + h, INK, legs);
+      // one standard deviation each side of the mean
+      var sd = ease(seg(t, 9.2, 10.0)) * all;
+      if (sd > 0.01) {
+        ctx.save(); ctx.globalAlpha = sd * 0.2; ctx.fillStyle = GOLD; ctx.beginPath(); ctx.moveTo(xc - unit, base);
+        for (j = 0; j <= 40; j++) { z = -1 + 2 * j / 40; ctx.lineTo(xc + z * unit, cy(z)); }
+        ctx.lineTo(xc + unit, base); ctx.closePath(); ctx.fill(); ctx.restore();
+        line(xc - unit, base, xc - unit, cy(1), GOLD, 1.25, sd, [4, 4]); line(xc + unit, base, xc + unit, cy(1), GOLD, 1.25, sd, [4, 4]);
+        text('μ − σ', xc - unit, base + lab, GOLD, sd, lab, 'center'); text('μ + σ', xc + unit, base + lab, GOLD, sd, lab, 'center');
       }
-      through(xp, slope, GOLD, sec, Math.min(W, H) * 0.42);
-      dot(xp, GOLD, sec);
-    }
-    // labels: the difference quotient becomes the derivative; the sum becomes the integral
-    var lx = px(X0) + 14, ly = m.t + big * 1.2, q = ease(seg(t, 6.1, 6.7));
-    var la = fade(t, 3.6, 4.1, 8.9, 9.4) * all;
-    if (la > 0.01) { frac('Δy', 'Δx', lx, ly, GOLD, la * (1 - q), big); frac('dy', 'dx', lx, ly, GOLD, la * q, big); }
-    var s = ease(seg(t, t0 + 4 * per, t0 + 4 * per + 0.5)), sa = ease(seg(t, t0, t0 + 0.4)) * all;
-    if (sa > 0.01) {
-      text('Σ f(x) Δx', lx, ly, BLUE, sa * (1 - s), big);
-      text('∫', lx, ly, BLUE, sa * s, big * 1.7); text('f(x) dx', lx + big * 0.9, ly, BLUE, sa * s, big);
-    }
+      // axis
+      var ax = ease(seg(t, 0, 0.6));
+      line(xc - (xc - x0) * ax, base, xc + (x1 - xc) * ax, base, DIM, 1.25, all);
+      for (j = -3; j <= 3; j++) line(xc + j * unit, base, xc + j * unit, base + 4, DIM, 1.25, ax * all * 0.8);
+      text('μ', xc, base + lab, DIM, ax * all, lab, 'center');
+      // the normal curve, swept left to right
+      var c = ease(seg(t, 7.2, 8.9));
+      if (c > 0) {
+        ctx.save(); ctx.globalAlpha = all; ctx.strokeStyle = GOLD; ctx.lineWidth = 2.75; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath();
+        for (j = 0; j <= 120; j++) { z = -R + 2 * R * c * j / 120; j ? ctx.lineTo(xc + z * unit, cy(z)) : ctx.moveTo(xc + z * unit, cy(z)); }
+        ctx.stroke(); ctx.restore();
+      }
+      // labels: the running count, then the model
+      var at = labelAt();
+      text('n = ' + n, at[0], at[1], BLUE, fade(t, 0.5, 1.0, 6.9, 7.3) * all, big);
+      text('N(μ, σ)', at[0], at[1], GOLD, ease(seg(t, 7.4, 8.0)) * all, big);
+    };
   }
-  var run = false, last = 0, clock = 1.7, raf = 0, seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 3. Electricity: the field lines of a positive and a negative charge, traced by stepping along the field. */
+  function field() {
+    var DUR = 11.5, LINES = 14, lines = [], key = '';
+    function trace(a, ang, bx, by) {                                // charges at (-a, 0) and (a, 0); midpoint steps
+      var x = -a + 0.1 * Math.cos(ang), y = 0.1 * Math.sin(ang), pts = [x, y], h = 0.04, n, e, mx, my;
+      function E(x, y) {
+        var d1 = x + a, d2 = x - a, r1 = Math.pow(d1 * d1 + y * y, 1.5), r2 = Math.pow(d2 * d2 + y * y, 1.5);
+        var ex = d1 / r1 - d2 / r2, ey = y / r1 - y / r2, g = Math.sqrt(ex * ex + ey * ey) || 1; return [ex / g, ey / g];
+      }
+      for (n = 0; n < 900; n++) {
+        e = E(x, y); mx = x + e[0] * h / 2; my = y + e[1] * h / 2; e = E(mx, my); x += e[0] * h; y += e[1] * h;
+        if ((x - a) * (x - a) + y * y < 0.012) { pts.push(a, 0); break; }
+        pts.push(x, y); if (Math.abs(x) > bx || Math.abs(y) > by) break;
+      }
+      return pts;
+    }
+    function charge(x, y, r, col, plus, a) {
+      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      ctx.strokeStyle = BG; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - r * 0.45, y); ctx.lineTo(x + r * 0.45, y);
+      if (plus) { ctx.moveTo(x, y - r * 0.45); ctx.lineTo(x, y + r * 0.45); } ctx.stroke(); ctx.restore();
+    }
+    return function (t) {
+      var all = 1 - ease(seg(t, DUR - 1.2, DUR - 0.3)), top = m.t + band, cx = W / 2, cy = (top + H - m.b) / 2 + 4;
+      var S = Math.min(W * 0.19, (H - band) * 0.3), u = seg(t, 4.2, 9.8), a = 1 - 0.3 * Math.pow(Math.sin(Math.PI * ease(u)), 2);
+      var grow = ease(seg(t, 0.7, 3.7)), bx = W / 2 / S + 0.3, by = H / 2 / S + 0.3, i, j, n, pts, arrows = ease(seg(t, 3.3, 4.0)) * all;
+      var k2 = a.toFixed(4) + ' ' + bx.toFixed(2) + ' ' + by.toFixed(2);
+      if (k2 !== key) {                                             // retrace only while the charges move
+        key = k2; lines = [];
+        for (i = 0; i < LINES; i++) {
+          pts = trace(a, (i + 0.5) / LINES * 2 * Math.PI, bx, by); lines.push(pts);
+          if (pts[pts.length - 2] === a && pts[pts.length - 1] === 0) continue;
+          var mir = []; for (j = pts.length - 2; j >= 0; j -= 2) mir.push(-pts[j], pts[j + 1]);   // a line that left the panel has a mirror image arriving at the negative charge
+          lines.push(mir);
+        }
+      }
+      for (i = 0; i < lines.length; i++) {
+        pts = lines[i]; n = Math.floor((pts.length / 2 - 1) * grow);
+        if (n < 1) continue;
+        ctx.save(); ctx.globalAlpha = all * 0.78; ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath();
+        for (j = 0; j <= n; j++) j ? ctx.lineTo(cx + pts[2 * j] * S, cy - pts[2 * j + 1] * S) : ctx.moveTo(cx + pts[0] * S, cy - pts[1] * S);
+        ctx.stroke(); ctx.restore();
+        if (arrows > 0.01 && pts.length > 24) {                     // one arrowhead part-way along, pointing with the field
+          var q = Math.floor(pts.length / 4) * 2, ax = cx + pts[q] * S, ay = cy - pts[q + 1] * S;
+          var th = Math.atan2(-(pts[q + 3] - pts[q - 1]), pts[q + 2] - pts[q - 2]), L = W < 380 ? 5 : 6.5;
+          ctx.save(); ctx.globalAlpha = arrows; ctx.fillStyle = INK; ctx.translate(ax, ay); ctx.rotate(th);
+          ctx.beginPath(); ctx.moveTo(L, 0); ctx.lineTo(-L * 0.7, L * 0.62); ctx.lineTo(-L * 0.7, -L * 0.62); ctx.closePath(); ctx.fill(); ctx.restore();
+        }
+      }
+      // lines dissolve into the panel under the caption row
+      var g = ctx.createLinearGradient(0, top - 12, 0, top + 22); g.addColorStop(0, BG); g.addColorStop(1, 'rgba(16,18,22,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, top + 22);
+      var in0 = ease(seg(t, 0, 0.6)) * all, rc = W < 380 ? 9 : 12;
+      charge(cx - a * S, cy, rc, RED, true, in0); charge(cx + a * S, cy, rc, BLUE, false, in0);
+      var at = labelAt(), la = ease(seg(t, 1.2, 1.9)) * all, w = width('E = ', big);
+      text('E = ', at[0], at[1], GOLD, la, big); frac('kq', 'r²', at[0] + w, at[1], GOLD, la, big);
+    };
+  }
+
+  /* 4. Chemistry: sixty particles react both ways at fixed rates; the counts level off while the reaction goes on. */
+  function equilibrium() {
+    var N = 60, DT = 0.05, SIM = 9.2, DUR = 12, KF = 0.5, KR = 0.25, STEPS = Math.round(SIM / DT);
+    var r = rng(11), P = [], nB = [], st = [], i, s;
+    for (i = 0; i < N; i++) { st[i] = 0; P.push({ x: r(), y: r(), vx: (0.1 + 0.16 * r()) * (r() < 0.5 ? -1 : 1), vy: (0.1 + 0.16 * r()) * (r() < 0.5 ? -1 : 1), flips: [] }); }
+    for (s = 0; s <= STEPS; s++) {
+      var c = 0;
+      for (i = 0; i < N; i++) { if (s && r() < (st[i] ? KR : KF) * DT) { st[i] ^= 1; P[i].flips.push(s * DT); } c += st[i]; }
+      nB[s] = c;
+    }
+    function tri(v) { v = ((v % 2) + 2) % 2; return v > 1 ? 2 - v : v; }      // bounce between the walls
+    function share(s) { var a = 0, n = 0, j; for (j = Math.max(0, s - 3); j <= Math.min(STEPS, s + 3); j++) { a += nB[j]; n++; } return a / n / N; }
+    function harpoons(x, y, w, col, a) {                            // the two half-arrows of a reversible reaction
+      line(x, y - 3, x + w, y - 3, col, 1.4, a); line(x + w, y - 3, x + w - 5, y - 7, col, 1.4, a);
+      line(x, y + 3, x + w, y + 3, col, 1.4, a); line(x, y + 3, x + 5, y + 7, col, 1.4, a);
+    }
+    return function (t) {
+      var all = 1 - ease(seg(t, DUR - 1.2, DUR - 0.3)), tau = Math.min(SIM, Math.max(0, t - 0.9)), top = Math.round(m.t + big * 2.45 + 4), bot = H - m.b;
+      var small = W < 380, bx0 = m.l - (small ? 10 : 8), bx1 = Math.round(W * 0.43), gx0 = bx1 + (small ? 20 : 28), gx1 = W - m.r - (small ? 22 : 28);
+      var in0 = ease(seg(t, 0, 0.7)) * all, pr = small ? 3.2 : 4.6, pad = pr + 3, lab = small ? 11 : 13, j;
+      // the vessel
+      ctx.save(); ctx.globalAlpha = in0; ctx.strokeStyle = DIM; ctx.lineWidth = 1.25; ctx.strokeRect(bx0 + 0.5, top + 0.5, bx1 - bx0, bot - top); ctx.restore();
+      for (i = 0; i < P.length; i++) {
+        var p = P[i], n = 0, lastFlip = -9;
+        while (n < p.flips.length && p.flips[n] <= tau) lastFlip = p.flips[n++];
+        var X = bx0 + pad + tri(p.x + p.vx * t) * (bx1 - bx0 - 2 * pad), Y = top + pad + tri(p.y + p.vy * t) * (bot - top - 2 * pad), col = n % 2 ? GOLD : BLUE;
+        ctx.save(); ctx.globalAlpha = in0; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X, Y, pr, 0, 7); ctx.fill();
+        var fl = (tau - lastFlip) / 0.45;
+        if (fl < 1 && tau < SIM) { ctx.globalAlpha = in0 * (1 - fl); ctx.strokeStyle = col; ctx.lineWidth = 1.25; ctx.beginPath(); ctx.arc(X, Y, pr + 2 + 7 * fl, 0, 7); ctx.stroke(); }
+        ctx.restore();
+      }
+      // amount against time
+      line(gx0, bot, gx0 + (gx1 - gx0) * ease(seg(t, 0.2, 0.9)), bot, DIM, 1.25, all); line(gx0, bot, gx0, bot + (top + 6 - bot) * ease(seg(t, 0.2, 0.9)), DIM, 1.25, all);
+      function gy(v) { return bot - v * (bot - top - 14); }
+      var K = KF / KR, level = ease(seg(tau, 5.4, 6.2)) * all;
+      if (level > 0.01) { line(gx0, gy(K / (1 + K)), gx1, gy(K / (1 + K)), DIM, 1, level * 0.8, [4, 4]); line(gx0, gy(1 / (1 + K)), gx1, gy(1 / (1 + K)), DIM, 1, level * 0.8, [4, 4]); }
+      var last = Math.floor(tau / DT), which, v = 0, yA = gy(1 - share(last)), yB = gy(share(last)), near = lab + 2 - Math.abs(yA - yB);
+      if (near > 0) { yA += (yA >= yB ? 1 : -1) * near / 2; yB += (yA >= yB ? -1 : 1) * near / 2; }
+      if (t > 0.9) for (which = 0; which < 2; which++) {
+        ctx.save(); ctx.globalAlpha = all; ctx.strokeStyle = which ? GOLD : BLUE; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath();
+        for (j = 0; j <= last; j++) { v = which ? share(j) : 1 - share(j); j ? ctx.lineTo(gx0 + j / STEPS * (gx1 - gx0), gy(v)) : ctx.moveTo(gx0, gy(v)); }
+        ctx.stroke(); ctx.restore();
+        text(which ? '[B]' : '[A]', gx0 + last / STEPS * (gx1 - gx0) + 6, which ? yB : yA, which ? GOLD : BLUE, all * ease(seg(tau, 0.6, 1.2)), lab);
+      }
+      text('t', gx1 + (small ? 14 : 18), bot, DIM, in0, lab);
+      // labels: the reaction, then its constant
+      var at = labelAt(), q = ease(seg(tau, 5.6, 6.3)), wA = width('A', big), wK = width('K = ', big);
+      text('A', at[0], at[1], BLUE, in0 * (1 - q), big); harpoons(at[0] + wA + 8, at[1], 26, INK, in0 * (1 - q)); text('B', at[0] + wA + 42, at[1], GOLD, in0 * (1 - q), big);
+      text('K = ', at[0], at[1], GOLD, q * all, big); frac('[B]', '[A]', at[0] + wK, at[1], GOLD, q * all, big);
+    };
+  }
+
+  /* 5. Computer science: a merge sort, one write at a time. */
+  function sorting() {
+    var N = 24, RATE = 15, T0 = 1.4, r = rng(5), a = [], states = [], marks = [], i, j, x;
+    for (i = 0; i < N; i++) a[i] = (i + 1) / N;
+    for (i = N - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); x = a[i]; a[i] = a[j]; a[j] = x; }
+    states.push(a.slice()); marks.push([-1, 0, -1]);
+    (function ms(lo, hi) {
+      if (hi <= lo) return;
+      var mid = (lo + hi) >> 1; ms(lo, mid); ms(mid + 1, hi);
+      var tmp = a.slice(lo, hi + 1), p = 0, q = mid - lo + 1, k;
+      for (k = lo; k <= hi; k++) {
+        a[k] = (q > hi - lo || (p <= mid - lo && tmp[p] <= tmp[q])) ? tmp[p++] : tmp[q++];
+        states.push(a.slice()); marks.push([k, lo, hi]);
+      }
+    })(0, N - 1);
+    var L = states.length, END = T0 + L / RATE, DUR = END + 3.2;
+    var draw = function (t) {
+      var all = 1 - ease(seg(t, DUR - 1.2, DUR - 0.3)), x0 = m.l, x1 = W - m.r, base = H - m.b, top = m.t + band + 6, bw = (x1 - x0) / N;
+      var s = Math.min(L - 1, Math.max(0, (t - T0) * RATE)), i0 = Math.floor(s), i1 = Math.min(L - 1, i0 + 1), f = ease(s - i0), mk = marks[i1], busy = t > T0 && t < END;
+      var done = seg(t, END + 0.2, END + 1.3) * N, k;
+      for (k = 0; k < N; k++) {
+        var v = states[i0][k] + (states[i1][k] - states[i0][k]) * f, rise = ease(seg(t, 0.15 + k * 0.025, 0.75 + k * 0.025)), hgt = v * (base - top) * rise;
+        var hot = busy && k === mk[0], sorted = clamp(done - k);
+        ctx.save(); ctx.globalAlpha = all * (hot ? 1 : 0.5 + 0.4 * sorted); ctx.fillStyle = hot ? GOLD : sorted > 0 ? BLUE : INK;
+        ctx.fillRect(x0 + k * bw + bw * 0.14, base - hgt, bw * 0.72, hgt); ctx.restore();
+      }
+      line(x0, base, x1, base, DIM, 1.25, all * ease(seg(t, 0, 0.5)));
+      if (busy && mk[2] >= 0) line(x0 + mk[1] * bw + bw * 0.14, base + 6, x0 + (mk[2] + 1) * bw - bw * 0.14, base + 6, GOLD, 2, all * 0.9);   // the run being merged
+      var at = labelAt(); text('O(n log n)', at[0], at[1], GOLD, ease(seg(t, T0 - 0.3, T0 + 0.4)) * all, big);
+    };
+    draw.dur = DUR; return draw;
+  }
+
+  var scenes = [
+    { dur: 17, lead: 1.7, en: 'AP Calculus AB/BC', zh: 'AP 微积分 AB/BC', draw: calculus() },
+    { dur: 12.5, lead: 1.6, en: 'AP Statistics', zh: 'AP 统计学', draw: sampling() },
+    { dur: 11.5, lead: 1.5, en: 'AP Physics C: Electricity and Magnetism', zh: 'AP 物理 C：电磁学', draw: field() },
+    { dur: 12, lead: 1.5, en: 'IB Chemistry HL', zh: 'IB 化学 HL', draw: equilibrium() },
+    { dur: 0, lead: 1.0, en: 'AP Computer Science A', zh: 'AP 计算机科学 A', draw: sorting() }
+  ];
+  scenes[4].dur = scenes[4].draw.dur;
+  var TOTAL = 0, at0 = []; scenes.forEach(function (s) { at0.push(TOTAL); TOTAL += s.dur; });
+  function locate(T) { T = ((T % TOTAL) + TOTAL) % TOTAL; for (var i = scenes.length - 1; i > 0; i--) if (T >= at0[i]) break; return [i, T - at0[i]]; }
+  function caption(i, t) {                                          // the course this scene comes from, and where it sits in the set
+    var sc = scenes[i], a = fade(t, 0.2, 0.9, sc.dur - 1.3, sc.dur - 0.5), zh = document.body.classList.contains('lang-zh');
+    var s = zh ? sc.zh : sc.en, sz = W < 380 ? 10.5 : 12, x = W - m.r, y = m.t + 2, room = W - m.r - m.l - (W < 380 ? 104 : 130), k;
+    ctx.save(); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK;
+    for (ctx.font = '600 ' + sz + SANS; sz > 8.5 && ctx.measureText(s).width > room; ctx.font = '600 ' + sz + SANS) sz -= 0.5;
+    ctx.globalAlpha = a * 0.82; ctx.fillText(s, x, y);
+    for (k = 0; k < scenes.length; k++) {
+      var w = 12, g = 4, px = x - (scenes.length - k) * w - (scenes.length - 1 - k) * g, py = y + sz * 0.5 + 7;
+      ctx.globalAlpha = a * 0.32; ctx.fillStyle = DIM; ctx.fillRect(px, py, w, 2);
+      if (k === i) { ctx.globalAlpha = a * 0.9; ctx.fillStyle = INK; ctx.fillRect(px, py, w * clamp(t / (sc.dur - 0.5)), 2); }
+    }
+    ctx.restore();
+  }
+  function draw(T) { var at = locate(T); ctx.clearRect(0, 0, W, H); scenes[at[0]].draw(at[1]); caption(at[0], at[1]); }
+
+  var first = Math.floor(Math.random() * scenes.length), clock = at0[first] + scenes[first].lead;   // a different scene opens each visit
+  var run = false, last = 0, raf = 0, seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function tick(now) { if (!run) return; clock += Math.min(0.05, (now - last) / 1000); last = now; draw(clock); raf = requestAnimationFrame(tick); }
   function set(on) {
     on = on && seen && !document.hidden && !still;
     if (on === run) return; run = on;
     if (run) { last = performance.now(); raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf);
   }
-  if (still) return { draw: draw, size: size };                    // the SVG still stays
+  var api = { draw: function (T) { run = false; cancelAnimationFrame(raf); still = true; clock = T; size(); draw(T); }, size: size, starts: at0, total: TOTAL, scenes: scenes.map(function (s) { return [s.en, s.zh, s.dur]; }) };
+  if (still) return api;                                            // the SVG still stays
   size(); root.classList.add('is-live'); draw(clock);
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; set(true); }, { threshold: 0.15 }).observe(root);
   else { seen = true; set(true); }
   document.addEventListener('visibilitychange', function () { set(true); });
+  root.style.cursor = 'pointer';
+  root.addEventListener('click', function () {                      // next scene
+    if (still) return; var i = (locate(clock)[0] + 1) % scenes.length; clock = at0[i] + 0.3; if (!run) draw(clock);
+  });
   var rz; function fit() { clearTimeout(rz); rz = setTimeout(function () { size(); draw(clock); }, 60); }
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root); else window.addEventListener('resize', fit);
-  return { draw: function (t) { run = false; cancelAnimationFrame(raf); still = true; size(); draw(t); }, size: size };
+  return api;
 }
 var el = document.querySelector('.hero-art'); if (el) drHeroArt(el);
 })();
