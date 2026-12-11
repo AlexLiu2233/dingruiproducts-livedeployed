@@ -3774,9 +3774,11 @@ function toggleLang() {
 })();</script>
 <script>
 (function () {
-/* Dingrui hero art: five short scenes, one per course family on this page, drawn from first principles:
+/* Dingrui hero art: nine short scenes, each from a course on this page, drawn from first principles:
    a curve (secant to tangent, rectangles to area), samples piling into a normal curve, the field of two
-   charges, a reaction settling at equilibrium, and a merge sort. Each names its course in the corner.
+   charges, a reaction settling at equilibrium, a merge sort, a pendulum with its phase plot, two waves
+   adding into a standing wave, predators following prey, and a slope field with two solutions. Each names
+   its course in the corner.
    Hand-written canvas, no library; every scene is a pure function of its own clock. Runs only while the
    panel is on screen and the tab is visible; a click moves to the next scene. Under
    prefers-reduced-motion, without JS and in print the inline SVG still is shown instead. */
@@ -4094,12 +4096,121 @@ function drHeroArt(root) {
     draw.dur = DUR; return draw;
   }
 
+  function plot(n, fn, col, w, a, dash) {                           // a polyline through fn(0..n); a null point lifts the pen
+    if (a <= 0.01) return; var i, p, pen = false;
+    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = dash ? 'butt' : 'round';
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath();
+    for (i = 0; i <= n; i++) { p = fn(i); if (!p) { pen = false; continue; } pen ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); pen = true; }
+    ctx.stroke(); ctx.restore();
+  }
+  function disc(x, y, r, col, a) { if (a <= 0.01) return; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.strokeStyle = BG; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore(); }
+
+  /* 6. Mechanics: a lightly damped pendulum beside its phase plot, angle against angular velocity. */
+  function pendulum() {
+    var DUR = 12, A = 0.95, C = 0.16, WN = 2.6;
+    function th(s) { return A * Math.exp(-C * s) * Math.cos(WN * s); }
+    function om(s) { return -A * Math.exp(-C * s) * (C * Math.cos(WN * s) + WN * Math.sin(WN * s)); }
+    return function (t) {
+      var all = 1 - ease(seg(t, DUR - 1.2, DUR - 0.3)), in0 = ease(seg(t, 0, 0.7)) * all, top = m.t + band, base = H - m.b, small = W < 380;
+      var tau = Math.max(0, t - 1.1), L = Math.min((base - top) * (small ? 0.76 : 0.8), W * 0.27), x0 = W * 0.24, y0 = top + (small ? 9 : 2), a = th(tau);   // a phone panel is short: keep the pivot bar clear of the formula
+      var bx = x0 + L * Math.sin(a), by = y0 + L * Math.cos(a), R = L * 0.3, lab = small ? 12 : 15;
+      line(x0 - 24, y0, x0 + 24, y0, DIM, 1.25, in0); line(x0, y0, x0, y0 + L, DIM, 1, in0 * 0.7, [4, 4]);
+      ctx.save(); ctx.globalAlpha = in0 * 0.9; ctx.strokeStyle = GOLD; ctx.lineWidth = 1.5; ctx.beginPath();
+      ctx.arc(x0, y0, R, Math.min(Math.PI / 2, Math.PI / 2 - a), Math.max(Math.PI / 2, Math.PI / 2 - a)); ctx.stroke(); ctx.restore();
+      text('θ', x0 + (R + lab * 0.8) * Math.sin(a / 2), y0 + (R + lab * 0.8) * Math.cos(a / 2), GOLD, in0 * clamp((Math.abs(a) - 0.2) * 8), lab, 'center');   // the label goes when the angle is too small to hold it
+      line(x0, y0, bx, by, INK, 2, in0); disc(bx, by, small ? 7 : 10, INK, in0);
+      // the phase plot: the same motion as a spiral towards rest
+      var cx = W * 0.71, cy = (top + base) / 2 + 2, rx = Math.min(W * 0.2, (W - m.r - cx) - 14), ry = (base - top) * 0.4, g = ease(seg(t, 0.4, 1.1)) * all;
+      line(cx - (rx + 8) * g, cy, cx + (rx + 8) * g, cy, DIM, 1.25, all); line(cx, cy + (ry + 6) * g, cx, cy - (ry + 6) * g, DIM, 1.25, all);
+      text('θ', cx + rx + 10, cy + lab * 0.8, DIM, g, lab, 'center'); text('ω', cx + lab * 0.7, cy - ry - 2, DIM, g, lab, 'center');
+      var n = Math.max(1, Math.ceil(tau / 0.03));
+      plot(n, function (i) { var s = tau * i / n; return [cx + th(s) / A * rx, cy - om(s) / (A * WN) * ry]; }, BLUE, 2.25, tau > 0 ? all : 0);
+      disc(cx + a / A * rx, cy - om(tau) / (A * WN) * ry, small ? 3.5 : 4.5, GOLD, in0);
+      var at = labelAt(), la = ease(seg(t, 0.6, 1.3)) * all, w = width('θ″ = − ', big);
+      text('θ″ = − ', at[0], at[1], GOLD, la, big); w += frac('g', 'L', at[0] + w, at[1], GOLD, la, big); text(' sin θ', at[0] + w + 3, at[1], GOLD, la, big);
+    };
+  }
+
+  /* 7. Waves: two equal waves travelling in opposite directions add into a standing wave with fixed nodes. */
+  function standing() {
+    var DUR = 11.5, K = 4 * Math.PI, OM = 2.4, N = 140;
+    return function (t) {
+      var all = 1 - ease(seg(t, DUR - 1.2, DUR - 0.3)), top = m.t + band, base = H - m.b, x0 = m.l, x1 = W - m.r, cy = (top + base) / 2 + 2, A = (base - top) * 0.21;
+      var r1 = ease(seg(t, 0.3, 1.7)), r2 = ease(seg(t, 2.0, 3.4)), sum = ease(seg(t, 3.9, 4.7)), dim = 1 - 0.62 * ease(seg(t, 6.0, 6.8)), nodes = ease(seg(t, 6.4, 7.2)) * all, j;
+      function wave(fn, lo, hi, col, w, a, dash) {
+        plot(N, function (i) { var u = i / N; return u < lo || u > hi ? null : [x0 + (x1 - x0) * u, cy - A * fn(K * u)]; }, col, w, a, dash);
+      }
+      line(x0, cy, x0 + (x1 - x0) * ease(seg(t, 0, 0.6)), cy, DIM, 1.25, all * 0.8);
+      wave(function (s) { return 2 * Math.sin(s); }, 0, 1, DIM, 1, nodes * 0.75, [4, 4]); wave(function (s) { return -2 * Math.sin(s); }, 0, 1, DIM, 1, nodes * 0.75, [4, 4]);
+      wave(function (s) { return Math.sin(s - OM * t); }, 0, r1, BLUE, 1.75, all * dim);
+      wave(function (s) { return Math.sin(s + OM * t); }, 1 - r2, 1, GOLD, 1.75, all * dim);
+      wave(function (s) { return 2 * Math.sin(s) * Math.cos(OM * t); }, 0, 1, INK, 3, sum * all);
+      for (j = 0; j <= 4; j++) disc(x0 + (x1 - x0) * j / 4, cy, W < 380 ? 3.5 : 4.5, GOLD, nodes);
+      var at = labelAt(), q = ease(seg(t, 4.0, 4.7)), w1 = width('y₁', big), w2 = width('y₁ + ', big);
+      text('y₁', at[0], at[1], BLUE, ease(seg(t, 0.5, 1.1)) * (1 - q) * all, big); text(' + ', at[0] + w1, at[1], INK, r2 * (1 - q) * all, big); text('y₂', at[0] + w2, at[1], GOLD, r2 * (1 - q) * all, big);
+      text('y = 2A sin kx cos ωt', at[0], at[1], INK, q * all, big);
+    };
+  }
+
+  /* 8. Biology: predators follow their prey. Two populations from the Lotka-Volterra equations, stepped ahead of time. */
+  function predprey() {
+    var DUR = 12, N = 640, HS = 0.033, xs = [], ys = [], x = 1.6, y = 0.7, top0 = 0, i, kx, ky;
+    function fx(x, y) { return x * (1 - 0.6 * y); } function fy(x, y) { return y * (0.5 * x - 0.8); }
+    for (i = 0; i <= N; i++) {
+      xs[i] = x; ys[i] = y; top0 = Math.max(top0, x, y);
+      kx = x + fx(x, y) * HS / 2; ky = y + fy(x, y) * HS / 2; x += fx(kx, ky) * HS; y += fy(kx, ky) * HS;   // midpoint step
+    }
+    return function (t) {
+      var all = 1 - ease(seg(t, DUR - 1.2, DUR - 0.3)), top = m.t + band + 4, base = H - m.b, x0 = m.l, x1 = W - m.r - (W < 380 ? 16 : 20), lab = W < 380 ? 12 : 15;
+      var ax = ease(seg(t, 0, 0.7)), last = Math.floor(seg(t, 0.9, 8.8) * N), which, q = ease(seg(t, 5.0, 5.7));
+      function gx(i) { return x0 + (x1 - x0) * i / N; } function gy(v) { return base - v / top0 * (base - top - 4); }
+      line(x0, base, x0 + (x1 - x0 + 14) * ax, base, DIM, 1.25, all); line(x0, base, x0, base + (top - base) * ax, DIM, 1.25, all);
+      text('t', x1 + 16, base - lab * 0.7, DIM, ax * all, lab, 'center');
+      for (which = 0; which < 2; which++) {
+        var v = which ? ys : xs, col = which ? GOLD : BLUE;
+        plot(last, function (i) { return [gx(i), gy(v[i])]; }, col, 2.5, t > 0.9 ? all : 0);
+        disc(gx(last), gy(v[last]), W < 380 ? 3.5 : 4.5, col, ease(seg(t, 0.6, 1.0)) * all);
+        text(which ? 'y' : 'x', gx(last) + 9, gy(v[last]) + ((v[last] > (which ? xs : ys)[last]) ? -9 : 9), col, ease(seg(t, 0.6, 1.0)) * all, lab);
+      }
+      var at = labelAt(), w = frac('dx', 'dt', at[0], at[1], BLUE, (1 - q) * ax * all, big); text(' = ax − bxy', at[0] + w + 3, at[1], BLUE, (1 - q) * ax * all, big);
+      frac('dy', 'dt', at[0], at[1], GOLD, q * all, big); text(' = dxy − cy', at[0] + w + 3, at[1], GOLD, q * all, big);
+    };
+  }
+
+  /* 9. Differential equations: the slope field of y' = x - y, then two solutions that follow it. */
+  function slopes() {
+    var DUR = 12, X0 = -2, X1 = 4, Y0 = -2, Y1 = 3;
+    return function (t) {
+      var all = 1 - ease(seg(t, DUR - 1.2, DUR - 0.3)), top = m.t + band, base = H - m.b, x0 = m.l, x1 = W - m.r, small = W < 380;
+      var sx = (x1 - x0) / (X1 - X0), sy = (base - top) / (Y1 - Y0), cols = small ? 12 : 16, rows = small ? 6 : 9, half = Math.min((x1 - x0) / cols, (base - top) / rows) * 0.34, i, j;
+      function px(x) { return x0 + (x - X0) * sx; } function py(y) { return base - (y - Y0) * sy; }
+      line(px(X0), py(0), px(X1), py(0), DIM, 1, all * ease(seg(t, 0, 0.6)) * 0.7); line(px(0), py(Y0), px(0), py(Y1), DIM, 1, all * ease(seg(t, 0, 0.6)) * 0.7);
+      for (i = 0; i < cols; i++) for (j = 0; j < rows; j++) {
+        var gx = X0 + (i + 0.5) / cols * (X1 - X0), gy = Y0 + (j + 0.5) / rows * (Y1 - Y0), dx = sx, dy = -(gx - gy) * sy, g = half / Math.sqrt(dx * dx + dy * dy);
+        var a = ease(seg(t, 0.4 + i / cols * 2.2, 0.9 + i / cols * 2.2)) * all * 0.6;
+        if (a > 0.01) line(px(gx) - dx * g, py(gy) - dy * g, px(gx) + dx * g, py(gy) + dy * g, INK, 1.4, a);
+      }
+      function sol(xi, yi, col, p0, p1) {                           // the solution through (xi, yi): y = x - 1 + C e^(-x), grown both ways from the point
+        var C = (yi - xi + 1) * Math.exp(xi), p = ease(seg(t, p0, p1)), lo = xi - (xi - X0) * p, hi = xi + (X1 - xi) * p;
+        plot(120, function (k) { var x = lo + (hi - lo) * k / 120, y = x - 1 + C * Math.exp(-x); return y > Y1 || y < Y0 ? null : [px(x), py(y)]; }, col, 2.75, p > 0 ? all : 0);
+        disc(px(xi), py(yi), small ? 3.5 : 4.5, col, ease(seg(t, p0 - 0.5, p0)) * all);
+      }
+      sol(0, 1, GOLD, 3.6, 6.2); sol(1, -1, BLUE, 6.6, 9.0);
+      var at = labelAt(); text('y′ = x − y', at[0], at[1], GOLD, ease(seg(t, 0.5, 1.2)) * all, big);
+    };
+  }
+
   var scenes = [
     { dur: 17, lead: 1.7, en: 'AP Calculus AB/BC', zh: 'AP 微积分 AB/BC', draw: calculus() },
     { dur: 12.5, lead: 1.6, en: 'AP Statistics', zh: 'AP 统计学', draw: sampling() },
     { dur: 11.5, lead: 1.5, en: 'AP Physics C: Electricity and Magnetism', zh: 'AP 物理 C：电磁学', draw: field() },
     { dur: 12, lead: 1.5, en: 'IB Chemistry HL', zh: 'IB 化学 HL', draw: equilibrium() },
-    { dur: 0, lead: 1.0, en: 'AP Computer Science A', zh: 'AP 计算机科学 A', draw: sorting() }
+    { dur: 0, lead: 1.0, en: 'AP Computer Science A', zh: 'AP 计算机科学 A', draw: sorting() },
+    { dur: 12, lead: 1.6, en: 'AP Physics C: Mechanics', zh: 'AP 物理 C：力学', draw: pendulum() },
+    { dur: 11.5, lead: 2.6, en: 'IB Physics HL', zh: 'IB 物理 HL', draw: standing() },
+    { dur: 12, lead: 2.0, en: 'High School Biology', zh: '高中生物', draw: predprey() },
+    { dur: 12, lead: 2.4, en: 'Calculus IV: Differential Equations', zh: '微积分四 · 微分方程', draw: slopes() }
   ];
   scenes[4].dur = scenes[4].draw.dur;
   var TOTAL = 0, at0 = []; scenes.forEach(function (s) { at0.push(TOTAL); TOTAL += s.dur; });
@@ -4111,7 +4222,7 @@ function drHeroArt(root) {
     for (ctx.font = '600 ' + sz + SANS; sz > 8.5 && ctx.measureText(s).width > room; ctx.font = '600 ' + sz + SANS) sz -= 0.5;
     ctx.globalAlpha = a * 0.82; ctx.fillText(s, x, y);
     for (k = 0; k < scenes.length; k++) {
-      var w = 12, g = 4, px = x - (scenes.length - k) * w - (scenes.length - 1 - k) * g, py = y + sz * 0.5 + 7;
+      var w = W < 380 ? 8 : 12, g = 4, px = x - (scenes.length - k) * w - (scenes.length - 1 - k) * g, py = y + sz * 0.5 + 7;
       ctx.globalAlpha = a * 0.32; ctx.fillStyle = DIM; ctx.fillRect(px, py, w, 2);
       if (k === i) { ctx.globalAlpha = a * 0.9; ctx.fillStyle = INK; ctx.fillRect(px, py, w * clamp(t / (sc.dur - 0.5)), 2); }
     }
