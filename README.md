@@ -6,7 +6,7 @@
 <!-- catalog-stats:start -->
 🗂️ **Full catalog:** [PRODUCTS.md](PRODUCTS.md) lists all 726 products across 18 courses and shows which ones are free.
 <!-- catalog-stats:end -->
-✍️ **Get full access:** [Sign up](https://www.dingruischolars.com/signup) · [中文报名](https://www.dingruischolars.com/signup-ch)
+✍️ **Get full access:** [Sign up](https://www.dingruischolars.com/book) · [中文报名](https://www.dingruischolars.com/zh/book)
 
 ---
 
