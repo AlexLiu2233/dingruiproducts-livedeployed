@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Offline | Dingrui Scholars</title>
+<meta name="theme-color" content="#623A39">
+<style>
+@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/vendor/fonts/dm-serif-display-400.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;src:url(/vendor/fonts/source-sans-3-var.woff2) format('woff2')}
+:root{--bg:#FAFAFA;--card:#fff;--ink:#1A1A1A;--muted:#585858;--line:#E6E6E6;--brand:#623A39;--pop:#006FD6}
+[data-theme="dark"]{--bg:#0F0F0F;--card:#1A1A1A;--ink:#FAFAFA;--muted:#B5B5B5;--line:#2A2A2A;--brand:#E8DCD9;--pop:#4DB2FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Source Sans 3','PingFang SC','Microsoft YaHei',system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:48px 20px}
+img{width:56px;height:56px}
+h1{font:400 clamp(1.8rem,6vw,2.4rem)/1.15 'DM Serif Display',Georgia,serif;color:var(--brand);margin:16px 0 4px}
+h2{font:700 .8rem/1.2 inherit;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:30px 0 10px}
+p{margin:6px 0;color:var(--muted)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font-weight:700;text-decoration:none}
+li a:focus-visible,button:focus-visible{outline:2px solid var(--pop);outline-offset:3px}
+li small{display:block;font-weight:400;color:var(--muted)}
+button{font:700 15px/1 inherit;min-height:44px;margin-top:22px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+</style>
+<script>(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+<main>
+<img src="/crest.png" alt="" width="56" height="56">
+<h1>You are offline <span lang="zh">· 当前处于离线状态</span></h1>
+<p>This page is not saved on this device. Pages of a course you saved for offline still open.</p>
+<p lang="zh">本页面尚未保存到此设备。已离线保存的课程页面仍可打开。</p>
+<h2>Saved courses <span lang="zh">· 已保存的课程</span></h2>
+<ul id="saved"><li id="none"><small>None yet. When you are back online, open a course page and choose “Save for offline”.<br><span lang="zh">暂无。联网后打开课程页面，选择“离线保存”。</span></small></li></ul>
+<button type="button" id="retry">Try again <span lang="zh">· 重试</span></button>
+</main>
+<script>
+(function(){
+  document.getElementById('retry').addEventListener('click',function(){location.reload();});
+  if(!window.caches)return;
+  var list=document.getElementById('saved');
+  caches.keys().then(function(names){
+    names.filter(function(n){return n.indexOf('dr-course-v1-')===0;}).forEach(function(n){
+      caches.open(n).then(function(c){return c.match('/__dr/meta');}).then(function(r){return r?r.json():null;}).then(function(m){
+        if(!m)return;
+        var none=document.getElementById('none');if(none)none.remove();
+        var li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('small');
+        a.href=m.hub;a.textContent=m.name_en+' · '+m.name_zh;
+        s.textContent=m.units.length+' unit(s) · '+m.units.length+' 个单元';
+        a.appendChild(s);li.appendChild(a);list.appendChild(li);
+      }).catch(function(){});
+    });
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
