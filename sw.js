@@ -13,7 +13,7 @@
    Kill switch: publish scripts/pwa/sw.killswitch.js as /sw.js (docs/OPERATIONS.md, "Web app"). */
 'use strict';
 
-const BUILD = "5681a020bf73";
+const BUILD = "86c42bb46f02";
 const SHELL = 'dr-shell-' + BUILD;      // offline.html and what it needs; filled at install
 const STATIC = 'dr-static-' + BUILD;    // same-origin static files, filled as they are used
 const HEADER = 'dr-header-v1';          // the shared notes header (cross-origin), refreshed on use
@@ -50,8 +50,10 @@ self.addEventListener('message', event => {
   if (data.type === 'GET_BUILD' && event.ports && event.ports[0]) event.ports[0].postMessage({ build: BUILD });
 });
 
-function isPage(request, url) {
-  return request.mode === 'navigate' || (request.destination === 'document') || /\.html$/.test(url.pathname) || url.pathname.endsWith('/');
+/* Only a navigation gets the saved-copy and offline-page fallbacks. A script that fetches a page
+   (Save for offline does) must see a network failure as a failure, never a stand-in page. */
+function isPage(request) {
+  return request.mode === 'navigate' || request.destination === 'document';
 }
 
 /* A saved page, whatever its query string (?lang=zh, ?course=p1 are read by the page itself).
@@ -125,6 +127,9 @@ self.addEventListener('fetch', event => {
   }
   if (url.pathname.startsWith('/api/')) return;          // never cached, never intercepted
   if (url.pathname === '/sw.js') return;
-  if (isPage(request, url)) { event.respondWith(pageResponse(request)); return; }
+  // Save for offline downloads with cache: 'reload'. Those go straight to the network: no cached
+  // copy and no fallback may stand in for a file that is about to be stored.
+  if (request.cache === 'reload') return;
+  if (isPage(request)) { event.respondWith(pageResponse(request)); return; }
   if (STATIC_RE.test(url.pathname)) { event.respondWith(staticResponse(request)); return; }
 });

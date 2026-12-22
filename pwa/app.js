@@ -150,8 +150,10 @@
   /* Download every file completely (headers and body) before anything is stored. */
   function fetchAll(urls) {
     return Promise.all(urls.map(function (u) {
-      return fetch(u, { cache: 'no-cache', credentials: 'same-origin' }).then(function (r) {
-        if (!r.ok) throw new Error(r.status + ' ' + u);
+      // cache: 'reload' is also the mark the worker reads to leave this request alone: the bytes
+      // come from the network or the download fails.
+      return fetch(u, { cache: 'reload', credentials: 'same-origin' }).then(function (r) {
+        if (!r.ok || r.redirected) throw new Error(r.status + ' ' + u);
         var type = r.headers.get('Content-Type') || '';
         return r.blob().then(function (body) { return [key(u), body, type]; });
       });
@@ -225,7 +227,10 @@
               if (!replacing) return null;
               drop(u.key);
               return record().then(function () {
-                return Promise.all(urls.map(function (x) { return cache.delete(key(x)); }));
+                // A file that another saved unit also lists (two units can link one runner) stays.
+                var kept = {};
+                meta.units.forEach(function (k) { (meta.unit_pages[k] || []).forEach(function (pth) { kept[pth] = true; }); });
+                return Promise.all(urls.filter(function (x) { return !kept[pathOf(x)]; }).map(function (x) { return cache.delete(key(x)); }));
               }).catch(function () {});
             }).then(function () { onStep(++done, total); });
           });
