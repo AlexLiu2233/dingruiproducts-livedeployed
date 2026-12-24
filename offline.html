@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Offline | Dingrui Scholars</title>
+<title>Saved courses | DingRui Scholars</title>
 <meta name="theme-color" content="#623A39">
 <style>
 @font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/vendor/fonts/dm-serif-display-400.woff2) format('woff2')}
@@ -21,42 +21,92 @@ img{width:56px;height:56px}
 h1{font:400 clamp(1.8rem,6vw,2.4rem)/1.15 'DM Serif Display',Georgia,serif;color:var(--brand);margin:16px 0 4px}
 h2{font:700 .8rem/1.2 inherit;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:30px 0 10px}
 p{margin:6px 0;color:var(--muted)}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-li a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font-weight:700;text-decoration:none}
+ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+li a{display:block;min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font-weight:700;text-decoration:none}
 li a:focus-visible,button:focus-visible{outline:2px solid var(--pop);outline-offset:3px}
 li small{display:block;font-weight:400;color:var(--muted)}
-button{font:700 15px/1 inherit;min-height:44px;margin-top:22px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button{font:700 15px/1 inherit;min-height:44px;min-width:44px;margin-top:22px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.legal{margin-top:26px}
+.legal a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--pop)}
+.legal a:focus-visible{outline:2px solid var(--pop);outline-offset:3px}
+[hidden]{display:none!important}
+/* One language at a time; with no script, both, each on its own line. */
+html:not(.js) [data-lang]{display:block}
+html.js body:not(.lang-zh) [data-lang="zh"],html.js body.lang-zh [data-lang="en"]{display:none}
 </style>
-<script>(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(){var h=document.documentElement,t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';h.setAttribute('data-theme',t);
+var q=(/[?&]lang=(zh|en)/.exec(location.search)||[])[1];
+h.className='js';
+if(q?q==='zh':/^zh/i.test(navigator.language||'')){h.lang='zh-CN';document.title='已保存的课程 | 鼎睿学苑';}})();</script>
 </head>
 <body>
+<script>if(/^zh/i.test(document.documentElement.lang))document.body.className='lang-zh';</script>
 <main>
 <img src="/crest.png" alt="" width="56" height="56">
-<h1>You are offline <span lang="zh">· 当前处于离线状态</span></h1>
-<p>This page is not saved on this device. Pages of a course you saved for offline still open.</p>
-<p lang="zh">本页面尚未保存到此设备。已离线保存的课程页面仍可打开。</p>
-<h2>Saved courses <span lang="zh">· 已保存的课程</span></h2>
-<ul id="saved"><li id="none"><small>None yet. When you are back online, open a course page and choose “Save for offline”.<br><span lang="zh">暂无。联网后打开课程页面，选择“离线保存”。</span></small></li></ul>
-<button type="button" id="retry">Try again <span lang="zh">· 重试</span></button>
+<h1><span data-lang="en">Saved courses</span><span data-lang="zh">已保存的课程</span></h1>
+<p id="lead"><span data-lang="en"><span class="away">You are offline. </span><span class="some">These courses are saved on this device and open with no connection.</span></span><span data-lang="zh"><span class="away">当前没有网络。</span><span class="some">以下课程已保存在本设备上，无需联网即可打开。</span></span></p>
+<ul id="saved"></ul>
+<p id="none" hidden><span data-lang="en">No course is saved yet. When you are back online, open a course and choose Save for offline.</span><span data-lang="zh">还没有保存任何课程。联网后打开一门课程，选择“离线保存”。</span></p>
+<p id="asked" hidden><span data-lang="en">The page you asked for needs a connection.</span><span data-lang="zh">你要打开的页面需要联网。</span></p>
+<button type="button" id="retry"><span data-lang="en">Try again</span><span data-lang="zh">重试</span></button>
+<p class="legal"><a data-lang="en" href="https://www.dingruischolars.com/privacy#study-notes" target="_blank" rel="noopener">Privacy</a><a data-lang="zh" href="https://www.dingruischolars.com/zh/privacy#study-notes" target="_blank" rel="noopener">隐私政策</a></p>
 </main>
 <script>
 (function(){
-  document.getElementById('retry').addEventListener('click',function(){location.reload();});
-  if(!window.caches)return;
-  var list=document.getElementById('saved');
-  caches.keys().then(function(names){
-    names.filter(function(n){return n.indexOf('dr-course-v1-')===0;}).forEach(function(n){
-      caches.open(n).then(function(c){return c.match('/__dr/meta');}).then(function(r){return r?r.json():null;}).then(function(m){
-        if(!m)return;
-        var none=document.getElementById('none');if(none)none.remove();
-        var li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('small');
-        a.href=m.hub;a.textContent=m.name_en+' · '+m.name_zh;
-        s.textContent=m.units.length+' unit(s) · '+m.units.length+' 个单元';
-        a.appendChild(s);li.appendChild(a);list.appendChild(li);
-      }).catch(function(){});
+  function get(id){return document.getElementById(id);}
+  function bi(node,en,zh){
+    [['en',en],['zh',zh]].forEach(function(x){
+      var s=document.createElement('span');s.setAttribute('data-lang',x[0]);s.textContent=x[1];node.appendChild(s);
     });
-  }).catch(function(){});
+    return node;
+  }
+  get('retry').addEventListener('click',function(){location.reload();});
+  var reloaded=false;
+  window.addEventListener('online',function(){if(!reloaded){reloaded=true;location.reload();}});
+  /* Opened by its own address (the "Saved courses" link of 404.html), with a connection: it is
+     only the list, so nothing about being offline shows. */
+  var listOnly=location.pathname==='/offline.html'&&navigator.onLine!==false;
+  if(listOnly){Array.prototype.forEach.call(document.querySelectorAll('.away'),function(n){n.hidden=true;});get('retry').hidden=true;}
+  else if(location.pathname!=='/'&&location.pathname!=='/index.html')get('asked').hidden=false;
+  function empty(){get('none').hidden=false;Array.prototype.forEach.call(document.querySelectorAll('.some'),function(n){n.hidden=true;});}
+  if(!window.caches){empty();return;}
+  caches.keys().then(function(names){
+    return Promise.all(names.filter(function(n){return n.indexOf('dr-course-v1-')===0;}).map(function(n){
+      return caches.open(n).then(function(c){return c.match('/__dr/meta');}).then(function(r){return r?r.json():null;}).catch(function(){return null;});
+    }));
+  }).then(function(all){
+    var saved=all.filter(function(m){return m&&m.units&&m.units.length;});
+    if(!saved.length){empty();return;}
+    saved.sort(function(a,b){return String(a.name_en).localeCompare(String(b.name_en));});
+    saved.forEach(function(m){
+      var li=document.createElement('li'),a=document.createElement('a'),n=m.units.length;
+      a.href=m.hub+(/^zh/i.test(document.documentElement.lang)?'?lang=zh':'');
+      bi(a,m.name_en,m.name_zh);
+      a.appendChild(bi(document.createElement('small'),n===1?'1 unit':n+' units',n+' 个单元'));
+      li.appendChild(a);get('saved').appendChild(li);
+    });
+  }).catch(empty);
 })();
 </script>
+<script>/* dingrui-lang-link: cross-page language continuity via ?lang=zh; no persistence, direct visits default English */
+(function(){
+  try{
+    var q=new URLSearchParams(window.location.search).get('lang');
+    if(q==='zh'&&document.querySelector('[data-lang=zh]'))document.body.classList.add('lang-zh');
+    else if(q==='en')document.body.classList.remove('lang-zh');
+  }catch(e){}
+  document.addEventListener('click',function(ev){
+    if(!document.body.classList.contains('lang-zh'))return;
+    var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.getAttribute('href');
+    if(!href)return;
+    if(/^(https?:)?\/\//i.test(href)||/^(#|mailto:|tel:|javascript:)/i.test(href))return;
+    if(/[?&]lang=/.test(href))return;
+    var hash='',i=href.indexOf('#');
+    if(i>=0){hash=href.slice(i);href=href.slice(0,i);}
+    a.setAttribute('href',href+(href.indexOf('?')>=0?'&':'?')+'lang=zh'+hash);
+  },true);
+})();</script>
 </body>
 </html>

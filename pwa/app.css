@@ -1,6 +1,7 @@
 /* Dingrui Scholars notes: web app layer styles. Hand-written; loaded by the block that
-   scripts/pwa_layer.py stamps, and by offline.html. Everything is scoped to .dr-pwa. Colours are
-   the page tokens where a page defines them, with the live brand values as fallbacks. */
+   scripts/pwa_layer.py stamps, and by offline.html. Everything is scoped to .dr-pwa (and the
+   two dr-offline classes app.js puts on links). Colours are the page tokens where a page defines
+   them, with the live brand values as fallbacks. */
 .dr-pwa{font:500 15px/1.45 'Source Sans 3','PingFang SC','Microsoft YaHei',system-ui,sans-serif;color:var(--ink,#1A1A1A)}
 .dr-pwa [data-lang="zh"]{display:none}
 body.lang-zh .dr-pwa [data-lang="zh"],html[lang^="zh"] .dr-pwa [data-lang="zh"]{display:inline}
@@ -8,21 +9,68 @@ body.lang-zh .dr-pwa [data-lang="en"],html[lang^="zh"] .dr-pwa [data-lang="en"]{
 .dr-pwa-tray{position:fixed;left:12px;right:84px;bottom:12px;z-index:60;display:flex;flex-direction:column;gap:8px;max-width:440px;pointer-events:none}
 .dr-pwa-card{pointer-events:auto;background:var(--card,#fff);border:1px solid var(--line,#E6E6E6);border-radius:14px;padding:12px 14px;
   box-shadow:0 6px 24px rgba(0,0,0,.14);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dr-pwa-card[hidden]{display:none}
 .dr-pwa-card>span,.dr-pwa-card>strong{flex:1 1 12em;min-width:0}
+/* The iPhone sheet: title and "Not now" on one line, so that the card stays short. */
+.dr-pwa-card--ios{padding:6px 12px 8px;gap:4px 10px;font-size:14px;line-height:1.35}
+.dr-pwa-card--ios>strong{flex:1 1 0;order:0}
+.dr-pwa-card--ios>.dr-pwa-row{order:1}
+.dr-pwa-card--ios>span{order:2;flex-basis:100%}
+.dr-pwa-card--ios>.dr-pwa-steps{order:3;gap:2px;margin:0}
 .dr-pwa-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.dr-pwa-btn{font:700 14px/1 inherit;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink,#1A1A1A);
+.dr-pwa-btn{font-family:inherit;font-size:14px;font-weight:700;line-height:1.2;min-height:44px;min-width:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink,#1A1A1A);
   background:var(--ink,#1A1A1A);color:var(--bg,#FAFAFA);cursor:pointer}
 .dr-pwa-btn--quiet{background:transparent;color:var(--ink,#1A1A1A);border-color:var(--line,#C9C9C9)}
 .dr-pwa-btn:disabled{opacity:.55;cursor:default}
 .dr-pwa-btn:focus-visible{outline:2px solid var(--pop,#006FD6);outline-offset:3px}
 .dr-pwa-steps{flex:1 1 100%;margin:2px 0 0;padding:0;list-style:none;display:grid;gap:6px}
-.dr-pwa-steps li{display:flex;align-items:center;gap:8px}
+.dr-pwa-steps li{display:flex;align-items:center;gap:8px;margin:0}
 .dr-pwa-ico{flex:none}
-.dr-pwa-savebox{margin:18px 0 6px;display:grid;gap:10px}
-.dr-pwa-save{background:var(--card,#fff);border:1px solid var(--line,#E6E6E6);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
-.dr-pwa-save__bar{width:100%;height:8px;accent-color:#623A39}
+/* The save box. app.js reserves its height from these sizes before the course data arrives. */
+.dr-pwa-savebox{margin:18px 0 6px;display:grid;gap:10px;align-content:start;scroll-margin-top:130px;text-align:left}
+.dr-pwa-save{position:relative;background:var(--card,#fff);border:1px solid var(--line,#E6E6E6);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.dr-pwa-save__text{min-height:44px}
+/* Over the bottom edge: saving must not make the box taller. */
+.dr-pwa-save__bar{position:absolute;left:14px;right:14px;bottom:1px;width:calc(100% - 28px);height:5px;accent-color:#623A39}
+.dr-pwa-savebox--lines{gap:8px}
+/* Folded: name, status and one button on one line; on a phone the name takes a line of its own. */
+.dr-pwa-save--line{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:6px 12px;line-height:1.3}
+.dr-pwa-save__name{grid-row:1;grid-column:1;font-size:15px}
+.dr-pwa-save--line .dr-pwa-save__text{grid-row:1;grid-column:2;min-height:0;font-size:14px}
+.dr-pwa-save--line>.dr-pwa-row{grid-row:1;grid-column:3;justify-content:flex-end}
+.dr-pwa-more{font:inherit;line-height:1.3;color:inherit;background:none;border:0;padding:0;min-height:44px;min-width:44px;text-align:left;cursor:pointer}
+.dr-pwa-more u{color:var(--pop,#006FD6);white-space:nowrap}
+.dr-pwa-more:focus-visible{outline:2px solid var(--pop,#006FD6);outline-offset:2px}
+.dr-pwa-save__extra{grid-row:3;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:6px 0 2px;font-size:14px}
+.dr-pwa-note{margin:0;font-size:14px;line-height:22px}
+@media (max-width:600px){
+  .dr-pwa-save__text{min-height:88px}
+  .dr-pwa-save--line{grid-template-columns:minmax(0,1fr) auto;padding:3px 12px 2px}
+  .dr-pwa-save--line .dr-pwa-save__name{line-height:1.15}
+  .dr-pwa-save--line .dr-pwa-save__bar{height:3px;bottom:0}
+  .dr-pwa-save__name{grid-column:1/-1}
+  .dr-pwa-save--line .dr-pwa-save__text{grid-row:2;grid-column:1;min-height:0}
+  .dr-pwa-save--line>.dr-pwa-row{grid-row:2;grid-column:2}
+}
+.dr-pwa-pointer{margin:28px 0 8px;text-align:center}
+.dr-pwa-pointer a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;color:var(--pop,#006FD6);text-decoration:underline}
+/* "Send feedback". Under four folded courses it uses the gap around it: 30px tall in the layout,
+   44px to press. */
+.dr-pwa-foot{margin:0 0 8px;text-align:center}
+.dr-pwa-foot a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;color:var(--pop,#006FD6);text-decoration:underline}
+.dr-pwa-savebox .dr-pwa-foot{margin:0}
+.dr-pwa-savebox--lines .dr-pwa-foot{margin:-7px 0}
+/* App mode (app.js sets html.dr-app): a page footer keeps booking and drops its other main-site
+   links, and a footer column that held nothing else goes with them. Booking, the feedback form and
+   the privacy policy stay. The shared header has its own
+   app mode: nothing here touches it. */
+html.dr-app footer :is(a[href^="https://www.dingruischolars.com"],a[href^="https://dingruischolars.com"]):not([href^="https://www.dingruischolars.com/book"]):not([href^="https://www.dingruischolars.com/zh/book"]):not([href^="https://dingruischolars.com/book"]):not([href^="https://dingruischolars.com/zh/book"]):not([href*="/feedback?"]):not([href*="/privacy#"]){display:none!important}
+html.dr-app footer .footer-col:has(a):not(:has(a:not([href^="https://www.dingruischolars.com"],[href^="https://dingruischolars.com"]),a[href^="https://www.dingruischolars.com/book"],a[href^="https://www.dingruischolars.com/zh/book"],a[href^="https://dingruischolars.com/book"],a[href^="https://dingruischolars.com/zh/book"],a[href*="/feedback?"],a[href*="/privacy#"])){display:none}
+.dr-offline-link{opacity:.55}
+.dr-offline-note{font-size:.85em;font-weight:400;text-transform:none;letter-spacing:0}
 html[data-theme="dark"] .dr-pwa{color:var(--ink,#FAFAFA)}
 html[data-theme="dark"] .dr-pwa-card,html[data-theme="dark"] .dr-pwa-save{background:var(--card,#1A1A1A);border-color:var(--line,#2A2A2A)}
 html[data-theme="dark"] .dr-pwa-btn{background:var(--ink,#FAFAFA);color:var(--bg,#0F0F0F);border-color:var(--ink,#FAFAFA)}
 html[data-theme="dark"] .dr-pwa-btn--quiet{background:transparent;color:var(--ink,#FAFAFA);border-color:var(--line,#3A3A3A)}
-@media print{.dr-pwa{display:none!important}}
+html[data-theme="dark"] .dr-pwa-pointer a,html[data-theme="dark"] .dr-pwa-foot a,html[data-theme="dark"] .dr-pwa-more u{color:var(--pop,#4DB2FF)}
+@media print{.dr-pwa,.dr-offline-note{display:none!important}.dr-offline-link{opacity:1}}

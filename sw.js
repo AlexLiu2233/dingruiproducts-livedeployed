@@ -13,7 +13,7 @@
    Kill switch: publish scripts/pwa/sw.killswitch.js as /sw.js (docs/OPERATIONS.md, "Web app"). */
 'use strict';
 
-const BUILD = "1632cfa4c1f3";
+const BUILD = "e380c75b2f2e";
 const SHELL = 'dr-shell-' + BUILD;      // offline.html and what it needs; filled at install
 const STATIC = 'dr-static-' + BUILD;    // same-origin static files, filled as they are used
 const HEADER = 'dr-header-v1';          // the shared notes header (cross-origin), refreshed on use
@@ -127,6 +127,7 @@ self.addEventListener('fetch', event => {
   }
   if (url.pathname.startsWith('/api/')) return;          // never cached, never intercepted
   if (url.pathname === '/sw.js') return;
+  if (url.pathname.startsWith('/.well-known/')) return;  // Android app links: always the server's own answer
   // Save for offline downloads with cache: 'reload'. Those go straight to the network: no cached
   // copy and no fallback may stand in for a file that is about to be stored.
   if (request.cache === 'reload') return;

@@ -1,4 +1,4 @@
-# Dingrui Scholars Notes
+# DingRui Scholars Notes
 
 **Bilingual (English / 简体中文) STEM study products, from high school through AP, IB and first-year university.**
 
@@ -109,7 +109,7 @@ Solved it? Tell us how at [dingruischolars.com](https://www.dingruischolars.com)
 - **Google Fonts**: DM Serif Display, Source Sans 3 and JetBrains Mono
 - An AI-assisted authoring pipeline. Every page is written as plain HTML, CSS and JS with no framework, then passes automated checks for structure, math rendering, EN/ZH parity and mobile layout before it is published.
 
-The third-party libraries keep their own licenses. The course content (all study guides, practice questions, solutions and figures) is © Dingrui Scholars, all rights reserved.
+The third-party libraries keep their own licenses. The course content (all study guides, practice questions, solutions and figures) is © DingRui Scholars, all rights reserved.
 
 ---
 
