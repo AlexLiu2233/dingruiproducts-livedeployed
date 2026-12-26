@@ -4,7 +4,7 @@
 
 📖 **Read online:** <https://notes.dingruischolars.com>  
 <!-- catalog-stats:start -->
-🗂️ **Full catalog:** [PRODUCTS.md](PRODUCTS.md) lists all 941 products across 18 courses and shows which ones are free.
+🗂️ **Full catalog:** [PRODUCTS.md](PRODUCTS.md) lists all 977 products across 18 courses and shows which ones are free.
 <!-- catalog-stats:end -->
 ✍️ **Get full access:** [Sign up](https://www.dingruischolars.com/book) · [中文报名](https://www.dingruischolars.com/zh/book)
 
@@ -45,25 +45,25 @@ Every page is one self-contained web app:
 <!-- counts:start -->
 | Course | 🆓 Free preview | 🔒 Unlockable | Total |
 |---|---:|---:|---:|
-| AP Calculus | 12 | 29 | 41 |
-| AP CSA | 12 | 5 | 17 |
-| AP CSP | 16 | 8 | 24 |
-| AP Physics | 12 | 20 | 32 |
-| AP Physics C E&M | 24 | 16 | 40 |
-| AP Statistics | 19 | 34 | 53 |
-| IB Math HL | 12 | 76 | 88 |
-| IB Math AI HL | 12 | 92 | 104 |
-| IB Physics HL | 12 | 84 | 96 |
-| IB Chemistry HL | 14 | 24 | 38 |
-| High School Math | 12 | 48 | 60 |
-| High School Physics | 12 | 36 | 48 |
-| High School Chemistry | 12 | 44 | 56 |
-| High School Biology | 12 | 36 | 48 |
-| High School Computer Science | 12 | 40 | 52 |
-| University Calculus | 48 | 80 | 128 |
-| ACT Math | 6 | 2 | 8 |
-| SAT Math | 6 | 2 | 8 |
-| **Total** | **265** | **676** | **941** |
+| AP Calculus | 13 | 29 | 42 |
+| AP CSA | 13 | 5 | 18 |
+| AP CSP | 18 | 8 | 26 |
+| AP Physics | 14 | 20 | 34 |
+| AP Physics C E&M | 27 | 16 | 43 |
+| AP Statistics | 21 | 34 | 55 |
+| IB Math HL | 14 | 76 | 90 |
+| IB Math AI HL | 14 | 92 | 106 |
+| IB Physics HL | 13 | 84 | 97 |
+| IB Chemistry HL | 15 | 24 | 39 |
+| High School Math | 13 | 48 | 61 |
+| High School Physics | 13 | 36 | 49 |
+| High School Chemistry | 14 | 44 | 58 |
+| High School Biology | 15 | 36 | 51 |
+| High School Computer Science | 13 | 40 | 53 |
+| University Calculus | 56 | 80 | 136 |
+| ACT Math | 7 | 2 | 9 |
+| SAT Math | 8 | 2 | 10 |
+| **Total** | **301** | **676** | **977** |
 <!-- counts:end -->
 
 The first 3 units of every course are **free**, with no account needed. The rest of the catalog unlocks on the live site with an approved student email. For a unit-by-unit list, see **[PRODUCTS.md](PRODUCTS.md)**.

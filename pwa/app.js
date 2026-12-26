@@ -40,7 +40,7 @@
   var PRIVACY_URL_EN = 'https://www.dingruischolars.com/privacy#study-notes';
   var PRIVACY_URL_ZH = 'https://www.dingruischolars.com/zh/privacy#study-notes';
   var DISMISS_KEY = 'dr_pwa_dismissed', UNLOCK_KEY = 'dingrui_unlock';
-  var COURSE_PREFIX = 'dr-course-v1-', SHARED = 'dr-shared-v1', META = '/__dr/meta';
+  var COURSE_PREFIX = 'dr-course-v1-', SHARED = 'dr-shared-v1', HEADER = 'dr-header-v1', META = '/__dr/meta';
   var DISMISS_MS = 30 * 864e5, UNDO_MS = 6000;
   // Hubs that hold more than one course: the save box reserves its rows before courses.json
   // arrives. tests/e2e/pwa.spec.js checks this table against pwa/courses.json.
@@ -104,6 +104,8 @@
       var update = d.getElementById('drPwaUpdate'), install = d.getElementById('drPwaInstall');
       if (install) install.hidden = !!update;   // the update notice goes first
       if (update && landing) update.hidden = heroShown();
+      // Counted when it is seen, not when it is made: behind an update notice it is not an offer yet.
+      if (install && !install.hidden) track('app_install_offered', { variant: install.getAttribute('data-kind'), surface: surface }, true);
       var card = update || install;
 
       t.style.left = '';
@@ -259,7 +261,6 @@
     row.appendChild(no);
     card.appendChild(row);
     addCard(card);
-    track('app_install_offered', { variant: id, surface: surface }, true);
   }
   var SENTENCE = '<span>' + bi('Install the study notes as an app and save a course for offline use.',
                                '将学习笔记安装为应用，并可保存课程以便离线使用。') + '</span>';
@@ -351,14 +352,16 @@
   function plan(course, data) {
     var open = unlocked();
     var list = course.units.filter(function (u) { return u.tier === 'free' || open; });
-    var bytes = add(list.map(function (u) { return u.bytes; })) + data.shared.bytes;
+    // What a save stores: the units, the shared files, and the hub page, this script and the graph
+    // library (`extra_bytes`).
+    var bytes = add(list.map(function (u) { return u.bytes + (open && u.locked_bytes || 0); })) + data.shared.bytes + (course.extra_bytes || 0);
     return { open: open, units: list, locked: course.units.length - list.length, bytes: bytes };
   }
 
   /* The worker serves from the record (`pages`). A unit enters it after all its files are stored
      and leaves it before any is replaced: a save that stops half way (no connection, no space, tab
      closed) never leaves half a unit, or half a Practice Pair, readable. */
-  function saveCourse(course, data, onStep) {
+  function storeCourse(course, data, onStep) {
     var p = plan(course, data), done = 0, total = p.units.length + 1;
     var hubFiles = [course.hub].concat(course.hub_images || []);
     var solo = data.courses.filter(function (c) { return c.hub === course.hub; }).length === 1;
@@ -415,10 +418,8 @@
           // Units that are no longer offered to this device (a course changed) leave the record too.
           var offered = p.units.map(function (u) { return u.key; });
           meta.units.slice().forEach(function (k) { if (offered.indexOf(k) < 0) drop(k); });
-          // No unit stored: the course is not saved, and no record of it stays.
-          if (p.units.length && !meta.units.length) {
-            return removeCourse(course.id).then(function () { throw new Error('no unit saved'); });
-          }
+          // No unit stored: the course is not saved (saveCourse clears what is left of it).
+          if (p.units.length && !meta.units.length) throw new Error('no unit saved');
           meta.pending = false;
           return record().then(function () {
             // The size shown from now on is the size stored: this course plus the shared files.
@@ -431,11 +432,39 @@
       });
     });
   }
+  /* The shared header's two files. On a first visit they arrive before the worker does, so it never
+     saw them: a save puts them where the worker looks. A save does not wait for them or fail on them. */
+  function keepHeader() {
+    var files = d.querySelectorAll('link[href*="/notes-header/notes-header."], script[src*="/notes-header/notes-header."]');
+    if (files.length) caches.open(HEADER).then(function (cache) {
+      each(files, function (n) {
+        var u = n.href || n.src;
+        fetch(u, { mode: 'no-cors' }).then(function (r) { return cache.put(u, r); }).catch(function () {});
+      });
+    }).catch(function () {});
+  }
+  /* A first save that stops leaves nothing behind; a failed update keeps the units still in the record. */
+  var saving = 0;
+  function saveCourse(course, data, onStep) {
+    saving++;
+    keepHeader();
+    return storeCourse(course, data, onStep).then(function (meta) { saving--; return meta; }, function (err) {
+      saving--;
+      return readMeta(course.id).then(function (m) {
+        return m && m.units && m.units.length ? null : removeCourse(course.id);
+      }).catch(function () {}).then(function () { throw err; });
+    });
+  }
+  /* The shared files go with the last course. An empty course cache (left by a stopped save of an
+     earlier version) does not count as a course and goes too, unless a save is running. */
   function removeCourse(id) {
     return caches.delete(COURSE_PREFIX + id).then(function () { return caches.keys(); }).then(function (names) {
-      var any = names.some(function (n) { return n.indexOf(COURSE_PREFIX) === 0; });
-      return any ? null : caches.delete(SHARED);
-    });
+      return Promise.all(names.filter(function (n) { return n.indexOf(COURSE_PREFIX) === 0; }).map(function (n) {
+        return caches.open(n).then(function (c) { return c.keys(); }).then(function (held) {
+          return held.length || saving ? 1 : caches.delete(n).then(function () { return 0; });
+        });
+      }));
+    }).then(function (left) { return saving || add(left) ? null : caches.delete(SHARED); });
   }
 
   /* One course. `line`, on a hub with several: name, status, one button; "More" for the rest. */
@@ -498,7 +527,7 @@
         text.innerHTML = name + (line
           ? note || bi(units(n) + ', about ' + mb(p.bytes), n + ' 个单元，约 ' + mb(p.bytes))
           : bi('Save ' + units(n) + ' to this device, about ' + mb(p.bytes) + ', to study with no connection.',
-               '将 ' + n + ' 个单元保存到本设备（约 ' + mb(p.bytes) + '），无网络时也能学习。') + lockedNote + (note ? ' ' + note : ''));
+               '将 ' + n + ' 个单元保存到本设备（约 ' + mb(p.bytes) + '），无网络时也能学习。') + (note ? ' ' + note : lockedNote));   // one or the other: the box keeps its height
         actions.appendChild(button(bi('Save for offline', '离线保存'), 'save'));
       }
     }
@@ -627,7 +656,6 @@
     savedRecords().then(function (records) {
       if (turn !== marking) return;
       unmark();
-      if (!records.length) return;
       var saved = {}, words = zhNow() ? '需要联网' : 'Needs a connection';
       records.forEach(function (m) { m.pages.forEach(function (p) { saved[p] = true; }); });
       each(d.querySelectorAll('a[href]'), function (a) {
@@ -637,7 +665,8 @@
         a.setAttribute('data-dr-title', a.getAttribute('title') || '');
         a.title = words;
         a.setAttribute('aria-disabled', 'true');
-        if (a.textContent.trim()) a.appendChild(el('span', 'dr-offline-note', ' (' + words + ')'));
+        // The feedback line keeps its height: title and fade only.
+        if (a.textContent.trim() && !a.closest('.dr-pwa-foot')) a.appendChild(el('span', 'dr-offline-note', ' (' + words + ')'));
       });
     }).catch(function () {});
   }

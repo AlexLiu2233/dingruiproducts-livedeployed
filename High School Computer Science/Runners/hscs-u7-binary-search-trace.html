@@ -6,22 +6,120 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dingrui:tier" content="gated"><title>High School Computer Science: Trace binary search with low, mid and high | DingRui Scholars</title>
 <!-- dr-pwa --><meta name="theme-color" content="#623A39"><link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DingRui"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script defer src="/pwa/app.js"></script><!-- /dr-pwa -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SDVTGZ6RJ9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SDVTGZ6RJ9');</script>
 <link rel="stylesheet" href="/vendor/katex/katex.min.css"><script defer src="/vendor/katex/katex.min.js"></script><script defer src="/vendor/katex/contrib/auto-render.min.js"></script>
 <script>document.documentElement.className+=' ts-js'</script>
+<script id="dr-runner-theme">
+(function () {
+  'use strict';
+  /* The student's theme: the guides' key, then the old runner key, then the system setting. Only a
+     choice is stored: a plain visit leaves the site following the system. */
+  var root = document.documentElement;
+  function read(key) {
+    try { var v = localStorage.getItem(key); return v === 'dark' || v === 'light' ? v : ''; } catch (e) { return ''; }
+  }
+  function store(v) { try { localStorage.setItem('theme', v); } catch (e) { /* storage unavailable */ } }
+  var chosen = read('theme');
+  if (!chosen) {
+    chosen = read('dingrui-theme');
+    if (chosen) { store(chosen); }
+  }
+  if (!chosen) {
+    chosen = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  root.setAttribute('data-theme', chosen);
+  /* drRunnerTheme() names the current theme; drRunnerTheme(true) switches it, stores it and names it. */
+  window.drRunnerTheme = function (flip) {
+    var now = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    if (!flip) { return now; }
+    now = now === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', now);
+    store(now);
+    return now;
+  };
+}());
+</script>
+<script id="dr-runner-bar">
+(function () {
+  'use strict';
+  /* The bar pinned to the bottom edge. --dr-bar-h is its height: the page keeps that much room at its
+     end, and the app's card and the floating theme button sit above it. */
+  var root = document.documentElement, bar = null;
+  function fit() {
+    if (bar) { root.style.setProperty('--dr-bar-h', Math.ceil(bar.getBoundingClientRect().height) + 'px'); }
+  }
+  /* The part of the screen nothing covers: under a pinned header, above the bar and an open app card.
+     The card is the tray's first shown child. It is not named by its class here: a Course Pack copy of
+     the page may not contain the web app's class prefix at all (exports/course-packs FORBIDDEN). */
+  function free() {
+    var head = document.querySelector('.nh[data-nh-page]'), card = document.querySelector('#drPwaTray > :not([hidden])');
+    var top = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
+    var bottom = bar ? bar.getBoundingClientRect().top : window.innerHeight, r = card && card.getBoundingClientRect();
+    if (r && r.height > 0 && r.top > top) { bottom = Math.min(bottom, r.top); }
+    return [top + 8, bottom - 8];
+  }
+  /* `hand`: the student used a finger that travels more than 10px up or down, or a wheel, since the page last
+     led. `rest`: where the page's own last move ends. A wheel event can arrive when the page has moved
+     already, so the distance is taken from `rest`, not from where the page stood at that event. */
+  var hand = false, rest = 0, finger = 0, watched = [];
+  function byHand() { hand = true; }
+  document.addEventListener('touchstart', function (e) { finger = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchmove', function (e) { if (Math.abs(e.touches[0].clientY - finger) > 10) { byHand(); } }, { passive: true });
+  document.addEventListener('wheel', byHand, { passive: true });
+  /* True when the student moved the page to where it is and nothing covers any of the changed values there.
+     A step that changes no value is judged by the values of the step before it. */
+  function placed(rows) {
+    var area = free(), shown = rows.filter(function (node) { return node && node.getBoundingClientRect().height > 0; });
+    if (shown.length) { watched = shown; }
+    return hand && Math.abs(window.scrollY - rest) > 10 && watched.length > 0 && watched.every(function (node) {
+      var r = node.getBoundingClientRect();
+      return r.height > 0 && r.top >= area[0] - 8 && r.bottom <= area[1] + 8;
+    });
+  }
+  /* Bring `main` (the marked line) into the free part, with `also` (the changed rows) when both fit.
+     Scrolls the page only, by the smallest distance, and not at all when they are in view already, or when
+     the student has scrolled to the changed values and sees them all. A page that reveals only a picture
+     names its changed values in `values`: they decide whether the page stays, never where it goes. */
+  window.drRunnerReveal = function (main, also, values) {
+    if (!main) { return; }
+    fit();
+    if (placed(values || also || [])) { return; }
+    hand = false;
+    rest = window.scrollY;
+    var area = free(), room = area[1] - area[0], m = main.getBoundingClientRect(), top = m.top, bottom = m.bottom, by = 0;
+    (also || []).forEach(function (node) {
+      var r = node.getBoundingClientRect(), t = Math.min(top, r.top), b = Math.max(bottom, r.bottom);
+      if (r.height > 0 && b - t <= room) { top = t; bottom = b; }
+    });
+    if (top < area[0] || bottom - top > room) { by = top - area[0]; } else if (bottom > area[1]) { by = bottom - area[1]; }
+    if (Math.abs(by) < 1) { return; }
+    rest = Math.max(0, Math.min(rest + by, root.scrollHeight - root.clientHeight));
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollBy({ top: by, left: 0, behavior: still ? 'auto' : 'smooth' });
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    bar = document.querySelector('.dr-bar');
+    fit();
+    if (bar && window.ResizeObserver) { new ResizeObserver(fit).observe(bar); }
+  });
+}());
+</script>
 <style>
 :root{--bg:#FAFAFA;--card:#FFFFFF;--text:#0F0F0F;--muted:#585858;--accent:#623A39;--tint:#F4E8E8;--border:#E6E6E6;--pop:#006FD6;--font-display:'DM Serif Display',Georgia,serif;--font-body:'Source Sans 3','PingFang SC','Hiragino Sans GB','Microsoft YaHei',-apple-system,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
 [data-theme="dark"]{--bg:#0F0F0F;--card:#1A1A1A;--text:#FAFAFA;--muted:#A0A0A0;--accent:#D98C8C;--tint:#3A2020;--border:#2A2A2A;--pop:#4DB2FF}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}
-.ts{max-width:1040px;margin:auto;padding:18px 16px 56px;overflow-wrap:anywhere}
-.ts-top{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.ts-links{display:flex;gap:6px 18px;flex-wrap:wrap}.ts-tools{display:flex;gap:8px;flex-wrap:wrap}
+.ts{max-width:1040px;margin:auto;padding:12px 16px 56px;overflow-wrap:anywhere}
+.ts-top{display:flex;gap:16px;align-items:flex-start}
+.ts-links{display:flex;gap:0 18px;flex-wrap:wrap;flex:1 1 0;min-width:0}.ts-tools{display:flex;gap:8px}
 a{color:var(--pop)}
-button{font:inherit;min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);cursor:pointer}
+button{font:inherit;min-height:44px;min-width:44px;padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);cursor:pointer}
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible,a:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
 button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
-.ts-over{margin:18px 0 0;color:var(--muted);font-size:.9rem}
+.ts-over{margin:10px 0 0;color:var(--muted);font-size:.9rem}
 h1{font-family:var(--font-display);font-weight:400;font-size:clamp(1.8rem,4.6vw,2.6rem);line-height:1.15;color:var(--accent);margin:6px 0 8px}
 h2{font-family:var(--font-display);font-weight:400;font-size:1.35rem;line-height:1.25;margin:0 0 10px}
 .ts-lede{margin:0 0 16px;max-width:70ch;overflow-x:auto}
@@ -37,26 +135,94 @@ h2{font-family:var(--font-display);font-weight:400;font-size:1.35rem;line-height
 .ts-scroll{overflow-x:auto;max-width:100%}
 table{width:100%;border-collapse:collapse}
 th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
-thead th{font-size:.85rem;color:var(--muted);font-weight:600}tbody th{font-weight:400}
+thead th{font-size:.9rem;color:var(--muted);font-weight:600}tbody th{font-weight:400}
+.ts-state th{min-width:7em;overflow-wrap:break-word}
 .ts-state td{position:relative;padding-left:2em}.ts-state thead th+th{padding-left:2em}
 .ts-mark{position:absolute;left:.6em;color:var(--accent);visibility:hidden}
 tr.ts-changed td{font-weight:700;box-shadow:inset 3px 0 0 var(--accent)}
 tr.ts-changed .ts-mark{visibility:visible}
 .ts-chg{display:none}tr.ts-changed .ts-chg{display:inline}
-.ts-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
-#ts-pos{font-family:var(--font-mono);margin-left:auto}
-#ts-note{background:var(--tint);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px;min-height:4.4em;margin:0;overflow-x:auto}
+.ts-bar-in{max-width:1008px;margin:auto}
+#ts-note{background:var(--tint);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:8px 12px;margin:0;line-height:1.45;max-height:38vh;overflow-x:auto;overflow-y:auto}
+.ts-controls{display:flex;gap:8px;align-items:center;margin:8px 0 0}.ts-controls button{flex:none}
+#ts-pos{font-family:var(--font-mono);font-size:.9rem;margin-left:auto;white-space:nowrap}
 .ts-muted{color:var(--muted);font-size:.9rem}
 .ts-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ts-allt{margin:14px 0 0}.ts-allt table{font-size:.95rem}.ts-allt td:nth-child(-n+2){white-space:nowrap}
+.ts-allt{margin:14px 0 0}.ts-allt table{font-size:.95rem}.ts-allt th,.ts-allt td:nth-child(-n+2){white-space:nowrap}
 .katex .katex-mathml{left:0}
 [data-lang='zh']{display:none}html[lang="zh"] [data-lang="en"]{display:none}html[lang="zh"] [data-lang="zh"]{display:inline}
 .ts-all{display:none}html:not(.ts-js) .ts-all{display:block}html:not(.ts-js) .ts-live{display:none}html:not(.ts-js) .ts-grid{display:block}
-@media(max-width:720px){.ts-grid{grid-template-columns:minmax(0,1fr)}#ts-pos{margin-left:0;width:100%}}
+@media screen{html.ts-js .ts{padding-bottom:calc(var(--dr-bar-h,180px) + 24px)}}
+@media(max-width:720px){.ts-grid{grid-template-columns:minmax(0,1fr)}.ts-panel{padding:10px 14px}.ts-controls button{padding:8px 12px}}
+@media screen and (max-width:720px){.ts{padding-top:4px;line-height:1.5}.ts-over{margin-top:-6px;line-height:1.35}h1{margin:2px 0 4px;line-height:1.1}h2{margin-bottom:2px}.ts-lede{margin-bottom:8px}.ts-presets{margin-bottom:12px}#ts-note{padding:6px 12px}.ts-controls{margin-top:6px}}
 @media print{.ts-top,.ts-live{display:none!important}.ts-all,.ts-grid{display:block!important}body{background:#fff;color:#000}.ts-panel{border-color:#888;background:#fff}.ts-allt tr{break-inside:avoid}h1,h2{color:#623A39}a{color:#000}}
-:root{--bg-card:var(--card);--ink:var(--text);--accent-light:var(--tint)}</style><style id="dr-polish-css">/* dr-polish v1 (scripts/sg_polish_layer.py; generated, do not hand-edit) */@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/vendor/fonts/dm-serif-display-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'DM Serif Display';font-style:italic;font-weight:400;font-display:swap;src:url(/vendor/fonts/dm-serif-display-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;src:url(/vendor/fonts/source-sans-3-var.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:italic;font-weight:200 900;font-display:swap;src:url(/vendor/fonts/source-sans-3-var-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;src:url(/vendor/fonts/source-sans-3-var-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/vendor/fonts/jetbrains-mono-var.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@media screen{:root{--font-display:'DM Serif Display',Georgia,'Times New Roman','PingFang SC','Hiragino Sans GB','Microsoft YaHei',serif;--font-body:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}:is(.hero,.section,.main-wrap) :is(h1,h2,h3),.chapter-title,.section-head{font-weight:400;font-synthesis:none;text-wrap:balance}body.lang-zh :is(.hero,.section,.main-wrap) :is(h1,h2,h3),body.lang-zh .chapter-title,body.lang-zh .section-head{font-weight:700}h1,h2,h3,.sidebar strong,.sidebar summary,.nav-wordmark{font-synthesis:none}.nav-btn{border-radius:6px;white-space:nowrap}a.nav-btn{text-decoration:none}.nav-btn:hover{transform:none}.score-badge::before{content:'Score\00a0';font-weight:600}body.lang-zh .score-badge::before{content:'得分\00a0'}.sidebar details{box-shadow:none;border:0;border-radius:0;background:transparent;margin:0}.sidebar summary{background:transparent}.sidebar-course-nav summary::before{content:none}@media (min-width:1100px){.main-wrap{max-width:none;margin-left:calc(var(--toc-w,var(--sidebar-width,260px)) + 24px);margin-right:24px}#dr-nh-legacy[data-nav="topnav"]~main:not(.main-wrap){margin-left:calc(var(--toc-w,var(--sidebar-width,260px)) + 20px);margin-right:20px}}@media (min-width:1101px){#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main):not(:has(>.content-inner)){margin-left:calc(var(--toc-w,var(--sidebar-width,260px)) + 20px);margin-right:20px}#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main):has(>.content-inner){padding-right:40px}#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)>.content-wrap{max-width:none}}.main-wrap>.section,.main-wrap>*>.section{border-top:1px solid var(--border);padding-top:28px}.section h2{display:block;font-size:2rem;line-height:1.2;border-bottom:0;padding-bottom:0;margin-bottom:20px}.section h3{font-size:1.4rem}.main-wrap .sep{display:none}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .hero{background:none;border-radius:0;padding-bottom:32px}[data-theme="dark"] :is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .hero{background:none}.hero .chip{box-shadow:none;background:transparent;border-color:var(--border);color:var(--text-secondary)}.section-label,.hero-overline,.formula-box .formula-label,.qref-title,.step-label,.explorer-title,.sg-label,.unit-nav__hint,.dr-related .dr-related__label,.concept-box>strong:first-child,.hero .overline,#dr-nh-legacy[data-nav="topnav"]~main .box strong:first-child,#dr-nh-legacy[data-nav="topnav"]~main .worked-title,.topnav .badge{font-family:var(--font-body);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}.concept-box>strong:first-child:not([data-lang]),body:not(.lang-zh) .concept-box>strong[data-lang="en"]:first-child,body.lang-zh .concept-box>strong[data-lang="zh"]:nth-child(2){display:block;margin-bottom:.5rem}.ib-ref{font-family:var(--font-body);letter-spacing:.08em}:is(.section-label,.hero-overline,.formula-label,.qref-title,.step-label,.sg-label,.concept-box>strong) .katex{letter-spacing:normal;text-transform:none}.formula-box .formula-label{color:var(--text-secondary)}.course-flag{border-color:var(--border);color:var(--text-secondary);border-radius:4px;font-weight:600;letter-spacing:.02em;text-transform:none;padding:0 6px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(.concept-box,.sg-examtip,.sg-fp,.sg-hist){background:transparent;box-shadow:none;border-radius:0;border-top:0;border-right:0;border-bottom:0;border-left-width:3px;border-left-style:solid;padding:2px 0 2px 20px}#dr-nh-legacy[data-nav="topnav"]~main div.box{background:transparent;box-shadow:none;border-radius:0;border-top:0;border-right:0;border-bottom:0;border-left-width:3px;border-left-style:solid;padding:2px 0 2px 20px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .sg-hist{border-left-color:var(--border)}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .formula-box,#dr-nh-legacy[data-nav="topnav"]~main .formula{background:color-mix(in srgb,var(--accent) 5%,transparent);border:0;box-shadow:none;border-radius:8px;padding:20px 24px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .formula-box p{color:var(--text)}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .sg-objectives{background:color-mix(in srgb,var(--accent) 5%,transparent);border:0;box-shadow:none;border-radius:8px;padding:18px 22px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(details,.quiz,.card,.sg-check,.qref,.worked,.site-footer-card){box-shadow:none;border:1px solid var(--border);border-radius:8px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .card:hover,:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .result-card:hover{transform:none;box-shadow:none}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) summary{background:transparent;list-style:none}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) summary::-webkit-details-marker{display:none}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) details[open]>summary{border-bottom-color:transparent}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(details,.sg-check,.quiz,.card,.worked) :is(details,.card,.example-card,.worked-solution,.quiz,.formula-box,.formula){border:0;box-shadow:none;border-radius:0;background:transparent}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(details,.sg-check) details{border-top:1px solid var(--border);margin:0}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(details,.sg-check) details>summary{padding:12px 0}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(details,.sg-check) details>.sg-a{padding:4px 0 14px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) details>.worked-solution{margin-top:0;padding-top:0}.hero-overline{text-wrap:balance}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .quiz-opt{border-width:1px;background:var(--bg-card)}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(.flashcard-front,.flashcard-back){box-shadow:none}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .worked-step{background:none;border-left:2px solid var(--border);border-radius:0}[data-theme="dark"] :is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .worked-step{background:none}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .worked-problem{background:transparent;color:var(--text);border-left:0;border-radius:0;padding:0}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .table-wrap{border:0;border-radius:0}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) table{background:transparent}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) th{background:transparent;border-bottom:1.5px solid var(--text);text-transform:none;letter-spacing:0;font-size:.9rem}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) tr:hover td{background:transparent}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :not(pre)>code{background:color-mix(in srgb,var(--text) 6%,transparent);color:inherit;font-weight:400;font-size:.86em;padding:1px 5px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) pre{box-shadow:none;border-radius:8px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .consult-cta{border:1px solid var(--border);background:color-mix(in srgb,var(--accent) 5%,transparent)}figure.sg-fig{margin:28px auto;padding:0;max-width:680px;background:none;border:0;border-radius:0;box-shadow:none}figure.sg-fig figcaption{margin-top:10px;font-size:.875rem;line-height:1.5}figure.sg-fig .ax{stroke-width:1.8}figure.sg-fig .arrow{stroke-width:1.6}figure.sg-fig .grid{opacity:.75}figure.sg-fig :is(.c1,.c2,.c3,.c4){stroke-width:3;stroke-linecap:round;stroke-linejoin:round}figure.sg-fig .box{stroke-width:1.6}figure.sg-fig .thin{stroke-width:1.5}figure.sg-fig :is(.fill1,.fill2,.fill3){opacity:.16}figure.sg-fig .dash{stroke-linecap:butt;stroke-dasharray:7 5}figure.sg-fig :is([marker-end],[marker-start]){stroke-linecap:butt}figure.sg-fig circle:is(.c1,.c2,.c3,.c4){stroke-width:2.4}@media (max-width:600px){figure.sg-fig{padding:0 4px}}@media (max-width:600px){.section h2{font-size:1.6rem!important}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .formula-box,:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .sg-objectives,#dr-nh-legacy[data-nav="topnav"]~main .formula{padding:14px 14px!important}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(.concept-box,.sg-examtip,.sg-fp,.sg-hist),#dr-nh-legacy[data-nav="topnav"]~main div.box{padding:2px 0 2px 14px!important}}body:has(.q-head,.chapter-title){font-family:var(--font-body);font-size:1.0625rem;line-height:1.6}body:has(.q-head,.chapter-title) .q-body{font-size:inherit}body:has(.q-head,.chapter-title) .q{border:0;border-top:1px solid #d9d5cf;border-radius:0;background:transparent;padding:18px 0 8px!important}body:has(.q-head,.chapter-title) .q-head{gap:6px 10px;margin-bottom:10px}body:has(.q-head,.chapter-title) .q-head .pill{font-size:.72rem;letter-spacing:.06em;padding:2px 9px;border-radius:3px}body:has(.q-head,.chapter-title) .q-head .pill:is(.topic,.calc,.nocalc){background:transparent;border:1px solid #d9d5cf;color:var(--muted,#555);font-weight:600;letter-spacing:.02em}body:has(.q-head,.chapter-title) .opts li .lbl{flex:none;white-space:nowrap}body:has(.q-head,.chapter-title) .solution :is(.insight,.distractors,.rubric,.traps,.flag){background:transparent;border:0;border-top:1px solid rgba(0,0,0,.1);border-radius:0;padding:10px 0 0}@media (min-width:900px){body:has(.q-head,.chapter-title){margin-left:auto;margin-right:auto}}@media (max-width:600px){body:has(.q-head,.chapter-title):not(:has(>#dr-nh-legacy[data-nav="page-controls"])){padding:20px 16px 40px}}}</style></head><body><main class="ts ts-code">
-<header class="ts-top"><nav class="ts-links" aria-label="Back links"><a id="guide" href="../Study%20Guides/Unit_7_Searching_and_Sorting.html#s-7-2"><span data-lang="en">&larr; Back to the study guide</span><span data-lang="zh">&larr; 返回学习指南</span></a><a id="hub" href="../index.html"><span data-lang="en">All High School Computer Science units</span><span data-lang="zh">高中计算机科学全部单元</span></a></nav>
-<div class="ts-tools"><button id="language" type="button"><span data-lang="en">中文</span><span data-lang="zh">English</span></button><button id="theme" type="button"><span data-lang="en">Light or dark</span><span data-lang="zh">浅色或深色</span></button></div></header>
+.dr-back{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+#dr-card{--text-secondary:var(--muted)}
+@media screen and (max-width:640px){html body #dr-card .dr-cta{padding-block:13px;font-size:.875rem}}
+@media screen{
+.dr-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--border);padding:6px 16px calc(8px + env(safe-area-inset-bottom,0px))}
+html{scroll-padding-top:var(--dr-nh-top,0px);scroll-padding-bottom:var(--dr-bar-h,180px)}
+html body #drPwaTray{bottom:calc(var(--dr-bar-h,180px) + 8px)}
+html body #drThemeFab{bottom:calc(var(--dr-bar-h,180px) + 12px)}
+}
+:root{--bg-card:var(--card);--ink:var(--text);--accent-light:var(--tint)}</style><style id="dr-polish-css">/* dr-polish v1 (scripts/sg_polish_layer.py; generated, do not hand-edit) */@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/vendor/fonts/dm-serif-display-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'DM Serif Display';font-style:italic;font-weight:400;font-display:swap;src:url(/vendor/fonts/dm-serif-display-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;src:url(/vendor/fonts/source-sans-3-var.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:italic;font-weight:200 900;font-display:swap;src:url(/vendor/fonts/source-sans-3-var-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;src:url(/vendor/fonts/source-sans-3-var-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/vendor/fonts/jetbrains-mono-var.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@media screen{:root{--font-display:'DM Serif Display',Georgia,'Times New Roman','PingFang SC','Hiragino Sans GB','Microsoft YaHei',serif;--font-body:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}:is(.hero,.section,.main-wrap) :is(h1,h2,h3),.chapter-title,.section-head{font-weight:400;font-synthesis:none;text-wrap:balance}body.lang-zh :is(.hero,.section,.main-wrap) :is(h1,h2,h3),body.lang-zh .chapter-title,body.lang-zh .section-head{font-weight:700}h1,h2,h3,.sidebar strong,.sidebar summary,.nav-wordmark{font-synthesis:none}.nav-btn{border-radius:6px;white-space:nowrap}a.nav-btn{text-decoration:none}.nav-btn:hover{transform:none}.score-badge::before{content:'Score\00a0';font-weight:600}body.lang-zh .score-badge::before{content:'得分\00a0'}.sidebar details{box-shadow:none;border:0;border-radius:0;background:transparent;margin:0}.sidebar summary{background:transparent}.sidebar-course-nav summary::before{content:none}@media (min-width:1100px){.main-wrap{max-width:none;margin-left:calc(var(--toc-w,var(--sidebar-width,260px)) + 24px);margin-right:24px}#dr-nh-legacy[data-nav="topnav"]~main:not(.main-wrap){margin-left:calc(var(--toc-w,var(--sidebar-width,260px)) + 20px);margin-right:20px}}@media (min-width:1101px){#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main):not(:has(>.content-inner)){margin-left:calc(var(--toc-w,var(--sidebar-width,260px)) + 20px);margin-right:20px}#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main):has(>.content-inner){padding-right:40px}#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)>.content-wrap{max-width:none}}.main-wrap>.section,.main-wrap>*>.section{border-top:1px solid var(--border);padding-top:28px}.section h2{display:block;font-size:2rem;line-height:1.2;border-bottom:0;padding-bottom:0;margin-bottom:20px}.section h3{font-size:1.4rem}.main-wrap .sep{display:none}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .hero{background:none;border-radius:0;padding-bottom:32px}[data-theme="dark"] :is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .hero{background:none}.hero .chip{box-shadow:none;background:transparent;border-color:var(--border);color:var(--text-secondary)}.section-label,.hero-overline,.formula-box .formula-label,.qref-title,.step-label,.explorer-title,.sg-label,.unit-nav__hint,.dr-related .dr-related__label,.concept-box>strong:first-child,.hero .overline,#dr-nh-legacy[data-nav="topnav"]~main .box strong:first-child,#dr-nh-legacy[data-nav="topnav"]~main .worked-title,.topnav .badge{font-family:var(--font-body);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}.concept-box>strong:first-child:not([data-lang]),body:not(.lang-zh) .concept-box>strong[data-lang="en"]:first-child,body.lang-zh .concept-box>strong[data-lang="zh"]:nth-child(2){display:block;margin-bottom:.5rem}.ib-ref{font-family:var(--font-body);letter-spacing:.08em}:is(.section-label,.hero-overline,.formula-label,.qref-title,.step-label,.sg-label,.concept-box>strong) .katex{letter-spacing:normal;text-transform:none}.formula-box .formula-label{color:var(--text-secondary)}.course-flag{border-color:var(--border);color:var(--text-secondary);border-radius:4px;font-weight:600;letter-spacing:.02em;text-transform:none;padding:0 6px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(.concept-box,.sg-examtip,.sg-fp,.sg-hist){background:transparent;box-shadow:none;border-radius:0;border-top:0;border-right:0;border-bottom:0;border-left-width:3px;border-left-style:solid;padding:2px 0 2px 20px}#dr-nh-legacy[data-nav="topnav"]~main div.box{background:transparent;box-shadow:none;border-radius:0;border-top:0;border-right:0;border-bottom:0;border-left-width:3px;border-left-style:solid;padding:2px 0 2px 20px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .sg-hist{border-left-color:var(--border)}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .formula-box,#dr-nh-legacy[data-nav="topnav"]~main .formula{background:color-mix(in srgb,var(--accent) 5%,transparent);border:0;box-shadow:none;border-radius:8px;padding:20px 24px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .formula-box p{color:var(--text)}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .sg-objectives{background:color-mix(in srgb,var(--accent) 5%,transparent);border:0;box-shadow:none;border-radius:8px;padding:18px 22px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(details,.quiz,.card,.sg-check,.qref,.worked,.site-footer-card){box-shadow:none;border:1px solid var(--border);border-radius:8px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .card:hover,:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .result-card:hover{transform:none;box-shadow:none}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) summary{background:transparent;list-style:none}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) summary::-webkit-details-marker{display:none}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) details[open]>summary{border-bottom-color:transparent}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(details,.sg-check,.quiz,.card,.worked) :is(details,.card,.example-card,.worked-solution,.quiz,.formula-box,.formula){border:0;box-shadow:none;border-radius:0;background:transparent}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(details,.sg-check) details{border-top:1px solid var(--border);margin:0}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(details,.sg-check) details>summary{padding:12px 0}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(details,.sg-check) details>.sg-a{padding:4px 0 14px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) details>.worked-solution{margin-top:0;padding-top:0}.hero-overline{text-wrap:balance}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .quiz-opt{border-width:1px;background:var(--bg-card)}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(.flashcard-front,.flashcard-back){box-shadow:none}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .worked-step{background:none;border-left:2px solid var(--border);border-radius:0}[data-theme="dark"] :is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .worked-step{background:none}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .worked-problem{background:transparent;color:var(--text);border-left:0;border-radius:0;padding:0}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .table-wrap{border:0;border-radius:0}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) table{background:transparent}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) th{background:transparent;border-bottom:1.5px solid var(--text);text-transform:none;letter-spacing:0;font-size:.9rem}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) tr:hover td{background:transparent}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :not(pre)>code{background:color-mix(in srgb,var(--text) 6%,transparent);color:inherit;font-weight:400;font-size:.86em;padding:1px 5px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) pre{box-shadow:none;border-radius:8px}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .consult-cta{border:1px solid var(--border);background:color-mix(in srgb,var(--accent) 5%,transparent)}figure.sg-fig{margin:28px auto;padding:0;max-width:680px;background:none;border:0;border-radius:0;box-shadow:none}figure.sg-fig figcaption{margin-top:10px;font-size:.875rem;line-height:1.5}figure.sg-fig .ax{stroke-width:1.8}figure.sg-fig .arrow{stroke-width:1.6}figure.sg-fig .grid{opacity:.75}figure.sg-fig :is(.c1,.c2,.c3,.c4){stroke-width:3;stroke-linecap:round;stroke-linejoin:round}figure.sg-fig .box{stroke-width:1.6}figure.sg-fig .thin{stroke-width:1.5}figure.sg-fig :is(.fill1,.fill2,.fill3){opacity:.16}figure.sg-fig .dash{stroke-linecap:butt;stroke-dasharray:7 5}figure.sg-fig :is([marker-end],[marker-start]){stroke-linecap:butt}figure.sg-fig circle:is(.c1,.c2,.c3,.c4){stroke-width:2.4}@media (max-width:600px){figure.sg-fig{padding:0 4px}}@media (max-width:600px){.section h2{font-size:1.6rem!important}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .formula-box,:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) .sg-objectives,#dr-nh-legacy[data-nav="topnav"]~main .formula{padding:14px 14px!important}:is(.main-wrap,.section,#dr-nh-legacy[data-nav="topnav"]~main,#dr-nh-legacy[data-nav="top-nav"]~:is(.main-content,.main)) :is(.concept-box,.sg-examtip,.sg-fp,.sg-hist),#dr-nh-legacy[data-nav="topnav"]~main div.box{padding:2px 0 2px 14px!important}}body:has(.q-head,.chapter-title){font-family:var(--font-body);font-size:1.0625rem;line-height:1.6}body:has(.q-head,.chapter-title) .q-body{font-size:inherit}body:has(.q-head,.chapter-title) .q{border:0;border-top:1px solid #d9d5cf;border-radius:0;background:transparent;padding:18px 0 8px!important}body:has(.q-head,.chapter-title) .q-head{gap:6px 10px;margin-bottom:10px}body:has(.q-head,.chapter-title) .q-head .pill{font-size:.72rem;letter-spacing:.06em;padding:2px 9px;border-radius:3px}body:has(.q-head,.chapter-title) .q-head .pill:is(.topic,.calc,.nocalc){background:transparent;border:1px solid #d9d5cf;color:var(--muted,#555);font-weight:600;letter-spacing:.02em}body:has(.q-head,.chapter-title) .opts li .lbl{flex:none;white-space:nowrap}body:has(.q-head,.chapter-title) .solution :is(.insight,.distractors,.rubric,.traps,.flag){background:transparent;border:0;border-top:1px solid rgba(0,0,0,.1);border-radius:0;padding:10px 0 0}@media (min-width:900px){body:has(.q-head,.chapter-title){margin-left:auto;margin-right:auto}}@media (max-width:600px){body:has(.q-head,.chapter-title):not(:has(>#dr-nh-legacy[data-nav="page-controls"])){padding:20px 16px 40px}}}</style></head><body>
+<link rel="stylesheet" href="https://www.dingruischolars.com/notes-header/notes-header.css?v=4">
+<script src="https://www.dingruischolars.com/notes-header/notes-header.js?v=4" data-nh-theme="off"></script>
+<style id="dr-nh-compat-css">
+/* Shared notes header on a runner page. Owned by scripts/notes_header.py. The page's own language button
+   shows only when the header is not there. */
+#dr-nh-legacy{display:flex;gap:8px;justify-content:flex-end;margin:0;padding:8px 16px 0}
+.nh~#dr-nh-legacy{display:none!important}
+@media print{#dr-nh-legacy{display:none!important}}
+</style>
+<script id="dr-nh-bridge">
+/* Shared notes header bridge for runner pages. Owned by scripts/notes_header.py. */
+(function(){
+  var root=document.documentElement,h=document.querySelector('.nh[data-nh-page]');
+  if(!h)return;
+  /* As on guides and worksheets, the brand row scrolls away and the 44px breadcrumb row stays. */
+  h.setAttribute('data-nh-sticky','guide');
+  var c=h.querySelector('[data-nh-crest]'),u='https://notes.dingruischolars.com/crest.png';
+  if(c&&c.getAttribute('src')!==u)c.setAttribute('src',u);
+  /* The page owns its theme and has a Theme button. The header script, stamped with its own switch off,
+     reads the theme once, so every change is copied to the header and to its menu here. */
+  var bars=document.querySelectorAll('.nh');
+  function theme(){
+    var t=root.getAttribute('data-theme')==='dark'?'dark':'light';
+    for(var i=0;i<bars.length;i++)bars[i].setAttribute('data-nh-theme',t);
+  }
+  theme();
+  if(window.MutationObserver)new MutationObserver(theme).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  /* --dr-nh-top: where the header ends on screen. */
+  function top(){root.style.setProperty('--dr-nh-top',Math.max(0,Math.round(h.getBoundingClientRect().bottom))+'px');}
+  top();
+  window.addEventListener('scroll',top,{passive:true});
+  window.addEventListener('resize',top);
+  window.addEventListener('load',top);
+  function zh(){return /^zh/i.test(root.lang||'');}
+  /* The page's language is on the root element and changes through its own button. The header's last
+     crumb is the file name; it shows the page's title instead. */
+  function sync(){
+    var z=zh(),a=h.querySelector('[data-nh-lang]');
+    document.body.classList.toggle('lang-zh',z);
+    if(a&&(a.getAttribute('hreflang')==='en')!==z)a.click();
+    var last=h.querySelector('[data-nh-crumbs] [aria-current]'),t=document.querySelector('h1 [data-lang="'+(z?'zh':'en')+'"]');
+    if(last&&t&&last.textContent!==t.textContent)last.textContent=t.textContent;
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var b=document.getElementById('langToggle');
+    if(b)window.toggleLang=function(){b.click();};
+    if(window.MutationObserver)new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang']});
+    sync();top();
+  });
+})();
+</script>
+<div id="dr-nh-legacy">
+<button id="langToggle" type="button"><span data-lang="en">中文</span><span data-lang="zh">English</span></button>
+</div>
+<main class="ts ts-code">
+<header class="ts-top"><nav class="ts-links" aria-label="Back links"><a id="guide" class="dr-back" href="../Study%20Guides/Unit_7_Searching_and_Sorting.html#s-7-2"><span data-lang="en">&larr; Back to the study guide</span><span data-lang="zh">&larr; 返回学习指南</span></a><a id="hub" class="dr-back" href="../index.html"><span data-lang="en">All High School Computer Science units</span><span data-lang="zh">高中计算机科学全部单元</span></a></nav>
+<div class="ts-tools"><button id="themeToggle" type="button"><span data-lang="en">Theme</span><span data-lang="zh">主题</span></button></div></header>
 <p class="ts-over"><span data-lang="en">High School Computer Science · Unit 07: Searching and Sorting</span><span data-lang="zh">高中计算机科学 · 第 07 单元：查找与排序</span></p>
 <h1><span data-lang="en">Trace binary search with low, mid and high</span><span data-lang="zh">用 low、mid、high 追踪二分查找</span></h1>
 <p class="ts-lede"><span data-lang="en">Follow low, high and mid through a binary search that finds its target and one that ends with an empty window.</span><span data-lang="zh">跟着 low、high 和 mid 走完两次二分查找：一次找到目标，一次以搜索窗口为空结束。</span></p>
@@ -83,8 +249,6 @@ tr.ts-changed .ts-mark{visibility:visible}
 <tr id="ts-row-count"><th scope="row"><span data-lang="en">Comparisons so far</span><span data-lang="zh">已做的比较次数</span></th><td><span class="ts-mark" aria-hidden="true">▲</span><span class="ts-sr ts-chg"><span data-lang="en">changed: </span><span data-lang="zh">已改变：</span></span><span id="ts-val-count">0</span></td></tr>
 <tr id="ts-row-result"><th scope="row"><span data-lang="en">Returned value</span><span data-lang="zh">返回值</span></th><td><span class="ts-mark" aria-hidden="true">▲</span><span class="ts-sr ts-chg"><span data-lang="en">changed: </span><span data-lang="zh">已改变：</span></span><span id="ts-val-result"><span data-lang="en">none yet</span><span data-lang="zh">暂无</span></span></td></tr>
 </tbody></table></div></section></div>
-<div class="ts-controls ts-live"><button id="ts-reset" type="button"><span data-lang="en">Reset</span><span data-lang="zh">重置</span></button><button id="ts-prev" type="button"><span data-lang="en">Back</span><span data-lang="zh">上一步</span></button><button id="ts-next" type="button"><span data-lang="en">Next</span><span data-lang="zh">下一步</span></button><strong id="ts-pos"></strong></div>
-<p id="ts-note" class="ts-live" role="status" aria-live="polite"><span data-lang="en">Ready. Press Next to take the first step.</span><span data-lang="zh">准备好了。按“下一步”开始第一步。</span></p>
 <p class="ts-muted ts-live"><span data-lang="en">Use the left and right arrow keys to step. A marked row changed in this step. Printing shows every step.</span><span data-lang="zh">可用左右方向键逐步浏览。带标记的行在这一步发生了变化。打印时显示全部步骤。</span></p>
 <section class="ts-all">
 <div class="ts-panel ts-allt"><h2><span data-lang="en">All steps</span><span data-lang="zh">全部步骤</span>: <span data-lang="en">Target 34: found</span><span data-lang="zh">目标 34：找到</span></h2><p><span data-lang="en">Sorted list data = [3, 8, 12, 17, 25, 34, 41, 55, 68, 77], indices 0 to 9. Binary search for target = 34 and trace low, high and mid at every step.</span><span data-lang="zh">有序列表 data = [3, 8, 12, 17, 25, 34, 41, 55, 68, 77]，下标 0 到 9。用二分查找寻找 target = 34，并在每一步追踪 low、high 和 mid。</span></p><div class="ts-scroll"><table><thead><tr><th scope="col"><span data-lang="en">Step</span><span data-lang="zh">步骤</span></th><th scope="col"><span data-lang="en">Line</span><span data-lang="zh">行</span></th><th scope="col"><span data-lang="en">What changes</span><span data-lang="zh">变化</span></th><th scope="col"><span data-lang="en">Why</span><span data-lang="zh">说明</span></th></tr></thead>
@@ -114,6 +278,8 @@ tr.ts-changed .ts-mark{visibility:visible}
 </tbody></table></div></div>
 </section>
 <p class="ts-muted"><span data-lang="en">This runner replays one worked process from the study guide. Every step is fixed in advance, so it gives the same result every time and needs no network.</span><span data-lang="zh">本页逐步重现学习指南中的一个解题过程。每一步都预先确定，因此每次结果相同，也无需联网。</span></p>
+<section class="dr-bar ts-live" aria-label="Steps"><div class="ts-bar-in"><p id="ts-note" role="status" aria-live="polite"><span data-lang="en">Ready. Press Next to take the first step.</span><span data-lang="zh">准备好了。按“下一步”开始第一步。</span></p>
+<div class="ts-controls"><button id="ts-reset" type="button"><span data-lang="en">Reset</span><span data-lang="zh">重置</span></button><button id="ts-prev" type="button"><span data-lang="en">Back</span><span data-lang="zh">上一步</span></button><button id="ts-next" type="button"><span data-lang="en">Next</span><span data-lang="zh">下一步</span></button><strong id="ts-pos"></strong></div></div></section>
 </main>
 <script type="application/json" id="ts-data">{"lines":7,"vars":["low","high","mid","value","count","result"],"ready":["Ready. Press Next to take the first step.","准备好了。按“下一步”开始第一步。"],"traces":[{"init":{"count":"0","mid":["not set","未设置"],"value":["not set","未设置"],"result":["none yet","暂无"]},"steps":[{"l":1,"s":{"low":"0","high":"9"},"n":["The list is sorted, so binary search is allowed. The window starts as the whole list: low = 0 and high = len(data) - 1 = 10 - 1 = 9.","列表已排序，所以可以用二分查找。搜索窗口一开始是整个列表：low = 0，high = len(data) - 1 = 10 - 1 = 9。"]},{"l":2,"s":{},"n":["0 \u003c= 9 is true, so the window from index 0 to index 9 still holds items to check and the loop body runs.","0 \u003c= 9 成立，说明下标 0 到 9 的窗口里还有元素要检查，于是进入循环体。"]},{"l":3,"s":{"mid":"4","value":"25"},"n":["(0 + 9) // 2 = 9 // 2 = 4, because // is integer division and drops the .5. The middle item is data[4] = 25.","(0 + 9) // 2 = 9 // 2 = 4，因为 // 是整除，会去掉 .5。中间元素是 data[4] = 25。"]},{"l":5,"s":{"count":"1","low":"5"},"n":["Comparison 1: 25 is not 34, and 25 \u003c 34. The list is sorted, so indices 0 to 4 are all too small and can be dropped: low = 4 + 1 = 5.","第 1 次比较：25 不等于 34，且 25 \u003c 34。列表有序，所以下标 0 到 4 的元素都太小，可以全部排除：low = 4 + 1 = 5。"]},{"l":3,"s":{"mid":"7","value":"55"},"n":["5 \u003c= 9, so the loop runs again on a window of 5 items. (5 + 9) // 2 = 14 // 2 = 7, and data[7] = 55.","5 \u003c= 9，所以循环继续，窗口里还有 5 个元素。(5 + 9) // 2 = 14 // 2 = 7，data[7] = 55。"]},{"l":6,"s":{"count":"2","high":"6"},"n":["Comparison 2: 55 > 34, so the target can only be to the left of index 7. Drop indices 7 to 9: high = 7 - 1 = 6.","第 2 次比较：55 > 34，所以目标只可能在下标 7 的左边。排除下标 7 到 9：high = 7 - 1 = 6。"]},{"l":3,"s":{"mid":"5","value":"34"},"n":["5 \u003c= 6, so 2 items remain. (5 + 6) // 2 = 11 // 2 = 5, and data[5] = 34.","5 \u003c= 6，窗口里还剩 2 个元素。(5 + 6) // 2 = 11 // 2 = 5，data[5] = 34。"]},{"l":4,"s":{"count":"3","result":"5"},"n":["Comparison 3: 34 == 34, so the function returns mid = 5. Binary search found 34 at index 5 in 3 comparisons; linear search would need 6.","第 3 次比较：34 == 34，函数返回 mid = 5。二分查找用 3 次比较在下标 5 处找到了 34；线性查找需要 6 次。"]}]},{"init":{"count":"0","mid":["not set","未设置"],"value":["not set","未设置"],"result":["none yet","暂无"]},"steps":[{"l":1,"s":{"low":"0","high":"7"},"n":["The window starts as the whole sorted list: low = 0 and high = len(data) - 1 = 8 - 1 = 7.","搜索窗口一开始是整个有序列表：low = 0，high = len(data) - 1 = 8 - 1 = 7。"]},{"l":3,"s":{"mid":"3","value":"14"},"n":["0 \u003c= 7, so the loop runs. (0 + 7) // 2 = 7 // 2 = 3, and data[3] = 14.","0 \u003c= 7，进入循环。(0 + 7) // 2 = 7 // 2 = 3，data[3] = 14。"]},{"l":5,"s":{"count":"1","low":"4"},"n":["Comparison 1: 14 \u003c 30, so everything up to index 3 is too small. Move the left end past it: low = 3 + 1 = 4.","第 1 次比较：14 \u003c 30，所以下标 3 及其左边的元素都太小。把左端移到它的右边：low = 3 + 1 = 4。"]},{"l":3,"s":{"mid":"5","value":"27"},"n":["4 \u003c= 7, so the loop runs again. (4 + 7) // 2 = 11 // 2 = 5, and data[5] = 27.","4 \u003c= 7，循环继续。(4 + 7) // 2 = 11 // 2 = 5，data[5] = 27。"]},{"l":5,"s":{"count":"2","low":"6"},"n":["Comparison 2: 27 \u003c 30, so the target can only be to the right of index 5: low = 5 + 1 = 6.","第 2 次比较：27 \u003c 30，所以目标只可能在下标 5 的右边：low = 5 + 1 = 6。"]},{"l":3,"s":{"mid":"6","value":"33"},"n":["6 \u003c= 7, so 2 items remain. (6 + 7) // 2 = 13 // 2 = 6, and data[6] = 33.","6 \u003c= 7，窗口里还剩 2 个元素。(6 + 7) // 2 = 13 // 2 = 6，data[6] = 33。"]},{"l":6,"s":{"count":"3","high":"5"},"n":["Comparison 3: 33 > 30, so the target would have to be left of index 6: high = 6 - 1 = 5.","第 3 次比较：33 > 30，目标只能在下标 6 的左边：high = 6 - 1 = 5。"]},{"l":2,"s":{},"n":["Now low = 6 and high = 5, so 6 \u003c= 5 is false. The window is empty: no item is left to check, and the loop stops.","现在 low = 6，high = 5，6 \u003c= 5 不成立。窗口已经空了，没有元素可查，循环结束。"]},{"l":7,"s":{"result":"-1"},"n":["The loop ended without a match, so the function returns -1: 30 is not in the list. It took 3 comparisons; the worst case for 8 items is 3 + 1 = 4.","循环结束时仍未匹配，函数返回 -1：30 不在列表中。这次用了 3 次比较；8 个元素的最坏情况是 3 + 1 = 4 次。"]}]}]}</script>
 <script id="ts-page">
@@ -160,8 +326,12 @@ tr.ts-changed .ts-mark{visibility:visible}
     }
   }
   function move(d) {
+    var was = pos, step;
     pos = Math.max(0, Math.min(D.traces[trace].steps.length, pos + d));
     render();
+    if (pos === was || !pos) { return; }
+    step = D.traces[trace].steps[pos - 1];   // bring the marked line, and the rows it changed, into view
+    window.drRunnerReveal(el('ts-line-' + step.l), Object.keys(step.s).map(function (key) { return el('ts-row-' + key); }));
   }
   var links = ['guide', 'hub'].map(function (id) { var a = el(id); return [a, a.getAttribute('href')]; });
   function setLang(lang) {
@@ -184,11 +354,8 @@ tr.ts-changed .ts-mark{visibility:visible}
       el('ts-preset-' + i).addEventListener('click', function () { trace = i; pos = 0; render(); });
     });
   }
-  el('language').addEventListener('click', function () { setLang(isZh() ? 'en' : 'zh'); });
-  el('theme').addEventListener('click', function () {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('dingrui-theme', root.dataset.theme); } catch (e) { /* storage unavailable */ }
-  });
+  el('langToggle').addEventListener('click', function () { setLang(isZh() ? 'en' : 'zh'); });
+  el('themeToggle').addEventListener('click', function () { window.drRunnerTheme(true); });
   document.addEventListener('keydown', function (ev) {
     if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) { return; }
     var t = ev.target, tag = t && t.tagName ? t.tagName.toLowerCase() : '';
@@ -197,7 +364,6 @@ tr.ts-changed .ts-mark{visibility:visible}
     if (d) { ev.preventDefault(); move(d); }
   });
   document.addEventListener('DOMContentLoaded', function () { typeset(document.body); });
-  try { root.dataset.theme = localStorage.getItem('dingrui-theme') === 'dark' ? 'dark' : 'light'; } catch (e) { root.dataset.theme = 'light'; }
   var start = 'en';
   try { start = new URL(location.href).searchParams.get('lang') === 'zh' ? 'zh' : 'en'; } catch (e) { /* keep English */ }
   setLang(start);

@@ -46,7 +46,8 @@ if(q?q==='zh':/^zh/i.test(navigator.language||'')){h.lang='zh-CN';document.title
 <h1><span data-lang="en">Saved courses</span><span data-lang="zh">已保存的课程</span></h1>
 <p id="lead"><span data-lang="en"><span class="away">You are offline. </span><span class="some">These courses are saved on this device and open with no connection.</span></span><span data-lang="zh"><span class="away">当前没有网络。</span><span class="some">以下课程已保存在本设备上，无需联网即可打开。</span></span></p>
 <ul id="saved"></ul>
-<p id="none" hidden><span data-lang="en">No course is saved yet. When you are back online, open a course and choose Save for offline.</span><span data-lang="zh">还没有保存任何课程。联网后打开一门课程，选择“离线保存”。</span></p>
+<p id="none" hidden><span data-lang="en">No course is saved yet. <span class="away">When you are back online, open</span><span class="here" hidden>Open</span> a course and choose Save for offline.</span><span data-lang="zh">还没有保存任何课程。<span class="away">联网后</span>打开一门课程，选择“离线保存”。</span></p>
+<p id="start" class="legal" hidden><a href="/"><span data-lang="en">Choose a course</span><span data-lang="zh">选择课程</span></a></p>
 <p id="asked" hidden><span data-lang="en">The page you asked for needs a connection.</span><span data-lang="zh">你要打开的页面需要联网。</span></p>
 <button type="button" id="retry"><span data-lang="en">Try again</span><span data-lang="zh">重试</span></button>
 <p class="legal"><a data-lang="en" href="https://www.dingruischolars.com/privacy#study-notes" target="_blank" rel="noopener">Privacy</a><a data-lang="zh" href="https://www.dingruischolars.com/zh/privacy#study-notes" target="_blank" rel="noopener">隐私政策</a></p>
@@ -63,12 +64,12 @@ if(q?q==='zh':/^zh/i.test(navigator.language||'')){h.lang='zh-CN';document.title
   get('retry').addEventListener('click',function(){location.reload();});
   var reloaded=false;
   window.addEventListener('online',function(){if(!reloaded){reloaded=true;location.reload();}});
-  /* Opened by its own address (the "Saved courses" link of 404.html), with a connection: it is
-     only the list, so nothing about being offline shows. */
-  var listOnly=location.pathname==='/offline.html'&&navigator.onLine!==false;
-  if(listOnly){Array.prototype.forEach.call(document.querySelectorAll('.away'),function(n){n.hidden=true;});get('retry').hidden=true;}
-  else if(location.pathname!=='/'&&location.pathname!=='/index.html')get('asked').hidden=false;
-  function empty(){get('none').hidden=false;Array.prototype.forEach.call(document.querySelectorAll('.some'),function(n){n.hidden=true;});}
+  /* Opened by its own address (the "Saved courses" link of 404.html) it is the page that was asked
+     for. With a connection it is only the list, so nothing about being offline shows. */
+  var own=location.pathname==='/offline.html',listOnly=own&&navigator.onLine!==false;
+  if(listOnly){Array.prototype.forEach.call(document.querySelectorAll('.away'),function(n){n.hidden=true;});Array.prototype.forEach.call(document.querySelectorAll('.here'),function(n){n.hidden=false;});get('retry').hidden=true;}
+  else if(!own&&location.pathname!=='/'&&location.pathname!=='/index.html')get('asked').hidden=false;
+  function empty(){get('none').hidden=false;get('start').hidden=!listOnly;Array.prototype.forEach.call(document.querySelectorAll('.some'),function(n){n.hidden=true;});}
   if(!window.caches){empty();return;}
   caches.keys().then(function(names){
     return Promise.all(names.filter(function(n){return n.indexOf('dr-course-v1-')===0;}).map(function(n){

@@ -83,7 +83,7 @@ ul.packs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .pack__meta{display:block;color:var(--muted);font-weight:400;font-size:.9rem}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--pop);outline-offset:3px}
 .note{color:var(--muted);font-size:.93rem;margin-top:26px}
-.note a{display:inline-block;min-height:24px;color:var(--pop)}
+.note a{display:inline-flex;align-items:center;min-height:44px;color:var(--pop)}
 footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 footer a.feedback,footer a.privacy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin-right:18px;color:var(--pop)}
 /* This page is the install offer, so app.js's install card is not drawn over it. */
@@ -130,7 +130,7 @@ footer a.feedback,footer a.privacy{display:inline-flex;align-items:center;justif
 <p id="dlDone" role="status" hidden><span data-lang="en">Installed. Open DingRui from your home screen or apps list.</span><span data-lang="zh">已安装。请从主屏幕或应用列表打开 DingRui。</span></p>
 </section>
 <section class="variant variant--ios" data-variant="ios"><h2><span data-lang="en">Add to Home Screen</span><span data-lang="zh">添加到主屏幕</span></h2>
-<ol><li><span data-lang="en">Tap Share in Safari’s toolbar.</span><span data-lang="zh">点击 Safari 工具栏中的“分享”。</span></li><li><span data-lang="en">Choose “Add to Home Screen”.</span><span data-lang="zh">选择“添加到主屏幕”。</span></li></ol>
+<ol><li><span data-lang="en">Tap Share in your browser’s toolbar or menu.</span><span data-lang="zh">点击浏览器工具栏或菜单中的“分享”。</span></li><li><span data-lang="en">Choose “Add to Home Screen”.</span><span data-lang="zh">选择“添加到主屏幕”。</span></li></ol>
 </section>
 <section class="variant variant--inapp" data-variant="inapp"><h2 class="nojs"><span data-lang="en">Inside another app</span><span data-lang="zh">在其他应用内打开时</span></h2>
 <p><span data-lang="en">To install the app, open this page in your browser: tap the menu (···) and choose “Open in browser”.</span><span data-lang="zh">如需安装为应用，请在浏览器中打开本页：点击右上角菜单（···），选择“在浏览器打开”。</span></p>
@@ -234,6 +234,12 @@ footer a.feedback,footer a.privacy{display:inline-flex;align-items:center;justif
   });
   var feedback=get('dlFeedback');
   if(feedback)feedback.addEventListener('click',function(){track('feedback_opened',{source:'web'});});
+  function offer(v){if(!offered){offered=true;track('app_install_offered',{variant:v,surface:'page'});}}
+  /* In Chrome and Edge the prompt can still come after "none" shows, so "none" counts there only when
+     the visitor leaves with it on the screen. */
+  function left(){if(panel.getAttribute('data-variant')==='none')offer('none');}
+  window.addEventListener('pagehide',left);
+  d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')left();});
   function update(){
     var v=window.drPwa?window.drPwa.platform():known||'none';
     if(v!=='installed'){
@@ -242,7 +248,7 @@ footer a.feedback,footer a.privacy{display:inline-flex;align-items:center;justif
     }
     root.classList.remove('v-ios','v-inapp','v-installed');     /* from here data-variant decides */
     panel.setAttribute('data-variant',v);
-    if(!offered&&v!=='wait'&&v!=='installed'){offered=true;track('app_install_offered',{variant:v,surface:'page'});}
+    if(v!=='wait'&&v!=='installed'&&!(v==='none'&&chromium))offer(v);
     done.hidden=!installed;install.hidden=installed;
     if(installed)menu.hidden=true;
     if(!chosen)packs.open=window.innerWidth>=768&&(v==='prompt'||v==='none'||v==='wait');

@@ -10,25 +10,25 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 
 | Course | 🆓 Free preview pages | 🔒 Unlockable pages | Total pages |
 |---|---:|---:|---:|
-| ACT Math | 6 | 2 | 8 |
-| AP CSA | 12 | 5 | 17 |
-| AP CSP | 16 | 8 | 24 |
-| AP Calculus | 12 | 29 | 41 |
-| AP Physics | 12 | 20 | 32 |
-| AP Physics C E&M | 24 | 16 | 40 |
-| AP Statistics | 19 | 34 | 53 |
-| High School Biology | 12 | 36 | 48 |
-| High School Chemistry | 12 | 44 | 56 |
-| High School Computer Science | 12 | 40 | 52 |
-| High School Math | 12 | 48 | 60 |
-| High School Physics | 12 | 36 | 48 |
-| IB Chemistry HL | 14 | 24 | 38 |
-| IB Math AI HL | 12 | 92 | 104 |
-| IB Math HL | 12 | 76 | 88 |
-| IB Physics HL | 12 | 84 | 96 |
-| SAT Math | 6 | 2 | 8 |
-| University Calculus | 48 | 80 | 128 |
-| **Grand total** | **265** | **676** | **941** |
+| ACT Math | 7 | 2 | 9 |
+| AP CSA | 13 | 5 | 18 |
+| AP CSP | 18 | 8 | 26 |
+| AP Calculus | 13 | 29 | 42 |
+| AP Physics | 14 | 20 | 34 |
+| AP Physics C E&M | 27 | 16 | 43 |
+| AP Statistics | 21 | 34 | 55 |
+| High School Biology | 15 | 36 | 51 |
+| High School Chemistry | 14 | 44 | 58 |
+| High School Computer Science | 13 | 40 | 53 |
+| High School Math | 13 | 48 | 61 |
+| High School Physics | 13 | 36 | 49 |
+| IB Chemistry HL | 15 | 24 | 39 |
+| IB Math AI HL | 14 | 92 | 106 |
+| IB Math HL | 14 | 76 | 90 |
+| IB Physics HL | 13 | 84 | 97 |
+| SAT Math | 8 | 2 | 10 |
+| University Calculus | 56 | 80 | 136 |
+| **Grand total** | **301** | **676** | **977** |
 
 ## Legend
 
@@ -50,6 +50,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 |---|---|---|
 | [Unit 2: Functions](https://notes.dingruischolars.com/ACT%20Math/Study%20Guides/Unit_2_Functions.html) | Study Guide | 🆓 Free preview |
 | [Maximum height and landing time of a thrown ball](https://notes.dingruischolars.com/ACT%20Math/Runners/act-u2-maximum-height-and-landing.html) | Code Runner | 🆓 Free preview |
+| [Move, flip and stretch a parent graph](https://notes.dingruischolars.com/ACT%20Math/Runners/act-u2-transform-a-parent-graph.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 3: Geometry
 
@@ -83,6 +84,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit 2: Selection and Iteration](https://notes.dingruischolars.com/AP%20CSA/Study%20Guides/Unit_2_Selection_and_Iteration.html) | Study Guide | 🆓 Free preview |
 | [Unit 2: Selection and Iteration — AP-Style Practice](https://notes.dingruischolars.com/AP%20CSA/Practice%20Questions/Unit_2_Selection_and_Iteration_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
 | [Unit 2: Selection and Iteration — Solutions](https://notes.dingruischolars.com/AP%20CSA/Practice%20Questions/Solutions/Unit_2_Selection_and_Iteration_Solutions.html) | Solutions | 🆓 Free preview |
+| [AP Computer Science A: How execution counts grow with n](https://notes.dingruischolars.com/AP%20CSA/Runners/csa-u2-execution-count-growth.html) | Code Runner | 🆓 Free preview |
 | [Trace a while loop](https://notes.dingruischolars.com/AP%20CSA/Runners/csa-u2-while-loop-sum.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 3: Class Creation
@@ -123,6 +125,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit 2: Data — AP-Style Practice](https://notes.dingruischolars.com/AP%20CSP/Practice%20Questions/Unit_2_Data_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
 | [Unit 2: Data — Solutions](https://notes.dingruischolars.com/AP%20CSP/Practice%20Questions/Solutions/Unit_2_Data_Solutions.html) | Solutions | 🆓 Free preview |
 | [Filter a list with FOR EACH](https://notes.dingruischolars.com/AP%20CSP/Runners/csp-u2-filter-list.html) | Code Runner | 🆓 Free preview |
+| [AP Computer Science Principles: Sampling: how often, how many bits](https://notes.dingruischolars.com/AP%20CSP/Runners/csp-u2-sampling-rate-and-bits.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 3: Algorithms and Programming
 
@@ -135,6 +138,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Find a maximum with FOR EACH](https://notes.dingruischolars.com/AP%20CSP/Runners/csp-u3-for-each-max.html) | Code Runner | 🆓 Free preview |
 | [Traverse a list by index](https://notes.dingruischolars.com/AP%20CSP/Runners/csp-u3-list-index-traversal.html) | Code Runner | 🆓 Free preview |
 | [Trace a procedure with RETURN](https://notes.dingruischolars.com/AP%20CSP/Runners/csp-u3-procedure-return.html) | Code Runner | 🆓 Free preview |
+| [AP Computer Science Principles: Reasonable and unreasonable time](https://notes.dingruischolars.com/AP%20CSP/Runners/csp-u3-reasonable-vs-exponential-time.html) | Code Runner | 🆓 Free preview |
 | [Trace a REPEAT UNTIL loop](https://notes.dingruischolars.com/AP%20CSP/Runners/csp-u3-repeat-until-sum.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 4: Computer Systems and Networks
@@ -183,6 +187,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Chapter 3: Composite, Implicit & Inverse, AP-Style Practice](https://notes.dingruischolars.com/AP%20Calculus/Practice%20Questions/Unit_3_Composite_Implicit_Inverse_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
 | [Chapter 3: Composite, Implicit & Inverse, Worked Solutions](https://notes.dingruischolars.com/AP%20Calculus/Practice%20Questions/Solutions/Unit_3_Composite_Implicit_Inverse_Solutions.html) | Solutions | 🆓 Free preview |
 | [AP Calculus](https://notes.dingruischolars.com/AP%20Calculus/Runners/calc-u3-chain-rule-stepper.html) | Code Runner | 🆓 Free preview |
+| [AB/BC: Inverse functions: slopes in a mirror](https://notes.dingruischolars.com/AP%20Calculus/Runners/calc-u3-inverse-slope-mirror.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 4: Contextual Applications of Differentiation
 
@@ -267,6 +272,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Chapter 2: Force & Translational Dynamics, AP-Style Practice](https://notes.dingruischolars.com/AP%20Physics/Practice%20Questions/Unit_2_Force_and_Dynamics_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
 | [C: Mechanics, Unit 2: Force & Translational Dynamics, Solutions](https://notes.dingruischolars.com/AP%20Physics/Practice%20Questions/Solutions/Unit_2_Force_and_Dynamics_Solutions.html) | Solutions | 🆓 Free preview |
 | [C: Mechanics: Does the block slip on a rough incline](https://notes.dingruischolars.com/AP%20Physics/Runners/apphys-u2-block-slip-on-incline.html) | Code Runner | 🆓 Free preview |
+| [C: Mechanics: Exploding firework: the center of mass](https://notes.dingruischolars.com/AP%20Physics/Runners/apphys-u2-firework-center-of-mass.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 3: Work, Energy, and Power
 
@@ -276,6 +282,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Chapter 3: Work, Energy & Power, AP-Style Practice](https://notes.dingruischolars.com/AP%20Physics/Practice%20Questions/Unit_3_Work_Energy_Power_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
 | [C: Mechanics, Unit 3: Work, Energy & Power, Solutions](https://notes.dingruischolars.com/AP%20Physics/Practice%20Questions/Solutions/Unit_3_Work_Energy_Power_Solutions.html) | Solutions | 🆓 Free preview |
 | [C: Mechanics: Roller coaster with friction: energy bookkeeping](https://notes.dingruischolars.com/AP%20Physics/Runners/apphys-u3-coaster-with-friction.html) | Code Runner | 🆓 Free preview |
+| [C: Mechanics: Loop-the-loop: how high must you start?](https://notes.dingruischolars.com/AP%20Physics/Runners/apphys-u3-loop-release-height.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 4: Linear Momentum
 
@@ -332,6 +339,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [AP Physics C: Electricity and Magnetism, Unit 8: Electric Charges, Fields, and Gauss's Law, AP-Style Practice](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/Unit_8_Electric_Charges_Fields_and_Gauss_Law_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
 | [AP Physics C: Electricity and Magnetism, Unit 8: Electric Charges, Fields, and Gauss's Law, Solutions](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/Solutions/Unit_8_Electric_Charges_Fields_and_Gauss_Law_Solutions.html) | Solutions | 🆓 Free preview |
 | [AP Physics C: Electricity and Magnetism: Gauss's law for a sphere with nonuniform charge density](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Runners/apem-u8-gauss-nonuniform-sphere.html) | Code Runner | 🆓 Free preview |
+| [AP Physics C: Electricity and Magnetism: A charged rod: from a sum to an integral](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Runners/apem-u8-rod-sum-to-integral.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 9: Electric Potential
 
@@ -341,6 +349,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [AP Physics C: Electricity and Magnetism, Unit 9: Electric Potential, AP-Style Practice](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/Unit_9_Electric_Potential_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
 | [AP Physics C: Electricity and Magnetism, Unit 9: Electric Potential, Solutions](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/Solutions/Unit_9_Electric_Potential_Solutions.html) | Solutions | 🆓 Free preview |
 | [AP Physics C: Electricity and Magnetism: Potential energy of three point charges, pair by pair](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Runners/apem-u9-three-charge-potential-energy.html) | Code Runner | 🆓 Free preview |
+| [AP Physics C: Electricity and Magnetism: Two charges: where is V zero, where is E zero?](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Runners/apem-u9-two-charge-potential-map.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 10: Conductors and Capacitors
 
@@ -404,6 +413,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [AP Physics 2, Unit 14: Waves, Sound, and Physical Optics, AP-Style Practice](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/P2_Unit_14_Waves_Sound_and_Physical_Optics_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
 | [AP Physics 2, Unit 14: Waves, Sound, and Physical Optics, Solutions](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Practice%20Questions/Solutions/P2_Unit_14_Waves_Sound_and_Physical_Optics_Solutions.html) | Solutions | 🆓 Free preview |
 | [AP Physics 2: Harmonics of a closed pipe and an open pipe](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Runners/p2-u14-closed-vs-open-pipe.html) | Code Runner | 🆓 Free preview |
+| [AP Physics 2: Fringes inside the single-slit envelope](https://notes.dingruischolars.com/AP%20Physics%20C%20E%26M/Runners/p2-u14-fringes-inside-envelope.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 15: Modern Physics
 
@@ -424,6 +434,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit 1: Exploring Data Practice Problems](https://notes.dingruischolars.com/AP%20Statistics/Practice%20Questions/Unit_1_Exploring_Data_Practice_Problems.html) | Practice Questions | 🆓 Free preview |
 | [Unit 1: Exploring Data Solutions](https://notes.dingruischolars.com/AP%20Statistics/Practice%20Questions/Solutions/Unit_1_Exploring_Data_Solutions.html) | Solutions | 🆓 Free preview |
 | [Unit 1: Commute time: center and spread](https://notes.dingruischolars.com/AP%20Statistics/Runners/stats-u1-commute-summary.html) | TI-84 Worked Stepper | 🆓 Free preview |
+| [One value moves: the mean and the median](https://notes.dingruischolars.com/AP%20Statistics/Runners/stats-u1-outlier-mean-median.html) | TI-84 Worked Stepper | 🆓 Free preview |
 | [AP Statistics](https://notes.dingruischolars.com/AP%20Statistics/Runners/stats-u1-sampling-bias.html) | TI-84 Worked Stepper | 🆓 Free preview |
 
 ### Unit 2: Describing Location and the Normal Distribution
@@ -438,6 +449,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [AP Statistics](https://notes.dingruischolars.com/AP%20Statistics/Runners/stats-u2-clt-visualizer.html) | TI-84 Worked Stepper | 🆓 Free preview |
 | [Unit 2: Free throws: binomial probability](https://notes.dingruischolars.com/AP%20Statistics/Runners/stats-u2-free-throw-binomial.html) | TI-84 Worked Stepper | 🆓 Free preview |
 | [AP Statistics](https://notes.dingruischolars.com/AP%20Statistics/Runners/stats-u2-regression-outlier.html) | TI-84 Worked Stepper | 🆓 Free preview |
+| [Two Normal curves, one cutoff](https://notes.dingruischolars.com/AP%20Statistics/Runners/stats-u2-two-normals-one-cutoff.html) | TI-84 Worked Stepper | 🆓 Free preview |
 
 ### Unit 3: Examining Relationships
 
@@ -538,6 +550,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Cell Structure and Function](https://notes.dingruischolars.com/High%20School%20Biology/Study%20Guides/Unit_1_Cell_Structure_and_Function.html) | Study Guide | 🆓 Free preview |
 | [Cell Structure and Function — Practice](https://notes.dingruischolars.com/High%20School%20Biology/Practice%20Questions/Unit_1_Cell_Structure_and_Function_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Cell Structure and Function — Solutions](https://notes.dingruischolars.com/High%20School%20Biology/Practice%20Questions/Solutions/Unit_1_Cell_Structure_and_Function_Solutions.html) | Solutions | 🆓 Free preview |
+| [Diffusion: random steps, net movement](https://notes.dingruischolars.com/High%20School%20Biology/Runners/hsbio-u1-diffusion-net-movement.html) | Code Runner | 🆓 Free preview |
 | [Surface-area-to-volume ratio of two cells](https://notes.dingruischolars.com/High%20School%20Biology/Runners/hsbio-u1-surface-area-to-volume.html) | Code Runner | 🆓 Free preview |
 
 ### Biochemistry (Molecules of Life)
@@ -548,6 +561,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Biochemistry (Molecules of Life) — Practice](https://notes.dingruischolars.com/High%20School%20Biology/Practice%20Questions/Unit_2_Biochemistry_Molecules_of_Life_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Biochemistry (Molecules of Life) — Solutions](https://notes.dingruischolars.com/High%20School%20Biology/Practice%20Questions/Solutions/Unit_2_Biochemistry_Molecules_of_Life_Solutions.html) | Solutions | 🆓 Free preview |
 | [Base percentages and hydrogen bonds in DNA](https://notes.dingruischolars.com/High%20School%20Biology/Runners/hsbio-u2-dna-base-percentages.html) | Code Runner | 🆓 Free preview |
+| [Twenty active sites: why the rate levels off](https://notes.dingruischolars.com/High%20School%20Biology/Runners/hsbio-u2-enzyme-active-sites.html) | Code Runner | 🆓 Free preview |
 
 ### Cellular Energetics
 
@@ -557,6 +571,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Cellular Energetics — Practice](https://notes.dingruischolars.com/High%20School%20Biology/Practice%20Questions/Unit_3_Cellular_Energetics_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Cellular Energetics — Solutions](https://notes.dingruischolars.com/High%20School%20Biology/Practice%20Questions/Solutions/Unit_3_Cellular_Energetics_Solutions.html) | Solutions | 🆓 Free preview |
 | [ATP bookkeeping for one glucose](https://notes.dingruischolars.com/High%20School%20Biology/Runners/hsbio-u3-atp-bookkeeping.html) | Code Runner | 🆓 Free preview |
+| [A leaf over 24 hours: oxygen out or in?](https://notes.dingruischolars.com/High%20School%20Biology/Runners/hsbio-u3-leaf-oxygen-day.html) | Code Runner | 🆓 Free preview |
 
 ### Cell Division and the Cell Cycle
 
@@ -649,6 +664,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Atomic Structure and the Quantum Model — Practice](https://notes.dingruischolars.com/High%20School%20Chemistry/Practice%20Questions/Unit_1_Atomic_Structure_and_the_Quantum_Model_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Atomic Structure and the Quantum Model — Solutions](https://notes.dingruischolars.com/High%20School%20Chemistry/Practice%20Questions/Solutions/Unit_1_Atomic_Structure_and_the_Quantum_Model_Solutions.html) | Solutions | 🆓 Free preview |
 | [Average atomic mass of magnesium from three isotopes](https://notes.dingruischolars.com/High%20School%20Chemistry/Runners/hschem-u1-average-atomic-mass.html) | Code Runner | 🆓 Free preview |
+| [Why hydrogen lines crowd together](https://notes.dingruischolars.com/High%20School%20Chemistry/Runners/hschem-u1-hydrogen-line-convergence.html) | Code Runner | 🆓 Free preview |
 
 ### The Periodic Table and Periodic Trends
 
@@ -667,6 +683,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Chemical Bonding — Practice](https://notes.dingruischolars.com/High%20School%20Chemistry/Practice%20Questions/Unit_3_Chemical_Bonding_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Chemical Bonding - Solutions](https://notes.dingruischolars.com/High%20School%20Chemistry/Practice%20Questions/Solutions/Unit_3_Chemical_Bonding_Solutions.html) | Solutions | 🆓 Free preview |
 | [Lewis structure of carbon dioxide](https://notes.dingruischolars.com/High%20School%20Chemistry/Runners/hschem-u3-lewis-structure-co2.html) | Code Runner | 🆓 Free preview |
+| [VSEPR: domains push until a shape appears](https://notes.dingruischolars.com/High%20School%20Chemistry/Runners/hschem-u3-vsepr-repulsion.html) | Code Runner | 🆓 Free preview |
 
 ### Nomenclature and Chemical Formulae
 
@@ -777,6 +794,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Computational Thinking and Algorithms — Practice](https://notes.dingruischolars.com/High%20School%20Computer%20Science/Practice%20Questions/Unit_1_Computational_Thinking_and_Algorithms_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Computational Thinking and Algorithms — Solutions](https://notes.dingruischolars.com/High%20School%20Computer%20Science/Practice%20Questions/Solutions/Unit_1_Computational_Thinking_and_Algorithms_Solutions.html) | Solutions | 🆓 Free preview |
 | [Trace binary search on a sorted 16-item list](https://notes.dingruischolars.com/High%20School%20Computer%20Science/Runners/hscs-u1-binary-search-trace.html) | Code Runner | 🆓 Free preview |
+| [Linear search or binary search](https://notes.dingruischolars.com/High%20School%20Computer%20Science/Runners/hscs-u1-linear-vs-binary-steps.html) | Code Runner | 🆓 Free preview |
 
 ### Programming Fundamentals
 
@@ -914,6 +932,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Polynomial Functions — Practice](https://notes.dingruischolars.com/High%20School%20Math/Practice%20Questions/Unit_3_Polynomial_Functions_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Polynomial Functions — Solutions](https://notes.dingruischolars.com/High%20School%20Math/Practice%20Questions/Solutions/Unit_3_Polynomial_Functions_Solutions.html) | Solutions | 🆓 Free preview |
 | [Long division of a cubic by a linear divisor](https://notes.dingruischolars.com/High%20School%20Math/Runners/hsmath-u3-polynomial-long-division.html) | Code Runner | 🆓 Free preview |
+| [When zeros meet: cross or touch](https://notes.dingruischolars.com/High%20School%20Math/Runners/hsmath-u3-root-multiplicity-cross-or-touch.html) | Code Runner | 🆓 Free preview |
 
 ### Rational and Radical Expressions
 
@@ -1042,6 +1061,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Forces and Newton's Laws - Practice](https://notes.dingruischolars.com/High%20School%20Physics/Practice%20Questions/Unit_2_Forces_and_Newtons_Laws_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Forces and Newton's Laws - Solutions](https://notes.dingruischolars.com/High%20School%20Physics/Practice%20Questions/Solutions/Unit_2_Forces_and_Newtons_Laws_Solutions.html) | Solutions | 🆓 Free preview |
 | [Acceleration and tension in an Atwood machine](https://notes.dingruischolars.com/High%20School%20Physics/Runners/hsphys-u2-atwood-machine.html) | Code Runner | 🆓 Free preview |
+| [Push a box until it slips](https://notes.dingruischolars.com/High%20School%20Physics/Runners/hsphys-u2-push-until-it-slips.html) | Code Runner | 🆓 Free preview |
 
 ### Work, Energy and Power
 
@@ -1172,6 +1192,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Structure 1: Models of the Particulate Nature of Matter — IB-Style Practice](https://notes.dingruischolars.com/IB%20Chemistry%20HL/Practice%20Questions/Structure_1_Particulate_Nature_of_Matter_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Structure 1: Models of the Particulate Nature of Matter — Solutions](https://notes.dingruischolars.com/IB%20Chemistry%20HL/Practice%20Questions/Solutions/Structure_1_Particulate_Nature_of_Matter_Solutions.html) | Solutions | 🆓 Free preview |
 | [Empirical and molecular formula from percentage composition](https://notes.dingruischolars.com/IB%20Chemistry%20HL/Runners/ibchem-s1-empirical-formula.html) | Code Runner | 🆓 Free preview |
+| [Gas pressure, counted hit by hit](https://notes.dingruischolars.com/IB%20Chemistry%20HL/Runners/ibchem-s1-gas-pressure-from-collisions.html) | Code Runner | 🆓 Free preview |
 
 ### Structure 2: Models of Bonding and Structure
 
@@ -1363,6 +1384,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit C5: Graph Theory — IB-Style Practice](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Practice%20Questions/Unit_C5_Graph_Theory_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit C5: Graph Theory — Solutions](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Practice%20Questions/Solutions/Unit_C5_Graph_Theory_Solutions.html) | Solutions | 🆓 Free preview |
 | [Kruskal's algorithm for a minimum spanning tree](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Runners/ibmath-ai-c5-kruskal-spanning-tree.html) | Code Runner | 🆓 Free preview |
+| [A random walk finds its steady state](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Runners/ibmath-ai-c5-random-walk-steady-state.html) | Code Runner | 🆓 Free preview |
 
 ### Unit D1: Univariate Data and Sampling
 
@@ -1408,6 +1430,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit D5: Inferential Statistics — IB-Style Practice](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Practice%20Questions/Unit_D5_Inferential_Statistics_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit D5: Inferential Statistics — Solutions](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Practice%20Questions/Solutions/Unit_D5_Inferential_Statistics_Solutions.html) | Solutions | 🆓 Free preview |
 | [Chi-squared goodness of fit test for a fair die](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Runners/ibmath-ai-d5-chi-squared-fair-die.html) | Code Runner | 🆓 Free preview |
+| [One critical value, two kinds of error](https://notes.dingruischolars.com/IB%20Math%20AI%20HL/Runners/ibmath-ai-d5-type-one-and-two-errors.html) | Code Runner | 🆓 Free preview |
 
 ### Unit E1: Principles of Differential Calculus
 
@@ -1473,6 +1496,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit A2: Exponents & Logarithms — IB-Style Practice](https://notes.dingruischolars.com/IB%20Math%20HL/Practice%20Questions/Unit_A2_Exponents_and_Logarithms_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit A2: Exponents & Logarithms — Solutions](https://notes.dingruischolars.com/IB%20Math%20HL/Practice%20Questions/Solutions/Unit_A2_Exponents_and_Logarithms_Solutions.html) | Solutions | 🆓 Free preview |
 | [IB Math AA HL: Carbon-14 dating with a decay model](https://notes.dingruischolars.com/IB%20Math%20HL/Runners/ibmath-aa-a2-carbon-14-dating.html) | Code Runner | 🆓 Free preview |
+| [IB Math AA HL: Compounding more often has a limit](https://notes.dingruischolars.com/IB%20Math%20HL/Runners/ibmath-aa-a2-compounding-limit-to-e.html) | Code Runner | 🆓 Free preview |
 
 ### Unit A3: Combinatorics
 
@@ -1481,6 +1505,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit A3: Combinatorics](https://notes.dingruischolars.com/IB%20Math%20HL/Study%20Guides/Unit_A3_Combinatorics.html) | Study Guide | 🆓 Free preview |
 | [Unit A3: Combinatorics — IB-Style Practice](https://notes.dingruischolars.com/IB%20Math%20HL/Practice%20Questions/Unit_A3_Combinatorics_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit A3: Combinatorics — Solutions](https://notes.dingruischolars.com/IB%20Math%20HL/Practice%20Questions/Solutions/Unit_A3_Combinatorics_Solutions.html) | Solutions | 🆓 Free preview |
+| [IB Math AA HL: Where the binomial series is valid](https://notes.dingruischolars.com/IB%20Math%20HL/Runners/ibmath-aa-a3-binomial-series-validity.html) | Code Runner | 🆓 Free preview |
 | [IB Math AA HL: Finding a coefficient from the general term](https://notes.dingruischolars.com/IB%20Math%20HL/Runners/ibmath-aa-a3-coefficient-from-general-term.html) | Code Runner | 🆓 Free preview |
 
 ### Unit A4: Complex Numbers
@@ -1682,6 +1707,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit A3: Work, Energy and Power — IB-Style Practice](https://notes.dingruischolars.com/IB%20Physics%20HL/Practice%20Questions/Unit_A3_Work_Energy_and_Power_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit A3: Work, Energy and Power — Solutions](https://notes.dingruischolars.com/IB%20Physics%20HL/Practice%20Questions/Solutions/Unit_A3_Work_Energy_and_Power_Solutions.html) | Solutions | 🆓 Free preview |
 | [Testing a collision: momentum, then kinetic energy](https://notes.dingruischolars.com/IB%20Physics%20HL/Runners/ibphys-a3-collision-energy-test.html) | Code Runner | 🆓 Free preview |
+| [Every outcome of one collision](https://notes.dingruischolars.com/IB%20Physics%20HL/Runners/ibphys-a3-collision-outcome-curve.html) | Code Runner | 🆓 Free preview |
 
 ### Unit A4: Rigid body mechanics
 
@@ -1887,12 +1913,14 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 |---|---|---|
 | [Unit 2: Advanced Math](https://notes.dingruischolars.com/SAT%20Math/Study%20Guides/Unit_2_Advanced_Math.html) | Study Guide | 🆓 Free preview |
 | [Solving a quadratic by completing the square](https://notes.dingruischolars.com/SAT%20Math/Runners/sat-u2-completing-the-square.html) | Code Runner | 🆓 Free preview |
+| [Where an extraneous solution comes from](https://notes.dingruischolars.com/SAT%20Math/Runners/sat-u2-extraneous-solution-by-squaring.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 3: Problem-Solving and Data Analysis
 
 | Product | Type | Tier |
 |---|---|---|
 | [Unit 3: Problem-Solving and Data Analysis](https://notes.dingruischolars.com/SAT%20Math/Study%20Guides/Unit_3_Problem_Solving_and_Data_Analysis.html) | Study Guide | 🆓 Free preview |
+| [Bigger sample, same bias](https://notes.dingruischolars.com/SAT%20Math/Runners/sat-u3-sample-size-and-bias.html) | Code Runner | 🆓 Free preview |
 | [Successive percent changes with multipliers](https://notes.dingruischolars.com/SAT%20Math/Runners/sat-u3-successive-percent-change.html) | Code Runner | 🆓 Free preview |
 
 ### Unit 4: Geometry and Trigonometry
@@ -1912,6 +1940,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit A1: Limits and Continuity — Practice](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Unit_A1_Limits_and_Continuity_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit A1: Limits and Continuity — Solutions](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Solutions/Unit_A1_Limits_and_Continuity_Solutions.html) | Solutions | 🆓 Free preview |
 | [Calculus I: Differential Calculus: A zero over zero limit cured by the conjugate](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-a1-conjugate-limit.html) | Code Runner | 🆓 Free preview |
+| [Calculus I: Differential Calculus: The epsilon-delta game](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-a1-epsilon-delta-game.html) | Code Runner | 🆓 Free preview |
 
 ### Unit A2: The Derivative
 
@@ -1921,6 +1950,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit A2: The Derivative — Practice](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Unit_A2_The_Derivative_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit A2: The Derivative — Solutions](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Solutions/Unit_A2_The_Derivative_Solutions.html) | Solutions | 🆓 Free preview |
 | [Calculus I: Differential Calculus: From average velocity to instantaneous velocity](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-a2-average-to-instant-velocity.html) | Code Runner | 🆓 Free preview |
+| [Calculus I: Differential Calculus: Zoom: line, corner or cusp](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-a2-zoom-corner-cusp-tangent.html) | Code Runner | 🆓 Free preview |
 
 ### Unit A3: Differentiation Rules
 
@@ -2002,6 +2032,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit B3: Improper and Numerical Integration — Practice](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Unit_B3_Improper_and_Numerical_Integration_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit B3: Improper and Numerical Integration — Solutions](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Solutions/Unit_B3_Improper_and_Numerical_Integration_Solutions.html) | Solutions | 🆓 Free preview |
 | [Calculus II: Integral Calculus & Series: Simpson's rule on a bell curve integral](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-b3-simpsons-rule.html) | Code Runner | 🆓 Free preview |
+| [Calculus II: Integral Calculus & Series: Trapezoids against parabolas: the error race](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-b3-trapezoid-simpson-error-race.html) | Code Runner | 🆓 Free preview |
 
 ### Unit B4: Applications of Integration: Area, Volume, Arc Length
 
@@ -2056,6 +2087,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit C1: Vectors and the Geometry of Space — Practice](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Unit_C1_Vectors_and_the_Geometry_of_Space_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit C1: Vectors and the Geometry of Space — Solutions](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Solutions/Unit_C1_Vectors_and_the_Geometry_of_Space_Solutions.html) | Solutions | 🆓 Free preview |
 | [Calculus III: Multivariable & Vector: Distance between two skew lines](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-c1-distance-between-skew-lines.html) | Code Runner | 🆓 Free preview |
+| [Calculus III: Multivariable & Vector: Quadric surfaces read from their traces](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-c1-quadric-traces.html) | Code Runner | 🆓 Free preview |
 
 ### Unit C2: Vector-Valued Functions and Curves
 
@@ -2064,6 +2096,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit C2: Vector-Valued Functions and Curves](https://notes.dingruischolars.com/University%20Calculus/Study%20Guides/Unit_C2_Vector_Valued_Functions.html) | Study Guide | 🆓 Free preview |
 | [Unit C2: Vector-Valued Functions — Practice](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Unit_C2_Vector_Valued_Functions_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit C2: Vector-Valued Functions — Solutions](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Solutions/Unit_C2_Vector_Valued_Functions_Solutions.html) | Solutions | 🆓 Free preview |
+| [Calculus III: Multivariable & Vector: Osculating circle on a curve](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-c2-osculating-circle.html) | Code Runner | 🆓 Free preview |
 | [Calculus III: Multivariable & Vector: Tangential and normal components of acceleration](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-c2-tangential-normal-acceleration.html) | Code Runner | 🆓 Free preview |
 
 ### Unit C3: Partial Derivatives and the Gradient
@@ -2074,6 +2107,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit C3: Partial Derivatives and the Gradient — Practice](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Unit_C3_Partial_Derivatives_and_the_Gradient_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit C3: Partial Derivatives and the Gradient — Solutions](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Solutions/Unit_C3_Partial_Derivatives_and_the_Gradient_Solutions.html) | Solutions | 🆓 Free preview |
 | [Calculus III: Multivariable & Vector: Gradient, steepest ascent and maximum rate](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-c3-gradient-steepest-ascent.html) | Code Runner | 🆓 Free preview |
+| [Calculus III: Multivariable & Vector: A path-dependent limit](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-c3-limit-depends-on-path.html) | Code Runner | 🆓 Free preview |
 
 ### Unit C4: Directional Derivatives, Tangent Planes, Linearization
 
@@ -2127,6 +2161,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit D1: First-Order ODEs: Separable and Linear](https://notes.dingruischolars.com/University%20Calculus/Study%20Guides/Unit_D1_First_Order_ODEs.html) | Study Guide | 🆓 Free preview |
 | [Unit D1: First-Order ODEs — Practice](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Unit_D1_First_Order_ODEs_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit D1: First-Order ODEs — Solutions](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Solutions/Unit_D1_First_Order_ODEs_Solutions.html) | Solutions | 🆓 Free preview |
+| [Calculus IV: Differential Equations: Blow-up and uniqueness](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-d1-blow-up-and-uniqueness.html) | Code Runner | 🆓 Free preview |
 | [Calculus IV: Differential Equations: Salt in a mixing tank, step by step](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-d1-mixing-tank.html) | Code Runner | 🆓 Free preview |
 
 ### Unit D2: First-Order Models and Exact Equations
@@ -2145,6 +2180,7 @@ Free-preview allotment: **3 units per course** (per course-group for University 
 | [Unit D3: Second-Order Linear ODEs: Homogeneous](https://notes.dingruischolars.com/University%20Calculus/Study%20Guides/Unit_D3_Second_Order_Linear_ODEs_Homogeneous.html) | Study Guide | 🆓 Free preview |
 | [Unit D3: Second-Order Linear ODEs: Homogeneous — Practice](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Unit_D3_Second_Order_Linear_ODEs_Homogeneous_Practice.html) | Practice Questions | 🆓 Free preview |
 | [Unit D3: Second-Order Linear ODEs: Homogeneous — Solutions](https://notes.dingruischolars.com/University%20Calculus/Practice%20Questions/Solutions/Unit_D3_Second_Order_Linear_ODEs_Homogeneous_Solutions.html) | Solutions | 🆓 Free preview |
+| [Calculus IV: Differential Equations: Damping: two roots on the move](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-d3-damping-roots-in-the-plane.html) | Code Runner | 🆓 Free preview |
 | [Calculus IV: Differential Equations: Characteristic equation with distinct real roots](https://notes.dingruischolars.com/University%20Calculus/Runners/ucalc-d3-distinct-real-roots-ivp.html) | Code Runner | 🆓 Free preview |
 
 ### Unit D4: Nonhomogeneous Second-Order ODEs
