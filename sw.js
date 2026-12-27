@@ -13,7 +13,7 @@
    Kill switch: publish scripts/pwa/sw.killswitch.js as /sw.js (docs/OPERATIONS.md, "Web app"). */
 'use strict';
 
-const BUILD = "1a23f4805bf6";
+const BUILD = "4b89e7ec8e6f";
 const SHELL = 'dr-shell-' + BUILD;      // offline.html and what it needs; filled at install
 const STATIC = 'dr-static-' + BUILD;    // same-origin static files, filled as they are used
 const HEADER = 'dr-header-v1';          // the shared notes header (cross-origin), refreshed on use
