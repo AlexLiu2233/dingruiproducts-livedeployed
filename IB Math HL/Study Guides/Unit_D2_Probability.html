@@ -2487,7 +2487,8 @@ new ResizeObserver(fit).observe(S);var cap=document.getElementById('sgh-cap'),zh
     <p><strong>Bayes:</strong></p>
     $$ P(D \mid +) = \frac{(0.95)(0.01)}{0.1085} = \frac{0.0095}{0.1085} = \frac{19}{217} \approx 0.0876. $$
     <p>The exact value $\frac{19}{217}$ needs no technology; the decimal $0.0876$ (3 s.f.) is a GDC division.</p>
-    <p>Even a $95\%$-sensitive test on a rare disease gives only about $8.8\%$ posterior: the base rate dominates. This is the classic "base-rate" lesson Bayes teaches.</p>
+    <p>Even a $95\%$-sensitive test on a rare disease gives only about $8.8\%$ posterior: the base rate dominates.</p>
+    <p>The group without the disease is $99\%$ of the population, so its false positives ($0.099$) far outnumber the true positives ($0.0095$). Most positives are therefore false: the posterior depends on prevalence as well as on test accuracy.</p>
   </div>
   <div class="worked-solution" data-lang="zh">
     <p><strong>题目：</strong>某疾病在人群中患病率为 $1\%$。检测的灵敏度为 $95\%$（$P(+ \mid D) = 0.95$），特异度为 $90\%$（$P(- \mid D') = 0.90$，故 $P(+ \mid D') = 0.10$）。随机选一人检测呈阳性，求 $P(D \mid +)$。</p>
@@ -2498,7 +2499,42 @@ new ResizeObserver(fit).observe(S);var cap=document.getElementById('sgh-cap'),zh
     <p><strong>贝叶斯：</strong></p>
     $$ P(D \mid +) = \frac{(0.95)(0.01)}{0.1085} = \frac{0.0095}{0.1085} = \frac{19}{217} \approx 0.0876. $$
     <p>精确值 $\frac{19}{217}$ 不需要技术工具；小数 $0.0876$（3 位有效数字）用 GDC 除法得到。</p>
-    <p>对一种罕见病，即便检测灵敏度高达 $95\%$，后验（<code>posterior</code>）也只有约 $8.8\%$：基线患病率才是主导因素。这正是贝叶斯告诉我们的"基率"经典教训。</p>
+    <p>对一种罕见病，即便检测灵敏度高达 $95\%$，后验（<code>posterior</code>）也只有约 $8.8\%$：基线患病率才是主导因素。</p>
+    <p>未患病者占人群的 $99\%$，所以假阳性（$0.099$）远多于真阳性（$0.0095$）。因此大多数阳性是假的：后验既取决于检测的准确度，也取决于患病率（<code>prevalence</code>）。</p>
+  </div>
+  </details>
+
+  <div class="formula-box">
+    <div class="formula-label"><span data-lang="en">Repeated evidence (independent given the cause)</span><span data-lang="zh">重复证据（给定原因时相互独立）</span></div>
+    <p data-lang="en">If two results are independent <em>given the true status</em>, multiply inside each branch. They are not independent overall.</p>
+    <p data-lang="zh">若两次结果在<em>给定真实状态</em>时相互独立，就在每条分支内相乘。它们在总体上并不独立。</p>
+    $$ P(E_1 \cap E_2 \mid D) = P(E_1 \mid D)\,P(E_2 \mid D), \qquad P(E_1 \cap E_2 \mid D') = P(E_1 \mid D')\,P(E_2 \mid D') $$
+    <p data-lang="en">For $n$ positives, with $s = P(+ \mid D)$ and $f = P(+ \mid D')$ ($1$ minus the specificity):</p>
+    <p data-lang="zh">对 $n$ 次阳性，设 $s = P(+ \mid D)$，$f = P(+ \mid D')$（$1$ 减去特异度）：</p>
+    $$ P(D \mid n \text{ positives}) = \frac{P(D)\,s^n}{P(D)\,s^n + P(D')\,f^n} $$
+    <p data-lang="en">Odds form: the odds of $D$ are $\frac{P(D)}{P(D')}$. Each positive multiplies them by the likelihood ratio $\frac{s}{f}$. Then probability $= \frac{\text{odds}}{1 + \text{odds}}$.</p>
+    <p data-lang="zh">几率（<code>odds</code>）形式：$D$ 的几率是 $\frac{P(D)}{P(D')}$。每次阳性都把它乘以似然比（<code>likelihood ratio</code>）$\frac{s}{f}$。再由概率 $= \frac{\text{odds}}{1 + \text{odds}}$ 换回。</p>
+    $$ \text{odds after } n \text{ positives} = \frac{P(D)}{P(D')} \times \left(\frac{s}{f}\right)^n $$
+  </div>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Repeated positive tests [Paper 3 · GDC]</span><span data-lang="zh">例题：多次检测呈阳性 [试卷 3 · GDC]</span></summary>
+  <div class="worked-solution" data-lang="en">
+    <p><strong>Problem:</strong> $P(D) = 0.04$, $s = 0.9$, $f = 0.1$; repeat tests are independent given the true status. Find $P(D \mid +,+)$, the least $n$ for a posterior above $0.95$, and the false alarms expected among $5000$ healthy people tested twice.</p>
+    <ol class="sg-steps">
+      <li><strong>Update twice.</strong> The posterior after the first result is the prior for the second: $P(D \mid +) = \frac{0.036}{0.036 + 0.096} = \frac{3}{11}$, then $P(D \mid +,+) = \frac{(0.9)(3/11)}{(0.9)(3/11) + (0.1)(8/11)} = \frac{27}{35} \approx 0.771$.</li>
+      <li><strong>Check in one step.</strong> $\frac{(0.04)(0.9)^2}{(0.04)(0.9)^2 + (0.96)(0.1)^2} = \frac{0.0324}{0.042} = \frac{27}{35}$, the same. The odds go $\frac{1}{24} \to \frac{9}{24} \to \frac{81}{24}$: multiplying by $9$ twice explains the large rise.</li>
+      <li><strong>Least $n$.</strong> Tabulate on the GDC: $n = 2$ gives $0.771$ (too small) and $n = 3$ gives $0.968 \gt 0.95$. So $n = 3$.</li>
+      <li><strong>False alarms.</strong> $P(+,+ \mid D') = f^2 = 0.01$, small per person, but $5000 \times 0.01 = 50$ healthy people are still expected to test positive twice.</li>
+    </ol>
+  </div>
+  <div class="worked-solution" data-lang="zh">
+    <p><strong>题目：</strong>$P(D) = 0.04$，$s = 0.9$，$f = 0.1$；给定真实状态时，各次检测相互独立。求 $P(D \mid +,+)$、使后验超过 $0.95$ 的最小 $n$，以及 $5000$ 名健康人各检测两次时预期的误报人数。</p>
+    <ol class="sg-steps">
+      <li><strong>更新两次。</strong>第一次结果后的后验就是第二次的先验：$P(D \mid +) = \frac{0.036}{0.036 + 0.096} = \frac{3}{11}$，再得 $P(D \mid +,+) = \frac{(0.9)(3/11)}{(0.9)(3/11) + (0.1)(8/11)} = \frac{27}{35} \approx 0.771$。</li>
+      <li><strong>一步验算。</strong>$\frac{(0.04)(0.9)^2}{(0.04)(0.9)^2 + (0.96)(0.1)^2} = \frac{0.0324}{0.042} = \frac{27}{35}$，结果相同。几率的变化为 $\frac{1}{24} \to \frac{9}{24} \to \frac{81}{24}$：两次乘以 $9$，所以后验大幅上升。</li>
+      <li><strong>最小的 $n$。</strong>用 GDC 列表：$n = 2$ 得 $0.771$（不够），$n = 3$ 得 $0.968 \gt 0.95$。所以 $n = 3$。</li>
+      <li><strong>误报。</strong>$P(+,+ \mid D') = f^2 = 0.01$，对每个人来说很小，但预期仍有 $5000 \times 0.01 = 50$ 名健康人两次都呈阳性。</li>
+    </ol>
   </div>
   </details>
 
@@ -2568,6 +2604,31 @@ new ResizeObserver(fit).observe(S);var cap=document.getElementById('sgh-cap'),zh
   </div>
   </details>
 
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Which box, then what next? [Paper 1 · No Calc]</span><span data-lang="zh">例题：先问哪个盒子，再问下一次 [试卷 1 · 无计算器]</span></summary>
+  <div class="worked-solution" data-lang="en">
+    <p><strong>Problem:</strong> Box $A_1$ holds $4$ red and $1$ blue; box $A_2$ holds $2$ red and $3$ blue. A box is chosen at random and a red ($E$) is drawn and kept out. Find the probability that the next draw from that box is red.</p>
+    <p><strong>Rule:</strong> total probability with the posteriors as weights.</p>
+    $$ P(\text{next} \mid E) = \sum_i P(A_i \mid E)\,P(\text{next} \mid A_i \cap E) $$
+    <ol class="sg-steps">
+      <li><strong>Which box?</strong> $P(A_1 \mid E) = \frac{(1/2)(4/5)}{(1/2)(4/5) + (1/2)(2/5)} = \frac{2}{3}$, so $P(A_2 \mid E) = \frac{1}{3}$.</li>
+      <li><strong>Contents now.</strong> $A_1$ has $3$ red of $4$; $A_2$ has $1$ red of $4$.</li>
+      <li><strong>What next?</strong> $\frac{2}{3} \cdot \frac{3}{4} + \frac{1}{3} \cdot \frac{1}{4} = \frac{7}{12}$. The posterior $\frac{2}{3}$ is about the box, not the next draw.</li>
+      <li><strong>If the next is red,</strong> update with the contents at that moment: $P(A_1 \mid \text{red, red}) = \frac{(2/3)(3/4)}{7/12} = \frac{6}{7}$.</li>
+    </ol>
+  </div>
+  <div class="worked-solution" data-lang="zh">
+    <p><strong>题目：</strong>盒子 $A_1$ 有 $4$ 红 $1$ 蓝；盒子 $A_2$ 有 $2$ 红 $3$ 蓝。随机选一个盒子，抽出一个红球（$E$）且不放回。求从同一盒子再抽一次得到红球的概率。</p>
+    <p><strong>法则：</strong>以后验为权重的全概率公式。</p>
+    $$ P(\text{next} \mid E) = \sum_i P(A_i \mid E)\,P(\text{next} \mid A_i \cap E) $$
+    <ol class="sg-steps">
+      <li><strong>哪个盒子？</strong>$P(A_1 \mid E) = \frac{(1/2)(4/5)}{(1/2)(4/5) + (1/2)(2/5)} = \frac{2}{3}$，故 $P(A_2 \mid E) = \frac{1}{3}$。</li>
+      <li><strong>此时的球。</strong>$A_1$ 的 $4$ 个球中有 $3$ 个红球；$A_2$ 的 $4$ 个球中有 $1$ 个红球。</li>
+      <li><strong>下一次呢？</strong>$\frac{2}{3} \cdot \frac{3}{4} + \frac{1}{3} \cdot \frac{1}{4} = \frac{7}{12}$。后验 $\frac{2}{3}$ 说的是盒子，不是下一次抽取。</li>
+      <li><strong>若下一个也是红球，</strong>用当时盒中的球再更新：$P(A_1 \mid \text{red, red}) = \frac{(2/3)(3/4)}{7/12} = \frac{6}{7}$。</li>
+    </ol>
+  </div>
+  </details>
+
   <div class="sg-fp">
     <div class="sg-label"><span data-lang="en">Proof: Bayes' theorem from two ways of writing the joint probability</span><span data-lang="zh">证明：由联合概率的两种写法推出贝叶斯定理</span></div>
     <p data-lang="en">From the multiplication rule, the joint probability of $A_i$ and $B$ can be written two ways:</p>
@@ -2610,6 +2671,13 @@ new ResizeObserver(fit).observe(S);var cap=document.getElementById('sgh-cap'),zh
         <li>A rare cause (small prior) can still dominate if its likelihood is much higher than its competitors'.</li>
         <li>A cause with a large prior can win even with a modest likelihood.</li>
       </ul>
+      <p><strong>Does the posterior rise or fall?</strong> Compare the likelihood with $P(B)$:</p>
+      $$ \frac{P(A \mid B)}{P(A)} = \frac{P(B \mid A)}{P(B)} $$
+      <ul class="sg-list">
+        <li>Below the prior exactly when $P(B \mid A) \lt P(B)$; with two causes, when the other cause produces $B$ at a higher rate.</li>
+        <li>Above the prior when $P(B \mid A) \gt P(B)$; unchanged when the likelihoods are equal.</li>
+        <li>Model sentence: defective items are over-represented from the machine with the higher defect rate, so the other machine's probability falls.</li>
+      </ul>
     </div>
     <div class="detail-body" data-lang="zh">
       <p>有三个词值得记住：</p>
@@ -2623,6 +2691,13 @@ new ResizeObserver(fit).observe(S);var cap=document.getElementById('sgh-cap'),zh
       <ul class="sg-list">
         <li>罕见原因（先验小）只要似然远高于其他竞争原因，仍可能占主导。</li>
         <li>先验大的原因，即便似然不高，也可能胜出。</li>
+      </ul>
+      <p><strong>后验是升还是降？</strong>把似然与 $P(B)$ 比较：</p>
+      $$ \frac{P(A \mid B)}{P(A)} = \frac{P(B \mid A)}{P(B)} $$
+      <ul class="sg-list">
+        <li>当且仅当 $P(B \mid A) \lt P(B)$ 时，后验低于先验；只有两个原因时，即另一个原因产生 $B$ 的比率更高。</li>
+        <li>当 $P(B \mid A) \gt P(B)$ 时，后验高于先验；各似然相等时，后验不变。</li>
+        <li>示范句：次品中来自次品率较高的机器的比例偏大，所以另一台机器的概率下降。</li>
       </ul>
     </div>
   </details>

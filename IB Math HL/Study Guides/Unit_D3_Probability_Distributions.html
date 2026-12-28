@@ -1869,6 +1869,11 @@ $$ F(x) = P(X \le x) = \sum_{x_i \le x} P(X = x_i). $$
     $$ E(X) = np \qquad \sigma^{2} = np(1-p) \qquad \sigma = \sqrt{np(1-p)} $$
     <p data-lang="en">Here $\sigma^{2}$ is the variance of $X$ and $\sigma$ is its standard deviation.</p>
     <p data-lang="zh">这里 $\sigma^{2}$ 是 $X$ 的方差，$\sigma$ 是它的标准差。</p>
+    <p data-lang="en"><strong>Symmetry when $p = \tfrac{1}{2}$:</strong> swapping successes and failures gives</p>
+    <p data-lang="zh"><strong>$p = \tfrac{1}{2}$ 时的对称性：</strong>把成功与失败互换，得</p>
+    $$ P(X = k) = \binom{n}{k}\left(\tfrac{1}{2}\right)^{n} = P(X = n - k) $$
+    <p data-lang="en">So $B(n, \tfrac{1}{2})$ is symmetric about its mean $\tfrac{n}{2}$, and $P(X \ge n - k) = P(X \le k)$. For $n = 7$, $P(X \ge 4) = P(X \le 3) = \tfrac{1}{2}$. If $p \ne \tfrac{1}{2}$, the distribution is skewed.</p>
+    <p data-lang="zh">所以 $B(n, \tfrac{1}{2})$ 关于均值 $\tfrac{n}{2}$ 对称，且 $P(X \ge n - k) = P(X \le k)$。例如 $n = 7$ 时，$P(X \ge 4) = P(X \le 3) = \tfrac{1}{2}$。若 $p \ne \tfrac{1}{2}$，分布是偏斜的。</p>
   </div>
 
   <div class="concept-box green">
@@ -2193,6 +2198,8 @@ $$ \text{Var}(X) = n \cdot p(1 - p). $$
       <li><strong>Mean = median = mode</strong> = $\mu$.</li>
       <li><strong>Points of inflection</strong> at $x = \mu \pm \sigma$: the curve is concave down between them and concave up outside them.</li>
       <li>Total area under the curve is $1$. The curve never touches the $x$-axis, but only about $0.3\%$ of the area lies beyond $\mu \pm 3\sigma$.</li>
+      <li><strong>Changing $\mu$</strong> slides the curve along the axis without changing its shape.</li>
+      <li><strong>Changing $\sigma$</strong> (area stays $1$): smaller $\sigma$, taller and narrower; larger $\sigma$, lower and wider, with more area far from $\mu$.</li>
     </ul>
     <ul style="margin: 8px 0 8px 22px;" data-lang="zh">
       <li>关于 $x = \mu$ <strong>对称</strong>：$P(X &lt; \mu) = P(X &gt; \mu) = 0.5$。</li>
@@ -2200,6 +2207,8 @@ $$ \text{Var}(X) = n \cdot p(1 - p). $$
       <li><strong>均值 = 中位数 = 众数</strong> = $\mu$。</li>
       <li><strong>拐点</strong>（<code>points of inflection</code>）位于 $x = \mu \pm \sigma$：两拐点之间曲线向下凹，之外向上凹。</li>
       <li>曲线下方总面积为 $1$。曲线永不触及 $x$ 轴，但 $\mu \pm 3\sigma$ 之外的面积只有约 $0.3\%$。</li>
+      <li><strong>改变 $\mu$</strong>：曲线沿横轴平移，形状不变。</li>
+      <li><strong>改变 $\sigma$</strong>（面积保持为 $1$）：$\sigma$ 越小，曲线越高越窄；$\sigma$ 越大，曲线越低越宽，远离 $\mu$ 处的面积越多。</li>
     </ul>
   </div>
 
@@ -2632,6 +2641,12 @@ $$ \text{Var}(X) = n \cdot p(1 - p). $$
     $$ \int_{-\infty}^{m} f(x)\, dx = \tfrac{1}{2} $$
     <p data-lang="en">The last equation defines the median $m$.</p>
     <p data-lang="zh">最后一个方程定义了中位数 $m$。</p>
+    <p data-lang="en"><strong>Cumulative distribution function (CDF):</strong> the area up to $x$. Start the integral at the left end of the support (the interval where $f(x) \gt 0$).</p>
+    <p data-lang="zh"><strong>累积分布函数（<code>CDF</code>）：</strong>到 $x$ 为止的面积。积分从支撑区间（$f(x) \gt 0$ 的区间）的左端点开始。</p>
+    $$ F(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\, dt, \qquad F(m) = \tfrac{1}{2} $$
+    $$ P(X \gt x) = 1 - F(x), \qquad P(a \le X \le b) = F(b) - F(a) $$
+    <p data-lang="en">Check: $F = 0$ at the left end of the support and $F = 1$ at the right end.</p>
+    <p data-lang="zh">检验：在支撑区间左端点 $F = 0$，在右端点 $F = 1$。</p>
   </div>
 
   <div class="concept-box green">
@@ -2683,10 +2698,14 @@ $$ \text{Var}(X) = n \cdot p(1 - p). $$
   <div class="worked-solution" data-lang="en">
     <p><strong>Problem:</strong> Same $X$ with $f(x) = \tfrac{x}{8}$ on $[0, 4]$. Find $P(1 \le X \le 3)$.</p>
     $$ P(1 \le X \le 3) = \int_{1}^{3} \tfrac{x}{8}\, dx = \tfrac{1}{8} \cdot \tfrac{x^{2}}{2}\Big|_{1}^{3} = \tfrac{1}{16}(9 - 1) = \tfrac{8}{16} = \tfrac{1}{2}. $$
+    <p>The same answer from the CDF:</p>
+    $$ F(x) = \int_{0}^{x} \tfrac{t}{8}\, dt = \tfrac{x^{2}}{16} \;\; (0 \le x \le 4), \qquad F(3) - F(1) = \tfrac{9}{16} - \tfrac{1}{16} = \tfrac{1}{2}. $$
   </div>
   <div class="worked-solution" data-lang="zh">
     <p><strong>题目：</strong>沿用上题的 $X$，$f(x) = \tfrac{x}{8}$（$x \in [0, 4]$）。求 $P(1 \le X \le 3)$。</p>
     $$ P(1 \le X \le 3) = \int_{1}^{3} \tfrac{x}{8}\, dx = \tfrac{1}{8} \cdot \tfrac{x^{2}}{2}\Big|_{1}^{3} = \tfrac{1}{16}(9 - 1) = \tfrac{8}{16} = \tfrac{1}{2}. $$
+    <p>用 CDF 得到同样的答案：</p>
+    $$ F(x) = \int_{0}^{x} \tfrac{t}{8}\, dt = \tfrac{x^{2}}{16} \;\; (0 \le x \le 4), \qquad F(3) - F(1) = \tfrac{9}{16} - \tfrac{1}{16} = \tfrac{1}{2}. $$
   </div>
   </details>
 
@@ -2754,6 +2773,25 @@ $$ \text{Var}(X) = n \cdot p(1 - p). $$
     <p>求导并令其为零：</p>
     $$ f'(x) = 12\!\left[2x(1 - x) - x^{2}\right] = 12 x (2 - 3 x). $$
     <p>$f'(x) = 0$ 在 $x = 0$ 或 $x = \tfrac{2}{3}$。两个端点处 $f(0) = f(1) = 0$；$f''(x) = 12(2 - 6x)$，所以 $f''\!\left(\tfrac{2}{3}\right) = -24 &lt; 0$，确认是极大点，且 $f\!\left(\tfrac{2}{3}\right) = \tfrac{16}{9}$。所以众数为 $x = \tfrac{2}{3}$。</p>
+  </div>
+  </details>
+
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: Scaling a density</span><span data-lang="zh">例题：密度的缩放</span></summary>
+  <div class="worked-solution" data-lang="en">
+    <p><strong>Problem:</strong> $X$ has PDF $f(x) = k_{a}\, x(a - x)$ for $0 \le x \le a$. When $a = 4$, $E(X) = 2$. Show that $E(X)$ is proportional to $a$, and find it.</p>
+    <p><strong>Step 1.</strong> Substitute $x = au$, so $dx = a\, du$ and $0 \le u \le 1$:</p>
+    $$ x(a - x)\, dx = a^{3}\, u(1 - u)\, du. $$
+    <p><strong>Step 2.</strong> Normalising cancels the factor $a^{3}$, so $U = \tfrac{X}{a}$ has density $6u(1 - u)$ on $[0, 1]$ for every $a$.</p>
+    <p><strong>Step 3.</strong> $X = aU$, so $E(X) = a\,E(U)$. Since $E(U)$ does not depend on $a$, $E(X)$ is proportional to $a$.</p>
+    <p><strong>Step 4.</strong> The known case gives $2 = 4E(U)$, so $E(U) = \tfrac{1}{2}$ and $E(X) = \tfrac{a}{2}$.</p>
+  </div>
+  <div class="worked-solution" data-lang="zh">
+    <p><strong>题目：</strong>$X$ 的 PDF 为 $f(x) = k_{a}\, x(a - x)$（$0 \le x \le a$）。当 $a = 4$ 时，$E(X) = 2$。证明 $E(X)$ 与 $a$ 成正比，并求 $E(X)$。</p>
+    <p><strong>第 1 步。</strong>代换 $x = au$，则 $dx = a\, du$，$0 \le u \le 1$：</p>
+    $$ x(a - x)\, dx = a^{3}\, u(1 - u)\, du. $$
+    <p><strong>第 2 步。</strong>归一化消去因子 $a^{3}$，所以对任意 $a$，$U = \tfrac{X}{a}$ 在 $[0, 1]$ 上的密度都是 $6u(1 - u)$。</p>
+    <p><strong>第 3 步。</strong>$X = aU$，所以 $E(X) = a\,E(U)$。由于 $E(U)$ 与 $a$ 无关，$E(X)$ 与 $a$ 成正比。</p>
+    <p><strong>第 4 步。</strong>由已知情形得 $2 = 4E(U)$，所以 $E(U) = \tfrac{1}{2}$，$E(X) = \tfrac{a}{2}$。</p>
   </div>
   </details>
 

@@ -1391,8 +1391,27 @@ new ResizeObserver(fit).observe(S);var cap=document.getElementById('sgh-cap'),zh
     $$ \begin{aligned} 0.005 \times 9269.25 &= 46.35 \\ 797.77 - 46.35 &= 751.42 \end{aligned} $$
     <p data-lang="en">The new balance is 8517.82 USD (the table row, from unrounded values; subtracting the rounded figures gives 8517.83).</p>
     <p data-lang="zh">新余额为 8517.82 美元（表中该行，由未舍入值算出；用已舍入的数相减会得到 8517.83）。</p>
-    <p data-lang="en"><strong>Why this works.</strong> The balance after $k$ payments is the loan grown for $k$ months minus the growth of the payments already made; the GDC evaluates exactly that. After half of the payments (12 of 24), the balance is still more than half of the loan (9269.25 is above 9000), because early payments are mostly interest.</p>
-    <p data-lang="zh"><strong>原理。</strong>还款 $k$ 次后的余额等于贷款增长 $k$ 个月之后，减去已还款项的增长；GDC 计算的正是这个量。还款过半（24 次中的 12 次）时，余额仍多于贷款的一半（9269.25 大于 9000），因为早期的还款主要是利息。</p>
+    <p data-lang="en"><strong>Why this works.</strong> The balance after $k$ payments is the loan grown for $k$ months minus the growth of the payments already made; the GDC evaluates exactly that. After half of the payments (12 of 24), the balance is still more than half of the loan (9269.25 is above 9000), because early payments contain more interest, and so repay less principal, than later ones.</p>
+    <p data-lang="zh"><strong>原理。</strong>还款 $k$ 次后的余额等于贷款增长 $k$ 个月之后，减去已还款项的增长；GDC 计算的正是这个量。还款过半（24 次中的 12 次）时，余额仍多于贷款的一半（9269.25 大于 9000），因为早期还款中利息所占比例比后期大，偿还的本金较少。</p>
+  </div>
+  </details>
+  <details class="sg-we" open><summary><span data-lang="en">Worked Example: refinancing part-way through a loan [By hand · GDC check]</span><span data-lang="zh">例题：贷款中途再融资 [手算 · GDC 验算]</span></summary>
+  <div class="formula-box">
+    <p><span data-lang="en">After 12 payments on the loan above, the bank offers $4.8\%$ compounded monthly for the remaining 12 months, for a fee of 40 USD. Find the new payment and decide whether refinancing is worthwhile.</span><span data-lang="zh">上面的贷款还款 12 次后，银行提出余下 12 个月改用 $4.8\%$ 的年利率（按月复利），手续费为 40 美元。求新的还款额，并判断再融资是否划算。</span></p>
+  </div>
+  <div class="worked-solution">
+    <p data-lang="en"><strong>Step 1. Treat the balance as a new loan.</strong> $PV = 9269.25$, $i = \frac{4.8}{1200} = 0.004$, and $N = 12$ payments remain.</p>
+    <p data-lang="zh"><strong>第 1 步：把余额看作一笔新贷款。</strong>$PV = 9269.25$，$i = \frac{4.8}{1200} = 0.004$，剩余还款次数 $N = 12$。</p>
+    $$ PMT \;=\; \frac{9269.25 \times 0.004}{1 - 1.004^{-12}} \;\approx\; 792.67 $$
+    <p data-lang="en"><strong>GDC finance solver (TVM).</strong> Enter <code>N = 12, I% = 4.8, PV = 9269.25, PMT = ?, FV = 0, P/Y = 12, C/Y = 12</code>. The GDC returns <code>PMT = -792.67</code>.</p>
+    <p data-lang="zh"><strong>GDC 金融求解器（TVM）。</strong>输入 <code>N = 12, I% = 4.8, PV = 9269.25, PMT = ?, FV = 0, P/Y = 12, C/Y = 12</code>。GDC 给出 <code>PMT = -792.67</code>。</p>
+    <p data-lang="en"><strong>Step 2. Net saving.</strong> Multiply the monthly saving by the payments that remain, then subtract the fee:</p>
+    <p data-lang="zh"><strong>第 2 步：净节省额。</strong>每月节省额乘以剩余还款次数，再减去手续费：</p>
+    $$ (797.77 - 792.67) \times 12 - 40 \;=\; 61.20 - 40 \;=\; 21.20 $$
+    <p data-lang="en"><strong>Step 3. Conclude.</strong> The net saving is positive (21.20 USD), so refinancing is worthwhile on this comparison.</p>
+    <p data-lang="zh"><strong>第 3 步：下结论。</strong>净节省额为正（21.20 美元），所以按此比较，再融资是划算的。</p>
+    <p data-lang="en"><strong>Limitation.</strong> This ignores any other costs and the time value of money: money now can earn interest, so it is worth more than the same amount later. The fee is paid now; the savings come later.</p>
+    <p data-lang="zh"><strong>局限。</strong>这一比较忽略了其他费用和货币的时间价值：现在的钱可以赚取利息，所以比以后的同等金额更值钱。手续费现在支付，节省的钱以后才得到。</p>
   </div>
   </details>
   <figure class="sg-fig" role="group">
@@ -1713,6 +1732,8 @@ new ResizeObserver(fit).observe(S);var cap=document.getElementById('sgh-cap'),zh
     <p data-lang="zh"><strong>原理。</strong>求解器在一个方程中同时加总一次性存款的增长和定期存款的增长。存入总额为 $5000 + 24 \times 150 = 8600$ 美元，所以所得利息为 $9910.34 - 8600 = 1310.34$ 美元。</p>
   </div>
   </details>
+  <p data-lang="en"><strong>Lump sum or regular deposits?</strong> Compare future value, real value and interest earned. A saver may still choose regular deposits with lower values: the lump sum stays accessible, and the saving comes out of monthly income.</p>
+  <p data-lang="zh"><strong>一次性存款还是定期存款？</strong>比较终值、实际价值和所得利息。即使定期存款的数值较低，储户仍可能选择它：手中的大笔资金可随时动用，储蓄则来自每月收入。</p>
   <h3><span data-lang="en">Four set-ups at a glance</span><span data-lang="zh">四种设定一览</span></h3>
   <p data-lang="en">The same seven entries describe every problem in this unit. Only the signs and which entry is zero change, from your point of view as the investor or borrower.</p>
   <p data-lang="zh">本单元的每道题都用同样的七个输入项描述。从你（投资者或借款人）的视角看，变化的只是符号以及哪一项为零。</p>
