@@ -628,6 +628,7 @@
 
   /* ---- with no connection, say which links cannot open ---------------------------------------- */
   var marking = 0;
+  var NO_NOTE = '.dr-pwa-foot, .dr-tb, nav, aside, [class*="sidebar"], [class*="toc"]';
   function unmark() {
     each(d.querySelectorAll('a.dr-offline-link'), function (a) {
       a.classList.remove('dr-offline-link');
@@ -658,6 +659,7 @@
       unmark();
       var saved = {}, words = zhNow() ? '需要联网' : 'Needs a connection';
       records.forEach(function (m) { m.pages.forEach(function (p) { saved[p] = true; }); });
+      var boxes = [];
       each(d.querySelectorAll('a[href]'), function (a) {
         if (!cannotOpen(a, saved)) return;
         a.classList.add('dr-offline-link');
@@ -665,9 +667,26 @@
         a.setAttribute('data-dr-title', a.getAttribute('title') || '');
         a.title = words;
         a.setAttribute('aria-disabled', 'true');
-        // The feedback line keeps its height: title and fade only.
-        if (a.textContent.trim() && !a.closest('.dr-pwa-foot')) a.appendChild(el('span', 'dr-offline-note', ' (' + words + ')'));
+        // The feedback line keeps its height: title and fade only. So do the compact controls, where
+        // the words would not fit: a topic chip, a row of a contents or course list.
+        if (!a.textContent.trim() || a.closest(NO_NOTE)) return;
+        // A link in a sentence takes the words as text. A link drawn as a box takes them only if they
+        // fit: its height is read now and compared once every note is in (reads, writes, reads, writes).
+        var kind = window.getComputedStyle(a).display;
+        if (kind !== 'inline') boxes.push([a, a.getBoundingClientRect().height, /^inline/.test(kind)]);
       });
+      each(d.querySelectorAll('a.dr-offline-link[aria-disabled]'), function (a) {
+        if (a.textContent.trim() && !a.closest(NO_NOTE)) a.appendChild(el('span', 'dr-offline-note', ' (' + words + ')'));
+      });
+      var wide = d.documentElement.clientWidth, drop = [];
+      boxes.forEach(function (b) {
+        var note = b[0].querySelector('.dr-offline-note');
+        if (!note) return;
+        var r = note.getClientRects();
+        // A button or pill may not grow; a card or a row may gain a line, but the note stays whole and on screen.
+        if (r.length !== 1 || r[0].right > wide + 1 || (b[2] && b[0].getBoundingClientRect().height > b[1] + 2)) drop.push(note);
+      });
+      drop.forEach(function (note) { note.remove(); });
     }).catch(function () {});
   }
   window.addEventListener('offline', markLinks);
