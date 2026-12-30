@@ -1092,12 +1092,13 @@ body.dr-locked{overflow:hidden;}
   html body :is(.katex-display, table, .table-wrap, pre) { overscroll-behavior-x: contain; scrollbar-width: thin; }
   html body pre { max-width: 100%; overflow-x: auto; }
   html body [data-dr-sx] { overflow-x: hidden !important; cursor: pointer; }
+  html body [data-dr-sx][data-dr-flip=n] { cursor: auto; }
   html body [data-dr-flip=r] { -webkit-mask: linear-gradient(to left, transparent, #000 28px); mask: linear-gradient(to left, transparent, #000 28px); }
   html body [data-dr-flip=l] { -webkit-mask: linear-gradient(to right, transparent, #000 28px); mask: linear-gradient(to right, transparent, #000 28px); }
   html body [data-dr-flip=lr] { -webkit-mask: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
-  html body .dr-flip.dr-flip { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 6px; width: fit-content; min-height: 44px; margin: 0 0 2px auto; padding: 0 2px; font: 600 .875rem/1.2 var(--font-body, 'Source Sans 3', sans-serif); letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--pop, currentColor); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  html body .dr-flip.dr-flip { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 6px; width: fit-content; min-height: 44px; margin: 0 0 2px auto; padding: 0 2px; font: 600 .875rem/1.2 var(--font-body, 'Source Sans 3', sans-serif); letter-spacing: 0; text-transform: none; white-space: nowrap; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   html body .dr-flip.dr-flip:focus-visible { outline: 2px solid var(--pop, currentColor); outline-offset: 2px; border-radius: 6px; }
-  html body .dr-flip > span:last-child { display: inline-block; font-variant-numeric: tabular-nums; opacity: .75; }
+  html body .dr-flip > span:last-child { display: inline-block; font-variant-numeric: tabular-nums; font-weight: 400; }
   html body .dr-flip[data-end] > .r, html body .dr-flip:not([data-end]) > .b { display: none !important; }
   html body :is(.two-col, .example-steps, .example-step) > * { min-width: 0; }
   html body summary > [data-lang] { min-width: 0; }
@@ -1108,6 +1109,10 @@ body.dr-locked{overflow:hidden;}
   html.dr-tex .katex[data-dr-tex=fit]:not(.katex-display .katex) { white-space: nowrap; }
   html.dr-tex .katex[data-dr-tex]:not(.katex-display .katex)::after { content: '\2060'; }
   html body .dr-nb.dr-nb { all: unset; white-space: nowrap; }
+  html body .katex-display[data-dr-eq=w] > .katex > .katex-html { display: inline-block; max-width: 100%; text-align: left; vertical-align: top; }
+  html body .katex-display .dr-eql.dr-eql { all: unset; display: block; white-space: nowrap; }
+  html body .katex-display .dr-eql + .dr-eql { margin-top: .45em; }
+  html body .katex-display .dr-eql[data-in] { padding-left: 1.5em; }
   html body br.dr-br-wide { display: none; }
 }
 @media print { .dr-flip { display: none !important; } }
@@ -1201,7 +1206,7 @@ body.dr-locked{overflow:hidden;}
         cut = Math.min(12, e.scrollHeight - e.clientHeight + 2); cs = getComputedStyle(e);
         cs = [parseFloat(cs.marginTop) || 0, parseFloat(cs.marginBottom) || 0];
       }
-      on.push([e, cut, cs]);
+      on.push([e, cut, cs, e.scrollWidth - e.clientWidth > 4]);
     });
     off.forEach(clear);
     /* a page that draws a box again (a runner on every step) leaves the old control behind: take it away */
@@ -1210,9 +1215,11 @@ body.dr-locked{overflow:hidden;}
       if(!e || !e.hasAttribute("data-dr-sx")) b.parentNode.removeChild(b);
     });
     on.forEach(function(v){
-      var e = v[0], b;
-      if(!e.hasAttribute("data-dr-sx")){
-        e.setAttribute("data-dr-sx", "1");
+      var e = v[0], b = pill(e);
+      if(!e.hasAttribute("data-dr-sx")) e.setAttribute("data-dr-sx", "1");
+      /* 4px or less hidden: cut, with nothing to turn to, so no control (it read 1/1 and did nothing) */
+      if(!v[3] && b) b.parentNode.removeChild(b);
+      if(v[3] && !b){
         b = d.createElement("button");
         b.type = "button"; b.className = "dr-flip";
         [["r", "en", "Tap for the rest"], ["r", "zh", "\u70b9\u6309\u770b\u5176\u4f59\u90e8\u5206"],
@@ -1334,7 +1341,139 @@ body.dr-locked{overflow:hidden;}
       b.appendChild(e); b.appendChild(t);
     });
   }
-  function pass(){ boxes(); tex(); glue(); }
+  /* A display equation wider than the phone is set on several lines, as a printed book sets it: separate
+     equations (parted by \quad) one under the other, a long one broken before an implication arrow or a
+     relation sign, or before a plus or minus when no relation is near, the next line indented and starting with that sign. Only the
+     places KaTeX itself allows a break are used. An equation that needs less than a tenth more room is left
+     to the fit script, and one with a piece wider than the screen (a matrix, a long fraction) to the tap
+     control. The first drawing is kept and put back when the width changes. */
+  var EQ = w.WeakMap ? new WeakMap() : null;
+  function has(n, c){ return !!(n && n.classList && n.classList.contains(c)); }
+  function em(n){ var m = /^([\d.]+)em/.exec(n.style.marginRight || ""); return m ? parseFloat(m[1]) : 0; }
+  function tail(b){
+    var n = b.lastElementChild, g = [];
+    while(has(n, "mspace")){ g.unshift(n); n = n.previousElementSibling; }
+    if(has(n, "mrel") || has(n, "mbin")){ g.unshift(n); return { op: n, all: g, rel: has(n, "mrel"), so: /[\u21d0-\u21d4\u27f8-\u27fa]/.test(n.textContent) }; }
+    return null;
+  }
+  function plan(H, W, fs){
+    var segs = [], bs = H.children, i, j, B, r, x, c, q, t, tw, depth = 0, total = 0, txt = "";
+    /* only arrows (no end-of-text sign in this file: an IB runner page may not hold a dollar sign) */
+    var ARROW = { test: function(t){ return t.length > 0 && !/[^\u2190-\u21ff\u27f5-\u27ff]/.test(t); } };
+    if(bs.length < 1) return null;
+    for(i = 0; i < bs.length; i++){
+      B = bs[i];
+      if(!has(B, "base")) return null;                 /* a numbered or already broken equation */
+      r = B.getBoundingClientRect(); x = r.left;
+      for(j = 0; j < B.children.length; j++){
+        c = B.children[j];
+        if(has(c, "mopen")) depth++;
+        else if(has(c, "mclose")) depth--;
+        else if(has(c, "mspace") && em(c) >= 1 && c.nextElementSibling && j > 1){
+          q = c.getBoundingClientRect().left;
+          segs.push({ B: B, cut: c, w: q - x, t: em(c) * fs, k: "q", d: depth, ar: ARROW.test(txt) });
+          x = q + em(c) * fs; txt = "";
+        }
+        else if(!has(c, "mspace") && !has(c, "strut")) txt += c.textContent;
+      }
+      t = i < bs.length - 1 ? tail(B) : null;
+      tw = t ? r.right - t.op.getBoundingClientRect().left : 0;
+      segs.push({ B: B, w: r.right - x - tw, t: tw, k: i < bs.length - 1 ? (t && t.so ? "i" : t && t.rel ? "r" : "b") : "", op: t, d: depth, ar: !t && ARROW.test(txt) });
+      txt = "";
+    }
+    var n = segs.length, IND = 1.5 * fs, best = [0], from = [0], a, b, cont, av, wd, pen, cost, f = 1, out = [];
+    for(a = 0; a < n; a++) total += segs[a].w + segs[a].t;
+    if(n < 2 || total * 0.9 <= W) return null;
+    for(a = 0; a < n; a++){
+      cont = a && segs[a - 1].k !== "q";
+      av = cont ? W - IND : W; wd = segs[a].w + (cont ? segs[a - 1].t : 0);
+      if(wd * f > av) f = av / wd;
+    }
+    if(f < 0.85) return null;
+    for(b = 1; b <= n; b++){
+      best[b] = Infinity;
+      for(a = b - 1; a >= 0; a--){
+        cont = a && segs[a - 1].k !== "q";
+        av = cont ? W - IND : W; wd = cont ? segs[a - 1].t : 0;
+        for(i = a; i < b; i++) wd += segs[i].w + (i < b - 1 ? segs[i].t : 0);
+        wd *= f;
+        if(wd > av + 0.5) break;
+        q = a ? segs[a - 1] : null;
+        /* separate equations first, then an arrow, a relation, a plus; not inside brackets, not straight after an arrow */
+        pen = !q ? 0 : (q.k === "q" ? 10 : q.k === "i" ? 18 : q.k === "r" ? 30 : 70) + (q.d > 0 || q.ar ? 40 : 0);
+        cost = best[a] + pen + Math.pow((av - wd) / av, 2);
+        if(cost < best[b]){ best[b] = cost; from[b] = a; }
+      }
+    }
+    if(best[n] === Infinity || !from[n]) return null;
+    for(b = n; b > 0; b = from[b]) out.unshift([from[b], b]);
+    return { segs: segs, lines: out, f: f };
+  }
+  function setLines(v){
+    var E = v.E, H = v.H, p = v.p, prev = null, cur = null, made = [], mode = "c";
+    EQ.set(E, H.cloneNode(true));
+    p.segs.forEach(function(s){
+      var nb, st;
+      if(s.B !== prev){ prev = s.B; cur = s.B; }
+      s.el = cur;
+      if(s.cut){
+        nb = cur.cloneNode(false); st = cur.firstElementChild;
+        if(has(st, "strut")) nb.appendChild(st.cloneNode(true));
+        while(s.cut.nextSibling) nb.appendChild(s.cut.nextSibling);
+        cur.parentNode.insertBefore(nb, cur.nextSibling);
+        cur = nb;
+      }
+    });
+    p.lines.forEach(function(ln){
+      var L = d.createElement("span"), a = ln[0], i, before = a ? p.segs[a - 1] : null, el, ref;
+      L.className = "dr-eql";
+      if(before && before.k === "q") before.cut.style.marginRight = "0";
+      else if(before){
+        L.setAttribute("data-in", "1"); mode = "w";
+        if(before.op){
+          el = p.segs[a].el; ref = has(el.firstElementChild, "strut") ? el.firstElementChild.nextSibling : el.firstChild;
+          before.op.all.forEach(function(x){ el.insertBefore(x, ref); });
+        }
+      }
+      for(i = a; i < ln[1]; i++) L.appendChild(p.segs[i].el);
+      made.push(L);
+    });
+    made.forEach(function(L){ H.appendChild(L); });
+    if(p.f < 1){ E.style.fontSize = (v.fs0 * p.f * 0.98) + "px"; E.setAttribute("data-dr-eqf", "1"); }
+    E.setAttribute("data-dr-eq", mode);
+  }
+  function unwrap(){
+    d.querySelectorAll(".katex-display[data-dr-eq]").forEach(function(E){
+      var H = E.querySelector(".katex-html"), old = EQ.get(E);
+      if(E.getAttribute("data-dr-eq") !== "n" && H && old){ H.parentNode.replaceChild(old, H); EQ.delete(E); }
+      if(E.hasAttribute("data-dr-eqf")){ E.style.fontSize = ""; E.removeAttribute("data-dr-eqf"); }
+      E.removeAttribute("data-dr-eq");
+    });
+  }
+  /* reads, writes, reads, writes: two layouts for the whole page */
+  function wrap(){
+    var list = [];
+    if(!EQ) return;
+    if(w.innerWidth > MAX_W){ unwrap(); return; }
+    d.querySelectorAll(".katex-display:not([data-dr-eq])").forEach(function(E){
+      var H = E.querySelector(".katex-html");
+      if(!H || !E.clientWidth) return;
+      if(E.style.fontSize || E.scrollWidth - E.clientWidth > 1) list.push({ E: E, H: H, fz: E.style.fontSize });
+    });
+    if(!list.length) return;
+    list.forEach(function(v){ if(v.fz) v.E.style.fontSize = ""; });
+    list.forEach(function(v){
+      var cs = getComputedStyle(v.E);
+      v.fs0 = parseFloat(cs.fontSize) || 17;
+      v.fs = parseFloat(getComputedStyle(v.H).fontSize) || 20;
+      v.p = plan(v.H, v.E.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0), v.fs);
+    });
+    list.forEach(function(v){
+      if(v.p) setLines(v);
+      else { v.E.setAttribute("data-dr-eq", "n"); if(v.fz) v.E.style.fontSize = v.fz; }
+    });
+  }
+  function pass(){ wrap(); boxes(); tex(); glue(); }
   /* The marks arrive in batches (150 at a time here, and from dr-a11y-js on a guide), and are taken off when the
      width changes: glue after each change. Only attributes are watched, so the boxes made here do not call it. */
   if(w.MutationObserver){
@@ -1353,6 +1492,7 @@ body.dr-locked{overflow:hidden;}
     t1 = setTimeout(function(){
       if(w.innerWidth !== vw){
         vw = w.innerWidth;
+        if(EQ) unwrap();
         if(INLINE) d.querySelectorAll(".katex[data-dr-tex]").forEach(function(k){ k.removeAttribute("data-dr-tex"); });
       }
       pass();
