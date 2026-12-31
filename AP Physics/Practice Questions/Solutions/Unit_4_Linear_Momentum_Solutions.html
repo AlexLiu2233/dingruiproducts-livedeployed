@@ -171,10 +171,15 @@ body > #langToggle + #courseToggle { position: fixed; top: 46px; right: 10px; z-
 <style id="sg-spacing-css">/* sg-spacing v1 (scripts/sg_spacing_layer.py; generated, do not hand-edit) */@media screen{.sg-label,.sg-hist .sg-label,.box>strong:first-child,.worked-title,.concept-box>strong:first-child{margin-bottom:.75rem}.solution .answer-line{margin-bottom:.875rem}.step-label{margin-bottom:.25rem}:where(.section,.section-block,section[id],.detail-body,.sg-a,.main-wrap,main,[data-course])>:is(.sg-objectives,.sg-examtip,.sg-check,.sg-fp,.sg-hist,.concept-box,.formula-box,.example-card,.quiz-question,div.box,.worked,.quiz,.qref,details.sg-we,details.worked-ex,.card){margin-top:1.75rem;margin-bottom:1.75rem}.sg-check details.sg-q{margin:.75rem 0}:where(.section,.section-block,section[id],.detail-body)>.table-wrap{margin-top:1.25rem;margin-bottom:1.25rem}:is(.sg-objectives,.sg-examtip,.sg-check,.sg-fp,.sg-hist,.concept-box,.example-card,div.box,.worked,.card,.detail-body,.sg-a,.quiz-exp,.quiz-explanation,.example-step,.worked-problem) p{margin:0 0 .75em}:is(.sg-objectives,.sg-examtip,.sg-check,.sg-fp,.sg-hist,.concept-box,.example-card,div.box,.worked,.card,.detail-body,.sg-a,.quiz-exp,.quiz-explanation,.example-step,.worked-problem) p:last-child{margin-bottom:0}:where(.section,.section-block,section[id]:not(.hero),.q,.q-body,.solution,.detail-body,.sg-a,.panel,main>.grid,main>section) :is(ul,ol):not(.opts,.options,.quiz-options,.checklist,.toc-list,.flashcard-grid)>li+li{margin-top:.45em}:where(.section,.section-block,section[id]:not(.hero),.q,.q-body,.solution,.detail-body,.sg-a,.panel,main>.grid,main>section) :is(.sg-steps,.steps)>li+li{margin-top:.6em}:where(.section,.section-block,section[id]:not(.hero),.q,.q-body,.solution,.detail-body,.sg-a,.panel,main>.grid,main>section) :is(ul,ol)+:is(p,div:not([class])){margin-top:.75em}:is(.section,.section-block,section[id]:not(.hero)) h3{margin-top:2rem;margin-bottom:.75rem}:where(.section,.section-block,section[id]:not(.hero)) .katex-display{margin-top:1.1em;margin-bottom:1.1em}.example-steps{gap:.875rem}.worked-steps{gap:.625rem}.worked-problem,p.worked-problem.worked-problem{margin-bottom:1.25rem}.step-text{line-height:1.65}.quiz-options{gap:.625rem}.quiz-opt,.quiz-option{line-height:1.55}.quiz-option{margin-bottom:.625rem}.opts li{margin-bottom:.5rem}.opts.cols2{row-gap:.5rem}.q{margin-bottom:1.75rem}.q-body,.solution{line-height:1.65}.q-body p,.solution .rationale p{margin:.6em 0}.q-body .prompt{margin-bottom:1rem}.instructions,.frq-note{line-height:1.6}:is(.q,.solution) :is(.insight,.distractors,.rubric,.traps,.flag):not(:first-child){margin-top:1.25rem}main>p{line-height:1.65}main>.grid:has(>.panel){row-gap:1.25rem}:where(.section,.section-block,section[id]:not(.hero))>p{margin-top:0;margin-bottom:1em}@media (max-width:480px){:is(.sg-objectives,.sg-examtip,.sg-check,.sg-fp,.sg-hist,.concept-box,.example-card,.quiz-question,.card,.quiz,div.box,.worked,.q,.solution,.detail-body){padding-left:12px!important;padding-right:12px!important}.example-step,.worked-step,.worked-problem{padding-left:12px;padding-right:12px}}}</style>
 </head>
 <body data-theme="light">
-<link rel="stylesheet" href="https://www.dingruischolars.com/notes-header/notes-header.css?v=4">
-<script src="https://www.dingruischolars.com/notes-header/notes-header.js?v=4" data-nh-theme="off"></script>
+<link id="dr-nh-link" rel="stylesheet" href="https://www.dingruischolars.com/notes-header/notes-header.css?v=4" media="print" fetchpriority="high">
+<script id="dr-nh-script" src="https://www.dingruischolars.com/notes-header/notes-header.js?v=4" data-nh-theme="off" async></script>
 <style id="dr-nh-compat-css">
 /* Shared notes header: the page's own fixed parts sit under it. Owned by scripts/notes_header.py. */
+html:not(.dr-nh-css) .nh{display:none!important}
+#dr-nh-slot{display:none;height:116px;margin:0;padding:0;border:0;flex:none;align-self:stretch;grid-column:1/-1}
+html.dr-nh-wait #dr-nh-slot{display:block}
+html.dr-nh-css .nh~#dr-nh-slot{display:none}
+@media print{#dr-nh-slot{display:none!important}}
 #dr-nh-legacy{display:flex;justify-content:flex-end;gap:8px;margin:0;padding:10px 16px 0;background:none;border:0}
 html:not(.dr-nh-off) #dr-nh-legacy>:not(#courseToggle,#drNhHubLink){display:none!important}
 html:not(.dr-nh-off) #dr-nh-legacy:not(:has(#courseToggle,#drNhHubLink)){display:none}
@@ -209,11 +214,44 @@ html.dr-nh-fab :is(.backtop,.backtotop){bottom:78px!important}
 @media (prefers-reduced-motion:reduce){#drThemeFab,#drThemeFab svg{transition:none}}
 @media print{#dr-nh-legacy,#drThemeFab{display:none!important}}
 </style>
+<div id="dr-nh-slot" aria-hidden="true"></div>
 <script id="dr-nh-bridge">
 /* Shared notes header bridge. Owned by scripts/notes_header.py. */
 (function(){
-  var root=document.documentElement,THEME_OFF=true;
-  function hdr(){return document.querySelector('.nh[data-nh-page]');}
+  var THEME_OFF=true,syncLang=null;
+  var root=document.documentElement,link=document.getElementById('dr-nh-link'),tag=document.getElementById('dr-nh-script'),
+    slot=document.getElementById('dr-nh-slot'),here=false;
+  function node(){return document.querySelector('.nh[data-nh-page]');}
+  /* The header once it can be shown: it is in the page and its stylesheet is in. */
+  function hdr(){return root.classList.contains('dr-nh-css')?node():null;}
+  /* While waiting, fixed parts start where the header will end. */
+  function hold(){if(slot&&root.classList.contains('dr-nh-wait'))
+    root.style.setProperty('--dr-nh-top',Math.max(44,116-Math.round(window.pageYOffset||0))+'px');}
+  /* No header (its host is down, blocked or silent): the page's own controls are shown and the fixed parts
+     start at the top. A header that arrives later still takes over. */
+  function off(){if(hdr())return;root.classList.remove('dr-nh-wait','dr-nh-wide','dr-nh-clip');
+    root.classList.add('dr-nh-off');root.style.setProperty('--dr-nh-top','0px');}
+  function arrive(){
+    var h=hdr();if(here||!h)return;here=true;
+    root.classList.remove('dr-nh-wait','dr-nh-off');
+    mount(h);
+    /* The header measured itself before it was styled; a resize makes it measure again. */
+    if(window.dispatchEvent)window.dispatchEvent(new Event('resize'));
+  }
+  function styled(){if(link)link.media='all';root.classList.add('dr-nh-css');arrive();}
+  /* The timer does not wait for `load`: a silent host would delay that for minutes. */
+  function late(){arrive();setTimeout(off,3000);}
+  function start(){
+    if(!root.classList.contains('dr-nh-off'))root.classList.add('dr-nh-wait');
+    if(!link||link.sheet)styled();else{link.addEventListener('load',styled);link.addEventListener('error',off);}
+    if(tag){tag.addEventListener('load',arrive);tag.addEventListener('error',off);}
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',late);else late();
+    arrive();
+  }
+  /* The header script used to run before the page was read and set the language of the address then; it may
+     now run much later, so that is done here. */
+  var asked=(window.location&&/[?&]lang=(zh|en)(?![^&])/.exec(window.location.search)||[])[1];
+  if(asked&&document.body)document.body.classList.toggle('lang-zh',asked==='zh');
   function q(v){return Math.round(v*100)/100;}
   /* The header is the first child of the body element. Two things on the older templates
      would break it: a narrow centred body (the bar would be as narrow as the text column) and a
@@ -221,7 +259,8 @@ html.dr-nh-fab :is(.backtop,.backtotop){bottom:78px!important}
      pinned). On screen only, the body box is widened to the viewport with the same text column
      kept by padding, and its clipping becomes `clip`, which does not make a scroll container. */
   function fit(){
-    var h=hdr(),b=document.body;if(!h||!b)return;
+    /* The placeholder stands in for the header while it loads, so the body box is shaped before the text. */
+    var h=hdr()||(root.classList.contains('dr-nh-wait')?slot:null),b=document.body;if(!h||!b)return;
     var y=window.pageYOffset||0,x=window.pageXOffset||0,cl=root.classList;
     cl.remove('dr-nh-wide');cl.remove('dr-nh-clip');
     h.style.marginLeft=h.style.marginRight='0px';
@@ -246,19 +285,28 @@ html.dr-nh-fab :is(.backtop,.backtotop){bottom:78px!important}
   }
   /* --dr-nh-top: where the header ends on screen, so fixed parts start below it at any scroll. */
   function top(){
-    var h=hdr();if(!h)return;
+    var h=hdr();if(!h){hold();return;}
     /* The theme switch is the floating button below, not a header tool. */
     var hb=h.querySelector('[data-nh-theme-btn]');if(hb&&hb.parentNode)hb.parentNode.removeChild(hb);
     root.classList.remove('dr-nh-off');
     root.style.setProperty('--dr-nh-top',Math.max(0,Math.round(h.getBoundingClientRect().bottom))+'px');
   }
   function place(){fit();top();}
-  place();
+  /* Run once, when the header is in the page and styled. */
+  function mount(h){
+    place();
   /* The header's crest slot is a 36px square, and the image it loads by default is the wide logo
      lockup, which a square crops. The notes site serves a square crest (the shield alone, on a
      transparent background) for that slot. If it fails to load, the header's own fallback shows. */
-  (function(){var c=document.querySelector('.nh [data-nh-crest]'),u='https://notes.dingruischolars.com/crest.png';
-    if(c&&c.getAttribute('src')!==u)c.setAttribute('src',u);})();
+    var c=h.querySelector('[data-nh-crest]'),u='https://notes.dingruischolars.com/crest.png';
+    if(c&&c.getAttribute('src')!==u)c.setAttribute('src',u);
+    /* Several templates close their contents panel on any click outside it; the header's
+       Contents button is outside it, so its click must not reach those document handlers. */
+    h.addEventListener('click',function(e){
+      if(e.target&&e.target.closest&&e.target.closest('[data-nh-contents]'))e.stopPropagation();});
+    if(document.readyState!=='loading')skipTarget();
+    if(syncLang)syncLang();
+  }
   /* The header's skip link goes to #main. A page with no <main> and no #main gets one: its
      content wrapper, or its first heading. */
   function skipTarget(){
@@ -268,17 +316,11 @@ html.dr-nh-fab :is(.backtop,.backtotop){bottom:78px!important}
     if(!t.id){t.id='main';return;}
     var a=document.querySelector('.nh [data-nh-skip]');if(a)a.setAttribute('href','#'+t.id);
   }
-  /* Several templates close their contents panel on any click outside it; the header's
-     Contents button is outside it, so its click must not reach those document handlers. */
-  (function(){var h=hdr();if(h)h.addEventListener('click',function(e){
-    if(e.target&&e.target.closest&&e.target.closest('[data-nh-contents]'))e.stopPropagation();});})();
   window.addEventListener('scroll',top,{passive:true});
   window.addEventListener('resize',place);
   window.addEventListener('load',place);
-  /* If the header never arrives (its host is down or blocked), the page's own controls are shown
-     again and the fixed parts start at the top. A header that mounts later undoes this in top(). */
-  window.addEventListener('load',function(){setTimeout(function(){
-    if(hdr())return;root.classList.add('dr-nh-off');root.style.setProperty('--dr-nh-top','0px');},2500);});
+  start();
+  place();
   if(window.ResizeObserver)new ResizeObserver(place).observe(root);
   function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();}
   ready(skipTarget);
@@ -363,15 +405,16 @@ html.dr-nh-fab :is(.backtop,.backtotop){bottom:78px!important}
     function pageZh(){return htmlLang?/^zh/i.test(root.lang||''):document.body.classList.contains('lang-zh');}
     /* A switch made outside the header (the access wall's own button) must reach its labels. */
     function sync(){
-      var a=document.querySelector('.nh [data-nh-lang]');if(!a)return;
       var z=pageZh();
       if(htmlLang)document.body.classList.toggle('lang-zh',z);
+      var a=document.querySelector('.nh [data-nh-lang]');if(!a)return;
       if((a.getAttribute('hreflang')==='en')!==z)a.click();
     }
     if(window.MutationObserver){
       new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
       if(htmlLang)new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang']});
     }
+    syncLang=sync;
     sync();place();
   });
 })();

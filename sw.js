@@ -3,8 +3,9 @@
 
    Written to be safe before clever. A broken worker breaks the site for every returning visitor,
    so this one does little:
-     - page loads go to the network first; a saved copy is used only when the network fails, and
-       offline.html only when there is no saved copy;
+     - page loads go to the network first; a saved copy is used only when the network fails or,
+       for a page of a saved course, has not answered in 4 seconds; offline.html only when the
+       network fails and there is no saved copy;
      - same-origin static files (vendor/, figures, icons, the app script) are served from a cache
        whose name carries the build, and fetched once;
      - the shared header from the main site is kept if the browser lets it be kept, and a page
@@ -13,13 +14,14 @@
    Kill switch: publish scripts/pwa/sw.killswitch.js as /sw.js (docs/OPERATIONS.md, "Web app"). */
 'use strict';
 
-const BUILD = "d7432b9dd756";
+const BUILD = "0186f15c85cf";
 const SHELL = 'dr-shell-' + BUILD;      // offline.html and what it needs; filled at install
 const STATIC = 'dr-static-' + BUILD;    // same-origin static files, filled as they are used
 const HEADER = 'dr-header-v1';          // the shared notes header (cross-origin), refreshed on use
 const COURSE_PREFIX = 'dr-course-v1-';  // one cache per saved course, written by /pwa/app.js; kept across builds
 const SHELL_URLS = ["/offline.html", "/pwa/app.css", "/crest.png", "/vendor/fonts/dm-serif-display-400.woff2", "/vendor/fonts/source-sans-3-var.woff2"];
 const OFFLINE_URL = '/offline.html';
+const SLOW_MS = 4000;                      // then a page of a saved course comes from its saved copy
 const META_URL = '/__dr/meta';             // the record of what a saved course holds
 const HEADER_RE = /^https:\/\/www\.dingruischolars\.com\/notes-header\/notes-header\.(css|js)(\?|$)/;
 const STATIC_RE = /^\/(vendor\/|out\/figures\/|pwa\/|favicon|apple-touch-icon|crest\.png|LOGO\.png)/;
@@ -74,16 +76,28 @@ async function savedPage(request) {
 }
 
 async function pageResponse(request) {
+  // Nothing is stored here. A saved course changes only through "Save for offline" and "Update
+  // saved copy" in /pwa/app.js, a whole unit at a time, so practice and solutions never sit at
+  // two versions and the access rule for saving lives in one place.
+  const network = fetch(request);        // started first: nothing below delays it
+  // A weak signal or a sign-in portal can leave a request open for minutes without failing it. The
+  // record is read only then. A page in no record has no stand-in: this promise never settles and
+  // the network is waited for. The request itself is left to finish.
+  let timer;
+  const slow = new Promise(resolve => {
+    timer = setTimeout(() => {
+      savedPage(request).then(saved => { if (saved) resolve(saved.hit); }, () => {});
+    }, SLOW_MS);
+  });
   try {
-    // Nothing is stored here. A saved course changes only through "Save for offline" and "Update
-    // saved copy" in /pwa/app.js, a whole unit at a time, so practice and solutions never sit at
-    // two versions and the access rule for saving lives in one place.
-    return await fetch(request);
+    return await Promise.race([network, slow]);
   } catch (err) {
     const saved = await savedPage(request);
     if (saved) return saved.hit;
     const offline = await caches.match(OFFLINE_URL, { cacheName: SHELL });
     return offline || Response.error();
+  } finally {
+    clearTimeout(timer);
   }
 }
 

@@ -5,9 +5,12 @@
    (never swap content unasked); offer install (browser prompt, iPhone/iPad sheet, in-app browser
    hint; one card at a time; "Not now" lasts 30 days); "Save for offline" on course hubs; mark
    links that cannot open offline; point to saving; app mode (class dr-app, booking links open
-   outside); "Send feedback" and "Privacy" links; counting events.
+   outside); "Send feedback" and "Privacy" links; counting events (with the app mode, and a capped
+   one for an uncaught error); remember the chosen language; in app mode, the app home on the
+   start page.
 
    Access rule (decision D3): a locked unit is saved only on a device that holds an unlock token.
+   With purchasing switched on (pwa/entitlement.js), the licence decides instead, unit by unit.
    A unit is saved whole (guide, Practice Pair, runners, figures) or not at all. */
 (function () {
   'use strict';
@@ -28,9 +31,10 @@
       /[?&]source=(pwa|twa)(?=&|$)/.test(location.search) || (!!ss && ss.getItem('dr_app') === '1');
     if (appMode) d.documentElement.classList.add('dr-app');
     if (ss && appMode) ss.setItem('dr_app', '1');
-    if (ss && forced === '0') { ss.removeItem('dr_app'); ss.removeItem('dr_twa'); }
-    twa = forced !== '0' && (d.referrer.indexOf('android-app://') === 0 || /[?&]source=twa(?=&|$)/.test(location.search) ||
-      (!!ss && ss.getItem('dr_twa') === '1'));
+    if (ss && forced === '0') ss.removeItem('dr_app');
+    // nh-app never turns this off: the Android app must stay recognised for the whole session (D5).
+    twa = d.referrer.indexOf('android-app://') === 0 || /[?&]source=twa(?=&|$)/.test(location.search) ||
+      (!!ss && ss.getItem('dr_twa') === '1');
     if (ss && twa) ss.setItem('dr_twa', '1');
   } catch (e) {}
   // Match site_config.py, privacy_config.py (test_feedback_config.py).
@@ -40,6 +44,8 @@
   var PRIVACY_URL_EN = 'https://www.dingruischolars.com/privacy#study-notes';
   var PRIVACY_URL_ZH = 'https://www.dingruischolars.com/zh/privacy#study-notes';
   var DISMISS_KEY = 'dr_pwa_dismissed', UNLOCK_KEY = 'dingrui_unlock';
+  var LANG_KEY = 'dr_lang';                   // 'zh' or 'en': the reader's last switch
+  var PERSIST_KEY = 'dr_persist';             // '1' or '0': navigator.storage.persist()'s answer (entitlement.js too)
   var COURSE_PREFIX = 'dr-course-v1-', SHARED = 'dr-shared-v1', HEADER = 'dr-header-v1', META = '/__dr/meta';
   var DISMISS_MS = 30 * 864e5, UNDO_MS = 6000;
   // Hubs that hold more than one course: the save box reserves its rows before courses.json
@@ -54,7 +60,10 @@
   var css = d.createElement('link');
   css.rel = 'stylesheet';
   css.href = '/pwa/app.css';
-  css.onload = function () { layoutTray(); };
+  var styled = new Promise(function (done) {
+    css.onload = function () { layoutTray(); done(); };
+    css.onerror = done;
+  });
   (d.head || d.documentElement).appendChild(css);
 
   function get(k) { try { return ls && ls.getItem(k); } catch (e) { return null; } }
@@ -73,9 +82,25 @@
     node.setAttribute('data-aria-zh', zh);
     node.setAttribute('aria-label', zhNow() ? zh : en);
   }
-  function unlocked() {
+  /* May a locked unit be saved and shown as open? course, unit: ids of pwa/courses.json. With
+     purchasing on, the licence answers (grace counts); off, or without the module, a stored token. */
+  function unlocked(course, unit) {
+    var m = window.drEntitlement;
+    if (m && m.enabled) return m.hasNow(course, unit);
     try { var t = JSON.parse(get(UNLOCK_KEY) || 'null'); return !!(t && t.token && (!t.expires_at || Date.parse(t.expires_at) > Date.now())); }
     catch (e) { return false; }
+  }
+  /* Loads pwa/entitlement.js (inert while purchasing is off) and waits for its verdict. Never
+     rejects: without it the stored-token rule above stands. */
+  function entitlement() {
+    return new Promise(function (done) {
+      function held() { var m = window.drEntitlement; if (m && m.ready) m.ready.then(done, done); else done(); }
+      if (window.drEntitlement) return held();
+      var s = el('script');
+      s.src = '/pwa/entitlement.js';
+      s.onload = s.onerror = held;
+      (d.head || d.documentElement).appendChild(s);
+    });
   }
   function standalone() { return media('standalone') || nav.standalone === true; }
   function ready(fn) { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', fn); else fn(); }
@@ -87,13 +112,46 @@
 
   /* ---- counting, through the page's Google tag if any; nothing about the student -------------- */
   var sent = {};                              // for events sent once per page load
+  function runMode() { return twa ? 'twa' : appMode || standalone() ? 'pwa' : 'browser'; }
+  // True when the event was handed to the tag.
   function track(name, params, once) {
     try {
-      if (typeof window.gtag !== 'function' || (once && sent[name])) return;
+      if (typeof window.gtag !== 'function' || (once && sent[name])) return false;
       sent[name] = true;
-      window.gtag('event', name, params);
+      var all = {};
+      Object.keys(params || {}).forEach(function (k) { all[k] = params[k]; });
+      all.app_mode = runMode();
+      window.gtag('event', name, all);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---- field signals: one uncaught error per page load, a few per session ---------------------- */
+  var ERRORS_KEY = 'dr_errors', ERRORS_CAP = 5, ERROR_CHARS = 100;
+  // Nothing the reader may have typed: no query or fragment of an address, no email address, and
+  // nothing in quotation marks (an error message may quote its input).
+  function scrub(text) {
+    return String(text).replace(/[?#][^\s'"`)]*/g, '').replace(/[^\s'"`(]+@[^\s'"`)]+/g, '*')
+      .replace(/"[^"]*"?|'[^']*'?|`[^`]*`?/g, '*').replace(/\s+/g, ' ').slice(0, ERROR_CHARS);
+  }
+  function fault(kind, message) {
+    try {
+      var ss = null, count = 0;
+      try { ss = window.sessionStorage; count = Number(ss.getItem(ERRORS_KEY)) || 0; } catch (e) {}
+      if (count >= ERRORS_CAP) return;
+      var went = track('app_error', { kind: kind, message: scrub(message), page: location.pathname.slice(0, 120) }, true);
+      if (went && ss) ss.setItem(ERRORS_KEY, String(count + 1));
     } catch (e) {}
   }
+  window.addEventListener('error', function (e) {
+    // Another origin's script says only "Script error."; the ResizeObserver notice is not a fault.
+    if (!e.message || /^Script error\.?$|^ResizeObserver loop/.test(e.message)) return;
+    fault('error', e.message);
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason;                           // anything but an Error could hold anything: not sent
+    fault('rejection', r instanceof Error ? r.name + ': ' + r.message : 'not an Error');
+  });
 
   /* ---- the tray: one card, room reserved for it, clear of a docked contents list -------------- */
   var room = null, roomH = -1;   // screen only: print keeps its own padding
@@ -154,6 +212,10 @@
   d.addEventListener('click', function () { if (d.getElementById('drPwaTray')) setTimeout(layoutTray, 400); }, true);
 
   /* ---- language switches ---------------------------------------------------------------------- */
+  // A change of language is stored only after a tap or key press: a page's own load code (and
+  // the restore below) is not the reader's choice.
+  var reader = false;
+  d.addEventListener('click', function (e) { if (e.isTrusted) reader = true; }, true);
   ready(function () {
     if (!window.MutationObserver) return;
     var was = zhNow();
@@ -161,8 +223,10 @@
       var now = zhNow();
       if (now === was) return;
       was = now;
+      if (reader) set(LANG_KEY, now ? 'zh' : 'en');
       each(d.querySelectorAll('[data-aria-zh]'), function (n) { n.setAttribute('aria-label', n.getAttribute(now ? 'data-aria-zh' : 'data-aria-en')); });
       pointerHref();
+      each(d.querySelectorAll('.dr-apphome__row'), homeHref);
       each(d.querySelectorAll('.dr-pwa-foot a'), footHref);
       markLinks();
       layoutTray();
@@ -170,6 +234,28 @@
     watch.observe(d.documentElement, { attributes: true, attributeFilter: ['lang'] });
     watch.observe(d.body, { attributes: true, attributeFilter: ['class'] });
   });
+
+  /* A visit with no ?lang= opens in the stored language, by the shared header's own in-place switch
+     (the header need not be there). This script is deferred, so this waits for DOMContentLoaded:
+     some pages get window.toggleLang only then. */
+  function restoreLang() {
+    // The address as asked for: a runner page writes ?lang=en into location while it loads.
+    var entry = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (/[?&]lang=/.test(entry ? entry.name : location.search) || get(LANG_KEY) !== 'zh' || zhNow() ||
+        !d.querySelector('[data-lang="zh"]')) return;
+    try {
+      var own = d.getElementById('langToggle');
+      if (typeof window.toggleLang === 'function') window.toggleLang();
+      else if (own) own.click();
+      d.body.classList.add('lang-zh');
+      if (typeof window.applyDocLang === 'function') window.applyDocLang();
+      var url = new URL(location.href);
+      url.searchParams.set('lang', 'zh');       // links to other pages carry it
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+    } catch (e) {}
+  }
+  if (d.readyState === 'complete') restoreLang();
+  else d.addEventListener('DOMContentLoaded', restoreLang);
 
   /* ---- worker and update control -------------------------------------------------------------- */
   var refreshing = false;
@@ -346,29 +432,35 @@
     }).then(add);
   }
 
-  /* Free units always; locked units, and a free unit's locked runner (`locked_urls`), only with
-     an unlock token. */
+  /* Free units always; locked units, and a free unit's locked runner (`locked_urls`), only where
+     unlocked() opens that unit. */
   function unitUrls(u, open) { return u.urls.concat(open ? (u.locked_urls || []) : []); }
   function plan(course, data) {
-    var open = unlocked();
-    var list = course.units.filter(function (u) { return u.tier === 'free' || open; });
+    var opens = {};
+    var list = course.units.filter(function (u) {
+      var open = opens[u.key] = unlocked(course.id, u.key);
+      return u.tier === 'free' || open;
+    });
     // What a save stores: the units, the shared files, and the hub page, this script and the graph
     // library (`extra_bytes`).
-    var bytes = add(list.map(function (u) { return u.bytes + (open && u.locked_bytes || 0); })) + data.shared.bytes + (course.extra_bytes || 0);
-    return { open: open, units: list, locked: course.units.length - list.length, bytes: bytes };
+    var bytes = add(list.map(function (u) {
+      var open = opens[u.key];
+      return u.bytes + (open && u.locked_bytes || 0);
+    })) + data.shared.bytes + (course.extra_bytes || 0);
+    return { opens: opens, units: list, locked: course.units.length - list.length, bytes: bytes };
   }
 
   /* The worker serves from the record (`pages`). A unit enters it after all its files are stored
      and leaves it before any is replaced: a save that stops half way (no connection, no space, tab
      closed) never leaves half a unit, or half a Practice Pair, readable. */
   function storeCourse(course, data, onStep) {
-    var p = plan(course, data), done = 0, total = p.units.length + 1;
+    var p = plan(course, data), done = 0, total = p.units.length + 1, full = null, asked = askPersist();
     var hubFiles = [course.hub].concat(course.hub_images || []);
     var solo = data.courses.filter(function (c) { return c.hub === course.hub; }).length === 1;
-    if (nav.storage && nav.storage.persist) { try { nav.storage.persist(); } catch (e) {} }
     return caches.open(SHARED).then(function (shared) {
-      // This script goes too: a saved page needs it offline to mark what cannot open.
-      var urls = data.shared.urls.concat('/pwa/app.js', course.jsxgraph ? (data.jsxgraph || []) : []);
+      // This script goes too: a saved page needs it offline to mark what cannot open. So does the
+      // licence check, so that a saved locked page can ask it with no connection.
+      var urls = data.shared.urls.concat('/pwa/app.js', '/pwa/entitlement.js', course.jsxgraph ? (data.jsxgraph || []) : []);
       return fetchAll(urls).then(function (files) { return putAll(shared, files); });
     }).then(function () {
       onStep(++done, total);
@@ -389,7 +481,7 @@
         }
         var chain = fetchAll(hubFiles).then(function (files) { return putAll(cache, files); }).then(record);
         p.units.forEach(function (u) {
-          var urls = unitUrls(u, p.open);
+          var urls = unitUrls(u, p.opens[u.key]);
           chain = chain.then(function () {
             var replacing = false;
             return fetchAll(urls).then(function (files) {
@@ -400,7 +492,8 @@
               meta.units.push(u.key);
               meta.unit_pages[u.key] = urls.map(pathOf);
               return record();
-            }).then(null, function () {
+            }).then(null, function (err) {
+              if (noSpace(err)) full = err;
               meta.failed.push(u.key);
               // Failed before anything was replaced: the earlier saved copy of the unit stays.
               if (!replacing) return null;
@@ -419,7 +512,7 @@
           var offered = p.units.map(function (u) { return u.key; });
           meta.units.slice().forEach(function (k) { if (offered.indexOf(k) < 0) drop(k); });
           // No unit stored: the course is not saved (saveCourse clears what is left of it).
-          if (p.units.length && !meta.units.length) throw new Error('no unit saved');
+          if (p.units.length && !meta.units.length) throw full || new Error('no unit saved');
           meta.pending = false;
           return record().then(function () {
             // The size shown from now on is the size stored: this course plus the shared files.
@@ -427,7 +520,10 @@
               meta.bytes = add(n);
               return writeMeta(cache, meta);
             }).catch(function () {});
-          }).then(function () { return meta; });
+          }).then(function () { return asked; }).then(function () {
+            meta.full = !!full;               // for the message only: set after the record is written
+            return meta;
+          });
         });
       });
     });
@@ -443,9 +539,56 @@
       });
     }).catch(function () {});
   }
+  /* Keeps the browser's answer: whether it may clear what is saved when space runs low. Never
+     rejects, and a save waits no more than a second for it (a browser may ask the reader). */
+  function askPersist() {
+    var answer;
+    try {
+      answer = nav.storage.persist().then(function (kept) { set(PERSIST_KEY, kept ? '1' : '0'); }, function () {});
+    } catch (e) { return Promise.resolve(); }
+    return Promise.race([answer, new Promise(function (done) { setTimeout(done, 1000); })]);
+  }
+  function noSpace(err) { return !!err && err.name === 'QuotaExceededError'; }
+  /* Free bytes by the browser's estimate; null where it cannot say. */
+  function freeBytes() {
+    try {
+      return nav.storage.estimate().then(function (e) {
+        var free = e.quota - e.usage;
+        return isFinite(free) ? Math.max(0, free) : null;
+      }, function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  /* What a save still has to find room for (an update has most of it already), plus 5 per cent. */
+  function needed(course, data) {
+    var bytes = plan(course, data).bytes;
+    return readMeta(course.id).then(function (m) {
+      var held = m && m.units && m.units.length ? m.bytes || 0 : 0;
+      return Math.max(0, bytes - held) + bytes * 0.05;
+    });
+  }
+  /* The message for a save that found no room. A free figure is given only when it explains why. */
+  function spaceNote(course, data) {
+    return Promise.all([needed(course, data), freeBytes()]).then(function (n) {
+      var need = mb(n[0]), free = n[1] != null && n[1] < n[0] ? mb(n[1]) : '';
+      return bi('Not enough free space on this device: this course needs about ' + need +
+                  (free ? ', and about ' + free + ' is free.' : '.'),
+                '本设备空间不足：本课程约需 ' + need + (free ? '，目前可用约 ' + free + '。' : '。'));
+    });
+  }
   /* A first save that stops leaves nothing behind; a failed update keeps the units still in the record. */
   var saving = 0;
   function saveCourse(course, data, onStep) {
+    // Too little room: do not start, and store nothing.
+    return Promise.all([needed(course, data), freeBytes()]).then(function (n) {
+      if (n[1] != null && n[1] < n[0]) {
+        var err = new Error('no space');
+        err.name = 'QuotaExceededError';
+        throw err;
+      }
+      return startSave(course, data, onStep);
+    });
+  }
+  function startSave(course, data, onStep) {
     saving++;
     keepHeader();
     return storeCourse(course, data, onStep).then(function (meta) { saving--; return meta; }, function (err) {
@@ -482,7 +625,8 @@
       name = '';
     }
     function fold() { if (extra) extra.remove(); extra = null; }
-    function more(status, saved) {
+    // `detail` unfolds under the status; `removable` puts Remove there too (a folded row in trouble).
+    function more(status, detail, removable) {
       var t = el('button', 'dr-pwa-more', status + ' <u>' + bi('More', '更多') + '</u>');
       t.type = 'button';
       t.setAttribute('data-act', 'more');
@@ -492,8 +636,8 @@
         fold();
         t.setAttribute('aria-expanded', String(open));
         if (!open) return;
-        extra = row.appendChild(el('div', 'dr-pwa-save__extra', '<span>' + saved + '</span>'));
-        extra.appendChild(button(bi('Remove', '移除'), 'remove', true));
+        extra = row.appendChild(el('div', 'dr-pwa-save__extra', '<span>' + detail + '</span>'));
+        if (removable) extra.appendChild(button(bi('Remove', '移除'), 'remove', true));
       });
       text.innerHTML = '';
       text.appendChild(t);
@@ -514,13 +658,18 @@
         var changed = stale ? bi('This course has changed.', '课程内容有更新。') : '';
         var trouble = stale || failed || (line && note);
         if (trouble) actions.appendChild(button(bi('Update saved copy', '更新已保存内容'), 'save'));
+        // Said only on request, so the box keeps its reserved height.
+        var mayClear = get(PERSIST_KEY) !== '0' ? '' :
+          bi('This browser may clear saved courses when the device runs low on space.', '设备空间不足时，此浏览器可能会清除已保存的课程。');
         if (line && trouble) {
-          more(note || (failed ? bi(units(failed) + ' could not be saved.', failed + ' 个单元保存失败。') : changed), saved);
+          more(note || (failed ? bi(units(failed) + ' could not be saved.', failed + ' 个单元保存失败。') : changed),
+               saved + (mayClear ? ' ' + mayClear : ''), true);
           return;
         }
         text.innerHTML = name + saved +
           (failed ? ' ' + bi(units(failed) + ' could not be saved; try again.', failed + ' 个单元保存失败，请重试。') : '') +
           (changed ? ' ' + changed : '') + lockedNote + (note ? ' ' + note : '');
+        if (mayClear) more(text.innerHTML, mayClear);
         actions.appendChild(button(bi('Remove', '移除'), 'remove', true));
       } else {
         var n = p.units.length;
@@ -566,14 +715,20 @@
         each(row.querySelectorAll('button'), function (x) { x.disabled = true; });
         bar.hidden = false; bar.value = 0;
         row.setAttribute('aria-busy', 'true');
+        function show(meta, note) {
+          bar.hidden = true; row.removeAttribute('aria-busy'); paint(meta, note);
+        }
         saveCourse(course, data, function (n, total) { bar.value = n / total; }).then(function (meta) {
-          bar.hidden = true; row.removeAttribute('aria-busy'); paint(meta); markLinks();
           if (meta.units.length) track('course_saved', { course: course.id, units: meta.units.length });
-        }, function () {
-          bar.hidden = true; row.removeAttribute('aria-busy');
-          readMeta(course.id).then(function (m) {
-            paint(m, line ? bi('Saving stopped. Try again.', '保存中断，请重试。')
-                          : bi('Saving stopped: check your connection and try again.', '保存中断：请检查网络后重试。'));
+          return (meta.full ? spaceNote(course, data) : Promise.resolve('')).then(function (note) {
+            show(meta, note); markLinks();
+          });
+        }, function (err) {
+          var note = noSpace(err) ? spaceNote(course, data) : Promise.resolve(line
+            ? bi('Saving stopped. Try again.', '保存中断，请重试。')
+            : bi('Saving stopped: check your connection and try again.', '保存中断：请检查网络后重试。'));
+          return note.then(function (words) {
+            return readMeta(course.id).then(function (m) { show(m, words); });
           });
         });
       });
@@ -599,7 +754,10 @@
     var hero = d.querySelector('.hero');
     if (hero && hero.parentNode) hero.parentNode.insertBefore(box, hero.nextSibling);
     else (d.querySelector('main') || d.body).appendChild(box);
-    fetch('/pwa/courses.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+    var checked = entitlement();                // the rows ask unlocked(): the licence is read first
+    fetch('/pwa/courses.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (got) {
+      return checked.then(function () { return got; });
+    }).then(function (data) {
       var mine = data ? data.courses.filter(function (c) { return decoded(c.hub) === here; }) : [];
       if (!mine.length) { box.remove(); feedbackLine(); return; }
       feedbackBuild = data.build;
@@ -692,6 +850,94 @@
   window.addEventListener('offline', markLinks);
   window.addEventListener('online', markLinks);
   ready(markLinks);
+
+  /* ---- app home: in app mode the start page opens with "Continue" and the saved courses ------ */
+  var RESUME_KEY = 'dr_resume:';              // + pathname, {s: section id}: written by the guides
+  var LAST_KEY = 'dr_last';                   // {p: pathname, en, zh}: the guide last read
+  function isGuide(p) { return /^\/[^/]+\/Study Guides\/[^/]+\.html$/.test(decoded(p)); }
+  function parsed(k) { try { return JSON.parse(get(k) || 'null'); } catch (e) { return null; } }
+  function sectionOf(p) { var st = parsed(RESUME_KEY + p); return st && typeof st.s === 'string' ? st.s : ''; }
+
+  // The guides keep no time with a reading position, so the newest one is named here.
+  if (isGuide(location.pathname)) (function () {
+    var timer = 0;
+    function title(lang) {
+      var h = d.querySelector('h1[data-lang="' + lang + '"], h1 [data-lang="' + lang + '"]') || d.querySelector('h1');
+      return h ? h.textContent.replace(/\s+/g, ' ').trim().slice(0, 80) : '';
+    }
+    function note() {
+      clearTimeout(timer);
+      if (sectionOf(location.pathname)) set(LAST_KEY, JSON.stringify({ p: location.pathname, en: title('en'), zh: title('zh') }));
+    }
+    window.addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(note, 800); }, { passive: true });
+    window.addEventListener('pagehide', note);
+    d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden') note(); });
+  })();
+
+  /* The place to go back to: the guide named last, else the only guide with a reading position.
+     Several positions and no name: nothing says which is the newest, so none is offered. */
+  function lastRead() {
+    var last = parsed(LAST_KEY);
+    if (!last || typeof last.p !== 'string' || !isGuide(last.p) || !sectionOf(last.p)) {
+      var held = [];
+      try {
+        for (var i = 0; i < ls.length; i++) {
+          var k = ls.key(i), p = k.indexOf(RESUME_KEY) === 0 ? k.slice(RESUME_KEY.length) : '';
+          if (p && isGuide(p) && sectionOf(p)) held.push(p);
+        }
+      } catch (e) {}
+      if (held.length !== 1) return null;
+      var name = decoded(held[0]).split('/').pop().replace(/\.html$/, '').replace(/_/g, ' ');
+      last = { p: held[0], en: name, zh: name };
+    }
+    return { path: last.p, hash: '#' + encodeURIComponent(sectionOf(last.p)), en: String(last.en || ''), zh: String(last.zh || last.en || '') };
+  }
+  function words(tag, cls, en, zh) {          // text from storage and records: never read as HTML
+    var n = el(tag, cls, bi('', ''));
+    n.firstChild.textContent = en;
+    n.lastChild.textContent = zh;
+    return n;
+  }
+  // The language, and the start address's source tag, go along.
+  function homeHref(a) {
+    var source = (/[?&](source=(?:pwa|twa))(?=&|$)/.exec(location.search) || [])[1];
+    var query = [zhNow() ? 'lang=zh' : '', source || ''].filter(Boolean).join('&');
+    a.href = a.getAttribute('data-to') + (query ? '?' + query : '') + (a.getAttribute('data-at') || '');
+  }
+  function homeRow(path, hash, en, zh, subEn, subZh) {
+    var a = el('a', 'dr-apphome__row');
+    a.setAttribute('data-to', path);
+    a.setAttribute('data-at', hash);
+    a.appendChild(words('strong', '', en, zh));
+    a.appendChild(words('small', '', subEn, subZh));
+    homeHref(a);
+    return a;
+  }
+  if (appMode && landing) ready(function () {
+    var saved = canSW ? savedRecords().catch(function () { return []; }) : Promise.resolve([]);
+    Promise.all([saved, styled]).then(function (got) {
+      var courses = got[0].filter(function (m) { return m.units && m.units.length && m.hub; });
+      var last = lastRead();
+      var top = d.querySelector('main') || d.body;
+      // Once, at the top, and never under a reader who has already moved on.
+      if ((!courses.length && !last) || d.getElementById('drAppHome') || window.pageYOffset > 8) return;
+      courses.sort(function (a, b) { return String(a.name_en).localeCompare(String(b.name_en)); });
+      var box = el('section', 'dr-pwa dr-apphome');
+      box.id = 'drAppHome';
+      aria(box, courses.length ? 'Saved courses' : 'Continue reading', courses.length ? '已保存的课程' : '继续阅读');
+      if (last) {
+        var go = box.appendChild(homeRow(last.path, last.hash, 'Continue', '继续阅读', last.en, last.zh));
+        go.id = 'drAppContinue';
+      }
+      if (courses.length) box.appendChild(words('p', 'dr-apphome__title', 'Saved courses', '已保存的课程'));
+      courses.forEach(function (m) {
+        var n = m.units.length;
+        box.appendChild(homeRow(m.hub, '', m.name_en, m.name_zh, units(n), n + ' 个单元'));
+      });
+      top.insertBefore(box, top.firstChild);
+      markLinks();
+    }).catch(function () {});
+  });
 
   /* ---- "Send feedback" and "Privacy": one line per page --------------------------------------- */
   var feedbackBuild = '';
